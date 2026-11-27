@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The OWASP Top 10: a history of the list that shaped AppSec — dsh-redteam</title>
 <meta name="description" content="From the 2003 first edition to today: every revision, the categories that came and went, and what the changelog says about how web risk moves.">
 <meta name="author" content="Uladzislau Murashka">
@@ -45,37 +45,50 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="header-inner">
-    <a class="brand" href="../" aria-label="dsh-redteam home">
+    <a class="brand" href="../index.html" aria-label="dsh-redteam home">
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
         <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
         <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
       <span>dsh-redteam</span>
     </a>
-    <nav class="nav" data-nav aria-label="Primary">
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
       <a href="../index.html#capabilities">Capabilities</a>
       <a href="../index.html#workflow">Workflow</a>
       <a href="../index.html#panel">Panel</a>
       <a href="../index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
       <a href="../resources.html">Resources</a>
       <a href="../docs.html">Docs</a>
-      <a href="index.html" aria-current="page">Articles</a>
-      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      <a href="../articles/" aria-current="page">Articles</a>
+      <a href="../samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path class="icon-moon" d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <g class="icon-sun" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.1"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>
+          </g>
+        </svg>
       </button>
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="header-cta-label">Download v1.1.0</span>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
 </header>
 
 <main id="main">
@@ -381,7 +394,7 @@
 
         <div class="cta-row">
           <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
-          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.0.0</a>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.1.0</a>
           <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
         </div>
       </div>
@@ -402,10 +415,10 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="footer-grid footer-grid--five">
       <div class="footer-brand">
-        <a class="brand" href="../" style="font-size:15px">
-          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+        <a class="brand" href="../index.html" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
             <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
             <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
@@ -416,14 +429,22 @@
       <div class="footer-col">
         <h4>Product</h4>
         <a href="../index.html#capabilities">Capabilities</a>
-        <a href="../resources.html">Resources</a>
-        <a href="index.html">Articles</a>
+        <a href="../index.html#workflow">Workflow</a>
+        <a href="../index.html#panel">Panel</a>
+        <a href="../index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
         <a href="../docs.html">Documentation</a>
+        <a href="../articles/">Articles</a>
+        <a href="../samples/">Samples</a>
+        <a href="../resources.html">Resource catalogue</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
       </div>
       <div class="footer-col">
         <h4>Project</h4>
         <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
       </div>
@@ -435,8 +456,9 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+      <a class="to-top" href="#main">Back to top ↑</a>
     </div>
   </div>
 </footer>

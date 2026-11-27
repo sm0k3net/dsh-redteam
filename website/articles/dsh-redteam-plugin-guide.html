@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The dsh-redteam plugin: guidance and use cases — dsh-redteam</title>
 <meta name="description" content="Install the dsh-redteam bundle, accept the Rules of Engagement, and run a PTES engagement from the DeepSeek Harness sidebar — with the approval gate, evidence vault and report formats an operator actually hands over.">
 <meta name="author" content="Uladzislau Murashka">
@@ -45,37 +45,50 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="header-inner">
-    <a class="brand" href="../" aria-label="dsh-redteam home">
+    <a class="brand" href="../index.html" aria-label="dsh-redteam home">
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
         <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
         <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
       <span>dsh-redteam</span>
     </a>
-    <nav class="nav" data-nav aria-label="Primary">
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
       <a href="../index.html#capabilities">Capabilities</a>
       <a href="../index.html#workflow">Workflow</a>
       <a href="../index.html#panel">Panel</a>
       <a href="../index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
       <a href="../resources.html">Resources</a>
       <a href="../docs.html">Docs</a>
-      <a href="index.html" aria-current="page">Articles</a>
-      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      <a href="../articles/" aria-current="page">Articles</a>
+      <a href="../samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path class="icon-moon" d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <g class="icon-sun" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.1"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>
+          </g>
+        </svg>
       </button>
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="header-cta-label">Download v1.1.0</span>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
 </header>
 
 <main id="main">
@@ -91,7 +104,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>10 min read</span>
+        <span>11 min read</span>
       </div>
     </div>
   </header>
@@ -110,8 +123,8 @@
 
     <article class="prose">
       <h2 id="what-it-is">What it is, and what it is not</h2>
-      <p>dsh-redteam is a DeepSeek Harness bundle that turns the sidebar into a penetration-testing workbench. It has two halves that share one store: a Host plugin that registers 38 <code>pentest_*</code> tools, a PTES phase engine, a Kali executor, an evidence vault and a report writer; and a browser client that registers a native right-sidebar panel with six tabs and eight drawers. The agent works the engagement; the operator watches, authorises and intervenes.</p>
-      <p>The shape is deliberately conventional: nine PTES-derived phases, a <code>Goal → Intent → Fact → Finding → Asset</code> graph, scope with exclusions, and artifacts generated from the store rather than from model memory. The bundle is MIT licensed, has no npm dependencies, and runs unchanged on a checkout; the documented suite is 362 <code>node:test</code> cases, 361 passing with one opt-in Docker test.</p>
+      <p>dsh-redteam is a DeepSeek Harness bundle that turns the sidebar into a penetration-testing workbench. It has two halves that share one store: a Host plugin that registers 41 <code>pentest_*</code> tools, a PTES phase engine, a Kali executor, an evidence vault and a report writer; and a browser client that registers a native right-sidebar panel with six tabs and eight drawers. The agent works the engagement; the operator watches, authorises and intervenes.</p>
+      <p>The shape is deliberately conventional: nine PTES-derived phases, a <code>Goal → Intent → Fact → Finding → Asset</code> graph, scope with exclusions, and artifacts generated from the store rather than from model memory. The bundle is MIT licensed, has no npm dependencies, and runs unchanged on a checkout; the documented suite is 469 <code>node:test</code> cases, 467 passing with two environment-dependent skips (the opt-in Docker check and one browser test whose external demo target was unreachable).</p>
       <p>It is equally important to say what it is not. It is <strong>not a scanner</strong>: no discovery engine decides what to attack; it runs the tools you authorise, through a scope check, and records what happened. It is <strong>not a hosted service</strong>: state lives under <code>$DSH_HOME/redteam/</code>, and the panel talks to the local Host over same-origin HTTP and SSE. It is <strong>not self-propagating</strong>: no worm, no persistence outside the DSH profile, no exfiltration path. And it is <strong>not an authorisation authority</strong>: it records the Rules of Engagement and enforces the scope you enter, but it cannot verify that you were permitted to test the target.</p>
 
       <h2 id="install">Install and first run</h2>
@@ -140,6 +153,7 @@ dsh plugin --profile web add "$PWD"</code></pre>
 dsh --profile web --dump-config | grep dsh-redteam</code></pre>
       <p>If your user cannot reach the Docker socket, the repository ships a Linux helper that grants access without adding you to the <code>docker</code> group: <code>sudo ./scripts/enable-docker-access.sh "$USER"</code>. Otherwise point the plugin at a daemon you can already reach.</p>
       <p>First run is an authorisation step, not a scan. Open <strong>Scope &amp; RoE</strong>, enter the targets, CIDRs, domains and exclusions from the written permission, fill in client, contact and dates, read the statement and tick the confirmation. <strong>Accept and start</strong> records the acceptance in the audit trail and unlocks gated phases and the mode switch. The agent cannot do this for you: <code>acceptRoe</code> is an operator-only action in the bridge, and there is no tool that exposes it.</p>
+      <p><strong>DEFAULT is the install default</strong> and runs the full PTES chain inside the accepted scope. <strong>SAFE is opt-in</strong> — set <code>defaultMode: safe</code> when an installation needs the approval gate — and it holds exploitation-class categories for an operator decision. Scope enforcement, operator-only RoE acceptance, the append-only audit and evidence hashing apply in both modes.</p>
       <p>With the RoE accepted, start the engagement from the panel or by asking the agent:</p>
       <pre><code>Start a DEFAULT-mode engagement named "Acme storefront" for acme.example,
 scope includes that host only. Run recon first, record facts and assets,
@@ -151,15 +165,16 @@ and stop before exploitation.</code></pre>
       <p><strong>Flow</strong> is the graph — goals, intents, facts, findings and assets, with labelled <code>spawns</code>, <code>yields</code>, <code>derived_from</code>, <code>proves</code> and <code>parent</code> edges. Selecting a node opens the tool run behind it: command, exit code, output excerpt and linked evidence. <strong>Activity</strong> lists every invocation with target, category, runtime, worker, duration and a kill control, including blocked and denied runs — that is how you see a gate working. <strong>Findings</strong> is a sortable table with CVSS, CWE, OWASP, WSTG and status, and promotes a finding into the report. <strong>Assets</strong> holds hosts, URLs, services, accounts and cloud resources. <strong>Report</strong> generates and downloads deliverables. <strong>Audit</strong> shows the bounded tail of the append-only trail.</p>
 
       <figure>
-        <img src="../assets/img/flow-dark.png" width="820" height="1000" alt="Red Team Flow tab in dark theme with the PTES phase rail, Safe-mode banner and live engagement graph" loading="lazy">
-        <figcaption><b>The Flow tab, dark theme.</b> The left rail is the nine-phase PTES engine with per-phase status and tools; the canvas is the live graph. The banner is the authorisation gate: no RoE acceptance, no gated phase, and the badge shows Safe mode is active.</figcaption>
+        <img src="../assets/img/flow-dark.png" width="820" height="1000" alt="Red Team Flow tab in dark theme with the PTES phase rail, mode banner and live engagement graph" loading="lazy">
+        <figcaption><b>The Flow tab, dark theme.</b> The left rail is the nine-phase PTES engine with per-phase status and tools; the canvas is the live graph. The banner is the authorisation gate: no RoE acceptance, no gated phase. This 1.0 capture was taken in SAFE mode; the badge always shows the mode the engagement is running in.</figcaption>
       </figure>
 
-      <p>The drawers are the operator's controls: <strong>Scope &amp; RoE</strong> (targets, CIDRs, domains, exclusions, acceptance), <strong>Tool manager</strong> (the curated Kali catalogue, install and remove), <strong>Wordlists</strong> (12 bundled lists plus uploads and AI-generated lists), <strong>OSINT</strong> (19 connectors and their key state), <strong>Web test</strong> (browser sessions and HTTP assessment results), <strong>API test</strong> (discovery inventory and fuzzing), <strong>Evidence</strong> (hash-stamped captures and the ZIP package) and <strong>Approvals</strong> (pending decisions).</p>
+      <p>The drawers are the operator's controls: <strong>Scope &amp; RoE</strong> (targets, CIDRs, domains, exclusions, acceptance, and an AI scope draft you review field by field), <strong>Tool manager</strong> (the curated Kali catalogue, install and remove), <strong>Wordlists</strong> (12 bundled lists plus uploads and AI-generated lists), <strong>OSINT</strong> (36 connectors and their key state), <strong>Web test</strong> (browser sessions and HTTP assessment results), <strong>API test</strong> (discovery inventory and fuzzing), <strong>Evidence</strong> (hash-stamped captures and the ZIP package) and <strong>Approvals</strong> (pending decisions). The <strong>Assets</strong> tab adds a target-topology view of hosts, services, findings and the edges between them.</p>
+      <p>The 1.1 release widened the hand-off surface without changing that shape. <code>pentest_report</code> writes DOCX as well as Markdown, HTML, JSON, PDF and slides; HTML and DOCX embed the evidence screenshots with their ids, targets and SHA-256 values. <code>pentest_export_bundle</code> packages every report, the vault, findings CSV/JSON, state, audit trail and tool runs into one deterministic ZIP with a manifest and checksums. <code>pentest_nuclei</code> runs scoped, rate-limited template scans; <code>pentest_skills</code> exposes 20 auditable playbooks; and the Report tab was rebuilt around a risk dashboard, coverage and a retest register.</p>
 
       <figure>
         <img src="../assets/img/tools-light.png" width="820" height="1000" alt="Tool manager drawer with Docker connected, curated Kali catalogue, package versions, sizes and per-tool remove controls" loading="lazy">
-        <figcaption><b>Tool manager, Docker connected.</b> The curated catalogue with apt versions, sizes and per-tool removal. This capture shows 29 of 29 in its demo container; the current catalogue ships 31 tools. Installs and removals run inside the plugin-owned <code>dsh-redteam-kali</code> container, never on the host.</figcaption>
+        <figcaption><b>Tool manager, Docker connected.</b> The curated catalogue with apt versions, sizes and per-tool removal. This is a 1.0 capture from its demo container; the current catalogue ships 47 tools. Installs and removals run inside the plugin-owned <code>dsh-redteam-kali</code> container, never on the host.</figcaption>
       </figure>
 
       <p>State is per session: the engagement, graph, runs, approvals, audit and evidence are keyed by the DSH session id, so two sessions get two independent engagements. Appearance follows the Host theme tokens, and English and Russian are built in for the panel and the reports.</p>
@@ -170,11 +185,11 @@ and stop before exploitation.</code></pre>
       <p><strong>Recon.</strong> <code>pentest_set_phase</code> with <code>phase: "recon"</code>, then <code>pentest_exec</code> with an argv array — <code>nmap</code>, <code>-sV</code>, <code>-Pn</code>, the host. The plugin resolves the target against scope before the process starts, streams output into Activity, auto-captures the run as evidence, and caps the recorded output. The agent records what it actually saw as a fact (<code>pentest_add_fact</code>) and each host or service as an asset (<code>pentest_add_asset</code>), with the tool run attached.</p>
       <p><strong>Enumeration.</strong> <code>pentest_resolve_wordlist</code> returns the path the active runtime can actually read, then a <code>pentest_exec</code> of <code>gobuster</code> or <code>ffuf</code> with a small list. A discovered path becomes a fact; a path with an exposed directory listing becomes a finding with a CVSS vector, CWE and WSTG reference.</p>
       <p><strong>Web checks.</strong> <code>pentest_web_assess</code> does the cheap checks: security headers, cookie flags, form and CSRF heuristics, technology hints, and bounded same-origin probes for <code>/.git/HEAD</code>, <code>/.env</code> and <code>/server-status</code>. Each result carries its evidence, and the whole pass is one audited tool call.</p>
-      <p><strong>The gate.</strong> Now the agent proposes something irreversible — validating a finding with a Metasploit module, for example. In Safe mode the call does not run. It produces an approval card containing the exact command, the target, the scope result, the phase, the worker, the rationale and the expected impact, with three decisions: <strong>Deny</strong>, <strong>Approve for this phase</strong> and <strong>Approve once</strong>. If nobody answers within the configured timeout (five minutes by default), the request expires and the tool call returns a denial. The agent is told not to retry in a loop; it has no tool that can resolve the card.</p>
+      <p><strong>The gate.</strong> Now the agent proposes something irreversible — validating a finding with a Metasploit module, for example. In optional SAFE mode the call does not run. It produces an approval card containing the exact command, the target, the scope result, the phase, the worker, the rationale and the expected impact, with three decisions: <strong>Deny</strong>, <strong>Approve for this phase</strong> and <strong>Approve once</strong>. If nobody answers within the configured timeout (five minutes by default), the request expires and the tool call returns a denial. The agent is told not to retry in a loop; it has no tool that can resolve the card.</p>
 
       <figure>
         <img src="../assets/img/approval-light.png" width="820" height="1000" alt="Safe-mode approval modal showing a Metasploit command, target, in-scope result, phase, rationale and three decision buttons" loading="lazy">
-        <figcaption><b>The approval gate in Safe mode.</b> The operator sees the exact command, the target, whether it is in scope, the phase, the worker, the rationale and the expected impact before choosing deny, approve-for-phase or approve-once.</figcaption>
+        <figcaption><b>The approval gate, in opt-in SAFE mode.</b> The operator sees the exact command, the target, whether it is in scope, the phase, the worker, the rationale and the expected impact before choosing deny, approve-for-phase or approve-once.</figcaption>
       </figure>
 
       <p><strong>Evidence.</strong> Screenshots, HTTP exchanges, tool output and notes land in the evidence vault. Each record is written once under the session's directory with a SHA-256 over the stored bytes, a per-record <code>meta.json</code> and an append-only manifest. The drawer shows the hash, the target, the kind and the linked finding; the package button builds a ZIP with <code>manifest.json</code>, a README carrying the authorisation disclaimer, and <code>sha256sums.txt</code>.</p>
@@ -184,7 +199,7 @@ and stop before exploitation.</code></pre>
         <figcaption><b>The evidence vault.</b> Three captures of different kinds, each with its size, timestamp, SHA-256 and linked finding. A third party can verify the hand-off from the hashes and the manifest without trusting the report that cites them.</figcaption>
       </figure>
 
-      <p><strong>Report.</strong> Every non-reporting phase must be <code>done</code> or <code>skipped</code> with a reason before completion. Then <code>pentest_complete_engagement</code> generates the final set in the requested formats: Markdown, self-contained HTML, JSON, PDF and a Markdown slide outline. English and Russian templates are available independently of the UI language, and every report includes the scope and authorisation, the methodology, findings with mappings, an evidence register and an audit appendix. A report produced before closure is marked as a draft — useful, but not a deliverable.</p>
+      <p><strong>Report.</strong> Every non-reporting phase must be <code>done</code> or <code>skipped</code> with a reason before completion. Then <code>pentest_complete_engagement</code> generates the final set in the requested formats: Markdown, self-contained HTML, JSON, PDF, DOCX and a Markdown slide outline. English and Russian templates are available independently of the UI language, and every report includes the scope and authorisation, the methodology, findings with mappings, an evidence register and an audit appendix. A report produced before closure is marked as a draft — useful, but not a deliverable. <code>pentest_export_bundle</code> then writes the whole project — every report format, the vault, findings, state and audit — as one deterministic ZIP.</p>
 
       <h2 id="shapes">Three shapes, and the guardrails that matter</h2>
       <p>The plugin adapts to the engagement rather than the reverse. Three common shapes:</p>
@@ -196,11 +211,11 @@ and stop before exploitation.</code></pre>
           <tbody>
             <tr><td>Small web application</td><td>One host or URL, a handful of paths</td><td>Web assessment, browser flows, API discovery, findings, evidence</td><td>Any exploitation or credential attempt; report sign-off</td></tr>
             <tr><td>Internal Active Directory</td><td>CIDR ranges and named domains</td><td>Enumeration with <code>crackmapexec</code>, <code>impacket</code> and enumeration tooling; asset and identity graph</td><td>Credential, lateral and privesc categories — per-phase approval, not blanket</td></tr>
-            <tr><td>OSINT and attack-surface review</td><td>Domains only, no active packets</td><td><code>pentest_osint</code> across 19 connectors, fact nodes, an exposure memo</td><td>Which lookups run and with whose keys; what goes into the client-facing text</td></tr>
+            <tr><td>OSINT and attack-surface review</td><td>Domains only, no active packets</td><td><code>pentest_osint</code> across 36 connectors, fact nodes, an exposure memo</td><td>Which lookups run and with whose keys; leak approval and dark-web gates; what goes into the client-facing text</td></tr>
           </tbody>
         </table>
       </div>
-      <p>A warning for the internal shape: the catalogue includes credential and lateral-movement tooling because authorised internal testing uses it, and those are exactly the categories Safe mode gates. Approve for a phase only when the phase, accounts and ranges are all inside the written scope.</p>
+      <p>A warning for the internal shape: the catalogue includes credential and lateral-movement tooling because authorised internal testing uses it, and those are exactly the categories SAFE mode gates. Approve for a phase only when the phase, accounts and ranges are all inside the written scope.</p>
       <p>Finally, the guardrails — the behaviours to expect when something goes wrong, all of which are deliberate:</p>
       <ul>
         <li><strong>Out-of-scope targets are refused before approval.</strong> The scope check runs first, so an operator is never asked to approve a target outside the engagement. Refusals are audited as <code>scope_denied</code>.</li>
@@ -212,8 +227,8 @@ and stop before exploitation.</code></pre>
       </ul>
 
       <figure>
-        <img src="../assets/img/report-light.png" width="820" height="1000" alt="Report tab with MD, HTML, PDF, JSON and SLIDES formats and an empty generated-files list" loading="lazy">
-        <figcaption><b>The Report tab.</b> Five formats from one stored model; in this capture no report has been generated yet. Generation is an audited action, and a report produced before the completion checklist is marked as a draft.</figcaption>
+        <img src="../assets/img/report-light.png" width="820" height="1000" alt="Report tab from the 1.0 release with its format choices and an empty generated-files list" loading="lazy">
+        <figcaption><b>The Report tab.</b> Six formats from one stored model, DOCX included; this 1.0 capture predates the DOCX option and shows no generated files yet. Generation is an audited action, and a report produced before the completion checklist is marked as a draft.</figcaption>
       </figure>
 
       <p>Read the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/INSTALL.md" rel="noopener">install guide</a> before the first engagement and the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md" rel="noopener">safety model</a> before the first approval. For the control pattern this plugin implements, see the <a href="deepseek-harness-cybersecurity-use-cases.html">use-case article</a>; for the runtime underneath, start with <a href="what-is-deepseek-harness.html">what DeepSeek Harness is</a>.</p>
@@ -250,7 +265,7 @@ and stop before exploitation.</code></pre>
           <rect class="box" x="620" y="70" width="120" height="66" rx="8"/>
           <text class="lbl" x="634" y="94">Report</text>
           <text class="sub" x="634" y="112">draft → final</text>
-          <text class="sub" x="634" y="126">five formats</text>
+          <text class="sub" x="634" y="126">six formats</text>
 
           <line class="edge" x1="152" y1="103" x2="168" y2="103" marker-end="url(#d1)"/>
           <line class="edge" x1="302" y1="103" x2="318" y2="103" marker-end="url(#d1)"/>
@@ -277,10 +292,10 @@ and stop before exploitation.</code></pre>
       <div class="takeaways">
         <h2>Key takeaways</h2>
         <ul>
-          <li>dsh-redteam is an MIT-licensed DSH bundle: 38 agent tools and a native sidebar panel over one engagement store, with no npm dependencies.</li>
+          <li>dsh-redteam is an MIT-licensed DSH bundle: 41 agent tools and a native sidebar panel over one engagement store, with no npm dependencies.</li>
           <li>Install is three commands into the profile that serves your Web UI; verify with the health route and <code>--dump-config</code> before opening the panel.</li>
           <li>The operator accepts the RoE, switches the mode and resolves approvals; none of those actions exists in the agent's tool set.</li>
-          <li>In Safe mode, exploitation, privesc, lateral, exfiltration and credential categories block on approve-once, approve-for-phase or deny, with a five-minute default expiry.</li>
+          <li>DEFAULT is the install default; in optional SAFE mode, exploitation, privesc, lateral, exfiltration and credential categories block on approve-once, approve-for-phase or deny, with a five-minute default expiry.</li>
           <li>Out-of-scope targets are refused before approval, evidence is write-once and hashed, skipped phases need a reason, and reports stay drafts until completion.</li>
         </ul>
       </div>
@@ -293,7 +308,7 @@ and stop before exploitation.</code></pre>
           <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md" rel="noopener">User guide — tabs, drawers and workflows — dsh-redteam docs</a></li>
           <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md" rel="noopener">Safety model — modes, approvals, scope, audit and evidence — dsh-redteam docs</a></li>
           <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md" rel="noopener">Architecture — Host/Client split, data model and security invariants</a></li>
-          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md" rel="noopener">Agent tools reference — all 38 tools with parameters and gates</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md" rel="noopener">Agent tools reference — all 41 tools with parameters and gates</a></li>
           <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/approval.md" rel="noopener">DeepSeek Harness approval subsystem — the seam the panel builds on</a></li>
           <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md" rel="noopener">DeepSeek Harness architecture — profiles, bundles and composition</a></li>
           <li><a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">dsh-redteam wiki — task-oriented guides and recipes</a></li>
@@ -315,7 +330,7 @@ and stop before exploitation.</code></pre>
 
         <div class="cta-row">
           <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
-          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.0.0</a>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.1.0</a>
           <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
         </div>
       </div>
@@ -336,10 +351,10 @@ and stop before exploitation.</code></pre>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="footer-grid footer-grid--five">
       <div class="footer-brand">
-        <a class="brand" href="../" style="font-size:15px">
-          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+        <a class="brand" href="../index.html" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
             <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
             <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
@@ -350,14 +365,22 @@ and stop before exploitation.</code></pre>
       <div class="footer-col">
         <h4>Product</h4>
         <a href="../index.html#capabilities">Capabilities</a>
-        <a href="../resources.html">Resources</a>
-        <a href="index.html">Articles</a>
+        <a href="../index.html#workflow">Workflow</a>
+        <a href="../index.html#panel">Panel</a>
+        <a href="../index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
         <a href="../docs.html">Documentation</a>
+        <a href="../articles/">Articles</a>
+        <a href="../samples/">Samples</a>
+        <a href="../resources.html">Resource catalogue</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
       </div>
       <div class="footer-col">
         <h4>Project</h4>
         <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
       </div>
@@ -369,8 +392,9 @@ and stop before exploitation.</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+      <a class="to-top" href="#main">Back to top ↑</a>
     </div>
   </div>
 </footer>

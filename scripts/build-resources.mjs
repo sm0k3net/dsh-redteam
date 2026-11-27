@@ -349,6 +349,7 @@ function renderSite({ groups, retired, updatedAt, interval }) {
 
 const args = new Set(process.argv.slice(2))
 const checkOnly = args.has('--check')
+const ignoreSite = args.has('--ignore-site')
 const quiet = args.has('--quiet')
 
 const catalogue = loadCatalogue()
@@ -372,7 +373,9 @@ if (catalogue) {
       const stale = []
       const currentDoc = existsSync(DOC_OUT) ? readFileSync(DOC_OUT, 'utf8') : ''
       if (currentDoc !== markdown) stale.push(relative(root, DOC_OUT))
-      if (nextSite !== currentSite) stale.push(relative(root, SITE_OUT))
+      // `--ignore-site` keeps plugin CI independent of the website build; the
+      // Pages workflow owns the rendered catalogue page.
+      if (!ignoreSite && nextSite !== currentSite) stale.push(relative(root, SITE_OUT))
 
       if (checkOnly) {
         if (stale.length) {
@@ -382,7 +385,7 @@ if (catalogue) {
         }
       } else {
         writeFileSync(DOC_OUT, markdown)
-        writeFileSync(SITE_OUT, nextSite)
+        if (!ignoreSite) writeFileSync(SITE_OUT, nextSite)
         if (!quiet) {
           console.log(`build-resources: wrote ${relative(root, DOC_OUT)} and updated ${relative(root, SITE_OUT)} (${counts(groups).total} entries)`)
         }

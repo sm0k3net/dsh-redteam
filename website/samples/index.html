@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Sample deliverables — dsh-redteam</title>
+<meta name="description" content="Real dsh-redteam output from an authorized local lab engagement: Markdown, HTML, PDF, DOCX and JSON reports, a Russian rendition, and a complete deterministic export bundle.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/samples/">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Sample deliverables — dsh-redteam">
+<meta property="og:description" content="Open a real engagement report rendered five ways and download the complete export bundle from a synthetic local lab.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/samples/">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:alt" content="dsh-redteam sample deliverables — real lab reports in five rendered formats and the export bundle.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample deliverables — dsh-redteam">
+<meta name="twitter:description" content="Real lab output: Markdown, HTML, PDF, DOCX, JSON, a Russian report and the complete export bundle.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<style>
+  /* Samples page only — the rest of the site keeps its own stylesheets. */
+  .samples-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: end;
+  }
+  .samples-hero-grid > * { min-width: 0; }
+  .fact-panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-1);
+  }
+  .fact-panel h2 {
+    margin: 0 0 14px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+  .fact-list { display: grid; gap: 10px; margin: 0; }
+  .fact-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .fact-list div:first-child { padding-top: 0; border-top: 0; }
+  .fact-list dt { color: var(--muted); }
+  .fact-list dd {
+    margin: 0;
+    color: var(--text);
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+  }
+  .sample-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .sample-grid > * { min-width: 0; }
+  .sample-card { display: flex; flex-direction: column; }
+  .sample-card .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .sample-card .card-top .tag { margin: 0; }
+  .sample-card h3 { margin-bottom: 6px; }
+  .sample-card p { margin: 0; }
+  .sample-card .fmt {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fmt span {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    padding: 3px 7px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--surface-2);
+  }
+  .dl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+  .dl-row .btn { font-size: 12px; padding: 8px 9px; letter-spacing: 0; }
+  .card-note {
+    margin: 12px 0 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--faint);
+  }
+  .card-note code { font-size: 11.5px; }
+  .preview-shell {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: var(--shadow-2);
+  }
+  .preview-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+  .preview-bar .lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .preview-bar .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 16%, transparent);
+  }
+  .preview-bar a { font-size: 13px; font-weight: 600; }
+  .preview-frame {
+    display: block;
+    width: 100%;
+    height: 760px;
+    border: 0;
+    background: #eceef2;
+  }
+  .preview-caption {
+    margin: 12px 0 0;
+    color: var(--faint);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .preview-fallback { display: none; margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+  .preview-fallback a { font-weight: 600; }
+  .table-scroll {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .bundle-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 520px;
+  }
+  .bundle-table th,
+  .bundle-table td {
+    padding: 11px 15px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  .bundle-table thead th {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  .bundle-table tbody tr:last-child td { border-bottom: 0; }
+  .bundle-table td:first-child { font-family: var(--mono); color: var(--text); white-space: nowrap; }
+  .bundle-table td:nth-child(2) { color: var(--muted); white-space: nowrap; }
+  .bundle-table td:last-child { color: var(--muted); }
+  .bundle-total {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .bundle-total strong { color: var(--text-soft); font-weight: 600; }
+  .sha-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 13px;
+  }
+  .sha-table th,
+  .sha-table td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  .sha-table thead th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  .sha-table th:nth-child(1) { width: 37%; }
+  .sha-table th:nth-child(2) { width: 13%; }
+  .sha-table th:nth-child(3) { width: 50%; }
+  .sha-table tbody tr:last-child td { border-bottom: 0; }
+  .sha-table td:nth-child(2) {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .sha-table td code {
+    display: block;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-soft);
+    word-break: break-all;
+  }
+  .sha-file {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .sha-file:hover { text-decoration: underline; }
+  .sha-dir {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--faint);
+    overflow-wrap: anywhere;
+  }
+  .verify-snippet {
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-soft);
+    overflow-x: auto;
+    white-space: pre;
+  }
+  @media (max-width: 960px) {
+    .sample-grid { grid-template-columns: 1fr; }
+    .samples-hero-grid { grid-template-columns: 1fr; align-items: start; }
+    .fact-panel { max-width: 520px; }
+  }
+  @media (max-width: 640px) {
+    .bundle-table { display: block; min-width: 0; table-layout: auto; }
+    .bundle-table thead { display: none; }
+    .bundle-table tbody { display: block; }
+    .bundle-table tbody tr { display: block; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .bundle-table tbody tr:last-child { border-bottom: 0; }
+    .bundle-table td { display: block; width: auto; padding: 2px 0; border: 0; white-space: normal; }
+    .bundle-table td::before {
+      display: block;
+      margin-bottom: 1px;
+      content: attr(data-label);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .bundle-table td:first-child { font-size: 13.5px; }
+  }
+  @media (max-width: 560px) {
+    .sha-table, .sha-table tbody, .sha-table tr, .sha-table td { display: block; width: auto; }
+    .sha-table thead { display: none; }
+    .sha-table tr { padding: 11px 13px; border-bottom: 1px solid var(--line); }
+    .sha-table tr:last-child { border-bottom: 0; }
+    .sha-table td { padding: 1px 0; border: 0; }
+    .sha-table td:nth-child(2) { font-size: 10.5px; }
+    .sha-table td:nth-child(2)::before { content: "bytes "; color: var(--faint); }
+    .sha-table td:nth-child(3)::before { content: "sha-256 "; color: var(--faint); }
+    .sha-table td:nth-child(3) code { margin-top: 3px; font-size: 10.5px; }
+  }
+  @media (max-width: 620px) {
+    .preview-frame { height: 520px; }
+    .sha-table { font-size: 12px; }
+    .sha-table th, .sha-table td { padding: 9px 8px; }
+    .sha-table th:nth-child(1) { width: 42%; }
+    .sha-table th:nth-child(2) { width: 18%; }
+    .sha-table th:nth-child(3) { width: 40%; }
+    .sha-table td code { font-size: 10px; }
+    .sha-table td:nth-child(2) { font-size: 10.5px; }
+  }
+  @media (max-width: 400px) {
+    .dl-row .btn { flex: 1 1 calc(50% - 8px); justify-content: center; }
+    .dl-row .btn:last-child:nth-child(odd) { flex-basis: 100%; }
+  }
+  /* ---- phones ---- */
+  @media (max-width: 1080px) {
+    .dl-row .btn { min-height: 44px; font-size: 12.5px; padding: 10px 12px; }
+    .sha-file { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; }
+    .preview-bar a { display: inline-flex; align-items: center; min-height: 40px; font-size: 13.5px; }
+    .fact-list div { gap: 12px; }
+  }
+  @media (max-width: 760px) {
+    .preview-frame { height: 640px; }
+    .card-note { font-size: 13.5px; }
+    .bundle-table { font-size: 14px; }
+    .bundle-total { font-size: 12.5px; }
+    .sha-table { font-size: 13.5px; }
+    .sha-table td code { font-size: 12px; }
+    .sha-table td:nth-child(2) { font-size: 12px; }
+    .preview-caption { font-size: 13px; }
+    .fact-list div { font-size: 14.5px; }
+    .fact-list dd { font-size: 13px; }
+    .samples-hero-grid { gap: 24px; }
+  }
+  @media (max-width: 640px) {
+    .preview-frame { height: 540px; }
+    .preview-bar { padding: 10px 12px; }
+  }
+  @media (max-width: 560px) {
+    .preview-frame { height: 480px; }
+    .sha-table td code { font-size: 11px; }
+    .sha-table td:nth-child(2) { font-size: 10.5px; }
+  }
+  @media (max-width: 480px) {
+    /* A phone-height frame plus a plain link, so the report is reachable either way. */
+    .preview-frame { height: 420px; height: clamp(320px, 60svh, 460px); }
+    .preview-fallback { display: block; font-size: 16px; }
+    .dl-row .btn { flex: 1 1 calc(50% - 8px); justify-content: center; }
+    .dl-row .btn:last-child:nth-child(odd) { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../articles/index.html">Articles</a>
+      <a href="../samples/" aria-current="page">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path class="icon-moon" d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <g class="icon-sun" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.1"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>
+          </g>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="header-cta-label">Download v1.1.0</span>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
+</header>
+
+<main id="main">
+  <section class="doc-hero">
+    <div class="wrap samples-hero-grid">
+      <div>
+        <p class="eyebrow">Sample deliverables</p>
+        <h1>Real output,<br>not a mockup.</h1>
+        <p class="lede">These are the reports and the export bundle that <strong>dsh-redteam v1.1.0</strong> produced during an authorized engagement against a synthetic local training range. Download them, open them, run the checksums — they are the files the plugin wrote, not a designer's impression of them.</p>
+        <p class="link-row">
+          <a href="#report-set">Report set</a>
+          <a href="#bundle">Export bundle</a>
+          <a href="#preview">Live preview</a>
+          <a href="#integrity">SHA-256</a>
+        </p>
+      </div>
+      <aside class="fact-panel" aria-label="Engagement facts">
+        <h2>Engagement at a glance</h2>
+        <dl class="fact-list">
+          <div><dt>Engagement ID</dt><dd>RT-20261127-F11C</dd></div>
+          <div><dt>Client</dt><dd>Local training range</dd></div>
+          <div><dt>Mode</dt><dd>DEFAULT (Standard)</dd></div>
+          <div><dt>Dates</dt><dd>2026-11-27</dd></div>
+          <div><dt>Target</dt><dd>192.168.100.101:8081</dd></div>
+          <div><dt>Findings</dt><dd>3 &middot; 1 critical, 1 high, 1 medium</dd></div>
+          <div><dt>Plugin</dt><dd>v1.1.0</dd></div>
+          <div><dt>Artefacts</dt><dd>11 files &middot; 1.72 MiB</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Provenance</p>
+        <h2>A complete engagement, rendered from the store.</h2>
+        <p class="lede">The plugin does not write reports from model memory. Every section below was rendered from the recorded engagement state: scope and RoE, the PTES phase timeline, findings with CVSS vectors and WSTG references, and the hashed evidence register. The export bundle adds the audit trail, the recorded tool runs and the exact commands.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 3.5h9.5L19 8v12.5H5V3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3.5V8h5M8 12h8M8 15.5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Rendered, not retold</h3>
+          <p>The Markdown, HTML, PDF, DOCX and JSON are five renderings of the same deterministic report model. The HTML is fully self-contained; the DOCX and PDF are the original plugin exports.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6.4v5.2c0 4.3-3.3 7.8-8 9.4-4.7-1.6-8-5.1-8-9.4V6.4L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.6 12 2.3 2.3 4.5-4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Synthetic lab only</h3>
+          <p>The target was a private address on an isolated lab network: an intentionally vulnerable entry container with a fake flag layout. No production system, real organization or third-party identity appears in these files.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="7" r="1.6" fill="currentColor"/><circle cx="15" cy="12" r="1.6" fill="currentColor"/><circle cx="10" cy="17" r="1.6" fill="currentColor"/></svg>
+          </div>
+          <h3>Re-runnable evidence</h3>
+          <p>The bundle carries the evidence vault, the exact commands and tool runs, the findings table, the state with its audit trail, a per-file manifest and a <code>sha256sums.txt</code> you can verify offline.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band" id="report-set">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Download</p>
+        <h2>Three families of artefact.</h2>
+        <p class="lede">One English report rendered five ways, one Russian rendition of the same report, and the complete export bundle. File names are normalized for stable links; the bytes inside each report are untouched. Template fields such as <code>[COMPANY NAME]</code> and <code>[PREPARED BY]</code> are the plugin’s unfilled placeholders — the lab had no client identity to fill them with, and they were not edited afterwards.</p>
+      </div>
+
+      <div class="sample-grid">
+        <article class="card sample-card">
+          <div class="card-top">
+            <span class="tag tag--bundled">English</span>
+            <ul class="meta-row" style="margin:0"><li>RT-20261127-F11C</li></ul>
+          </div>
+          <h3>Engagement report set</h3>
+          <p>The full client-facing report in the five renderings this sample bundles: a readable Markdown source, a self-contained HTML document, a print-ready PDF, an editable DOCX and the machine-readable JSON model.</p>
+          <div class="fmt">
+            <span>MD</span><span>HTML</span><span>PDF</span><span>DOCX</span><span>JSON</span>
+          </div>
+          <p class="card-note">3 findings &middot; CVSS v3.1 &middot; OWASP Top 10 2021 &middot; WSTG &middot; 10 evidence records.</p>
+          <div class="dl-row">
+            <a class="btn btn--primary btn--sm" href="reports/rt-20261127-f11c/report.pdf" download>PDF </a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.html" download>HTML</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.docx" download>DOCX</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.md" download>MD</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.json" download>JSON</a>
+          </div>
+        </article>
+
+        <article class="card sample-card">
+          <div class="card-top">
+            <span class="tag tag--connector">Русский</span>
+            <ul class="meta-row" style="margin:0"><li>ru</li></ul>
+          </div>
+          <h3>Russian report</h3>
+          <p>The same engagement state rendered by the plugin in its Russian locale: headings, section titles, severity labels and the PDF layout come from the built-in <code>ru</code> dictionary. Finding titles and remediation stay as recorded in the engagement, which is exactly what the plugin does.</p>
+          <div class="fmt">
+            <span>MD</span><span>HTML</span><span>PDF</span><span>DOCX</span><span>JSON</span>
+          </div>
+          <p class="card-note">Rendered 2026-11-27 from the stored F11C engagement for this sample set.</p>
+          <div class="dl-row">
+            <a class="btn btn--primary btn--sm" href="reports/rt-20261127-f11c/report-ru.pdf" download>PDF </a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.html" download>HTML</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.docx" download>DOCX</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.md" download>MD</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.json" download>JSON</a>
+          </div>
+        </article>
+
+        <article class="card sample-card" id="bundle">
+          <div class="card-top">
+            <span class="tag tag--knowledge">ZIP</span>
+            <ul class="meta-row" style="margin:0"><li>479.6 KB</li></ul>
+          </div>
+          <h3>Export bundle</h3>
+          <p>The deterministic archive: the five reports, the 10 evidence files, findings in CSV and JSON, the engagement state and audit trail, recorded tool runs and commands, the process record, a per-file manifest and checksums.</p>
+          <div class="fmt">
+            <span>24 files</span><span>745,629 B raw</span><span>sha256sums.txt</span>
+          </div>
+          <p class="card-note">Same engagement and same stored state as the report set. Its audit trail records the build machine’s own local paths — no client data.</p>
+          <div class="dl-row">
+            <a class="btn btn--primary btn--sm" href="bundle/rt-20261127-f11c.zip" download>Download ZIP</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preview">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Live preview</p>
+        <h2>The actual HTML report.</h2>
+        <p class="lede">This is <code>report.html</code> served straight from the sample directory inside a sandboxed, lazy-loaded frame. Scroll it, resize the page, then open the standalone file or the PDF for the print layout.</p>
+      </div>
+      <div class="preview-shell">
+        <div class="preview-bar">
+          <span class="lbl"><span class="dot" aria-hidden="true"></span>Sandboxed preview &middot; report.html</span>
+          <a href="reports/rt-20261127-f11c/report.html" target="_blank" rel="noopener">Open standalone &rarr;</a>
+        </div>
+        <iframe class="preview-frame" src="reports/rt-20261127-f11c/report.html" title="Rendered HTML engagement report RT-20261127-F11C" loading="lazy" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <p class="preview-fallback">On a small screen the frame is short &mdash; <a href="reports/rt-20261127-f11c/report.html" target="_blank" rel="noopener">open the full report in a new tab</a>.</p>
+      <p class="preview-caption">The frame is sandboxed without scripts, so the report's own theme toggle and print buttons are inert here. The standalone HTML keeps them, and the PDF is the layout the plugin produced for print.</p>
+    </div>
+  </section>
+
+  <section class="section section--band" id="inside">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Inside the bundle</p>
+        <h2>Nothing hidden, nothing generated on download.</h2>
+        <p class="lede">The archive is built once from the engagement store. This is the real listing of <code>rt-20261127-f11c.zip</code>: 24 entries, 745,629 bytes uncompressed.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="bundle-table">
+          <thead>
+            <tr><th scope="col">Path</th><th scope="col">Files</th><th scope="col">What it contains</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Path">reports/</td><td data-label="Files">5</td><td data-label="Contents">Markdown, self-contained HTML, PDF, DOCX and JSON renderings of the engagement report.</td></tr>
+            <tr><td data-label="Path">evidence/</td><td data-label="Files">10</td><td data-label="Contents">Nine tool-output captures (curl, nuclei) and one web-assessment JSON from the evidence vault. This run recorded no screenshots.</td></tr>
+            <tr><td data-label="Path">findings/</td><td data-label="Files">2</td><td data-label="Contents"><code>findings.csv</code> and <code>findings.json</code> — three findings with severity, CVSS v3.1 vector, CWE, WSTG and remediation.</td></tr>
+            <tr><td data-label="Path">state/</td><td data-label="Files">3</td><td data-label="Contents"><code>engagement.json</code> (state and embedded audit trail), <code>tool-runs.json</code> (stdout, stderr, exit codes), <code>commands.txt</code> (exact commands).</td></tr>
+            <tr><td data-label="Path">process/</td><td data-label="Files">1</td><td data-label="Contents"><code>engagement-process.md</code> — the internal phase-by-phase record, intentionally kept out of the client report.</td></tr>
+            <tr><td data-label="Path">manifest.json</td><td data-label="Files">1</td><td data-label="Contents">Generator and engagement metadata, file counts, byte totals and a SHA-256 per file.</td></tr>
+            <tr><td data-label="Path">sha256sums.txt</td><td data-label="Files">1</td><td data-label="Contents"><code>sha256sum -c</code> compatible checksums for every bundled file.</td></tr>
+            <tr><td data-label="Path">README.txt</td><td data-label="Files">1</td><td data-label="Contents">Bundle key, retention note and the verification command.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bundle-total">
+        <span><strong>24</strong> entries</span>
+        <span><strong>745,629</strong> bytes uncompressed</span>
+        <span><strong>479.6 KB</strong> ZIP</span>
+        <span><strong>5</strong> formats</span>
+        <span><strong>3</strong> findings</span>
+        <span><strong>10</strong> evidence files</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="integrity">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Integrity</p>
+        <h2>Check every byte before you trust it.</h2>
+        <p class="lede">SHA-256 below is computed over the exact files served from this directory. Download, hash, compare. If a hash differs, the file is not the one published here.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="sha-table">
+          <thead>
+            <tr><th scope="col">File</th><th scope="col">Bytes</th><th scope="col">SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report.md" download>report.md</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>19,039</td>
+              <td><code>22f338ce600dae5aecd02fbc6f6c1de36932183747c4923d4a5a9a3607ce5361</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report.html" download>report.html</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>106,091</td>
+              <td><code>22917bacba1b1afb0fe463abbf14f5904ab3cbd5a2f17824ee042d3aecf0cf38</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report.pdf" download>report.pdf</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>436,269</td>
+              <td><code>fbaf2f949b3c4dbc2e4e50c50c95509930701e2e73f192d7623c14788037f94a</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report.docx" download>report.docx</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>19,063</td>
+              <td><code>ec45cdc5a6029c941a318ad46b5aefdb8ac9eebe457381546da285aa96da4ee0</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report.json" download>report.json</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>57,500</td>
+              <td><code>75a136bd8e31b6ae50b4ddf2de08724827289a7c33299266a04143716c23350a</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report-ru.md" download>report-ru.md</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>25,935</td>
+              <td><code>850ca69086fb0b7562abdee1fbefe84dc047f9f0b4a04b15fe64f7642335a390</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report-ru.html" download>report-ru.html</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>122,763</td>
+              <td><code>e1f1cd589a0079a263c0a038c3ba4f6632e7f690aa7deca866f52dcb0350b037</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report-ru.pdf" download>report-ru.pdf</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>438,486</td>
+              <td><code>e612c899e4fb15438cfc6b40f9681a2e39fa421a809c96cd33a557d85429f9df</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report-ru.docx" download>report-ru.docx</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>21,861</td>
+              <td><code>94117e72bca64ef3e45e89c4d9cb3d5641683aae92a6d75cf3ceab8ba5d549fb</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="reports/rt-20261127-f11c/report-ru.json" download>report-ru.json</a><span class="sha-dir">reports/rt-20261127-f11c/</span></td>
+              <td>62,894</td>
+              <td><code>693fd9f162a4c24a9fb831d65ea6323a8b7556be0d0ea9587ab85cad4c0a45d9</code></td>
+            </tr>
+            <tr>
+              <td><a class="sha-file" href="bundle/rt-20261127-f11c.zip" download>rt-20261127-f11c.zip</a><span class="sha-dir">bundle/</span></td>
+              <td>491,081</td>
+              <td><code>836ce7d747ad657b19e138599d8394a7de55e23c7dbd0d6932d306b9bbdc6d6b</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="verify-snippet" aria-label="Shell verification example"><code># in the directory you downloaded into
+sha256sum report.pdf
+# expected: fbaf2f949b3c4dbc2e4e50c50c95509930701e2e73f192d7623c14788037f94a  report.pdf
+
+# or verify the whole published set against the manifest
+sha256sum -c MANIFEST.sha256</code></pre>
+      <p class="card-note">A ready-to-use <a href="MANIFEST.md">MANIFEST.md</a>, machine-readable <a href="manifest.json">manifest.json</a> and the <a href="MANIFEST.sha256">MANIFEST.sha256</a> checksum list cover every artefact with its size and hash. The bundle carries its own <code>sha256sums.txt</code>, so its internal files can be verified without this page.</p>
+    </div>
+  </section>
+
+  <section class="section section--band" id="safety">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Not a permission slip</p>
+        <h2>The rules still apply to your engagement.</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="callout warn">
+          <p><strong>Samples are history.</strong> A published report is evidence that a lab engagement ran, not authorization for anything else. Your own work still needs written authorization, an accepted scope and Rules of Engagement, and a security mode appropriate to the task.</p>
+        </div>
+        <div class="callout ok">
+          <p><strong>The controls are in the code, not the report.</strong> Safe and DEFAULT modes, scope and exclusion checks, the approval queue and the evidence rules apply before a tool runs. They are enforced by the plugin during the engagement — a downloaded PDF does not carry them.</p>
+        </div>
+      </div>
+      <p class="card-note" style="margin-top:18px">Read the <a href="../docs.html#safety">safety model in the documentation</a>, the wiki page on <a href="https://github.com/sm0k3net/dsh-redteam/wiki/Scope-and-Safety" rel="noopener">scope and safety</a>, or the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">security policy</a> before running an engagement. The lab in these samples was isolated and intentionally vulnerable; yours probably is not.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="callout">
+        <p><strong>Reproduce or replace these samples.</strong> The generation and sanitization procedure is documented in <a href="README.md">website/samples/README.md</a>. The sample set is intentionally small and static; regenerate it from a fresh lab engagement rather than editing the published files.</p>
+      </div>
+      <p class="link-row" style="margin-top:22px">
+        <a href="../index.html">Home</a>
+        <a href="../docs.html">Documentation</a>
+        <a href="../articles/index.html">Articles</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid footer-grid--five">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#workflow">Workflow</a>
+        <a href="../index.html#panel">Panel</a>
+        <a href="../index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="../docs.html">Documentation</a>
+        <a href="../articles/index.html">Articles</a>
+        <a href="../samples/">Samples</a>
+        <a href="../resources.html">Resource catalogue</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+      <a class="to-top" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -42,7 +42,7 @@ jobs:
           fi
 
       - name: Verify the resource catalogue is in sync
-        run: node scripts/build-resources.mjs --check
+        run: node scripts/build-resources.mjs --check --ignore-site
 
       - name: Syntax-check Host entry
         run: node --check index.js

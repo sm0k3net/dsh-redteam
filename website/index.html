@@ -2,7 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 <title>dsh-redteam — Red Team workbench for DeepSeek Harness</title>
 <meta name="description" content="PTES engagements, a live attack graph, a Kali toolbox, browser and API testing, an immutable evidence vault and audits — inside DeepSeek Harness. Open source, MIT, no runtime dependencies.">
 <meta name="author" content="Uladzislau Murashka">
@@ -11,16 +12,19 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="dsh-redteam — Red Team workbench for DeepSeek Harness">
 <meta property="og:description" content="PTES engagements, a live attack graph, a Kali toolbox, browser and API testing, immutable evidence and audits — inside DeepSeek Harness.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dsh-redteam — a Red Team workbench for DeepSeek Harness: 41 agent tools, a live attack graph and an evidence vault.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="dsh-redteam — Red Team workbench for DeepSeek Harness">
 <meta name="twitter:description" content="PTES engagements, a live attack graph, a Kali toolbox, browser and API testing, immutable evidence and audits — inside DeepSeek Harness.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="dsh-redteam — a Red Team workbench for DeepSeek Harness.">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -28,10 +32,12 @@
   (() => {
     try {
       const saved = localStorage.getItem('dsh-redteam-theme');
-      document.documentElement.classList.add('js');
-      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       document.documentElement.dataset.theme = theme;
     } catch { /* default dark */ }
+    document.documentElement.classList.add('js');
   })();
 </script>
 <script type="application/ld+json">
@@ -41,7 +47,7 @@
   "name": "dsh-redteam",
   "applicationCategory": "SecurityApplication",
   "operatingSystem": "Linux, macOS",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.1.0",
   "license": "https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE",
   "description": "Red Team workbench for DeepSeek Harness: PTES engagement engine, live attack graph, Kali toolbox, browser and API testing, evidence vault and reporting.",
   "url": "https://sm0k3net.github.io/dsh-redteam/",
@@ -59,7 +65,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="header-inner">
     <a class="brand" href="./" aria-label="dsh-redteam home">
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
@@ -69,20 +75,27 @@
       <span>dsh-redteam</span>
     </a>
 
-    <nav class="nav" data-nav aria-label="Primary">
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
       <a href="#capabilities">Capabilities</a>
       <a href="#workflow">Workflow</a>
       <a href="#panel">Panel</a>
       <a href="#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
       <a href="resources.html">Resources</a>
       <a href="docs.html">Docs</a>
-      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      <a href="articles/index.html">Articles</a>
+      <a href="samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
     </nav>
 
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path class="icon-moon" d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <g class="icon-sun" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.1"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>
+          </g>
         </svg>
       </button>
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
@@ -90,11 +103,11 @@
           <path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/>
         </svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.0.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.0.0</span>
+        <span class="header-cta-label">Download v1.1.0</span>
       </a>
-      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
         </svg>
@@ -112,14 +125,14 @@
         <p class="eyebrow">DeepSeek Harness plugin</p>
         <h1>Red team <em>engagements</em>,<br>not chat logs.</h1>
         <p class="lede">
-          A PTES workbench that lives in the sidebar: an agent with 38 tools, a live
+          A PTES workbench that lives in the sidebar: an agent with 41 tools, a live
           goal-to-finding graph, a hardened Kali toolbox, real browser and API testing,
           and an evidence chain an auditor will accept.
         </p>
 
         <div class="hero-actions">
           <a class="btn btn--primary" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">
-            Download v1.0.0
+            Download v1.1.0
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="btn btn--ghost" href="docs.html">Read the docs</a>
@@ -146,26 +159,28 @@
         <ul class="meta-row" aria-label="Project facts">
           <li><strong>MIT</strong> licence</li>
           <li>DSH <strong>0.2.2-rc.3</strong></li>
-          <li><strong>38</strong> agent tools</li>
-          <li><strong>362</strong> tests</li>
+          <li><strong>41</strong> agent tools</li>
+          <li><strong>469</strong> tests</li>
+          <li><strong>6</strong> report formats</li>
           <li>no runtime deps</li>
         </ul>
       </div>
 
       <div class="hero-shot">
-        <figure class="shot" style="margin:0">
+        <figure class="shot">
           <div class="shot-bar">
             <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="shot-url">DeepSeek Harness · right sidebar · Red Team</span>
           </div>
           <img src="assets/img/flow-dark.png" data-src-light="assets/img/flow-light.png" data-src-dark="assets/img/flow-dark.png"
-               width="820" height="1000" fetchpriority="high" alt="Red Team panel: PTES phase rail on the left, live Goal–Intent–Fact–Finding–Asset graph in the centre, with the engagement header and security mode badge.">
+               width="820" height="1000" loading="eager" fetchpriority="high" decoding="async"
+               alt="Red Team panel: PTES phase rail on the left, live Goal–Intent–Fact–Finding–Asset graph in the centre, with the engagement header and security mode badge.">
         </figure>
 
         <div class="float-card hero-float" aria-hidden="true">
           <div class="fc-title">
             <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3 20h18L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v5M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            Safe mode · approval required
+            SAFE mode · opt-in gate
           </div>
           <code>msfconsole -q -x "use exploit/..."</code>
           <div class="fc-actions"><span>Approve once</span><span>Deny</span></div>
@@ -179,9 +194,9 @@
     <div class="wrap" style="padding-inline:0">
       <div class="trust-inner">
         <div class="trust-item reveal"><div class="n" data-count="9">9</div><div class="l">PTES phases, gated in order</div></div>
-        <div class="trust-item reveal"><div class="n" data-count="31">31</div><div class="l">curated tools in the Kali toolbox</div></div>
-        <div class="trust-item reveal"><div class="n" data-count="19">19</div><div class="l">OSINT connectors, keys never leak</div></div>
-        <div class="trust-item reveal"><div class="n" data-count="5">5</div><div class="l">report formats, English and Russian</div></div>
+        <div class="trust-item reveal"><div class="n" data-count="47">47</div><div class="l">curated tools in the Kali toolbox</div></div>
+        <div class="trust-item reveal"><div class="n" data-count="36">36</div><div class="l">OSINT connectors, keys never leak</div></div>
+        <div class="trust-item reveal"><div class="n" data-count="6">6</div><div class="l">report formats, English and Russian</div></div>
       </div>
     </div>
   </section>
@@ -239,7 +254,7 @@
         <article class="card reveal">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M6 8.4v3.2a2 2 0 0 0 2 2h1.6M18 8.4v3.2a2 2 0 0 1-2 2h-1.6M12 13.2v2.4" stroke="currentColor" stroke-width="1.4"/></svg></span>
           <h3>Live attack graph</h3>
-          <p>Goal → Intent → Fact → Finding → Asset with labelled edges, phase filters and an inspector that shows the raw tool run behind any node.</p>
+          <p>Goal → Intent → Fact → Finding → Asset with labelled edges, phase filters, a target-topology view in Assets, and an inspector that shows the raw tool run behind any node.</p>
         </article>
 
         <article class="card reveal">
@@ -257,7 +272,7 @@
         <article class="card reveal">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z" stroke="currentColor" stroke-width="1.4"/></svg></span>
           <h3>API discovery and controlled fuzzing</h3>
-          <p>OpenAPI, GraphQL and JS-bundle mining, a scoped request console, and nine payload families with rate limits and anomaly detection against a baseline.</p>
+          <p>OpenAPI, GraphQL and JS-bundle mining, a scoped request console, nine payload families with rate limits and anomaly detection, plus scoped Nuclei template scans.</p>
         </article>
 
         <article class="card reveal">
@@ -269,7 +284,25 @@
         <article class="card reveal">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8h4.5M9 13h6M9 16.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
           <h3>Reports from the store</h3>
-          <p>Markdown, self-contained HTML, JSON, PDF with embedded fonts and a slide outline — English and Russian, with the audit appendix and evidence register.</p>
+          <p>Markdown, DOCX, self-contained HTML, JSON, PDF with embedded fonts and a slide outline — six formats, English and Russian, with screenshots in HTML/DOCX, the evidence register and an audit appendix.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4.5h7.5a2 2 0 0 1 2 2v13a2.4 2.4 0 0 0-2.4-2H4V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 4.5h-6.5v15a2.4 2.4 0 0 1 2.4-2H20V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8.5h4M7 12h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+          <h3>Offensive-skills library</h3>
+          <p>20 auditable playbooks with phase, objective, steps, tools, evidence requirements and validated ATT&amp;CK/WSTG references, reachable through <code>pentest_skills</code>.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a5 5 0 0 1 5 5c0 2.2-1.2 3.3-2.4 4.4-.8.8-1.1 1.5-1.1 2.6h-3c0-1.1-.3-1.8-1.1-2.6C8.2 11.3 7 10.2 7 8a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 18.5h5M10.5 21h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <h3>AI scope draft</h3>
+          <p>Turn one operator description into validated targets, CIDRs and domains with credential redaction and metadata-endpoint refusal — a draft for review, never an auto-apply.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h14v15H5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 8h8M8 11.5h8M8 15h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M14.5 17.5h4.5v3h-4.5z" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          <h3>One-archive hand-off</h3>
+          <p><code>pentest_export_bundle</code> writes a deterministic ZIP: every report format, the evidence vault, findings CSV/JSON, state, audit trail, tool runs and SHA-256 sums.</p>
         </article>
       </div>
     </div>
@@ -281,47 +314,192 @@
       <div class="section-head reveal">
         <p class="eyebrow">Workflow</p>
         <h2 class="h2">Authorize, execute, prove.</h2>
+        <p class="lede">
+          Seven checkpoints between an instruction and a report. Each one is enforced in the Host,
+          not requested in a prompt — step through it, or let the run play.
+        </p>
       </div>
 
-      <p class="flow-caption">From authorization to hashed evidence</p>
-      <div class="flow reveal" role="list" aria-label="Engagement flow from scope to evidence">
-        <div class="flow-node" role="listitem"><span class="flow-t">Scope</span><span class="flow-s">targets, exclusions</span></div>
-        <div class="flow-edge" aria-hidden="true"><i></i></div>
-        <div class="flow-node" role="listitem"><span class="flow-t">RoE</span><span class="flow-s">operator only</span></div>
-        <div class="flow-edge" aria-hidden="true"><i></i></div>
-        <div class="flow-node" role="listitem"><span class="flow-t">Phase</span><span class="flow-s">one step at a time</span></div>
-        <div class="flow-edge" aria-hidden="true"><i></i></div>
-        <div class="flow-node" role="listitem"><span class="flow-t">Tool run</span><span class="flow-s">real exit code</span></div>
-        <div class="flow-edge" aria-hidden="true"><i></i></div>
-        <div class="flow-node" role="listitem"><span class="flow-t">Fact</span><span class="flow-s">evidence linked</span></div>
-        <div class="flow-edge" aria-hidden="true"><i></i></div>
-        <div class="flow-node" role="listitem"><span class="flow-t">Finding</span><span class="flow-s">proof chain</span></div>
-        <div class="flow-edge" aria-hidden="true"><i></i></div>
-        <div class="flow-node" role="listitem"><span class="flow-t">Evidence</span><span class="flow-s">sha-256</span></div>
-      </div>
+      <div class="flow-stage reveal" data-flow>
+        <div class="flow-top">
+          <p class="flow-caption"><span class="flow-live" aria-hidden="true"></span>Engagement run · seven gates</p>
+          <div class="flow-controls" data-flow-controls>
+            <button class="flow-btn" type="button" data-flow-prev aria-label="Previous step">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 6l-6 6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="flow-count" data-flow-count>01 / 07 · Scope</span>
+            <button class="flow-btn" type="button" data-flow-next aria-label="Next step">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="flow-btn flow-btn--text" type="button" data-flow-play aria-label="Pause walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-play-icon hidden>
+                <path d="M8 5.5v13l10-6.5-10-6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-pause-icon>
+                <path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="flow-btn-label" data-flow-play-label>Pause</span>
+            </button>
+          </div>
+        </div>
 
-      <div class="steps">
-        <div class="step reveal">
-          <div class="step-n">01</div>
-          <div class="step-body">
-            <h3>You define the scope and accept the Rules of Engagement</h3>
-            <p>Targets, CIDRs, domains and exclusions — with exclusions always winning. The agent can propose a scope but cannot accept it, cannot switch the security mode and cannot resolve its own approvals. <code>pentest_scope</code></p>
+        <p class="sr-only" id="flow-help">Seven steps. Use the previous and next buttons, click a step, or use the arrow keys to explore it.</p>
+
+        <div class="pipe-wrap">
+          <div class="pipe-rail" aria-hidden="true" data-flow-rail>
+            <span class="pipe-fill" data-flow-fill></span>
+            <span class="pipe-dot" data-flow-dot></span>
+          </div>
+
+          <div class="pipe" role="tablist" aria-label="Engagement pipeline" aria-orientation="horizontal" aria-describedby="flow-help" data-flow-tabs>
+            <button class="pipe-step" id="flow-step-1" role="tab" type="button" aria-controls="flow-detail" aria-selected="true" tabindex="0">
+              <span class="pipe-num">01</span>
+              <span class="pipe-title">Scope</span>
+              <span class="pipe-sub">targets · exclusions</span>
+            </button>
+            <button class="pipe-step" id="flow-step-2" role="tab" type="button" aria-controls="flow-detail" aria-selected="false" tabindex="-1">
+              <span class="pipe-num">02</span>
+              <span class="pipe-title">Rules of Engagement</span>
+              <span class="pipe-sub">operator only</span>
+            </button>
+            <button class="pipe-step" id="flow-step-3" role="tab" type="button" aria-controls="flow-detail" aria-selected="false" tabindex="-1">
+              <span class="pipe-num">03</span>
+              <span class="pipe-title">Phase gate</span>
+              <span class="pipe-sub">one step at a time</span>
+            </button>
+            <button class="pipe-step" id="flow-step-4" role="tab" type="button" aria-controls="flow-detail" aria-selected="false" tabindex="-1">
+              <span class="pipe-num">04</span>
+              <span class="pipe-title">Tool run</span>
+              <span class="pipe-sub">argv · no shell</span>
+            </button>
+            <button class="pipe-step" id="flow-step-5" role="tab" type="button" aria-controls="flow-detail" aria-selected="false" tabindex="-1">
+              <span class="pipe-num">05</span>
+              <span class="pipe-title">Approval gate</span>
+              <span class="pipe-sub">SAFE is opt-in</span>
+            </button>
+            <button class="pipe-step" id="flow-step-6" role="tab" type="button" aria-controls="flow-detail" aria-selected="false" tabindex="-1">
+              <span class="pipe-num">06</span>
+              <span class="pipe-title">Graph + evidence</span>
+              <span class="pipe-sub">nodes · sha-256</span>
+            </button>
+            <button class="pipe-step" id="flow-step-7" role="tab" type="button" aria-controls="flow-detail" aria-selected="false" tabindex="-1">
+              <span class="pipe-num">07</span>
+              <span class="pipe-title">Report</span>
+              <span class="pipe-sub">from the store</span>
+            </button>
           </div>
         </div>
-        <div class="step reveal">
-          <div class="step-n">02</div>
-          <div class="step-body">
-            <h3>The agent works through PTES phases</h3>
-            <p>Recon, enumeration, vulnerability analysis — one phase forward at a time, with real exit codes. Anything in the exploitation class blocks in Safe mode until you approve the exact command, target and rationale. <code>pentest_set_phase</code> <code>pentest_exec</code></p>
+
+        <div class="flow-detail" id="flow-detail" role="tabpanel" aria-labelledby="flow-step-1" tabindex="0">
+          <div class="flow-panels" data-flow-panels>
+            <article class="flow-panel" data-flow-panel="0">
+              <div>
+                <p class="flow-kicker"><b>01</b> Operator · scope</p>
+                <h3>The boundary is written down first.</h3>
+                <p class="flow-text">Targets, CIDRs, domains and exclusions are recorded before a single packet moves. Exclusions always win, overlapping CIDR exclusions are refused, and cloud metadata endpoints stay blocked even if someone adds them.</p>
+              </div>
+              <dl class="flow-facts">
+                <div><dt>Tools</dt><dd><code>pentest_start_engagement</code><span class="sep">·</span><code>pentest_scope</code></dd></div>
+                <div><dt>Gate</dt><dd>Operator authority — the agent cannot replace scope.</dd></div>
+                <div><dt>You see</dt><dd>A scope summary in the panel header and a <code>scope_updated</code> audit entry.</dd></div>
+              </dl>
+              <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_scope">Tool reference →</a><span>audit: scope_updated</span></div>
+            </article>
+
+            <article class="flow-panel" data-flow-panel="1">
+              <div>
+                <p class="flow-kicker"><b>02</b> Operator · authorization</p>
+                <h3>The RoE unlocks everything else.</h3>
+                <p class="flow-text">Accept and start records the client, contact, work window and notes. Until then, gated phases and the mode switch stay locked. <code>acceptRoe</code>, <code>setMode</code> and <code>resolveApproval</code> exist only as operator actions; the engine rejects any other actor.</p>
+              </div>
+              <dl class="flow-facts">
+                <div><dt>Tools</dt><dd>None — an operator action in Scope &amp; RoE, by design.</dd></div>
+                <div><dt>Gate</dt><dd>Operator-only. The agent has no code path to it.</dd></div>
+                <div><dt>You see</dt><dd>The acceptance banner clears, gated phases unlock, and <code>roe_accepted</code> lands in the audit.</dd></div>
+              </dl>
+              <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md#three-audiences-three-authorities">Safety model →</a><span>audit: roe_accepted</span></div>
+            </article>
+
+            <article class="flow-panel" data-flow-panel="2">
+              <div>
+                <p class="flow-kicker"><b>03</b> Host · phase gate</p>
+                <h3>One phase forward, never two.</h3>
+                <p class="flow-text"><code>pentest_set_phase</code> enforces PTES order: one step forward, free backtracking, and a written reason for every <code>skipped</code> or <code>blocked</code> phase. <code>running</code> and <code>done</code> require the accepted RoE; moving forward closes the previous phase.</p>
+              </div>
+              <dl class="flow-facts">
+                <div><dt>Tools</dt><dd><code>pentest_set_phase</code><span class="sep">·</span><code>pentest_state</code></dd></div>
+                <div><dt>Gate</dt><dd>Accepted RoE + PTES phase order.</dd></div>
+                <div><dt>You see</dt><dd>The nine-phase rail advances, and every skip reason shows up in the report.</dd></div>
+              </dl>
+              <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_set_phase">Tool reference →</a><span>audit: phase_changed</span></div>
+            </article>
+
+            <article class="flow-panel" data-flow-panel="3">
+              <div>
+                <p class="flow-kicker"><b>04</b> Host · execution</p>
+                <h3>Argv into a hardened container.</h3>
+                <p class="flow-text"><code>pentest_exec</code> validates the target against the scope before an approval exists, resolves wordlist paths per runtime, and spawns an argv array — no shell string. The real exit code, duration and bounded stdout/stderr come back as the result.</p>
+              </div>
+              <dl class="flow-facts">
+                <div><dt>Tools</dt><dd><code>pentest_exec</code><span class="sep">·</span><code>pentest_tool_inventory</code><span class="sep">·</span><code>pentest_resolve_wordlist</code></dd></div>
+                <div><dt>Gate</dt><dd>RoE + scope, plus the category's approval class in SAFE mode.</dd></div>
+                <div><dt>You see</dt><dd>An Activity row: command, target, category, runtime, exit code and output excerpt.</dd></div>
+              </dl>
+              <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_exec">Tool reference →</a><span>audit: tool_finished</span></div>
+            </article>
+
+            <article class="flow-panel" data-flow-panel="4">
+              <div>
+                <p class="flow-kicker"><b>05</b> Host · SAFE mode (opt-in)</p>
+                <h3>Exploitation-class calls stop here.</h3>
+                <p class="flow-text">DEFAULT mode runs the full chain; optional SAFE mode gates six exploitation-class categories behind a card with the exact command, target, phase and impact. Ignoring it expires the request after five minutes — nothing defaults to approved.</p>
+              </div>
+              <dl class="flow-facts">
+                <div><dt>Tools</dt><dd><code>pentest_exec</code> blocks<span class="sep">·</span><code>pentest_approvals</code></dd></div>
+                <div><dt>Gate</dt><dd>SAFE mode (opt-in) — the operator resolves it in the panel, nowhere else.</dd></div>
+                <div><dt>You see</dt><dd>A card in Approvals with the exact command; the decision is audited and returned to the agent.</dd></div>
+              </dl>
+              <div class="flow-fork">
+                <span class="flow-fork-label">This gate can split</span>
+                <span class="fork-node fork-node--ok">Approved → runs</span>
+                <span class="fork-arrow" aria-hidden="true">⟩</span>
+                <span class="fork-node fork-node--deny">Denied / expired → re-plan phase</span>
+              </div>
+              <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md#approvals">Approval lifecycle →</a><span>audit: approval_granted · approval_denied · approval_expired</span></div>
+            </article>
+
+            <article class="flow-panel" data-flow-panel="5">
+              <div>
+                <p class="flow-kicker"><b>06</b> Host · graph + evidence</p>
+                <h3>A conclusion is a node with a hash behind it.</h3>
+                <p class="flow-text">Facts and findings enter the Goal → Intent → Fact → Finding → Asset graph and cite the run that produced them. Tool output, screenshots and HTTP exchanges are captured write-once, hashed with SHA-256, and linked to the node they prove.</p>
+              </div>
+              <dl class="flow-facts">
+                <div><dt>Tools</dt><dd><code>pentest_add_fact</code><span class="sep">·</span><code>pentest_add_finding</code><span class="sep">·</span><code>pentest_evidence_add</code><span class="sep">·</span><code>pentest_attach_evidence</code></dd></div>
+                <div><dt>Gate</dt><dd>Accepted RoE; evidence is immutable once written.</dd></div>
+                <div><dt>You see</dt><dd>New nodes in Flow, each with its tool run, linked evidence and SHA-256 in the inspector.</dd></div>
+              </dl>
+              <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md#9-security-invariants">Security invariants →</a><span>audit: fact_added · evidence_added</span></div>
+            </article>
+
+            <article class="flow-panel" data-flow-panel="6">
+              <div>
+                <p class="flow-kicker"><b>07</b> Host · reporting</p>
+                <h3>Rendered from the store, never from memory.</h3>
+                <p class="flow-text"><code>pentest_report</code> produces a draft in any of six formats, DOCX included. <code>pentest_complete_engagement</code> refuses while a non-reporting phase is neither done nor skipped with a reason, then writes the final set in English or Russian; <code>pentest_export_bundle</code> adds the whole project as one deterministic ZIP.</p>
+              </div>
+              <dl class="flow-facts">
+                <div><dt>Tools</dt><dd><code>pentest_report</code><span class="sep">·</span><code>pentest_complete_engagement</code><span class="sep">·</span><code>pentest_export_bundle</code></dd></div>
+                <div><dt>Gate</dt><dd>Accepted RoE + the completion checklist.</dd></div>
+                <div><dt>You see</dt><dd>Markdown, DOCX, self-contained HTML, JSON, PDF and a slide outline, with embedded screenshots, the evidence register and audit appendix.</dd></div>
+              </dl>
+              <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_report">Tool reference →</a><span>audit: report_generated</span></div>
+            </article>
           </div>
         </div>
-        <div class="step reveal">
-          <div class="step-n">03</div>
-          <div class="step-body">
-            <h3>Every conclusion becomes evidence</h3>
-            <p>Tool output, screenshots, HTTP exchanges and OSINT results are captured and hashed automatically. Findings cite the fact that proves them, and the report is rendered from that store — never from model memory. <code>pentest_add_finding</code> <code>pentest_complete_engagement</code></p>
-          </div>
-        </div>
+
+        <p class="sr-only" aria-live="polite" data-flow-live></p>
+        <p class="flow-note">Scope and the Rules of Engagement are operator actions; every other step runs in the Host and is audited before the result comes back. <span class="js-only">Click any step to take over — Play resumes the loop.</span></p>
       </div>
     </div>
   </section>
@@ -337,36 +515,36 @@
 
       <div data-tabs>
         <div class="tabs" role="tablist" aria-label="Panel screenshots">
-          <button class="tab" role="tab" id="tab-flow" aria-controls="pane-flow" aria-selected="true">Flow</button>
-          <button class="tab" role="tab" id="tab-tools" aria-controls="pane-tools" aria-selected="false" tabindex="-1">Tool manager</button>
-          <button class="tab" role="tab" id="tab-evidence" aria-controls="pane-evidence" aria-selected="false" tabindex="-1">Evidence</button>
-          <button class="tab" role="tab" id="tab-api" aria-controls="pane-api" aria-selected="false" tabindex="-1">API test</button>
-          <button class="tab" role="tab" id="tab-approval" aria-controls="pane-approval" aria-selected="false" tabindex="-1">Approval</button>
-          <button class="tab" role="tab" id="tab-wordlists" aria-controls="pane-wordlists" aria-selected="false" tabindex="-1">Wordlists</button>
+          <button class="tab" role="tab" type="button" id="tab-flow" aria-controls="pane-flow" aria-selected="true" tabindex="0">Flow</button>
+          <button class="tab" role="tab" type="button" id="tab-tools" aria-controls="pane-tools" aria-selected="false" tabindex="-1">Tool manager</button>
+          <button class="tab" role="tab" type="button" id="tab-evidence" aria-controls="pane-evidence" aria-selected="false" tabindex="-1">Evidence</button>
+          <button class="tab" role="tab" type="button" id="tab-api" aria-controls="pane-api" aria-selected="false" tabindex="-1">API test</button>
+          <button class="tab" role="tab" type="button" id="tab-approval" aria-controls="pane-approval" aria-selected="false" tabindex="-1">Approval</button>
+          <button class="tab" role="tab" type="button" id="tab-wordlists" aria-controls="pane-wordlists" aria-selected="false" tabindex="-1">Wordlists</button>
         </div>
 
-        <figure class="tabpanel shot" id="pane-flow" role="tabpanel" aria-labelledby="tab-flow" style="margin:0">
-          <img src="assets/img/flow-light.png" width="820" height="1000" loading="lazy" alt="Flow tab with the PTES phase rail and the live engagement graph.">
-          <figcaption>The engagement graph: goals, intents, facts, findings and assets, with the inspector behind every node.</figcaption>
+        <figure class="tabpanel shot" id="pane-flow" role="tabpanel" aria-labelledby="tab-flow">
+          <img src="assets/img/flow-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Flow tab with the PTES phase rail and the live engagement graph.">
+          <figcaption>The engagement graph: goals, intents, facts, findings and assets, with the inspector behind every node. This 1.0 capture is a SAFE-mode session; DEFAULT is the install default.</figcaption>
         </figure>
-        <figure class="tabpanel shot" id="pane-tools" role="tabpanel" aria-labelledby="tab-tools" hidden style="margin:0">
-          <img src="assets/img/tools-light.png" width="820" height="1000" loading="lazy" alt="Tool manager drawer showing the Docker runtime, catalogue and installed state.">
+        <figure class="tabpanel shot" id="pane-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+          <img src="assets/img/tools-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Tool manager drawer showing the Docker runtime, catalogue and installed state.">
           <figcaption>Tool manager: the curated catalogue, apt search, install and remove inside the plugin's container.</figcaption>
         </figure>
-        <figure class="tabpanel shot" id="pane-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden style="margin:0">
-          <img src="assets/img/evidence-light.png" width="820" height="1000" loading="lazy" alt="Evidence drawer with hashed captures, previews and the package download.">
+        <figure class="tabpanel shot" id="pane-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+          <img src="assets/img/evidence-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Evidence drawer with hashed captures, previews and the package download.">
           <figcaption>Evidence vault: hashes, previews, links to findings and a one-click ZIP package with checksums.</figcaption>
         </figure>
-        <figure class="tabpanel shot" id="pane-api" role="tabpanel" aria-labelledby="tab-api" hidden style="margin:0">
-          <img src="assets/img/api-light.png" width="820" height="1000" loading="lazy" alt="API test drawer with endpoint inventory, sources and fuzzing anomalies.">
+        <figure class="tabpanel shot" id="pane-api" role="tabpanel" aria-labelledby="tab-api" hidden>
+          <img src="assets/img/api-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="API test drawer with endpoint inventory, sources and fuzzing anomalies.">
           <figcaption>API test: endpoint inventory from specs, traffic, bundles and probes, plus controlled fuzzing.</figcaption>
         </figure>
-        <figure class="tabpanel shot" id="pane-approval" role="tabpanel" aria-labelledby="tab-approval" hidden style="margin:0">
-          <img src="assets/img/approval-light.png" width="820" height="1000" loading="lazy" alt="Safe-mode approval card with the exact command, target and decisions.">
-          <figcaption>Safe mode: approve once, approve for the phase, or deny — with the exact command in front of you.</figcaption>
+        <figure class="tabpanel shot" id="pane-approval" role="tabpanel" aria-labelledby="tab-approval" hidden>
+          <img src="assets/img/approval-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Safe-mode approval card with the exact command, target and decisions.">
+          <figcaption>SAFE mode (opt-in): approve once, approve for the phase, or deny — with the exact command in front of you.</figcaption>
         </figure>
-        <figure class="tabpanel shot" id="pane-wordlists" role="tabpanel" aria-labelledby="tab-wordlists" hidden style="margin:0">
-          <img src="assets/img/wordlists-light.png" width="820" height="1000" loading="lazy" alt="Wordlists drawer with bundled lists and AI enhancement.">
+        <figure class="tabpanel shot" id="pane-wordlists" role="tabpanel" aria-labelledby="tab-wordlists" hidden>
+          <img src="assets/img/wordlists-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Wordlists drawer with bundled lists and AI enhancement.">
           <figcaption>Wordlists: bundled, custom and AI-generated lists, resolved to the path the active runtime can use.</figcaption>
         </figure>
       </div>
@@ -378,8 +556,8 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Agent surface</p>
-        <h2 class="h2">38 tools, six groups, one policy pipeline.</h2>
-        <p class="lede">Engagement and graph, execution, wordlists, web and API, evidence, and knowledge. Every call resolves the engagement, checks the Rules of Engagement, validates scope, classifies the tool category and writes an audit entry.</p>
+        <h2 class="h2">41 tools, six groups, one policy pipeline.</h2>
+        <p class="lede">Engagement and graph, execution, wordlists, web/API/scanning, evidence and export, and knowledge. Every call resolves the engagement, checks the Rules of Engagement, validates scope, classifies the tool category and writes an audit entry.</p>
       </div>
 
       <div class="split">
@@ -396,16 +574,16 @@
           <p><code>wordlists</code> <code>resolve_wordlist</code> <code>enhance_wordlist</code> <code>wordlist_feedback</code> <code>wordlist_adapt</code></p>
         </div>
         <div class="tool-group reveal">
-          <h3>Web &amp; API <span>5</span></h3>
-          <p><code>browser</code> <code>web_assess</code> <code>api_discover</code> <code>api_request</code> <code>api_fuzz</code></p>
+          <h3>Web, API &amp; scanning <span>6</span></h3>
+          <p><code>browser</code> <code>web_assess</code> <code>api_discover</code> <code>api_request</code> <code>api_fuzz</code> <code>nuclei</code></p>
         </div>
         <div class="tool-group reveal">
-          <h3>Evidence <span>5</span></h3>
-          <p><code>evidence_list</code> <code>evidence_add</code> <code>evidence_get</code> <code>evidence_package</code> <code>attach_evidence</code></p>
+          <h3>Evidence &amp; export <span>6</span></h3>
+          <p><code>evidence_list</code> <code>evidence_add</code> <code>evidence_get</code> <code>evidence_package</code> <code>attach_evidence</code> <code>export_bundle</code></p>
         </div>
         <div class="tool-group reveal">
-          <h3>Knowledge &amp; governance <span>5</span></h3>
-          <p><code>osint</code> <code>methodology</code> <code>report</code> <code>approvals</code> <code>audit</code></p>
+          <h3>Knowledge &amp; governance <span>6</span></h3>
+          <p><code>osint</code> <code>methodology</code> <code>skills</code> <code>report</code> <code>approvals</code> <code>audit</code></p>
         </div>
       </div>
       <p class="mt-24"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">Full tool reference — parameters, gates, side effects →</a></p>
@@ -419,8 +597,9 @@
         <p class="eyebrow">Safety model</p>
         <h2 class="h2">Human authority is structural, not a prompt.</h2>
         <p class="lede">
-          Three actions exist only in your panel, and the engine rejects them for any other actor.
-          That is why the agent has no code path to them.
+          DEFAULT is the install default and runs the full PTES chain. SAFE is the opt-in gate:
+          exploitation-class commands then wait for an operator decision. In both modes, scope,
+          operator-only RoE acceptance, append-only audit and hashed evidence always apply.
         </p>
         <div class="safety-list">
           <div class="safety-item">
@@ -429,7 +608,7 @@
           </div>
           <div class="safety-item">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><strong>Gated categories block</strong><span>Exploitation, privesc, lateral movement, exfiltration and credential attacks wait for a decision, then expire if nobody answers.</span></div>
+            <div><strong>SAFE gates exploitation-class work</strong><span>In optional SAFE mode, exploitation, privesc, lateral movement, exfiltration and credential attacks wait for a decision, then expire if nobody answers. DEFAULT runs them directly inside scope.</span></div>
           </div>
           <div class="safety-item">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -439,24 +618,33 @@
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><strong>Secrets stay on the host</strong><span>OSINT keys, authorization headers and token query values are redacted from output, evidence and the audit trail.</span></div>
           </div>
+          <div class="safety-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Leak and dark-web lookups are gated</strong><span>Breach lookups need explicit approval and an hourly budget; onion fetch is off by default and rides a loopback-only Tor proxy. Refused categories never leave the host.</span></div>
+          </div>
+          <div class="safety-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Evidence is hashed and immutable</strong><span>Every capture is written once with SHA-256 over the stored bytes; a finding cannot be marked verified without evidence, a tool run or a validation record.</span></div>
+          </div>
         </div>
         <p class="mt-24"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md">Read the full safety model →</a></p>
       </div>
 
-      <div class="approval reveal" aria-label="Example Safe-mode approval card">
+      <div class="approval reveal" aria-label="Example SAFE-mode approval card">
         <div class="approval-top">
-          <span class="badge">Safe mode</span>
+          <span class="badge">SAFE mode · opt-in</span>
           <span>Approval required</span>
           <span class="file">KT-20261127-6A6C</span>
         </div>
-        <div class="approval-body">
+        <dl class="approval-body">
           <div class="row"><dt>Tool</dt><dd>metasploit-framework</dd></div>
           <div class="row"><dt>Category</dt><dd>exploitation</dd></div>
           <div class="row"><dt>Target</dt><dd>10.10.14.7:445 (in scope)</dd></div>
           <div class="row"><dt>Phase</dt><dd>exploitation</dd></div>
+          <div class="row"><dt>Expires</dt><dd>5 min · no auto-approve</dd></div>
           <div class="row"><dt>Impact</dt><dd>Authenticated SMB session</dd></div>
           <div class="cmd"><span class="hl">msfconsole</span> -q -x "use exploit/windows/smb/psexec; set RHOSTS 10.10.14.7; run"</div>
-        </div>
+        </dl>
         <div class="approval-actions">
           <span class="btn btn--primary">Approve once</span>
           <span class="btn btn--ghost">For phase</span>
@@ -508,11 +696,15 @@
       <div class="doc-grid">
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/INSTALL.md"><span class="k">Start</span><h3>Installation</h3><p>Requirements, install, Docker access, upgrade, uninstall and backup.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md"><span class="k">Guide</span><h3>User guide</h3><p>Every tab and drawer, the approval lifecycle, and four end-to-end workflows.</p></a>
-        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md"><span class="k">Reference</span><h3>Agent tools</h3><p>All 38 tools with parameters, gates and side effects.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md"><span class="k">Reference</span><h3>Agent tools</h3><p>All 41 tools with parameters, gates and side effects.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md"><span class="k">Security</span><h3>Safety model</h3><p>Modes, approvals, scope rules, audit, evidence integrity and egress.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md"><span class="k">Internals</span><h3>Architecture</h3><p>Host and client halves, data model, HTTP bridge and the nine invariants.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md"><span class="k">Doctrine</span><h3>Offensive skills</h3><p>The 20 playbooks, their phases, evidence requirements and ATT&amp;CK/WSTG references.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/OSINT.md"><span class="k">OSINT</span><h3>Connectors and gates</h3><p>The 36 connectors, key resolution, leak and dark-web gates and legal constraints.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/REPORT-DESIGN.md"><span class="k">Reporting</span><h3>Report design</h3><p>The six formats, DOCX structure, embedded evidence and the rebuilt dashboard.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/wiki"><span class="k">Wiki</span><h3>Task guides</h3><p>Quick start, panel tour, Kali toolbox, wordlists, OSINT, troubleshooting and FAQ.</p></a>
       </div>
+      <p class="mt-24"><a href="articles/index.html">Field notes — long-form articles on the design and the trade-offs →</a></p>
     </div>
   </section>
 
@@ -521,7 +713,7 @@
     <div class="wrap">
       <div class="author reveal">
         <div class="author-photo">
-          <img src="assets/img/author.jpg" width="168" height="168" loading="lazy" alt="Portrait of Uladzislau Murashka">
+          <img src="assets/img/author.jpg" width="168" height="168" loading="lazy" decoding="async" alt="Portrait of Uladzislau Murashka">
         </div>
         <div>
           <p class="eyebrow" style="margin-bottom:10px">Developer</p>
@@ -555,10 +747,10 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="footer-grid footer-grid--five">
       <div class="footer-brand">
-        <a class="brand" href="./" style="font-size:15px">
-          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+        <a class="brand" href="./" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
             <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
             <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
@@ -569,15 +761,23 @@
       <div class="footer-col">
         <h4>Product</h4>
         <a href="#capabilities">Capabilities</a>
-        <a href="resources.html">Resources</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#panel">Panel</a>
+        <a href="#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
         <a href="docs.html">Documentation</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="articles/index.html">Articles</a>
+        <a href="samples/">Samples</a>
+        <a href="resources.html">Resource catalogue</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
       </div>
       <div class="footer-col">
         <h4>Project</h4>
         <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
       </div>
       <div class="footer-col">
@@ -588,8 +788,9 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.0.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+      <a class="to-top" href="#main">Back to top ↑</a>
     </div>
   </div>
 </footer>

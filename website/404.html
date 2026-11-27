@@ -2,41 +2,163 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 <title>Page not found — dsh-redteam</title>
+<meta name="description" content="That page is out of scope. Return to the dsh-redteam documentation, the resource catalogue or the articles.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0b0e">
 <link rel="icon" href="/dsh-redteam/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/dsh-redteam/assets/css/site.css">
 <script>
   (() => {
     try {
       const saved = localStorage.getItem('dsh-redteam-theme');
-      document.documentElement.classList.add('js');
-      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       document.documentElement.dataset.theme = theme;
     } catch { /* default dark */ }
+    document.documentElement.classList.add('js');
   })();
 </script>
 </head>
 <body>
-<main id="main" class="hero" style="min-height:70vh;display:grid;place-items:center;text-align:center">
-  <div class="wrap" style="max-width:640px">
-    <p class="eyebrow" style="justify-content:center">404</p>
-    <h1 style="font-size:clamp(2rem,5vw,3rem)">That page is out of scope.</h1>
-    <p class="lede" style="margin-inline:auto">The URL does not exist on this site. The catalogue and the documentation are one click away.</p>
-    <div class="hero-actions" style="justify-content:center;margin-top:26px">
-      <a class="btn btn--primary" href="/dsh-redteam/">Home</a>
-      <a class="btn btn--ghost" href="/dsh-redteam/resources.html">Resources</a>
-      <a class="btn btn--ghost" href="/dsh-redteam/docs.html">Docs</a>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="/dsh-redteam/" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+      <a href="/dsh-redteam/#capabilities">Capabilities</a>
+      <a href="/dsh-redteam/#workflow">Workflow</a>
+      <a href="/dsh-redteam/#panel">Panel</a>
+      <a href="/dsh-redteam/#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
+      <a href="/dsh-redteam/resources.html">Resources</a>
+      <a href="/dsh-redteam/docs.html">Docs</a>
+      <a href="/dsh-redteam/articles/index.html">Articles</a>
+      <a href="/dsh-redteam/samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path class="icon-moon" d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <g class="icon-sun" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.1"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>
+          </g>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="header-cta-label">Download v1.1.0</span>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
+</header>
+
+<main id="main">
+  <section class="notfound">
+    <div class="wrap notfound-grid">
+      <div class="notfound-copy">
+        <p class="eyebrow">404 · Out of scope</p>
+        <h1>That page is out of scope.</h1>
+        <p class="lede">The address does not exist on this site. Nothing was executed — the scope check did its job. Start from the documentation, the catalogue or the field notes.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/dsh-redteam/">Back to the homepage</a>
+          <a class="btn btn--ghost" href="/dsh-redteam/docs.html">Read the docs</a>
+        </div>
+      </div>
+
+      <div class="nf-card" aria-hidden="true">
+        <div class="nf-card-top">
+          <span class="badge">Scope check</span>
+          <span>refused</span>
+          <span class="nf-code">404</span>
+        </div>
+        <div class="nf-card-body">
+          <p class="nf-req"><span>GET</span> <code data-requested-path>/out/of/scope</code></p>
+          <ul class="nf-checks">
+            <li>not a target in the engagement scope</li>
+            <li>no matching domain or CIDR</li>
+            <li class="ok">rule applied — an empty scope permits no active testing</li>
+          </ul>
+          <p class="nf-verdict">Blocked before any request left the client.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap nf-links">
+      <div class="doc-grid">
+        <a class="doc-card" href="/dsh-redteam/docs.html"><span class="k">Start</span><h3>Documentation</h3><p>Requirements, install, first engagement, configuration and the safety model.</p></a>
+        <a class="doc-card" href="/dsh-redteam/resources.html"><span class="k">Library</span><h3>Resource catalogue</h3><p>Every wordlist, tool, OSINT connector and upstream project, with licence and review date.</p></a>
+        <a class="doc-card" href="/dsh-redteam/articles/index.html"><span class="k">Long form</span><h3>Articles</h3><p>Design notes and field notes on the engagement model, the gates and the evidence chain.</p></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
-      <span class="site-meta">dsh-redteam v1.0.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span>
+    <div class="footer-grid footer-grid--five">
+      <div class="footer-brand">
+        <a class="brand" href="/dsh-redteam/" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/dsh-redteam/#capabilities">Capabilities</a>
+        <a href="/dsh-redteam/#workflow">Workflow</a>
+        <a href="/dsh-redteam/#panel">Panel</a>
+        <a href="/dsh-redteam/#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/dsh-redteam/docs.html">Documentation</a>
+        <a href="/dsh-redteam/articles/index.html">Articles</a>
+        <a href="/dsh-redteam/samples/">Samples</a>
+        <a href="/dsh-redteam/resources.html">Resource catalogue</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+      <a class="to-top" href="#main">Back to top ↑</a>
     </div>
   </div>
 </footer>

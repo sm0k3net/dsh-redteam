@@ -2,35 +2,43 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 <title>Documentation — dsh-redteam</title>
 <meta name="description" content="Install, configure and run dsh-redteam: requirements, first engagement, configuration reference, the safety model and the full agent tool list.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/docs.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Documentation — dsh-redteam">
 <meta property="og:description" content="Install, configure and run dsh-redteam: requirements, first engagement, configuration reference, safety model and tool list.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/docs.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:alt" content="dsh-redteam documentation — installation, configuration, safety model and the tool reference.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Documentation — dsh-redteam">
+<meta name="twitter:description" content="Install, configure and run dsh-redteam: requirements, first engagement, configuration and the safety model.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
   (() => {
     try {
       const saved = localStorage.getItem('dsh-redteam-theme');
-      document.documentElement.classList.add('js');
-      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       document.documentElement.dataset.theme = theme;
     } catch { /* default dark */ }
+    document.documentElement.classList.add('js');
   })();
 </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="header-inner">
     <a class="brand" href="./" aria-label="dsh-redteam home">
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
@@ -39,27 +47,36 @@
       </svg>
       <span>dsh-redteam</span>
     </a>
-    <nav class="nav" data-nav aria-label="Primary">
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
       <a href="index.html#capabilities">Capabilities</a>
       <a href="index.html#workflow">Workflow</a>
       <a href="index.html#panel">Panel</a>
       <a href="index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
       <a href="resources.html">Resources</a>
       <a href="docs.html" aria-current="page">Docs</a>
-      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      <a href="articles/index.html">Articles</a>
+      <a href="samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path class="icon-moon" d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <g class="icon-sun" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.1"/>
+            <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>
+          </g>
+        </svg>
       </button>
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.0.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.0.0</span>
+        <span class="header-cta-label">Download v1.1.0</span>
       </a>
-      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
     </div>
@@ -71,17 +88,15 @@
   <section class="doc-hero">
     <div class="wrap">
       <p class="eyebrow">Documentation</p>
-      <h1 style="font-size:clamp(2rem,4vw,3rem)">Everything is written to be checked against the code.</h1>
+      <h1>Everything is written to be checked against the code.</h1>
       <p class="lede">Each document below is part of the repository and reviewed with the code it describes. Where this page and the source disagree, the source wins.</p>
       <p class="link-row">
         <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki task guides</a>
+        <a href="articles/index.html">Articles and field notes</a>
+        <a href="resources.html">Resource catalogue</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Download v1.0.0
-        </a>
-        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
-          View source on GitHub
+          Download v1.1.0
         </a>
       </p>
     </div>
@@ -102,7 +117,11 @@
       <a href="#contributing">Contributing</a>
       <div class="grp">Reference</div>
       <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">Agent tools</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md">Offensive skills</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/OSINT.md">OSINT connectors</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/REPORT-DESIGN.md">Report design</a>
       <a href="resources.html">Resource catalogue</a>
+      <a href="articles/index.html">Articles</a>
       <a href="https://github.com/sm0k3net/dsh-redteam/wiki">Wiki</a>
     </aside>
 
@@ -130,28 +149,30 @@
 
       <h2 id="first-run">First engagement</h2>
       <p>Authorization comes first: you fill in targets, CIDRs, domains and exclusions, and accept the Rules of Engagement. Only then do gated phases unlock and the mode switch become available.</p>
+      <p><strong>DEFAULT is the install default</strong> and runs the full PTES chain inside the accepted scope. <strong>SAFE is opt-in</strong> (<code>defaultMode: safe</code>) and gates exploitation-class categories behind an operator approval. Scope enforcement, operator-only RoE acceptance, the append-only audit and evidence hashing apply in both modes.</p>
       <ul>
         <li>Ask the agent to create the engagement and record a goal or two.</li>
-        <li>Accept the RoE in <strong>Scope &amp; RoE</strong>, then let the agent run recon.</li>
+        <li>Accept the RoE in <strong>Scope &amp; RoE</strong>, then let the agent run recon. The drawer can also draft scope from one description with <strong>Build scope with AI</strong>; review every field before accepting.</li>
         <li>Watch <strong>Flow</strong> and <strong>Activity</strong>: every fact, asset and finding is a node, and every node points at the run that produced it.</li>
         <li>When the phases are done or explicitly skipped with a reason, close the engagement and generate the final report set.</li>
       </ul>
       <p>The <a href="https://github.com/sm0k3net/dsh-redteam/wiki/Quick-Start">Quick Start</a> page walks through a first session, including a local lab target.</p>
 
       <h2 id="config">Configuration</h2>
-      <p>Defaults are safe and nothing has to be set. The keys that matter most:</p>
+      <p>Defaults are conservative and nothing has to be set. The keys that matter most:</p>
       <ul>
-        <li><code>defaultMode</code> — <code>safe</code> (default) or <code>default</code>, for new engagements only.</li>
+        <li><code>defaultMode</code> — <code>default</code> (install default, full PTES chain) or <code>safe</code> (opt-in approval gate), for new engagements only.</li>
         <li><code>allowHostFallback</code> — run host tools when Docker is unavailable (default <code>true</code>).</li>
         <li><code>hardened</code>, <code>capAdd</code>, <code>pidsLimit</code>, <code>memory</code>, <code>cpus</code> — applied when the Kali container is created, never to an existing one.</li>
         <li><code>browser.maxSessions</code>, <code>browser.idleTimeoutMs</code>, <code>browser.noSandbox</code>.</li>
         <li><code>aiEnhancement.allowRemoteContext</code> — sends engagement context to the model only when explicitly allowed.</li>
+        <li><code>scopeAI</code>, <code>osintAllowlist</code>, <code>osint.approveLeakLookups</code>, <code>osint.enableOnionFetch</code> — the AI scope draft and the OSINT leak/dark-web gates; all default to the conservative setting.</li>
       </ul>
       <p>The full table, including validation ranges and environment variables, is in <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/CONFIGURATION.md">CONFIGURATION.md</a>.</p>
 
       <h2 id="safety">Safety model</h2>
       <p>Three decisions belong to the operator and are refused for the agent: accepting the Rules of Engagement, switching the security mode, and resolving an approval. Scope is validated at the moment of action, exclusions always win, and cloud metadata endpoints are blocked even if someone adds them to scope.</p>
-      <p>In Safe mode, exploitation, privilege escalation, lateral movement, exfiltration and credential categories create an approval card with the exact command, target, phase, rationale and expected impact. Ignoring the card expires it; it never defaults to approved.</p>
+      <p>DEFAULT is the install default and runs the full PTES chain. In optional SAFE mode, exploitation, privilege escalation, lateral movement, exfiltration and credential categories create an approval card with the exact command, target, phase, rationale and expected impact. Ignoring the card expires it after five minutes; it never defaults to approved. Neither mode disables scope checks, the audit trail or the authorisation disclaimer.</p>
       <p>Read <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md">SAFETY.md</a> before pointing this at anything.</p>
 
       <h2 id="clinical">Known behaviour</h2>
@@ -159,7 +180,8 @@
         <li><strong>Per-session panel</strong> — a global page (Settings, Plugin Manager) hides the sidebar, so no tab is shown there.</li>
         <li><strong>Auto-open once</strong> — closing the panel keeps it closed until the page reloads.</li>
         <li><strong>Docker absence degrades, not breaks</strong> — recon still works with host tools; install and remove do not.</li>
-        <li><strong>PDF is a built-in writer</strong> — headings, lists, code, simple tables, page numbers and embedded Latin/Cyrillic text; complex HTML is flattened by design.</li>
+        <li><strong>PDF and DOCX are built-in writers</strong> — the PDF covers headings, lists, code, simple tables, page numbers and embedded Latin/Cyrillic text; the DOCX is standards-compliant WordprocessingML with a TOC field, headers and captioned evidence images. Complex HTML is flattened by design.</li>
+        <li><strong>HTML and DOCX embed evidence screenshots</strong> — screenshots are inlined as data URIs and captioned with their id, target and SHA-256; the rest of the evidence stays in the vault.</li>
         <li><strong>Live Docker test is opt-in</strong> — it creates a real container, so it is not part of CI.</li>
       </ul>
 
@@ -172,7 +194,7 @@
       <div class="install" style="max-width:100%;margin:18px 0">
         <div class="install-bar"><span class="install-dots" aria-hidden="true"><i></i><i></i><i></i></span>develop</div>
         <pre><span class="prompt">$</span> node scripts/build-client.mjs      <span class="cmt"># rebuild the client artifact</span>
-<span class="prompt">$</span> node --test test/*.test.mjs         <span class="cmt"># 362 tests, no network</span>
+<span class="prompt">$</span> node --test test/*.test.mjs         <span class="cmt"># 469 tests, no network</span>
 <span class="prompt">$</span> node scripts/build-resources.mjs    <span class="cmt"># regenerate the resource catalogue</span></pre>
       </div>
     </article>
@@ -181,10 +203,10 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="footer-grid footer-grid--five">
       <div class="footer-brand">
-        <a class="brand" href="./" style="font-size:15px">
-          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+        <a class="brand" href="./" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
             <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
             <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
@@ -195,15 +217,23 @@
       <div class="footer-col">
         <h4>Product</h4>
         <a href="index.html#capabilities">Capabilities</a>
-        <a href="resources.html">Resources</a>
+        <a href="index.html#workflow">Workflow</a>
+        <a href="index.html#panel">Panel</a>
+        <a href="index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
         <a href="docs.html">Documentation</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="articles/index.html">Articles</a>
+        <a href="samples/">Samples</a>
+        <a href="resources.html">Resource catalogue</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
       </div>
       <div class="footer-col">
         <h4>Project</h4>
         <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
       </div>
       <div class="footer-col">
@@ -214,8 +244,9 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.0.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+      <a class="to-top" href="#main">Back to top ↑</a>
     </div>
   </div>
 </footer>
