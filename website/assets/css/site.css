@@ -589,6 +589,11 @@ main p a.link-ghost,
   text-overflow: ellipsis;
 }
 .shot img { width: 100%; }
+/* Two hero captures: the active theme shows one, and the other stays
+   display:none + loading=lazy so it is never fetched. */
+.shot > .shot-light { display: none; }
+[data-theme="light"] .shot > .shot-dark { display: none; }
+[data-theme="light"] .shot > .shot-light { display: block; }
 
 .hero-shot { position: relative; }
 .hero-shot::after {

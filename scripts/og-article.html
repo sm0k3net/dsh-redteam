@@ -1,0 +1,93 @@
+<!-- dsh-redteam per-article Open Graph card template.
+     Replace {{TITLE}}, {{CATEGORY}}, {{KICKER}}, {{INDEX}} and {{FONT_SIZE}}
+     (54-76, chosen from the title length), then render at 1200x630:
+     chrome-headless-shell --headless --disable-gpu --hide-scrollbars --no-sandbox \
+       --window-size=1200,630 --screenshot=website/assets/img/og/<slug>.png card.html
+     Keep each PNG under ~180 KB. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dsh-redteam — article Open Graph card</title>
+<style>
+  @page { size: 1200px 630px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    background: #0a0b0e;
+    color: #e9ecf1;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow {
+    position: absolute; inset: -240px auto auto -180px; width: 900px; height: 720px;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(217, 45, 51, 0.30), transparent 72%);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 66px 66px;
+    mask-image: radial-gradient(85% 85% at 15% 35%, #000 8%, transparent 80%);
+  }
+  .rail {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+    background: linear-gradient(180deg, #d92d33 0%, #d92d33 46%, rgba(217,45,51,0) 100%);
+  }
+  .wrap {
+    position: relative; height: 100%; padding: 56px 64px 50px 76px;
+    display: flex; flex-direction: column;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 13px; font-size: 23px; font-weight: 650; letter-spacing: -0.01em; }
+  .brand svg { width: 36px; height: 36px; }
+  .chip {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14px; letter-spacing: .12em; text-transform: uppercase;
+    color: #ff8b8f; border: 1px solid rgba(217,45,51,.55);
+    background: rgba(217,45,51,.12); border-radius: 999px; padding: 9px 15px;
+  }
+  h1 {
+    margin: 64px 0 0; font-size: {{FONT_SIZE}}px; line-height: 1.06;
+    letter-spacing: -0.035em; font-weight: 680; max-width: 1000px;
+    text-wrap: balance; overflow-wrap: break-word;
+  }
+  .intro {
+    margin: 20px 0 0; font-size: 21px; line-height: 1.5; color: #b8c0cd; max-width: 860px;
+  }
+  .foot {
+    margin-top: auto; display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.12);
+    font-size: 15px; color: #8b94a3;
+  }
+  .foot b { color: #d7dce5; font-weight: 600; }
+  .foot .num { font-family: ui-monospace, Menlo, monospace; letter-spacing: .16em; color: #ff8b8f; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="grid"></div>
+  <div class="rail"></div>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="#e9ecf1" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M16 10.5v8M12 14.5h8" stroke="#ff5c62" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        dsh-redteam
+      </div>
+      <span class="chip">{{CATEGORY}}</span>
+    </div>
+    <h1>{{TITLE}}</h1>
+    <p class="intro">{{KICKER}}</p>
+    <div class="foot">
+      <span><b>Uladzislau Murashka</b> · field note</span>
+      <span class="num">{{INDEX}} / 09</span>
+    </div>
+  </div>
+</body>
+</html>

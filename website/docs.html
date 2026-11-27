@@ -4,23 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Documentation — dsh-redteam</title>
-<meta name="description" content="Install, configure and run dsh-redteam: requirements, first engagement, configuration reference, the safety model and the full agent tool list.">
+<title>Documentation — install, configure and run dsh-redteam</title>
+<meta name="description" content="Install dsh-redteam on DeepSeek Harness, accept the Rules of Engagement, configure the Kali toolbox and run a complete first scoped engagement.">
 <meta name="author" content="Uladzislau Murashka">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/docs.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="dsh-redteam">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Documentation — dsh-redteam">
-<meta property="og:description" content="Install, configure and run dsh-redteam: requirements, first engagement, configuration reference, safety model and tool list.">
+<meta property="og:title" content="Documentation — install, configure and run dsh-redteam">
+<meta property="og:description" content="Install dsh-redteam on DeepSeek Harness, accept the Rules of Engagement, configure the Kali toolbox and run a complete first scoped engagement.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/docs.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
-<meta property="og:image:alt" content="dsh-redteam documentation — installation, configuration, safety model and the tool reference.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dsh-redteam documentation: installation, configuration, the safety model and the agent tool reference.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Documentation — dsh-redteam">
-<meta name="twitter:description" content="Install, configure and run dsh-redteam: requirements, first engagement, configuration and the safety model.">
+<meta name="twitter:title" content="Documentation — install, configure and run dsh-redteam">
+<meta name="twitter:description" content="Install dsh-redteam on DeepSeek Harness, accept the Rules of Engagement, configure the Kali toolbox and run a complete first scoped engagement.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="dsh-redteam documentation: installation, configuration, the safety model and the agent tool reference.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="https://sm0k3net.github.io/dsh-redteam/sitemap.xml">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
   (() => {
@@ -33,6 +39,96 @@
     } catch { /* default dark */ }
     document.documentElement.classList.add('js');
   })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/docs.html#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/docs.html",
+      "name": "Documentation — install, configure and run dsh-redteam",
+      "description": "Install dsh-redteam on DeepSeek Harness, accept the Rules of Engagement, configure the Kali toolbox and run a complete first scoped engagement.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/docs.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/docs.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://sm0k3net.github.io/dsh-redteam/docs.html"
+        }
+      ]
+    }
+  ]
+}
 </script>
 </head>
 <body>
@@ -72,9 +168,9 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.1 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.1.0</span>
+        <span class="header-cta-label">Download v1.1.1</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -96,7 +192,7 @@
         <a href="resources.html">Resource catalogue</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Download v1.1.0
+          Download v1.1.1
         </a>
       </p>
     </div>
@@ -194,7 +290,7 @@
       <div class="install" style="max-width:100%;margin:18px 0">
         <div class="install-bar"><span class="install-dots" aria-hidden="true"><i></i><i></i><i></i></span>develop</div>
         <pre><span class="prompt">$</span> node scripts/build-client.mjs      <span class="cmt"># rebuild the client artifact</span>
-<span class="prompt">$</span> node --test test/*.test.mjs         <span class="cmt"># 469 tests, no network</span>
+<span class="prompt">$</span> node --test test/*.test.mjs         <span class="cmt"># 498 tests, no network</span>
 <span class="prompt">$</span> node scripts/build-resources.mjs    <span class="cmt"># regenerate the resource catalogue</span></pre>
       </div>
     </article>
@@ -244,7 +340,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.1 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
       <a class="to-top" href="#main">Back to top ↑</a>
     </div>

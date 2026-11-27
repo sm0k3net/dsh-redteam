@@ -5,28 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>dsh-redteam — Red Team workbench for DeepSeek Harness</title>
-<meta name="description" content="PTES engagements, a live attack graph, a Kali toolbox, browser and API testing, an immutable evidence vault and audits — inside DeepSeek Harness. Open source, MIT, no runtime dependencies.">
+<meta name="description" content="PTES engagements, a live attack graph, a hardened Kali toolbox, browser and API testing, hashed evidence and audit trails inside DeepSeek Harness.">
 <meta name="author" content="Uladzislau Murashka">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/">
 <meta name="theme-color" content="#0a0b0e">
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="dsh-redteam — Red Team workbench for DeepSeek Harness">
-<meta property="og:description" content="PTES engagements, a live attack graph, a Kali toolbox, browser and API testing, immutable evidence and audits — inside DeepSeek Harness.">
+<meta property="og:description" content="PTES engagements, a live attack graph, a hardened Kali toolbox, browser and API testing, hashed evidence and audit trails inside DeepSeek Harness.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="dsh-redteam — a Red Team workbench for DeepSeek Harness: 41 agent tools, a live attack graph and an evidence vault.">
+<meta property="og:image:alt" content="dsh-redteam panel: PTES phase rail, live attack graph and engagement controls inside DeepSeek Harness.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="dsh-redteam — Red Team workbench for DeepSeek Harness">
-<meta name="twitter:description" content="PTES engagements, a live attack graph, a Kali toolbox, browser and API testing, immutable evidence and audits — inside DeepSeek Harness.">
+<meta name="twitter:description" content="PTES engagements, a live attack graph, a hardened Kali toolbox, browser and API testing, hashed evidence and audit trails inside DeepSeek Harness.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
-<meta name="twitter:image:alt" content="dsh-redteam — a Red Team workbench for DeepSeek Harness.">
-
+<meta name="twitter:image:alt" content="dsh-redteam panel: PTES phase rail, live attack graph and engagement controls inside DeepSeek Harness.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="https://sm0k3net.github.io/dsh-redteam/sitemap.xml">
+<link rel="preload" as="image" id="hero-preload" href="assets/img/flow-dark.png" media="not all" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
   (() => {
@@ -36,6 +37,11 @@
         ? saved
         : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       document.documentElement.dataset.theme = theme;
+      const preload = document.getElementById('hero-preload');
+      if (preload) {
+        preload.href = theme === 'light' ? 'assets/img/flow-light.png' : 'assets/img/flow-dark.png';
+        preload.media = 'all';
+      }
     } catch { /* default dark */ }
     document.documentElement.classList.add('js');
   })();
@@ -43,22 +49,132 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "dsh-redteam",
-  "applicationCategory": "SecurityApplication",
-  "operatingSystem": "Linux, macOS",
-  "softwareVersion": "1.1.0",
-  "license": "https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE",
-  "description": "Red Team workbench for DeepSeek Harness: PTES engagement engine, live attack graph, Kali toolbox, browser and API testing, evidence vault and reporting.",
-  "url": "https://sm0k3net.github.io/dsh-redteam/",
-  "codeRepository": "https://github.com/sm0k3net/dsh-redteam",
-  "author": {
-    "@type": "Person",
-    "name": "Uladzislau Murashka",
-    "url": "https://www.sm0k3.net",
-    "sameAs": ["https://www.linkedin.com/in/sm0k3/", "https://github.com/sm0k3net"]
-  },
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam — Red Team workbench for DeepSeek Harness",
+      "description": "PTES engagements, a live attack graph, a hardened Kali toolbox, browser and API testing, hashed evidence and audit trails inside DeepSeek Harness.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "about": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#software"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#software",
+      "name": "dsh-redteam",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Penetration testing",
+      "operatingSystem": "Linux, macOS",
+      "softwareVersion": "1.1.1",
+      "softwareRequirements": "DeepSeek Harness 0.2.2-rc.3 or newer; Node.js 20 or newer",
+      "license": "https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE",
+      "description": "PTES engagements, a live attack graph, a hardened Kali toolbox, browser and API testing, hashed evidence and audit trails inside DeepSeek Harness.",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "codeRepository": "https://github.com/sm0k3net/dsh-redteam",
+      "downloadUrl": "https://github.com/sm0k3net/dsh-redteam/releases/latest",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      },
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "featureList": [
+        "PTES phase gating enforced in the Host",
+        "Live Goal–Intent–Fact–Finding–Asset attack graph",
+        "Hardened plugin-owned Kali toolbox",
+        "Scoped browser sessions and HTTP/API testing",
+        "SHA-256 evidence vault with an append-only audit trail",
+        "Six report formats, English and Russian",
+        "Twenty offensive-security playbooks with ATT&CK and WSTG references",
+        "One-archive export bundle with checksums"
+      ],
+      "screenshot": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/flow-dark.png",
+        "width": 820,
+        "height": 1000
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#webpage"
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -103,9 +219,9 @@
           <path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/>
         </svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.1 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.1.0</span>
+        <span class="header-cta-label">Download v1.1.1</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -132,7 +248,7 @@
 
         <div class="hero-actions">
           <a class="btn btn--primary" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">
-            Download v1.1.0
+            Download v1.1.1
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="btn btn--ghost" href="docs.html">Read the docs</a>
@@ -160,7 +276,7 @@
           <li><strong>MIT</strong> licence</li>
           <li>DSH <strong>0.2.2-rc.3</strong></li>
           <li><strong>41</strong> agent tools</li>
-          <li><strong>469</strong> tests</li>
+          <li><strong>498</strong> tests</li>
           <li><strong>6</strong> report formats</li>
           <li>no runtime deps</li>
         </ul>
@@ -172,9 +288,18 @@
             <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="shot-url">DeepSeek Harness · right sidebar · Red Team</span>
           </div>
-          <img src="assets/img/flow-dark.png" data-src-light="assets/img/flow-light.png" data-src-dark="assets/img/flow-dark.png"
-               width="820" height="1000" loading="eager" fetchpriority="high" decoding="async"
+          <img class="shot-dark" src="assets/img/flow-dark.png" width="820" height="1000"
+               loading="lazy" decoding="async" fetchpriority="high"
                alt="Red Team panel: PTES phase rail on the left, live Goal–Intent–Fact–Finding–Asset graph in the centre, with the engagement header and security mode badge.">
+          <img class="shot-light" src="assets/img/flow-light.png" width="820" height="1000"
+               loading="lazy" decoding="async" fetchpriority="high"
+               alt="Red Team panel: PTES phase rail on the left, live Goal–Intent–Fact–Finding–Asset graph in the centre, with the engagement header and security mode badge.">
+          <script>
+            (() => {
+              const active = document.querySelector(document.documentElement.dataset.theme === 'light' ? '.shot-light' : '.shot-dark');
+              if (active) active.loading = 'eager';
+            })();
+          </script>
         </figure>
 
         <div class="float-card hero-float" aria-hidden="true">
@@ -788,7 +913,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.1 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
       <a class="to-top" href="#main">Back to top ↑</a>
     </div>

@@ -130,6 +130,26 @@ content was actualised to the 1.1.0 working tree:
 - every page footer and download action reads `v1.1.0`, and the Open Graph card reads
   41 / 47 / 36.
 
+## Technical SEO, feed and per-article cards
+
+Every page carries a self-referencing canonical URL, a page-specific title and
+description, the full Open Graph and Twitter-card set, and one JSON-LD graph with
+`WebSite`, `Organization` and `Person` nodes plus the page type (`SoftwareApplication`
+on the home page, `TechArticle` + `BreadcrumbList` on articles, `CollectionPage` +
+`ItemList` on the catalogue, articles index and samples). `404.html` is
+`noindex,follow` and is excluded from the sitemap.
+
+- `sitemap.xml` lists all 14 indexable URLs with `lastmod`, `changefreq` and `priority`.
+- `feed.xml` is an Atom feed for the nine articles; article pages and the articles
+  index advertise it with `<link rel="alternate" type="application/atom+xml">`.
+- `assets/img/og/` holds one 1200×630 card per article, rendered from
+  `scripts/og-article.html` (replace `{{TITLE}}`, `{{CATEGORY}}`, `{{KICKER}}`,
+  `{{INDEX}}` and `{{FONT_SIZE}}`; keep each PNG under ~180 KB). The home page keeps
+  `assets/img/og.png`; `assets/img/logo.png` is the 512×512 Organization logo.
+- The hero screenshot is one of two lazy images selected by `[data-theme]`; a small
+  inline script sets the theme-aware preload and marks the active image eager, so a
+  light-theme visit does not download the dark capture as well.
+
 ## Regenerate
 
 ```bash

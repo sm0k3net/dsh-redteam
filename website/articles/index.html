@@ -3,29 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Articles — dsh-redteam</title>
-<meta name="description" content="Field notes on penetration testing methodology, OWASP, tooling and running AI-assisted engagements with DeepSeek Harness.">
+<meta name="color-scheme" content="dark light">
+<title>Articles — pentest methodology, OWASP and tooling</title>
+<meta name="description" content="Field notes on penetration testing methodology, OWASP standards and open-source tooling, plus running AI-assisted engagements with DeepSeek Harness.">
 <meta name="author" content="Uladzislau Murashka">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Articles — dsh-redteam">
-<meta property="og:description" content="Field notes on penetration testing methodology, OWASP, tooling and AI-assisted engagements with DeepSeek Harness.">
+<meta property="og:site_name" content="dsh-redteam">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Articles — pentest methodology, OWASP and tooling">
+<meta property="og:description" content="Field notes on penetration testing methodology, OWASP standards and open-source tooling, plus running AI-assisted engagements with DeepSeek Harness.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dsh-redteam field notes on pentest methodology, OWASP standards and open-source tooling.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Articles — pentest methodology, OWASP and tooling">
+<meta name="twitter:description" content="Field notes on penetration testing methodology, OWASP standards and open-source tooling, plus running AI-assisted engagements with DeepSeek Harness.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="dsh-redteam field notes on pentest methodology, OWASP standards and open-source tooling.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="https://sm0k3net.github.io/dsh-redteam/sitemap.xml">
+<link rel="alternate" type="application/atom+xml" title="dsh-redteam — articles" href="https://sm0k3net.github.io/dsh-redteam/feed.xml">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/article.css">
 <script>
   (() => {
     try {
-      document.documentElement.classList.add('js');
       const saved = localStorage.getItem('dsh-redteam-theme');
-      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       document.documentElement.dataset.theme = theme;
     } catch { /* default dark */ }
+    document.documentElement.classList.add('js');
   })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/articles/#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/articles/",
+      "name": "Articles — pentest methodology, OWASP and tooling",
+      "description": "Field notes on penetration testing methodology, OWASP standards and open-source tooling, plus running AI-assisted engagements with DeepSeek Harness.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/articles/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/articles/#items"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/articles/#items",
+      "name": "dsh-redteam field notes",
+      "numberOfItems": 9,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Penetration testing methodologies, compared",
+          "url": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-methodologies.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What is OWASP, and why does it matter?",
+          "url": "https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The OWASP Top 10: a history of the list that shaped AppSec",
+          "url": "https://sm0k3net.github.io/dsh-redteam/articles/owasp-top-10-history.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "What is the OWASP Web Security Testing Guide?",
+          "url": "https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp-wstg.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "How to scan with Nmap, without breaking things",
+          "url": "https://sm0k3net.github.io/dsh-redteam/articles/nmap-scanning-guide.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Ten open-source penetration testing tools worth mastering",
+          "url": "https://sm0k3net.github.io/dsh-redteam/articles/top-open-source-pentest-tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "What is DeepSeek Harness?",
+          "url": "https://sm0k3net.github.io/dsh-redteam/articles/what-is-deepseek-harness.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "DeepSeek Harness in cybersecurity: real use cases",
+          "url": "https://sm0k3net.github.io/dsh-redteam/articles/deepseek-harness-cybersecurity-use-cases.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "The dsh-redteam plugin: guidance and use cases",
+          "url": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/articles/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://sm0k3net.github.io/dsh-redteam/articles/"
+        }
+      ]
+    }
+  ]
+}
 </script>
 </head>
 <body>
@@ -65,9 +235,9 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.1 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.1.0</span>
+        <span class="header-cta-label">Download v1.1.1</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -207,7 +377,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.1 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
       <a class="to-top" href="#main">Back to top ↑</a>
     </div>

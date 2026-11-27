@@ -4,24 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Sample deliverables — dsh-redteam</title>
-<meta name="description" content="Real dsh-redteam output from an authorized local lab engagement: Markdown, HTML, PDF, DOCX and JSON reports, a Russian rendition, and a complete deterministic export bundle.">
+<title>Sample deliverables — dsh-redteam reports and ZIP bundle</title>
+<meta name="description" content="Download real dsh-redteam lab output: Markdown, HTML, PDF, DOCX and JSON reports, a Russian rendition, checksums and the deterministic export bundle.">
 <meta name="author" content="Uladzislau Murashka">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/samples/">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="dsh-redteam">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Sample deliverables — dsh-redteam">
-<meta property="og:description" content="Open a real engagement report rendered five ways and download the complete export bundle from a synthetic local lab.">
+<meta property="og:title" content="Sample deliverables — dsh-redteam reports and ZIP bundle">
+<meta property="og:description" content="Download real dsh-redteam lab output: Markdown, HTML, PDF, DOCX and JSON reports, a Russian rendition, checksums and the deterministic export bundle.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/samples/">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
-<meta property="og:image:alt" content="dsh-redteam sample deliverables — real lab reports in five rendered formats and the export bundle.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dsh-redteam sample deliverables: five report renderings, a Russian report and the export bundle.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sample deliverables — dsh-redteam">
-<meta name="twitter:description" content="Real lab output: Markdown, HTML, PDF, DOCX, JSON, a Russian report and the complete export bundle.">
+<meta name="twitter:title" content="Sample deliverables — dsh-redteam reports and ZIP bundle">
+<meta name="twitter:description" content="Download real dsh-redteam lab output: Markdown, HTML, PDF, DOCX and JSON reports, a Russian rendition, checksums and the deterministic export bundle.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="dsh-redteam sample deliverables: five report renderings, a Russian report and the export bundle.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="https://sm0k3net.github.io/dsh-redteam/sitemap.xml">
 <link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/article.css">
 <script>
   (() => {
     try {
@@ -366,7 +372,313 @@
     .dl-row .btn { flex: 1 1 calc(50% - 8px); justify-content: center; }
     .dl-row .btn:last-child:nth-child(odd) { flex-basis: 100%; }
   }
+
+  /* Callout rules used by this page; kept here so samples needs only site.css. */
+  .callout {
+    margin: 1.7em 0;
+    padding: 15px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+  .callout.warn { border-left-color: var(--warn); }
+  .callout.ok { border-left-color: var(--ok); }
+  .callout p { color: inherit; font-size: inherit; line-height: 1.6; margin: 0; }
+  .callout p + p { margin-top: 8px; }
+  @media (max-width: 1080px) {
+    .callout, .callout p { font-size: 16px; line-height: 1.6; }
+  }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/samples/#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/samples/",
+      "name": "Sample deliverables — dsh-redteam reports and ZIP bundle",
+      "description": "Download real dsh-redteam lab output: Markdown, HTML, PDF, DOCX and JSON reports, a Russian rendition, checksums and the deterministic export bundle.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/samples/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/samples/#items"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/samples/#items",
+      "name": "Sample deliverables",
+      "numberOfItems": 11,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "report.md",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.md",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report.md",
+            "description": "Engagement report, Markdown source",
+            "encodingFormat": "text/markdown",
+            "contentSize": 19039,
+            "identifier": "sha256:22f338ce600dae5aecd02fbc6f6c1de36932183747c4923d4a5a9a3607ce5361",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.md",
+            "datePublished": "2026-11-27",
+            "inLanguage": "en"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "report.html",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.html",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report.html",
+            "description": "Engagement report, self-contained HTML",
+            "encodingFormat": "text/html",
+            "contentSize": 106091,
+            "identifier": "sha256:22917bacba1b1afb0fe463abbf14f5904ab3cbd5a2f17824ee042d3aecf0cf38",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.html",
+            "datePublished": "2026-11-27",
+            "inLanguage": "en"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "report.pdf",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.pdf",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report.pdf",
+            "description": "Engagement report, print-ready PDF",
+            "encodingFormat": "application/pdf",
+            "contentSize": 436269,
+            "identifier": "sha256:fbaf2f949b3c4dbc2e4e50c50c95509930701e2e73f192d7623c14788037f94a",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.pdf",
+            "datePublished": "2026-11-27",
+            "inLanguage": "en"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "report.docx",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.docx",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report.docx",
+            "description": "Engagement report, editable DOCX",
+            "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "contentSize": 19063,
+            "identifier": "sha256:ec45cdc5a6029c941a318ad46b5aefdb8ac9eebe457381546da285aa96da4ee0",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.docx",
+            "datePublished": "2026-11-27",
+            "inLanguage": "en"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "report.json",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.json",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report.json",
+            "description": "Engagement report, JSON model",
+            "encodingFormat": "application/json",
+            "contentSize": 57500,
+            "identifier": "sha256:75a136bd8e31b6ae50b4ddf2de08724827289a7c33299266a04143716c23350a",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report.json",
+            "datePublished": "2026-11-27",
+            "inLanguage": "en"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "report-ru.md",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.md",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report-ru.md",
+            "description": "Russian report, Markdown source",
+            "encodingFormat": "text/markdown",
+            "contentSize": 25935,
+            "identifier": "sha256:850ca69086fb0b7562abdee1fbefe84dc047f9f0b4a04b15fe64f7642335a390",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.md",
+            "datePublished": "2026-11-27",
+            "inLanguage": "ru"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "report-ru.html",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.html",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report-ru.html",
+            "description": "Russian report, self-contained HTML",
+            "encodingFormat": "text/html",
+            "contentSize": 122763,
+            "identifier": "sha256:e1f1cd589a0079a263c0a038c3ba4f6632e7f690aa7deca866f52dcb0350b037",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.html",
+            "datePublished": "2026-11-27",
+            "inLanguage": "ru"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "report-ru.pdf",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.pdf",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report-ru.pdf",
+            "description": "Russian report, print-ready PDF",
+            "encodingFormat": "application/pdf",
+            "contentSize": 438486,
+            "identifier": "sha256:e612c899e4fb15438cfc6b40f9681a2e39fa421a809c96cd33a557d85429f9df",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.pdf",
+            "datePublished": "2026-11-27",
+            "inLanguage": "ru"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "report-ru.docx",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.docx",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report-ru.docx",
+            "description": "Russian report, editable DOCX",
+            "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "contentSize": 21861,
+            "identifier": "sha256:94117e72bca64ef3e45e89c4d9cb3d5641683aae92a6d75cf3ceab8ba5d549fb",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.docx",
+            "datePublished": "2026-11-27",
+            "inLanguage": "ru"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "report-ru.json",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.json",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "report-ru.json",
+            "description": "Russian report, JSON model",
+            "encodingFormat": "application/json",
+            "contentSize": 62894,
+            "identifier": "sha256:693fd9f162a4c24a9fb831d65ea6323a8b7556be0d0ea9587ab85cad4c0a45d9",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/reports/rt-20261127-f11c/report-ru.json",
+            "datePublished": "2026-11-27",
+            "inLanguage": "ru"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "rt-20261127-f11c.zip",
+          "url": "https://sm0k3net.github.io/dsh-redteam/samples/bundle/rt-20261127-f11c.zip",
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "rt-20261127-f11c.zip",
+            "description": "Deterministic export bundle (24 entries, checksums and audit trail)",
+            "encodingFormat": "application/zip",
+            "contentSize": 491081,
+            "identifier": "sha256:836ce7d747ad657b19e138599d8394a7de55e23c7dbd0d6932d306b9bbdc6d6b",
+            "url": "https://sm0k3net.github.io/dsh-redteam/samples/bundle/rt-20261127-f11c.zip",
+            "datePublished": "2026-11-27"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/samples/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Samples",
+          "item": "https://sm0k3net.github.io/dsh-redteam/samples/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -405,9 +717,9 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.1 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.1.0</span>
+        <span class="header-cta-label">Download v1.1.1</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -501,11 +813,11 @@
           </div>
           <p class="card-note">3 findings &middot; CVSS v3.1 &middot; OWASP Top 10 2021 &middot; WSTG &middot; 10 evidence records.</p>
           <div class="dl-row">
-            <a class="btn btn--primary btn--sm" href="reports/rt-20261127-f11c/report.pdf" download>PDF </a>
-            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.html" download>HTML</a>
-            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.docx" download>DOCX</a>
-            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.md" download>MD</a>
-            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.json" download>JSON</a>
+            <a class="btn btn--primary btn--sm" href="reports/rt-20261127-f11c/report.pdf" download aria-label="Download the English engagement report as PDF">PDF</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.html" download aria-label="Download the English engagement report as HTML">HTML</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.docx" download aria-label="Download the English engagement report as DOCX">DOCX</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.md" download aria-label="Download the English engagement report as Markdown">MD</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report.json" download aria-label="Download the English engagement report as JSON">JSON</a>
           </div>
         </article>
 
@@ -521,11 +833,11 @@
           </div>
           <p class="card-note">Rendered 2026-11-27 from the stored F11C engagement for this sample set.</p>
           <div class="dl-row">
-            <a class="btn btn--primary btn--sm" href="reports/rt-20261127-f11c/report-ru.pdf" download>PDF </a>
-            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.html" download>HTML</a>
-            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.docx" download>DOCX</a>
-            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.md" download>MD</a>
-            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.json" download>JSON</a>
+            <a class="btn btn--primary btn--sm" href="reports/rt-20261127-f11c/report-ru.pdf" download aria-label="Download the Russian engagement report as PDF">PDF</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.html" download aria-label="Download the Russian engagement report as HTML">HTML</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.docx" download aria-label="Download the Russian engagement report as DOCX">DOCX</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.md" download aria-label="Download the Russian engagement report as Markdown">MD</a>
+            <a class="btn btn--ghost btn--sm" href="reports/rt-20261127-f11c/report-ru.json" download aria-label="Download the Russian engagement report as JSON">JSON</a>
           </div>
         </article>
 
@@ -541,7 +853,7 @@
           </div>
           <p class="card-note">Same engagement and same stored state as the report set. Its audit trail records the build machine’s own local paths — no client data.</p>
           <div class="dl-row">
-            <a class="btn btn--primary btn--sm" href="bundle/rt-20261127-f11c.zip" download>Download ZIP</a>
+            <a class="btn btn--primary btn--sm" href="bundle/rt-20261127-f11c.zip" download aria-label="Download the complete engagement export bundle as ZIP">Download ZIP</a>
           </div>
         </article>
       </div>
@@ -760,7 +1072,7 @@ sha256sum -c MANIFEST.sha256</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.1 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
       <a class="to-top" href="#main">Back to top ↑</a>
     </div>

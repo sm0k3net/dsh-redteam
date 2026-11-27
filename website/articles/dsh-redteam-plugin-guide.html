@@ -3,42 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The dsh-redteam plugin: guidance and use cases — dsh-redteam</title>
-<meta name="description" content="Install the dsh-redteam bundle, accept the Rules of Engagement, and run a PTES engagement from the DeepSeek Harness sidebar — with the approval gate, evidence vault and report formats an operator actually hands over.">
+<meta name="color-scheme" content="dark light">
+<title>dsh-redteam plugin guide — install and use cases</title>
+<meta name="description" content="Install the dsh-redteam plugin, scope an engagement, run PTES phases, survive the approval gate and hand over hashed evidence without breaking flow.">
 <meta name="author" content="Uladzislau Murashka">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="article">
-<meta property="og:title" content="The dsh-redteam plugin: guidance and use cases">
-<meta property="og:description" content="Install the dsh-redteam bundle, accept the Rules of Engagement, and run a PTES engagement from the DeepSeek Harness sidebar — with the approval gate, evidence vault and report formats an operator actually hands over.">
+<meta property="og:site_name" content="dsh-redteam">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="dsh-redteam plugin guide — install and use cases">
+<meta property="og:description" content="Install the dsh-redteam plugin, scope an engagement, run PTES phases, survive the approval gate and hand over hashed evidence without breaking flow.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html">
-<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og/dsh-redteam-plugin-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The dsh-redteam plugin: guidance and use cases — dsh-redteam field note on DeepSeek Harness.">
+<meta property="article:published_time" content="2026-11-27T00:00:00Z">
+<meta property="article:modified_time" content="2026-11-27T00:00:00Z">
+<meta property="article:author" content="https://www.sm0k3.net">
+<meta property="article:section" content="DeepSeek Harness">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dsh-redteam plugin guide — install and use cases">
+<meta name="twitter:description" content="Install the dsh-redteam plugin, scope an engagement, run PTES phases, survive the approval gate and hand over hashed evidence without breaking flow.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og/dsh-redteam-plugin-guide.png">
+<meta name="twitter:image:alt" content="The dsh-redteam plugin: guidance and use cases — dsh-redteam field note on DeepSeek Harness.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="https://sm0k3net.github.io/dsh-redteam/sitemap.xml">
+<link rel="alternate" type="application/atom+xml" title="dsh-redteam — articles" href="https://sm0k3net.github.io/dsh-redteam/feed.xml">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/article.css">
 <script>
   (() => {
     try {
-      document.documentElement.classList.add('js');
       const saved = localStorage.getItem('dsh-redteam-theme');
-      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       document.documentElement.dataset.theme = theme;
     } catch { /* default dark */ }
+    document.documentElement.classList.add('js');
   })();
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "The dsh-redteam plugin: guidance and use cases",
-  "description": "Install the dsh-redteam bundle, accept the Rules of Engagement, and run a PTES engagement from the DeepSeek Harness sidebar — with the approval gate, evidence vault and report formats an operator actually hands over.",
-  "datePublished": "2026-11-27",
-  "dateModified": "2026-11-27",
-  "author": { "@type": "Person", "name": "Uladzislau Murashka", "url": "https://www.sm0k3.net",
-              "sameAs": ["https://www.linkedin.com/in/sm0k3/", "https://github.com/sm0k3net"] },
-  "publisher": { "@type": "Organization", "name": "dsh-redteam", "url": "https://sm0k3net.github.io/dsh-redteam/" },
-  "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html",
+      "name": "dsh-redteam plugin guide — install and use cases",
+      "description": "Install the dsh-redteam plugin, scope an engagement, run PTES phases, survive the approval gate and hand over hashed evidence without breaking flow.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html#article"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og/dsh-redteam-plugin-guide.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html#article",
+      "headline": "The dsh-redteam plugin: guidance and use cases",
+      "description": "Install the dsh-redteam plugin, scope an engagement, run PTES phases, survive the approval gate and hand over hashed evidence without breaking flow.",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      },
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og/dsh-redteam-plugin-guide.png",
+        "width": 1200,
+        "height": 630
+      },
+      "articleSection": "DeepSeek Harness",
+      "keywords": [
+        "dsh-redteam",
+        "DeepSeek Harness",
+        "penetration testing",
+        "PTES",
+        "evidence"
+      ],
+      "wordCount": 2428,
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "isAccessibleForFree": true,
+      "copyrightHolder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://sm0k3net.github.io/dsh-redteam/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The dsh-redteam plugin: guidance and use cases",
+          "item": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -79,9 +227,9 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.1.1 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.1.0</span>
+        <span class="header-cta-label">Download v1.1.1</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -124,7 +272,7 @@
     <article class="prose">
       <h2 id="what-it-is">What it is, and what it is not</h2>
       <p>dsh-redteam is a DeepSeek Harness bundle that turns the sidebar into a penetration-testing workbench. It has two halves that share one store: a Host plugin that registers 41 <code>pentest_*</code> tools, a PTES phase engine, a Kali executor, an evidence vault and a report writer; and a browser client that registers a native right-sidebar panel with six tabs and eight drawers. The agent works the engagement; the operator watches, authorises and intervenes.</p>
-      <p>The shape is deliberately conventional: nine PTES-derived phases, a <code>Goal → Intent → Fact → Finding → Asset</code> graph, scope with exclusions, and artifacts generated from the store rather than from model memory. The bundle is MIT licensed, has no npm dependencies, and runs unchanged on a checkout; the documented suite is 469 <code>node:test</code> cases, 467 passing with two environment-dependent skips (the opt-in Docker check and one browser test whose external demo target was unreachable).</p>
+      <p>The shape is deliberately conventional: nine PTES-derived phases, a <code>Goal → Intent → Fact → Finding → Asset</code> graph, scope with exclusions, and artifacts generated from the store rather than from model memory. The bundle is MIT licensed, has no npm dependencies, and runs unchanged on a checkout; the documented suite is 498 <code>node:test</code> cases, 496 passing with two environment-dependent skips (the opt-in Docker check and one browser test whose external demo target was unreachable).</p>
       <p>It is equally important to say what it is not. It is <strong>not a scanner</strong>: no discovery engine decides what to attack; it runs the tools you authorise, through a scope check, and records what happened. It is <strong>not a hosted service</strong>: state lives under <code>$DSH_HOME/redteam/</code>, and the panel talks to the local Host over same-origin HTTP and SSE. It is <strong>not self-propagating</strong>: no worm, no persistence outside the DSH profile, no exfiltration path. And it is <strong>not an authorisation authority</strong>: it records the Rules of Engagement and enforces the scope you enter, but it cannot verify that you were permitted to test the target.</p>
 
       <h2 id="install">Install and first run</h2>
@@ -165,7 +313,7 @@ and stop before exploitation.</code></pre>
       <p><strong>Flow</strong> is the graph — goals, intents, facts, findings and assets, with labelled <code>spawns</code>, <code>yields</code>, <code>derived_from</code>, <code>proves</code> and <code>parent</code> edges. Selecting a node opens the tool run behind it: command, exit code, output excerpt and linked evidence. <strong>Activity</strong> lists every invocation with target, category, runtime, worker, duration and a kill control, including blocked and denied runs — that is how you see a gate working. <strong>Findings</strong> is a sortable table with CVSS, CWE, OWASP, WSTG and status, and promotes a finding into the report. <strong>Assets</strong> holds hosts, URLs, services, accounts and cloud resources. <strong>Report</strong> generates and downloads deliverables. <strong>Audit</strong> shows the bounded tail of the append-only trail.</p>
 
       <figure>
-        <img src="../assets/img/flow-dark.png" width="820" height="1000" alt="Red Team Flow tab in dark theme with the PTES phase rail, mode banner and live engagement graph" loading="lazy">
+        <img src="../assets/img/flow-dark.png" width="820" height="1000" alt="Red Team Flow tab in dark theme with the PTES phase rail, mode banner and live engagement graph" loading="lazy" decoding="async">
         <figcaption><b>The Flow tab, dark theme.</b> The left rail is the nine-phase PTES engine with per-phase status and tools; the canvas is the live graph. The banner is the authorisation gate: no RoE acceptance, no gated phase. This 1.0 capture was taken in SAFE mode; the badge always shows the mode the engagement is running in.</figcaption>
       </figure>
 
@@ -173,7 +321,7 @@ and stop before exploitation.</code></pre>
       <p>The 1.1 release widened the hand-off surface without changing that shape. <code>pentest_report</code> writes DOCX as well as Markdown, HTML, JSON, PDF and slides; HTML and DOCX embed the evidence screenshots with their ids, targets and SHA-256 values. <code>pentest_export_bundle</code> packages every report, the vault, findings CSV/JSON, state, audit trail and tool runs into one deterministic ZIP with a manifest and checksums. <code>pentest_nuclei</code> runs scoped, rate-limited template scans; <code>pentest_skills</code> exposes 20 auditable playbooks; and the Report tab was rebuilt around a risk dashboard, coverage and a retest register.</p>
 
       <figure>
-        <img src="../assets/img/tools-light.png" width="820" height="1000" alt="Tool manager drawer with Docker connected, curated Kali catalogue, package versions, sizes and per-tool remove controls" loading="lazy">
+        <img src="../assets/img/tools-light.png" width="820" height="1000" alt="Tool manager drawer with Docker connected, curated Kali catalogue, package versions, sizes and per-tool remove controls" loading="lazy" decoding="async">
         <figcaption><b>Tool manager, Docker connected.</b> The curated catalogue with apt versions, sizes and per-tool removal. This is a 1.0 capture from its demo container; the current catalogue ships 47 tools. Installs and removals run inside the plugin-owned <code>dsh-redteam-kali</code> container, never on the host.</figcaption>
       </figure>
 
@@ -188,14 +336,14 @@ and stop before exploitation.</code></pre>
       <p><strong>The gate.</strong> Now the agent proposes something irreversible — validating a finding with a Metasploit module, for example. In optional SAFE mode the call does not run. It produces an approval card containing the exact command, the target, the scope result, the phase, the worker, the rationale and the expected impact, with three decisions: <strong>Deny</strong>, <strong>Approve for this phase</strong> and <strong>Approve once</strong>. If nobody answers within the configured timeout (five minutes by default), the request expires and the tool call returns a denial. The agent is told not to retry in a loop; it has no tool that can resolve the card.</p>
 
       <figure>
-        <img src="../assets/img/approval-light.png" width="820" height="1000" alt="Safe-mode approval modal showing a Metasploit command, target, in-scope result, phase, rationale and three decision buttons" loading="lazy">
+        <img src="../assets/img/approval-light.png" width="820" height="1000" alt="Safe-mode approval modal showing a Metasploit command, target, in-scope result, phase, rationale and three decision buttons" loading="lazy" decoding="async">
         <figcaption><b>The approval gate, in opt-in SAFE mode.</b> The operator sees the exact command, the target, whether it is in scope, the phase, the worker, the rationale and the expected impact before choosing deny, approve-for-phase or approve-once.</figcaption>
       </figure>
 
       <p><strong>Evidence.</strong> Screenshots, HTTP exchanges, tool output and notes land in the evidence vault. Each record is written once under the session's directory with a SHA-256 over the stored bytes, a per-record <code>meta.json</code> and an append-only manifest. The drawer shows the hash, the target, the kind and the linked finding; the package button builds a ZIP with <code>manifest.json</code>, a README carrying the authorisation disclaimer, and <code>sha256sums.txt</code>.</p>
 
       <figure>
-        <img src="../assets/img/evidence-light.png" width="820" height="1000" alt="Evidence drawer with three hash-stamped captures showing SHA-256 values, linked finding and download controls" loading="lazy">
+        <img src="../assets/img/evidence-light.png" width="820" height="1000" alt="Evidence drawer with three hash-stamped captures showing SHA-256 values, linked finding and download controls" loading="lazy" decoding="async">
         <figcaption><b>The evidence vault.</b> Three captures of different kinds, each with its size, timestamp, SHA-256 and linked finding. A third party can verify the hand-off from the hashes and the manifest without trusting the report that cites them.</figcaption>
       </figure>
 
@@ -227,7 +375,7 @@ and stop before exploitation.</code></pre>
       </ul>
 
       <figure>
-        <img src="../assets/img/report-light.png" width="820" height="1000" alt="Report tab from the 1.0 release with its format choices and an empty generated-files list" loading="lazy">
+        <img src="../assets/img/report-light.png" width="820" height="1000" alt="Report tab from the 1.0 release with its format choices and an empty generated-files list" loading="lazy" decoding="async">
         <figcaption><b>The Report tab.</b> Six formats from one stored model, DOCX included; this 1.0 capture predates the DOCX option and shows no generated files yet. Generation is an audited action, and a report produced before the completion checklist is marked as a draft.</figcaption>
       </figure>
 
@@ -317,7 +465,7 @@ and stop before exploitation.</code></pre>
 
       <div class="article-footer">
         <div class="article-author">
-          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka">
+          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka" loading="lazy" decoding="async">
           <div class="who">
             <b>Uladzislau Murashka</b>
             <span>Offensive security · AI &amp; automation engineering · <a href="https://www.sm0k3.net" rel="noopener">sm0k3.net</a></span>
@@ -330,7 +478,7 @@ and stop before exploitation.</code></pre>
 
         <div class="cta-row">
           <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
-          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.1.0</a>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.1.1</a>
           <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
         </div>
       </div>
@@ -392,7 +540,7 @@ and stop before exploitation.</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.1.1 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
       <a class="to-top" href="#main">Back to top ↑</a>
     </div>
