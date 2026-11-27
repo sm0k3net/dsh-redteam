@@ -499,13 +499,14 @@ test('browser: discovery prefers the headless shell, newest revision first', asy
       });
 
     const preferred = make().status();
-    assert.equal(preferred.available, true, preferred.reason);
+    // Availability also needs the DevTools transport; Node 20 has no global WebSocket.
+    assert.equal(preferred.available, typeof globalThis.WebSocket === 'function', preferred.reason);
     assert.equal(preferred.executable, path.resolve(newShell));
     assert.equal(preferred.version, '159.0.8154.6');
     assert.notEqual(preferred.executable, path.resolve(newFull), 'newer full Chrome must not win by default');
 
     const full = make({ preferHeadlessShell: false }).status();
-    assert.equal(full.available, true, full.reason);
+    assert.equal(full.available, typeof globalThis.WebSocket === 'function', full.reason);
     assert.equal(full.executable, path.resolve(newFull));
     assert.equal(full.version, '160.0.2.3');
 
