@@ -1,0 +1,1 @@
+`dsh-redteam` is MIT licensed. Use it only against systems you are authorized to test. — [Report a vulnerability](https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md) · [Issues](https://github.com/sm0k3net/dsh-redteam/issues)

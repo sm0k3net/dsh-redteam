@@ -1,0 +1,29 @@
+**dsh-redteam**
+
+**Start here**
+- [Home](Home)
+- [Installation](Installation)
+- [Quick start](Quick-Start)
+- [Panel tour](Panel-Tour)
+- [Engagement and graph](Engagement-and-Graph)
+
+**Reference**
+- [Agent tools](Agent-Tools)
+- [Configuration](Configuration)
+- [Kali toolbox](Kali-Toolbox)
+- [Wordlists](Wordlists)
+- [OSINT](OSINT)
+- [Web and API testing](Web-and-API-Testing)
+- [Evidence and reports](Evidence-and-Reports)
+- [Scope and safety](Scope-and-Safety)
+- [Architecture](Architecture)
+
+**Operations**
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+
+**Project**
+- [Contributing](Contributing)
+- [Roadmap](Roadmap)
+- [Release notes 1.0.0](Release-Notes-1.0.0)
+- [Repository](https://github.com/sm0k3net/dsh-redteam)
