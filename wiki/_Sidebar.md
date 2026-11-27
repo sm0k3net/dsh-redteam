@@ -1,5 +1,8 @@
 **dsh-redteam**
 
+- [Website](https://sm0k3net.github.io/dsh-redteam/)
+- [Sample deliverables](Samples)
+
 **Start here**
 - [Home](Home)
 - [Installation](Installation)
