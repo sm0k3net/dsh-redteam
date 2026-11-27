@@ -147,7 +147,7 @@ default and tightens finding verification.
   `test/topology.test.mjs` (model building, layout, bounds, keyboard focus helpers) and
   `test/skills.test.mjs` (skill registry integrity, filters, recommendations and knowledge
   references).
-- Full suite: **469 tests, 467 passing, 0 failing, 2 skipped**. The skips are environment-dependent,
+- Full suite: **485 tests, 484 passing, 0 failing, 1 skipped** on a workstation with network access (the opt-in Docker test). CI additionally skips a live-browser test when its external demo target is unreachable. The skips are environment-dependent,
   not failures: the opt-in live Docker check (`REDTEAM_DOCKER_TEST=1`) and one browser end-to-end
   test whose external demo target (`demo.testfire.net`) was unreachable from this host.
 - New suites also cover the offensive-skills library (selection, phase filters, ATT&CK/WSTG

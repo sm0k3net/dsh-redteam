@@ -73,7 +73,7 @@ a timed-out snapshot retries once.
 
 - `node scripts/build-client.mjs`, `node --check index.js` and `node --check client.js` pass; the
   rebuild is idempotent.
-- `node --test test/*.test.mjs`: **469 tests, 467 passing, 0 failing, 2 skipped**. The skips are
+- `node --test test/*.test.mjs`: **485 tests, 484 passing, 0 failing, 1 skipped** on a workstation with network access (the opt-in Docker test); CI also skips a live-browser test when its external demo target is unreachable. The skips are
   environment-dependent: the opt-in live Docker check (`REDTEAM_DOCKER_TEST=1`) and one browser
   end-to-end test whose external demo target (`demo.testfire.net`) was unreachable from this host.
 - New suites cover DOCX package structure and XML escaping, embedded images, the HTML data-URI
