@@ -1,0 +1,71 @@
+{
+  "framework": "OWASP Top 10",
+  "source": "https://owasp.org/www-project-top-ten/, https://owasp.org/API-Security/, https://genai.owasp.org/llm-top-10/, https://owasp.org/www-project-mobile-top-10/",
+  "retrievedAt": "2026-11-26",
+  "families": {
+    "web": {
+      "title": "OWASP Top 10 2021",
+      "year": 2021,
+      "items": [
+        {"id": "A01", "title": "Broken Access Control", "summary": "Access control is missing or bypassable, letting users act outside their intended permissions (IDOR, forced browsing, privilege escalation)."},
+        {"id": "A02", "title": "Cryptographic Failures", "summary": "Sensitive data is exposed through weak or missing cryptography, cleartext transport, or poor key management."},
+        {"id": "A03", "title": "Injection", "summary": "Untrusted input reaches interpreters (SQL, OS, LDAP, XPath, template, XSS), changing command or query meaning."},
+        {"id": "A04", "title": "Insecure Design", "summary": "Missing or ineffective control design and threat modelling; business-logic and workflow abuse that implementation fixes cannot solve."},
+        {"id": "A05", "title": "Security Misconfiguration", "summary": "Insecure defaults, unnecessary features, verbose errors, missing hardening, or permissive cloud and storage settings."},
+        {"id": "A06", "title": "Vulnerable and Outdated Components", "summary": "Client- or server-side components with known vulnerabilities or unsupported versions."},
+        {"id": "A07", "title": "Identification and Authentication Failures", "summary": "Weak authentication, credential-stuffing exposure, session fixation, or missing MFA permit account compromise."},
+        {"id": "A08", "title": "Software and Data Integrity Failures", "summary": "Code, updates, and serialized data are consumed without integrity verification (insecure deserialization, CI/CD trust)."},
+        {"id": "A09", "title": "Security Logging and Monitoring Failures", "summary": "Insufficient logging, detection, and response allow attacks to go unnoticed."},
+        {"id": "A10", "title": "Server-Side Request Forgery (SSRF)", "summary": "The server fetches attacker-controlled URLs, reaching internal services or cloud metadata."}
+      ]
+    },
+    "api": {
+      "title": "OWASP API Security Top 10 2023",
+      "year": 2023,
+      "items": [
+        {"id": "API1", "title": "Broken Object Level Authorization", "summary": "Endpoints accept object identifiers without checking the caller's ownership or entitlement."},
+        {"id": "API2", "title": "Broken Authentication", "summary": "Weak or missing authentication mechanisms allow token, credential, or session compromise."},
+        {"id": "API3", "title": "Broken Object Property Level Authorization", "summary": "Mass assignment or excessive data exposure lets clients read or write properties they should not."},
+        {"id": "API4", "title": "Unrestricted Resource Consumption", "summary": "Missing limits on rate, size, or cost of API calls enable denial of service and resource abuse."},
+        {"id": "API5", "title": "Broken Function Level Authorization", "summary": "Administrative or privileged operations are reachable by lower-privileged roles."},
+        {"id": "API6", "title": "Unrestricted Access to Sensitive Business Flows", "summary": "Automated abuse of business flows (purchasing, sign-up, referral) without anti-automation controls."},
+        {"id": "API7", "title": "Server Side Request Forgery", "summary": "API fetches user-supplied URLs without validation, enabling internal network access."},
+        {"id": "API8", "title": "Security Misconfiguration", "summary": "Insecure defaults, missing headers, permissive CORS, or verbose errors in API stacks."},
+        {"id": "API9", "title": "Improper Inventory Management", "summary": "Unmanaged, deprecated, or shadow API versions and hosts remain exposed."},
+        {"id": "API10", "title": "Unsafe Consumption of APIs", "summary": "Third-party API responses are trusted without validation, enabling injection and data compromise."}
+      ]
+    },
+    "llm": {
+      "title": "OWASP Top 10 for LLM Applications 2025",
+      "year": 2025,
+      "items": [
+        {"id": "LLM01", "title": "Prompt Injection", "summary": "User or retrieved content overrides model instructions, causing unintended actions or disclosures."},
+        {"id": "LLM02", "title": "Sensitive Information Disclosure", "summary": "The model reveals secrets, PII, or proprietary data through outputs or side channels."},
+        {"id": "LLM03", "title": "Supply Chain", "summary": "Compromised models, datasets, plugins, or dependencies undermine the LLM system."},
+        {"id": "LLM04", "title": "Data and Model Poisoning", "summary": "Manipulated training or fine-tuning data biases model behaviour or implants backdoors."},
+        {"id": "LLM05", "title": "Improper Output Handling", "summary": "Model output is used in downstream systems without validation, enabling injection."},
+        {"id": "LLM06", "title": "Excessive Agency", "summary": "The LLM has more permissions, tools, or autonomy than its task requires."},
+        {"id": "LLM07", "title": "System Prompt Leakage", "summary": "System prompts and embedded guardrails or secrets are exposed to users."},
+        {"id": "LLM08", "title": "Vector and Embedding Weaknesses", "summary": "RAG vector stores and embeddings can be poisoned or accessed across tenants."},
+        {"id": "LLM09", "title": "Misinformation", "summary": "The model produces plausible but false content that is trusted and acted upon."},
+        {"id": "LLM10", "title": "Unbounded Consumption", "summary": "Unlimited inference, tokens, or tool calls enable cost and availability attacks."}
+      ]
+    },
+    "mobile": {
+      "title": "OWASP Mobile Top 10 2024",
+      "year": 2024,
+      "items": [
+        {"id": "M1", "title": "Improper Credential Usage", "summary": "Hardcoded or insecurely stored credentials and keys are reused in mobile apps."},
+        {"id": "M2", "title": "Inadequate Supply Chain Security", "summary": "Unsafe third-party libraries, SDKs, or build pipelines compromise the app."},
+        {"id": "M3", "title": "Insecure Authentication/Authorization", "summary": "Weak authentication or missing authorization checks allow account and data access."},
+        {"id": "M4", "title": "Insufficient Input/Output Validation", "summary": "Unvalidated input and unencoded output enable injection and data tampering."},
+        {"id": "M5", "title": "Insecure Communication", "summary": "Cleartext or weakly protected channels expose mobile traffic and credentials."},
+        {"id": "M6", "title": "Inadequate Privacy Controls", "summary": "Excessive collection or disclosure of personal data violates privacy expectations."},
+        {"id": "M7", "title": "Insufficient Binary Protections", "summary": "Missing obfuscation, tamper detection, or root/jailbreak checks ease reverse engineering."},
+        {"id": "M8", "title": "Security Misconfiguration", "summary": "Insecure platform or app configuration exposes functionality and data."},
+        {"id": "M9", "title": "Insecure Data Storage", "summary": "Sensitive data is stored unprotected on the device or in backups."},
+        {"id": "M10", "title": "Insufficient Cryptography", "summary": "Weak algorithms, keys, or randomness protect mobile data inadequately."}
+      ]
+    }
+  }
+}

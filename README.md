@@ -1,0 +1,267 @@
+<div align="center">
+
+# dsh-redteam
+
+**A Red Team workbench for [DeepSeek Harness](https://github.com/deepseek-ai/dsh) — PTES engagement engine, live attack graph, Kali toolbox and evidence-backed reporting inside the agent's own sidebar.**
+
+[![CI](https://github.com/sm0k3net/dsh-redteam/actions/workflows/ci.yml/badge.svg)](https://github.com/sm0k3net/dsh-redteam/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
+[![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/dsh)
+[![Tools](https://img.shields.io/badge/agent%20tools-38-2f855a.svg)](docs/TOOLS.md)
+[![Tests](https://img.shields.io/badge/tests-361%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/flow-light.png">
+  <img alt="Red Team panel: PTES phase stepper, live Goal–Intent–Fact–Finding–Asset graph and inspector in the DSH right sidebar" src="docs/images/flow-light.png" width="820">
+</picture>
+
+</div>
+
+---
+
+`dsh-redteam` turns DeepSeek Harness into an operator-controlled penetration-testing
+workbench. The agent gets 38 `pentest_*` tools; you get a native right-sidebar panel that
+shows the engagement as it happens — phases, findings, command output, approvals, evidence
+and the final report. Both halves read and write the same store, so nothing the agent does is
+invisible and nothing you approve is unrecorded.
+
+It is built for authorized testing: Safe mode gates every exploitation-class command behind an
+operator decision, the engagement scope is enforced in code, and the audit trail is
+append-only.
+
+## Why it exists
+
+Most "AI pentest" setups are a chat window plus shell access: no scope, no evidence chain, no
+artifacts an auditor would accept. This plugin makes the engagement the primary object.
+
+| | |
+|---|---|
+| **The graph is the report** | Goals, intents, facts, findings and assets are recorded as the work happens; reports are generated from that store, never from model memory. |
+| **One store, two surfaces** | Every tool call, phase change, finding and approval appears live in the sidebar, and every operator action is visible to the agent. |
+| **Human authorization is structural** | The agent cannot accept the Rules of Engagement, switch to DEFAULT mode, or resolve its own approval. Those three actions exist only in the operator's panel. |
+| **Scope is enforced, not documented** | Browser navigation, HTTP requests, API fuzzing, OSINT and tool execution validate the target against the engagement scope with exclusions winning. |
+| **Evidence is immutable** | Every capture is hashed (SHA-256), stored write-once and packaged with a manifest and `sha256sums.txt`. |
+| **Standards come from data** | PTES, OWASP WSTG v4.2 (97 tests), OWASP Top 10 (Web/API/LLM/Mobile), NIST SP 800-115, CWE (62) and MITRE ATT&CK (57 techniques) ship as a queryable knowledge base, so the agent cites rather than recalls. |
+
+## Features
+
+### Engagement & methodology
+
+- **PTES phase engine** — pre-engagement → recon → enumeration → vulnerability analysis →
+  exploitation → privilege escalation → lateral movement → post-exploitation → reporting.
+  One-step-at-a-time forward movement, free backtracking when new facts invalidate a finding.
+- **Scope & RoE gate** — targets, CIDRs, domains and exclusions; RoE acceptance with client,
+  contact, dates and notes. Gated phases refuse to start before acceptance.
+- **Live flow graph** — `Goal → Intent → Fact → Finding → Asset` with labelled `parent`,
+  `yields`, `derived_from`, `proves` and `spawns` edges, type colours, zoom/pan/fit, phase
+  filters and an inspector that shows the raw tool run behind any node.
+- **Methodology knowledge base** — `pentest_methodology` answers with WSTG test ids, OWASP
+  categories, CWE, ATT&CK techniques, NIST phases, and recommends tests for an asset type.
+
+### Execution
+
+- **Kali toolbox** — a plugin-owned `dsh-redteam-kali` container from `kalilinux/kali-rolling`,
+  created hardened (all capabilities dropped, then only the apt/dpkg and raw-network ones added
+  back; `no-new-privileges`, `--init`, PID limit). Curated 31-tool catalogue plus
+  `apt-cache search`, install and remove.
+- **Degraded host mode** — if Docker is unreachable the executor falls back to tools already on
+  `PATH` and the panel says so; installation never touches the host with `apt`.
+- **Real browser** — isolated Chromium sessions per engagement: navigate, snapshot
+  DOM/forms/links/scripts, click, fill, submit, evaluate JS, screenshot, inspect
+  cookies/storage/network/console. Out-of-scope navigation is blocked at the document level.
+- **Web assessment** — bounded HTTP pass: security headers, cookie flags, CSRF heuristics,
+  technology and endpoint extraction, safe probes for `/.git/HEAD`, `/.env`, `/server-status`,
+  robots/sitemap/security.txt; findings carry WSTG and OWASP references.
+- **API testing** — OpenAPI/Swagger and GraphQL introspection, browser-observed traffic,
+  JavaScript bundle mining and bounded path probing; single authenticated requests; controlled
+  SQLi/XSS/LFI/SSRF/NoSQL/redirect/traversal/IDOR/format fuzzing with anomaly detection against
+  a benign baseline.
+
+### Knowledge & artifacts
+
+- **Wordlists** — bundled compact lists (directories, DNS, passwords, usernames, LFI, SQLi,
+  XSS, API endpoints) plus operator uploads, resolved per runtime by
+  `pentest_resolve_wordlist`.
+- **AI-enhanced adaptive wordlists** — the Host model route proposes candidates for a category
+  or base list; they are validated, deduplicated, saved as `source:"ai"` lists and synced to the
+  container. Hit/miss feedback and real gobuster/ffuf output bias the next round. Scope context
+  leaves the machine only with explicit consent.
+- **OSINT** — Shodan, VirusTotal, crt.sh, ipinfo, NVD, Hunter, HIBP, AbuseIPDB, OTX,
+  SecurityTrails, Censys, FOFA, ZoomEye, GreyNoise, EmailRep, DeHashed, LeakCheck, GitHub
+  Advisories and Exploit-DB. Results become fact nodes; keys never reach the page.
+- **Evidence vault** — hashed, write-once captures with a browser, filters, per-file download
+  and a ZIP package (manifest + checksums).
+- **Reports** — Markdown, self-contained HTML, JSON, PDF (embedded font, Latin and Cyrillic) and
+  a Markdown slide outline; English and Russian; an Evidence register and an audit appendix.
+  `pentest_report` yields a draft, `pentest_complete_engagement` refuses to finish while phases
+  are open and produces the final set.
+
+## Gallery
+
+| Tool manager | Findings |
+|---|---|
+| ![Tool manager](docs/images/tool-manager-light.png) | ![Findings](docs/images/findings-light.png) |
+
+| Safe-mode approval | Evidence vault |
+|---|---|
+| ![Approval](docs/images/approval-light.png) | ![Evidence](docs/images/evidence-light.png) |
+
+| OSINT | API testing |
+|---|---|
+| ![OSINT](docs/images/osint-light.png) | ![API](docs/images/api-light.png) |
+
+| Browser session | Report |
+|---|---|
+| ![Browser](docs/images/browser-light.png) | ![Report](docs/images/report-light.png) |
+
+Dark theme, Russian UI and narrow-sidebar layouts are in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
+
+## Requirements
+
+| | |
+|---|---|
+| **DeepSeek Harness** | `0.2.2-rc.3` or newer (the plugin is verified against it) |
+| **Node.js** | 20+ (no runtime dependencies, no build step for the Host half) |
+| **Docker** | Optional but recommended for the Kali toolbox. Without it the plugin runs present host tools in a degraded mode. |
+| **Browser** | Chromium/Playwright for the browser and Web-test drawers (auto-discovered) |
+
+## Install
+
+```bash
+git clone https://github.com/sm0k3net/dsh-redteam.git
+cd dsh-redteam
+dsh plugin --profile web add "$PWD"
+```
+
+Restart or refresh the Web UI, open the right sidebar, press **+** and choose **Red Team** (or
+start an engagement with the agent and the panel opens itself).
+
+Optional: give the DSH process access to an existing Docker daemon.
+
+```bash
+sudo ./scripts/enable-docker-access.sh "$USER"
+```
+
+Full instructions, upgrade and uninstall steps: [docs/INSTALL.md](docs/INSTALL.md).
+
+## Quick start
+
+Operator confirms authorization in **Scope & RoE**, then the agent works the engagement:
+
+```text
+Start a Safe-mode engagement named "Acme storefront" for acme.example, scope
+includes that host only. Then run recon, record what you find as facts and
+assets, and stop before exploitation.
+```
+
+```text
+pentest_start_engagement  { name, targets: ["https://acme.example"], client }
+pentest_set_phase         { phase: "recon" }
+pentest_exec              { tool: "nmap", args: ["-sV", "-Pn", "acme.example"] }
+pentest_add_fact          { title: "nginx 1.24 on 443", toolRunId, detail }
+pentest_web_assess        { url: "https://acme.example" }
+pentest_add_finding       { title, cvss: 6.1, cwe: "CWE-16", owasp: "A05:2021", evidence }
+pentest_complete_engagement { formats: ["md", "pdf", "json"] }
+```
+
+The panel follows along: phases tick over, the graph grows, tool output streams in, and the
+report is generated from what was actually stored. Everything the agent does is auditable, and
+exploitation-class commands wait for your click in Safe mode.
+
+## The panel
+
+Six tabs — **Flow**, **Activity**, **Findings**, **Assets**, **Report**, **Audit** — plus nine
+drawers: **Scope & RoE**, **Tool manager**, **Wordlists**, **OSINT**, **Web test**, **API test**,
+**Browser**, **Evidence**, **Approvals**. It docks like every other DSH sidebar tab: drag,
+split, float, fullscreen, resize, per-session layout memory. Light, dark and system appearance
+are inherited from the Host theme tokens; English and Russian are built in.
+
+## Agent tools
+
+38 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
+`add_goal`, `add_intent`, `add_fact`, `add_asset`, `add_finding`, `set_phase`,
+`update_engagement`, `complete_engagement`), execution (`exec`, `setup_toolbox`,
+`tool_inventory`, `install_tool`, `remove_tool`, `tool_search`), wordlists (`wordlists`,
+`resolve_wordlist`, `enhance_wordlist`, `wordlist_feedback`, `wordlist_adapt`), web & API
+(`browser`, `web_assess`, `api_discover`, `api_request`, `api_fuzz`), evidence (`evidence_list`,
+`evidence_add`, `evidence_get`, `evidence_package`, `attach_evidence`), knowledge and
+governance (`osint`, `methodology`, `report`, `approvals`, `audit`).
+
+Every tool: parameters, effects and safety class are documented in
+[docs/TOOLS.md](docs/TOOLS.md).
+
+## Safety model
+
+- **Safe mode is the default.** Tool categories `exploitation`, `privesc`,
+  `lateral`, `exfiltration` and `credential` block on an approval card that shows the exact
+  command, target, phase, rationale and expected impact. Approve once, approve for the phase, or
+  deny — the block returns a denial, never a silent bypass.
+- **Three operator-only actions.** RoE acceptance, mode switching and approval resolution are
+  reachable only from the panel's HTTP bridge, and the engine rejects them for any other actor.
+- **Scope enforcement.** Targets are validated on every acting call; exclusions win; metadata
+  addresses and `file:`/`chrome:`/`data:` URLs are refused.
+- **Append-only audit.** Mode switches, approvals, denials, executions, installs, scope changes
+  and report generation are written to JSONL in `$DSH_HOME/redteam/audit/` and summarised in
+  every report.
+- **No self-propagation.** The plugin implements no worm, no unapproved persistence and no
+  exfiltration beyond the approved scope. The operating doctrine refuses those requests.
+
+Read [docs/SAFETY.md](docs/SAFETY.md) and [SECURITY.md](SECURITY.md) before pointing this at
+anything. Use it only against systems you are authorized to test.
+
+## How it is built
+
+No npm dependencies. Node 20+ builtins and the DSH Host/Client APIs only.
+
+```
+index.js              Host entry: composition, doctrine, lifecycle
+client.js             Generated client artifact (built from src-client/)
+src-client/           Client sources, concatenated by scripts/build-client.mjs
+lib/host/             Store, engine, Kali, wordlists, OSINT, methodology,
+                      browser, web/API testing, evidence, reports, PDF, i18n
+wordlists/            Bundled compact lists + manifest
+locale/               Plugin-manager metadata (en, ru)
+docs/                 User, tool, configuration, safety and architecture docs
+test/                 361 node:test cases (360 pass, 1 opt-in Docker skip)
+```
+
+The architecture, module contracts and data model are in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); contribution workflow and release process in
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/INSTALL.md](docs/INSTALL.md) | Requirements, install, upgrade, uninstall, Docker access |
+| [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end |
+| [docs/TOOLS.md](docs/TOOLS.md) | The 38 agent tools with parameters and effects |
+| [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `cordis.patch.yml` fields, defaults, tuning |
+| [docs/SAFETY.md](docs/SAFETY.md) | Modes, approvals, scope, audit, legal use |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modules, store layout, HTTP bridge, data model |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Build, tests, extending the plugin |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Symptoms and fixes |
+| [docs/FAQ.md](docs/FAQ.md) | Short answers |
+| [Wiki](https://github.com/sm0k3net/dsh-redteam/wiki) | Task-oriented guides and recipes |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+
+## Contributing
+
+Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); report
+security problems privately per [SECURITY.md](SECURITY.md). Be decent to each other —
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Bundled wordlists are compact derivatives of SecLists (MIT); the
+methodology data cites OWASP, NIST, MITRE and the PTES project. See
+[wordlists/README.md](wordlists/README.md) and [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md).
+
+## Disclaimer
+
+`dsh-redteam` is a professional testing tool. Running it against systems without prior written
+authorization is illegal in most jurisdictions and is not a supported use. The authors accept no
+liability for misuse or for damage caused by the tools the operator chooses to run.

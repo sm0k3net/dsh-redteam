@@ -1,0 +1,140 @@
+# Configuration
+
+`dsh-redteam` reads one loader row configuration. Defaults are safe, dangerous values are validated
+before they reach Docker or a process, and container settings apply only at creation. Full rationale:
+[docs/CONFIGURATION.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/CONFIGURATION.md).
+
+## Where the row lives
+
+`cordis.patch.yml` inserts one row into the profile. Edit it in the profile's
+`cordis.patch.yml` (for example `~/.dsh/profiles/web/`) and reload, or pass the values at install.
+
+```yaml
+- insert:
+    - id: dsh-redteam
+      name: dsh-redteam
+      config:
+        defaultMode: safe
+```
+
+## Engagement behaviour
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `defaultMode` | `safe` \| `default` | `safe` | Seeds the mode of a new engagement. A stored engagement keeps its own mode. Any other value falls back to `safe`. |
+
+## Kali container
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `dockerBin` | string | `docker` | Docker command and optional prefix (for example `sudo docker`). Passed as argv, never through a shell. |
+| `containerName` | string | `dsh-redteam-kali` | Plugin-owned container name, labelled `dsh.redteam=1`. |
+| `image` | string | `kalilinux/kali-rolling` | Image used at creation and pull time. |
+| `containerWordlistDir` | string | `/opt/redteam/wordlists` | Directory inside the container that lists are synced into. |
+| `allowHostFallback` | boolean | `true` | Run tools already on the host `PATH` when Docker is unavailable. Install and remove never fall back. |
+
+## Hardening and resource limits
+
+Consumed only at creation; recreating requires `recreate`, which refuses anything unlabelled.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `hardened` | boolean | `true` | Gates the capability flags and `no-new-privileges`. |
+| `capDrop` | string[] | `["ALL"]` | Capabilities dropped. Names must match `^[A-Z][A-Z0-9_]*$`. |
+| `capAdd` | string[] | `NET_RAW`, `NET_ADMIN`, `CHOWN`, `DAC_OVERRIDE`, `FOWNER`, `FSETID`, `SETGID`, `SETUID`, `MKNOD` | Added back after the drop: raw sockets plus what `apt`/`dpkg` needs. |
+| `noNewPrivileges` | boolean | `true` | Adds `--security-opt no-new-privileges=true`. |
+| `init` | boolean | `true` | Adds `--init` so PID 1 reaps orphans. |
+| `pidsLimit` | integer | `2048` | `--pids-limit`; `0..1000000`, where `0` is unlimited. |
+| `memory` | string | unset | `--memory`, for example `512m` or `2g`. |
+| `cpus` | string | unset | `--cpus`, for example `2` or `1.5`. Must be positive. |
+| `tmpfs` | string[] | `[]` | Extra mounts such as `["/tmp:size=512m"]`; no traversal. |
+
+## Execution and approvals
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `execTimeoutMs` | integer | `900000` (15 min) | Default budget per tool call; a call may pass a smaller value, hard ceiling one hour. |
+| `approvalTimeoutMs` | integer | `300000` (5 min) | How long a Safe-mode approval waits before it expires into a denial. |
+| `maxAuditTail` | integer | `400` | Audit entries in the live snapshot; the JSONL file keeps everything. |
+| `maxDelegationDepth` | integer | `1` | Worker delegation depth reported in the snapshot. |
+
+## Browser
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `browser.executable` | string | `""` | Chromium binary. Empty means discover: `DSH_REDTEAM_CHROMIUM`, Playwright cache, `PATH`. |
+| `browser.maxSessions` | integer | `3` | Concurrent sessions, clamped to `1..5`. |
+| `browser.idleTimeoutMs` | integer | `600000` (10 min) | Idle sessions close themselves, clamped to 60 s..1 h. |
+| `browser.headless` | boolean | `true` | Headless mode; set `false` only on a watched machine. |
+| `browser.noSandbox` | boolean | `false` | Adds `--no-sandbox`; weakens Chromium's own sandbox. |
+| `browser.width` / `height` | integer | `1440` / `900` | Viewport, clamped to `800..3840` and `600..2160`. |
+
+## AI wordlists
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `aiEnhancement.enabled` | boolean | `true` | Turns the AI panel and the three wordlist tools off when `false`. |
+| `aiEnhancement.provider` | string | `""` | Provider override; empty uses the Host default route. |
+| `aiEnhancement.model` | string | `""` | Model override; empty uses the Host default route. |
+| `aiEnhancement.maxCandidates` | integer | `300` | Hard cap per generation, clamped to `20..1000`. |
+| `aiEnhancement.allowRemoteContext` | boolean | `false` | When false, context needs `consent:true` or the drawer tick. |
+
+## Evidence and reports
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `evidence.maxRecordBytes` | integer | 32 MiB | Per-record cap. |
+| `evidence.maxSessionRecords` | integer | `5000` | Records per session. |
+| `evidence.maxPackageBytes` | integer | 256 MiB | ZIP package cap. |
+| `evidence.listLimit` | integer | `200` | Default page size for listings. |
+| `fontPath` (or `report.fontPath`) | string | discovered | TrueType font embedded in PDFs; empty auto-discovers DejaVuSans. |
+
+## Credentials and environment
+
+Keys are resolved first hit wins: the DSH credential service (`ctx.credentials`), then the process
+environment, then `$DSH_HOME/osint-keys.env` (0600), then the plugin's `keys` object. Values never
+reach the page, tool output, the audit trail or a report; set them from the OSINT drawer.
+
+| Variable | Effect |
+|---|---|
+| `DSH_HOME` | Root of DSH state; the plugin writes under `$DSH_HOME/redteam/`. |
+| `DSH_REDTEAM_CHROMIUM` | Chromium binary, checked before the Playwright cache and `PATH`. |
+| `REDTEAM_DOCKER_TEST` | `1` enables the opt-in live Docker test. |
+| `SHODAN_API_KEY`, `VT_API_KEY`, `IPINFO_TOKEN`, `NVD_API_KEY`, `HUNTER_API_KEY`, `HIBP_API_KEY`, `ABUSEIPDB_API_KEY`, `OTX_API_KEY`, `SECURITYTRAILS_API_KEY`, `CENSYS_API_ID`, `FOFA_API_KEY`, `ZOOMEYE_API_KEY`, `GREYNOISE_API_KEY`, `EMAILREP_API_KEY`, `DEHASHED_API_KEY`, `LEAKCHECK_API_KEY`, `GITHUB_TOKEN` | OSINT credentials when the credential service is not used. |
+
+## Three example profiles
+
+```yaml
+# strict: no host fallback, long approval window, no model context
+defaultMode: safe
+allowHostFallback: false
+approvalTimeoutMs: 600000
+aiEnhancement: { allowRemoteContext: false }
+```
+
+```yaml
+# lab box with limited resources
+memory: 4g
+cpus: "2"
+tmpfs: ["/tmp:size=1g"]
+browser: { maxSessions: 1, idleTimeoutMs: 300000 }
+```
+
+```yaml
+# CI: no browser UI and no model
+allowHostFallback: false
+aiEnhancement: { enabled: false }
+browser: { headless: true }
+```
+
+## Verifying the effective configuration
+
+```bash
+curl -s http://127.0.0.1:3080/dsh-redteam/health | jq
+```
+
+The payload reports `ok`, `version`, `revision`, routes and the effective `defaultMode`,
+`containerName`, `image`, `allowHostFallback` and phase ids; each run reports its actual runtime.
+
+Related: [Kali toolbox](Kali-Toolbox), [OSINT](OSINT), [Wordlists](Wordlists), and
+[scope and safety](Scope-and-Safety).

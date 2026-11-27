@@ -1,0 +1,54 @@
+# dsh-redteam — repository hygiene
+#
+# client.js is a committed build artifact (built from src-client/ by
+# scripts/build-client.mjs) and docs/images holds the curated screenshots.
+# Neither is ignored here.
+
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/
+package-lock.json.bak
+
+# Build, test and coverage output
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Local DSH state and plugin artifacts — never commit these
+/dsh-redteam-*.tar.gz
+/SHA256SUMS
+.dsh/
+.dsh-*
+/reports/
+/artifacts/
+/evidence/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Editor and IDE noise
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating-system noise
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

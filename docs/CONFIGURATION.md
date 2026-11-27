@@ -1,0 +1,212 @@
+# Configuration
+
+The plugin reads its configuration from the loader row that `cordis.patch.yml` inserts. Defaults
+are safe: nothing here has to be set for a normal engagement. Values are validated at activation
+where a wrong value would be dangerous, and the settings that only affect a *new* Kali container
+never modify one that already exists.
+
+- [Where configuration lives](#where-configuration-lives)
+- [Engagement behaviour](#engagement-behaviour)
+- [Kali container](#kali-container)
+- [Hardening and resource limits](#hardening-and-resource-limits)
+- [Execution and approvals](#execution-and-approvals)
+- [Browser](#browser)
+- [AI wordlists](#ai-wordlists)
+- [Evidence](#evidence)
+- [Reports](#reports)
+- [Credentials and OSINT keys](#credentials-and-osint-keys)
+- [Environment variables](#environment-variables)
+- [Examples](#examples)
+
+## Where configuration lives
+
+The patch inserts one row:
+
+```yaml
+- insert:
+    - id: dsh-redteam
+      name: dsh-redteam
+      config:
+        defaultMode: safe
+        # …
+```
+
+Edit that row in the profile's `cordis.patch.yml` (`~/.dsh/profiles/<profile>/`) and reload the
+plugin, or set the same values when the plugin is added. Defaults below match
+[cordis.patch.yml](../cordis.patch.yml) and `index.js`.
+
+## Engagement behaviour
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `defaultMode` | `safe` \| `default` | `safe` | First-install security mode for a new engagement. A stored engagement keeps its own mode; this only seeds new ones. Only `safe` and `default` are accepted — anything else falls back to `safe`. |
+
+## Kali container
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `dockerBin` | string | `docker` | Docker command, arguments allowed (e.g. `sudo docker`). Passed as an argv prefix, never through a shell. |
+| `containerName` | string | `dsh-redteam-kali` | Name of the plugin-owned container. Containers are labelled `dsh.redteam=1`. |
+| `image` | string | `kalilinux/kali-rolling` | Image used when the container is created. |
+| `containerWordlistDir` | string | `/opt/redteam/wordlists` | Where bundled and custom lists are synced inside the container. |
+| `allowHostFallback` | boolean | `true` | When Docker is unavailable, run tools already present on the host `PATH` in a clearly marked degraded mode. Set `false` to refuse host execution entirely. Install and remove never fall back: `apt` is only ever run inside the container. |
+
+The container is created with `--restart unless-stopped` and a label. It is never recreated
+implicitly; only `ensure({ recreate: true })`, which the panel exposes as an explicit action, can
+replace a labelled container.
+
+## Hardening and resource limits
+
+These apply **when a new container is created**. An existing container is not modified.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `hardened` | boolean | `true` | Gates the capability flags and `no-new-privileges`. Turning it off is a deliberate downgrade for debugging. |
+| `capDrop` | string[] | `["ALL"]` | Capabilities dropped. Names must match `^[A-Z][A-Z0-9_]*$`. |
+| `capAdd` | string[] | `NET_RAW`, `NET_ADMIN`, `CHOWN`, `DAC_OVERRIDE`, `FOWNER`, `FSETID`, `SETGID`, `SETUID`, `MKNOD` | Added back on top of the drop. `NET_RAW`/`NET_ADMIN` keep SYN scans, masscan, Metasploit raw sockets and Responder working; the remainder is what `apt`/`dpkg` needs in a `--cap-drop ALL` container. Verified against `kalilinux/kali-rolling`. |
+| `noNewPrivileges` | boolean | `true` | Adds `--security-opt no-new-privileges`. |
+| `init` | boolean | `true` | Adds `--init` so PID 1 reaps orphans. |
+| `pidsLimit` | integer | `2048` | `--pids-limit`. Valid range `0..1000000`, where `0` means unlimited. |
+| `memory` | string | `""` (unset) | `--memory`, e.g. `512m`, `2g`. Must match a digits + unit form. |
+| `cpus` | string | `""` (unset) | `--cpus`, e.g. `2` or `1.5`. Must be a positive number. |
+| `tmpfs` | string[] | `[]` | Extra `--tmpfs` mounts, e.g. `["/tmp:size=512m"]`. Validated as `path[:options]` with no path traversal. |
+
+Invalid values fail validation at container creation with a readable error rather than being
+passed to Docker.
+
+## Execution and approvals
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `execTimeoutMs` | integer | `900000` (15 min) | Default budget for one tool call. `pentest_exec` may pass a smaller `timeoutMs`. |
+| `approvalTimeoutMs` | integer | `300000` (5 min) | How long a Safe-mode approval waits before it expires and the call returns a denial. |
+| `maxAuditTail` | integer | `400` | Audit entries kept in the live snapshot. The full trail always stays in the JSONL file. |
+| `maxDelegationDepth` | integer | `1` | Depth of worker delegation reported in the snapshot. Raise only if you build presets that fan work out further. |
+
+## Browser
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `browser.executable` | string | `""` | Chromium binary. Empty means discover: `DSH_REDTEAM_CHROMIUM`, the Playwright cache, then `PATH`. |
+| `browser.maxSessions` | integer | `3` | Concurrent isolated sessions. Clamped to `1..5`. |
+| `browser.idleTimeoutMs` | integer | `600000` (10 min) | Idle sessions close themselves. Clamped to `60s..1h`. |
+| `browser.headless` | boolean | `true` | Headless mode. Set `false` only on a machine you are watching. |
+| `browser.noSandbox` | boolean | `false` | Adds `--no-sandbox`. Needed inside some containers; it weakens Chromium's own sandbox, so prefer fixing the environment. |
+| `browser.width` / `browser.height` | integer | `1440` / `900` | Viewport. Clamped to `800..3840` and `600..2160`. |
+
+Every browser session is a separate process with a temporary profile; navigation is restricted to
+the engagement scope regardless of these values (see [SAFETY.md](SAFETY.md)).
+
+## AI wordlists
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `aiEnhancement.enabled` | boolean | `true` | Turns the AI panel and the three wordlist tools off. |
+| `aiEnhancement.provider` | string | `""` | Provider for generation. Empty uses the Host's default model route. |
+| `aiEnhancement.model` | string | `""` | Model id. Empty uses the Host's default model route. |
+| `aiEnhancement.maxCandidates` | integer | `300` | Hard cap per generation. Clamped to `20..1000`. |
+| `aiEnhancement.allowRemoteContext` | boolean | `false` | When `false`, engagement context (target, technologies, observed paths) is only sent if the operator ticks the consent box or the tool passes `consent:true`. Category- and instruction-only generation never needs consent. |
+
+## Evidence
+
+Consumed by the vault; defaults match the module.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `evidence.maxRecordBytes` | integer | 32 MiB | Per-record cap. |
+| `evidence.maxSessionRecords` | integer | 5000 | Records per session. |
+| `evidence.maxPackageBytes` | integer | 256 MiB | ZIP package cap. |
+| `evidence.listLimit` | integer | 200 | Default page size for listings. |
+
+## Reports
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `fontPath` | string | discovered | TrueType font embedded in generated PDFs. Empty auto-discovers DejaVuSans; set it when the distro keeps fonts elsewhere. |
+| `report.fontPath` | string | — | Same value under a nested key, for profiles that group report settings. |
+
+## Credentials and OSINT keys
+
+Keys are resolved in this order, first hit wins:
+
+1. the DSH credential service (`ctx.credentials`),
+2. the process environment,
+3. `$DSH_HOME/osint-keys.env` (0600),
+4. the plugin's `keys` object in configuration.
+
+`keys` accepts service ids to values, for a self-contained profile:
+
+```yaml
+      config:
+        keys:
+          shodan: "…"
+```
+
+Values are never returned to the browser, never written to tool output, and never appear in the
+audit trail. Set them from the OSINT drawer (which writes through the credential service when it
+is available) rather than committing them to a profile file.
+
+Services: `shodan`, `virustotal`, `crtsh` (keyless), `ipinfo`, `nvd`, `hunter`, `hibp`,
+`abuseipdb`, `otx`, `securitytrails`, `censys`, `fofa`, `zoomeye`, `greynoise`, `emailrep`,
+`dehashed`, `leakcheck`, `github-advisories`, `exploitdb` (keyless when `searchsploit` is
+installed).
+
+## Environment variables
+
+| Variable | Effect |
+|---|---|
+| `DSH_HOME` | Root of DSH state. The plugin writes under `$DSH_HOME/redteam/`. |
+| `DSH_REDTEAM_CHROMIUM` | Chromium binary for the browser, checked before the Playwright cache and `PATH`. |
+| `REDTEAM_DOCKER_TEST` | Set to `1` to enable the opt-in live Docker test (`test/docker-live.test.mjs`). |
+| `SHODAN_API_KEY`, `VT_API_KEY`, `IPINFO_TOKEN`, `NVD_API_KEY`, `HUNTER_API_KEY`, `HIBP_API_KEY`, `ABUSEIPDB_API_KEY`, `OTX_API_KEY`, `SECURITYTRAILS_API_KEY`, `CENSYS_API_ID`, `FOFA_API_KEY`, `ZOOMEYE_API_KEY`, `GREYNOISE_API_KEY`, `EMAILREP_API_KEY`, `DEHASHED_API_KEY`, `LEAKCHECK_API_KEY`, `GITHUB_TOKEN` | OSINT credentials when the credential service is not used. |
+
+## Examples
+
+### A minimal, strict profile
+
+```yaml
+- insert:
+    - id: dsh-redteam
+      name: dsh-redteam
+      config:
+        defaultMode: safe
+        allowHostFallback: false
+        approvalTimeoutMs: 600000
+        aiEnhancement:
+          allowRemoteContext: false
+```
+
+### A lab box with limited resources
+
+```yaml
+      config:
+        defaultMode: safe
+        memory: 4g
+        cpus: "2"
+        tmpfs: ["/tmp:size=1g"]
+        browser:
+          maxSessions: 1
+          idleTimeoutMs: 300000
+```
+
+### A CI profile with no browser and no model
+
+```yaml
+      config:
+        allowHostFallback: false
+        aiEnhancement:
+          enabled: false
+        browser:
+          headless: true
+```
+
+## Verifying a configuration
+
+```bash
+curl -s http://<host>:<port>/dsh-redteam/health | jq
+```
+
+The health payload reports the effective mode, container name, image, host-fallback policy and
+phase list. Container-level settings (hardening, limits) are visible from the panel's Tool
+manager and from `docker inspect dsh-redteam-kali`; the executor reports the runtime it actually
+used (`docker` or `host`) on every run.

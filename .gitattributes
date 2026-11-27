@@ -1,0 +1,30 @@
+# Normalise every text file to LF in the repository and in working trees.
+* text=auto eol=lf
+
+# Source, data and documentation
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf diff=markdown
+*.sh text eol=lf
+*.txt text eol=lf
+*.svg text eol=lf
+
+# Generated client artifact — keep the diff readable and mark it as generated.
+client.js text eol=lf linguist-generated=true
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.ttf binary
+*.woff binary
+*.woff2 binary

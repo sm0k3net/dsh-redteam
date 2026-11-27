@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose a change in behaviour, an integration or a workflow improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem before the solution. Changes that weaken scope enforcement,
+        approvals, the audit trail or execution gates will not be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what blocks you today?
+      placeholder: During reporting I need to ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: The smallest change that solves the problem. Mention the affected tab, drawer or tool.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you tried, or other designs you rejected.
+    validations:
+      required: false
+  - type: textarea
+    id: safety-impact
+    attributes:
+      label: Scope and safety impact
+      description: >-
+        Does the proposal touch engagement scope, Safe-mode approvals, the audit trail,
+        evidence integrity or command execution gates? If not, say so explicitly.
+      placeholder: No change to scope, approvals, audit or execution gates.
+    validations:
+      required: true
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: Authorization and conduct
+      options:
+        - label: >-
+            I used dsh-redteam only on systems I own or have explicit written authorization
+            to test, and I agree to the
+            [Code of Conduct](https://github.com/sm0k3net/dsh-redteam/blob/main/CODE_OF_CONDUCT.md).
+          required: true

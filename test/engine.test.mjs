@@ -1,0 +1,303 @@
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { after, before, test } from 'node:test'
+import { Store } from '../lib/host/store.js'
+import { createEngine } from '../lib/host/engine.js'
+
+let root
+let store
+let engine
+let execCalls = 0
+
+before(() => {
+  root = mkdtempSync(join(tmpdir(), 'redteam-engine-'))
+  store = new Store({ root, maxAuditTail: 100 })
+  const kali = {
+    exec: async argv => {
+      execCalls += 1
+      return { exitCode: 0, stdout: `ran ${argv.join(' ')}`, stderr: '', durationMs: 12, runtime: 'host' }
+    },
+    inventory: async () => ({
+      runtime: 'host',
+      degraded: true,
+      docker: { available: false, error: 'no docker', version: '' },
+      container: { name: 'dsh-redteam-kali', state: 'absent', image: 'kalilinux/kali-rolling' },
+      packages: [{ name: 'nmap', installed: true, version: '7.94', size: '1 MB', category: 'recon' }],
+      lastSync: new Date().toISOString(),
+      lastError: '',
+    }),
+    search: async () => ({ runtime: 'host', packages: [] }),
+    install: async pkg => ({ ok: false, error: 'docker-unavailable', hint: 'start docker', package: pkg }),
+    remove: async pkg => ({ ok: false, error: 'docker-unavailable', package: pkg }),
+    kill: async () => ({ ok: true }),
+  }
+  const wordlists = {
+    list: () => [{ id: 'dir-common', name: 'dir-common', category: 'dir', lines: 10, hostPath: '/x', containerPath: '/y' }],
+    resolve: (id, options) => ({ id, arg: '/y', tool: options.tool }),
+    preview: () => ({ lines: [], text: '' }),
+    upload: () => ({ id: 'custom' }),
+    sync: async () => ({ copied: [] }),
+  }
+  const osint = {
+    services: async () => [{ id: 'shodan-host', name: 'Shodan host', category: 'attack-surface', configured: false }],
+    lookup: async (service, query) => ({
+      ok: true,
+      id: service,
+      query,
+      data: { ports: [80] },
+      facts: [{ type: 'fact', title: 'Open port 80', detail: 'shodan', asset: query }],
+    }),
+    setKey: async () => ({ ok: true }),
+    clearKey: async () => ({ ok: true }),
+  }
+  const methodology = {
+    phases: [{ id: 'pre-engagement' }],
+    nextPhase: state => ({ id: state.phases.find(p => p.status === 'pending')?.id ?? 'reporting', reason: '' }),
+  }
+  const reports = {
+    generate: async () => ({ id: 'r1', format: 'md', file: join(root, 'r1.md'), bytes: 10, generatedAt: new Date().toISOString(), content: '# Report' }),
+    list: () => [],
+    read: () => ({ meta: { format: 'md' }, content: 'x' }),
+  }
+  const browser = {
+    status: () => ({ available: true, executable: '/chrome', version: '159', active: 1, maxSessions: 3, sessions: [{ id: 'b1', url: 'http://127.0.0.1', title: 'Lab', latestScreenshot: '/tmp/artifacts/b1-1.png', screenshotCount: 1, networkCount: 2, consoleCount: 0 }] }),
+    launch: async () => ({ ok: true, session: { id: 'b1', url: 'http://127.0.0.1' } }),
+    goto: async () => ({ ok: true, url: 'http://127.0.0.1/login', title: 'Login' }),
+    snapshot: async () => ({ ok: true, title: 'Login', url: 'http://127.0.0.1/login', forms: [], links: [], buttons: [] }),
+    click: async () => ({ ok: true, url: 'http://127.0.0.1', title: 'Home' }),
+    fill: async () => ({ ok: true, url: 'http://127.0.0.1/login', title: 'Login' }),
+    press: async () => ({ ok: true, url: 'http://127.0.0.1/login', title: 'Login' }),
+    eval: async () => ({ ok: true, result: 'ok' }),
+    screenshot: async () => ({ ok: true, file: '/tmp/artifacts/b1-1.png', bytes: 10 }),
+    cookies: async () => ({ ok: true, cookies: [] }),
+    storage: async () => ({ ok: true, local: {}, session: {} }),
+    network: () => ({ ok: true, requests: [] }),
+    console: () => ({ ok: true, messages: [] }),
+    close: async () => ({ ok: true }),
+    closeAll: async () => {},
+  }
+  const apiPentest = {
+    discover: async () => ({ ok: true, baseUrl: 'http://127.0.0.1:8899', endpoints: [{ method: 'GET', url: 'http://127.0.0.1:8899/api/users', path: '/api/users', source: 'openapi' }], spec: { found: true, title: 'Lab API' }, graphql: { found: false }, stats: { requests: 1 } }),
+    request: async () => ({ ok: true, status: 200, body: '{"ok":true}', bodyBytes: 11, durationMs: 4, headers: {} }),
+  }
+  const apiFuzz = {
+    fuzz: async () => ({ ok: true, summary: { requests: 2, anomalies: 1 }, anomalies: [{ parameter: 'id', payload: '1 OR 1=1', status: 500, reason: 'status-change' }], results: [] }),
+    catalog: () => ({ categories: {} }),
+  }
+  const webAudit = {
+    assess: async () => ({ ok: true, finalUrl: 'http://127.0.0.1', status: 200, findings: [{ title: 'Missing CSP', severity: 'medium' }], checks: [], forms: [], cookies: [], endpoints: [], technology: {}, factId: undefined }),
+  }
+  const wordlistAI = {
+    status: () => ({ enabled: true, available: true, provider: 'test-provider', model: 'test-model', reason: 'ready', allowRemoteContext: false, maxCandidates: 300 }),
+    enhance: async payload => ({ ok: true, added: 3, overlap: 1, candidates: ['admin', 'backup', 'api'], list: { id: 'ai-dir-test', name: 'ai-dir-test', category: payload.category || 'dir' }, meta: { category: payload.category || 'dir', mode: 'model' } }),
+    feedback: async payload => ({ ok: true, listId: payload.listId, hits: 1, misses: 0, total: 1 }),
+    adapt: async () => ({ ok: true, added: 2, candidates: ['admin/', 'backup.bak'], list: { id: 'ai-adapt-test' }, meta: { mode: 'local' } }),
+  }
+  engine = createEngine({
+    store,
+    config: { defaultMode: 'safe', approvalTimeoutMs: 400, execTimeoutMs: 5000, containerName: 'dsh-redteam-kali', image: 'kalilinux/kali-rolling' },
+    methodology,
+    kali,
+    wordlists,
+    wordlistAI,
+    browser,
+    webAudit,
+    apiPentest,
+    apiFuzz,
+    osint,
+    reports,
+    log: () => {},
+  })
+})
+
+after(() => {
+  rmSync(root, { recursive: true, force: true })
+})
+
+const session = 'engine-session'
+
+test('starting requires scope', () => {
+  assert.throws(() => engine.startEngagement(session, { name: 'No scope' }, 'agent'), /scope/i)
+  const started = engine.startEngagement(session, { name: 'Lab', targets: ['127.0.0.1'] }, 'agent')
+  assert.equal(started.state.engagement.status, 'active')
+  assert.equal(started.state.phases[0].status, 'running')
+})
+
+test('active tools are refused until RoE is accepted', async () => {
+  await assert.rejects(() => engine.execute(session, { tool: 'nmap', args: [] }), /RoE|Rules of Engagement/i)
+  await assert.rejects(() => engine.browserAction(session, 'launch', { url: 'http://127.0.0.1' }, {}, 'agent'), /RoE|Rules of Engagement/i)
+  await assert.rejects(() => engine.webAssess(session, 'http://127.0.0.1', {}, 'agent'), /RoE|Rules of Engagement/i)
+})
+
+test('RoE acceptance is operator-only and closes pre-engagement', () => {
+  assert.throws(() => engine.acceptRoe(session, { confirmed: true }, 'agent'), /operator/i)
+  const result = engine.acceptRoe(session, { confirmed: true, client: 'Acme' }, 'operator')
+  assert.equal(result.state.engagement.roe.accepted, true)
+  assert.equal(result.state.phases[0].status, 'done')
+  assert.equal(result.state.phases[1].status, 'running')
+})
+
+test('phase order cannot skip ahead', () => {
+  assert.throws(() => engine.setPhase(session, 'exploitation', { status: 'running' }, 'agent'), /phase/i)
+  const result = engine.setPhase(session, 'pre-engagement', { status: 'done' }, 'operator')
+  assert.equal(result.state.phases[0].status, 'done')
+})
+
+test('mode switching requires RoE and an operator', () => {
+  assert.throws(() => engine.setMode(session, 'default', 'agent'), /operator/i)
+  const result = engine.setMode(session, 'default', 'operator')
+  assert.equal(result.state.engagement.mode, 'default')
+  engine.setMode(session, 'safe', 'operator')
+})
+
+test('graph nodes and edges record relationships', () => {
+  const goal = engine.addGoal(session, { title: 'Own the lab' }, 'agent').node
+  const intent = engine.addIntent(session, { title: 'Test auth', goalId: goal.id, wstgIds: ['WSTG-ATHN-01'] }, 'agent').node
+  const fact = engine.addFact(session, { title: 'Default creds work', intentId: intent.id, confidence: 0.9 }, 'agent').node
+  const finding = engine.addFinding(session, { title: 'Weak credentials', cvss: 9.1, cwe: 'CWE-521', factId: fact.id, asset: '127.0.0.1' }, 'agent').node
+  assert.equal(finding.severity, 'critical')
+  const state = engine.stateOf(session)
+  assert.ok(state.edges.some(edge => edge.from === goal.id && edge.to === intent.id))
+  assert.ok(state.edges.some(edge => edge.from === intent.id && edge.to === fact.id && edge.kind === 'yields'))
+  assert.ok(state.edges.some(edge => edge.from === fact.id && edge.to === finding.id && edge.kind === 'proves'))
+  const node = state.nodes.find(item => item.id === finding.id)
+  assert.equal(node.status, 'unverified')
+})
+
+test('safe mode blocks exploitation until the operator approves once', async () => {
+  engine.addFinding(session, { title: 'Exploitable', cvss: 9.8, asset: '127.0.0.1' }, 'agent')
+  const running = engine.execute(session, {
+    tool: 'metasploit',
+    args: ['-x', 'use exploit/mock'],
+    target: '127.0.0.1',
+    rationale: 'Validate the finding',
+  })
+  await new Promise(resolve => setTimeout(resolve, 40))
+  const pending = engine.pendingApprovals(session)
+  assert.equal(pending.length, 1)
+  assert.equal(pending[0].category, 'exploitation')
+  engine.resolveApproval(session, pending[0].id, 'once', 'operator')
+  const result = await running
+  assert.equal(result.status, 'ok')
+  assert.ok(execCalls >= 1)
+  assert.ok(engine.stateOf(session).approvals.some(item => item.status === 'approved_once'))
+})
+
+test('a denied approval returns denied without running the tool', async () => {
+  const before = execCalls
+  const running = engine.execute(session, { tool: 'sqlmap', args: ['-u', 'http://127.0.0.1'] })
+  await new Promise(resolve => setTimeout(resolve, 40))
+  const pending = engine.pendingApprovals(session)[0]
+  engine.resolveApproval(session, pending.id, 'deny', 'operator')
+  const result = await running
+  assert.equal(result.status, 'denied')
+  assert.equal(execCalls, before)
+})
+
+test('an approval timeout expires without being recorded as a denial', async () => {
+  const result = await engine.execute(session, { tool: 'hydra', args: ['-h'] })
+  assert.equal(result.status, 'expired')
+  assert.equal(result.run.status, 'blocked')
+  assert.match(result.message, /no decision yet|ask the operator|retry once/i)
+  const state = engine.stateOf(session)
+  const run = state.toolRuns.find(item => item.id === result.run.id)
+  assert.ok(state.audit.some(item => item.type === 'approval_expired' && item.toolRunId === run.id))
+  assert.ok(!state.audit.some(item => item.type === 'tool_denied' && item.toolRunId === run.id))
+  const approval = state.approvals.find(item => item.id === result.approvalId)
+  assert.equal(approval.status, 'expired')
+})
+
+test('approved for phase lets a later call of the same category run', async () => {
+  const first = engine.execute(session, { tool: 'msfvenom', args: ['-p', 'x'] })
+  await new Promise(resolve => setTimeout(resolve, 30))
+  const pending = engine.pendingApprovals(session)[0]
+  engine.resolveApproval(session, pending.id, 'phase', 'operator')
+  const result = await first
+  assert.equal(result.status, 'ok')
+  const again = await engine.execute(session, { tool: 'msfvenom', args: ['-p', 'y'] })
+  assert.equal(again.status, 'ok')
+})
+
+test('the executor rejects a tool name that could reach a shell', async () => {
+  await assert.rejects(
+    () => engine.execute(session, { tool: 'sqlmap; rm -rf /', args: [] }),
+    /invalid tool name/i,
+  )
+})
+
+test('browser actions and web assessment are audited and recorded', async () => {
+  const launched = await engine.browserAction(session, 'launch', { url: 'http://127.0.0.1' }, {}, 'agent')
+  assert.equal(launched.ok, true)
+  assert.equal(launched.session.id, 'b1')
+  const shot = await engine.browserAction(session, 'screenshot', { id: 'b1' }, {}, 'agent')
+  assert.equal(shot.ok, true)
+  const assessed = await engine.webAssess(session, 'http://127.0.0.1', {}, 'agent')
+  assert.equal(assessed.ok, true)
+  assert.ok(assessed.factId)
+  const state = engine.stateOf(session)
+  assert.ok(state.audit.some(item => item.type === 'browser_action'))
+  assert.ok(state.audit.some(item => item.type === 'web_assessment'))
+  const snapshot = await engine.snapshot(session)
+  assert.equal(snapshot.browser.available, true)
+  assert.equal(snapshot.browser.sessions.length, 1)
+})
+
+test('API discovery, requests and fuzzing are recorded', async () => {
+  const discovered = await engine.apiDiscover(session, { baseUrl: 'http://127.0.0.1:8899' }, {}, 'agent')
+  assert.equal(discovered.ok, true)
+  assert.equal(discovered.endpoints.length, 1)
+  assert.ok(discovered.factId)
+  assert.ok(engine.stateOf(session).nodes.some(node => node.meta && node.meta.kind === 'api-endpoint'))
+  const request = await engine.apiRequest(session, { method: 'GET', url: 'http://127.0.0.1:8899/api/users' }, {}, 'agent')
+  assert.equal(request.status, 200)
+  const fuzz = await engine.apiFuzz(session, { url: 'http://127.0.0.1:8899/api/users?id=1', location: 'query', parameter: 'id' }, {}, 'agent')
+  assert.equal(fuzz.ok, true)
+  assert.ok(engine.stateOf(session).api.lastFuzz.anomalies.length > 0)
+  assert.ok(engine.stateOf(session).audit.some(item => item.type === 'api_discovered'))
+  assert.ok(engine.stateOf(session).audit.some(item => item.type === 'api_fuzz'))
+})
+
+test('AI wordlist generation, feedback and adaptation are audited', async () => {
+  const status = engine.wordlistAiStatus()
+  assert.equal(status.available, true)
+  const enhanced = await engine.enhanceWordlist(session, { category: 'dir', count: 50, instruction: 'admin panels' }, {}, 'agent')
+  assert.equal(enhanced.ok, true)
+  assert.equal(enhanced.added, 3)
+  const feedback = await engine.wordlistFeedback(session, { listId: 'ai-dir-test', hits: ['admin'], misses: [] }, 'agent')
+  assert.equal(feedback.hits, 1)
+  const adapted = await engine.wordlistAdapt(session, { toolOutput: '/admin 200\n/backup 301' }, {}, 'agent')
+  assert.equal(adapted.ok, true)
+  const state = engine.stateOf(session)
+  assert.ok(state.audit.some(item => item.type === 'wordlist_ai_enhanced'))
+  assert.ok(state.audit.some(item => item.type === 'wordlist_feedback'))
+  assert.ok(state.audit.some(item => item.type === 'wordlist_adapted'))
+  const snapshot = await engine.snapshot(session)
+  assert.equal(snapshot.ai.provider, 'test-provider')
+})
+
+test('OSINT lookups add facts and a lookup record', async () => {
+  const result = await engine.lookupOsint(session, 'shodan-host', '127.0.0.1', { actor: 'agent' })
+  assert.equal(result.ok, true)
+  const state = engine.stateOf(session)
+  assert.ok(state.nodes.some(node => node.meta && (node.meta.service === 'shodan' || node.meta.service === 'shodan-host')))
+  assert.equal(state.osint.lastLookups.at(-1).ok, true)
+})
+
+test('report generation records the file on the state', async () => {
+  const result = await engine.generateReport(session, { format: 'md', lang: 'en' }, 'operator')
+  assert.equal(result.format, 'md')
+  const state = engine.stateOf(session)
+  assert.equal(state.report.lastFormat, 'md')
+  assert.ok(state.report.lastId)
+})
+
+test('snapshot exposes derived progress, counts and runtime', async () => {
+  const snapshot = await engine.snapshot(session)
+  assert.ok(snapshot.progress > 0)
+  assert.ok(snapshot.findings.length >= 2)
+  assert.equal(snapshot.toolState.runtime, 'host')
+  assert.ok(snapshot.audit.length > 0)
+  assert.ok(!JSON.stringify(snapshot).includes('API_KEY'))
+})

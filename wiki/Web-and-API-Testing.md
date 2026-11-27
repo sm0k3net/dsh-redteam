@@ -1,0 +1,140 @@
+# Web and API testing
+
+Two drawers and three fidelity levels: a bounded HTTP assessment, a real isolated Chromium session,
+and an API inventory with requests and controlled fuzzing. All three require an accepted RoE and
+validate the target against scope before the first byte is sent.
+
+## Web assessment
+
+`pentest_web_assess` is the cheap first pass: one in-scope URL (up to 5 redirects, 2 MiB body).
+
+| Area | What is checked |
+|---|---|
+| Transport | HTTPS versus plaintext HTTP, final URL after redirects |
+| Security headers | CSP, HSTS (including max-age and includeSubDomains), `X-Content-Type-Options`, `X-Frame-Options`, referrer and permissions policies |
+| Cookies | `Secure`, `HttpOnly`, `SameSite`, scope and expiry, with values never echoed |
+| Forms and CSRF | Forms, inputs, method, action, and CSRF-token heuristics (hidden token names, meta tags) |
+| Technology | Server, framework and library hints from headers, markup and script URLs |
+| Endpoints | Inline and external scripts, links and API-shaped paths, capped at 20 |
+| Exposure probes | `HEAD /.git/HEAD`, `HEAD /.env`, `HEAD /server-status`, with soft-404 detection against the baseline page |
+| Presence checks | `robots.txt`, `sitemap.xml`, `/.well-known/security.txt` — informational, never a finding on their own |
+
+Findings are capped at 40 and checks at 80; each finding carries severity, WSTG id, OWASP category,
+the exact excerpt as evidence and a recommendation. The engine records a fact and evidence.
+
+![Web test drawer: HTTP assessment results and browser session status](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/browser-light.png)
+
+## Browser sessions
+
+`pentest_browser` drives an isolated Chromium instance over the DevTools protocol: a separate
+process per session, a temporary profile, a viewport (1440×900 default), a 10-minute idle timeout
+and a cap of 3 concurrent sessions (config clamps to 1–5).
+
+| Action | Parameters | Effect |
+|---|---|---|
+| `launch` | `url`, `width`, `height` | Starts a session and navigates; returns `browserId` |
+| `goto` | `browserId`, `url` | Navigates within scope |
+| `snapshot` | `browserId` | Returns URL, title, DOM summary, forms, inputs, links, buttons, scripts and meta |
+| `click` | `browserId`, `selector` or `text`, `index` | Clicks the matching element |
+| `fill` | `browserId`, `selector` or `text`, `value`, `submit`, `index` | Types into a field, optionally pressing Enter |
+| `press` | `browserId`, `key` | Sends a key such as `Enter`, `Escape`, `Tab` |
+| `eval` | `browserId`, `expression` | Evaluates JavaScript in the page and returns JSON-safe output |
+| `screenshot` | `browserId`, `fullPage` | Captures PNG under the session artifact directory; becomes evidence |
+| `cookies` | `browserId` | Lists cookies with values redacted |
+| `storage` | `browserId` | Local and session storage summary |
+| `network` | `browserId`, `clear` | Requests observed since the last read |
+| `console` | `browserId`, `clear` | Console entries since the last read |
+| `close` | `browserId` | Ends the session and removes the temporary profile |
+
+A new session needs `action:"launch"` with a URL; every later call takes `browserId`.
+
+### Scope interception
+
+Launch and navigation accept only `http:`/`https:` URLs whose host matches a target, a domain
+(including subdomains) or an IPv4 CIDR. Exclusions win; metadata addresses (`169.254.169.254`,
+`100.100.100.200`, `metadata.google.internal`, `metadata.google.com`) are always refused, as are
+`file:`, `data:`, `javascript:`, `chrome:`, `devtools:` and `view-source:`.
+
+Top-level `Document` requests are intercepted through `Fetch.requestPaused`, so a server-side
+redirect cannot escape scope; subresources still load. Blocked attempts are logged and counted, and
+an empty scope means no active testing rather than "everything allowed".
+
+A browser-driven check looks like this:
+
+```text
+pentest_browser { action: "launch", url: "https://app.example/login" }
+pentest_browser { action: "fill", browserId: "br_…", selector: "#email", value: "tester@example" }
+pentest_browser { action: "fill", browserId: "br_…", selector: "#password", value: "…", submit: true }
+pentest_browser { action: "screenshot", browserId: "br_…", fullPage: true }
+pentest_browser { action: "network", browserId: "br_…", clear: true }
+```
+
+The screenshot lands in `$DSH_HOME/redteam/artifacts/<session>/browser/` and becomes evidence; the network read shows the flow's endpoints.
+
+## API discovery
+
+`pentest_api_discover` builds an endpoint inventory for one in-scope base URL from five sources:
+
+1. **OpenAPI/Swagger** JSON or YAML at common paths (`/openapi.json`, `/swagger.json`,
+   `/swagger/v1/swagger.json`, `/api/openapi.json`, `/openapi.yaml`, `/swagger.yaml`);
+2. **GraphQL introspection** at `/graphql` and `/api/graphql` — types, queries, mutations;
+3. **Browser-observed traffic** when you pass `browserId`: XHR and fetch requests from a live session;
+4. **JavaScript bundles** mined for API calls and paths, same-origin only;
+5. **Bounded path probing** of common paths, default 60, `probeLimit` 0–100.
+
+The row carries method, path, source (`openapi`, `swagger`, `graphql`, `observed`, `js`, `probe`),
+status, parameters and whether auth appears required; spec title/version and GraphQL counts sit
+above it. Endpoints become `api-endpoint` assets plus a fact, and the result is captured as
+evidence. `maxRequests` bounds the budget (default 120).
+
+## Single scoped requests
+
+`pentest_api_request` sends one request for authenticated testing: method, URL, headers, body,
+content type and `allowRedirects` (up to 5 same-origin). It returns status, headers, a 2 MiB body,
+timing and redirects. `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie` and `X-Api-Key`
+values are redacted; the exchange is stored as `http` evidence with the same redaction.
+
+## Fuzzing
+
+`pentest_api_fuzz` sends one parameter through a payload set, with a benign baseline
+(`dsh-baseline`) first. Nine categories ship: `sqli`, `xss`, `lfi`, `ssrf`, `nosql`, `redirect`,
+`traversal`, `idor`, `format`; `payloads` overrides with your own list (up to 200 entries).
+
+| Control | Default | Range |
+|---|---|---|
+| `location` | required | `query`, `path`, `body`, `header` |
+| `method` | `GET` | any; body location promotes GET/HEAD to POST |
+| `concurrency` | 3 | 1–8 |
+| `ratePerSecond` | 10 | 1–50 |
+| `maxRequests` | 100 | 1–200 |
+| timeout | 15 s | fixed ceiling |
+| body cap | 2 MiB | fixed |
+
+Path location needs `{parameter}` or `FUZZ` in the URL; body location needs a JSON or form body and a
+matching content type. An anomaly is any of:
+
+- **status change** — a different HTTP status;
+- **length delta** — more than `max(50 bytes, 10%)` from the baseline body size;
+- **duration spike** — over three times the baseline (time-based injection);
+- **reflection** — the payload appears in the response (first 128 KiB inspected);
+- **error signature** — a database, stack-trace or framework error marker appears.
+
+The run stops after five consecutive transport errors, caps anomalies at 100 and results at 200,
+and reports requests, anomalies, errors, duration and truncation. You choose the rate and volume.
+
+![API test drawer with discovery inventory and fuzzing controls](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/api-light.png)
+
+An API audit looks like this:
+
+```text
+pentest_api_discover { baseUrl: "https://app.example/api/", browserId: "br_…", probeLimit: 40, maxRequests: 80 }
+pentest_api_request  { method: "GET", url: "https://app.example/api/v1/me", headers: { "Authorization": "Bearer …" } }
+pentest_api_fuzz     { url: "https://app.example/api/v1/items?id=1", location: "query", parameter: "id",
+                       category: "sqli", maxRequests: 40, ratePerSecond: 5, concurrency: 2 }
+```
+
+Read the inventory first: undocumented endpoints and endpoints that answer without auth are the
+interesting ones. Then confirm behaviour with one authenticated request, and only then fuzz one
+parameter with a small budget. Every exchange is already in the evidence vault.
+
+Related: [Scope and safety](Scope-and-Safety) and [Evidence and reports](Evidence-and-Reports).

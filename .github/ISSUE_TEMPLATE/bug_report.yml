@@ -1,0 +1,140 @@
+name: Bug report
+description: Report a reproducible defect in dsh-redteam.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a defect. Search the existing issues first.
+
+        Do not paste API keys, tokens, passwords, customer hostnames or other
+        sensitive engagement data. Redact logs before submitting them.
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DeepSeek Harness version
+      description: The DSH version that loads the plugin (see the DSH about screen or package metadata).
+      placeholder: 0.2.2-rc.3
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      description: The `version` field in the plugin's package.json, or the release tag.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: Distribution and version, or macOS/Windows version.
+      placeholder: Ubuntu 24.04 LTS
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      description: Output of `node --version`.
+      placeholder: v22.14.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: Install method
+      options:
+        - Local path (`dsh plugin add /absolute/path`)
+        - Release tarball
+        - Git clone
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: docker
+    attributes:
+      label: Docker available
+      description: Whether the DSH process can reach a Docker daemon. Run `docker info` as the DSH user.
+      options:
+        - Available
+        - Not available (degraded host mode)
+        - Not checked
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Security mode
+      description: The mode shown in the Red Team panel header.
+      options:
+        - Safe
+        - Default
+        - Not in an engagement
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Engagement phase
+      description: The PTES phase active when the problem occurred.
+      options:
+        - pre-engagement
+        - recon
+        - enumeration
+        - vulnerability-analysis
+        - exploitation
+        - privilege-escalation
+        - lateral-movement
+        - post-exploitation
+        - reporting
+        - Not in an engagement
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence that reproduces the problem, including the tool call or panel action.
+      placeholder: |
+        1. Start an engagement with ...
+        2. Set the phase to ...
+        3. Run `pentest_exec` with ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead. Include the exact error message.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: |
+        Relevant Host output, panic text or a screenshot. Redact credentials, tokens, cookies,
+        client names and any real target data.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: Authorization and conduct
+      options:
+        - label: >-
+            I used dsh-redteam only on systems I own or have explicit written authorization
+            to test, and I agree to the
+            [Code of Conduct](https://github.com/sm0k3net/dsh-redteam/blob/main/CODE_OF_CONDUCT.md).
+          required: true

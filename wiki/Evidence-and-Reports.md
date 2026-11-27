@@ -1,0 +1,140 @@
+# Evidence and reports
+
+Evidence is the part of an engagement a client can verify without trusting the report: each
+capture is written once, hashed with SHA-256, indexed in a manifest and packaged with checksums.
+Reports are rendered from the same store, never from model memory, and a report generated before
+closure is marked as a draft.
+
+![Evidence vault with filters, hashes and per-record download](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/evidence-light.png)
+
+## Evidence kinds
+
+The vault accepts nine kinds: `screenshot`, `http`, `tool-output`, `json`, `text`, `note`, `file`,
+`har` and `scan`. The `pentest_evidence_add` tool exposes the common ones (note, text, json, http,
+screenshot, tool-output, file, scan); `har` exists for captured browser traffic. Filters in the
+drawer group them as all, screenshots, HTTP, tool output, data and notes.
+
+## Automatic capture
+
+Most evidence is created by the engine; `pentest_evidence_add` stores the kind you ask for.
+
+| Source | Captured as |
+|---|---|
+| `pentest_exec` stdout/stderr (200 KiB per stream) | `tool-output`, linked to the run |
+| Browser screenshot | `screenshot` in the artifact directory, then the vault |
+| `pentest_api_request` exchange | `http` with credentials redacted |
+| API discovery inventory and fuzz summary | `json` |
+| `pentest_web_assess` result | `json` assessment plus a fact |
+| `pentest_osint` result | `json` with the normalised facts |
+
+A record can be linked to a finding, fact or asset with `pentest_attach_evidence`; linking is
+idempotent.
+
+## Hashing and immutability
+
+Every record lives at `$DSH_HOME/redteam/evidence/<session>/<evId>/<slug>.<ext>` and is written
+with `flag: 'wx'` — create-exclusive, never overwritten. Next to the file sits a `meta.json` with
+id, kind, title, actor, target, source, mime, bytes, SHA-256, file path, links, sensitive flag and
+redaction flag. The session keeps:
+
+- `manifest.json` — the authoritative index, rewritten atomically;
+- `manifest.jsonl` — an append-only copy, one record per line.
+
+If the manifest is corrupt or missing, the vault scans the record directories, rebuilds it from
+`meta.json` and logs the heal instead of failing the engagement. Directories are `0700`, files
+`0600`, and the vault caps a session at 5000 records and 32 MiB per record by default.
+
+## Redaction
+
+Text is redacted before it is written, not when it is displayed:
+
+- header values for `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie` and `X-Api-Key`
+  become `<redacted>`, with the header name kept;
+- query values whose name looks like token, `api_key`, `key` or `password` are masked;
+- metadata strings pass through the same text redaction;
+- binary evidence, such as a screenshot, is never rewritten; the record says whether redaction was
+  applied (`redacted: true`) and `sensitive` is set when it was.
+
+## Manifest layout and the ZIP package
+
+`pentest_evidence_package` (or **Download evidence package** in the drawer) builds a ZIP by hand —
+no external `zip` binary — containing:
+
+| Entry | Contents |
+|---|---|
+| `manifest.json` | Every included record with its SHA-256, size, kind and links |
+| `README.txt` | Session, engagement id, record count, authorization disclaimer, verification command |
+| `sha256sums.txt` | `<hash>  files/<id>-<name>` for every included file |
+| `files/<id>-<name>` | The stored bytes, unchanged |
+
+The result reports the ZIP path, byte size, record count, uncompressed total and the SHA-256 of the
+ZIP itself. The package is capped at 256 MiB by default (`evidence.maxPackageBytes`) and refuses to
+build when the cap would be exceeded. Downloads are served by the bridge routes `/evidence/file`
+and `/evidence/package`, with a realpath check confining both to the session directory.
+
+## Report formats and sections
+
+`pentest_report` renders from the snapshot only. Five formats:
+
+- **Markdown** — portable, good for review and diffing;
+- **HTML** — one self-contained file;
+- **JSON** — the full model, useful for automation;
+- **PDF** — dependency-free writer with an embedded TrueType font, Latin and Cyrillic, page
+  numbers and simple tables; complex HTML is flattened by design;
+- **Slides** — a Markdown outline suitable for a deck.
+
+Sections, in order: summary, scope, methodology, risk, findings, narrative, simulation, compliance
+and audit. Findings carry severity, CVSS and vector, CWE, OWASP, WSTG ids, evidence excerpts and
+remediation. The audit appendix is the bounded tail (400 entries) of the same append-only trail,
+and the evidence register is capped at 200 rows with an explicit truncation line when there are
+more. English and Russian templates are built in, independent of the UI language.
+
+## Draft versus final
+
+- `pentest_report` produces a **draft**: `draft: true` whenever the engagement is not yet
+  completed. A draft is useful for review; it is not the deliverable.
+- `pentest_complete_engagement` is the closing step. It refuses while any non-reporting phase is
+  neither `done` nor `skipped` with a written reason, and refuses a `blocked` reporting phase.
+  When the checklist passes it marks reporting done, sets the engagement `completed`, writes the
+  final set (default `md`, `pdf`, `json`) and returns the paths plus the checklist.
+- The checklist reports `canComplete`, open phases, reporting status, finding counts (total and
+  verified/exploited), evidence count and bytes, and whether a report was already generated.
+
+Files are written once with create-exclusive semantics, so a repeated generation creates a new
+file with a numeric suffix rather than overwriting the previous one. `pentest_state` exposes the
+same checklist, which is the cheapest way to see what still blocks closure.
+
+![Report tab with formats, language, draft state and download rows](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/report-light.png)
+
+## Handing evidence to a client
+
+1. Finish the phases, then run `pentest_complete_engagement` with the formats you need.
+2. Download the report and the evidence package from the Report and Evidence drawers (or the two
+   bridge routes).
+3. Send both, plus the engagement id. The report names the engagement and includes the audit
+   appendix; the package README repeats the authorization disclaimer.
+4. Tell the client how to verify:
+
+```bash
+unzip evidence-<session>-<stamp>.zip -d evidence
+cd evidence
+sha256sum -c sha256sums.txt          # every file matches
+sha256sum evidence-*.zip             # compare with the hash returned at package time
+```
+
+5. A record's hash in `manifest.json` is the same value the report cites, so a modified file, a
+   missing file or a swapped file is detectable without the plugin.
+
+## Limits and housekeeping
+
+| Limit | Default |
+|---|---|
+| Record size | 32 MiB |
+| Records per session | 5000 |
+| Package size | 256 MiB |
+| List page size | 200 (tool allows up to 300) |
+| Report download / audit tail | 64 MiB / 400 entries |
+
+Evidence and reports are client data: store them encrypted, delete them when the engagement ends,
+and remember that screenshots and HTTP exchanges can contain personal data and production secrets.
+Related: [Configuration](Configuration) and [Web and API testing](Web-and-API-Testing).

@@ -1,0 +1,358 @@
+/**
+ * Host half of the DSH Red Team plugin.
+ *
+ * Composes the engagement store, the Kali/host executor, wordlists, OSINT,
+ * the methodology knowledge base, report generation, the HTTP bridge used by
+ * the sidebar, the `pentest_*` tools, and a per-session doctrine section.
+ */
+
+import { Store } from './lib/host/store.js'
+import { createEngine } from './lib/host/engine.js'
+import { createKali } from './lib/host/kali.js'
+import { createWordlists } from './lib/host/wordlists.js'
+import { createWordlistAI } from './lib/host/wordlist-ai.js'
+import { createBrowser } from './lib/host/browser.js'
+import { createWebAudit } from './lib/host/web-audit.js'
+import { createApiPentest } from './lib/host/api-pentest.js'
+import { createApiFuzz } from './lib/host/api-fuzz.js'
+import { createEvidence } from './lib/host/evidence.js'
+import { createKeys } from './lib/host/keys.js'
+import { createOsint } from './lib/host/osint.js'
+import { createMethodology } from './lib/host/methodology.js'
+import { createReports } from './lib/host/report.js'
+import { registerTools } from './lib/host/tools.js'
+import { registerRoutes } from './lib/host/api.js'
+import { doctrine, situation } from './lib/host/doctrine.js'
+import { normalizeLang } from './lib/host/i18n.js'
+import { redteamRoot } from './lib/host/util.js'
+import { join } from 'node:path'
+
+/** Services the plugin cannot run without. `agentPresets` and `credentials` are optional. */
+export const inject = ['tools', 'webServer']
+
+const PLUGIN_ID = 'dsh-redteam'
+
+/**
+ * Activate the plugin for the whole profile.
+ * @param ctx - Host context.
+ * @param config - The plugin row's configuration.
+ */
+export function apply(ctx, config = {}) {
+  const settings = {
+    defaultMode: config.defaultMode === 'default' ? 'default' : 'safe',
+    dockerBin: String(config.dockerBin ?? 'docker'),
+    containerName: String(config.containerName ?? 'dsh-redteam-kali'),
+    image: String(config.image ?? 'kalilinux/kali-rolling'),
+    containerWordlistDir: String(config.containerWordlistDir ?? '/opt/redteam/wordlists'),
+    hardened: config.hardened !== false,
+    capDrop: config.capDrop,
+    capAdd: config.capAdd,
+    noNewPrivileges: config.noNewPrivileges !== false,
+    init: config.init !== false,
+    pidsLimit: config.pidsLimit,
+    memory: config.memory,
+    cpus: config.cpus,
+    tmpfs: config.tmpfs,
+    allowHostFallback: config.allowHostFallback !== false,
+    execTimeoutMs: Number(config.execTimeoutMs) || 900000,
+    approvalTimeoutMs: Number(config.approvalTimeoutMs) || 300000,
+    maxAuditTail: Number(config.maxAuditTail) || 400,
+    maxDelegationDepth: Number(config.maxDelegationDepth) || 1,
+    keys: config.keys && typeof config.keys === 'object' ? config.keys : {},
+    // Optional overrides consumed by the evidence vault, the PDF writer and the
+    // report templates. Empty objects keep the module defaults.
+    evidence: config.evidence && typeof config.evidence === 'object' ? config.evidence : {},
+    report: config.report && typeof config.report === 'object' ? config.report : {},
+    fontPath: config.fontPath,
+    artifactsDir: join(redteamRoot(), 'artifacts'),
+    browser: {
+      executable: String(config.browser?.executable ?? ''),
+      maxSessions: Math.min(Math.max(Number(config.browser?.maxSessions) || 3, 1), 5),
+      idleTimeoutMs: Math.min(Math.max(Number(config.browser?.idleTimeoutMs) || 600000, 60000), 3600000),
+      headless: config.browser?.headless !== false,
+      noSandbox: config.browser?.noSandbox === true,
+      width: Math.min(Math.max(Number(config.browser?.width) || 1440, 800), 3840),
+      height: Math.min(Math.max(Number(config.browser?.height) || 900, 600), 2160),
+    },
+    aiEnhancement: {
+      enabled: config.aiEnhancement?.enabled !== false,
+      provider: String(config.aiEnhancement?.provider ?? ''),
+      model: String(config.aiEnhancement?.model ?? ''),
+      maxCandidates: Math.min(Math.max(Number(config.aiEnhancement?.maxCandidates) || 300, 20), 1000),
+      allowRemoteContext: config.aiEnhancement?.allowRemoteContext === true,
+    },
+  }
+  const log = message => {
+    // Keep one predictable prefix so operators can find plugin diagnostics.
+    console.warn(`[dsh-redteam] ${message}`)
+  }
+
+  const pluginDir = new URL('.', import.meta.url).pathname
+  const stateDir = redteamRoot()
+  const store = new Store({ root: stateDir, maxAuditTail: settings.maxAuditTail })
+
+  const guard = (name, factory, fallback) => {
+    try {
+      return factory()
+    } catch (error) {
+      log(`${name} failed to initialize: ${error?.message ?? error}`)
+      return fallback
+    }
+  }
+
+  const kali = guard(
+    'Kali controller',
+    () => createKali({ config: settings, stateDir, pluginDir, log }),
+    {
+      probe: async () => ({ available: false, error: 'Kali controller unavailable.' }),
+      exec: async () => {
+        throw new Error('Kali controller unavailable.')
+      },
+      resolveTool: async () => ({ name: '', available: false, runtime: 'unavailable' }),
+      inventory: async () => ({
+        runtime: 'unavailable',
+        degraded: true,
+        docker: { available: false, error: 'Kali controller unavailable.', version: '' },
+        container: { name: settings.containerName, state: 'unknown', image: settings.image },
+        packages: [],
+        lastSync: null,
+        lastError: 'Kali controller unavailable.',
+      }),
+      search: async () => ({ runtime: 'unavailable', packages: [] }),
+      install: async () => ({ ok: false, error: 'Kali controller unavailable.' }),
+      remove: async () => ({ ok: false, error: 'Kali controller unavailable.' }),
+      ensure: async () => ({ ok: false, runtime: 'unavailable', error: 'Kali controller unavailable.' }),
+      kill: async () => ({ ok: false }),
+      running: () => [],
+      close: async () => {},
+    },
+  )
+
+  const keys = guard('OSINT key store', () => createKeys({ ctx, config: settings, stateDir }), {
+    get: async () => undefined,
+    describe: async () => ({ configured: false, source: 'unavailable' }),
+    set: async () => ({ ok: false, error: 'credential store unavailable' }),
+    clear: async () => ({ ok: false }),
+  })
+
+  const wordlists = guard(
+    'Wordlists',
+    () => createWordlists({ config: settings, pluginDir, stateDir, kali }),
+    {
+      list: () => [],
+      resolve: () => {
+        throw new Error('Wordlists are unavailable.')
+      },
+      preview: () => ({ lines: [], text: '' }),
+      upload: () => {
+        throw new Error('Wordlists are unavailable.')
+      },
+      remove: () => ({ ok: false }),
+      sync: async () => ({ copied: [], runtime: 'unavailable' }),
+    },
+  )
+
+  const evidence = guard('Evidence vault', () => createEvidence({
+    root: join(redteamRoot(), 'evidence'),
+    config: settings,
+    log,
+  }), {
+    add: () => ({ ok: false, error: 'unavailable' }),
+    list: () => ({ ok: true, items: [], count: 0, bytes: 0 }),
+    get: () => ({ ok: false, error: 'unavailable' }),
+    filePath: () => ({ ok: false, error: 'unavailable' }),
+    link: () => ({ ok: false, error: 'unavailable' }),
+    package: () => ({ ok: false, error: 'unavailable' }),
+    manifest: () => ({ ok: true, items: [], count: 0, bytes: 0 }),
+  })
+
+  const apiPentest = guard('API discovery', () => createApiPentest({ config: settings, log }), {
+    discover: async () => ({ ok: false, error: 'unavailable' }),
+    request: async () => ({ ok: false, error: 'unavailable' }),
+    parseOpenApi: () => [],
+    normalizeEndpoint: () => null,
+  })
+  const apiFuzz = guard('API fuzzing', () => createApiFuzz({ config: settings, log }), {
+    catalog: () => ({ categories: {} }),
+    fuzz: async () => ({ ok: false, error: 'unavailable' }),
+  })
+
+  const browser = guard(
+    'Browser automation',
+    () => createBrowser({
+      config: settings,
+      stateDir,
+      artifactsDir: settings.artifactsDir,
+      log,
+      getScope: sessionId => store.get(sessionId, { defaultMode: settings.defaultMode }).engagement.scope,
+    }),
+    {
+      status: () => ({ available: false, sessions: [], active: 0, reason: 'unavailable' }),
+      launch: async () => ({ ok: false, error: 'browser-unavailable' }),
+      goto: async () => ({ ok: false, error: 'browser-unavailable' }),
+      snapshot: async () => ({ ok: false, error: 'browser-unavailable' }),
+      click: async () => ({ ok: false, error: 'browser-unavailable' }),
+      fill: async () => ({ ok: false, error: 'browser-unavailable' }),
+      press: async () => ({ ok: false, error: 'browser-unavailable' }),
+      eval: async () => ({ ok: false, error: 'browser-unavailable' }),
+      screenshot: async () => ({ ok: false, error: 'browser-unavailable' }),
+      cookies: async () => ({ ok: false, error: 'browser-unavailable' }),
+      storage: async () => ({ ok: false, error: 'browser-unavailable' }),
+      network: () => ({ ok: false, error: 'browser-unavailable' }),
+      console: () => ({ ok: false, error: 'browser-unavailable' }),
+      close: async () => ({ ok: false, error: 'browser-unavailable' }),
+      closeAll: async () => {},
+    },
+  )
+  const webAudit = guard('Web audit heuristics', () => createWebAudit({ config: settings, log }), {
+    assess: async () => ({ ok: false, error: 'unavailable' }),
+  })
+
+  const wordlistAI = guard(
+    'AI wordlists',
+    () => createWordlistAI({ ctx, config: settings, wordlists, log }),
+    {
+      status: () => ({ enabled: false, available: false, reason: 'unavailable', allowRemoteContext: false, maxCandidates: 0 }),
+      enhance: async () => ({ ok: false, error: 'unavailable' }),
+      feedback: async () => ({ ok: false, error: 'unavailable' }),
+      adapt: async () => ({ ok: false, error: 'unavailable' }),
+      history: () => [],
+    },
+  )
+
+  const osint = guard('OSINT connectors', () => createOsint({ keys, config: settings, log }), {
+    catalog: () => [],
+    services: async () => [],
+    lookup: async () => ({ ok: false, error: 'OSINT connectors unavailable.' }),
+    probe: async () => ({ ok: false, detail: 'OSINT connectors unavailable.' }),
+    setKey: async () => ({ ok: false, error: 'OSINT connectors unavailable.' }),
+    clearKey: async () => ({ ok: false }),
+  })
+
+  const methodology = guard(
+    'Methodology knowledge base',
+    () => createMethodology({ pluginDir }),
+    {
+      phases: [],
+      wstg: async () => [],
+      owasp: async () => ({ items: [] }),
+      cwe: async () => [],
+      attack: async () => [],
+      nist: async () => ({ phases: [] }),
+      recommend: async () => [],
+      nextPhase: () => ({ id: 'pre-engagement', reason: 'Methodology unavailable.' }),
+      coverage: () => ({ percent: 0, byPhase: {}, byOwasp: {}, testedWstg: [] }),
+      all: async () => ({ counts: {} }),
+    },
+  )
+
+  let engineRef
+  const reportStore = {
+    snapshot: sessionId => (engineRef ? engineRef.snapshotSync(sessionId) : store.get(sessionId)),
+    audit: (sessionId, limit) => store.readAudit(sessionId, limit),
+    reportsDir: sessionId => store.reportsDir(sessionId),
+  }
+  const reports = guard(
+    'Report engine',
+    () => createReports({ store: reportStore, methodology, config: settings, stateDir, log }),
+    {
+      generate: async () => {
+        throw new Error('Report engine unavailable.')
+      },
+      list: () => [],
+      read: () => {
+        throw new Error('Report engine unavailable.')
+      },
+      formats: () => ['md', 'json'],
+    },
+  )
+
+  const engine = createEngine({
+    store,
+    config: settings,
+    methodology,
+    kali,
+    wordlists,
+    wordlistAI,
+    browser,
+    webAudit,
+    apiPentest,
+    apiFuzz,
+    evidence,
+    osint,
+    reports,
+    log,
+  })
+  engineRef = engine
+
+  // Tools live as long as the plugin. A failed registration must not take the
+  // whole plugin down: log it and keep the sidebar usable.
+  const toolDisposers = guard('Agent tools', () => registerTools(ctx, engine), [])
+  ctx.effect(() => () => {
+    for (const dispose of toolDisposers) {
+      try {
+        dispose()
+      } catch {
+        // Already released.
+      }
+    }
+  })
+
+  const disposeRoutes = guard('HTTP routes', () => registerRoutes(ctx, engine, settings), () => {})
+  ctx.effect(() => () => {
+    try {
+      disposeRoutes()
+    } catch {
+      // Already released.
+    }
+    void kali.close?.()
+  })
+
+  // Per-session doctrine: only a session with a live engagement sees the PTES
+  // and OWASP operating rules, so unrelated coding sessions stay untouched.
+  const agentDisposers = new Map()
+  const detachAgents = () => {
+    for (const dispose of agentDisposers.values()) {
+      try {
+        dispose()
+      } catch {
+        // Already released.
+      }
+    }
+    agentDisposers.clear()
+  }
+  if (typeof ctx.on === 'function') {
+    ctx.on('agent/created', event => {
+      // The event is `{ agent, source, signal }`; accept a bare agent too so a
+      // compatible Host revision keeps working.
+      const agent = event && event.agent ? event.agent : event
+      const sessionId = agent?.session?.id ? String(agent.session.id) : ''
+      if (!sessionId || agentDisposers.has(sessionId)) return
+      try {
+        const dispose = agent.ctx.effect(() => {
+          const off = agent.ctx.systemPrompt.section({
+            name: `dsh-redteam-doctrine-${sessionId}`,
+            order: 56,
+            text: () => {
+              try {
+                const state = store.get(sessionId, { defaultMode: settings.defaultMode })
+                if (!state.engagement?.startedAt) return ''
+                const lang = normalizeLang(state.lang)
+                return `${doctrine(lang)}\n\nCurrent engagement:\n${situation(state, lang)}`
+              } catch {
+                return ''
+              }
+            },
+          })
+          return () => off()
+        })
+        agentDisposers.set(sessionId, dispose)
+      } catch (error) {
+        log(`doctrine section failed for ${sessionId}: ${error?.message ?? error}`)
+      }
+    })
+    ctx.effect(() => detachAgents)
+  }
+
+  log(`ready (${PLUGIN_ID}, mode ${settings.defaultMode}, state ${stateDir})`)
+}

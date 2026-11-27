@@ -1,0 +1,118 @@
+# Attribution and third-party licenses
+
+`dsh-redteam` ships no third-party code at runtime. There are no npm dependencies, no
+vendored JavaScript libraries and no bundled fonts or binaries. What the repository does
+contain is **data** — compact wordlists, methodology identifiers and summaries — plus the
+names of tools that the operator may install into a separate Kali container. This document
+records where that data came from and which terms apply.
+
+The knowledge JSON files record `"retrievedAt": "2026-11-26"`; the wordlist manifest records
+`"generatedAt": "2026-11-26T20:52:16.459Z"`. The upstream sources were consulted on
+**2026-11-26**. Upstream projects change; follow the links for the current license text.
+
+## Methodology knowledge base
+
+The files in `lib/host/knowledge/` contain identifiers, short paraphrased objectives and
+classification metadata. They are not verbatim copies of the upstream documents.
+
+- **OWASP Web Security Testing Guide v4.2** — 97 test ids, categories and objectives.
+  Upstream: <https://owasp.org/www-project-web-security-testing-guide/v42/>. OWASP project
+  content, CC BY-SA 4.0.
+- **OWASP Top 10** — Web 2021, API 2023, LLM 2025 and Mobile 2024 families. Upstream:
+  <https://owasp.org/www-project-top-ten/>, <https://owasp.org/API-Security/>,
+  <https://genai.owasp.org/llm-top-10/> and
+  <https://owasp.org/www-project-mobile-top-10/>. OWASP project content, CC BY-SA 4.0.
+- **NIST SP 800-115** — four assessment phases and test types. Upstream:
+  <https://csrc.nist.gov/pubs/sp/800/115/final>. U.S. Government work, public domain.
+- **MITRE ATT&CK Enterprise** — 57 technique ids, names, tactics and summaries. Upstream:
+  <https://attack.mitre.org/>. MITRE ATT&CK terms of use; attribution required.
+- **Common Weakness Enumeration (CWE)** — 62 weakness ids, names and OWASP mappings.
+  Upstream: <https://cwe.mitre.org/>. MITRE terms of use; attribution required.
+- **Penetration Testing Execution Standard (PTES)** — seven phases and the phase
+  vocabulary. Upstream: <http://www.pentest-standard.org/>. PTES project terms; attribution
+  given.
+
+The plugin uses these identifiers to make the agent cite a standard instead of recalling
+one. The upstream projects do not endorse this plugin, and the summaries are the plugin
+authors' own wording. The upstream terms above apply to the corresponding data; the MIT
+license in this repository covers the plugin code, not the standards text.
+
+## Bundled wordlists
+
+The lists in `wordlists/` are compact derivatives, not the full upstream corpora. They were
+selected, truncated and in some cases merged or extended with curated entries. SecLists is
+distributed under the MIT License; the RAFT, FuzzDB and Jhaddix lists reach this repository
+through SecLists and keep their upstream attribution.
+
+| List id | Lines | Upstream source | License |
+|---|---:|---|---|
+| `dir-common` | 200 | SecLists `Discovery/Web-Content/common.txt` plus curated web-root paths | MIT (SecLists) |
+| `dir-medium` | 600 | SecLists `common.txt` plus frequent `raft-large-directories.txt` entries | MIT (SecLists) |
+| `raft-large-directories` | 800 | First 800 of SecLists `raft-large-directories.txt` (RAFT) | MIT (SecLists / RAFT) |
+| `dns-5000` | 500 | First 500 lines of SecLists `Discovery/DNS/subdomains-top1million-5000.txt` | MIT (SecLists) |
+| `passwords-top200` | 200 | Top 200 of SecLists `Passwords/Common-Credentials/10k-most-common.txt` | MIT (SecLists) |
+| `probable-top200` | 200 | Top 200 of SecLists `probable-v2_top-207.txt` | MIT (SecLists) |
+| `usernames-top100` | 100 | SecLists `top-usernames-shortlist.txt` + service accounts | MIT (SecLists) |
+| `lfi-jhaddix` | 80 | First 80 lines of SecLists `Fuzzing/LFI/LFI-Jhaddix.txt` | MIT (SecLists / Jhaddix) |
+| `sqli` | 60 | First 60 of SecLists `Generic-SQLi.txt` (FuzzDB lineage) | MIT (SecLists / FuzzDB) |
+| `xss` | 60 | First 60 lines of SecLists `Fuzzing/XSS/robot-friendly/XSS-Jhaddix.txt` | MIT (SecLists / Jhaddix) |
+| `api-endpoints` | 80 | First 80 lines of SecLists `Discovery/Web-Content/api/api-endpoints.txt` | MIT (SecLists) |
+| `ad-users` | 60 | Curated built-in, service and human Active Directory account names | MIT (curated) |
+
+Sources:
+
+- SecLists — <https://github.com/danielmiessler/SecLists>. The upstream `LICENSE` file is the
+  authoritative MIT notice for the corpus and its derived lists.
+- RAFT — the RAFT wordlists distributed through SecLists
+  (`Discovery/Web-Content/raft-*`), <https://github.com/danielmiessler/SecLists>.
+- FuzzDB — <https://github.com/fuzzdb-project/fuzzdb>, via the SecLists SQLi corpus.
+- Jhaddix LFI/XSS lists — James "Jhaddix" Haddix, distributed through SecLists.
+
+`wordlists/manifest.json` is the machine-readable catalogue and carries the same `source`
+and `license` fields per list. Password lists are derivatives of public breach corpora and
+are included for authorized policy checks only; no full breach dump is bundled.
+
+## PDF font path
+
+The built-in PDF writer in `lib/host/pdf.js` does not ship a font. At generation time it
+reads the host font at
+`/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf` (Debian/Ubuntu package
+`fonts-dejavu-core`) and embeds it into the generated PDF so Latin and Cyrillic text render
+identically on every viewer.
+
+- DejaVu Fonts — <https://dejavu-fonts.github.io/>
+- License — <https://dejavu-fonts.github.io/License.html> (permissive, derived from
+  Bitstream Vera and Arev).
+
+The font file is not redistributed in this repository. Generated reports are operator
+artifacts and are expected to carry the embedded font under those terms.
+
+## Curated Kali tool catalogue
+
+The tool manager names the following packages and binaries. They are **not** distributed
+with this plugin: they are installed from the Kali Linux repositories into a plugin-owned
+container when the operator asks for them, and each remains under its own upstream license.
+
+```text
+nmap, masscan, amass, subfinder, httpx, dnsx, whatweb, zaproxy, sqlmap, nikto,
+gobuster, ffuf, wfuzz, feroxbuster, metasploit-framework, searchsploit,
+crackmapexec (netexec), hydra, john, hashcat, impacket, responder, chisel,
+ligolo-ng, netcat-openbsd, socat, curl, wget, jq, arjun, nuclei
+```
+
+Kali Linux — <https://www.kali.org/>. The apt package metadata, version and license belong
+to each upstream project; consult the package page in Kali or the project repository.
+
+## External OSINT services
+
+The OSINT connectors call public or commercial APIs operated by third parties (Shodan,
+VirusTotal, crt.sh, ipinfo, NIST NVD, Hunter, HIBP, AbuseIPDB, OTX, SecurityTrails, Censys,
+FOFA, ZoomEye, GreyNoise, EmailRep, DeHashed, LeakCheck, GitHub Advisories and Exploit-DB).
+Their terms of service, quotas and data-handling rules apply to every lookup. API keys are
+supplied by the operator and are never bundled.
+
+## Changes and corrections
+
+If an upstream license or attribution is missing or wrong, open an issue with the source URL
+and the affected file. Wordlist or knowledge-data changes must update this document,
+`wordlists/README.md` and `wordlists/manifest.json` together.

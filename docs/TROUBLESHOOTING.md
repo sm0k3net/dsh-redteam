@@ -1,0 +1,391 @@
+# Troubleshooting
+
+Most failures here are environmental: a plugin row that never activated, a Docker socket the DSH
+user cannot open, a browser the plugin cannot find, or a key that was never configured. The table
+maps symptoms to the shortest fix; the sections that follow explain the cause in the code path
+that produces it.
+
+Every plugin log line starts with `[dsh-redteam]`. When the panel shows an error, the same event
+is usually in the audit trail and in that log. See [Collect diagnostics](#collect-diagnostics)
+before filing an issue.
+
+## Symptom to fix
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| No **Red Team** entry under the sidebar **+** | Page not reloaded, bundle not selected, or row disabled | Reload, then check the composed row (see below). |
+| Tab appears, panel is empty | The session has no engagement yet | Start an engagement; the panel opens itself once per session. |
+| Panel says **docker unavailable**, badge `UNAVAILABLE` or `HOST` | `docker version` failed: socket permission or no daemon | Run the access script as root, verify `docker info` as the DSH user. |
+| Install buttons disabled in the Tool Manager | Runtime is not `docker` | Fix Docker access; installation needs the container. |
+| Approval never appears | Mode is DEFAULT, the category is not gated, or a phase grant covers it | Check the mode in the header and the Approvals drawer. |
+| Approval vanished and the tool never ran | Approval expired after `approvalTimeoutMs` | Re-run the tool after approving, or raise the timeout. |
+| Tool exits `126` or `127` | Binary missing in the active runtime, or not executable | Install the package in the container, or use a catalogue alternative. |
+| Container setup stalls at the image pull | First `kalilinux/kali-rolling` pull is slow or blocked | Pre-pull the image, check registry/proxy access, retry. |
+| `apt-get` errors inside the container | No container network, broken mirror, full disk, dpkg lock | Refresh lists manually, free space, avoid parallel installs. |
+| Browser drawer reports no Chromium | No executable found and none configured | Point `browser.executable` at a Chromium binary. |
+| Browser launch fails immediately | Chromium sandbox unavailable in this environment | The launch retries with `--no-sandbox`; force it with `browser.noSandbox: true`. |
+| Navigation blocked as out of scope | Host not in scope, excluded, or metadata address | Add the target as the operator; check exclusions. |
+| OSINT returns `not-configured` | No key for that connector | Set the key in the OSINT drawer or the environment. |
+| AI wordlists report unavailable | No Host model route selected, or the feature is disabled | Configure a default model or `aiEnhancement.provider` and `model`. |
+| Report generation fails | Report engine unavailable, or the font is missing for PDF | Check the `[dsh-redteam]` log; install DejaVu fonts. |
+| PDF opens blank | The report reflects an empty store, or the font failed | Check the file size, then `pdftotext -layout`. |
+| `EACCES` writing `$DSH_HOME/redteam` | Files were created by another user, often root | Restore ownership to the DSH user. |
+| Plugin does not activate after a DSH upgrade | Host API changed, or the bundle was rejected | Read the startup diagnostics and the Plugin Manager state. |
+| Two identical plugin rows or two panels | Bundle selected twice, or a manual `insert` row | Remove the duplicate entry, restart. |
+
+## The Red Team tab is missing after install
+
+**Symptom.** The sidebar **+** menu has no **Red Team**, or it disappeared after an upgrade.
+
+**Cause and fix, in order of likelihood.**
+
+1. The page was not reloaded. The client artifact is fetched by the module loader on page load;
+   reload after any install or upgrade.
+2. The package is installed but not selected. `dsh plugin --profile web add <dir>` appends the
+   bundle because the package declares `dsh.bundle.patch`, but a raw `pnpm add` inside the
+   profile only adds a dependency. Confirm with
+   `dsh --profile web --dump-config | grep -n "dsh-redteam"`; a missing
+   `# == dsh-redteam` layer means the bundle is not selected.
+3. The row is disabled. A profile patch layer with `- id: dsh-redteam` and `disabled: true`
+   wins over the bundle. Remove it, or re-enable the row, then restart.
+4. The Host half failed to activate. Every module is created inside a guard that logs
+   `<name> failed to initialize: ...` with the `[dsh-redteam]` prefix, so the panel can still
+   open degraded while one subsystem is dead. Read the server terminal and
+   `$DSH_HOME/logs/startup-*.log`.
+5. You are on a global page (Settings, Plugin Manager) that hides the sidebar. The panel is
+   per-session; return to a session and press **+**.
+
+The plugin's own activation line is `[dsh-redteam] ready (dsh-redteam, mode safe, state
+/…)`; if it is absent from the startup output, the bundle never mounted.
+
+## The panel says "docker unavailable"
+
+**Symptom.** The Tool Manager badge reads `UNAVAILABLE`, or `HOST` with a degraded notice, and
+installation is refused.
+
+**Cause.** `probe()` runs `docker version --format '{{.Server.Version}}'` with a 5 s budget. It
+returns `available: false` when the CLI is missing (`docker-bin-not-found`) or when the daemon
+refuses the connection, with the first stderr line as the error. The result is cached briefly, so
+the panel can lag a fix by a few seconds.
+
+**Fix.**
+
+```bash
+# as the user that runs DSH
+docker info --format '{{.Server.Version}}'
+```
+
+- Permission denied on `/var/run/docker.sock`: run
+  `sudo ./scripts/enable-docker-access.sh "$USER"`. The ACL applies at once, so the running
+  server recovers without a re-login.
+- No daemon: start it (`systemctl start docker`) and retry.
+- Remote or rootless daemon: point the DSH process at it with `DOCKER_HOST`, or set `dockerBin` in
+  the plugin row when the binary is not named `docker`.
+
+If Docker stays unreachable and `allowHostFallback` is `true` (the default), `pentest_exec` still
+runs binaries already on the DSH user's `PATH`; the panel marks this as `host`. Installation and
+removal remain impossible until the daemon is reachable.
+
+## Approvals never appear
+
+**Symptom.** The agent says a command is blocked or waiting, but the Approvals drawer is empty.
+
+**Cause.** Approvals are created only for a tool run whose category is gated *and* whose mode is
+`SAFE`, and only until the wait ends:
+
+- `DEFAULT` mode returns no approval at all: the run proceeds. The mode is in the panel header
+  and in every report.
+- Only `exploitation`, `privesc`, `lateral`, `exfiltration`, `credential` and `credential_dump`
+  are gated. Recon and enumeration tools, `pentest_web_assess`, `pentest_api_*` and
+  `pentest_browser` are not.
+- "Approve for the phase" records a phase grant; later runs in that phase and category are not
+  gated again, so nothing new appears.
+- The approval exists only while the run is waiting. Once the call returns, the record is
+  `approved_once`, `approved_phase`, `denied` or `expired`.
+
+**Fix.** Confirm the mode, open **Approvals** and refresh. The audit trail records
+`approval_requested` with the approval id and the tool run, `approval_granted` or
+`approval_denied` when the operator decides, and `approval_expired` when nobody did. An approval
+that never arrives in the drawer but is present in the audit means the drawer is stale, not the
+engine.
+
+## An approval expired
+
+**Symptom.** A blocked command never runs, and the run stays `blocked` with an "approval pending"
+message.
+
+**Cause.** `waitForApproval` resolves as `expired` when `approvalTimeoutMs` (default `300000`,
+five minutes) passes, or when the agent's call is aborted. Expiry is not a denial: the approval
+record becomes `expired`, the run stays `blocked`, and the audit records `approval_expired` with
+"no operator decision". Nothing is executed.
+
+**Fix.** Approve before the timeout, or repeat the tool call after approving; the next call
+creates a fresh approval. Raise `approvalTimeoutMs` in the plugin row when your review takes
+longer. Never treat an expired approval as a denial when reading the audit: a denial is recorded
+as `tool_denied` and names the operator.
+
+## A tool exits 126 or 127 inside the container
+
+**Symptom.** A tool run finishes with exit code `126` (not executable) or `127` (not found), and
+the container is otherwise healthy.
+
+**Cause.** The binary is not installed in `dsh-redteam-kali`, or is installed without the execute
+bit. Catalogue names are not always binary names — `metasploit-framework` runs `msfconsole`,
+`searchsploit` comes from the `exploitdb` package — and the executor maps them before spawning,
+so a `127` means the mapped binary is genuinely absent.
+
+**Fix.**
+
+1. `pentest_tool_inventory` (or the Tool Manager) shows what is installed and its version.
+2. `pentest_install_tool` with the catalogue name, then retry.
+3. If the package is not in the catalogue, `pentest_tool_search` searches the container's apt
+   index; install it through the same tool so the inventory stays accurate.
+4. In host mode, `126`/`127` means the binary is missing from the DSH user's `PATH`. The plugin
+   never installs host packages.
+
+A run that fails this way still produces a fact node and audit record, so the attempt is visible
+in the report rather than silently omitted.
+
+## The Kali image pull is slow or blocked
+
+**Symptom.** "Set up Kali container" sits for minutes, then returns `image-pull-failed`.
+
+**Cause.** `ensure()` checks `docker image inspect kalilinux/kali-rolling` and pulls it with a
+900 s budget when it is absent. The Kali rolling image is large, and a slow registry, a proxy, or
+a firewall can exceed that budget. The error carries the first line of Docker's stderr and a hint
+to pre-pull the image.
+
+**Fix.**
+
+```bash
+docker pull kalilinux/kali-rolling
+```
+
+Then retry **Set up Kali container**. If the daemon needs a proxy, configure it in
+`/etc/systemd/system/docker.service.d/` (or `~/.config/systemd/user/docker.service.d/` for
+rootless) and reload the daemon. The container is created afterwards with a 300 s budget; if
+creation fails with `container-create-failed`, the detail line names the Docker error.
+
+## apt-get fails inside the container
+
+**Symptom.** Install or remove returns `ok: false` with a log, or the setup completes with a
+warning about `apt-get update`.
+
+**Cause.** The controller runs `apt-get update` inside the container before the first install,
+then `apt-get install` or `apt-get remove` with `DEBIAN_FRONTEND=noninteractive`, and finally
+`apt-get clean` plus deletion of `/var/lib/apt/lists` to reclaim disk; the update flag resets, so
+the next mutation refreshes the lists again. A package search reuses the lists when they are
+still present. Failures are therefore about the container, not the plugin: no DNS or egress, an
+unreachable or expired mirror, a full disk, or a concurrent `dpkg` lock from a second install.
+
+**Fix.**
+
+```bash
+docker exec -i dsh-redteam-kali apt-get update
+docker exec -i dsh-redteam-kali df -h /
+```
+
+Resolve the reported error, then retry the install from the Tool Manager. A container whose apt
+state is beyond repair can be replaced: `docker rm -f dsh-redteam-kali`, then run **Set up Kali
+container** again. That discards installed tools but not engagement state, which never lives in
+the container.
+
+## The browser drawer reports no Chromium
+
+**Symptom.** The Browser drawer shows `available: false` with a reason such as "Chromium
+executable not found (set config.browser.executable or DSH_REDTEAM_CHROMIUM)".
+
+**Cause.** Discovery tried the configured path, `DSH_REDTEAM_CHROMIUM`, the Playwright cache
+(`$PLAYWRIGHT_BROWSERS_PATH`, then `~/.cache/ms-playwright`) and the `PATH` names `chromium`,
+`chromium-browser`, `google-chrome`, `google-chrome-stable`, `chrome`. Each candidate is probed
+with `--version`; the failure reason lists the first few problems, for example a non-executable
+file or a build that exits non-zero.
+
+**Fix.** Set `browser.executable` to an absolute path, or export `DSH_REDTEAM_CHROMIUM` in the
+environment that starts DSH:
+
+```bash
+DSH_REDTEAM_CHROMIUM=/usr/bin/chromium dsh --profile web
+```
+
+The status is cached for a minute; reopen the drawer afterwards. Under a headless server the
+binary must be a full Chromium build, not a wrapper script that needs a running desktop.
+
+## Browser launch fails under a sandboxed environment
+
+**Symptom.** `pentest_browser` launch fails with a detail that mentions sandbox, zygote or SUID,
+or a Chromium build refuses to start inside a container.
+
+**Cause.** Chromium's own sandbox needs user namespaces or a SUID helper; some containers,
+seccomp profiles and unprivileged LXC setups provide neither.
+
+**Fix.** The launcher retries once with `--no-sandbox` when the captured stderr matches
+`sandbox`, `zygote` or `SUID`. If the retry is also refused, force it:
+
+```yaml
+# profile cordis.patch.yml, the row's config
+browser:
+  noSandbox: true
+```
+
+`--no-sandbox` removes Chromium's internal process isolation; sessions still use a throwaway
+profile, an isolated process and the engagement scope, but treat the browser as running with
+reduced self-protection. Prefer fixing the environment (a seccomp profile that allows user
+namespaces) over disabling the sandbox permanently.
+
+## Navigation is blocked as out of scope
+
+**Symptom.** `pentest_browser` returns `out-of-scope` and the drawer's action log shows "blocked
+out-of-scope navigation to …".
+
+**Cause.** `checkUrl` only accepts `http:`/`https:` URLs whose host matches a target host, a
+domain (including subdomains) or an IP inside a CIDR, and exclusions always win. Metadata and
+link-local addresses are refused regardless of scope, as are `file:`, `data:`, `javascript:`,
+`chrome:`, `devtools:` and `view-source:`. Top-level document requests are intercepted, so a
+redirect cannot leave scope; blocked attempts are logged and counted.
+
+**Fix.** Add the host as the operator in **Scope & RoE** — the agent cannot change scope, by
+design — and check that the host is not in the exclusions list. When the engagement scope is
+empty, launch and navigation are refused with `scope-required` rather than allowed.
+
+## OSINT returns "not configured"
+
+**Symptom.** A lookup or probe returns `ok: false`, `error: 'not-configured'`, and the service
+row shows `configured: false`.
+
+**Cause.** The key was not found in any resolution layer: credential service, process
+environment, `$DSH_HOME/osint-keys.env`, then the row's `keys` object.
+
+**Fix.** Open the OSINT drawer and save the key for that service; it writes through the DSH
+credential service and falls back to the `0600` env file. Alternatively export the variable
+before starting DSH (see the table in [INSTALL.md](INSTALL.md#optional-osint-api-keys)). Services
+that need two credentials — Censys, FOFA, DeHashed — need both. The drawer shows the source
+(`credentials`, `env`, `file` or `config`) so you can tell which layer answered.
+
+ExploitDB needs no key: it shells out to `searchsploit` inside the Kali container and returns
+`tool-missing` when the container or the package is absent.
+
+## AI wordlists report no model route
+
+**Symptom.** The AI enhancement panel shows `available: false`.
+
+**Cause.** `status()` returns one of these reasons:
+
+| Reason | Meaning |
+|---|---|
+| `disabled` | `aiEnhancement.enabled` is `false` in the plugin row. |
+| `no-llm` | No Host model route is mounted (`ctx.llm` is absent). |
+| `no-model` | A route exists, but no provider and model are selected. |
+| `ready` | A route is usable; generation can run. |
+
+A separate error, `consent-required`, comes from a generation call that would send engagement
+context without consent.
+
+**Fix.** Select a default model in DSH, or set both `aiEnhancement.provider` and
+`aiEnhancement.model` in the plugin row. When the panel asks for "Include scope and observed
+paths", ticking it is the consent flag; the tool equivalent is `consent: true`. Without it, only
+the category and the instruction are sent. The non-AI wordlists keep working in every case.
+
+## Report generation fails, or the PDF is blank
+
+**Symptom.** **Generate report** returns an error, or the PDF downloads and looks empty.
+
+**Cause and fix.**
+
+- `Report engine unavailable` means the module failed its guard; the reason is in the
+  `[dsh-redteam]` log at startup. Reports are always rendered from the stored snapshot, so the
+  store must be readable.
+- The PDF writer embeds a TrueType font and fails loudly when it is missing, reporting
+  `PDF font not found at` followed by the expected path and the advice to install DejaVu fonts.
+  Install `fonts-dejavu-core`, or set `fontPath` in the plugin row to a font that exists.
+- A blank or very short PDF is usually an accurate report of a thin engagement: findings,
+  phases, tool runs and evidence all come from the store, and a draft generated before work
+  happened says so. Check the size in the Report tab, then inspect the text with
+  `pdftotext -layout report.pdf -`.
+- Markdown, HTML and JSON are the fastest way to see whether the content or the renderer is at
+  fault: if JSON has the findings, the data is fine.
+
+Reports are written once with create-exclusive semantics and never overwritten; a repeat
+generation creates a new file with a numeric suffix.
+
+## State directory permissions
+
+**Symptom.** `EACCES` or `EPERM` when saving state, evidence or reports; the panel stops updating.
+
+**Cause.** The plugin creates `$DSH_HOME/redteam/` as the user running DSH, with `0700`
+directories and `0600` files: session JSON, audit JSONL, evidence records and their
+`meta.json`/`manifest.json`, reports, wordlist files and browser screenshots. If DSH ran once as
+root, or the tree was restored from another machine, the current user cannot write to it. The
+Kali container is separate and never writes into the state tree, so a root-owned file there
+always comes from a root-run DSH process, not from Docker.
+
+**Fix.**
+
+```bash
+sudo chown -R "$USER":"$USER" "${DSH_HOME:-$HOME/.dsh}/redteam"
+chmod -R go-rwx "${DSH_HOME:-$HOME/.dsh}/redteam"
+```
+
+Do not run `dsh` with `sudo` to work around permissions; it recreates the problem. If you keep
+`$DSH_HOME` on a share, remember that `0700`/`0600` modes are best effort on filesystems without
+POSIX permissions.
+
+## The plugin fails to activate after a DSH upgrade
+
+**Symptom.** After upgrading DSH, the tab is gone or the panel opens with subsystems reporting
+"unavailable".
+
+**Cause.** Host plugins are loaded from the installed package at startup. A DSH release can
+change the Host API the plugin composes (tools, web server, credentials, model route), and a
+bundle that declares an incompatible DSH range is refused before it runs. This package pins
+neither `engines.dsh` nor a DSH peer range, so DSH does not refuse it on version grounds; the
+practical check is the startup diagnostics and the guarded factory log lines.
+
+**Fix.**
+
+1. Read `$DSH_HOME/logs/startup-*.log` — the failure names the plugin and the missing service.
+2. Restart once: a replaced package is not hot-reloaded, so a fresh process is required to load
+   the new module generation.
+3. Check the Plugin Manager for `failed`, `overridden` or `restart-required` states.
+4. If the Host API changed incompatibly, install the plugin release that supports the new DSH, or
+   roll DSH back. The guarded factories mean a partial failure degrades the panel instead of
+   crashing the server, so a working tab can still hide a dead subsystem — read the log.
+
+## Duplicate plugin rows
+
+**Symptom.** Two **Red Team** entries, two panels for the same session, or duplicated tool names.
+
+**Cause.** The bundle is selected twice — for example added from two different checkout paths, or
+listed twice in `dsh.profile.bundles` — or the `dsh-redteam` insert row was copied into the
+profile's own `cordis.patch.yml` while the bundle was also installed. Each insert creates an
+entry; a row that matches by `id` overrides rather than duplicates.
+
+**Fix.** Inspect the composed tree and the bundle list:
+
+```bash
+dsh --profile web --dump-config | grep -n "dsh-redteam"
+```
+
+Remove the duplicate from `dsh.profile.bundles` (or the manual insert from the patch), keep one
+path, and restart. Removing the package with `dsh plugin --profile web remove dsh-redteam`
+removes both the dependency and its layer. State is not duplicated: it is keyed by session id
+under `$DSH_HOME/redteam/`.
+
+## Collect diagnostics
+
+Attach these to an issue; they answer most questions without a round trip.
+
+| Item | Where |
+|---|---|
+| Versions | `dsh --version`, `node --version`, `docker version --format '{{.Server.Version}}'` |
+| Plugin log | The terminal running `dsh --profile web`; every line starts with `[dsh-redteam]` |
+| Startup diagnostics | `$DSH_HOME/logs/startup-<timestamp>-<uuid>.log`, written when startup fails |
+| Health | `curl -s http://127.0.0.1:<port>/dsh-redteam/health` |
+| Composed row | `dsh --profile web --dump-config`, the `# == dsh-redteam` layer |
+| Audit tail | `$DSH_HOME/redteam/audit/<session>.jsonl`, last 50 lines |
+| State paths | `ls -la "$DSH_HOME/redteam"` and the session directory that misbehaves |
+| Browser discovery | The `reason` in the Browser drawer status, or `browserStatus` output |
+
+Redact before posting: target hostnames, client names, API keys and anything from the evidence
+vault. Audit records can contain commands and targets. Report security problems privately as
+described in [SECURITY.md](../SECURITY.md), not in a public issue.

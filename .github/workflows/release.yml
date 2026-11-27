@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build client artifact
+        run: node scripts/build-client.mjs
+
+      - name: Verify committed client artifact
+        run: |
+          if ! git diff --exit-code -- client.js; then
+            echo "::error file=client.js::client.js is stale. Run 'node scripts/build-client.mjs' and commit the result."
+            git --no-pager diff --stat -- client.js
+            exit 1
+          fi
+
+      - name: Syntax-check Host entry
+        run: node --check index.js
+
+      - name: Syntax-check client artifact
+        run: node --check client.js
+
+      - name: Run unit tests
+        run: node --test test/*.test.mjs
+
+  release:
+    name: Publish source archive
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check tag matches package.json
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}."
+            exit 1
+          fi
+
+      - name: Build source archive and checksums
+        run: |
+          set -euo pipefail
+          prefix="dsh-redteam-${GITHUB_REF_NAME}"
+          git archive --format=tar.gz --prefix="${prefix}/" -o "${prefix}.tar.gz" HEAD
+          sha256sum "${prefix}.tar.gz" > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+          files: |
+            dsh-redteam-${{ github.ref_name }}.tar.gz
+            SHA256SUMS

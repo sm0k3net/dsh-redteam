@@ -1,0 +1,350 @@
+{
+  "framework": "MITRE ATT&CK Enterprise",
+  "version": "Enterprise (MITRE ATT&CK)",
+  "source": "https://attack.mitre.org/",
+  "retrievedAt": "2026-11-26",
+  "techniques": [
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "tactic": "Reconnaissance",
+      "description": "Probe target networks, hosts, and services to map the attack surface."
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "tactic": "Reconnaissance",
+      "description": "Collect host details such as hardware, software, and configuration before targeting."
+    },
+    {
+      "id": "T1590",
+      "name": "Gather Victim Network Information",
+      "tactic": "Reconnaissance",
+      "description": "Collect network topology, domain, and IP range information."
+    },
+    {
+      "id": "T1589",
+      "name": "Gather Victim Identity Information",
+      "tactic": "Reconnaissance",
+      "description": "Collect identities, credentials, and email addresses for targeting."
+    },
+    {
+      "id": "T1598",
+      "name": "Phishing for Information",
+      "tactic": "Reconnaissance",
+      "description": "Elicit information from users through deceptive communications."
+    },
+    {
+      "id": "T1583",
+      "name": "Acquire Infrastructure",
+      "tactic": "Resource Development",
+      "description": "Obtain domains, servers, or cloud resources for the operation."
+    },
+    {
+      "id": "T1587",
+      "name": "Develop Capabilities",
+      "tactic": "Resource Development",
+      "description": "Build custom tooling, exploits, or malware for the engagement."
+    },
+    {
+      "id": "T1588",
+      "name": "Obtain Capabilities",
+      "tactic": "Resource Development",
+      "description": "Acquire tools, exploits, or certificates from third parties."
+    },
+    {
+      "id": "T1608",
+      "name": "Stage Capabilities",
+      "tactic": "Resource Development",
+      "description": "Prepare and stage infrastructure and payloads before launch."
+    },
+    {
+      "id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "tactic": "Initial Access",
+      "description": "Exploit a vulnerability in an internet-facing service to gain entry."
+    },
+    {
+      "id": "T1133",
+      "name": "External Remote Services",
+      "tactic": "Initial Access",
+      "description": "Use VPN, RDP, or similar remote services for initial access."
+    },
+    {
+      "id": "T1566",
+      "name": "Phishing",
+      "tactic": "Initial Access",
+      "description": "Send targeted messages to gain credentials or execute code."
+    },
+    {
+      "id": "T1078",
+      "name": "Valid Accounts",
+      "tactic": "Initial Access",
+      "description": "Use legitimate credentials to access systems and blend in."
+    },
+    {
+      "id": "T1195",
+      "name": "Supply Chain Compromise",
+      "tactic": "Initial Access",
+      "description": "Compromise software or service providers to reach the target."
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "tactic": "Execution",
+      "description": "Run commands through shells and interpreters on the target."
+    },
+    {
+      "id": "T1203",
+      "name": "Exploitation for Client Execution",
+      "tactic": "Execution",
+      "description": "Exploit client software to execute code on a user's workstation."
+    },
+    {
+      "id": "T1204",
+      "name": "User Execution",
+      "tactic": "Execution",
+      "description": "Rely on a user to open or run a malicious artifact."
+    },
+    {
+      "id": "T1053",
+      "name": "Scheduled Task/Job",
+      "tactic": "Execution",
+      "description": "Schedule execution through cron, systemd timers, or the task scheduler."
+    },
+    {
+      "id": "T1505",
+      "name": "Server Software Component",
+      "tactic": "Persistence",
+      "description": "Implant a web shell or server module for durable access."
+    },
+    {
+      "id": "T1136",
+      "name": "Create Account",
+      "tactic": "Persistence",
+      "description": "Create a local or domain account to retain access."
+    },
+    {
+      "id": "T1543",
+      "name": "Create or Modify System Process",
+      "tactic": "Persistence",
+      "description": "Install a service or daemon to persist across restarts."
+    },
+    {
+      "id": "T1547",
+      "name": "Boot or Logon Autostart Execution",
+      "tactic": "Persistence",
+      "description": "Add autostart entries so code runs at boot or logon."
+    },
+    {
+      "id": "T1068",
+      "name": "Exploitation for Privilege Escalation",
+      "tactic": "Privilege Escalation",
+      "description": "Exploit a local vulnerability to raise privileges."
+    },
+    {
+      "id": "T1548",
+      "name": "Abuse Elevation Control Mechanism",
+      "tactic": "Privilege Escalation",
+      "description": "Bypass UAC, sudo, or similar elevation controls."
+    },
+    {
+      "id": "T1134",
+      "name": "Access Token Manipulation",
+      "tactic": "Privilege Escalation",
+      "description": "Manipulate tokens to impersonate higher-privileged users."
+    },
+    {
+      "id": "T1484",
+      "name": "Domain or Tenant Policy Modification",
+      "tactic": "Privilege Escalation",
+      "description": "Modify domain or tenant policies to escalate control."
+    },
+    {
+      "id": "T1070",
+      "name": "Indicator Removal",
+      "tactic": "Defense Evasion",
+      "description": "Clear logs and artifacts to reduce detection."
+    },
+    {
+      "id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "tactic": "Defense Evasion",
+      "description": "Obfuscate payloads to evade analysis and detection."
+    },
+    {
+      "id": "T1562",
+      "name": "Impair Defenses",
+      "tactic": "Defense Evasion",
+      "description": "Disable or weaken security controls on compromised hosts."
+    },
+    {
+      "id": "T1218",
+      "name": "System Binary Proxy Execution",
+      "tactic": "Defense Evasion",
+      "description": "Use signed system binaries to execute code without custom malware."
+    },
+    {
+      "id": "T1003",
+      "name": "OS Credential Dumping",
+      "tactic": "Credential Access",
+      "description": "Dump credentials and hashes from OS memory or credential stores."
+    },
+    {
+      "id": "T1110",
+      "name": "Brute Force",
+      "tactic": "Credential Access",
+      "description": "Guess credentials through repeated authentication attempts."
+    },
+    {
+      "id": "T1552",
+      "name": "Unsecured Credentials",
+      "tactic": "Credential Access",
+      "description": "Find credentials in files, shell history, or environment variables."
+    },
+    {
+      "id": "T1555",
+      "name": "Credentials from Password Stores",
+      "tactic": "Credential Access",
+      "description": "Extract credentials from browser or OS password stores."
+    },
+    {
+      "id": "T1558",
+      "name": "Steal or Forge Kerberos Tickets",
+      "tactic": "Credential Access",
+      "description": "Abuse Kerberos tickets (Kerberoasting, golden tickets) for access."
+    },
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "tactic": "Discovery",
+      "description": "Enumerate services and ports reachable from the foothold."
+    },
+    {
+      "id": "T1087",
+      "name": "Account Discovery",
+      "tactic": "Discovery",
+      "description": "Enumerate local and domain accounts."
+    },
+    {
+      "id": "T1018",
+      "name": "Remote System Discovery",
+      "tactic": "Discovery",
+      "description": "Identify other hosts reachable from the compromised system."
+    },
+    {
+      "id": "T1069",
+      "name": "Permission Groups Discovery",
+      "tactic": "Discovery",
+      "description": "Enumerate groups and permissions to plan escalation."
+    },
+    {
+      "id": "T1083",
+      "name": "File and Directory Discovery",
+      "tactic": "Discovery",
+      "description": "Search the filesystem for sensitive data and configuration."
+    },
+    {
+      "id": "T1021",
+      "name": "Remote Services",
+      "tactic": "Lateral Movement",
+      "description": "Move laterally using SMB, WinRM, SSH, or RDP."
+    },
+    {
+      "id": "T1570",
+      "name": "Lateral Tool Transfer",
+      "tactic": "Lateral Movement",
+      "description": "Transfer tools between compromised hosts."
+    },
+    {
+      "id": "T1550",
+      "name": "Use Alternate Authentication Material",
+      "tactic": "Lateral Movement",
+      "description": "Use tokens, hashes, or tickets instead of passwords."
+    },
+    {
+      "id": "T1005",
+      "name": "Data from Local System",
+      "tactic": "Collection",
+      "description": "Collect data from the local host relevant to the objective."
+    },
+    {
+      "id": "T1560",
+      "name": "Archive Collected Data",
+      "tactic": "Collection",
+      "description": "Archive and compress collected data before exfiltration."
+    },
+    {
+      "id": "T1071",
+      "name": "Application Layer Protocol",
+      "tactic": "Command and Control",
+      "description": "Use common protocols for command and control to blend in."
+    },
+    {
+      "id": "T1572",
+      "name": "Protocol Tunneling",
+      "tactic": "Command and Control",
+      "description": "Tunnel traffic through allowed protocols to bypass controls."
+    },
+    {
+      "id": "T1090",
+      "name": "Proxy",
+      "tactic": "Command and Control",
+      "description": "Route traffic through proxies or redirectors."
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "tactic": "Command and Control",
+      "description": "Bring additional tools onto compromised hosts."
+    },
+    {
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "tactic": "Exfiltration",
+      "description": "Send collected data out over the existing command-and-control channel."
+    },
+    {
+      "id": "T1048",
+      "name": "Exfiltration Over Alternative Protocol",
+      "tactic": "Exfiltration",
+      "description": "Exfiltrate over DNS, ICMP, or other non-standard channels."
+    },
+    {
+      "id": "T1567",
+      "name": "Exfiltration Over Web Service",
+      "tactic": "Exfiltration",
+      "description": "Exfiltrate through cloud storage or web services."
+    },
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "tactic": "Impact",
+      "description": "Encrypt data to demonstrate destructive impact (simulation only when authorized)."
+    },
+    {
+      "id": "T1489",
+      "name": "Service Stop",
+      "tactic": "Impact",
+      "description": "Stop critical services to demonstrate availability impact."
+    },
+    {
+      "id": "T1490",
+      "name": "Inhibit System Recovery",
+      "tactic": "Impact",
+      "description": "Disable backups and recovery to demonstrate destructive capability."
+    },
+    {
+      "id": "T1565",
+      "name": "Data Manipulation",
+      "tactic": "Impact",
+      "description": "Alter data to demonstrate integrity impact."
+    },
+    {
+      "id": "T1498",
+      "name": "Network Denial of Service",
+      "tactic": "Impact",
+      "description": "Saturate network resources to demonstrate availability impact."
+    }
+  ]
+}

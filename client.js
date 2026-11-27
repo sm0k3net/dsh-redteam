@@ -1,0 +1,6971 @@
+/**
+ * Red Team sidebar — generated client artifact.
+ * Source: src-client/*.js built by scripts/build-client.mjs. Do not edit by hand.
+ */
+window.__ModuleLoader__.load({
+  id: 'dsh-redteam',
+  factory(require) {
+    var React = require('react');
+/* ===== 00-core.js ===== */
+/* ------------------------------------------------------------------------- *
+ * Red Team sidebar — core runtime: dictionaries, API, hooks, primitives, CSS.
+ * Concatenated into the plugin's client factory by scripts/build-client.mjs.
+ * ------------------------------------------------------------------------- */
+
+var RT = {
+  React: React,
+  h: React.createElement,
+  components: {},
+  icons: {},
+  dicts: { en: {}, ru: {} },
+  lang: 'en',
+}
+
+/* ------------------------------- dictionaries ----------------------------- */
+
+RT.dicts.en = {
+  'app.title': 'Red Team',
+  'app.subtitle': 'PTES engagement control panel',
+  'error.boundaryTitle': 'This tab failed to render',
+  'error.boundaryBody': 'The rest of the panel is still running and your engagement data is unchanged. Retry this tab or switch to another one.',
+  'common.close': 'Close',
+  'common.cancel': 'Cancel',
+  'common.save': 'Save',
+  'common.refresh': 'Refresh',
+  'common.loading': 'Loading…',
+  'common.error': 'Error',
+  'common.retry': 'Retry',
+  'common.none': 'None',
+  'common.copy': 'Copy',
+  'common.copied': 'Copied',
+  'common.search': 'Search',
+  'common.all': 'All',
+  'common.details': 'Details',
+  'common.download': 'Download',
+  'common.unknown': 'unknown',
+  'common.yes': 'Yes',
+  'common.no': 'No',
+  'common.add': 'Add',
+  'common.ok': 'OK',
+  'common.seconds': '{n}s',
+  'status.mode.default': 'DEFAULT',
+  'status.mode.safe': 'SAFE',
+  'status.progress': 'Progress',
+  'status.session': 'Session',
+  'status.engagement': 'Engagement',
+  'status.draft': 'Draft',
+  'status.active': 'Active',
+  'status.paused': 'Paused',
+  'status.closed': 'Closed',
+  'status.noEngagement': 'No engagement yet. Start one from chat with a pentest_* tool, or create it here.',
+  'status.roe': 'Rules of Engagement',
+  'status.roeOk': 'RoE accepted',
+  'status.roeMissing': 'RoE not accepted',
+  'status.start': 'Start engagement',
+  'status.scope': 'Scope',
+  'status.lang': 'Language',
+  'status.approvals': '{n} pending approval(s)',
+  'status.approvalsShort': 'Approvals',
+  'tools.curatedCount': 'curated tools installed',
+  'tools.containerRequired': 'Requires the Kali container',
+  'tools.dockerError': 'Docker error detail',
+  'tools.retryDocker': 'Retry Docker',
+  'wordlists.linesShown': 'lines shown',
+  'osint.keyHelp': 'Keys are stored in the Host credential store and never returned to this page. Free services work without a key.',
+  'approval.queue': 'Request {index} of {total}',
+  'approval.inScope': 'In scope',
+  'approval.scopeYes': 'yes',
+  'approval.scopeNo': 'no — not in the accepted scope',
+  'approval.scopeUnknown': 'unknown (scope has no matching entry)',
+  'approval.phaseWarn': 'Click again to allow every remaining gated action of this category in this phase.',
+  'findings.count': '{n} finding(s)',
+  'findings.filter': 'Severity filter',
+  'findings.status.unverified': 'unverified',
+  'findings.status.verified': 'verified',
+  'findings.status.exploited': 'exploited',
+  'findings.status.reported': 'reported',
+  'audit.rows': '{n} records',
+  'status.targets': 'targets',
+  'status.cidrs': 'CIDRs',
+  'status.domains': 'domains',
+  'status.runtime': 'Runtime',
+  'status.degraded': 'degraded host fallback',
+  'status.dockerUnavailable': 'Docker unavailable',
+  'status.rescan': 'Rescan tools',
+  'evidence.title': 'Evidence',
+  'evidence.subtitle': 'Hash-stamped proofs: screenshots, HTTP exchanges, tool output and notes.',
+  'evidence.count': '{n} items',
+  'evidence.bytes': '{size}',
+  'evidence.filterAll': 'All',
+  'evidence.screenshots': 'Screenshots',
+  'evidence.http': 'HTTP',
+  'evidence.tool': 'Tool output',
+  'evidence.json': 'Data',
+  'evidence.notes': 'Notes',
+  'evidence.empty': 'No evidence collected yet.',
+  'evidence.emptyHint': 'Screenshots, API responses, tool output and assessments are captured automatically; the agent can add notes with pentest_evidence_add.',
+  'evidence.sha': 'SHA-256',
+  'evidence.target': 'Target',
+  'evidence.linked': 'Linked finding',
+  'evidence.download': 'Download',
+  'evidence.package': 'Download evidence package',
+  'evidence.packaging': 'Packaging…',
+  'evidence.addNote': 'Add note',
+  'evidence.noteTitle': 'Evidence note',
+  'evidence.noteText': 'What was observed and why it matters',
+  'evidence.save': 'Save evidence',
+  'evidence.saved': 'Evidence saved.',
+  'evidence.kind': 'Kind',
+  'evidence.size': 'Size',
+  'evidence.collected': 'Collected',
+  'evidence.open': 'Open',
+  'evidence.copyHash': 'Copy hash',
+  'evidence.copied': 'Copied',
+  'evidence.sensitive': 'Sensitive',
+  'evidence.redacted': 'Redacted',
+  'evidence.noPreview': 'No inline preview.',
+  'evidence.none': 'not linked',
+  'evidence.selectFinding': 'Link to a finding (optional)',
+  'evidence.link': 'Link to finding',
+  'evidence.linkedOk': 'Evidence linked.',
+  'evidence.packageReady': 'Evidence package ready.',
+  'evidence.filterEmpty': 'No evidence of this kind.',
+  'api.title': 'API test',
+  'api.discovery': 'Discovery',
+  'api.subtitle': 'Discovery, schema inventory and controlled API fuzzing.',
+  'api.baseUrl': 'Base URL',
+  'api.discover': 'Discover endpoints',
+  'api.discovering': 'Discovering…',
+  'api.endpoints': 'Endpoints',
+  'api.spec': 'OpenAPI',
+  'api.graphql': 'GraphQL',
+  'api.source': 'Source',
+  'api.method': 'Method',
+  'api.path': 'Path',
+  'api.status': 'Status',
+  'api.auth': 'Auth',
+  'api.params': 'Params',
+  'api.requests': 'Requests',
+  'api.anomalies': 'Anomalies',
+  'api.lastFuzz': 'Last fuzz run',
+  'api.noEndpoints': 'No API inventory yet. Start a discovery with an in-scope base URL, or let the agent call pentest_api_discover.',
+  'api.scopeNote': 'Discovery and fuzzing stay within the accepted engagement scope and require Rules of Engagement.',
+  'api.fuzzNote': 'Fuzzing is rate-limited and bounded; use pentest_api_fuzz for payload runs.',
+  'api.found': '{n} endpoints discovered',
+  'api.none': 'not found',
+  'api.updated': 'Updated',
+  'api.copy': 'Copy URL',
+  'api.copied': 'URL copied',
+  'api.badgeSpec': 'spec',
+  'api.badgeObserved': 'observed',
+  'api.badgeWord': 'probe',
+  'api.badgeScript': 'script',
+  'api.emptyGraphql': 'introspection unavailable',
+  'browser.title': 'Web test',
+  'browser.subtitle': 'Chromium sessions driven by the agent, under the engagement scope.',
+  'browser.available': 'Browser ready',
+  'browser.unavailable': 'Browser unavailable',
+  'browser.noSessions': 'No browser session yet. Ask the agent to start one with pentest_browser (action "launch").',
+  'browser.session': 'Session',
+  'browser.url': 'URL',
+  'browser.lastAction': 'Last action',
+  'browser.screenshots': 'Screenshots',
+  'browser.network': 'Requests',
+  'browser.console': 'Console',
+  'browser.close': 'Close session',
+  'browser.refresh': 'Refresh',
+  'browser.scopeNote': 'Navigation is restricted to the accepted engagement scope; blocked attempts are logged.',
+  'browser.latestShot': 'Latest screenshot',
+  'browser.startedByAgent': 'Started by the agent',
+  'browser.active': 'active',
+  'browser.cookies': 'Cookies',
+  'browser.storage': 'Storage keys',
+  'browser.noShot': 'No screenshot yet.',
+  'status.browser': 'Web test',
+  'status.audit': 'Audit log',
+  'status.tools': 'Tool manager',
+  'status.wordlists': 'Wordlists',
+  'status.osint': 'OSINT',
+  'status.settings': 'Scope & RoE',
+  'tab.flow': 'Flow',
+  'tab.activity': 'Activity',
+  'tab.findings': 'Findings',
+  'tab.assets': 'Assets',
+  'tab.report': 'Report',
+  'tab.audit': 'Audit',
+  'phase.title': 'Phases',
+  'phase.pre-engagement': 'Pre-engagement',
+  'phase.recon': 'Recon',
+  'phase.enumeration': 'Enumeration',
+  'phase.vulnerability-analysis': 'Vulnerability analysis',
+  'phase.exploitation': 'Exploitation',
+  'phase.privilege-escalation': 'Privilege escalation',
+  'phase.lateral-movement': 'Lateral movement',
+  'phase.post-exploitation': 'Post-exploitation',
+  'phase.reporting': 'Reporting',
+  'phase.status.pending': 'pending',
+  'phase.status.running': 'running',
+  'phase.status.done': 'done',
+  'phase.status.blocked': 'blocked',
+  'phase.status.skipped': 'skipped',
+  'phase.tools': 'Tools',
+  'phase.workers': 'Workers',
+  'phase.note': 'Note',
+  'phase.advance': 'Advance',
+  'phase.setRunning': 'Set running',
+  'phase.setDone': 'Set done',
+  'phase.block': 'Block',
+  'phase.skip': 'Skip',
+  'phase.skipTitle': 'Skip or block phase',
+  'phase.skipReason': 'Reason',
+  'phase.skipPlaceholder': 'Why is this phase skipped or blocked? This reason is kept as a stated limitation.',
+  'phase.skipHint': 'A skipped or blocked phase is recorded as a limitation in the final report. The reason is required and audited.',
+  'phase.skipRequired': 'A reason is required to skip or block a phase.',
+  'phase.skipConfirm': 'Confirm',
+  'phase.skipSaving': 'Saving…',
+  'phase.clearFilter': 'Show all phases',
+  'severity.critical': 'critical',
+  'severity.high': 'high',
+  'severity.medium': 'medium',
+  'severity.low': 'low',
+  'severity.info': 'info',
+  'nodeStatus.open': 'open',
+  'nodeStatus.observed': 'observed',
+  'nodeStatus.discovered': 'discovered',
+  'nodeStatus.ok': 'ok',
+  'nodeStatus.verified': 'verified',
+  'nodeStatus.reported': 'reported',
+  'nodeStatus.running': 'running',
+  'nodeStatus.failed': 'failed',
+  'nodeStatus.denied': 'denied',
+  'nodeStatus.blocked': 'blocked',
+  'nodeStatus.unverified': 'unverified',
+  'nodeStatus.exploited': 'exploited',
+  'nodeStatus.skipped': 'skipped',
+  'flow.open': 'Open',
+  'flow.title': 'Engagement flow',
+  'flow.empty': 'The graph is empty',
+  'flow.emptyHint': 'Goals, intents, facts, findings and assets appear here as the engagement runs.',
+  'flow.fit': 'Fit',
+  'flow.zoomIn': 'Zoom in',
+  'flow.zoomOut': 'Zoom out',
+  'flow.legend': 'Legend',
+  'flow.more': '+{n} more nodes not drawn',
+  'flow.filtered': 'Filtered by phase',
+  'flow.node.goal': 'Goal',
+  'flow.node.intent': 'Intent',
+  'flow.node.fact': 'Fact',
+  'flow.node.finding': 'Finding',
+  'flow.node.asset': 'Asset',
+  'flow.edge.spawns': 'spawns',
+  'flow.edge.yields': 'yields',
+  'flow.edge.derived_from': 'derived from',
+  'flow.edge.proves': 'proves',
+  'flow.edge.parent': 'parent',
+  'inspector.title': 'Inspector',
+  'inspector.status': 'Status',
+  'inspector.phase': 'Phase',
+  'inspector.confidence': 'Confidence',
+  'inspector.asset': 'Asset',
+  'inspector.created': 'Created',
+  'inspector.toolRun': 'Tool run',
+  'inspector.command': 'Command',
+  'inspector.exit': 'Exit code',
+  'inspector.output': 'Output',
+  'inspector.meta': 'Raw metadata',
+  'inspector.close': 'Close inspector',
+  'inspector.empty': 'Select a node to inspect it.',
+  'activity.title': 'Tool activity',
+  'activity.empty': 'No tool calls yet.',
+  'activity.filter.phase': 'Phase',
+  'activity.filter.tool': 'Tool',
+  'activity.filter.worker': 'Worker',
+  'activity.exit': 'exit',
+  'activity.duration': 'duration',
+  'activity.stdout': 'stdout',
+  'activity.stderr': 'stderr',
+  'activity.kill': 'Kill',
+  'activity.killConfirm': 'Kill this process? The run is recorded as killed in the audit trail.',
+  'activity.expand': 'Show output',
+  'activity.collapse': 'Hide output',
+  'activity.runtime': 'runtime',
+  'activity.approval': 'approval',
+  'activity.status.running': 'running',
+  'activity.status.ok': 'ok',
+  'activity.status.failed': 'failed',
+  'activity.status.blocked': 'blocked',
+  'activity.status.denied': 'denied',
+  'activity.status.killed': 'killed',
+  'activity.status.timeout': 'timeout',
+  'activity.status.pending': 'pending',
+  'activity.truncated': 'output truncated',
+  'findings.title': 'Findings',
+  'findings.empty': 'No findings recorded.',
+  'findings.severity': 'Severity',
+  'findings.name': 'Finding',
+  'findings.asset': 'Asset',
+  'findings.phase': 'Phase',
+  'findings.status': 'Status',
+  'findings.cvss': 'CVSS',
+  'findings.cwe': 'CWE',
+  'findings.owasp': 'OWASP',
+  'findings.promote': 'Promote to report',
+  'findings.promoted': 'In report',
+  'findings.detail': 'Finding detail',
+  'findings.evidence': 'Evidence',
+  'findings.remediation': 'Remediation',
+  'findings.vector': 'CVSS vector',
+  'findings.verify': 'Mark verified',
+  'assets.title': 'Assets',
+  'assets.empty': 'No assets recorded.',
+  'assets.kind': 'Kind',
+  'assets.value': 'Asset',
+  'assets.phase': 'Phase',
+  'assets.detail': 'Detail',
+  'report.title': 'Reports',
+  'report.format': 'Format',
+  'report.generate': 'Generate report',
+  'report.generating': 'Generating…',
+  'report.download': 'Download',
+  'report.empty': 'No report generated yet.',
+  'report.generatedAt': 'Generated',
+  'report.note': 'Built only from the stored graph, findings, approvals and audit trail.',
+  'report.history': 'Generated files',
+  'completion.title': 'Completion',
+  'completion.status': 'Status',
+  'completion.final': 'Final',
+  'completion.draft': 'Draft',
+  'completion.openPhases': 'Open phases',
+  'completion.allClosed': 'All phases closed',
+  'completion.closeHint': 'Close each open phase by marking it done, or skip it with a reason from the phase list.',
+  'completion.findings': 'Findings',
+  'completion.verifiedFindings': 'Verified findings',
+  'completion.evidence': 'Evidence',
+  'completion.finish': 'Finish engagement',
+  'completion.finishing': 'Finishing…',
+  'completion.finishHint': 'Generates the final Markdown, PDF and JSON reports and closes the engagement.',
+  'completion.finishBlocked': 'Close the open phases before finishing.',
+  'completion.success': 'Engagement completed and final reports generated.',
+  'completion.alreadyComplete': 'Engagement is already complete.',
+  'completion.finalReport': 'Final report',
+  'completion.formats': 'Final formats',
+  'audit.title': 'Audit trail',
+  'audit.empty': 'No audit records yet.',
+  'audit.actor': 'Actor',
+  'audit.type': 'Event',
+  'audit.detail': 'Detail',
+  'audit.time': 'Time',
+  'tools.setupContainer': 'Set up Kali container',
+  'tools.setupHint': 'Docker is reachable; the Kali container is not running yet.',
+  'tools.containerReady': 'Kali container is running and wordlists are synced.',
+  'tools.title': 'Tool manager',
+  'tools.search': 'Search Kali packages',
+  'tools.install': 'Install',
+  'tools.remove': 'Remove',
+  'tools.installed': 'Installed',
+  'tools.notInstalled': 'Not installed',
+  'tools.version': 'Version',
+  'tools.size': 'Size',
+  'tools.category': 'Category',
+  'tools.runtime': 'Runtime',
+  'tools.dockerHelp': 'The Kali container is unavailable. Start Docker (or join the docker group) and reopen this drawer to install or remove packages. Host execution still works for tools already present.',
+  'tools.confirmRemove': 'Remove {name} from the Kali container? Other tools may depend on it.',
+  'tools.installing': 'Working…',
+  'tools.package': 'Package',
+  'tools.noResults': 'No matching packages.',
+  'tools.catalog': 'Curated catalogue',
+  'tools.searchResults': 'Package index results',
+  'tools.log': 'Last operation',
+  'tools.hostMode': 'Host fallback',
+  'tools.refresh': 'Refresh state',
+  'wordlists.ai.title': 'AI enhancement',
+  'wordlists.ai.subtitle': 'Expand a list from the engagement context, then keep what fits.',
+  'wordlists.ai.ready': 'AI ready',
+  'wordlists.ai.unavailable': 'AI unavailable',
+  'wordlists.ai.base': 'Base list',
+  'wordlists.ai.category': 'Category only',
+  'wordlists.ai.count': 'Candidates',
+  'wordlists.ai.instruction': 'Instruction',
+  'wordlists.ai.instructionPlaceholder': 'e.g. focus on PHP admin panels, backup files and API v2 paths',
+  'wordlists.ai.includeContext': 'Include scope and observed paths',
+  'wordlists.ai.includeContextHint': 'Sends the selected target, technologies and observed paths to the model provider.',
+  'wordlists.ai.generate': 'Generate candidates',
+  'wordlists.ai.generating': 'Generating…',
+  'wordlists.ai.result': 'AI result',
+  'wordlists.ai.added': '{n} new entries',
+  'wordlists.ai.overlap': '{n} duplicates removed',
+  'wordlists.ai.preview': 'Preview candidates',
+  'wordlists.ai.savedAs': 'Saved as {name}',
+  'wordlists.ai.provider': '{provider} / {model}',
+  'wordlists.ai.consentRequired': 'Tick “Include scope and observed paths” to send engagement context.',
+  'wordlists.ai.disabled': 'AI enhancement is disabled in the plugin configuration.',
+  'wordlists.ai.recordResult': 'Record result',
+  'wordlists.ai.hits': 'Hits (one per line)',
+  'wordlists.ai.misses': 'Misses (optional)',
+  'wordlists.ai.feedbackSaved': 'Feedback saved: {hits} hits, {misses} misses.',
+  'wordlists.ai.source': 'AI',
+  'wordlists.ai.adapt': 'Adapt from output',
+  'wordlists.ai.adaptHint': 'Generate variants from a tool output already in the engagement.',
+  'wordlists.ai.error': 'AI enhancement failed',
+  'wordlists.title': 'Wordlists',
+  'wordlists.preview': 'Preview',
+  'wordlists.upload': 'Upload custom list',
+  'wordlists.category': 'Category',
+  'wordlists.lines': 'Lines',
+  'wordlists.source': 'Source',
+  'wordlists.containerPath': 'Container path',
+  'wordlists.hostPath': 'Host path',
+  'wordlists.copy': 'Copy path',
+  'wordlists.copied': 'Path copied',
+  'wordlists.sync': 'Sync to container',
+  'wordlists.legal': 'Password lists are for authorized testing only. rockyou is represented by a compact derivative; the full list is not bundled.',
+  'wordlists.empty': 'No wordlists found.',
+  'wordlists.name': 'File name',
+  'wordlists.file': 'Choose file',
+  'wordlists.uploading': 'Uploading…',
+  'osint.title': 'OSINT services',
+  'osint.configured': 'Configured',
+  'osint.notConfigured': 'Not configured',
+  'osint.service': 'Service',
+  'osint.category': 'Category',
+  'osint.quota': 'Quota',
+  'osint.test': 'Test',
+  'osint.saveKey': 'Save key',
+  'osint.clearKey': 'Clear key',
+  'osint.query': 'Query',
+  'osint.lookup': 'Look up',
+  'osint.result': 'Result',
+  'osint.paid': 'Paid',
+  'osint.free': 'Free',
+  'osint.keyPlaceholder': 'Paste API key (stored by the Host credential service)',
+  'osint.empty': 'No OSINT services available.',
+  'osint.configuredVia': 'via {source}',
+  'osint.facts': '{n} facts recorded',
+  'osint.lookupFailed': 'Lookup failed',
+  'mode.title': 'Security mode',
+  'mode.safe': 'SAFE',
+  'mode.default': 'DEFAULT',
+  'mode.safeDesc': 'Exploitation, privesc, lateral movement, exfiltration and credential actions require your approval.',
+  'mode.defaultDesc': 'Gated actions run immediately. The operator remains responsible for authorization and scope.',
+  'mode.switchToDefault': 'Switch to DEFAULT',
+  'mode.switchToSafe': 'Switch to SAFE',
+  'mode.bannerDefault': 'DEFAULT MODE — exploitation is not approval-gated. Stay inside the authorized scope.',
+  'mode.bannerSafe': 'SAFE MODE — exploitation-class actions wait for your approval.',
+  'mode.cancel': 'Keep current mode',
+  'mode.confirmTitle': 'Switch to DEFAULT mode?',
+  'mode.confirmBody': 'In DEFAULT mode the agent can run exploitation, privilege escalation, lateral movement and credential tooling without asking you first. Only continue if the Rules of Engagement authorize it.',
+  'roe.title': 'Rules of Engagement',
+  'roe.intro': 'Confirm that you are authorized to test this scope and that the engagement rules below are accurate. This acceptance is recorded in the audit trail and the report.',
+  'roe.confirm': 'I confirm I am authorized to perform this assessment against the listed scope and accept the Rules of Engagement.',
+  'roe.client': 'Client / asset owner',
+  'roe.contact': 'Emergency contact',
+  'roe.startDate': 'Start date',
+  'roe.endDate': 'End date',
+  'roe.notes': 'Rules and constraints',
+  'roe.accept': 'Accept and start',
+  'roe.required': 'Rules of Engagement must be accepted before gated phases or DEFAULT mode.',
+  'roe.disclaimer': 'Testing must stay within the authorized scope. Report out-of-scope discoveries without exploiting them.',
+  'roe.acceptedAt': 'Accepted',
+  'approval.title': 'Approval required',
+  'approval.pending': 'The agent is waiting for your decision.',
+  'approval.none': 'No pending approvals.',
+  'approval.tool': 'Tool',
+  'approval.command': 'Exact command',
+  'approval.target': 'Target',
+  'approval.phase': 'Phase',
+  'approval.worker': 'Worker',
+  'approval.rationale': 'Rationale',
+  'approval.impact': 'Estimated impact',
+  'approval.approveOnce': 'Approve once',
+  'approval.approvePhase': 'Approve for this phase',
+  'approval.deny': 'Deny',
+  'approval.history': 'Approval history',
+  'approval.status.pending': 'pending',
+  'approval.status.approved_once': 'approved once',
+  'approval.status.approved_phase': 'approved for phase',
+  'approval.status.denied': 'denied',
+  'approval.status.expired': 'expired',
+  'approval.category': 'Category',
+  'scope.title': 'Scope & engagement',
+  'scope.targets': 'Targets',
+  'scope.cidrs': 'CIDR ranges',
+  'scope.domains': 'Domains',
+  'scope.exclusions': 'Exclusions',
+  'scope.save': 'Save scope',
+  'scope.placeholder': 'One entry per line',
+  'scope.name': 'Engagement name',
+  'scope.client': 'Client',
+  'start.title': 'Start an engagement',
+  'start.hint': 'Define the authorized scope. The agent can also start it with pentest_start_engagement.',
+  'start.name': 'Engagement name',
+  'start.client': 'Client / owner',
+  'start.targets': 'Targets (one per line)',
+  'start.cidrs': 'CIDR ranges',
+  'start.domains': 'Domains',
+  'start.exclusions': 'Exclusions',
+  'start.button': 'Start engagement',
+  'start.starting': 'Starting…',
+  'toast.saved': 'Saved',
+  'toast.error': 'Action failed',
+  'toast.copied': 'Copied',
+  'toast.approved': 'Approved',
+  'toast.denied': 'Denied',
+  'toast.modeChanged': 'Security mode changed',
+  'toast.reportReady': 'Report generated',
+  'toast.installed': 'Installed',
+  'toast.removed': 'Removed',
+  'toast.synced': 'Wordlists synced',
+  'ui.lang.en': 'English',
+  'ui.lang.ru': 'Русский',
+}
+
+RT.dicts.ru = {
+  'app.title': 'Ред Тим',
+  'app.subtitle': 'Панель управления работами по PTES',
+  'error.boundaryTitle': 'Не удалось отрисовать вкладку',
+  'error.boundaryBody': 'Остальная панель продолжает работать, данные работ не изменены. Повторите попытку или переключите вкладку.',
+  'common.close': 'Закрыть',
+  'common.cancel': 'Отмена',
+  'common.save': 'Сохранить',
+  'common.refresh': 'Обновить',
+  'common.loading': 'Загрузка…',
+  'common.error': 'Ошибка',
+  'common.retry': 'Повторить',
+  'common.none': 'Нет',
+  'common.copy': 'Копировать',
+  'common.copied': 'Скопировано',
+  'common.search': 'Поиск',
+  'common.all': 'Все',
+  'common.details': 'Подробности',
+  'common.download': 'Скачать',
+  'common.unknown': 'неизвестно',
+  'common.yes': 'Да',
+  'common.no': 'Нет',
+  'common.add': 'Добавить',
+  'common.ok': 'ОК',
+  'common.seconds': '{n} с',
+  'status.mode.default': 'DEFAULT',
+  'status.mode.safe': 'SAFE',
+  'status.progress': 'Прогресс',
+  'status.session': 'Сессия',
+  'status.engagement': 'Работы',
+  'status.draft': 'Черновик',
+  'status.active': 'Активны',
+  'status.paused': 'Пауза',
+  'status.closed': 'Закрыты',
+  'status.noEngagement': 'Работы ещё не начаты. Запустите их из чата инструментом pentest_* или создайте здесь.',
+  'status.roe': 'Rules of Engagement',
+  'status.roeOk': 'RoE приняты',
+  'status.roeMissing': 'RoE не приняты',
+  'status.start': 'Начать работы',
+  'status.scope': 'Скоуп',
+  'status.lang': 'Язык',
+  'status.approvals': 'Ожидают подтверждения: {n}',
+  'status.approvalsShort': 'Подтверждения',
+  'tools.curatedCount': 'инструментов установлено',
+  'tools.containerRequired': 'Требуется контейнер Kali',
+  'tools.dockerError': 'Детали ошибки Docker',
+  'tools.retryDocker': 'Повторить Docker',
+  'wordlists.linesShown': 'строк показано',
+  'osint.keyHelp': 'Ключи хранятся в службе учётных данных хоста и не возвращаются на страницу. Бесплатные сервисы работают без ключа.',
+  'approval.queue': 'Запрос {index} из {total}',
+  'approval.inScope': 'В скоупе',
+  'approval.scopeYes': 'да',
+  'approval.scopeNo': 'нет — цель вне принятого скоупа',
+  'approval.scopeUnknown': 'неизвестно (нет совпадения в скоупе)',
+  'approval.phaseWarn': 'Нажмите ещё раз, чтобы разрешить все оставшиеся гейтованные действия этой категории в данной фазе.',
+  'findings.count': 'Находок: {n}',
+  'findings.filter': 'Фильтр по критичности',
+  'findings.status.unverified': 'не подтверждена',
+  'findings.status.verified': 'подтверждена',
+  'findings.status.exploited': 'эксплуатирована',
+  'findings.status.reported': 'в отчёте',
+  'audit.rows': 'Записей: {n}',
+  'status.targets': 'целей',
+  'status.cidrs': 'CIDR',
+  'status.domains': 'доменов',
+  'status.runtime': 'Среда',
+  'status.degraded': 'резервный режим хоста',
+  'status.dockerUnavailable': 'Docker недоступен',
+  'status.rescan': 'Обновить инструменты',
+  'evidence.title': 'Доказательства',
+  'evidence.subtitle': 'Доказательства с хешами: снимки, HTTP-обмены, вывод инструментов и заметки.',
+  'evidence.count': 'Элементов: {n}',
+  'evidence.bytes': '{size}',
+  'evidence.filterAll': 'Все',
+  'evidence.screenshots': 'Снимки',
+  'evidence.http': 'HTTP',
+  'evidence.tool': 'Вывод инструментов',
+  'evidence.json': 'Данные',
+  'evidence.notes': 'Заметки',
+  'evidence.empty': 'Доказательства пока не собраны.',
+  'evidence.emptyHint': 'Снимки, ответы API, вывод инструментов и оценки собираются автоматически; агент может добавлять заметки через pentest_evidence_add.',
+  'evidence.sha': 'SHA-256',
+  'evidence.target': 'Цель',
+  'evidence.linked': 'Связанная находка',
+  'evidence.download': 'Скачать',
+  'evidence.package': 'Скачать пакет доказательств',
+  'evidence.packaging': 'Упаковка…',
+  'evidence.addNote': 'Добавить заметку',
+  'evidence.noteTitle': 'Заметка-доказательство',
+  'evidence.noteText': 'Что наблюдалось и почему это важно',
+  'evidence.save': 'Сохранить доказательство',
+  'evidence.saved': 'Доказательство сохранено.',
+  'evidence.kind': 'Тип',
+  'evidence.size': 'Размер',
+  'evidence.collected': 'Собрано',
+  'evidence.open': 'Открыть',
+  'evidence.copyHash': 'Копировать хеш',
+  'evidence.copied': 'Скопировано',
+  'evidence.sensitive': 'Чувствительно',
+  'evidence.redacted': 'Скрыто',
+  'evidence.noPreview': 'Предпросмотр недоступен.',
+  'evidence.none': 'не связано',
+  'evidence.selectFinding': 'Связать с находкой (необязательно)',
+  'evidence.link': 'Связать с находкой',
+  'evidence.linkedOk': 'Доказательство связано.',
+  'evidence.packageReady': 'Пакет доказательств готов.',
+  'evidence.filterEmpty': 'Доказательств этого типа нет.',
+  'api.title': 'API-тест',
+  'api.discovery': 'Обнаружение',
+  'api.subtitle': 'Обнаружение, инвентаризация схем и контролируемый фаззинг API.',
+  'api.baseUrl': 'Базовый URL',
+  'api.discover': 'Найти эндпоинты',
+  'api.discovering': 'Поиск…',
+  'api.endpoints': 'Эндпоинты',
+  'api.spec': 'OpenAPI',
+  'api.graphql': 'GraphQL',
+  'api.source': 'Источник',
+  'api.method': 'Метод',
+  'api.path': 'Путь',
+  'api.status': 'Статус',
+  'api.auth': 'Авторизация',
+  'api.params': 'Параметры',
+  'api.requests': 'Запросов',
+  'api.anomalies': 'Аномалии',
+  'api.lastFuzz': 'Последний фаззинг',
+  'api.noEndpoints': 'Инвентаря API пока нет. Запустите поиск по базовому URL в скоупе или попросите агента вызвать pentest_api_discover.',
+  'api.scopeNote': 'Поиск и фаззинг ограничены принятым скоупом и требуют принятых Rules of Engagement.',
+  'api.fuzzNote': 'Фаззинг ограничен по частоте и количеству; для запусков используйте pentest_api_fuzz.',
+  'api.found': 'Найдено эндпоинтов: {n}',
+  'api.none': 'не найдено',
+  'api.updated': 'Обновлено',
+  'api.copy': 'Копировать URL',
+  'api.copied': 'URL скопирован',
+  'api.badgeSpec': 'спека',
+  'api.badgeObserved': 'трафик',
+  'api.badgeWord': 'пробинг',
+  'api.badgeScript': 'скрипт',
+  'api.emptyGraphql': 'интроспекция недоступна',
+  'browser.title': 'Веб-тест',
+  'browser.subtitle': 'Сессии Chromium под управлением агента в рамках скоупа работ.',
+  'browser.available': 'Браузер готов',
+  'browser.unavailable': 'Браузер недоступен',
+  'browser.noSessions': 'Сессий браузера пока нет. Попросите агента запустить её через pentest_browser (действие «launch»).',
+  'browser.session': 'Сессия',
+  'browser.url': 'URL',
+  'browser.lastAction': 'Последнее действие',
+  'browser.screenshots': 'Снимков',
+  'browser.network': 'Запросов',
+  'browser.console': 'Консоль',
+  'browser.close': 'Закрыть сессию',
+  'browser.refresh': 'Обновить',
+  'browser.scopeNote': 'Навигация ограничена принятым скоупом работ; заблокированные попытки записываются.',
+  'browser.latestShot': 'Последний снимок',
+  'browser.startedByAgent': 'Запущено агентом',
+  'browser.active': 'активна',
+  'browser.cookies': 'Cookies',
+  'browser.storage': 'Ключей хранилища',
+  'browser.noShot': 'Снимков пока нет.',
+  'status.browser': 'Веб-тест',
+  'status.audit': 'Журнал аудита',
+  'status.tools': 'Менеджер инструментов',
+  'status.wordlists': 'Словари',
+  'status.osint': 'OSINT',
+  'status.settings': 'Скоуп и RoE',
+  'tab.flow': 'Граф',
+  'tab.activity': 'Активность',
+  'tab.findings': 'Находки',
+  'tab.assets': 'Активы',
+  'tab.report': 'Отчёт',
+  'tab.audit': 'Аудит',
+  'phase.title': 'Фазы',
+  'phase.pre-engagement': 'Подготовка',
+  'phase.recon': 'Разведка',
+  'phase.enumeration': 'Перечисление',
+  'phase.vulnerability-analysis': 'Анализ уязвимостей',
+  'phase.exploitation': 'Эксплуатация',
+  'phase.privilege-escalation': 'Повышение привилегий',
+  'phase.lateral-movement': 'Горизонтальное перемещение',
+  'phase.post-exploitation': 'Постэксплуатация',
+  'phase.reporting': 'Отчётность',
+  'phase.status.pending': 'ожидает',
+  'phase.status.running': 'выполняется',
+  'phase.status.done': 'завершена',
+  'phase.status.blocked': 'заблокирована',
+  'phase.status.skipped': 'пропущена',
+  'phase.tools': 'Инструменты',
+  'phase.workers': 'Воркеры',
+  'phase.note': 'Заметка',
+  'phase.advance': 'Далее',
+  'phase.setRunning': 'Запустить',
+  'phase.setDone': 'Завершить',
+  'phase.block': 'Блокировать',
+  'phase.skip': 'Пропустить',
+  'phase.skipTitle': 'Пропустить или заблокировать фазу',
+  'phase.skipReason': 'Причина',
+  'phase.skipPlaceholder': 'Почему фаза пропущена или заблокирована? Причина попадёт в ограничения отчёта.',
+  'phase.skipHint': 'Пропущенная или заблокированная фаза фиксируется как ограничение в итоговом отчёте. Причина обязательна и записывается в аудит.',
+  'phase.skipRequired': 'Для пропуска или блокировки фазы нужна причина.',
+  'phase.skipConfirm': 'Подтвердить',
+  'phase.skipSaving': 'Сохранение…',
+  'phase.clearFilter': 'Показать все фазы',
+  'severity.critical': 'критическая',
+  'severity.high': 'высокая',
+  'severity.medium': 'средняя',
+  'severity.low': 'низкая',
+  'severity.info': 'информационная',
+  'nodeStatus.open': 'открыт',
+  'nodeStatus.observed': 'наблюдается',
+  'nodeStatus.discovered': 'обнаружен',
+  'nodeStatus.ok': 'успешно',
+  'nodeStatus.verified': 'подтверждена',
+  'nodeStatus.reported': 'в отчёте',
+  'nodeStatus.running': 'выполняется',
+  'nodeStatus.failed': 'ошибка',
+  'nodeStatus.denied': 'отклонён',
+  'nodeStatus.blocked': 'заблокирован',
+  'nodeStatus.unverified': 'не подтверждена',
+  'nodeStatus.exploited': 'эксплуатирована',
+  'nodeStatus.skipped': 'пропущена',
+  'flow.open': 'Открыть',
+  'flow.title': 'Граф работ',
+  'flow.empty': 'Граф пуст',
+  'flow.emptyHint': 'Цели, интенты, факты, находки и активы появятся здесь по ходу работ.',
+  'flow.fit': 'Вписать',
+  'flow.zoomIn': 'Приблизить',
+  'flow.zoomOut': 'Отдалить',
+  'flow.legend': 'Обозначения',
+  'flow.more': '+{n} узлов не показано',
+  'flow.filtered': 'Фильтр по фазе',
+  'flow.node.goal': 'Цель',
+  'flow.node.intent': 'Интент',
+  'flow.node.fact': 'Факт',
+  'flow.node.finding': 'Находка',
+  'flow.node.asset': 'Актив',
+  'flow.edge.spawns': 'порождает',
+  'flow.edge.yields': 'даёт',
+  'flow.edge.derived_from': 'получено из',
+  'flow.edge.proves': 'доказывает',
+  'flow.edge.parent': 'родитель',
+  'inspector.title': 'Инспектор',
+  'inspector.status': 'Статус',
+  'inspector.phase': 'Фаза',
+  'inspector.confidence': 'Достоверность',
+  'inspector.asset': 'Актив',
+  'inspector.created': 'Создан',
+  'inspector.toolRun': 'Запуск инструмента',
+  'inspector.command': 'Команда',
+  'inspector.exit': 'Код возврата',
+  'inspector.output': 'Вывод',
+  'inspector.meta': 'Метаданные',
+  'inspector.close': 'Закрыть инспектор',
+  'inspector.empty': 'Выберите узел для просмотра.',
+  'activity.title': 'Активность инструментов',
+  'activity.empty': 'Вызовов инструментов ещё не было.',
+  'activity.filter.phase': 'Фаза',
+  'activity.filter.tool': 'Инструмент',
+  'activity.filter.worker': 'Воркер',
+  'activity.exit': 'код',
+  'activity.duration': 'длительность',
+  'activity.stdout': 'stdout',
+  'activity.stderr': 'stderr',
+  'activity.kill': 'Остановить',
+  'activity.killConfirm': 'Остановить процесс? Запуск будет отмечен как убитый в журнале аудита.',
+  'activity.expand': 'Показать вывод',
+  'activity.collapse': 'Скрыть вывод',
+  'activity.runtime': 'среда',
+  'activity.approval': 'подтверждение',
+  'activity.status.running': 'выполняется',
+  'activity.status.ok': 'успешно',
+  'activity.status.failed': 'ошибка',
+  'activity.status.blocked': 'заблокирован',
+  'activity.status.denied': 'отклонён',
+  'activity.status.killed': 'остановлен',
+  'activity.status.timeout': 'таймаут',
+  'activity.status.pending': 'ожидает',
+  'activity.truncated': 'вывод обрезан',
+  'findings.title': 'Находки',
+  'findings.empty': 'Находок нет.',
+  'findings.severity': 'Критичность',
+  'findings.name': 'Находка',
+  'findings.asset': 'Актив',
+  'findings.phase': 'Фаза',
+  'findings.status': 'Статус',
+  'findings.cvss': 'CVSS',
+  'findings.cwe': 'CWE',
+  'findings.owasp': 'OWASP',
+  'findings.promote': 'В отчёт',
+  'findings.promoted': 'В отчёте',
+  'findings.detail': 'Описание находки',
+  'findings.evidence': 'Доказательства',
+  'findings.remediation': 'Рекомендации',
+  'findings.vector': 'Вектор CVSS',
+  'findings.verify': 'Отметить проверенной',
+  'assets.title': 'Активы',
+  'assets.empty': 'Активов нет.',
+  'assets.kind': 'Тип',
+  'assets.value': 'Актив',
+  'assets.phase': 'Фаза',
+  'assets.detail': 'Детали',
+  'report.title': 'Отчёты',
+  'report.format': 'Формат',
+  'report.generate': 'Сформировать отчёт',
+  'report.generating': 'Формирование…',
+  'report.download': 'Скачать',
+  'report.empty': 'Отчёт ещё не сформирован.',
+  'report.generatedAt': 'Сформирован',
+  'report.note': 'Строится только по сохранённому графу, находкам, подтверждениям и журналу аудита.',
+  'report.history': 'Файлы отчётов',
+  'completion.title': 'Завершение',
+  'completion.status': 'Статус',
+  'completion.final': 'Итоговый',
+  'completion.draft': 'Черновик',
+  'completion.openPhases': 'Открытые фазы',
+  'completion.allClosed': 'Все фазы закрыты',
+  'completion.closeHint': 'Закройте каждую открытую фазу: отметьте её завершённой или пропустите с причиной в списке фаз.',
+  'completion.findings': 'Находки',
+  'completion.verifiedFindings': 'Подтверждённые находки',
+  'completion.evidence': 'Доказательства',
+  'completion.finish': 'Завершить работы',
+  'completion.finishing': 'Завершение…',
+  'completion.finishHint': 'Формирует итоговые отчёты Markdown, PDF и JSON и закрывает работы.',
+  'completion.finishBlocked': 'Закройте открытые фазы перед завершением.',
+  'completion.success': 'Работы завершены, итоговые отчёты сформированы.',
+  'completion.alreadyComplete': 'Работы уже завершены.',
+  'completion.finalReport': 'Итоговый отчёт',
+  'completion.formats': 'Итоговые форматы',
+  'audit.title': 'Журнал аудита',
+  'audit.empty': 'Записей аудита нет.',
+  'audit.actor': 'Актор',
+  'audit.type': 'Событие',
+  'audit.detail': 'Детали',
+  'audit.time': 'Время',
+  'tools.setupContainer': 'Создать контейнер Kali',
+  'tools.setupHint': 'Docker доступен, контейнер Kali ещё не запущен.',
+  'tools.containerReady': 'Контейнер Kali запущен, словари синхронизированы.',
+  'tools.title': 'Менеджер инструментов',
+  'tools.search': 'Поиск пакетов Kali',
+  'tools.install': 'Установить',
+  'tools.remove': 'Удалить',
+  'tools.installed': 'Установлен',
+  'tools.notInstalled': 'Не установлен',
+  'tools.version': 'Версия',
+  'tools.size': 'Размер',
+  'tools.category': 'Категория',
+  'tools.runtime': 'Среда',
+  'tools.dockerHelp': 'Контейнер Kali недоступен. Запустите Docker (или добавьте пользователя в группу docker) и откройте панель заново: установка и удаление требуют контейнер. Инструменты, уже установленные на хосте, работают.',
+  'tools.confirmRemove': 'Удалить {name} из контейнера Kali? От него могут зависеть другие инструменты.',
+  'tools.installing': 'Выполняется…',
+  'tools.package': 'Пакет',
+  'tools.noResults': 'Подходящих пакетов нет.',
+  'tools.catalog': 'Каталог',
+  'tools.searchResults': 'Результаты поиска по индексу',
+  'tools.log': 'Последняя операция',
+  'tools.hostMode': 'Резервный режим хоста',
+  'tools.refresh': 'Обновить состояние',
+  'wordlists.ai.title': 'ИИ-расширение',
+  'wordlists.ai.subtitle': 'Дополните словарь по контексту работ и оставьте подходящее.',
+  'wordlists.ai.ready': 'ИИ готов',
+  'wordlists.ai.unavailable': 'ИИ недоступен',
+  'wordlists.ai.base': 'Базовый словарь',
+  'wordlists.ai.category': 'Только категория',
+  'wordlists.ai.count': 'Кандидатов',
+  'wordlists.ai.instruction': 'Инструкция',
+  'wordlists.ai.instructionPlaceholder': 'например: PHP-админки, бэкапы и пути API v2',
+  'wordlists.ai.includeContext': 'Передать скоуп и найденные пути',
+  'wordlists.ai.includeContextHint': 'Отправляет выбранную цель, технологии и найденные пути провайдеру модели.',
+  'wordlists.ai.generate': 'Сгенерировать кандидатов',
+  'wordlists.ai.generating': 'Генерация…',
+  'wordlists.ai.result': 'Результат ИИ',
+  'wordlists.ai.added': 'Новых строк: {n}',
+  'wordlists.ai.overlap': 'Удалено дублей: {n}',
+  'wordlists.ai.preview': 'Просмотр кандидатов',
+  'wordlists.ai.savedAs': 'Сохранено как {name}',
+  'wordlists.ai.provider': '{provider} / {model}',
+  'wordlists.ai.consentRequired': 'Отметьте «Передать скоуп и найденные пути», чтобы отправить контекст.',
+  'wordlists.ai.disabled': 'ИИ-расширение отключено в конфигурации плагина.',
+  'wordlists.ai.recordResult': 'Записать результат',
+  'wordlists.ai.hits': 'Сработавшие (по одной в строке)',
+  'wordlists.ai.misses': 'Не сработавшие (необязательно)',
+  'wordlists.ai.feedbackSaved': 'Обратная связь сохранена: попаданий {hits}, промахов {misses}.',
+  'wordlists.ai.source': 'ИИ',
+  'wordlists.ai.adapt': 'Адаптировать по выводу',
+  'wordlists.ai.adaptHint': 'Сгенерировать варианты по выводу инструмента из этих работ.',
+  'wordlists.ai.error': 'Ошибка ИИ-расширения',
+  'wordlists.title': 'Словари',
+  'wordlists.preview': 'Просмотр',
+  'wordlists.upload': 'Загрузить свой словарь',
+  'wordlists.category': 'Категория',
+  'wordlists.lines': 'Строк',
+  'wordlists.source': 'Источник',
+  'wordlists.containerPath': 'Путь в контейнере',
+  'wordlists.hostPath': 'Путь на хосте',
+  'wordlists.copy': 'Копировать путь',
+  'wordlists.copied': 'Путь скопирован',
+  'wordlists.sync': 'Синхронизировать в контейнер',
+  'wordlists.legal': 'Парольные словари — только для авторизованного тестирования. rockyou представлен компактной производной, полный список не включён.',
+  'wordlists.empty': 'Словари не найдены.',
+  'wordlists.name': 'Имя файла',
+  'wordlists.file': 'Выбрать файл',
+  'wordlists.uploading': 'Загрузка…',
+  'osint.title': 'Сервисы OSINT',
+  'osint.configured': 'Настроен',
+  'osint.notConfigured': 'Не настроен',
+  'osint.service': 'Сервис',
+  'osint.category': 'Категория',
+  'osint.quota': 'Квота',
+  'osint.test': 'Проверить',
+  'osint.saveKey': 'Сохранить ключ',
+  'osint.clearKey': 'Удалить ключ',
+  'osint.query': 'Запрос',
+  'osint.lookup': 'Найти',
+  'osint.result': 'Результат',
+  'osint.paid': 'Платный',
+  'osint.free': 'Бесплатный',
+  'osint.keyPlaceholder': 'Вставьте API-ключ (хранится службой учётных данных хоста)',
+  'osint.empty': 'Сервисы OSINT недоступны.',
+  'osint.configuredVia': 'источник: {source}',
+  'osint.facts': 'Записано фактов: {n}',
+  'osint.lookupFailed': 'Запрос не выполнен',
+  'mode.title': 'Режим безопасности',
+  'mode.safe': 'SAFE',
+  'mode.default': 'DEFAULT',
+  'mode.safeDesc': 'Эксплуатация, повышение привилегий, перемещение, выгрузка и работа с учётными данными требуют подтверждения.',
+  'mode.defaultDesc': 'Действия выполняются сразу. Ответственность за авторизацию и скоуп остаётся на операторе.',
+  'mode.switchToDefault': 'Переключить в DEFAULT',
+  'mode.switchToSafe': 'Переключить в SAFE',
+  'mode.bannerDefault': 'РЕЖИМ DEFAULT — эксплуатация не требует подтверждения. Не выходите за авторизованный скоуп.',
+  'mode.bannerSafe': 'РЕЖИМ SAFE — действия класса эксплуатации ждут подтверждения оператора.',
+  'mode.cancel': 'Оставить режим',
+  'mode.confirmTitle': 'Переключиться в DEFAULT?',
+  'mode.confirmBody': 'В режиме DEFAULT агент сможет запускать эксплуатацию, повышение привилегий, горизонтальное перемещение и работу с учётными данными без запроса. Продолжайте только если это разрешено Rules of Engagement.',
+  'roe.title': 'Rules of Engagement',
+  'roe.intro': 'Подтвердите, что вы уполномочены тестировать этот скоуп и что правила ниже верны. Принятие фиксируется в журнале аудита и отчёте.',
+  'roe.confirm': 'Подтверждаю, что уполномочен проводить оценку в указанном скоупе, и принимаю Rules of Engagement.',
+  'roe.client': 'Клиент / владелец активов',
+  'roe.contact': 'Контакт для экстренной связи',
+  'roe.startDate': 'Дата начала',
+  'roe.endDate': 'Дата окончания',
+  'roe.notes': 'Правила и ограничения',
+  'roe.accept': 'Принять и начать',
+  'roe.required': 'Rules of Engagement должны быть приняты до гейтованных фаз или режима DEFAULT.',
+  'roe.disclaimer': 'Работы должны оставаться в авторизованном скоупе. Об обнаруженном вне скоупа сообщайте, не эксплуатируя.',
+  'roe.acceptedAt': 'Принято',
+  'approval.title': 'Требуется подтверждение',
+  'approval.pending': 'Агент ждёт вашего решения.',
+  'approval.none': 'Ожидающих подтверждений нет.',
+  'approval.tool': 'Инструмент',
+  'approval.command': 'Точная команда',
+  'approval.target': 'Цель',
+  'approval.phase': 'Фаза',
+  'approval.worker': 'Воркер',
+  'approval.rationale': 'Обоснование',
+  'approval.impact': 'Ожидаемое воздействие',
+  'approval.approveOnce': 'Разрешить один раз',
+  'approval.approvePhase': 'Разрешить для этой фазы',
+  'approval.deny': 'Отклонить',
+  'approval.history': 'История подтверждений',
+  'approval.status.pending': 'ожидает',
+  'approval.status.approved_once': 'разрешено один раз',
+  'approval.status.approved_phase': 'разрешено для фазы',
+  'approval.status.denied': 'отклонено',
+  'approval.status.expired': 'истекло',
+  'approval.category': 'Категория',
+  'scope.title': 'Скоуп и работы',
+  'scope.targets': 'Цели',
+  'scope.cidrs': 'Диапазоны CIDR',
+  'scope.domains': 'Домены',
+  'scope.exclusions': 'Исключения',
+  'scope.save': 'Сохранить скоуп',
+  'scope.placeholder': 'По одному значению в строке',
+  'scope.name': 'Название работ',
+  'scope.client': 'Клиент',
+  'start.title': 'Начать работы',
+  'start.hint': 'Определите авторизованный скоуп. Агент также может начать работы через pentest_start_engagement.',
+  'start.name': 'Название работ',
+  'start.client': 'Клиент / владелец',
+  'start.targets': 'Цели (по одной в строке)',
+  'start.cidrs': 'Диапазоны CIDR',
+  'start.domains': 'Домены',
+  'start.exclusions': 'Исключения',
+  'start.button': 'Начать работы',
+  'start.starting': 'Запуск…',
+  'toast.saved': 'Сохранено',
+  'toast.error': 'Действие не выполнено',
+  'toast.copied': 'Скопировано',
+  'toast.approved': 'Разрешено',
+  'toast.denied': 'Отклонено',
+  'toast.modeChanged': 'Режим безопасности изменён',
+  'toast.reportReady': 'Отчёт сформирован',
+  'toast.installed': 'Установлено',
+  'toast.removed': 'Удалено',
+  'toast.synced': 'Словари синхронизированы',
+  'ui.lang.en': 'English',
+  'ui.lang.ru': 'Русский',
+}
+
+RT.langListeners = new Set()
+
+/** Notify mounted views that the panel language changed. */
+RT.applyLang = function (next) {
+  RT.lang = next === 'ru' ? 'ru' : 'en'
+  RT.langListeners.forEach(function (listener) {
+    try { listener(RT.lang) } catch (e) { /* a listener must not break the toggle */ }
+  })
+}
+
+/** Subscribe one component to the panel language. */
+RT.useLang = function () {
+  var hook = React.useState(RT.lang)
+  var setLang = hook[1]
+  React.useEffect(function () {
+    RT.langListeners.add(setLang)
+    return function () { RT.langListeners.delete(setLang) }
+  }, [])
+  return hook[0]
+}
+
+RT.t = function (lang, key, vars) {
+  var dict = RT.dicts[lang] || RT.dicts.en
+  var text = dict[key]
+  if (text === undefined) text = RT.dicts.en[key]
+  if (text === undefined) return key
+  if (vars) {
+    Object.keys(vars).forEach(function (name) {
+      text = text.split('{' + name + '}').join(String(vars[name]))
+    })
+  }
+  return text
+}
+
+/* --------------------------------- helpers -------------------------------- */
+
+RT.fmt = {
+  time: function (iso) {
+    if (!iso) return '—'
+    var date = new Date(iso)
+    if (isNaN(date.getTime())) return String(iso)
+    return date.toLocaleString(undefined, {
+      month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit',
+    })
+  },
+  clock: function (iso) {
+    if (!iso) return '—'
+    var date = new Date(iso)
+    if (isNaN(date.getTime())) return String(iso)
+    return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+  },
+  duration: function (ms) {
+    var value = Number(ms)
+    if (!isFinite(value) || value < 0) return '—'
+    if (value < 1000) return value + 'ms'
+    if (value < 60000) return (value / 1000).toFixed(value < 10000 ? 1 : 0) + 's'
+    var minutes = Math.floor(value / 60000)
+    var seconds = Math.round((value % 60000) / 1000)
+    return minutes + 'm ' + seconds + 's'
+  },
+  shortId: function (id) {
+    var text = String(id || '')
+    return text.length > 12 ? text.slice(0, 6) + '…' + text.slice(-4) : text
+  },
+  bytes: function (n) {
+    var value = Number(n) || 0
+    if (value < 1024) return value + ' B'
+    if (value < 1048576) return (value / 1024).toFixed(1) + ' KB'
+    return (value / 1048576).toFixed(1) + ' MB'
+  },
+  severity: function (node) {
+    if (node && node.severity) return node.severity
+    var score = Number(node && node.cvss)
+    if (!isFinite(score)) return 'info'
+    if (score >= 9) return 'critical'
+    if (score >= 7) return 'high'
+    if (score >= 4) return 'medium'
+    if (score > 0) return 'low'
+    return 'info'
+  },
+  num: function (value, fallback) {
+    var n = Number(value)
+    return isFinite(n) ? n : fallback
+  },
+}
+
+RT.severityTextVar = function (severity) {
+  var raw = RT.severityVar(severity)
+  return 'color-mix(in srgb, ' + raw + ' 62%, var(--dsw-alias-label-primary, #111))'
+}
+
+RT.severityVar = function (severity) {
+  if (severity === 'critical') return 'var(--rt-critical, #e5484d)'
+  if (severity === 'high') return 'var(--rt-high, #e07a36)'
+  if (severity === 'medium') return 'var(--rt-medium, #d4a017)'
+  if (severity === 'low') return 'var(--rt-low, #3b82c4)'
+  return 'var(--dsw-alias-label-secondary, #8a8f98)'
+}
+
+RT.typeVar = function (type) {
+  if (type === 'goal') return 'var(--rt-goal, var(--dsw-alias-state-business-primary, #3b82f6))'
+  if (type === 'intent') return 'var(--rt-intent, #8b5cf6)'
+  if (type === 'fact') return 'var(--rt-fact, var(--dsw-alias-state-success-primary, #2f9e6b))'
+  if (type === 'finding') return 'var(--rt-finding, var(--dsw-alias-state-error-primary, #e5484d))'
+  return 'var(--rt-asset, var(--dsw-alias-state-warn-primary, #d4a017))'
+}
+
+/** Plural form for a count: EN [one, other], RU [one, few, many]. */
+RT.plural = function (lang, n, en, ru) {
+  var count = Math.abs(Number(n) || 0)
+  if (lang === 'ru') {
+    var a = count % 100
+    var b = a % 10
+    if (a > 10 && a < 20) return ru[2]
+    if (b > 1 && b < 5) return ru[1]
+    if (b === 1) return ru[0]
+    return ru[2]
+  }
+  return count === 1 ? en[0] : en[1]
+}
+
+RT.splitLines = function (text) {
+  return String(text || '').split(/\r?\n/).map(function (line) { return line.trim() }).filter(Boolean)
+}
+
+RT.copyText = function (text) {
+  if (!text) return Promise.resolve(false)
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true }).catch(function () { return false })
+  return Promise.resolve(false)
+}
+
+/* ----------------------------------- API ---------------------------------- */
+
+RT.api = function (path, options) {
+  var opts = options || {}
+  var request = {
+    method: opts.method || 'GET',
+    cache: 'no-store',
+    headers: { accept: 'application/json' },
+  }
+  if (opts.body !== undefined) {
+    request.headers['content-type'] = 'application/json'
+    request.body = JSON.stringify(opts.body)
+  }
+  if (opts.headers) Object.keys(opts.headers).forEach(function (key) { request.headers[key] = opts.headers[key] })
+  return fetch(path, request).then(function (response) {
+    return response.text().then(function (text) {
+      var body = null
+      try { body = text ? JSON.parse(text) : {} } catch (e) { body = { error: text.slice(0, 400) } }
+      if (!response.ok) {
+        var error = new Error((body && (body.error || body.message)) || ('HTTP ' + response.status))
+        error.status = response.status
+        error.body = body
+        throw error
+      }
+      return body
+    })
+  })
+}
+
+RT.stateUrl = function (sessionId, lang) {
+  return '/dsh-redteam/state?sessionId=' + encodeURIComponent(sessionId) + '&lang=' + encodeURIComponent(lang || 'en')
+}
+
+/**
+ * Live snapshot: SSE when available, with a slow poll as a safety net. The
+ * stream reconnects itself after a Host restart.
+ */
+RT.useSnapshot = function (sessionId, lang) {
+  var stateHook = React.useState({ snapshot: null, error: '', loading: true, connected: false })
+  var state = stateHook[0]
+  var setState = stateHook[1]
+  var reloadHook = React.useState(0)
+  var setReload = reloadHook[1]
+
+  React.useEffect(function () {
+    if (!sessionId) return undefined
+    var alive = true
+    var source
+    var poll
+    var reconnect
+
+    function accept(next) {
+      if (!alive) return
+      setState({ snapshot: next, error: '', loading: false, connected: true })
+    }
+
+    function load() {
+      RT.api(RT.stateUrl(sessionId, lang))
+        .then(accept)
+        .catch(function (error) {
+          if (!alive) return
+          setState(function (prev) {
+            return { snapshot: prev.snapshot, error: String(error.message || error), loading: false, connected: false }
+          })
+        })
+    }
+
+    function connect() {
+      if (typeof EventSource === 'undefined') return
+      try {
+        source = new EventSource('/dsh-redteam/stream?sessionId=' + encodeURIComponent(sessionId))
+        source.addEventListener('state', function (event) {
+          try { accept(JSON.parse(event.data)) } catch (e) { /* ignore malformed frame */ }
+        })
+        source.onerror = function () {
+          if (!alive) return
+          if (source) { source.close(); source = undefined }
+          reconnect = setTimeout(connect, 4000)
+        }
+      } catch (e) {
+        source = undefined
+      }
+    }
+
+    load()
+    connect()
+    poll = setInterval(load, 5000)
+    return function () {
+      alive = false
+      if (poll) clearInterval(poll)
+      if (reconnect) clearTimeout(reconnect)
+      if (source) source.close()
+    }
+  }, [sessionId, lang, reloadHook[0]])
+
+  return {
+    snapshot: state.snapshot,
+    error: state.error,
+    loading: state.loading,
+    connected: state.connected,
+    reload: function () { setReload(function (value) { return value + 1 }) },
+    replace: function (next) {
+      if (next) setState({ snapshot: next, error: '', loading: false, connected: true })
+    },
+  }
+}
+
+/** One operator action; returns the Host result and updates the snapshot. */
+RT.useActions = function (sessionId, applySnapshot) {
+  var busyHook = React.useState('')
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var toastHook = React.useState(null)
+  var toast = toastHook[0]
+  var setToast = toastHook[1]
+
+  function act(action, payload) {
+    setBusy(action)
+    return RT.api('/dsh-redteam/action', {
+      method: 'POST',
+      body: { sessionId: sessionId, action: action, payload: payload || {} },
+    }).then(function (result) {
+      if (result && result.state) applySnapshot(result.state)
+      return result
+    }).then(function (result) {
+      setBusy('')
+      return result
+    }).catch(function (error) {
+      setBusy('')
+      setToast({ kind: 'error', text: String(error.message || error) })
+      throw error
+    })
+  }
+
+  return { act: act, busy: busy, toast: toast, setToast: setToast }
+}
+
+/* ---------------------------------- styles -------------------------------- */
+
+RT.css = [
+  '.rt-root{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;color:var(--dsw-alias-label-primary,#e6e6e6);font-size:13px;line-height:1.45;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));}',
+  '.rt-root{--rt-accent:var(--dsw-alias-state-business-primary,#3b82f6); --rt-goal:var(--dsw-alias-state-business-primary,#3b82f6); --rt-intent:#8b5cf6; --rt-fact:var(--dsw-alias-state-success-primary,#22c55e); --rt-finding:var(--dsw-alias-state-error-primary,#ef4444); --rt-asset:var(--dsw-alias-state-warn-primary,#f59e0b); --rt-critical:var(--dsw-alias-state-error-primary,#ef4444); --rt-high:#e07a36; --rt-medium:var(--dsw-alias-state-warn-primary,#f59e0b); --rt-low:var(--dsw-alias-state-business-primary,#3b82f6); --rt-ok-text:color-mix(in srgb,var(--dsw-alias-state-success-primary,#22c55e) 60%,var(--dsw-alias-label-primary,#111)); --rt-warn-text:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#f59e0b) 55%,var(--dsw-alias-label-primary,#111)); --rt-err-text:color-mix(in srgb,var(--dsw-alias-state-error-primary,#ef4444) 68%,var(--dsw-alias-label-primary,#111));}',
+  '.rt-root *{box-sizing:border-box;scrollbar-width:thin;}',
+  '.rt-root h1,.rt-root h2,.rt-root h3,.rt-root h4{margin:0;font-weight:600;}',
+  '.rt-scroll{overflow:auto;min-height:0;}',
+  '.rt-header{border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);padding:10px 12px;display:flex;flex-direction:column;gap:8px;flex:none;}',
+  '.rt-title-row{display:flex;align-items:center;gap:8px;min-width:0;}',
+  '.rt-title{font-size:14px;font-weight:650;letter-spacing:.01em;white-space:nowrap;}',
+  '.rt-sub{font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-spacer{flex:1 1 auto;}',
+  '.rt-badge{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:650;letter-spacing:.04em;border:1px solid transparent;white-space:nowrap;}',
+  '.rt-badge.safe{color:var(--dsw-alias-label-primary,#e6e6e6);border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 55%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 16%,var(--dsw-alias-bg-layer-1,#1d2026));}',
+  '.rt-badge.safe::before{content:"";width:6px;height:6px;border-radius:999px;flex:none;background:var(--dsw-alias-state-warn-primary,#e0a030);}',
+  '.rt-badge.default{color:var(--dsw-alias-label-primary,#e6e6e6);border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 55%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 16%,var(--dsw-alias-bg-layer-1,#1d2026));}',
+  '.rt-badge.default::before{content:"";width:6px;height:6px;border-radius:999px;flex:none;background:var(--dsw-alias-state-success-primary,#2f9e6b);}',
+  '.rt-badge.neutral{color:var(--dsw-alias-label-secondary,#9aa0aa);border-color:var(--dsw-alias-border-l2,#30343b);background:var(--dsw-alias-bg-layer-1,#1d2026);}',
+  '.rt-badge.danger{color:var(--dsw-alias-label-primary,#e6e6e6);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 55%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 15%,var(--dsw-alias-bg-layer-1,#1d2026));}',
+  '.rt-badge.danger::before{content:"";width:6px;height:6px;border-radius:999px;flex:none;background:var(--dsw-alias-state-error-primary,#e5484d);}',
+  '.rt-btn{appearance:none;border:1px solid var(--dsw-alias-border-l2,#30343b);background:var(--dsw-alias-bg-layer-1,#1d2026);color:inherit;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:550;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .12s ease,border-color .12s ease;}',
+  '.rt-btn:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2,#252932);border-color:var(--dsw-alias-border-l2,#464b55);}',
+  '.rt-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f8cff);outline-offset:1px;}',
+  '.rt-btn:disabled{opacity:.45;cursor:default;}',
+  '.rt-btn.primary{background:var(--dsw-alias-label-primary,#111);border-color:transparent;color:var(--dsw-alias-bg-base,#fff);}',
+  '.rt-btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 88%,var(--dsw-alias-bg-base,#fff));}',
+  '.rt-btn.danger{color:var(--rt-err-text);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 45%,transparent);}',
+  '.rt-btn.ghost{border-color:transparent;background:transparent;}',
+  '.rt-btn.sm{padding:2px 7px;font-size:11px;border-radius:6px;}',
+  '.rt-btn.icon{padding:4px;width:26px;height:26px;justify-content:center;}',
+  '.rt-progress{height:5px;border-radius:999px;background:var(--dsw-alias-bg-layer-2,#252932);overflow:hidden;flex:1 1 auto;min-width:60px;}',
+  '.rt-progress>span{display:block;height:100%;border-radius:999px;background:var(--rt-accent);transition:width .35s ease;}',
+  '.rt-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}',
+  '.rt-banner{font-size:11.5px;padding:5px 10px;border-radius:6px;border:1px solid transparent;display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex:none;min-width:0;overflow-wrap:anywhere;}',
+  '.rt-banner.default{color:var(--dsw-alias-label-primary,#e6e6e6);background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 12%,var(--dsw-alias-bg-layer-1,#1d2026));border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 38%,transparent);}',
+  '.rt-banner.default svg{color:var(--dsw-alias-state-success-primary,#2f9e6b);}',
+  '.rt-banner.safe{color:var(--dsw-alias-label-primary,#e6e6e6);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 11%,var(--dsw-alias-bg-layer-1,#1d2026));border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 38%,transparent);}',
+  '.rt-banner.safe svg{color:var(--dsw-alias-state-warn-primary,#e0a030);}',
+  '.rt-banner.error{color:var(--dsw-alias-state-error-primary,#e5484d);background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 9%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 30%,transparent);}',
+  '.rt-main{display:flex;min-height:0;flex:1 1 auto;container-type:inline-size;}',
+  '@container (max-width: 520px){.rt-phasebar{display:none!important}.rt-narrow-phases{display:flex!important}.rt-content{width:100%}}',
+  '.rt-phasebar{width:176px;flex:none;border-right:1px solid var(--dsw-alias-border-l2,#30343b);display:flex;flex-direction:column;min-height:0;background:color-mix(in srgb,var(--dsw-alias-bg-base,#16181d) 55%,transparent);}',
+  '.rt-phasebar-head{padding:8px 10px 6px;font-size:10.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,#9aa0aa);display:flex;align-items:center;gap:6px;}',
+  '.rt-phases{overflow:auto;padding:0 6px 8px;}',
+  '.rt-phase{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:inherit;border-radius:7px;padding:6px 7px;display:flex;gap:7px;align-items:flex-start;cursor:pointer;font-size:12px;}',
+  '.rt-phase:hover{background:var(--dsw-alias-bg-layer-1,#1d2026);}',
+  '.rt-phase[data-status="running"]{background:color-mix(in srgb,var(--rt-accent) 7%,transparent);}',
+  '.rt-phase[aria-pressed="true"]{background:var(--dsw-alias-bg-layer-2,#252932);border-color:var(--dsw-alias-border-l2,#464b55);}',
+  '.rt-phase-dot{width:8px;height:8px;border-radius:999px;margin-top:5px;flex:none;background:var(--dsw-alias-state-idle-primary,#6b7280);}',
+  '.rt-phase-dot.running{background:var(--dsw-alias-brand-primary,#4f8cff);box-shadow:0 0 0 3px color-mix(in srgb,var(--dsw-alias-brand-primary,#4f8cff) 22%,transparent);}',
+  '.rt-phase-dot.done{background:var(--dsw-alias-state-success-primary,#2f9e6b);}',
+  '.rt-phase-dot.blocked{background:var(--dsw-alias-state-error-primary,#e5484d);}',
+  '.rt-phase-dot.skipped{background:var(--dsw-alias-state-warn-primary,#e0a030);}',
+  '.rt-phase-body{min-width:0;flex:1;}',
+  '.rt-phase-name{font-size:12px;line-height:1.25;}',
+  '.rt-phase-meta{font-size:11px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-content{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;}',
+  '.rt-tabs{display:flex;gap:2px;padding:6px 10px 0;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);flex:none;overflow-x:auto;}',
+  '.rt-tab{border:0;background:transparent;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:6px 9px;border-bottom:2px solid transparent;cursor:pointer;font-size:12px;font-weight:550;white-space:nowrap;}',
+  '.rt-tab[aria-selected="true"]{color:var(--dsw-alias-label-primary,#e6e6e6);border-bottom-color:var(--rt-accent);}',
+  '.rt-tab:hover{color:var(--dsw-alias-label-primary,#e6e6e6);}',
+  '.rt-pane{flex:1 1 auto;min-height:0;overflow:auto;position:relative;}',
+  '.rt-empty{padding:28px 20px;text-align:center;color:var(--dsw-alias-label-secondary,#9aa0aa);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;}',
+  '.rt-empty strong{color:var(--dsw-alias-label-primary,#e6e6e6);font-size:13px;font-weight:600;}',
+  '.rt-kv{display:grid;grid-template-columns:minmax(80px,110px) minmax(0,1fr);gap:4px 10px;font-size:12px;}',
+  '.rt-kv dt{color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-kv dd{margin:0;min-width:0;word-break:break-word;}',
+  '.rt-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;}',
+  '.rt-code{background:var(--dsw-alias-markdown-code-block,var(--dsw-alias-bg-layer-2,#252932));border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:6px;padding:7px 8px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.4;}',
+  '.rt-table{width:100%;border-collapse:collapse;font-size:12px;}',
+  '.rt-table th{position:sticky;top:0;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l1,#30343b);white-space:nowrap;z-index:1;}',
+  '.rt-table td{padding:6px 8px;border-bottom:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#30343b) 60%,transparent);vertical-align:top;}',
+  '.rt-table tr.click{cursor:pointer;}',
+  '.rt-table tr.click:hover td{background:var(--dsw-alias-bg-layer-1,#1d2026);}',
+  '.rt-chip{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border-radius:6px;font-size:11px;border:1px solid var(--dsw-alias-border-l2,#30343b);background:var(--dsw-alias-bg-layer-1,#1d2026);white-space:nowrap;}',
+  '.rt-dot{width:7px;height:7px;border-radius:999px;display:inline-block;flex:none;}',
+  '.rt-sev{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:11px;text-transform:capitalize;}',
+  '.rt-row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;}',
+  '.rt-col{display:flex;flex-direction:column;gap:2px;min-width:0;}',
+  '.rt-section{padding:10px 12px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);}',
+  '.rt-section:last-child{border-bottom:0;}',
+  '.rt-section-title{font-size:11.5px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,#9aa0aa);margin-bottom:7px;display:flex;align-items:center;gap:6px;}',
+  '.rt-input,.rt-select,.rt-textarea{width:100%;background:var(--dsw-alias-bg-layer-1,#1d2026);border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:8px;color:inherit;padding:5px 7px;font-size:12px;font-family:inherit;}',
+  '.rt-input:focus,.rt-select:focus,.rt-textarea:focus{outline:2px solid var(--dsw-alias-brand-primary,#4f8cff);outline-offset:-1px;border-color:transparent;}',
+  '.rt-textarea{resize:vertical;min-height:64px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;}',
+  '.rt-field{display:flex;flex-direction:column;gap:3px;font-size:11.5px;}',
+  '.rt-field>span{color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}',
+  '.rt-toast{position:absolute;left:12px;right:12px;bottom:12px;padding:7px 10px;border-radius:7px;font-size:12px;display:flex;gap:8px;align-items:center;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.28);}',
+  '.rt-toast.error{background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 20%,var(--dsw-alias-bg-layer-2,#252932));border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 50%,transparent);}',
+  '.rt-toast.ok{background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 18%,var(--dsw-alias-bg-layer-2,#252932));border:1px solid color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 45%,transparent);}',
+  '.rt-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:stretch;justify-content:flex-end;z-index:40;}',
+  '.rt-drawer{width:min(420px,100%);height:100%;background:var(--dsw-alias-bg-layer-1,#20242b);border-left:1px solid var(--dsw-alias-border-l2,#464b55);display:flex;flex-direction:column;box-shadow:-8px 0 28px rgba(0,0,0,.35);}',
+  '.rt-drawer-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);flex:none;}',
+  '.rt-drawer-body{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:9px;}',
+  '.rt-modal-wrap{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:12px;}',
+  '.rt-modal{width:min(420px,100%);max-height:86vh;overflow:auto;background:var(--dsw-alias-bg-layer-1,#20242b);border:1px solid var(--dsw-alias-border-l2,#464b55);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;}',
+  '.rt-modal-head{padding:12px 14px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);display:flex;align-items:center;gap:8px;font-weight:650;}',
+  '.rt-modal-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:12px;overflow:auto;}',
+  '.rt-modal-foot{padding:10px 14px;border-top:1px solid var(--dsw-alias-border-l2,#30343b);display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;}',
+  '.rt-approval{border:1px solid color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 45%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 7%,transparent);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:7px;}',
+  '.rt-approval.denied{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 40%,transparent);background:transparent;}',
+  '.rt-list{display:flex;flex-direction:column;gap:6px;}',
+  '.rt-item{border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:8px;padding:7px 8px;background:var(--dsw-alias-bg-layer-1,#1d2026);}',
+  '.rt-item.click{cursor:pointer;}',
+  '.rt-item.click:hover{border-color:var(--dsw-alias-border-l2,#464b55);}',
+  '.rt-divider{height:1px;background:var(--dsw-alias-border-l1,#30343b);margin:2px 0;}',
+  '.rt-toggle{display:inline-flex;border:1px solid var(--dsw-alias-border-l1,#30343b);border-radius:7px;overflow:hidden;}',
+  '.rt-toggle button{border:0;background:transparent;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:3px 8px;font-size:11px;cursor:pointer;}',
+  '.rt-toggle button[aria-pressed="true"]{background:var(--dsw-alias-bg-layer-2,#252932);color:var(--dsw-alias-label-primary,#e6e6e6);}',
+  '.rt-dropzone{border:1px dashed var(--dsw-alias-border-l2,#464b55);border-radius:7px;padding:10px;text-align:center;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-link{color:var(--dsw-alias-link,var(--rt-accent));text-decoration:none;}',
+  '.rt-link:hover{text-decoration:underline;}',
+  '.rt-dim{color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-warn{color:var(--rt-warn-text);}',
+  '.rt-err{color:var(--rt-err-text);}',
+  '.rt-ok{color:var(--rt-ok-text);}',
+  '.rt-scope-line{font-size:11px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-root ::-webkit-scrollbar{width:8px;height:8px;}',
+  '.rt-root ::-webkit-scrollbar-thumb{background:var(--dsw-alias-border-l2,#464b55);border-radius:8px;}',
+  '@media (max-width: 720px){.rt-phasebar{width:150px}.rt-title{font-size:13px}}',
+  '@media (prefers-reduced-motion: reduce){.rt-root *{transition:none!important;animation:none!important}}',
+].join('\n')
+
+/* -------------------------------- primitives ------------------------------ */
+
+RT.StyleTag = function () {
+  return React.createElement('style', { 'data-redteam-styles': 'true' }, RT.css)
+}
+
+RT.Btn = function (props) {
+  var cls = 'rt-btn' + (props.variant ? ' ' + props.variant : '') + (props.size === 'sm' ? ' sm' : '') + (props.icon ? ' icon' : '')
+  return React.createElement(
+    'button',
+    {
+      type: 'button',
+      className: cls,
+      onClick: props.onClick,
+      disabled: props.disabled,
+      title: props.title,
+      'aria-label': props.ariaLabel || props.title,
+      style: props.style,
+    },
+    props.children,
+  )
+}
+
+RT.Icon = function (props) {
+  var name = props.name
+  var size = props.size || 14
+  var paths = RT.icons[name] || RT.icons.dot
+  return React.createElement(
+    'svg',
+    {
+      width: size, height: size, viewBox: '0 0 16 16', fill: 'none',
+      'aria-hidden': true, style: { flex: 'none', display: 'block' },
+    },
+    paths.map(function (path, index) {
+      return React.createElement(path.tag || 'path', Object.assign({ key: index }, path.attrs))
+    }),
+  )
+}
+
+RT.icons = {
+  dot: [{ attrs: { d: 'M8 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z', fill: 'currentColor' } }],
+  play: [{ attrs: { d: 'M5 3.5v9l7-4.5-7-4.5z', fill: 'currentColor' } }],
+  check: [{ attrs: { d: 'M3 8.5l3 3 7-7', stroke: 'currentColor', strokeWidth: '1.6', strokeLinecap: 'round', strokeLinejoin: 'round' } }],
+  x: [{ attrs: { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', strokeWidth: '1.5', strokeLinecap: 'round' } }],
+  shield: [{ attrs: { d: 'M8 1.8l5 2v4.1c0 3-2.1 5.4-5 6.3-2.9-.9-5-3.3-5-6.3V3.8l5-2z', stroke: 'currentColor', strokeWidth: '1.3' } }],
+  bolt: [{ attrs: { d: 'M9 1.5L3.5 9H7l-1 5.5L12.5 7H9l0-5.5z', fill: 'currentColor' } }],
+  graph: [{ attrs: { d: 'M2.5 12.5V3.5M2.5 12.5h11', stroke: 'currentColor', strokeWidth: '1.2' } }, { attrs: { d: 'M4.5 9l2.5-3 2.5 2 3-4', stroke: 'currentColor', strokeWidth: '1.4', 'fill': 'none' } }],
+  list: [{ attrs: { d: 'M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01', stroke: 'currentColor', strokeWidth: '1.4', strokeLinecap: 'round' } }],
+  globe: [{ attrs: { cx: '8', cy: '8', r: '6', stroke: 'currentColor', strokeWidth: '1.2' } }, { attrs: { d: 'M2 8h12M8 2c2 2.5 2 9.5 0 12M8 2c-2 2.5-2 9.5 0 12', stroke: 'currentColor', strokeWidth: '1' } }],
+  book: [{ attrs: { d: 'M3 2.5h7a2 2 0 0 1 2 2v9H5a2 2 0 0 1-2-2v-9z', stroke: 'currentColor', strokeWidth: '1.2' } }, { attrs: { d: 'M5 5h5M5 7.5h5', stroke: 'currentColor', strokeWidth: '1' } }],
+  folder: [{ attrs: { d: 'M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.5 2h4.5A1.5 1.5 0 0 1 14 6.5v6A1.5 1.5 0 0 1 12.5 14h-9A1.5 1.5 0 0 1 2 12.5v-8z', stroke: 'currentColor', strokeWidth: '1.2' } }],
+  file: [{ attrs: { d: 'M4 1.8h5l3 3v9.4H4V1.8z', stroke: 'currentColor', strokeWidth: '1.2' } }, { attrs: { d: 'M9 1.8v3.4h3.4', stroke: 'currentColor', strokeWidth: '1.2' } }],
+  download: [{ attrs: { d: 'M8 2v8m0 0l3-3m-3 3L5 7M3 13h10', stroke: 'currentColor', strokeWidth: '1.4', strokeLinecap: 'round' } }],
+  refresh: [{ attrs: { d: 'M13 8a5 5 0 1 1-1.5-3.5M13 2v3.5h-3.5', stroke: 'currentColor', strokeWidth: '1.3', strokeLinecap: 'round' } }],
+  chevron: [{ attrs: { d: 'M6 4l4 4-4 4', stroke: 'currentColor', strokeWidth: '1.4', strokeLinecap: 'round' } }],
+  copy: [{ attrs: { d: 'M5.5 5.5h7v7h-7z', stroke: 'currentColor', strokeWidth: '1.2' } }, { attrs: { d: 'M3.5 10.5v-7h7', stroke: 'currentColor', strokeWidth: '1.2' } }],
+  upload: [{ attrs: { d: 'M8 13V5m0 0L5 8m3-3l3 3M3 2.5h10', stroke: 'currentColor', strokeWidth: '1.3', strokeLinecap: 'round' } }],
+  stop: [{ attrs: { d: 'M4.5 4.5h7v7h-7z', fill: 'currentColor' } }],
+}
+
+RT.Badge = function (props) {
+  return React.createElement('span', { className: 'rt-badge ' + (props.tone || 'neutral'), title: props.title }, props.children)
+}
+
+RT.Progress = function (props) {
+  var value = Math.max(0, Math.min(100, Number(props.value) || 0))
+  return React.createElement('div', {
+    className: 'rt-progress',
+    role: 'progressbar',
+    'aria-valuemin': 0,
+    'aria-valuemax': 100,
+    'aria-valuenow': Math.round(value),
+    title: props.title || value + '%',
+  }, React.createElement('span', { style: { width: value + '%' } }))
+}
+
+RT.Empty = function (props) {
+  return React.createElement('div', { className: 'rt-empty' },
+    props.icon ? React.createElement(RT.Icon, { name: props.icon, size: 22 }) : null,
+    React.createElement('strong', null, props.title || ''),
+    props.hint ? React.createElement('span', null, props.hint) : null,
+    props.children || null,
+  )
+}
+
+RT.KV = function (props) {
+  var rows = props.rows || []
+  return React.createElement('dl', { className: 'rt-kv' },
+    rows.map(function (row, index) {
+      return React.createElement(React.Fragment, { key: index },
+        React.createElement('dt', null, row[0]),
+        React.createElement('dd', null, row[1] === undefined || row[1] === null || row[1] === '' ? '—' : row[1]),
+      )
+    }),
+  )
+}
+
+RT.ErrorBoundary = class RedTeamErrorBoundary extends RT.React.Component {
+  constructor(props) {
+    super(props)
+    this.state = { error: null }
+    this.retry = this.retry.bind(this)
+  }
+
+  static getDerivedStateFromError(error) {
+    return { error }
+  }
+
+  componentDidCatch(error, info) {
+    try {
+      console.error('[dsh-redteam] tab render failed', error, info && info.componentStack)
+    } catch (e) { /* console may be unavailable */ }
+  }
+
+  retry() {
+    this.setState({ error: null })
+  }
+
+  render() {
+    if (!this.state.error) return this.props.children
+    var lang = this.props.lang || RT.lang
+    return RT.h('div', { className: 'rt-empty', role: 'alert' },
+      RT.h('strong', null, RT.t(lang, 'error.boundaryTitle')),
+      RT.h('span', null, RT.t(lang, 'error.boundaryBody')),
+      RT.h('pre', { className: 'rt-code', style: { maxHeight: 120, maxWidth: '100%' } },
+        String(this.state.error && this.state.error.message || this.state.error).slice(0, 300)),
+      RT.h(RT.Btn, { size: 'sm', onClick: this.retry }, RT.t(lang, 'common.retry')),
+    )
+  }
+}
+
+RT.Modal = function (props) {
+  var React = RT.React
+  var frameRef = React.useRef(null)
+  var closeRef = React.useRef(props.onClose)
+  closeRef.current = props.onClose
+  React.useEffect(function () {
+    var frame = frameRef.current
+    var previous = typeof document !== 'undefined' ? document.activeElement : null
+    function focusables() {
+      if (!frame) return []
+      return Array.prototype.slice.call(frame.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+    }
+    var first = focusables()[0]
+    if (first && typeof first.focus === 'function') first.focus()
+    function onKey(event) {
+      if (event.key === 'Escape' && closeRef.current) { closeRef.current(); return }
+      if (event.key !== 'Tab') return
+      var items = focusables()
+      if (items.length === 0) return
+      var index = items.indexOf(document.activeElement)
+      if (event.shiftKey && (index <= 0)) { event.preventDefault(); items[items.length - 1].focus() }
+      else if (!event.shiftKey && index === items.length - 1) { event.preventDefault(); items[0].focus() }
+    }
+    document.addEventListener('keydown', onKey)
+    return function () {
+      document.removeEventListener('keydown', onKey)
+      if (previous && typeof previous.focus === 'function') { try { previous.focus() } catch (e) { /* removed */ } }
+    }
+  }, [])
+  return React.createElement('div', {
+    className: 'rt-modal-wrap',
+    role: 'dialog',
+    'aria-modal': 'true',
+    'aria-label': props.title,
+    onMouseDown: function (event) { if (event.target === event.currentTarget && props.onClose) props.onClose() },
+  },
+    React.createElement('div', { className: 'rt-modal', ref: frameRef, style: props.width ? { width: 'min(' + props.width + 'px, 100%)' } : undefined },
+      React.createElement('div', { className: 'rt-modal-head' },
+        React.createElement('span', { className: 'rt-spacer' }, props.title),
+        props.onClose ? React.createElement(RT.Btn, { size: 'sm', variant: 'ghost', onClick: props.onClose, title: RT.t(RT.lang, 'common.close') }, React.createElement(RT.Icon, { name: 'x' })) : null,
+      ),
+      React.createElement('div', { className: 'rt-modal-body' }, props.children),
+      props.footer ? React.createElement('div', { className: 'rt-modal-foot' }, props.footer) : null,
+    ),
+  )
+}
+
+RT.Drawer = function (props) {
+  return React.createElement('div', { className: 'rt-overlay', onMouseDown: function (event) { if (event.target === event.currentTarget && props.onClose) props.onClose() } },
+    React.createElement('div', { className: 'rt-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': props.title },
+      React.createElement('div', { className: 'rt-drawer-head' },
+        props.icon ? React.createElement(RT.Icon, { name: props.icon, size: 16 }) : null,
+        React.createElement('span', { className: 'rt-spacer' }, React.createElement('strong', null, props.title)),
+        props.actions || null,
+        React.createElement(RT.Btn, { size: 'sm', variant: 'ghost', onClick: props.onClose, title: RT.t(RT.lang, 'common.close') }, React.createElement(RT.Icon, { name: 'x' })),
+      ),
+      React.createElement('div', { className: 'rt-drawer-body' }, props.children),
+      props.footer ? React.createElement('div', { className: 'rt-modal-foot' }, props.footer) : null,
+    ),
+  )
+}
+
+RT.Field = function (props) {
+  return React.createElement('label', { className: 'rt-field' },
+    React.createElement('span', null, props.label),
+    props.children,
+  )
+}
+
+RT.Input = function (props) {
+  return React.createElement('input', Object.assign({ className: 'rt-input', type: 'text', spellCheck: false }, props))
+}
+
+RT.Textarea = function (props) {
+  return React.createElement('textarea', Object.assign({ className: 'rt-textarea', spellCheck: false }, props))
+}
+
+RT.Select = function (props) {
+  return React.createElement('select', Object.assign({ className: 'rt-select' }, props), props.children)
+}
+
+RT.Toggle = function (props) {
+  var options = props.options || []
+  return React.createElement('div', { className: 'rt-toggle', role: 'group', 'aria-label': props.label },
+    options.map(function (option) {
+      return React.createElement('button', {
+        key: option.value,
+        type: 'button',
+        'aria-pressed': props.value === option.value,
+        onClick: function () { props.onChange(option.value) },
+        title: option.title,
+      }, option.label)
+    }),
+  )
+}
+
+RT.Sev = function (props) {
+  var severity = props.severity || 'info'
+  return React.createElement('span', { className: 'rt-sev', style: { color: RT.severityTextVar(severity) } },
+    React.createElement('span', { className: 'rt-dot', style: { background: RT.severityVar(severity) } }),
+    severity,
+    props.score !== undefined && props.score !== null ? React.createElement('span', { className: 'rt-dim' }, ' ' + Number(props.score).toFixed(1)) : null,
+  )
+}
+
+RT.useToast = function () {
+  var hook = RT.React.useState(null)
+  var toast = hook[0]
+  var setToast = hook[1]
+  var timer = RT.React.useRef(null)
+  function show(next) {
+    setToast(next)
+    if (timer.current) clearTimeout(timer.current)
+    timer.current = setTimeout(function () { setToast(null) }, 4200)
+  }
+  RT.React.useEffect(function () {
+    return function () { if (timer.current) clearTimeout(timer.current) }
+  }, [])
+  return { toast: toast, show: show, clear: function () { setToast(null) } }
+}
+
+/* ===== 10-flow.js ===== */
+/* Flow graph */
+/* Layered left-to-right DAG for an engagement: Goal -> Intent -> Fact -> Finding -> Asset.
+   This file is concatenated raw inside the plugin client factory, so it contains plain
+   function declarations only: no ESM syntax, no CommonJS, and no globals besides the
+   shared RT object created in 00-core.js. */
+
+var FlowReact = RT.React;
+var FlowH = RT.h || (FlowReact && FlowReact.createElement);
+
+var FLOW_NODE_TYPES = ['goal', 'intent', 'fact', 'finding', 'asset'];
+var FLOW_EDGE_KINDS = ['spawns', 'yields', 'derived_from', 'proves', 'parent'];
+var FLOW_MAX_NODES = 120;
+var FLOW_MAX_EDGES = 500;
+var FLOW_MAX_LABELS = 260;
+var FLOW_NODE_H = 96;
+var FLOW_GAP_X = 28;
+var FLOW_GAP_Y = 28;
+var FLOW_DENSE_GAP = 24;
+var FLOW_PAD = 26;
+var FLOW_HEADER_H = 34;
+var FLOW_MIN_W = 210;
+var FLOW_MAX_W = 240;
+var FLOW_LABEL_ZOOM = 0.8;
+var FLOW_MIN_K = 0.16;
+var FLOW_MAX_K = 3.2;
+var FLOW_SEQ = 0;
+
+var FLOW_TYPE_LABEL = {
+  goal: 'Goal',
+  intent: 'Intent',
+  fact: 'Fact',
+  finding: 'Finding',
+  asset: 'Asset'
+};
+
+var FLOW_EDGE_LABEL = {
+  spawns: 'Spawns',
+  yields: 'Yields',
+  derived_from: 'Derived from',
+  proves: 'Proves',
+  parent: 'Parent'
+};
+
+/* Type colours: prefer the panel tokens defined by 00-core, then host alias tokens. */
+var FLOW_TYPE_COLOR = {
+  goal: 'var(--rt-goal, var(--dsw-alias-state-business-primary, #3b82f6))',
+  intent: 'var(--rt-intent, #8b5cf6)',
+  fact: 'var(--rt-fact, var(--dsw-alias-state-success-primary, #2f9e6b))',
+  finding: 'var(--rt-finding, var(--dsw-alias-state-error-primary, #e5484d))',
+  asset: 'var(--rt-asset, var(--dsw-alias-state-warn-primary, #d4a017))'
+};
+
+function flowTypeColor(type) {
+  try {
+    if (RT && typeof RT.typeVar === 'function') {
+      var fromCore = RT.typeVar(type);
+      if (fromCore) return fromCore;
+    }
+  } catch (error) {
+    /* fall back to the local alias chain */
+  }
+  return FLOW_TYPE_COLOR[type] || FLOW_TYPE_COLOR.fact;
+}
+
+var FLOW_ACCENT = 'var(--rt-accent, var(--dsw-alias-state-business-primary, #3b82f6))';
+var FLOW_TEXT = 'var(--dsw-alias-label-primary, currentColor)';
+var FLOW_MUTED = 'var(--dsw-alias-label-secondary, currentColor)';
+var FLOW_FAINT = 'var(--dsw-alias-label-tertiary, currentColor)';
+var FLOW_NODE_BG = 'var(--dsw-alias-card-fill, var(--dsw-alias-bg-layer-1, rgba(127,127,127,.10)))';
+var FLOW_NODE_BORDER = 'var(--dsw-alias-border-l4, rgba(127,127,127,.48))';
+var FLOW_LABEL_BG = 'var(--dsw-alias-bg-layer-2, rgba(127,127,127,.18))';
+var FLOW_SEV_ERROR = 'var(--rt-critical, var(--dsw-alias-state-error-primary, #e5484d))';
+var FLOW_SEV_WARN = 'var(--rt-high, var(--dsw-alias-state-warn-primary, #e07a36))';
+var FLOW_SEV_AMBER = 'var(--rt-medium, var(--dsw-alias-state-warn-secondary, #d4a017))';
+var FLOW_SEV_LOW = 'var(--rt-low, var(--dsw-alias-link, #3b82c4))';
+var FLOW_SEV_NONE = 'var(--dsw-alias-label-secondary, #8a8f98)';
+
+/* CVSS v3.1 bands. `min` is inclusive; the low band starts just above zero. */
+var FLOW_SEV_BANDS = [
+  { id: 'critical', min: 9, color: FLOW_SEV_ERROR, fill: 'rgba(229,72,77,.20)' },
+  { id: 'high', min: 7, color: FLOW_SEV_WARN, fill: 'rgba(224,122,54,.20)' },
+  { id: 'medium', min: 4, color: FLOW_SEV_AMBER, fill: 'rgba(212,160,23,.22)' },
+  { id: 'low', min: 0.0001, color: FLOW_SEV_LOW, fill: 'rgba(59,130,196,.20)' },
+  { id: 'none', min: -1, color: FLOW_SEV_NONE, fill: 'rgba(138,143,152,.18)' }
+];
+
+/* Edge visual language. The stroke pattern is distinct for every kind so meaning is not
+   carried by colour alone. */
+var FLOW_EDGE_STYLES = {
+  spawns: { color: FLOW_FAINT, sw: 1.5, dash: '6 5', arrow: false },
+  yields: { color: FLOW_MUTED, sw: 1.7, dash: null, arrow: true },
+  derived_from: { color: FLOW_FAINT, sw: 1.5, dash: '1.6 4.2', arrow: true },
+  proves: { color: FLOW_ACCENT, sw: 2.8, dash: null, arrow: true },
+  parent: { color: 'var(--dsw-alias-border-l3, rgba(127,127,127,.45))', sw: 1, dash: null, arrow: false }
+};
+
+/* ------------------------------------------------------------------ text helpers */
+
+function flowClamp(value, min, max) {
+  var n = Number(value);
+  if (isNaN(n)) return min;
+  return n < min ? min : (n > max ? max : n);
+}
+
+function flowFill(text, vars) {
+  if (!vars) return text;
+  return String(text).replace(/\{(\w+)\}/g, function (match, key) {
+    var value = vars[key];
+    return value === null || value === undefined ? match : String(value);
+  });
+}
+
+/* RT.t handles en/ru; the local fallback guarantees that a missing key never leaks a raw
+   key name into the UI. */
+function flowT(lang, key, fallback, vars) {
+  var value = null;
+  try {
+    if (RT && typeof RT.t === 'function') value = RT.t(lang, key, vars);
+  } catch (error) {
+    value = null;
+  }
+  if (value === null || value === undefined || value === '' || value === key) value = fallback;
+  value = String(value);
+  return vars ? flowFill(value, vars) : value;
+}
+
+function flowHumanize(value) {
+  if (value === null || value === undefined) return '';
+  var text = String(value).replace(/[_-]+/g, ' ').trim();
+  if (!text) return '';
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function flowNumText(value) {
+  if (value === null || value === undefined || value === '') return '';
+  var num = Number(value);
+  if (isNaN(num)) return String(value);
+  var rounded = Math.round(num * 10) / 10;
+  return rounded === Math.floor(rounded) ? String(Math.round(rounded)) : rounded.toFixed(1);
+}
+
+function flowTypeLabel(lang, type) {
+  if (FLOW_NODE_TYPES.indexOf(type) >= 0) {
+    return flowT(lang, 'flow.node.' + type, FLOW_TYPE_LABEL[type] || flowHumanize(type));
+  }
+  return flowHumanize(type) || FLOW_TYPE_LABEL.fact;
+}
+
+function flowEdgeLabel(lang, kind) {
+  var known = FLOW_EDGE_KINDS.indexOf(kind) >= 0 ? kind : 'parent';
+  return flowT(lang, 'flow.edge.' + known, FLOW_EDGE_LABEL[known]);
+}
+
+function flowTime(node) {
+  var raw = node && (node.createdAt || node.updatedAt);
+  if (!raw) return 0;
+  var parsed = Date.parse(raw);
+  return isNaN(parsed) ? 0 : parsed;
+}
+
+function flowCompareNodes(a, b) {
+  var diff = flowTime(a) - flowTime(b);
+  if (diff !== 0) return diff;
+  return String(a && a.id || '').localeCompare(String(b && b.id || ''));
+}
+
+function flowNewestFirst(a, b) {
+  var diff = flowTime(b) - flowTime(a);
+  if (diff !== 0) return diff;
+  return String(b && b.id || '').localeCompare(String(a && a.id || ''));
+}
+
+function flowTimeText(iso) {
+  if (!iso) return '\u2014';
+  try {
+    if (RT.fmt && typeof RT.fmt.time === 'function') {
+      var formatted = RT.fmt.time(iso);
+      if (formatted) return String(formatted);
+    }
+  } catch (error) {
+    /* fall through to the local formatter */
+  }
+  try {
+    var date = new Date(iso);
+    if (!isNaN(date.getTime())) {
+      return date.toISOString().replace('T', ' ').slice(0, 16) + 'Z';
+    }
+  } catch (error2) {
+    /* ignore */
+  }
+  return String(iso);
+}
+
+function flowDurationText(ms) {
+  if (ms === null || ms === undefined || ms === '') return '\u2014';
+  var value = Number(ms);
+  if (isNaN(value)) return String(ms);
+  try {
+    if (RT.fmt && typeof RT.fmt.duration === 'function') {
+      var formatted = RT.fmt.duration(value);
+      if (formatted) return String(formatted);
+    }
+  } catch (error) {
+    /* fall through */
+  }
+  return Math.round(value) + ' ms';
+}
+
+function flowShortId(id) {
+  if (id === null || id === undefined || id === '') return '';
+  try {
+    if (RT.fmt && typeof RT.fmt.shortId === 'function') {
+      var short = RT.fmt.shortId(id);
+      if (short) return String(short);
+    }
+  } catch (error) {
+    /* fall through */
+  }
+  var text = String(id);
+  return text.length > 12 ? text.slice(0, 10) + '\u2026' : text;
+}
+
+function flowTruncateText(value, limit) {
+  if (value === null || value === undefined) return '';
+  var text = String(value);
+  if (text.length <= limit) return text;
+  return text.slice(0, limit) + '\u2026';
+}
+
+function flowListValue(value) {
+  if (value === null || value === undefined || value === '') return '';
+  if (Array.isArray(value)) return value.map(String).join(', ');
+  return String(value);
+}
+
+function flowSafeJson(value) {
+  if (value === null || value === undefined) return '{}';
+  try {
+    var text = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+    if (typeof text !== 'string') return '\u2014';
+    return text.length > 4000 ? text.slice(0, 4000) + '\u2026' : text;
+  } catch (error) {
+    return '\u2014';
+  }
+}
+
+function flowConfidenceText(node) {
+  if (!node) return '';
+  var raw = node.confidence;
+  if (raw === null || raw === undefined || raw === '') return '';
+  var num = Number(raw);
+  if (isNaN(num)) return String(raw);
+  if (num > 0 && num <= 1) num = num * 100;
+  return Math.round(num) + '%';
+}
+
+function flowPhaseName(snapshot, node, lang) {
+  if (!node) return '';
+  if (node.phaseName) return String(node.phaseName);
+  var phases = (snapshot && snapshot.phases) || [];
+  for (var i = 0; i < phases.length; i++) {
+    if (phases[i] && phases[i].id === node.phase) {
+      var provided = phases[i].name || phases[i].title;
+      if (provided) return String(provided);
+      break;
+    }
+  }
+  if (node.phase) {
+    var translated = flowT(lang, 'phase.' + node.phase, '');
+    return translated || flowHumanize(node.phase);
+  }
+  return '';
+}
+
+function flowSeverity(node) {
+  if (!node) return null;
+  var cvss = null;
+  var raw = node.cvss;
+  if (raw !== null && raw !== undefined && raw !== '') {
+    var parsed = Number(raw);
+    if (!isNaN(parsed)) cvss = parsed;
+  }
+  var sevRaw = node.severity !== null && node.severity !== undefined ? String(node.severity).toLowerCase() : '';
+  var band = null;
+  if (cvss !== null) {
+    for (var i = 0; i < FLOW_SEV_BANDS.length; i++) {
+      if (cvss >= FLOW_SEV_BANDS[i].min) {
+        band = FLOW_SEV_BANDS[i];
+        break;
+      }
+    }
+  } else if (sevRaw) {
+    for (var j = 0; j < FLOW_SEV_BANDS.length; j++) {
+      var id = FLOW_SEV_BANDS[j].id;
+      if (sevRaw === id || (id === 'none' && (sevRaw === 'info' || sevRaw === 'informational'))) {
+        band = FLOW_SEV_BANDS[j];
+        break;
+      }
+    }
+    if (!band) {
+      for (var k = 0; k < FLOW_SEV_BANDS.length; k++) {
+        if (sevRaw.indexOf(FLOW_SEV_BANDS[k].id) >= 0) {
+          band = FLOW_SEV_BANDS[k];
+          break;
+        }
+      }
+    }
+  }
+  if (!band) return null;
+  return {
+    id: band.id,
+    color: band.color,
+    fill: band.fill,
+    cvss: cvss,
+    text: (cvss !== null ? flowNumText(cvss) + ' ' : '') + band.id
+  };
+}
+
+function flowWrapText(value, maxChars, maxLines) {
+  var text = String(value === null || value === undefined ? '' : value).replace(/\s+/g, ' ').trim();
+  if (!text) return [''];
+  var limit = Math.max(6, Math.floor(maxChars) || 6);
+  var lines = [];
+  var rest = text;
+  while (rest && lines.length < maxLines) {
+    if (rest.length <= limit) {
+      lines.push(rest);
+      rest = '';
+      break;
+    }
+    var cut = rest.lastIndexOf(' ', limit);
+    if (cut < Math.floor(limit * 0.5)) cut = limit;
+    lines.push(rest.slice(0, cut).replace(/\s+$/, ''));
+    rest = rest.slice(cut).replace(/^\s+/, '');
+  }
+  if (rest && lines.length) {
+    var last = lines[lines.length - 1];
+    if (last.length >= limit) last = last.slice(0, Math.max(1, limit - 1));
+    lines[lines.length - 1] = last + '\u2026';
+  }
+  return lines;
+}
+
+/* ------------------------------------------------------------------ layout */
+
+function flowSignature(nodes, edges) {
+  var parts = [];
+  for (var i = 0; i < nodes.length; i++) {
+    var n = nodes[i];
+    if (!n) continue;
+    parts.push(n.id, n.type, n.title, n.phase, n.status, n.confidence, n.cvss, n.severity, n.createdAt);
+  }
+  var out = parts.join('|') + '#';
+  var edgeParts = [];
+  for (var j = 0; j < edges.length; j++) {
+    var e = edges[j];
+    if (!e) continue;
+    edgeParts.push(e.id, e.from, e.to, e.kind);
+  }
+  return out + edgeParts.join('|');
+}
+
+function flowCubicMid(p0, p1, p2, p3) {
+  return (p0 + 3 * p1 + 3 * p2 + p3) / 8;
+}
+
+function flowRound(value) {
+  return Math.round(value * 10) / 10;
+}
+
+/* Edges leave the right edge of a node and enter the left edge of the next column.
+   Backwards or same-column edges bulge to the right of both nodes instead of cutting
+   through the node bodies. */
+function flowEdgeGeometry(from, to) {
+  var fx = from.x + from.w;
+  var fy = from.y + from.h / 2;
+  var tx = to.x;
+  var ty = to.y + to.h / 2;
+  if (to.x + to.w <= from.x + from.w + 4) {
+    var bulge = Math.max(from.x + from.w, to.x + to.w) + 30;
+    return {
+      d: 'M ' + flowRound(fx) + ' ' + flowRound(fy) +
+        ' C ' + flowRound(bulge) + ' ' + flowRound(fy) +
+        ', ' + flowRound(bulge) + ' ' + flowRound(ty) +
+        ', ' + flowRound(to.x + to.w) + ' ' + flowRound(ty),
+      mx: flowRound(bulge - 8),
+      my: flowRound((fy + ty) / 2)
+    };
+  }
+  var dx = Math.max(26, Math.min(150, Math.abs(tx - fx) * 0.42));
+  return {
+    d: 'M ' + flowRound(fx) + ' ' + flowRound(fy) +
+      ' C ' + flowRound(fx + dx) + ' ' + flowRound(fy) +
+      ', ' + flowRound(tx - dx) + ' ' + flowRound(ty) +
+      ', ' + flowRound(tx) + ' ' + flowRound(ty),
+    mx: flowRound(flowCubicMid(fx, fx + dx, tx - dx, tx)),
+    my: flowRound(flowCubicMid(fy, fy, ty, ty))
+  };
+}
+
+/* Simple layered layout: five type columns, stable createdAt/id ordering inside a column
+   and vertical centring against the tallest column. No crossing minimisation is needed
+   because ordering is deterministic. */
+function flowLayout(allNodes, allEdges, dense) {
+  var nodes = allNodes || [];
+  var edges = allEdges || [];
+  var gapX = dense ? FLOW_DENSE_GAP : FLOW_GAP_X;
+  var gapY = dense ? FLOW_DENSE_GAP : FLOW_GAP_Y;
+  var nodeH = FLOW_NODE_H;
+  var byType = { goal: [], intent: [], fact: [], finding: [], asset: [] };
+
+  for (var i = 0; i < nodes.length; i++) {
+    var node = nodes[i];
+    if (!node) continue;
+    var type = FLOW_NODE_TYPES.indexOf(node.type) >= 0 ? node.type : 'fact';
+    byType[type].push(node);
+  }
+  FLOW_NODE_TYPES.forEach(function (type) {
+    byType[type].sort(flowCompareNodes);
+  });
+
+  var maxChars = 0;
+  for (var m = 0; m < nodes.length; m++) {
+    if (!nodes[m]) continue;
+    var length = String(nodes[m].title || '').length;
+    if (nodes[m].asset) length += 6;
+    if (length > maxChars) maxChars = length;
+  }
+  var nodeW = Math.round(flowClamp(116 + maxChars * 6.1, FLOW_MIN_W, FLOW_MAX_W));
+
+  var heights = {};
+  var maxH = 0;
+  FLOW_NODE_TYPES.forEach(function (type) {
+    var count = byType[type].length;
+    var height = count === 0 ? 0 : count * nodeH + (count - 1) * gapY;
+    heights[type] = height;
+    if (height > maxH) maxH = height;
+  });
+
+  var columns = [];
+  var outNodes = [];
+  var order = [];
+  FLOW_NODE_TYPES.forEach(function (type, index) {
+    var columnNodes = byType[type];
+    var columnHeight = heights[type];
+    var startY = FLOW_PAD + FLOW_HEADER_H + (maxH - columnHeight) / 2;
+    var x = FLOW_PAD + index * (nodeW + gapX);
+    columns.push({
+      type: type,
+      x: x,
+      w: nodeW,
+      count: columnNodes.length,
+      height: columnHeight,
+      headerY: FLOW_PAD
+    });
+    for (var n = 0; n < columnNodes.length; n++) {
+      outNodes.push({
+        node: columnNodes[n],
+        type: type,
+        x: x,
+        y: startY + n * (nodeH + gapY),
+        w: nodeW,
+        h: nodeH,
+        col: index
+      });
+      order.push(columnNodes[n].id);
+    }
+  });
+
+  var byId = {};
+  for (var o = 0; o < outNodes.length; o++) byId[outNodes[o].node.id] = outNodes[o];
+
+  var outEdges = [];
+  for (var e = 0; e < edges.length && outEdges.length < FLOW_MAX_EDGES; e++) {
+    var edge = edges[e];
+    var from = byId[edge.from];
+    var to = byId[edge.to];
+    if (!from || !to || edge.from === edge.to) continue;
+    var geometry = flowEdgeGeometry(from, to);
+    outEdges.push({
+      id: String(edge.id || (edge.from + '>' + edge.to)),
+      kind: FLOW_EDGE_KINDS.indexOf(edge.kind) >= 0 ? edge.kind : 'parent',
+      label: edge.label || '',
+      d: geometry.d,
+      mx: geometry.mx,
+      my: geometry.my,
+      fromPhase: from.node.phase,
+      toPhase: to.node.phase,
+      fromTitle: from.node.title,
+      toTitle: to.node.title
+    });
+  }
+
+  var contentW = FLOW_PAD * 2 + FLOW_NODE_TYPES.length * nodeW + (FLOW_NODE_TYPES.length - 1) * gapX;
+  var contentH = Math.max(FLOW_PAD * 2 + FLOW_HEADER_H + maxH + 8, 160);
+
+  return {
+    nodes: outNodes,
+    edges: outEdges,
+    columns: columns,
+    order: order,
+    bounds: { minX: 0, minY: 0, width: contentW, height: contentH },
+    nodeW: nodeW,
+    nodeH: nodeH,
+    key: flowSignature(nodes, edges) + '@' + nodeW + '@' + (dense ? 'dense' : 'normal')
+  };
+}
+
+function flowFitView(size, bounds, minScale) {
+  var width = Math.max(1, size && size.w || 0);
+  var height = Math.max(1, size && size.h || 0);
+  var boxW = Math.max(120, bounds ? bounds.width : 120);
+  var boxH = Math.max(120, bounds ? bounds.height : 120);
+  var scale = Math.min((width - 24) / boxW, (height - 24) / boxH, 1.25);
+  // A five-column DAG in a narrow sidebar shrinks past readability at a pure
+  // fit. Keep the overview legible and let the operator pan/zoom from there.
+  scale = flowClamp(scale, minScale || FLOW_MIN_K, 1.25);
+  var minX = bounds ? bounds.minX : 0;
+  var minY = bounds ? bounds.minY : 0;
+  // When the DAG is wider than the pane, left-align instead of centring the
+  // overflow: the Goal column must stay readable and the rest pans into view.
+  var x = (width - boxW * scale) / 2 - minX * scale;
+  var y = (height - boxH * scale) / 2 - minY * scale;
+  if (boxW * scale > width - 24) x = 12 - minX * scale;
+  if (boxH * scale > height - 24) y = 12 - minY * scale;
+  return { k: scale, x: x, y: y };
+}
+
+/* ------------------------------------------------------------------ styles */
+
+var FLOW_CSS = [
+  '.rt-flow-root{position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:400px;min-width:0;box-sizing:border-box;color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px;background:transparent}',
+  '.rt-flow-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
+  '.rt-flow-title{display:flex;align-items:baseline;gap:7px;margin-right:auto;min-width:0;font-weight:600;font-size:12.5px;letter-spacing:.01em}',
+  '.rt-flow-count{font-weight:500;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums}',
+  '.rt-flow-controls{display:flex;align-items:center;gap:4px}',
+  '.rt-flow-btn{appearance:none;-webkit-appearance:none;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));background:var(--dsw-alias-button-tool-bar-fill,rgba(127,127,127,.08));color:inherit;border-radius:7px;height:26px;min-width:26px;padding:0 8px;font:inherit;font-size:11.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:background .14s ease,border-color .14s ease}',
+  '.rt-flow-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.16));border-color:var(--dsw-alias-border-l3,rgba(127,127,127,.4))}',
+  '.rt-flow-btn:active:not(:disabled){background:var(--dsw-alias-interactive-bg-active,rgba(127,127,127,.24))}',
+  '.rt-flow-btn:disabled{opacity:.4;cursor:default}',
+  '.rt-flow-btn:focus-visible{outline:2px solid var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff));outline-offset:2px}',
+  '.rt-flow-zoom{min-width:44px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-flow-filter-chip{display:inline-flex;align-items:center;gap:4px;max-width:190px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-state-warn-primary,rgba(224,160,48,.55));background:var(--dsw-alias-state-warn-tertiary,rgba(224,160,48,.14));color:var(--dsw-alias-label-primary,currentColor);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '.rt-flow-stage{position:relative;flex:1 1 auto;min-height:300px;overflow:hidden;background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 4%,var(--dsw-alias-bg-layer-2,#fff));background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--dsw-alias-label-secondary,#888) 18%,transparent) 1px,transparent 0),radial-gradient(120% 90% at 18% 0%,color-mix(in srgb,var(--rt-accent,#3b82f6) 6%,transparent),transparent 62%);background-size:18px 18px,100% 100%}',
+  '.rt-flow-svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}',
+  '.rt-flow-svg text{font-family:inherit}',
+  '.rt-flow-svg.rt-flow-panning{cursor:grabbing}',
+  '.rt-flow-node{cursor:pointer;outline:none;filter:drop-shadow(0 1.5px 2.5px rgba(0,0,0,.16))}',
+  '.rt-flow-node .rt-flow-focus-ring{opacity:0}',
+  '.rt-flow-node:focus-visible .rt-flow-focus-ring{opacity:1}',
+  '.rt-flow-node:hover .rt-flow-node-bg{stroke-width:1.2;fill:var(--dsw-alias-card-fill-hover,var(--dsw-alias-bg-layer-2,rgba(127,127,127,.16)))}',
+  '.rt-flow-node:focus-visible .rt-flow-node-bg{stroke-width:1.2;stroke:var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff))}',
+  '@supports not selector(:focus-visible){.rt-flow-node:focus .rt-flow-focus-ring{opacity:1}}',
+  '.rt-flow-selected-ring{animation:rt-flow-dash 2.4s linear infinite}',
+  '.rt-flow-no-motion .rt-flow-selected-ring,.rt-flow-no-motion .rt-flow-edge{animation:none!important}',
+  '.rt-flow-edge{transition:opacity .12s ease}',
+  '.rt-flow-edge-hit{stroke:transparent;stroke-width:14;fill:none}',
+  '.rt-flow-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}',
+  '.rt-flow-empty-title{font-size:13px;font-weight:600}',
+  '.rt-flow-empty-hint{margin:0;max-width:380px;font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-flow-empty-types{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}',
+  '.rt-flow-empty-type{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.24));font-size:10.5px;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-flow-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 auto}',
+  '.rt-flow-legend{position:absolute;left:10px;bottom:10px;z-index:3;max-width:246px;padding:7px 9px 8px;border-radius:9px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.26));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.10));box-shadow:0 6px 18px rgba(0,0,0,.16);backdrop-filter:blur(7px)}',
+  '.rt-flow-legend-title{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor);margin-bottom:5px}',
+  '.rt-flow-legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;align-items:center}',
+  '.rt-flow-legend-item{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--dsw-alias-label-secondary,currentColor);min-width:0;white-space:nowrap}',
+  '.rt-flow-legend-sep{grid-column:1/-1;height:1px;margin:3px 0;background:var(--dsw-alias-border-l1,rgba(127,127,127,.24))}',
+  '.rt-flow-swatch{display:inline-block;width:8px;height:8px;border-radius:2px;flex:0 0 auto}',
+  '.rt-flow-more{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}',
+  '.rt-flow-more span{padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.26));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.10));color:var(--dsw-alias-label-secondary,currentColor);font-size:10.5px;white-space:nowrap}',
+  '@keyframes rt-flow-dash{to{stroke-dashoffset:-18}}',
+  '.rt-inspector{position:absolute;top:0;right:0;bottom:0;width:344px;max-width:calc(100% - 12px);display:flex;flex-direction:column;z-index:8;overflow:hidden;background:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-base,#16181d));border-left:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));box-shadow:-14px 0 32px rgba(0,0,0,.22);color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px}',
+  '.rt-inspector-head{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
+  '.rt-inspector-type{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}',
+  '.rt-inspector-close{margin-left:auto;width:28px;height:28px;border-radius:7px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}',
+  '.rt-inspector-close:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.16))}',
+  '.rt-inspector-close:focus-visible,.rt-inspector summary:focus-visible{outline:2px solid var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff));outline-offset:1px}',
+  '.rt-inspector-body{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 12px 20px;display:flex;flex-direction:column;gap:10px}',
+  '.rt-inspector-title{margin:0;font-size:13.5px;line-height:1.4;font-weight:600;word-break:break-word}',
+  '.rt-inspector-sub{font-size:11px;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-inspector-rows{display:flex;flex-direction:column;gap:4px}',
+  '.rt-inspector-row{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline}',
+  '.rt-inspector-label{font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,currentColor);white-space:nowrap}',
+  '.rt-inspector-value{font-size:11.5px;color:var(--dsw-alias-label-primary,currentColor);word-break:break-word}',
+  '.rt-inspector-chips{display:flex;flex-wrap:wrap;gap:5px}',
+  '.rt-inspector-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));font-size:10.5px;background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.08));color:var(--dsw-alias-label-primary,currentColor);white-space:nowrap}',
+  '.rt-inspector-section{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.18));padding-top:9px}',
+  '.rt-inspector-field{display:flex;flex-direction:column;gap:4px}',
+  '.rt-inspector-section-title{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-inspector-pre{margin:0;padding:7px 9px;border-radius:7px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));background:var(--dsw-alias-markdown-code-block,rgba(127,127,127,.08));color:var(--dsw-alias-label-primary,currentColor);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}',
+  '.rt-inspector-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;word-break:break-all}',
+  '.rt-inspector-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex:1 1 auto;padding:26px 18px;text-align:center;color:var(--dsw-alias-label-secondary,currentColor);font-size:11.5px}',
+  '.rt-inspector-details{border-top:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.18));padding-top:8px}',
+  '.rt-inspector-details summary{cursor:pointer;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-inspector-details summary:hover{color:var(--dsw-alias-label-primary,currentColor)}',
+  '@media (prefers-reduced-motion:reduce){.rt-flow-root *,.rt-inspector *{animation:none!important;transition:none!important}}'
+].join('\n');
+
+function FlowStyles() {
+  return FlowH('style', null, FLOW_CSS);
+}
+
+/* ------------------------------------------------------------------ legend */
+
+function FlowLegend(props) {
+  var lang = props && props.lang || 'en';
+  var items = [];
+  FLOW_NODE_TYPES.forEach(function (type) {
+    items.push(FlowH('span', { key: 'n-' + type, className: 'rt-flow-legend-item' },
+      FlowH('i', { className: 'rt-flow-swatch', style: { background: flowTypeColor(type) }, 'aria-hidden': 'true' }),
+      flowTypeLabel(lang, type)
+    ));
+  });
+  items.push(FlowH('div', { key: 'sep', className: 'rt-flow-legend-sep', 'aria-hidden': 'true' }));
+  FLOW_EDGE_KINDS.forEach(function (kind) {
+    var style = FLOW_EDGE_STYLES[kind];
+    items.push(FlowH('span', { key: 'e-' + kind, className: 'rt-flow-legend-item' },
+      FlowH('svg', { width: 24, height: 10, viewBox: '0 0 24 10', 'aria-hidden': 'true' },
+        FlowH('path', {
+          d: 'M1 5 H23',
+          fill: 'none',
+          stroke: style.color,
+          strokeWidth: Math.min(style.sw, 2.4),
+          strokeDasharray: style.dash || undefined,
+          strokeLinecap: 'round'
+        })
+      ),
+      flowEdgeLabel(lang, kind)
+    ));
+  });
+  return FlowH('div', {
+    id: props && props.id,
+    className: 'rt-flow-legend',
+    role: 'group',
+    'aria-label': flowT(lang, 'flow.legend', 'Legend')
+  },
+    FlowH('div', { className: 'rt-flow-legend-title' }, flowT(lang, 'flow.legend', 'Legend')),
+    FlowH('div', { className: 'rt-flow-legend-grid' }, items)
+  );
+}
+
+/* ------------------------------------------------------------------ node + edge drawing */
+
+function flowNodeAriaLabel(lang, item, severity, phaseName) {
+  var node = item.node || {};
+  var parts = [flowTypeLabel(lang, item.type)];
+  var title = String(node.title || '').trim();
+  if (title) parts.push(title);
+  if (node.status) parts.push(flowHumanize(node.status));
+  if (phaseName) parts.push(phaseName);
+  if (severity) {
+    parts.push(severity.cvss !== null ? 'CVSS ' + flowNumText(severity.cvss) + ' ' + severity.id : severity.id);
+  }
+  return parts.join(', ');
+}
+
+function flowNodeElement(item, ctx) {
+  var node = item.node || {};
+  var type = item.type;
+  var color = flowTypeColor(type);
+  var selected = ctx.selectedId === node.id;
+  var dim = ctx.phaseFilter && node.phase !== ctx.phaseFilter;
+  var severity = (type === 'finding' || node.cvss !== null && node.cvss !== undefined && node.cvss !== '') ? flowSeverity(node) : null;
+  var phaseName = flowPhaseName(ctx.snapshot, node, ctx.lang);
+  var phaseText = phaseName || flowHumanize(node.phase);
+  var statusKey = 'nodeStatus.' + String(node.status || '').toLowerCase();
+  var statusText = flowT(ctx.lang, statusKey, '') || flowHumanize(node.status);
+  var titleChars = Math.max(14, Math.floor((item.w - 30) / 6.1));
+  var titleLines = flowWrapText(node.title || '', titleChars, 2);
+  var confidenceText = flowConfidenceText(node);
+  var phaseChars = Math.max(8, Math.floor((item.w - 96) / 5.4));
+  var statusChars = Math.max(6, Math.floor((item.w - 120) / 5.4));
+  var badges = [];
+  var opacity = dim && !selected ? 0.26 : 1;
+
+  if (severity) {
+    var sevText = flowT(ctx.lang, 'severity.' + (severity.id === 'none' ? 'info' : severity.id), severity.text);
+    var sevWidth = Math.min(item.w - 26, Math.max(34, 16 + sevText.length * 5.4));
+    badges.push(FlowH('g', { key: 'sev' },
+      FlowH('rect', {
+        x: 13,
+        y: 51,
+        width: sevWidth,
+        height: 17,
+        rx: 8.5,
+        fill: severity.fill,
+        stroke: severity.color,
+        strokeWidth: 1
+      }),
+      FlowH('text', { x: 13 + 6, y: 63, fill: FLOW_TEXT, fontSize: 9.5, fontWeight: 600 }, sevText)
+    ));
+  } else if (confidenceText) {
+    var confWidth = Math.min(74, Math.max(32, 16 + confidenceText.length * 5.2));
+    badges.push(FlowH('g', { key: 'conf' },
+      FlowH('rect', {
+        x: 13,
+        y: 51,
+        width: confWidth,
+        height: 17,
+        rx: 8.5,
+        fill: 'var(--dsw-alias-bg-layer-2, rgba(127,127,127,.08))',
+        stroke: FLOW_NODE_BORDER,
+        strokeWidth: 1
+      }),
+      FlowH('text', { x: 13 + 6, y: 63, fill: FLOW_MUTED, fontSize: 9.5, fontWeight: 600 }, confidenceText)
+    ));
+  }
+
+  return FlowH('g', {
+    key: 'node-' + node.id,
+    className: 'rt-flow-node',
+    'data-flow-node': node.id,
+    transform: 'translate(' + flowRound(item.x) + ' ' + flowRound(item.y) + ')',
+    role: 'button',
+    tabIndex: 0,
+    'aria-pressed': selected ? 'true' : 'false',
+    'aria-label': flowNodeAriaLabel(ctx.lang, item, severity, phaseName),
+    style: { opacity: opacity },
+    ref: function (element) {
+      if (element) ctx.refs.current[node.id] = element;
+      else delete ctx.refs.current[node.id];
+    },
+    onClick: function (event) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      if (event && event.currentTarget && typeof event.currentTarget.focus === 'function') {
+        try { event.currentTarget.focus(); } catch (error) { /* focus is best effort */ }
+      }
+      ctx.onSelect(node.id);
+    },
+    onKeyDown: function (event) {
+      ctx.onNodeKeyDown(event, node.id);
+    }
+  },
+    FlowH('rect', {
+      className: 'rt-flow-node-bg',
+      x: 0,
+      y: 0,
+      width: item.w,
+      height: item.h,
+      rx: 10,
+      ry: 10,
+      fill: FLOW_NODE_BG,
+      stroke: FLOW_NODE_BORDER,
+      strokeWidth: 1
+    }),
+    FlowH('rect', { x: 1.5, y: 10, width: 3, height: item.h - 20, rx: 1.5, fill: color, 'aria-hidden': 'true' }),
+    FlowH('text', {
+      x: 14,
+      y: 26,
+      fill: FLOW_TEXT,
+      fontSize: 12.5,
+      fontWeight: 600
+    }, titleLines[0] || ''),
+    titleLines[1] ? FlowH('text', {
+      x: 14,
+      y: 41,
+      fill: FLOW_TEXT,
+      fontSize: 12.5,
+      fontWeight: 600
+    }, titleLines[1]) : null,
+    badges,
+    FlowH('text', {
+      x: 14,
+      y: item.h - 11,
+      fill: FLOW_MUTED,
+      fontSize: 9.5
+    }, flowTruncateText(phaseText, phaseChars)),
+    FlowH('text', {
+      x: item.w - 12,
+      y: item.h - 11,
+      fill: FLOW_MUTED,
+      fontSize: 9.5,
+      textAnchor: 'end'
+    }, flowTruncateText(statusText, statusChars)),
+    FlowH('rect', {
+      className: 'rt-flow-focus-ring',
+      x: -3.5,
+      y: -3.5,
+      width: item.w + 7,
+      height: item.h + 7,
+      rx: 13,
+      fill: 'none',
+      stroke: FLOW_ACCENT,
+      strokeWidth: 2
+    }),
+    selected ? FlowH('rect', {
+      className: 'rt-flow-selected-ring',
+      x: -2.5,
+      y: -2.5,
+      width: item.w + 5,
+      height: item.h + 5,
+      rx: 12,
+      fill: 'none',
+      stroke: FLOW_ACCENT,
+      strokeWidth: 2,
+      strokeDasharray: ctx.reduced ? undefined : '5 4',
+      style: ctx.reduced ? null : { animation: 'rt-flow-dash 2.4s linear infinite' }
+    }) : null
+  );
+}
+
+function flowEdgeElement(edge, ctx, showLabel) {
+  var style = FLOW_EDGE_STYLES[edge.kind] || FLOW_EDGE_STYLES.parent;
+  var dim = ctx.phaseFilter && (edge.fromPhase !== ctx.phaseFilter || edge.toPhase !== ctx.phaseFilter);
+  var hovered = ctx.hoveredEdgeId === edge.id;
+  var labelText = edge.label ? flowTruncateText(edge.label, 26) : flowEdgeLabel(ctx.lang, edge.kind);
+  var labelWidth = Math.min(190, Math.max(34, labelText.length * 5.4 + 12));
+  return FlowH('g', {
+    key: 'edge-' + edge.id,
+    className: 'rt-flow-edge',
+    'data-flow-edge': edge.id,
+    style: {
+      opacity: dim ? 0.16 : (hovered ? 1 : 0.82),
+      transition: 'opacity .12s ease'
+    },
+    onPointerEnter: function () { ctx.onHoverEdge(edge.id); },
+    onPointerLeave: function () { ctx.onHoverEdge(null, edge.id); }
+  },
+    FlowH('title', null, flowEdgeLabel(ctx.lang, edge.kind) + ': ' + String(edge.fromTitle || '') + ' \u2192 ' + String(edge.toTitle || '')),
+    FlowH('path', { className: 'rt-flow-edge-hit', d: edge.d, fill: 'none' }),
+    FlowH('path', {
+      d: edge.d,
+      fill: 'none',
+      stroke: style.color,
+      strokeWidth: hovered ? style.sw + 0.6 : style.sw,
+      strokeDasharray: style.dash || undefined,
+      strokeLinecap: 'round',
+      markerEnd: style.arrow ? 'url(#' + ctx.uid + '-arrow-' + edge.kind + ')' : undefined,
+      'aria-hidden': 'true'
+    }),
+    showLabel ? FlowH('g', { key: 'label', 'aria-hidden': 'true' },
+      FlowH('rect', {
+        x: edge.mx - labelWidth / 2,
+        y: edge.my - 8.5,
+        width: labelWidth,
+        height: 17,
+        rx: 5,
+        fill: FLOW_LABEL_BG,
+        stroke: FLOW_NODE_BORDER,
+        strokeWidth: 0.8
+      }),
+      FlowH('text', {
+        x: edge.mx,
+        y: edge.my + 3.5,
+        textAnchor: 'middle',
+        fontSize: 9.5,
+        fill: FLOW_MUTED
+      }, labelText)
+    ) : null
+  );
+}
+
+/* ------------------------------------------------------------------ FlowGraph */
+
+function FlowGraph(props) {
+  var snapshot = props && props.snapshot || {};
+  var phaseFilter = props && props.phaseFilter || null;
+  var selectedId = props && props.selectedId || null;
+  var onSelect = props && props.onSelect;
+  var lang = props && props.lang || snapshot.lang || 'en';
+
+  var stageRef = FlowReact.useRef(null);
+  var svgRef = FlowReact.useRef(null);
+  var nodeElsRef = FlowReact.useRef({});
+  var rafRef = FlowReact.useRef(0);
+  var pendingRef = FlowReact.useRef(null);
+  var dragRef = FlowReact.useRef(null);
+  var interactedRef = FlowReact.useRef(false);
+  var uidRef = FlowReact.useRef(null);
+  var sizeRef = FlowReact.useRef({ w: 960, h: 540 });
+  var viewRef = FlowReact.useRef({ k: 1, x: 0, y: 0 });
+
+  var sizeState = FlowReact.useState({ w: 960, h: 540 });
+  var size = sizeState[0];
+  var setSize = sizeState[1];
+  var viewState = FlowReact.useState({ k: 1, x: 0, y: 0 });
+  var view = viewState[0];
+  var setView = viewState[1];
+  var hoverState = FlowReact.useState(null);
+  var hoverEdgeId = hoverState[0];
+  var setHoverEdgeId = hoverState[1];
+  var legendState = FlowReact.useState(false);
+  var legendOpen = legendState[0];
+  var setLegendOpen = legendState[1];
+  var reducedState = FlowReact.useState(false);
+  var reduced = reducedState[0];
+  var setReduced = reducedState[1];
+  var dragState = FlowReact.useState(false);
+  var dragging = dragState[0];
+  var setDragging = dragState[1];
+
+  sizeRef.current = size;
+  viewRef.current = view;
+  if (uidRef.current === null) {
+    FLOW_SEQ += 1;
+    uidRef.current = 'rtflow' + FLOW_SEQ;
+  }
+  var uid = uidRef.current;
+  var legendId = uid + '-legend';
+
+  var nodesSig = flowSignature(snapshot.nodes || [], snapshot.edges || []);
+
+  /* Layout is memoised on the node/edge signature so a polling snapshot that did not change
+     never recomputes coordinates. */
+  var layout = FlowReact.useMemo(function () {
+    var all = (snapshot.nodes || []).filter(Boolean);
+    var chosen = all;
+    var hiddenNodes = 0;
+    if (all.length > FLOW_MAX_NODES) {
+      chosen = all.slice().sort(flowNewestFirst).slice(0, FLOW_MAX_NODES);
+      hiddenNodes = all.length - chosen.length;
+    }
+    var byId = {};
+    chosen.forEach(function (node) { byId[node.id] = true; });
+    var edges = (snapshot.edges || []).filter(function (edge) {
+      return edge && byId[edge.from] && byId[edge.to];
+    });
+    var base = flowLayout(chosen, edges, chosen.length >= 60);
+    return {
+      nodes: base.nodes,
+      edges: base.edges,
+      columns: base.columns,
+      order: base.order,
+      bounds: base.bounds,
+      nodeW: base.nodeW,
+      nodeH: base.nodeH,
+      key: base.key,
+      hiddenNodes: hiddenNodes
+    };
+  }, [nodesSig]);
+
+  var selectedNodeId = selectedId || null;
+
+  /* ---- viewport plumbing */
+
+  function scheduleView(next) {
+    pendingRef.current = next;
+    if (rafRef.current) return;
+    var run = function () {
+      rafRef.current = 0;
+      var value = pendingRef.current;
+      pendingRef.current = null;
+      if (value) setView(value);
+    };
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      rafRef.current = window.requestAnimationFrame(run);
+    } else {
+      run();
+    }
+  }
+
+  function zoomAt(factor, centerX, centerY) {
+    var current = viewRef.current;
+    var nextScale = flowClamp(current.k * factor, FLOW_MIN_K, FLOW_MAX_K);
+    if (Math.abs(nextScale - current.k) < 0.0005) return;
+    var ratio = nextScale / current.k;
+    interactedRef.current = true;
+    scheduleView({
+      k: nextScale,
+      x: centerX - (centerX - current.x) * ratio,
+      y: centerY - (centerY - current.y) * ratio
+    });
+  }
+
+  function zoomFromCenter(factor) {
+    var box = sizeRef.current;
+    zoomAt(factor, (box.w || 960) / 2, (box.h || 540) / 2);
+  }
+
+  function fitNow() {
+    if (!layout.nodes.length) return;
+    interactedRef.current = false;
+    setView(flowFitView(sizeRef.current, layout.bounds));
+  }
+
+  function selectNode(id) {
+    if (typeof onSelect === 'function') {
+      try { onSelect(id); } catch (error) { /* host selection handler is best effort */ }
+    }
+  }
+
+  function handleNodeKeyDown(event, id) {
+    if (!event) return;
+    var key = event.key;
+    var handled = false;
+    if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+      handled = true;
+      selectNode(id);
+    } else if (key === 'Escape') {
+      handled = true;
+      selectNode(null);
+    } else {
+      var list = layout.order;
+      var index = list.indexOf(id);
+      var next = -1;
+      if (key === 'ArrowRight' || key === 'ArrowDown') next = index + 1;
+      else if (key === 'ArrowLeft' || key === 'ArrowUp') next = index - 1;
+      else if (key === 'Home') next = 0;
+      else if (key === 'End') next = list.length - 1;
+      if (next >= 0 || key === 'Home' || key === 'End') {
+        handled = true;
+        if (next < 0) next = 0;
+        if (next > list.length - 1) next = list.length - 1;
+        var target = nodeElsRef.current[list[next]];
+        if (target && typeof target.focus === 'function') {
+          try { target.focus(); } catch (error) { /* focus is best effort */ }
+        }
+      }
+    }
+    if (handled) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+
+  function handleSvgKeyDown(event) {
+    if (!event) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      selectNode(null);
+      return;
+    }
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'Home') {
+      var first = layout.order[0];
+      if (!first) return;
+      event.preventDefault();
+      var target = nodeElsRef.current[first];
+      if (target && typeof target.focus === 'function') {
+        try { target.focus(); } catch (error) { /* focus is best effort */ }
+      }
+    }
+  }
+
+  function handlePointerDown(event) {
+    if (!event) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    var target = event.target;
+    if (target && typeof target.closest === 'function' && target.closest('[data-flow-node]')) return;
+    dragRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      vx: viewRef.current.x,
+      vy: viewRef.current.y
+    };
+    setDragging(true);
+    if (event.currentTarget && event.currentTarget.setPointerCapture && event.pointerId !== undefined) {
+      try { event.currentTarget.setPointerCapture(event.pointerId); } catch (error) { /* capture is optional */ }
+    }
+  }
+
+  function handlePointerMove(event) {
+    var drag = dragRef.current;
+    if (!drag) return;
+    var dx = event.clientX - drag.x;
+    var dy = event.clientY - drag.y;
+    interactedRef.current = true;
+    scheduleView({ k: viewRef.current.k, x: drag.vx + dx, y: drag.vy + dy });
+  }
+
+  function handlePointerUp(event) {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setDragging(false);
+    if (event && event.currentTarget && event.currentTarget.releasePointerCapture && event.pointerId !== undefined) {
+      try { event.currentTarget.releasePointerCapture(event.pointerId); } catch (error) { /* capture is optional */ }
+    }
+  }
+
+  /* ---- effects */
+
+  FlowReact.useEffect(function () {
+    return function () {
+      if (rafRef.current && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
+    };
+  }, []);
+
+  FlowReact.useEffect(function () {
+    var element = stageRef.current;
+    if (!element) return undefined;
+    function measure() {
+      if (!element || typeof element.getBoundingClientRect !== 'function') return;
+      var rect = element.getBoundingClientRect();
+      var w = Math.max(240, Math.round(rect.width));
+      var h = Math.max(220, Math.round(rect.height));
+      setSize(function (previous) {
+        return previous.w === w && previous.h === h ? previous : { w: w, h: h };
+      });
+    }
+    measure();
+    var observer = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(element);
+    } else if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', measure);
+    }
+    return function () {
+      if (observer) observer.disconnect();
+      else if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
+        window.removeEventListener('resize', measure);
+      }
+    };
+  }, []);
+
+  /* Auto-fit when the graph footprint changes (first paint, nodes added or removed);
+     status-only snapshot updates keep the operator's current zoom and pan. */
+  FlowReact.useEffect(function () {
+    if (!layout.nodes.length) return;
+    setView(flowFitView(sizeRef.current, layout.bounds, 0.55));
+    interactedRef.current = false;
+  }, [layout.bounds.width, layout.bounds.height, layout.nodes.length]);
+
+  FlowReact.useEffect(function () {
+    if (interactedRef.current) return;
+    if (!size.w || !size.h || !layout.nodes.length) return;
+    setView(flowFitView(sizeRef.current, layout.bounds, 0.55));
+  }, [size.w, size.h]);
+
+  FlowReact.useEffect(function () {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    var query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function sync() {
+      setReduced(!!query.matches);
+    }
+    sync();
+    if (typeof query.addEventListener === 'function') query.addEventListener('change', sync);
+    else if (typeof query.addListener === 'function') query.addListener(sync);
+    return function () {
+      if (typeof query.removeEventListener === 'function') query.removeEventListener('change', sync);
+      else if (typeof query.removeListener === 'function') query.removeListener(sync);
+    };
+  }, []);
+
+  /* Wheel zoom needs a non-passive listener so the pane does not scroll the page. */
+  FlowReact.useEffect(function () {
+    var element = stageRef.current;
+    if (!element || typeof element.addEventListener !== 'function') return undefined;
+    function onWheel(event) {
+      if (!event) return;
+      event.preventDefault();
+      var rect = typeof element.getBoundingClientRect === 'function' ? element.getBoundingClientRect() : { left: 0, top: 0 };
+      var factor = Math.exp(-(event.deltaY || 0) * 0.0015);
+      if (!isFinite(factor) || factor <= 0) return;
+      zoomAt(factor, (event.clientX || 0) - rect.left, (event.clientY || 0) - rect.top);
+    }
+    element.addEventListener('wheel', onWheel, { passive: false });
+    return function () {
+      if (typeof element.removeEventListener === 'function') element.removeEventListener('wheel', onWheel);
+    };
+  }, []);
+
+  /* ---- derived render data */
+
+  var filterLabel = '';
+  if (phaseFilter) {
+    filterLabel = String(phaseFilter);
+    var phases = snapshot.phases || [];
+    for (var p = 0; p < phases.length; p++) {
+      if (phases[p] && phases[p].id === phaseFilter) {
+        filterLabel = String(phases[p].name || phases[p].title || phases[p].id);
+        break;
+      }
+    }
+    if (filterLabel === String(phaseFilter)) {
+      for (var pf = 0; pf < layout.nodes.length; pf++) {
+        var candidate = layout.nodes[pf].node;
+        if (candidate.phase === phaseFilter && candidate.phaseName) {
+          filterLabel = String(candidate.phaseName);
+          break;
+        }
+      }
+    }
+  }
+
+  var defs = FlowH('defs', { key: 'defs' }, FLOW_EDGE_KINDS.map(function (kind) {
+    var style = FLOW_EDGE_STYLES[kind];
+    return FlowH('marker', {
+      key: kind,
+      id: uid + '-arrow-' + kind,
+      viewBox: '0 0 10 10',
+      refX: 8.6,
+      refY: 5,
+      markerWidth: 6.5,
+      markerHeight: 6.5,
+      orient: 'auto',
+      markerUnits: 'strokeWidth'
+    },
+      FlowH('path', {
+        d: 'M 1 1.6 L 8.4 5 L 1 8.4',
+        fill: 'none',
+        stroke: style.color,
+        strokeWidth: 1.4,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round'
+      })
+    );
+  }));
+
+  var columnHeads = layout.columns.map(function (column) {
+    var color = flowTypeColor(column.type);
+    return FlowH('g', { key: 'col-' + column.type, className: 'rt-flow-column-head', 'aria-hidden': 'true' },
+      FlowH('text', {
+        x: column.x,
+        y: FLOW_PAD + 13,
+        fill: FLOW_MUTED,
+        fontSize: 11,
+        fontWeight: 600,
+        letterSpacing: '.02em'
+      }, flowTypeLabel(lang, column.type) + ' \u00b7 ' + column.count),
+      FlowH('rect', { x: column.x, y: FLOW_PAD + 18, width: 26, height: 2.5, rx: 1.25, fill: color })
+    );
+  });
+
+  var labelBudget = 0;
+  var edgeEls = layout.edges.map(function (edge) {
+    var visible = hoverEdgeId === edge.id || (view.k >= FLOW_LABEL_ZOOM && labelBudget < FLOW_MAX_LABELS);
+    if (visible) labelBudget += 1;
+    return flowEdgeElement(edge, {
+      lang: lang,
+      phaseFilter: phaseFilter,
+      hoveredEdgeId: hoverEdgeId,
+      uid: uid,
+      onHoverEdge: function (id, onlyIfCurrent) {
+        setHoverEdgeId(function (current) {
+          if (onlyIfCurrent && current !== onlyIfCurrent) return current;
+          return id;
+        });
+      }
+    }, visible);
+  });
+
+  var nodeEls = layout.nodes.map(function (item) {
+    return flowNodeElement(item, {
+      lang: lang,
+      snapshot: snapshot,
+      phaseFilter: phaseFilter,
+      selectedId: selectedNodeId,
+      reduced: reduced,
+      refs: nodeElsRef,
+      onSelect: selectNode,
+      onNodeKeyDown: handleNodeKeyDown
+    });
+  });
+
+  var zoomPercent = Math.round(view.k * 100);
+  var hasNodes = layout.nodes.length > 0;
+  var hiddenNodes = layout.hiddenNodes || 0;
+
+  var stage;
+  if (!hasNodes) {
+    stage = FlowH('div', { className: 'rt-flow-empty', role: 'status', key: 'empty' },
+      FlowH('svg', { width: 54, height: 54, viewBox: '0 0 54 54', 'aria-hidden': 'true' },
+        FlowH('circle', {
+          cx: 27,
+          cy: 27,
+          r: 19,
+          fill: 'none',
+          stroke: 'var(--dsw-alias-border-l3, rgba(127,127,127,.5))',
+          strokeWidth: 1.5,
+          strokeDasharray: '3 5'
+        }),
+        FlowH('circle', { cx: 14, cy: 27, r: 3.5, fill: flowTypeColor('goal') }),
+        FlowH('circle', { cx: 40, cy: 18, r: 3.5, fill: flowTypeColor('fact') }),
+        FlowH('circle', { cx: 40, cy: 36, r: 3.5, fill: flowTypeColor('finding') })
+      ),
+      FlowH('div', { className: 'rt-flow-empty-title' }, flowT(lang, 'flow.empty', 'No graph yet')),
+      FlowH('p', { className: 'rt-flow-empty-hint' },
+        flowT(lang, 'flow.emptyHint', 'Start by capturing a goal, then let recon and enumeration add facts and findings. Nodes appear here as the engagement progresses.')
+      ),
+      FlowH('div', { className: 'rt-flow-empty-types' }, FLOW_NODE_TYPES.map(function (type) {
+        return FlowH('span', { key: type, className: 'rt-flow-empty-type' },
+          FlowH('i', { className: 'rt-flow-dot', style: { background: flowTypeColor(type) }, 'aria-hidden': 'true' }),
+          flowTypeLabel(lang, type)
+        );
+      }))
+    );
+  } else {
+    stage = [
+      FlowH('svg', {
+        key: 'svg',
+        ref: svgRef,
+        className: 'rt-flow-svg' + (dragging ? ' rt-flow-panning' : ''),
+        viewBox: '0 0 ' + Math.max(1, Math.round(size.w)) + ' ' + Math.max(1, Math.round(size.h)),
+        preserveAspectRatio: 'xMidYMid meet',
+        role: 'group',
+        'aria-label': flowT(lang, 'flow.title', 'Flow graph'),
+        tabIndex: 0,
+        onPointerDown: handlePointerDown,
+        onPointerMove: handlePointerMove,
+        onPointerUp: handlePointerUp,
+        onPointerCancel: handlePointerUp,
+        onKeyDown: handleSvgKeyDown
+      },
+        defs,
+        FlowH('g', {
+          key: 'world',
+          transform: 'translate(' + flowRound(view.x) + ' ' + flowRound(view.y) + ') scale(' + view.k.toFixed(4) + ')'
+        },
+          columnHeads,
+          edgeEls,
+          nodeEls
+        )
+      ),
+      legendOpen ? FlowH(FlowLegend, { key: 'legend', lang: lang, id: legendId }) : null
+    ];
+  }
+
+  var moreNote = null;
+  if (hiddenNodes > 0) {
+    moreNote = FlowH('div', { className: 'rt-flow-more', key: 'more', role: 'status' },
+      FlowH('span', { key: 'n' }, flowT(lang, 'flow.more', '+{n} more', { n: hiddenNodes, count: hiddenNodes }))
+    );
+  }
+
+  return FlowH('div', {
+    className: 'rt-flow-root' + (reduced ? ' rt-flow-no-motion' : ''),
+    role: 'group',
+    'aria-label': flowT(lang, 'flow.title', 'Flow graph'),
+    'data-rt-flow': 'graph'
+  },
+    FlowH(FlowStyles, { key: 'styles' }),
+    FlowH('div', { className: 'rt-flow-toolbar', key: 'toolbar' },
+      FlowH('div', { className: 'rt-flow-title' },
+        FlowH('span', null, flowT(lang, 'flow.title', 'Flow graph')),
+        FlowH('span', { className: 'rt-flow-count', 'aria-hidden': 'true' },
+          String(layout.nodes.length) + ' \u00b7 ' + String(layout.edges.length))
+      ),
+      phaseFilter ? FlowH('span', {
+        className: 'rt-flow-filter-chip',
+        key: 'filter',
+        title: flowT(lang, 'flow.filtered', 'Filtered') + ': ' + filterLabel
+      }, flowT(lang, 'flow.filtered', 'Filtered') + ': ' + filterLabel) : null,
+      FlowH('div', { className: 'rt-flow-controls' },
+        FlowH('button', {
+          type: 'button',
+          className: 'rt-flow-btn',
+          onClick: function () { zoomFromCenter(1 / 1.2); },
+          disabled: !hasNodes,
+          'aria-label': flowT(lang, 'flow.zoomOut', 'Zoom out'),
+          title: flowT(lang, 'flow.zoomOut', 'Zoom out')
+        }, '\u2212'),
+        FlowH('span', { className: 'rt-flow-zoom', 'aria-label': zoomPercent + '%' }, zoomPercent + '%'),
+        FlowH('button', {
+          type: 'button',
+          className: 'rt-flow-btn',
+          onClick: function () { zoomFromCenter(1.2); },
+          disabled: !hasNodes,
+          'aria-label': flowT(lang, 'flow.zoomIn', 'Zoom in'),
+          title: flowT(lang, 'flow.zoomIn', 'Zoom in')
+        }, '+'),
+        FlowH('button', {
+          type: 'button',
+          className: 'rt-flow-btn',
+          onClick: fitNow,
+          disabled: !hasNodes,
+          'aria-label': flowT(lang, 'flow.fit', 'Fit'),
+          title: flowT(lang, 'flow.fit', 'Fit')
+        }, flowT(lang, 'flow.fit', 'Fit'))
+      ),
+      FlowH('button', {
+        type: 'button',
+        className: 'rt-flow-btn',
+        onClick: function () { setLegendOpen(function (value) { return !value; }); },
+        disabled: !hasNodes,
+        'aria-expanded': legendOpen ? 'true' : 'false',
+        'aria-controls': legendId,
+        'aria-label': flowT(lang, 'flow.legend', 'Legend'),
+        title: flowT(lang, 'flow.legend', 'Legend')
+      }, flowT(lang, 'flow.legend', 'Legend'))
+    ),
+    FlowH('div', { className: 'rt-flow-stage', key: 'stage', ref: stageRef }, stage, moreNote)
+  );
+}
+
+/* ------------------------------------------------------------------ NodeInspector */
+
+function flowFindToolRun(snapshot, toolRunId) {
+  if (!toolRunId) return null;
+  var runs = (snapshot && snapshot.toolRuns) || [];
+  for (var i = 0; i < runs.length; i++) {
+    if (runs[i] && String(runs[i].id) === String(toolRunId)) return runs[i];
+  }
+  return null;
+}
+
+function flowFindFinding(snapshot, node) {
+  if (!node) return null;
+  var findings = (snapshot && snapshot.findings) || [];
+  for (var i = 0; i < findings.length; i++) {
+    if (findings[i] && String(findings[i].id) === String(node.id)) return findings[i];
+  }
+  return null;
+}
+
+function flowField(primary, secondary, name) {
+  var value = primary ? primary[name] : null;
+  if (value !== null && value !== undefined && value !== '') return value;
+  return secondary ? secondary[name] : null;
+}
+
+function flowInspectorChip(text, key, tone) {
+  if (text === null || text === undefined || text === '') return null;
+  return FlowH('span', {
+    key: key,
+    className: 'rt-inspector-chip',
+    style: tone ? { borderColor: tone.border, background: tone.background } : null
+  }, text);
+}
+
+function flowInspectorRow(label, value, key) {
+  if (value === null || value === undefined || value === '' || value === false) return null;
+  return FlowH('div', { className: 'rt-inspector-row', key: key },
+    FlowH('span', { className: 'rt-inspector-label' }, label),
+    FlowH('span', { className: 'rt-inspector-value' }, value)
+  );
+}
+
+function flowSectionTitle(text) {
+  return FlowH('div', { className: 'rt-inspector-section-title' }, text);
+}
+
+function flowTagged(prefix, value) {
+  var text = flowListValue(value);
+  if (!text) return '';
+  if (text.toUpperCase().indexOf(prefix.toUpperCase()) === 0) return text;
+  return prefix + ' ' + text;
+}
+
+function NodeInspector(props) {
+  var node = props && props.node || null;
+  var snapshot = props && props.snapshot || {};
+  var onClose = props && props.onClose;
+  var lang = props && props.lang || snapshot.lang || 'en';
+  var drawerRef = FlowReact.useRef(null);
+  var closeRef = FlowReact.useRef(null);
+
+  function close() {
+    if (typeof onClose === 'function') {
+      try { onClose(); } catch (error) { /* close handler is best effort */ }
+    }
+  }
+
+  FlowReact.useEffect(function () {
+    var previous = typeof document !== 'undefined' ? document.activeElement : null;
+    if (closeRef.current && typeof closeRef.current.focus === 'function') {
+      try { closeRef.current.focus(); } catch (error) { /* focus is best effort */ }
+    }
+    return function () {
+      if (previous && typeof previous.focus === 'function') {
+        try { previous.focus(); } catch (error) { /* focus is best effort */ }
+      }
+    };
+  }, [node && node.id ? node.id : '']);
+
+  function trapFocus(event) {
+    var root = drawerRef.current;
+    if (!root || typeof root.querySelectorAll !== 'function') return;
+    var focusables = root.querySelectorAll('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])');
+    if (!focusables || !focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    var active = typeof document !== 'undefined' ? document.activeElement : null;
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      try { last.focus(); } catch (error) { /* focus is best effort */ }
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      try { first.focus(); } catch (error) { /* focus is best effort */ }
+    }
+  }
+
+  function handleKeyDown(event) {
+    if (!event) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      return;
+    }
+    if (event.key === 'Tab') trapFocus(event);
+  }
+
+  var closeLabel = flowT(lang, 'inspector.close', 'Close');
+  var typeLabel = node ? flowTypeLabel(lang, node.type) : '';
+  var typeColor = node ? flowTypeColor(node.type) : FLOW_MUTED;
+  var severity = node ? flowSeverity(node) : null;
+
+  var head = [
+    node ? FlowH('span', {
+      key: 'type',
+      className: 'rt-inspector-type',
+      style: { borderColor: typeColor }
+    },
+      FlowH('i', { className: 'rt-flow-dot', style: { background: typeColor }, 'aria-hidden': 'true' }),
+      typeLabel
+    ) : FlowH('span', { key: 'type', className: 'rt-inspector-type' },
+      flowT(lang, 'inspector.title', 'Node inspector')),
+    FlowH('button', {
+      key: 'close',
+      ref: closeRef,
+      type: 'button',
+      className: 'rt-inspector-close',
+      onClick: close,
+      'aria-label': closeLabel,
+      title: closeLabel
+    }, '\u00d7')
+  ];
+
+  var body;
+  if (!node) {
+    body = FlowH('div', { className: 'rt-inspector-empty' },
+      FlowH('div', null, flowT(lang, 'inspector.empty', 'Select a node to inspect it.'))
+    );
+  } else {
+    var phaseName = flowPhaseName(snapshot, node);
+    var confidence = flowConfidenceText(node);
+    var toolRun = flowFindToolRun(snapshot, node.toolRunId);
+    var finding = flowFindFinding(snapshot, node);
+    var remediation = flowField(node, finding, 'remediation');
+    var evidence = flowField(node, finding, 'evidence');
+    var cvssVector = flowField(node, finding, 'cvssVector');
+    var cwe = flowField(node, finding, 'cwe');
+    var owasp = flowField(node, finding, 'owasp');
+    var wstg = flowField(node, finding, 'wstg');
+    var asset = flowField(node, finding, 'asset');
+
+    var chips = [];
+    if (severity) {
+      chips.push(flowInspectorChip(severity.text, 'sev', { border: severity.color, background: severity.fill }));
+      if (severity.cvss !== null) {
+        chips.push(flowInspectorChip('CVSS ' + flowNumText(severity.cvss), 'cvss'));
+      }
+    }
+    if (cwe) chips.push(flowInspectorChip(flowTagged('CWE', cwe), 'cwe'));
+    if (owasp) chips.push(flowInspectorChip(flowTagged('OWASP', owasp), 'owasp'));
+    if (wstg) chips.push(flowInspectorChip(flowTagged('WSTG', wstg), 'wstg'));
+
+    var rows = [
+      flowInspectorRow(flowT(lang, 'inspector.status', 'Status'), flowHumanize(node.status) || '\u2014', 'status'),
+      flowInspectorRow(flowT(lang, 'inspector.phase', 'Phase'), phaseName || '\u2014', 'phase'),
+      flowInspectorRow(flowT(lang, 'inspector.confidence', 'Confidence'), confidence || '\u2014', 'confidence'),
+      flowInspectorRow(flowT(lang, 'inspector.asset', 'Asset'), asset ? String(asset) : '\u2014', 'asset'),
+      flowInspectorRow(flowT(lang, 'inspector.created', 'Created'), flowTimeText(node.createdAt), 'created')
+    ];
+
+    var toolSection = null;
+    if (node.toolRunId || toolRun) {
+      var toolChildren = [];
+      if (toolRun) {
+        var toolMeta = [toolRun.tool, flowHumanize(toolRun.status), flowDurationText(toolRun.durationMs)];
+        toolChildren.push(FlowH('div', { className: 'rt-inspector-sub', key: 'toolmeta' },
+          toolMeta.filter(Boolean).join(' \u00b7 ')));
+        toolChildren.push(flowInspectorRow(flowT(lang, 'inspector.command', 'Command'),
+          FlowH('code', { className: 'rt-inspector-code' }, flowTruncateText(toolRun.command || '\u2014', 600)), 'command'));
+        var exitText = toolRun.exitCode === null || toolRun.exitCode === undefined ? '\u2014' : String(toolRun.exitCode);
+        toolChildren.push(flowInspectorRow(flowT(lang, 'inspector.exit', 'Exit code'), exitText, 'exit'));
+        if (toolRun.stdout) {
+          toolChildren.push(FlowH('div', { className: 'rt-inspector-field', key: 'output' },
+            flowSectionTitle(flowT(lang, 'inspector.output', 'Output')),
+            FlowH('pre', { className: 'rt-inspector-pre' }, flowTruncateText(toolRun.stdout, 1600))
+          ));
+        }
+      } else {
+        toolChildren.push(FlowH('div', { className: 'rt-inspector-sub', key: 'missing' }, flowShortId(node.toolRunId)));
+      }
+      toolSection = FlowH('div', { className: 'rt-inspector-section', key: 'toolrun' },
+        flowSectionTitle(flowT(lang, 'inspector.toolRun', 'Tool run')),
+        toolChildren
+      );
+    }
+
+    var findingSection = null;
+    if (remediation || evidence || cvssVector) {
+      var findingChildren = [];
+      if (remediation) {
+        findingChildren.push(FlowH('div', { className: 'rt-inspector-field', key: 'remediation' },
+          FlowH('div', { className: 'rt-inspector-label' }, flowT(lang, 'findings.remediation', 'Remediation')),
+          FlowH('div', { className: 'rt-inspector-value' }, String(remediation))
+        ));
+      }
+      if (evidence) {
+        findingChildren.push(FlowH('div', { className: 'rt-inspector-field', key: 'evidence' },
+          FlowH('div', { className: 'rt-inspector-label' }, flowT(lang, 'findings.evidence', 'Evidence')),
+          FlowH('pre', { className: 'rt-inspector-pre' },
+            typeof evidence === 'string' ? flowTruncateText(evidence, 1600) : flowSafeJson(evidence))
+        ));
+      }
+      if (cvssVector) {
+        findingChildren.push(FlowH('div', { className: 'rt-inspector-field', key: 'vector' },
+          FlowH('div', { className: 'rt-inspector-label' }, flowT(lang, 'findings.vector', 'CVSS vector')),
+          FlowH('code', { className: 'rt-inspector-code' }, String(cvssVector))
+        ));
+      }
+      findingSection = FlowH('div', { className: 'rt-inspector-section', key: 'finding' },
+        flowSectionTitle(severity ? typeLabel + ' \u00b7 ' + flowHumanize(severity.id) : typeLabel),
+        findingChildren
+      );
+    }
+
+    body = FlowH('div', { className: 'rt-inspector-body' },
+      FlowH('h2', { className: 'rt-inspector-title' }, String(node.title || '')),
+      FlowH('div', { className: 'rt-inspector-rows' }, rows),
+      chips.length ? FlowH('div', { className: 'rt-inspector-chips' }, chips) : null,
+      toolSection,
+      findingSection,
+      FlowH('details', { className: 'rt-inspector-details', key: 'meta' },
+        FlowH('summary', null, flowT(lang, 'inspector.meta', 'Raw meta')),
+        FlowH('pre', { className: 'rt-inspector-pre' }, flowSafeJson(node.meta))
+      )
+    );
+  }
+
+  /* Absolutely positioned drawer: the host pane wrapper supplies position:relative. */
+  return FlowH('div', {
+    className: 'rt-inspector',
+    'data-rt-inspector': 'node',
+    role: 'dialog',
+    'aria-modal': false,
+    'aria-label': flowT(lang, 'inspector.title', 'Node inspector'),
+    ref: drawerRef,
+    onKeyDown: handleKeyDown
+  },
+    FlowH(FlowStyles, { key: 'styles' }),
+    FlowH('div', { className: 'rt-inspector-head', key: 'head' }, head),
+    body
+  );
+}
+
+RT.components = RT.components || {};
+RT.components.FlowGraph = FlowGraph;
+RT.components.NodeInspector = NodeInspector;
+
+/* ===== 20-ui.js ===== */
+/* Red Team sidebar — status, phases, activity, findings, assets, approvals. */
+
+var h20 = RT.h
+var t20 = RT.t
+
+/* --------------------------------- status --------------------------------- */
+
+RT.components.StatusBar = function (props) {
+  var s = props.snapshot || {}
+  var engagement = s.engagement || {}
+  var scope = engagement.scope || {}
+  var mode = engagement.mode === 'default' ? 'default' : 'safe'
+  var roe = engagement.roe || {}
+  var phase = (s.phases || []).filter(function (p) { return p.status === 'running' })[0]
+  var pending = (s.approvals || []).filter(function (item) { return item.status === 'pending' }).length
+  var scopeBits = [
+    scope.targets && scope.targets.length ? scope.targets.length + ' ' + RT.plural(props.lang, scope.targets.length, ['target', 'targets'], ['цель', 'цели', 'целей']) : '',
+    scope.cidrs && scope.cidrs.length ? scope.cidrs.length + ' ' + RT.plural(props.lang, scope.cidrs.length, ['CIDR', 'CIDRs'], ['CIDR', 'CIDR', 'CIDR']) : '',
+    scope.domains && scope.domains.length ? scope.domains.length + ' ' + RT.plural(props.lang, scope.domains.length, ['domain', 'domains'], ['домен', 'домена', 'доменов']) : '',
+  ].filter(Boolean).join(' · ')
+
+  return h20('div', { className: 'rt-header' },
+    h20('div', { className: 'rt-title-row' },
+      h20('span', { className: 'rt-title' }, t20(props.lang, 'app.title')),
+      h20(RT.Badge, { tone: mode === 'default' ? 'default' : 'safe', title: t20(props.lang, mode === 'default' ? 'mode.defaultDesc' : 'mode.safeDesc') }, t20(props.lang, mode === 'default' ? 'status.mode.default' : 'status.mode.safe')),
+      engagement.startedAt ? h20(RT.Badge, { tone: 'neutral' }, engagement.id) : null,
+      pending ? h20('button', {
+        type: 'button',
+        className: 'rt-badge danger',
+        style: { cursor: 'pointer' },
+        onClick: props.onApprovals,
+        title: t20(props.lang, 'approval.title'),
+      }, t20(props.lang, 'status.approvals', { n: pending })) : null,
+      h20('span', { className: 'rt-spacer' }),
+      h20(RT.Toggle, {
+        label: t20(props.lang, 'status.lang'),
+        value: props.lang,
+        options: [ { value: 'en', label: 'EN' }, { value: 'ru', label: 'RU' } ],
+        onChange: props.onLang,
+      }),
+    ),
+    h20('div', { className: 'rt-title-row' },
+      h20('div', { className: 'rt-col', style: { minWidth: 0, flex: '1 1 auto' } },
+        h20('div', { className: 'rt-sub' },
+          engagement.name || t20(props.lang, 'status.noEngagement'),
+          scopeBits ? ' · ' + scopeBits : '',
+        ),
+        h20('div', { className: 'rt-scope-line' },
+          roe.accepted ? t20(props.lang, 'status.roeOk') : t20(props.lang, 'status.roeMissing'),
+          ' · ',
+          t20(props.lang, 'status.session') + ' ' + RT.fmt.shortId(s.sessionId || ''),
+          phase ? ' · ' + t20(props.lang, 'phase.' + phase.id) : '',
+        ),
+      ),
+      h20('span', { className: 'rt-badge neutral', title: t20(props.lang, 'status.runtime') },
+        s.toolState && s.toolState.runtime ? String(s.toolState.runtime).toUpperCase() : t20(props.lang, 'common.unknown'),
+      ),
+    ),
+    h20('div', { className: 'rt-row' },
+      h20(RT.Progress, { value: s.progress || 0, title: t20(props.lang, 'status.progress') + ' ' + (s.progress || 0) + '%' }),
+      h20('span', { className: 'rt-dim', style: { fontSize: 11, minWidth: 30, textAlign: 'right' } }, (s.progress || 0) + '%'),
+    ),
+    h20('div', { className: 'rt-toolbar' },
+      h20(RT.Btn, { size: 'sm', onClick: props.onScope, title: t20(props.lang, 'status.settings') }, h20(RT.Icon, { name: 'shield' }), t20(props.lang, 'status.settings')),
+      h20(RT.Btn, { size: 'sm', onClick: props.onTools, title: t20(props.lang, 'tools.title') }, h20(RT.Icon, { name: 'bolt' }), t20(props.lang, 'status.tools')),
+      h20(RT.Btn, { size: 'sm', onClick: props.onWordlists, title: t20(props.lang, 'wordlists.title') }, h20(RT.Icon, { name: 'folder' }), t20(props.lang, 'status.wordlists')),
+      h20(RT.Btn, { size: 'sm', onClick: props.onOsint, title: t20(props.lang, 'osint.title') }, h20(RT.Icon, { name: 'globe' }), t20(props.lang, 'status.osint')),
+      h20(RT.Btn, { size: 'sm', onClick: props.onBrowser, title: t20(props.lang, 'browser.title') }, h20(RT.Icon, { name: 'graph' }), t20(props.lang, 'status.browser')),
+      h20(RT.Btn, { size: 'sm', onClick: props.onApi, title: t20(props.lang, 'api.title') }, h20(RT.Icon, { name: 'list' }), t20(props.lang, 'api.title')),
+      h20(RT.Btn, { size: 'sm', onClick: props.onEvidence, title: t20(props.lang, 'evidence.title') }, h20(RT.Icon, { name: 'shield' }), t20(props.lang, 'evidence.title')),
+      h20(RT.Btn, { size: 'sm', onClick: props.onApprovals, title: t20(props.lang, 'approval.title') }, h20(RT.Icon, { name: 'check' }), t20(props.lang, 'status.approvalsShort')),
+      h20('span', { className: 'rt-spacer' }),
+      h20(RT.Btn, {
+        size: 'sm',
+        onClick: props.onMode,
+        title: t20(props.lang, mode === 'default' ? 'mode.switchToSafe' : 'mode.switchToDefault'),
+      }, mode === 'default' ? t20(props.lang, 'mode.switchToSafe') : t20(props.lang, 'mode.switchToDefault')),
+    ),
+    h20('div', { className: 'rt-banner ' + (mode === 'default' ? 'default' : 'safe') },
+      h20(RT.Icon, { name: mode === 'default' ? 'bolt' : 'shield' }),
+      t20(props.lang, mode === 'default' ? 'mode.bannerDefault' : 'mode.bannerSafe'),
+    ),
+  )
+}
+
+/* --------------------------------- phases --------------------------------- */
+
+RT.components.PhaseStepper = function (props) {
+  var s = props.snapshot || {}
+  var phases = s.phases || []
+  // The reason modal is shared by the skip and block controls. Both statuses
+  // are limitations in the final report, so the Host requires a reason.
+  var reasonHook = RT.React.useState(null)
+  var reason = reasonHook[0]
+  var setReason = reasonHook[1]
+  var noteHook = RT.React.useState('')
+  var note = noteHook[0]
+  var setNote = noteHook[1]
+  var errorHook = RT.React.useState('')
+  var error = errorHook[0]
+  var setError = errorHook[1]
+  var busyHook = RT.React.useState(false)
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+
+  function openReason(phase, status) {
+    setReason({ phaseId: phase.id, status: status })
+    setNote('')
+    setError('')
+    setBusy(false)
+  }
+
+  function closeReason() {
+    if (!busy) setReason(null)
+  }
+
+  function confirmReason() {
+    if (!reason) return
+    var text = String(note || '').trim()
+    if (!text) {
+      setError(t20(props.lang, 'phase.skipRequired'))
+      return
+    }
+    setBusy(true)
+    setError('')
+    var request
+    try {
+      request = props.onSetPhase(reason.phaseId, reason.status, text)
+    } catch (err) {
+      request = Promise.reject(err)
+    }
+    Promise.resolve(request).then(function () {
+      setBusy(false)
+      setReason(null)
+    }).catch(function (err) {
+      // Keep the modal open so the operator can correct the reason after a
+      // Host validation error (for example, skipping ahead in the phase order).
+      setBusy(false)
+      setError(String(err && err.message ? err.message : err))
+    })
+  }
+
+  return h20('aside', { className: 'rt-phasebar' },
+    h20('div', { className: 'rt-phasebar-head' },
+      t20(props.lang, 'phase.title'),
+      h20('span', { className: 'rt-spacer' }),
+      props.filter ? h20('button', {
+        type: 'button',
+        className: 'rt-btn sm ghost',
+        onClick: function () { props.onFilter(null) },
+        title: t20(props.lang, 'phase.clearFilter'),
+      }, h20(RT.Icon, { name: 'x' })) : null,
+    ),
+    h20('div', { className: 'rt-phases' },
+      phases.map(function (phase) {
+        var tools = (phase.tools || []).slice(-3)
+        var meta = []
+        if (phase.status === 'running' && phase.startedAt) {
+          meta.push(RT.fmt.duration(Date.now() - Date.parse(phase.startedAt)))
+        } else if (phase.endedAt && phase.startedAt) {
+          meta.push(RT.fmt.duration(Date.parse(phase.endedAt) - Date.parse(phase.startedAt)))
+        }
+        if (tools.length) meta.push(tools.join(', '))
+        return h20('div', { key: phase.id },
+          h20('button', {
+            type: 'button',
+            className: 'rt-phase',
+            'data-status': phase.status,
+            'aria-pressed': props.filter === phase.id,
+            onClick: function () { props.onFilter(props.filter === phase.id ? null : phase.id) },
+            title: t20(props.lang, 'phase.' + phase.id),
+          },
+            h20('span', { className: 'rt-phase-dot ' + phase.status }),
+            h20('span', { className: 'rt-phase-body' },
+              h20('div', { className: 'rt-phase-name' }, t20(props.lang, 'phase.' + phase.id)),
+              h20('div', { className: 'rt-phase-meta' },
+                t20(props.lang, 'phase.status.' + phase.status),
+                meta.length ? ' · ' + meta.join(' · ') : '',
+              ),
+            ),
+          ),
+          phase.status === 'running' ? h20('div', { className: 'rt-row', style: { gap: 4, padding: '0 7px 5px 22px' } },
+            h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { props.onSetPhase(phase.id, 'done') }, title: t20(props.lang, 'phase.setDone') }, h20(RT.Icon, { name: 'check' }), t20(props.lang, 'phase.setDone')),
+            h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'skipped') }, title: t20(props.lang, 'phase.skip') }, h20(RT.Icon, { name: 'chevron' }), t20(props.lang, 'phase.skip')),
+            h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'blocked') }, title: t20(props.lang, 'phase.block') }, h20(RT.Icon, { name: 'x' }), t20(props.lang, 'phase.block')),
+          ) : null,
+        )
+      }),
+    ),
+    reason ? h20(RT.Modal, {
+      title: t20(props.lang, 'phase.skipTitle'),
+      onClose: busy ? null : closeReason,
+      footer: [
+        h20(RT.Btn, { key: 'cancel', size: 'sm', variant: 'ghost', onClick: closeReason, disabled: busy }, t20(props.lang, 'common.cancel')),
+        h20(RT.Btn, {
+          key: 'confirm',
+          size: 'sm',
+          variant: reason.status === 'blocked' ? 'danger' : 'primary',
+          disabled: busy || !String(note || '').trim(),
+          onClick: confirmReason,
+          title: t20(props.lang, 'phase.skipConfirm'),
+        }, busy ? t20(props.lang, 'phase.skipSaving') : t20(props.lang, 'phase.skipConfirm')),
+      ],
+    },
+      h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'phase.skipHint')),
+      h20(RT.Field, { label: t20(props.lang, 'phase.skipReason') },
+        h20(RT.Textarea, {
+          value: note,
+          placeholder: t20(props.lang, 'phase.skipPlaceholder'),
+          'aria-label': t20(props.lang, 'phase.skipReason'),
+          onChange: function (event) { setNote(event.target.value) },
+        }),
+      ),
+      error ? h20('div', { className: 'rt-banner error', role: 'alert' }, error) : null,
+    ) : null,
+  )
+}
+
+/* -------------------------------- activity -------------------------------- */
+
+RT.components.Activity = function (props) {
+  var s = props.snapshot || {}
+  var runs = (s.toolRuns || []).slice().reverse()
+  var phaseFilter = props.phaseFilter
+  var toolFilter = props.toolFilter || ''
+  var workerFilter = props.workerFilter || ''
+  var visible = runs.filter(function (run) {
+    if (phaseFilter && run.phase !== phaseFilter) return false
+    if (toolFilter && run.tool !== toolFilter) return false
+    if (workerFilter && run.workerId !== workerFilter) return false
+    return true
+  })
+  var tools = []
+  runs.forEach(function (run) { if (tools.indexOf(run.tool) < 0) tools.push(run.tool) })
+  var workers = []
+  runs.forEach(function (run) { if (run.workerId && workers.indexOf(run.workerId) < 0) workers.push(run.workerId) })
+
+  return h20('div', { className: 'rt-col', style: { gap: 0 } },
+    h20('div', { className: 'rt-section', style: { display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' } },
+      h20('span', { className: 'rt-section-title', style: { margin: 0 } }, t20(props.lang, 'activity.title')),
+      h20('span', { className: 'rt-spacer' }),
+      h20(RT.Select, {
+        value: phaseFilter || '',
+        onChange: function (event) { props.onPhaseFilter(event.target.value || null) },
+        style: { width: 'auto', fontSize: 11 },
+        'aria-label': t20(props.lang, 'activity.filter.phase'),
+      }, h20('option', { value: '' }, t20(props.lang, 'activity.filter.phase') + ': ' + t20(props.lang, 'common.all')), (s.phases || []).map(function (phase) {
+        return h20('option', { key: phase.id, value: phase.id }, t20(props.lang, 'phase.' + phase.id))
+      })),
+      h20(RT.Select, {
+        value: toolFilter,
+        onChange: function (event) { props.onToolFilter(event.target.value) },
+        style: { width: 'auto', fontSize: 11 },
+        'aria-label': t20(props.lang, 'activity.filter.tool'),
+      }, h20('option', { value: '' }, t20(props.lang, 'activity.filter.tool') + ': ' + t20(props.lang, 'common.all')), tools.map(function (tool) {
+        return h20('option', { key: tool, value: tool }, tool)
+      })),
+      h20(RT.Select, {
+        value: workerFilter,
+        onChange: function (event) { props.onWorkerFilter(event.target.value) },
+        style: { width: 'auto', fontSize: 11 },
+        'aria-label': t20(props.lang, 'activity.filter.worker'),
+      }, h20('option', { value: '' }, t20(props.lang, 'activity.filter.worker') + ': ' + t20(props.lang, 'common.all')), workers.map(function (worker) {
+        return h20('option', { key: worker, value: worker }, worker)
+      })),
+    ),
+    visible.length === 0
+      ? h20(RT.Empty, { title: t20(props.lang, 'activity.empty'), icon: 'list', hint: t20(props.lang, 'activity.empty') })
+      : h20('div', null, visible.map(function (run) {
+        return h20(RT.components.ActivityRow, { key: run.id, run: run, s: s, lang: props.lang, onKill: props.onKill, onSelectNode: props.onSelectNode })
+      })),
+  )
+}
+
+RT.components.ActivityRow = function (props) {
+  var run = props.run
+  var hook = RT.React.useState(false)
+  var open = hook[0]
+  var setOpen = hook[1]
+  var statusTone = run.status === 'fail' || run.status === 'failed' || run.status === 'denied' ? 'rt-err' : run.status === 'running' ? 'rt-warn' : run.status === 'ok' ? 'rt-ok' : 'rt-dim'
+  return h20('div', { className: 'rt-section', style: { padding: '7px 12px' } },
+    h20('div', { className: 'rt-row', style: { alignItems: 'baseline' } },
+      h20('span', { className: 'rt-mono', style: { fontWeight: 600 } }, run.tool),
+      h20('span', { className: 'rt-chip' }, t20(props.lang, 'phase.' + run.phase)),
+      h20('span', { className: 'rt-dim', style: { fontSize: 11 } }, run.workerId && run.workerId !== 'root' ? RT.fmt.shortId(run.workerId) : ''),
+      h20('span', { className: 'rt-spacer' }),
+      run.status === 'running' ? h20(RT.Btn, { size: 'sm', variant: 'danger', onClick: function () { props.onKill(run) }, title: t20(props.lang, 'activity.kill') }, h20(RT.Icon, { name: 'stop' })) : null,
+      h20('span', { className: statusTone, style: { fontSize: 11 } }, t20(props.lang, 'activity.status.' + run.status)),
+      run.exitCode !== null && run.exitCode !== undefined ? h20('span', { className: 'rt-dim', style: { fontSize: 11 } }, t20(props.lang, 'activity.exit') + ' ' + run.exitCode) : null,
+      run.durationMs ? h20('span', { className: 'rt-dim', style: { fontSize: 11 } }, RT.fmt.duration(run.durationMs)) : null,
+    ),
+    h20('div', { className: 'rt-mono', style: { marginTop: 3, wordBreak: 'break-word' } },
+      run.command,
+      run.target ? h20('span', { className: 'rt-dim' }, '  → ' + run.target) : null,
+    ),
+    run.runtime || run.truncated ? h20('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } },
+      run.runtime ? t20(props.lang, 'activity.runtime') + ': ' + run.runtime : '',
+      run.truncated ? (run.runtime ? ' · ' : '') + t20(props.lang, 'activity.truncated') : '',
+    ) : null,
+    h20('div', { style: { marginTop: 4 } },
+      h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setOpen(!open) } },
+        open ? t20(props.lang, 'activity.collapse') : t20(props.lang, 'activity.expand'),
+      ),
+    ),
+    open ? h20('div', { style: { marginTop: 5, display: 'flex', flexDirection: 'column', gap: 4 } },
+      h20('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, t20(props.lang, 'activity.stdout')),
+      h20('pre', { className: 'rt-code' }, run.stdout || '—'),
+      run.stderr ? h20('div', null,
+        h20('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, t20(props.lang, 'activity.stderr')),
+        h20('pre', { className: 'rt-code', style: { color: 'var(--dsw-alias-state-error-primary,#e5484d)' } }, run.stderr),
+      ) : null,
+    ) : null,
+  )
+}
+
+/* -------------------------------- findings -------------------------------- */
+
+RT.components.Findings = function (props) {
+  var s = props.snapshot || {}
+  var filterHook = RT.React.useState('all')
+  var filter = filterHook[0]
+  var setFilter = filterHook[1]
+  var findings = (s.findings || []).slice()
+  var order = { critical: 5, high: 4, medium: 3, low: 2, info: 1 }
+  findings.sort(function (a, b) { return (order[b.severity] || 0) - (order[a.severity] || 0) })
+  var visible = filter === 'all' ? findings : findings.filter(function (node) { return RT.fmt.severity(node) === filter })
+  var head = h20('div', { className: 'rt-section', style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' } },
+    h20('span', { className: 'rt-section-title', style: { margin: 0 } }, t20(props.lang, 'findings.title')),
+    h20('span', { className: 'rt-dim', style: { fontSize: 11 } }, t20(props.lang, 'findings.count', { n: findings.length })),
+    h20('span', { className: 'rt-spacer' }),
+    h20(RT.Select, {
+      value: filter,
+      onChange: function (event) { setFilter(event.target.value) },
+      style: { width: 'auto', fontSize: 11 },
+      'aria-label': t20(props.lang, 'findings.filter'),
+    },
+      h20('option', { value: 'all' }, t20(props.lang, 'common.all')),
+      ['critical', 'high', 'medium', 'low', 'info'].map(function (sev) {
+        return h20('option', { key: sev, value: sev }, t20(props.lang, 'severity.' + sev))
+      }),
+    ),
+  )
+  if (findings.length === 0) return h20('div', null, head, h20(RT.Empty, { title: t20(props.lang, 'findings.empty'), icon: 'list' }))
+  if (visible.length === 0) return h20('div', null, head, h20(RT.Empty, { title: t20(props.lang, 'findings.empty'), icon: 'list' }))
+  return h20('div', null, head, h20('div', { className: 'rt-list', style: { padding: 10 } }, visible.map(function (node) {
+    var severity = RT.fmt.severity(node)
+    var meta = [
+      node.asset || t20(props.lang, 'common.unknown'),
+      t20(props.lang, 'phase.' + node.phase),
+      t20(props.lang, 'findings.status.' + node.status) || node.status,
+    ].join(' · ')
+    return h20('div', { key: node.id, className: 'rt-item click', onClick: function () { props.onOpen(node) } },
+      h20('div', { className: 'rt-row', style: { alignItems: 'baseline' } },
+        h20(RT.Sev, { severity: severity, score: node.cvss }),
+        h20('strong', { style: { fontSize: 12.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: '1 1 auto' } }, node.title),
+      ),
+      h20('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 3, wordBreak: 'break-word' } }, meta),
+      h20('div', { className: 'rt-row', style: { marginTop: 5, gap: 4, flexWrap: 'wrap' } },
+        node.cwe ? h20('span', { className: 'rt-chip' }, node.cwe) : null,
+        node.owasp ? h20('span', { className: 'rt-chip' }, node.owasp) : null,
+        node.wstg && node.wstg.length ? h20('span', { className: 'rt-chip' }, node.wstg.join(', ')) : null,
+        h20('span', { className: 'rt-spacer' }),
+        h20(RT.Btn, {
+          size: 'sm',
+          variant: node.status === 'reported' ? 'ghost' : 'primary',
+          disabled: node.status === 'reported',
+          onClick: function (event) { event.stopPropagation(); props.onPromote(node) },
+        }, node.status === 'reported' ? t20(props.lang, 'findings.promoted') : t20(props.lang, 'findings.promote')),
+      ),
+    )
+  })))
+}
+
+RT.components.FindingModal = function (props) {
+  var node = props.node
+  var severity = RT.fmt.severity(node)
+  return h20(RT.Modal, {
+    title: t20(props.lang, 'findings.detail'),
+    onClose: props.onClose,
+    footer: [
+      h20(RT.Btn, { key: 'verify', size: 'sm', onClick: function () { props.onVerify(node) } }, t20(props.lang, 'findings.verify')),
+      h20(RT.Btn, { key: 'promote', size: 'sm', variant: 'primary', onClick: function () { props.onPromote(node) } }, t20(props.lang, 'findings.promote')),
+      h20(RT.Btn, { key: 'close', size: 'sm', variant: 'ghost', onClick: props.onClose }, t20(props.lang, 'common.close')),
+    ],
+  },
+    h20('div', { className: 'rt-row' }, h20(RT.Sev, { severity: severity, score: node.cvss }), h20('strong', null, node.title)),
+    h20(RT.KV, { rows: [
+      [t20(props.lang, 'findings.asset'), node.asset],
+      [t20(props.lang, 'findings.phase'), t20(props.lang, 'phase.' + node.phase)],
+      [t20(props.lang, 'findings.status'), node.status],
+      [t20(props.lang, 'findings.cvss'), node.cvss !== undefined ? String(node.cvss) : undefined],
+      [t20(props.lang, 'findings.vector'), node.cvssVector],
+      [t20(props.lang, 'findings.cwe'), node.cwe],
+      [t20(props.lang, 'findings.owasp'), node.owasp],
+      ['WSTG', node.wstg && node.wstg.length ? node.wstg.join(', ') : undefined],
+      [t20(props.lang, 'inspector.created'), RT.fmt.time(node.createdAt)],
+    ] }),
+    node.detail ? h20('div', null, h20('div', { className: 'rt-section-title' }, t20(props.lang, 'findings.detail')), h20('div', null, node.detail)) : null,
+    node.evidence ? h20('div', null, h20('div', { className: 'rt-section-title' }, t20(props.lang, 'findings.evidence')), h20('pre', { className: 'rt-code' }, node.evidence)) : null,
+    node.remediation ? h20('div', null, h20('div', { className: 'rt-section-title' }, t20(props.lang, 'findings.remediation')), h20('div', null, node.remediation)) : null,
+  )
+}
+
+/* --------------------------------- assets --------------------------------- */
+
+RT.components.Assets = function (props) {
+  var s = props.snapshot || {}
+  var assets = s.assets || []
+  if (assets.length === 0) return h20(RT.Empty, { title: t20(props.lang, 'assets.empty'), icon: 'globe' })
+  return h20('div', { className: 'rt-list', style: { padding: 10 } }, assets.map(function (node) {
+    var meta = node.meta || {}
+    return h20('div', { key: node.id, className: 'rt-item' },
+      h20('div', { className: 'rt-row' },
+        h20('span', { className: 'rt-dot', style: { background: RT.typeVar('asset') } }),
+        h20('strong', { style: { fontSize: 12.5 } }, node.title),
+        h20('span', { className: 'rt-spacer' }),
+        h20('span', { className: 'rt-chip' }, meta.kind || meta.type || 'asset'),
+      ),
+      h20('div', { className: 'rt-mono rt-dim', style: { fontSize: 10.5, marginTop: 3, wordBreak: 'break-all' } }, node.asset || ''),
+      h20('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } },
+        t20(props.lang, 'phase.' + node.phase),
+        meta.service ? ' · ' + meta.service + (meta.port ? ':' + meta.port : '') : '',
+        meta.technology ? ' · ' + meta.technology : '',
+      ),
+    )
+  }))
+}
+
+/* -------------------------------- approvals ------------------------------- */
+
+/* The approval modal needs its footer; render it through a wrapper so the
+ * buttons stay reachable with the exact command. */
+RT.components.ApprovalPrompt = function (props) {
+  var pending = props.pending || []
+  var confirmHook = RT.React.useState(false)
+  var confirmPhase = confirmHook[0]
+  var setConfirmPhase = confirmHook[1]
+  RT.React.useEffect(function () { setConfirmPhase(false) }, [pending.length])
+  if (pending.length === 0) return null
+  var approval = pending[0]
+  var engagement = props.snapshot && props.snapshot.engagement || {}
+  var scope = engagement.scope || {}
+  function scopeNorm(value) {
+    return String(value || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '')
+  }
+  var haystack = [].concat(scope.targets || [], scope.domains || [], scope.cidrs || []).map(scopeNorm).filter(Boolean)
+  var target = scopeNorm(approval.target)
+  var inScope = target
+    ? (haystack.some(function (entry) { return target === entry || target.indexOf(entry + '/') === 0 }) ? 'yes' : 'unknown')
+    : 'unknown'
+  var scopeText = inScope === 'yes' ? t20(props.lang, 'approval.scopeYes') : t20(props.lang, 'approval.scopeUnknown')
+  return h20(RT.Modal, {
+    title: t20(props.lang, 'approval.title'),
+    width: 520,
+    footer: [
+      h20(RT.Btn, { key: 'deny', size: 'sm', variant: 'danger', disabled: props.busy, onClick: function () { props.onResolve(approval.id, 'deny') } }, t20(props.lang, 'approval.deny')),
+      h20(RT.Btn, {
+        key: 'phase', size: 'sm', disabled: props.busy,
+        title: t20(props.lang, 'approval.phaseWarn'),
+        onClick: function () {
+          if (!confirmPhase) { setConfirmPhase(true); return }
+          props.onResolve(approval.id, 'phase')
+        },
+      }, t20(props.lang, 'approval.approvePhase')),
+      h20(RT.Btn, { key: 'once', size: 'sm', variant: 'primary', disabled: props.busy, onClick: function () { props.onResolve(approval.id, 'once') } }, t20(props.lang, 'approval.approveOnce')),
+    ],
+  },
+    h20('div', { className: 'rt-dim', style: { fontSize: 11 } }, t20(props.lang, 'approval.queue', { index: 1, total: pending.length })),
+    h20('div', { className: 'rt-approval' },
+      h20('div', { className: 'rt-row' },
+        h20('strong', null, approval.tool),
+        h20(RT.Badge, { tone: 'danger' }, approval.category),
+        h20('span', { className: 'rt-spacer' }),
+        h20('span', { className: 'rt-dim' }, RT.fmt.time(approval.createdAt)),
+      ),
+      h20('div', { className: 'rt-mono rt-code' }, approval.command),
+      h20(RT.KV, { rows: [
+        [t20(props.lang, 'approval.target'), approval.target],
+        [t20(props.lang, 'approval.inScope'), scopeText],
+        [t20(props.lang, 'approval.phase'), t20(props.lang, 'phase.' + approval.phase)],
+        [t20(props.lang, 'approval.worker'), RT.fmt.shortId(approval.workerId)],
+        [t20(props.lang, 'approval.rationale'), approval.rationale],
+        [t20(props.lang, 'approval.impact'), approval.impact],
+      ] }),
+      h20('div', { className: 'rt-dim' }, t20(props.lang, 'approval.pending')),
+      confirmPhase ? h20('div', { className: 'rt-warn', style: { fontSize: 11.5 } }, t20(props.lang, 'approval.phaseWarn')) : null,
+    ),
+  )
+}
+
+RT.components.ApprovalsDrawer = function (props) {
+  var s = props.snapshot || {}
+  var approvals = (s.approvals || []).slice().reverse()
+  return h20(RT.Drawer, { title: t20(props.lang, 'approval.title'), icon: 'shield', onClose: props.onClose },
+    approvals.length === 0 ? h20(RT.Empty, { title: t20(props.lang, 'approval.none'), icon: 'check' }) : approvals.map(function (approval) {
+      var tone = approval.status === 'pending' ? 'pending' : approval.status === 'denied' ? 'denied' : 'approved'
+      return h20('div', { key: approval.id, className: 'rt-item' },
+        h20('div', { className: 'rt-row' },
+          h20('strong', { className: 'rt-mono' }, approval.tool),
+          h20('span', { className: 'rt-chip' }, approval.category),
+          h20('span', { className: 'rt-spacer' }),
+          h20(RT.Badge, { tone: approval.status === 'pending' ? 'danger' : 'neutral' }, t20(props.lang, 'approval.status.' + approval.status)),
+        ),
+        h20('div', { className: 'rt-mono rt-dim', style: { fontSize: 11, marginTop: 3, wordBreak: 'break-all' } }, approval.command),
+        h20('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } }, RT.fmt.time(approval.createdAt), approval.target ? ' · ' + approval.target : ''),
+        approval.status === 'pending' ? h20('div', { className: 'rt-row', style: { marginTop: 5 } },
+          h20(RT.Btn, { size: 'sm', variant: 'danger', onClick: function () { props.onResolve(approval.id, 'deny') } }, t20(props.lang, 'approval.deny')),
+          h20(RT.Btn, { size: 'sm', onClick: function () { props.onResolve(approval.id, 'phase') } }, t20(props.lang, 'approval.approvePhase')),
+          h20(RT.Btn, { size: 'sm', variant: 'primary', onClick: function () { props.onResolve(approval.id, 'once') } }, t20(props.lang, 'approval.approveOnce')),
+        ) : null,
+      )
+    }),
+  )
+}
+
+RT.components.InspectorHost = function (props) {
+  // Placeholder replaced by 10-flow.js's NodeInspector; keeps the app resilient
+  // if that module ever fails to load.
+  return RT.components.NodeInspector
+    ? h20(RT.components.NodeInspector, props)
+    : h20('div', { className: 'rt-empty' }, t20(props.lang, 'inspector.empty'))
+}
+
+/* ===== 30-drawers.js ===== */
+/* Red Team sidebar — tool manager, wordlists, OSINT, reports, audit, scope. */
+
+var h30 = RT.h
+var t30 = RT.t
+
+/* ------------------------------- tool manager ----------------------------- */
+
+RT.components.ToolManager = function (props) {
+  var s = props.snapshot || {}
+  var state = s.toolState || {}
+  var runtime = state.runtime || 'unavailable'
+  var docker = state.docker || {}
+  var queryHook = RT.React.useState('')
+  var query = queryHook[0]
+  var setQuery = queryHook[1]
+  var resultsHook = RT.React.useState(null)
+  var results = resultsHook[0]
+  var setResults = resultsHook[1]
+  var noteHook = RT.React.useState(null)
+  var note = noteHook[0]
+  var setNote = noteHook[1]
+  var busyHook = RT.React.useState('')
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var confirmHook = RT.React.useState(null)
+  var confirm = confirmHook[0]
+  var setConfirm = confirmHook[1]
+  var logHook = RT.React.useState('')
+  var log = logHook[0]
+  var setLog = logHook[1]
+
+  function run(action, payload, successKey) {
+    setBusy(action)
+    setNote(null)
+    props.act(action, payload).then(function (response) {
+      var result = response ? response.result : null
+      setBusy('')
+      if (result && result.ok === false) {
+        setNote({ kind: 'error', text: result.error || result.hint || 'failed' })
+      } else {
+        setLog(result && (result.log || result.warning) ? String(result.log || result.warning).slice(0, 4000) : '')
+        setNote({ kind: 'ok', text: props.t(successKey) })
+      }
+    }).catch(function (error) {
+      setBusy('')
+      setNote({ kind: 'error', text: String(error.message || error) })
+    })
+  }
+
+  function search() {
+    if (!query.trim()) return
+    setBusy('search')
+    props.act('searchTools', { query: query.trim() }).then(function (response) {
+      setBusy('')
+      var result = response ? response.result : null
+      setResults(result && result.packages ? result.packages : [])
+      if (result && result.note) setNote({ kind: 'info', text: result.note })
+    }).catch(function (error) {
+      setBusy('')
+      setNote({ kind: 'error', text: String(error.message || error) })
+    })
+  }
+
+  var packages = state.packages || []
+  var installedCount = packages.filter(function (pkg) { return pkg.installed }).length
+
+  return h30(RT.Drawer, {
+    title: props.t('tools.title'),
+    icon: 'bolt',
+    onClose: props.onClose,
+    actions: h30(RT.Btn, {
+      size: 'sm', variant: 'ghost', disabled: busy === 'refreshTools',
+      onClick: function () { run('refreshTools', {}, 'toast.saved') },
+      title: props.t('tools.refresh'),
+    }, h30(RT.Icon, { name: 'refresh' })),
+  },
+    h30('div', { className: 'rt-row' },
+      h30(RT.Badge, { tone: runtime === 'docker' ? 'default' : runtime === 'host' ? 'safe' : 'danger' }, String(runtime).toUpperCase()),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, installedCount + ' / ' + packages.length + ' ' + props.t('tools.curatedCount')),
+      h30('span', { className: 'rt-spacer' }),
+      h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, state.container && state.container.name ? state.container.name : ''),
+    ),
+    docker.available && state.container && state.container.state !== 'running'
+      ? h30('div', { className: 'rt-banner safe' },
+        h30('span', null, props.t('tools.setupHint')),
+        h30(RT.Btn, {
+          size: 'sm', variant: 'primary', disabled: busy === 'setupContainer',
+          onClick: function () {
+            setBusy('setupContainer')
+            setNote(null)
+            props.act('setupContainer', {}).then(function (response) {
+              setBusy('')
+              var value = response ? response.result : null
+              if (value && value.ok) {
+                setLog(value.sync && value.sync.copied ? 'Wordlists synced: ' + value.sync.copied.length : '')
+                setNote({ kind: 'ok', text: props.t('tools.containerReady') })
+              } else {
+                setNote({ kind: 'error', text: (value && (value.detail || value.error)) || 'container setup failed' })
+              }
+            }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
+          },
+        }, busy === 'setupContainer' ? props.t('tools.installing') : props.t('tools.setupContainer')),
+      )
+      : null,
+    runtime !== 'docker' ? h30('div', { className: 'rt-banner ' + (runtime === 'host' ? 'safe' : 'error') },
+      props.t('tools.dockerHelp'),
+      docker.error ? h30('details', { className: 'rt-dim', style: { fontSize: 10.5, flexBasis: '100%', wordBreak: 'break-word' } },
+        h30('summary', null, props.t('tools.dockerError')),
+        h30('div', { className: 'rt-mono', style: { marginTop: 3 } }, String(docker.error).slice(0, 240)),
+      ) : null,
+    ) : null,
+    note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : note.kind === 'ok' ? 'safe' : 'neutral') }, note.text) : null,
+    h30('div', { className: 'rt-row' },
+      h30(RT.Input, {
+        value: query,
+        placeholder: props.t('tools.search'),
+        onChange: function (event) { setQuery(event.target.value) },
+        onKeyDown: function (event) { if (event.key === 'Enter') search() },
+        style: { flex: '1 1 220px', width: 'auto' },
+      }),
+      h30(RT.Btn, { size: 'sm', onClick: search, disabled: busy === 'search' }, props.t('common.search')),
+    ),
+    results ? h30('div', null,
+      h30('div', { className: 'rt-section-title' }, props.t('tools.searchResults')),
+      results.length === 0 ? h30('div', { className: 'rt-dim' }, props.t('tools.noResults')) : results.slice(0, 40).map(function (pkg) {
+        return h30('div', { key: pkg.name, className: 'rt-item' },
+          h30('div', { className: 'rt-row' }, h30('strong', { className: 'rt-mono' }, pkg.name), h30('span', { className: 'rt-spacer' }), h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, pkg.version || '')),
+          h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, pkg.description || ''),
+          h30('div', { className: 'rt-row', style: { marginTop: 4 } },
+            h30(RT.Btn, {
+              size: 'sm', variant: 'primary', disabled: busy === 'installTool' || runtime !== 'docker',
+              onClick: function () { run('installTool', { package: pkg.name }, 'toast.installed') },
+            }, props.t('tools.install')),
+          ),
+        )
+      }),
+    ) : null,
+    h30('div', { className: 'rt-section-title' }, props.t('tools.catalog')),
+    packages.length === 0 ? h30(RT.Empty, { title: props.t('common.loading'), hint: runtime === 'unavailable' ? props.t('tools.dockerHelp') : '' }) : packages.map(function (pkg) {
+      return h30('div', { key: pkg.name, className: 'rt-item' },
+        h30('div', { className: 'rt-row' },
+          h30('span', { className: 'rt-dot', style: { background: pkg.installed ? 'var(--dsw-alias-state-success-primary,#2f9e6b)' : 'var(--dsw-alias-state-idle-primary,#6b7280)' } }),
+          h30('strong', { className: 'rt-mono' }, pkg.name),
+          h30('span', { className: 'rt-chip' }, pkg.category || 'utility'),
+          h30('span', { className: 'rt-spacer' }),
+          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, pkg.installed ? (pkg.version || props.t('tools.installed')) : props.t('tools.notInstalled')),
+        ),
+        h30('div', { className: 'rt-row', style: { marginTop: 4 } },
+          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, pkg.size ? props.t('tools.size') + ': ' + pkg.size : '', pkg.lastUpdated ? ' · ' + pkg.lastUpdated : ''),
+          h30('span', { className: 'rt-spacer' }),
+          pkg.installed
+            ? h30(RT.Btn, { size: 'sm', variant: 'danger', disabled: busy === 'removeTool' || runtime !== 'docker', title: props.t('tools.containerRequired'), onClick: function () { setConfirm(pkg) } }, props.t('tools.remove'))
+            : h30(RT.Btn, { size: 'sm', disabled: busy === 'installTool' || runtime !== 'docker', title: props.t('tools.containerRequired'), onClick: function () { run('installTool', { package: pkg.name }, 'toast.installed') } }, props.t('tools.install')),
+        ),
+      )
+    }),
+    log ? h30('div', null, h30('div', { className: 'rt-section-title' }, props.t('tools.log')), h30('pre', { className: 'rt-code' }, log)) : null,
+    confirm ? h30(RT.Modal, {
+      title: props.t('tools.remove'),
+      onClose: function () { setConfirm(null) },
+      footer: [
+        h30(RT.Btn, { key: 'cancel', size: 'sm', variant: 'ghost', onClick: function () { setConfirm(null) } }, props.t('common.cancel')),
+        h30(RT.Btn, { key: 'remove', size: 'sm', variant: 'danger', onClick: function () { var pkg = confirm; setConfirm(null); run('removeTool', { package: pkg.name }, 'toast.removed') } }, props.t('tools.remove')),
+      ],
+    }, props.t('tools.confirmRemove', { name: confirm.name })) : null,
+  )
+}
+
+/* -------------------------------- wordlists ------------------------------- */
+
+var WORDLIST_AI_CATEGORIES = ['dir', 'dns', 'passwords', 'usernames', 'lfi', 'sqli', 'xss', 'api']
+var WORDLIST_AI_COUNT_MIN = 20
+var WORDLIST_AI_COUNT_MAX = 500
+var WORDLIST_AI_COUNT_DEFAULT = 200
+var WORDLIST_AI_CONTEXT_MAX = 40
+var WORDLIST_AI_FEEDBACK_MAX = 200
+var WORDLIST_AI_CANDIDATES_MAX = 500
+
+/** Clamp a requested candidate count into the drawer's supported range. */
+function wordlistAiCount(value) {
+  var parsed = Math.round(Number(value))
+  if (!isFinite(parsed)) return WORDLIST_AI_COUNT_DEFAULT
+  return Math.min(WORDLIST_AI_COUNT_MAX, Math.max(WORDLIST_AI_COUNT_MIN, parsed))
+}
+
+/** Feedback responses may carry totals or the submitted arrays. */
+function wordlistAiTotal(value, fallback) {
+  if (value === undefined || value === null) return fallback
+  if (Array.isArray(value)) return value.length
+  var parsed = Number(value)
+  return isFinite(parsed) ? parsed : fallback
+}
+
+/** Split textarea text into unique, trimmed lines and cap the result. */
+function wordlistAiLines(text, cap) {
+  var seen = {}
+  var lines = []
+  RT.splitLines(text).forEach(function (line) {
+    if (lines.length >= cap) return
+    var key = line.toLowerCase()
+    if (seen[key]) return
+    seen[key] = true
+    lines.push(line)
+  })
+  return lines
+}
+
+function wordlistAiPush(store, value, limit) {
+  if (value === undefined || value === null) return
+  var values = Array.isArray(value) ? value : [value]
+  values.forEach(function (entry) {
+    if (store.length >= limit) return
+    var text = String(entry === undefined || entry === null ? '' : entry).trim()
+    if (!text || store.indexOf(text) !== -1) return
+    store.push(text)
+  })
+}
+
+/** Technologies recorded on engagement assets (bounded, best effort). */
+function wordlistAiTechnologies(assets) {
+  var out = []
+  var items = assets || []
+  items.forEach(function (asset) {
+    if (!asset || typeof asset !== 'object') return
+    var meta = asset.meta && typeof asset.meta === 'object' ? asset.meta : {}
+    wordlistAiPush(out, meta.technology, 12)
+    wordlistAiPush(out, meta.technologies, 12)
+    wordlistAiPush(out, asset.technology, 12)
+  })
+  return out
+}
+
+/** Paths observed on engagement assets, offered as optional AI context. */
+function wordlistAiObservedPaths(assets) {
+  var out = []
+  var items = assets || []
+  items.forEach(function (asset) {
+    if (!asset || typeof asset !== 'object') return
+    var meta = asset.meta && typeof asset.meta === 'object' ? asset.meta : {}
+    wordlistAiPush(out, meta.observedPaths, WORDLIST_AI_CONTEXT_MAX)
+    wordlistAiPush(out, meta.paths, WORDLIST_AI_CONTEXT_MAX)
+    wordlistAiPush(out, meta.path, WORDLIST_AI_CONTEXT_MAX)
+  })
+  return out
+}
+
+/** Engagement context preview, shown only when the operator consents. */
+function wordlistAiContext(snapshot) {
+  var engagement = (snapshot && snapshot.engagement) || {}
+  var scope = engagement.scope || {}
+  var targets = (scope.targets || []).concat(scope.domains || [])
+  return {
+    target: targets.length > 0 ? String(targets[0]) : '',
+    technologies: wordlistAiTechnologies(snapshot && snapshot.assets),
+    observedPaths: wordlistAiObservedPaths(snapshot && snapshot.assets),
+  }
+}
+
+/**
+ * Context fragment for `enhanceWordlist`. Scope, technologies and observed
+ * paths are attached only after the consent checkbox is ticked; without it the
+ * request carries the category, count and instruction only.
+ */
+function wordlistAiContextPayload(context, consent) {
+  if (!consent) return {}
+  var payload = {}
+  if (context.target) payload.target = context.target
+  if (context.technologies.length > 0) payload.technologies = context.technologies.slice(0, 12)
+  if (context.observedPaths.length > 0) payload.observedPaths = context.observedPaths.slice(0, WORDLIST_AI_CONTEXT_MAX)
+  payload.consent = true
+  return payload
+}
+
+RT.components.Wordlists = function (props) {
+  var s = props.snapshot || {}
+  var lists = (s.wordlists || []).slice().sort(function (a, b) {
+    var aiA = a && a.source === 'ai' ? 0 : 1
+    var aiB = b && b.source === 'ai' ? 0 : 1
+    if (aiA !== aiB) return aiA - aiB
+    var created = String((b && b.createdAt) || '').localeCompare(String((a && a.createdAt) || ''))
+    if (created !== 0) return created
+    return String((a && a.name) || '').localeCompare(String((b && b.name) || ''))
+  })
+  var previewHook = RT.React.useState(null)
+  var preview = previewHook[0]
+  var setPreview = previewHook[1]
+  var uploadHook = RT.React.useState(null)
+  var upload = uploadHook[0]
+  var setUpload = uploadHook[1]
+  var busyHook = RT.React.useState('')
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var noteHook = RT.React.useState(null)
+  var note = noteHook[0]
+  var setNote = noteHook[1]
+  var fileRef = RT.React.useRef(null)
+  var aiOpenHook = RT.React.useState(false)
+  var aiOpen = aiOpenHook[0]
+  var setAiOpen = aiOpenHook[1]
+  var aiStatusHook = RT.React.useState(null)
+  var aiStatus = aiStatusHook[0]
+  var setAiStatus = aiStatusHook[1]
+  var aiStatusErrorHook = RT.React.useState('')
+  var aiStatusError = aiStatusErrorHook[0]
+  var setAiStatusError = aiStatusErrorHook[1]
+  var aiTried = RT.React.useRef(false)
+  var aiMounted = RT.React.useRef(true)
+  var aiBaseHook = RT.React.useState('')
+  var aiBase = aiBaseHook[0]
+  var setAiBase = aiBaseHook[1]
+  var aiCategoryHook = RT.React.useState(WORDLIST_AI_CATEGORIES[0])
+  var aiCategory = aiCategoryHook[0]
+  var setAiCategory = aiCategoryHook[1]
+  var aiCountHook = RT.React.useState(String(WORDLIST_AI_COUNT_DEFAULT))
+  var aiCount = aiCountHook[0]
+  var setAiCount = aiCountHook[1]
+  var aiInstructionHook = RT.React.useState('')
+  var aiInstruction = aiInstructionHook[0]
+  var setAiInstruction = aiInstructionHook[1]
+  var aiConsentHook = RT.React.useState(false)
+  var aiConsent = aiConsentHook[0]
+  var setAiConsent = aiConsentHook[1]
+  var aiBusyHook = RT.React.useState(false)
+  var aiBusy = aiBusyHook[0]
+  var setAiBusy = aiBusyHook[1]
+  var aiErrorHook = RT.React.useState(null)
+  var aiError = aiErrorHook[0]
+  var setAiError = aiErrorHook[1]
+  var aiResultHook = RT.React.useState(null)
+  var aiResult = aiResultHook[0]
+  var setAiResult = aiResultHook[1]
+  var aiFeedbackHook = RT.React.useState({})
+  var aiFeedback = aiFeedbackHook[0]
+  var setAiFeedback = aiFeedbackHook[1]
+  var feedbackHook = RT.React.useState(null)
+  var feedbackList = feedbackHook[0]
+  var setFeedbackList = feedbackHook[1]
+  var feedbackHitsHook = RT.React.useState('')
+  var feedbackHits = feedbackHitsHook[0]
+  var setFeedbackHits = feedbackHitsHook[1]
+  var feedbackMissesHook = RT.React.useState('')
+  var feedbackMisses = feedbackMissesHook[0]
+  var setFeedbackMisses = feedbackMissesHook[1]
+  var feedbackBusyHook = RT.React.useState(false)
+  var feedbackBusy = feedbackBusyHook[0]
+  var setFeedbackBusy = feedbackBusyHook[1]
+
+  function openPreview(item) {
+    RT.api('/dsh-redteam/wordlist?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id) + '&lines=120')
+      .then(function (result) { setPreview(result) })
+      .catch(function (error) { setNote({ kind: 'error', text: String(error.message || error) }) })
+  }
+
+  function copyPath(item) {
+    RT.copyText(item.containerPath || item.hostPath).then(function (ok) {
+      setNote({ kind: ok ? 'ok' : 'error', text: ok ? props.t('wordlists.copied') : props.t('common.error') })
+    })
+  }
+
+  function uploadFile(file) {
+    if (!file) return
+    setBusy('upload')
+    file.text().then(function (text) {
+      return fetch('/dsh-redteam/wordlist/upload', {
+        method: 'POST',
+        headers: {
+          'content-type': 'text/plain',
+          'x-redteam-session': props.sessionId,
+          'x-redteam-name': file.name,
+          'x-redteam-category': upload && upload.category ? upload.category : 'custom',
+        },
+        body: text,
+      })
+    }).then(function (response) {
+      return response.json().then(function (body) {
+        if (!response.ok) throw new Error(body.error || 'upload failed')
+        setBusy('')
+        setNote({ kind: 'ok', text: props.t('toast.saved') })
+        props.onReload()
+      })
+    }).catch(function (error) {
+      setBusy('')
+      setNote({ kind: 'error', text: String(error.message || error) })
+    })
+  }
+
+  /* ----------------------------- AI enhancement ---------------------------- */
+
+  var context = wordlistAiContext(s)
+  var ai = s.ai || aiStatus || null
+  var aiReady = Boolean(ai && ai.enabled && ai.available)
+  var aiCandidates = aiResult && Array.isArray(aiResult.candidates) ? aiResult.candidates.slice(0, WORDLIST_AI_CANDIDATES_MAX) : []
+  var aiStatusText = ''
+  if (ai) {
+    if (aiReady) {
+      aiStatusText = props.t('wordlists.ai.ready')
+      if (ai.provider || ai.model) {
+        aiStatusText += ' · ' + props.t('wordlists.ai.provider', { provider: ai.provider || '—', model: ai.model || '—' })
+      }
+    } else if (ai.enabled === false) {
+      aiStatusText = props.t('wordlists.ai.disabled')
+      if (ai.reason) aiStatusText += ' · ' + String(ai.reason)
+    } else {
+      aiStatusText = props.t('wordlists.ai.unavailable')
+      if (ai.reason) aiStatusText += ' · ' + String(ai.reason)
+    }
+  } else if (aiStatusError) {
+    aiStatusText = props.t('wordlists.ai.unavailable') + ' · ' + aiStatusError
+  } else {
+    aiStatusText = props.t('common.loading')
+  }
+
+  RT.React.useEffect(function () {
+    aiMounted.current = true
+    return function () { aiMounted.current = false }
+  }, [])
+
+  RT.React.useEffect(function () {
+    if (s.ai || aiStatus || aiTried.current) return undefined
+    aiTried.current = true
+    if (typeof props.act !== 'function') {
+      setAiStatusError('act-unavailable')
+      return undefined
+    }
+    props.act('wordlistAiStatus').then(function (response) {
+      if (!aiMounted.current) return
+      var value = response && response.result ? response.result : null
+      if (value && typeof value === 'object') setAiStatus(value)
+      else setAiStatusError('empty-status')
+    }).catch(function (error) {
+      if (!aiMounted.current) return
+      setAiStatusError(String((error && error.message) || error))
+    })
+  }, [s.ai, aiStatus, props.act])
+
+  function onBaseChange(event) {
+    var next = event.target.value
+    setAiBase(next)
+    if (!next) return
+    for (var index = 0; index < lists.length; index += 1) {
+      if (lists[index] && lists[index].id === next) {
+        if (lists[index].category) setAiCategory(lists[index].category)
+        return
+      }
+    }
+  }
+
+  function generateAi() {
+    if (aiBusy || !aiReady) return
+    var count = wordlistAiCount(aiCount)
+    setAiCount(String(count))
+    setAiError(null)
+    setAiResult(null)
+    var payload = { count: count, instruction: aiInstruction.trim() }
+    var baseItem = null
+    for (var index = 0; index < lists.length; index += 1) {
+      if (lists[index] && lists[index].id === aiBase) { baseItem = lists[index]; break }
+    }
+    if (baseItem) {
+      payload.listId = baseItem.id
+      payload.category = baseItem.category || aiCategory
+    } else {
+      payload.category = aiCategory
+    }
+    var contextPayload = wordlistAiContextPayload(context, aiConsent)
+    Object.keys(contextPayload).forEach(function (key) { payload[key] = contextPayload[key] })
+    setAiBusy(true)
+    props.act('enhanceWordlist', payload).then(function (response) {
+      setAiBusy(false)
+      var value = response ? response.result : null
+      if (!value) {
+        setAiError({ error: props.t('wordlists.ai.unavailable'), detail: '' })
+        return
+      }
+      if (value.ok === false) {
+        setAiError({ error: value.error || props.t('wordlists.ai.error'), detail: value.detail || '' })
+        return
+      }
+      setAiError(null)
+      setAiResult(value)
+      if (typeof props.onReload === 'function') props.onReload()
+    }).catch(function (error) {
+      setAiBusy(false)
+      setAiError({ error: String((error && error.message) || error), detail: '' })
+    })
+  }
+
+  function copyAiCandidates() {
+    RT.copyText(aiCandidates.join('\n')).then(function (ok) {
+      setNote({ kind: ok ? 'ok' : 'error', text: ok ? props.t('common.copied') : props.t('common.error') })
+    })
+  }
+
+  function openFeedback(item) {
+    setFeedbackList(item)
+    setFeedbackHits('')
+    setFeedbackMisses('')
+  }
+
+  function saveFeedback() {
+    if (!feedbackList || feedbackBusy) return
+    var listId = feedbackList.id
+    var hits = wordlistAiLines(feedbackHits, WORDLIST_AI_FEEDBACK_MAX)
+    var misses = wordlistAiLines(feedbackMisses, WORDLIST_AI_FEEDBACK_MAX)
+    setFeedbackBusy(true)
+    props.act('wordlistFeedback', { listId: listId, hits: hits, misses: misses }).then(function (response) {
+      setFeedbackBusy(false)
+      var value = response ? response.result : null
+      if (value && value.ok === false) {
+        setNote({ kind: 'error', text: value.error || props.t('wordlists.ai.error') })
+        return
+      }
+      var saved = {
+        hits: wordlistAiTotal(value && value.hits, hits.length),
+        misses: wordlistAiTotal(value && value.misses, misses.length),
+      }
+      setAiFeedback(function (previous) {
+        var next = Object.assign({}, previous)
+        next[listId] = saved
+        return next
+      })
+      setFeedbackList(null)
+      setNote({ kind: 'ok', text: props.t('wordlists.ai.feedbackSaved', { hits: saved.hits, misses: saved.misses }) })
+      if (typeof props.onReload === 'function') props.onReload()
+    }).catch(function (error) {
+      setFeedbackBusy(false)
+      setNote({ kind: 'error', text: String((error && error.message) || error) })
+    })
+  }
+
+  function listMeta(item) {
+    var meta = item.meta && typeof item.meta === 'object' ? item.meta : {}
+    var local = aiFeedback[item.id]
+    return {
+      model: meta.model || item.model || '',
+      generatedAt: meta.generatedAt || item.generatedAt || '',
+      hits: local && local.hits !== undefined ? local.hits : (meta.hits !== undefined ? meta.hits : null),
+      misses: local && local.misses !== undefined ? local.misses : (meta.misses !== undefined ? meta.misses : null),
+    }
+  }
+
+  return h30(RT.Drawer, { title: props.t('wordlists.title'), icon: 'folder', onClose: props.onClose },
+    h30('div', { className: 'rt-item', 'data-rt-wordlist-ai': 'panel' },
+      h30('div', { className: 'rt-row', style: { alignItems: 'flex-start' } },
+        h30('button', {
+          type: 'button',
+          className: 'rt-btn sm ghost',
+          'aria-expanded': aiOpen,
+          'aria-controls': aiOpen ? 'rt-wordlist-ai-panel' : undefined,
+          onClick: function () { setAiOpen(!aiOpen) },
+          title: props.t('wordlists.ai.title'),
+          style: { paddingLeft: 2, paddingRight: 4 },
+        },
+          h30('span', { style: { display: 'inline-flex', transform: aiOpen ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform .12s ease' } },
+            h30(RT.Icon, { name: 'chevron', size: 12 }),
+          ),
+          h30('strong', null, props.t('wordlists.ai.title')),
+        ),
+        h30(RT.Badge, { tone: 'neutral' }, props.t('wordlists.ai.source')),
+        h30('span', { className: 'rt-spacer' }),
+      ),
+      h30('div', { className: 'rt-row', style: { marginTop: 3 } },
+        h30('span', { className: aiReady ? 'rt-ok' : 'rt-dim', style: { fontSize: 11, minWidth: 0, wordBreak: 'break-word' } }, aiStatusText),
+      ),
+      aiOpen ? h30('div', { id: 'rt-wordlist-ai-panel', className: 'rt-col', style: { gap: 8, marginTop: 8, minWidth: 0 } },
+        h30('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.subtitle')),
+        h30('div', { className: 'rt-col', style: { gap: 6 } },
+          h30(RT.Field, { label: props.t('wordlists.ai.base') },
+            h30(RT.Select, {
+              value: aiBase,
+              onChange: onBaseChange,
+              'aria-label': props.t('wordlists.ai.base'),
+            },
+              h30('option', { value: '' }, props.t('wordlists.ai.category')),
+              lists.map(function (item) {
+                return h30('option', { key: item.id, value: item.id }, (item.name || item.id) + ' · ' + (item.category || 'custom'))
+              }),
+            ),
+          ),
+          aiBase ? null : h30(RT.Field, { label: props.t('wordlists.category') },
+            h30(RT.Select, {
+              value: aiCategory,
+              onChange: function (event) { setAiCategory(event.target.value) },
+              'aria-label': props.t('wordlists.category'),
+            },
+              WORDLIST_AI_CATEGORIES.map(function (category) {
+                return h30('option', { key: category, value: category }, category)
+              }),
+            ),
+          ),
+        ),
+        h30('div', { className: 'rt-row', style: { alignItems: 'flex-end', gap: 8 } },
+          h30('div', { style: { flex: '0 1 120px', minWidth: 92 } },
+            h30(RT.Field, { label: props.t('wordlists.ai.count') },
+              h30(RT.Input, {
+                type: 'number',
+                min: WORDLIST_AI_COUNT_MIN,
+                max: WORDLIST_AI_COUNT_MAX,
+                step: 10,
+                inputMode: 'numeric',
+                value: aiCount,
+                onChange: function (event) { setAiCount(event.target.value) },
+                onBlur: function () { setAiCount(String(wordlistAiCount(aiCount))) },
+                'aria-label': props.t('wordlists.ai.count'),
+              }),
+            ),
+          ),
+          h30('button', {
+            type: 'button',
+            className: 'rt-btn primary sm',
+            disabled: aiBusy || !aiReady,
+            'aria-busy': aiBusy ? 'true' : 'false',
+            onClick: generateAi,
+            title: aiReady ? props.t('wordlists.ai.generate') : aiStatusText,
+            style: { marginLeft: 'auto' },
+          },
+            h30(RT.Icon, { name: 'bolt', size: 12 }),
+            aiBusy ? props.t('wordlists.ai.generating') : props.t('wordlists.ai.generate'),
+          ),
+        ),
+        h30(RT.Field, { label: props.t('wordlists.ai.instruction') },
+          h30(RT.Textarea, {
+            value: aiInstruction,
+            rows: 2,
+            placeholder: props.t('wordlists.ai.instructionPlaceholder'),
+            onChange: function (event) { setAiInstruction(event.target.value) },
+            style: { minHeight: 52 },
+          }),
+        ),
+        h30('div', { className: 'rt-col', style: { gap: 3, minWidth: 0 } },
+          h30('label', { className: 'rt-row', style: { alignItems: 'flex-start', gap: 7, fontSize: 11.5 } },
+            h30('input', {
+              type: 'checkbox',
+              checked: aiConsent,
+              onChange: function (event) { setAiConsent(event.target.checked) },
+              style: { marginTop: 2 },
+            }),
+            h30('span', null, props.t('wordlists.ai.includeContext')),
+          ),
+          h30('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.includeContextHint')),
+          aiConsent ? h30('div', { className: 'rt-row', style: { gap: 4, marginTop: 2, minWidth: 0 } },
+            context.target ? h30('span', { className: 'rt-chip rt-mono', title: context.target, style: { maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', display: 'inline-block' } }, context.target) : null,
+            context.technologies.slice(0, 6).map(function (technology) {
+              return h30('span', { key: technology, className: 'rt-chip' }, technology)
+            }),
+            context.observedPaths.slice(0, 3).map(function (path) {
+              return h30('span', { key: path, className: 'rt-chip rt-mono', title: path, style: { maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', display: 'inline-block' } }, path)
+            }),
+            context.observedPaths.length > 3 ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, '+' + (context.observedPaths.length - 3)) : null,
+          ) : null,
+        ),
+        h30('div', { 'aria-live': 'polite', 'aria-atomic': 'true', className: 'rt-col', style: { gap: 6, minWidth: 0 } },
+          aiError && aiError.error === 'consent-required'
+            ? h30('div', { className: 'rt-banner safe' }, props.t('wordlists.ai.consentRequired'))
+            : aiError
+              ? h30('div', { className: 'rt-banner error' },
+                h30('span', null, props.t('wordlists.ai.error') + (aiError.error ? ': ' + aiError.error : '')),
+                aiError.detail ? h30('div', { className: 'rt-mono', style: { flexBasis: '100%', wordBreak: 'break-word', maxHeight: 90, overflow: 'auto' } }, String(aiError.detail).slice(0, 600)) : null,
+              )
+              : null,
+          aiResult ? h30('div', { className: 'rt-col', style: { gap: 5, minWidth: 0 } },
+            h30('div', { className: 'rt-row' },
+              h30('strong', null, props.t('wordlists.ai.result')),
+              h30('span', { className: 'rt-spacer' }),
+              aiResult.provider || aiResult.model
+                ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.provider', { provider: aiResult.provider || '—', model: aiResult.model || '—' }))
+                : null,
+            ),
+            h30('div', { className: 'rt-row' },
+              h30(RT.Badge, { tone: 'default' }, props.t('wordlists.ai.added', { n: Number(aiResult.added) || 0 })),
+              h30(RT.Badge, { tone: 'neutral' }, props.t('wordlists.ai.overlap', { n: Number(aiResult.overlap) || 0 })),
+            ),
+            aiResult.list ? h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 10.5, wordBreak: 'break-all' } },
+              props.t('wordlists.ai.savedAs', { name: aiResult.list.name || aiResult.list.id || '' }),
+              aiResult.list.containerPath ? h30('div', { style: { wordBreak: 'break-all' } }, aiResult.list.containerPath) : null,
+            ) : null,
+            aiCandidates.length > 0 ? h30('div', { className: 'rt-col', style: { gap: 4, minWidth: 0 } },
+              h30('div', { className: 'rt-row' },
+                h30('span', { className: 'rt-section-title', style: { margin: 0 } }, props.t('wordlists.ai.preview') + ' · ' + aiCandidates.length),
+                h30('span', { className: 'rt-spacer' }),
+                h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: copyAiCandidates, title: props.t('common.copy') },
+                  h30(RT.Icon, { name: 'copy' }),
+                  props.t('common.copy'),
+                ),
+              ),
+              h30('pre', { className: 'rt-code', style: { maxHeight: 240, overflow: 'auto', margin: 0 } }, aiCandidates.join('\n')),
+            ) : null,
+          ) : null,
+        ),
+        h30('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } },
+          props.t('wordlists.ai.adapt') + ' · ',
+          h30('code', { className: 'rt-mono' }, 'pentest_wordlist_adapt'),
+          ' — ',
+          props.t('wordlists.ai.adaptHint'),
+        ),
+      ) : null,
+    ),
+    h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, props.t('wordlists.legal')),
+    note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe') }, note.text) : null,
+    h30('div', { className: 'rt-row' },
+      h30('select', {
+        className: 'rt-select', style: { width: 'auto' },
+        onChange: function (event) { setUpload({ category: event.target.value, name: '' }) },
+        defaultValue: 'custom',
+        'aria-label': props.t('wordlists.category'),
+      },
+        ['custom', 'dir', 'dns', 'passwords', 'usernames', 'lfi', 'sqli', 'xss', 'api'].map(function (category) {
+          return h30('option', { key: category, value: category }, category)
+        }),
+      ),
+      h30('input', {
+        ref: fileRef, type: 'file', style: { display: 'none' },
+        onChange: function (event) { uploadFile(event.target.files && event.target.files[0]) },
+      }),
+      h30(RT.Btn, { size: 'sm', disabled: busy === 'upload', onClick: function () { if (fileRef.current) fileRef.current.click() } }, h30(RT.Icon, { name: 'upload' }), busy === 'upload' ? props.t('wordlists.uploading') : props.t('wordlists.upload')),
+      h30(RT.Btn, {
+        size: 'sm', variant: 'ghost', disabled: busy === 'syncWordlists',
+        onClick: function () {
+          setBusy('syncWordlists')
+          props.act('syncWordlists', {}).then(function (result) {
+            setBusy('')
+            setNote({ kind: 'ok', text: props.t('toast.synced') })
+            void result
+          }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
+        },
+      }, props.t('wordlists.sync')),
+    ),
+    lists.length === 0 ? h30(RT.Empty, { title: props.t('wordlists.empty'), icon: 'folder' }) : lists.map(function (item) {
+      var info = listMeta(item)
+      var isAi = item.source === 'ai'
+      return h30('div', { key: item.id, className: 'rt-item' },
+        h30('div', { className: 'rt-row' },
+          h30('strong', null, item.name || item.id),
+          h30('span', { className: 'rt-chip' }, item.category || 'custom'),
+          isAi ? h30(RT.Badge, { tone: 'default' }, props.t('wordlists.ai.source')) : null,
+          h30('span', { className: 'rt-spacer' }),
+          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, item.lines ? item.lines + ' ' + props.t('wordlists.lines') : '', item.size ? ' · ' + RT.fmt.bytes(item.size) : ''),
+        ),
+        h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 10.5, marginTop: 2, wordBreak: 'break-all' } }, item.containerPath || item.hostPath || ''),
+        isAi ? h30('div', { className: 'rt-row', style: { marginTop: 2, gap: 6 } },
+          info.model ? h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 10.5, wordBreak: 'break-all' } }, info.model) : null,
+          info.generatedAt ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, RT.fmt.time(info.generatedAt)) : null,
+          info.hits !== null || info.misses !== null
+            ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } },
+              props.t('wordlists.ai.hits') + ': ' + String(info.hits === null ? 0 : info.hits) + ' · ' + props.t('wordlists.ai.misses') + ': ' + String(info.misses === null ? 0 : info.misses))
+            : null,
+        ) : null,
+        h30('div', { className: 'rt-row', style: { marginTop: 4 } },
+          h30(RT.Btn, { size: 'sm', onClick: function () { openPreview(item) } }, props.t('wordlists.preview')),
+          h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { copyPath(item) } }, h30(RT.Icon, { name: 'copy' }), props.t('wordlists.copy')),
+          isAi ? h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openFeedback(item) } }, props.t('wordlists.ai.recordResult')) : null,
+        ),
+      )
+    }),
+    preview ? h30(RT.Modal, {
+      title: (preview.name || preview.id) + ' — ' + props.t('wordlists.preview'),
+      onClose: function () { setPreview(null) },
+      width: 620,
+      footer: h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setPreview(null) } }, props.t('common.close')),
+    },
+      h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, (preview.lines || []).length + ' ' + props.t('wordlists.linesShown')),
+      h30('pre', { className: 'rt-code', style: { maxHeight: 420 } }, (preview.lines || []).join('\n')),
+    ) : null,
+    feedbackList ? h30(RT.Modal, {
+      title: (feedbackList.name || feedbackList.id) + ' — ' + props.t('wordlists.ai.recordResult'),
+      onClose: function () { setFeedbackList(null) },
+      footer: [
+        h30(RT.Btn, { key: 'cancel', size: 'sm', variant: 'ghost', onClick: function () { setFeedbackList(null) } }, props.t('common.cancel')),
+        h30(RT.Btn, { key: 'save', size: 'sm', variant: 'primary', disabled: feedbackBusy, onClick: saveFeedback }, props.t('common.save')),
+      ],
+    },
+      h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, (feedbackList.name || feedbackList.id) + ' · ' + (feedbackList.category || 'custom')),
+      h30(RT.Field, { label: props.t('wordlists.ai.hits') },
+        h30(RT.Textarea, {
+          value: feedbackHits,
+          rows: 4,
+          placeholder: props.t('wordlists.ai.hits'),
+          onChange: function (event) { setFeedbackHits(event.target.value) },
+          style: { minHeight: 72 },
+        }),
+      ),
+      h30(RT.Field, { label: props.t('wordlists.ai.misses') },
+        h30(RT.Textarea, {
+          value: feedbackMisses,
+          rows: 3,
+          placeholder: props.t('wordlists.ai.misses'),
+          onChange: function (event) { setFeedbackMisses(event.target.value) },
+          style: { minHeight: 60 },
+        }),
+      ),
+    ) : null,
+  )
+}
+
+/* ---------------------------------- OSINT --------------------------------- */
+
+RT.components.Osint = function (props) {
+  var s = props.snapshot || {}
+  var services = (s.osint && s.osint.services) || []
+  var keyHook = RT.React.useState({})
+  var keyDraft = keyHook[0]
+  var setKeyDraft = keyHook[1]
+  var queryHook = RT.React.useState({})
+  var queryDraft = queryHook[0]
+  var setQueryDraft = queryHook[1]
+  var resultHook = RT.React.useState(null)
+  var result = resultHook[0]
+  var setResult = resultHook[1]
+  var busyHook = RT.React.useState('')
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var noteHook = RT.React.useState(null)
+  var note = noteHook[0]
+  var setNote = noteHook[1]
+
+  function saveKey(service) {
+    var value = keyDraft[service.id]
+    if (!value) return
+    setBusy('key:' + service.id)
+    props.act('osintSetKey', { service: service.id, key: value }).then(function () {
+      setBusy('')
+      setNote({ kind: 'ok', text: props.t('toast.saved') })
+      setKeyDraft(Object.assign({}, keyDraft, { [service.id]: '' }))
+    }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
+  }
+
+  function clearKey(service) {
+    setBusy('clear:' + service.id)
+    props.act('osintClearKey', { service: service.id }).then(function () {
+      setBusy(''); setNote({ kind: 'ok', text: props.t('common.save') })
+    }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
+  }
+
+  function lookup(service) {
+    var query = (queryDraft[service.id] || '').trim()
+    if (!query) return
+    setBusy('lookup:' + service.id)
+    props.act('osintLookup', { service: service.id, query: query }).then(function (response) {
+      setBusy('')
+      var value = response ? response.result : null
+      if (value && value.ok === false) {
+        setNote({ kind: 'error', text: value.error || props.t('osint.lookupFailed') })
+        setResult(null)
+      } else {
+        setNote({ kind: 'ok', text: props.t('osint.facts', { n: value && value.factIds ? value.factIds.length : 0 }) })
+        setResult({ service: service.name, data: value ? value.data : null })
+      }
+    }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
+  }
+
+  return h30(RT.Drawer, { title: props.t('osint.title'), icon: 'globe', onClose: props.onClose },
+    h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, props.t('osint.keyHelp')),
+    note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe') }, note.text) : null,
+    services.length === 0 ? h30(RT.Empty, { title: props.t('osint.empty'), icon: 'globe' }) : services.map(function (service) {
+      return h30('div', { key: service.id, className: 'rt-item' },
+        h30('div', { className: 'rt-row' },
+          h30('strong', null, service.name || service.id),
+          h30('span', { className: 'rt-chip' }, service.category || 'osint'),
+          h30('span', { className: 'rt-spacer' }),
+          h30(RT.Badge, { tone: service.configured ? 'default' : 'neutral' }, service.configured ? props.t('osint.configured') : props.t('osint.notConfigured')),
+          service.paid ? h30(RT.Badge, { tone: 'safe' }, props.t('osint.paid')) : null,
+        ),
+        service.quota !== undefined && service.quota !== null ? h30('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('osint.quota') + ': ' + String(service.quota), service.usage !== undefined ? ' · ' + String(service.usage) : '') : null,
+        service.lastError ? h30('div', { className: 'rt-err', style: { fontSize: 10.5 } }, String(service.lastError).slice(0, 200)) : null,
+        h30('div', { className: 'rt-row', style: { marginTop: 5 } },
+          h30(RT.Input, {
+            type: 'password', placeholder: props.t('osint.keyPlaceholder'),
+            value: keyDraft[service.id] || '',
+            onChange: function (event) { setKeyDraft(Object.assign({}, keyDraft, { [service.id]: event.target.value })) },
+            style: { flex: '1 1 100%' },
+          }),
+          h30(RT.Btn, { size: 'sm', disabled: busy === 'key:' + service.id, onClick: function () { saveKey(service) } }, props.t('osint.saveKey')),
+          h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy === 'clear:' + service.id, onClick: function () { clearKey(service) } }, props.t('osint.clearKey')),
+        ),
+        h30('div', { className: 'rt-row', style: { marginTop: 4 } },
+          h30(RT.Input, {
+            placeholder: props.t('osint.query'),
+            value: queryDraft[service.id] || '',
+            onChange: function (event) { setQueryDraft(Object.assign({}, queryDraft, { [service.id]: event.target.value })) },
+            onKeyDown: function (event) { if (event.key === 'Enter') lookup(service) },
+            style: { flex: '1 1 100%' },
+          }),
+          h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy === 'lookup:' + service.id, onClick: function () { lookup(service) }, style: { marginLeft: 'auto' } }, props.t('osint.lookup')),
+        ),
+      )
+    }),
+    result ? h30(RT.Modal, {
+      title: result.service + ' — ' + props.t('osint.result'),
+      onClose: function () { setResult(null) },
+      width: 620,
+      footer: h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setResult(null) } }, props.t('common.close')),
+    }, h30('pre', { className: 'rt-code', style: { maxHeight: 460 } }, JSON.stringify(result.data, null, 2))) : null,
+  )
+}
+
+/* --------------------------------- reports -------------------------------- */
+
+function completionCount(value) {
+  var number = Number(value)
+  return Number.isFinite(number) && number > 0 ? number : 0
+}
+
+function completionOpenPhases(completion) {
+  if (!completion || !Array.isArray(completion.openPhases)) return []
+  return completion.openPhases.filter(function (id) { return typeof id === 'string' && id })
+}
+
+RT.components.CompletionCard = function (props) {
+  var snapshot = props.snapshot || {}
+  var completion = snapshot.completion || {}
+  var complete = completion.complete === true
+  var canComplete = completion.canComplete === true
+  var openPhases = completionOpenPhases(completion)
+  var findings = completionCount(completion.findings)
+  var verified = completionCount(completion.verifiedFindings)
+  var evidenceCount = completionCount(completion.evidenceCount)
+  var evidenceBytes = completionCount(completion.evidenceBytes)
+  var busyHook = RT.React.useState(false)
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var noteHook = RT.React.useState(null)
+  var note = noteHook[0]
+  var setNote = noteHook[1]
+
+  function finish() {
+    if (busy || complete || !canComplete) return
+    setBusy(true)
+    setNote(null)
+    Promise.resolve(props.act('completeEngagement', { formats: ['md', 'pdf', 'json'] })).then(function (response) {
+      var value = response && response.result ? response.result : null
+      setBusy(false)
+      setNote({ kind: 'ok', text: value && value.message ? String(value.message) : props.t('completion.success') })
+      if (typeof props.onReload === 'function') props.onReload()
+    }).catch(function (error) {
+      setBusy(false)
+      setNote({ kind: 'error', text: String(error && error.message ? error.message : error) })
+    })
+  }
+
+  return h30('div', {
+    className: 'rt-item rt-col',
+    'data-rt-completion': complete ? 'final' : 'draft',
+    'aria-busy': busy ? 'true' : 'false',
+  },
+    h30('div', { className: 'rt-row' },
+      h30('strong', null, props.t('completion.title')),
+      h30(RT.Badge, { tone: complete ? 'default' : 'neutral' }, props.t(complete ? 'completion.final' : 'completion.draft')),
+    ),
+    h30('div', { className: 'rt-row', style: { gap: 6 } },
+      h30('span', { className: 'rt-chip' }, props.t('completion.findings') + ': ' + findings),
+      h30('span', { className: 'rt-chip' }, props.t('completion.verifiedFindings') + ': ' + verified),
+      h30('span', { className: 'rt-chip' }, props.t('completion.evidence') + ': ' + evidenceCount),
+      evidenceBytes ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, RT.fmt.bytes(evidenceBytes)) : null,
+    ),
+    h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } },
+      openPhases.length
+        ? props.t('completion.openPhases') + ': ' + openPhases.map(function (id) { return props.t('phase.' + id) }).join(', ')
+        : props.t('completion.allClosed'),
+    ),
+    openPhases.length ? h30('div', { className: 'rt-dim', style: { fontSize: 11, lineHeight: 1.4 } }, props.t('completion.closeHint')) : null,
+    h30('div', { className: 'rt-row' },
+      h30(RT.Btn, {
+        size: 'sm',
+        variant: 'primary',
+        disabled: busy || complete || !canComplete,
+        onClick: finish,
+        title: props.t('completion.finish'),
+      }, busy ? props.t('completion.finishing') : props.t('completion.finish')),
+      complete ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('completion.alreadyComplete')) : null,
+      !complete && !canComplete ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('completion.finishBlocked')) : null,
+    ),
+    h30('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('completion.finishHint')),
+    note ? h30('div', {
+      className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'),
+      role: note.kind === 'error' ? 'alert' : 'status',
+    }, note.text) : null,
+  )
+}
+
+RT.components.ReportPanel = function (props) {
+  var s = props.snapshot || {}
+  var report = s.report || {}
+  var reportFinal = report.final === true
+  var reportDraft = report.draft === true
+  var reportTone = reportFinal ? 'default' : 'neutral'
+  var formatHook = RT.React.useState('md')
+  var format = formatHook[0]
+  var setFormat = formatHook[1]
+  var listHook = RT.React.useState([])
+  var list = listHook[0]
+  var setList = listHook[1]
+  var busyHook = RT.React.useState(false)
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var noteHook = RT.React.useState(null)
+  var note = noteHook[0]
+  var setNote = noteHook[1]
+
+  function loadList() {
+    RT.api('/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId))
+      .then(function (result) { setList(result.reports || []) })
+      .catch(function () { setList([]) })
+  }
+  RT.React.useEffect(function () { loadList() }, [report.lastId])
+
+  function generate() {
+    setBusy(true)
+    setNote(null)
+    props.act('generateReport', { format: format, lang: props.lang }).then(function (response) {
+      setBusy(false)
+      var value = response ? response.result : null
+      setNote({ kind: 'ok', text: value && value.file ? props.t('toast.reportReady') + ': ' + value.file : props.t('toast.reportReady') })
+      loadList()
+    }).catch(function (error) { setBusy(false); setNote({ kind: 'error', text: String(error.message || error) }) })
+  }
+
+  var formats = ['md', 'html', 'pdf', 'json', 'slides']
+  return h30('div', { className: 'rt-pane' },
+    h30('div', { className: 'rt-section' },
+      h30(RT.components.CompletionCard, {
+        snapshot: s,
+        lang: props.lang,
+        t: props.t,
+        act: props.act,
+        onReload: props.onReload,
+      }),
+    ),
+    h30('div', { className: 'rt-section' },
+      h30('div', { className: 'rt-section-title' },
+        props.t('report.title'),
+        reportFinal || reportDraft
+          ? h30(RT.Badge, { tone: reportTone, title: props.t('completion.status') }, props.t(reportFinal ? 'completion.final' : 'completion.draft'))
+          : null,
+      ),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('report.note')),
+      h30('div', { className: 'rt-row', style: { marginTop: 8, flexWrap: 'wrap' } },
+        h30(RT.Toggle, {
+          label: props.t('report.format'),
+          value: format,
+          options: formats.map(function (item) { return { value: item, label: item.toUpperCase() } }),
+          onChange: setFormat,
+        }),
+        h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy, onClick: generate }, busy ? props.t('report.generating') : props.t('report.generate')),
+      ),
+      note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'), style: { marginTop: 8 } }, note.text) : null,
+      report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
+      reportFinal && Array.isArray(report.formats) && report.formats.length
+        ? h30('div', { className: 'rt-dim', style: { fontSize: 11, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
+        : null,
+    ),
+    h30('div', { className: 'rt-section' },
+      h30('div', { className: 'rt-section-title' }, props.t('report.history')),
+      list.length === 0 ? h30(RT.Empty, { title: props.t('report.empty'), icon: 'file' }) : h30('div', { className: 'rt-list' }, list.map(function (item) {
+        var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
+        var current = report.lastId === item.id
+        var badgeKey = current ? (reportFinal ? 'completion.final' : (reportDraft ? 'completion.draft' : null)) : null
+        return h30('div', { key: item.id, className: 'rt-item' },
+          h30('div', { className: 'rt-row' },
+            h30('strong', { className: 'rt-mono' }, item.format ? item.format.toUpperCase() : 'FILE'),
+            badgeKey ? h30(RT.Badge, { tone: reportFinal ? 'default' : 'neutral' }, props.t(badgeKey)) : null,
+            h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, (item.file || '').split('/').pop()),
+            h30('span', { className: 'rt-spacer' }),
+            h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, RT.fmt.bytes(item.bytes || 0)),
+            h30('a', { className: 'rt-btn sm', href: href, download: true }, h30(RT.Icon, { name: 'download' }), props.t('report.download')),
+          ),
+          h30('div', { className: 'rt-mono rt-dim', style: { fontSize: 10, marginTop: 2, wordBreak: 'break-all' } }, item.file || item.id),
+          h30('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } }, RT.fmt.time(item.generatedAt)),
+        )
+      })),
+    ),
+  )
+}
+
+/* ---------------------------------- audit --------------------------------- */
+
+function wordlistAuditText(value) {
+  if (value === null || value === undefined) return ''
+  if (typeof value === 'string') return value
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value)
+  try { return JSON.stringify(value) } catch (e) { return String(value) }
+}
+
+RT.components.Audit = function (props) {
+  var s = props.snapshot || {}
+  var records = Array.isArray(s.audit) ? s.audit.slice().reverse() : []
+  if (records.length === 0) return h30(RT.Empty, { title: t30(props.lang, 'audit.empty'), icon: 'book' })
+  if (records.length > 500) records = records.slice(0, 500)
+  return h30('div', null,
+    h30('div', { className: 'rt-section', style: { display: 'flex', alignItems: 'center', gap: 8, paddingBottom: 4 } },
+      h30('span', { className: 'rt-section-title', style: { margin: 0 } }, t30(props.lang, 'audit.title')),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, t30(props.lang, 'audit.rows', { n: records.length })),
+    ),
+    h30('div', { className: 'rt-list', style: { padding: '0 10px 10px' } }, records.map(function (record, index) {
+      var item = record && typeof record === 'object' ? record : { detail: record }
+      return h30('div', { key: index, className: 'rt-item' },
+        h30('div', { className: 'rt-row' },
+          h30('span', { className: 'rt-chip' }, String(item.type || 'event')),
+          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, String(item.actor || 'system')),
+          h30('span', { className: 'rt-spacer' }),
+          h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 10.5 } }, RT.fmt.clock(item.ts)),
+        ),
+        h30('div', { style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-word' } }, wordlistAuditText(item.detail)),
+      )
+    })),
+  )
+}
+
+/* ------------------------------- scope / start ---------------------------- */
+
+RT.components.ScopeDrawer = function (props) {
+  var s = props.snapshot || {}
+  var engagement = s.engagement || {}
+  var started = Boolean(engagement.startedAt)
+  var scope = engagement.scope || {}
+  var roe = engagement.roe || {}
+  var nameHook = RT.React.useState(engagement.name || '')
+  var name = nameHook[0]
+  var setName = nameHook[1]
+  var clientHook = RT.React.useState(engagement.client || '')
+  var client = clientHook[0]
+  var setClient = clientHook[1]
+  var targetsHook = RT.React.useState((scope.targets || []).join('\n'))
+  var targets = targetsHook[0]
+  var setTargets = targetsHook[1]
+  var cidrsHook = RT.React.useState((scope.cidrs || []).join('\n'))
+  var cidrs = cidrsHook[0]
+  var setCidrs = cidrsHook[1]
+  var domainsHook = RT.React.useState((scope.domains || []).join('\n'))
+  var domains = domainsHook[0]
+  var setDomains = domainsHook[1]
+  var exclusionsHook = RT.React.useState((scope.exclusions || []).join('\n'))
+  var exclusions = exclusionsHook[0]
+  var setExclusions = exclusionsHook[1]
+  var contactHook = RT.React.useState(roe.contact || '')
+  var contact = contactHook[0]
+  var setContact = contactHook[1]
+  var notesHook = RT.React.useState(roe.notes || '')
+  var notes = notesHook[0]
+  var setNotes = notesHook[1]
+  var confirmHook = RT.React.useState(false)
+  var confirmed = confirmHook[0]
+  var setConfirmed = confirmHook[1]
+  var errorHook = RT.React.useState('')
+  var error = errorHook[0]
+  var setError = errorHook[1]
+  var busy = Boolean(props.busy)
+
+  function scopePayload() {
+    return {
+      name: name.trim() || 'Engagement',
+      client: client.trim(),
+      scope: {
+        targets: RT.splitLines(targets),
+        cidrs: RT.splitLines(cidrs),
+        domains: RT.splitLines(domains),
+        exclusions: RT.splitLines(exclusions),
+      },
+    }
+  }
+
+  function saveScope() {
+    setError('')
+    var payload = scopePayload()
+    var request = started ? props.act('updateScope', payload) : props.act('startEngagement', payload)
+    request.then(function () { props.onSaved && props.onSaved() }).catch(function (err) { setError(String(err.message || err)) })
+  }
+
+  function accept() {
+    if (!confirmed) {
+      setError(props.t('roe.required'))
+      return
+    }
+    setError('')
+    props.act('acceptRoe', {
+      confirmed: true,
+      client: client.trim(),
+      contact: contact.trim(),
+      notes: notes.trim(),
+    }).then(function () { props.onSaved && props.onSaved() }).catch(function (err) { setError(String(err.message || err)) })
+  }
+
+  return h30(RT.Drawer, { title: props.t('scope.title'), icon: 'shield', onClose: props.onClose },
+    error ? h30('div', { className: 'rt-banner error' }, error) : null,
+    h30(RT.Field, { label: props.t('start.name') }, h30(RT.Input, { value: name, onChange: function (event) { setName(event.target.value) } })),
+    h30(RT.Field, { label: props.t('start.client') }, h30(RT.Input, { value: client, onChange: function (event) { setClient(event.target.value) } })),
+    h30('div', { className: 'rt-grid2' },
+      h30(RT.Field, { label: props.t('scope.targets') }, h30(RT.Textarea, { value: targets, placeholder: props.t('scope.placeholder'), onChange: function (event) { setTargets(event.target.value) } })),
+      h30(RT.Field, { label: props.t('scope.exclusions') }, h30(RT.Textarea, { value: exclusions, placeholder: props.t('scope.placeholder'), onChange: function (event) { setExclusions(event.target.value) } })),
+      h30(RT.Field, { label: props.t('scope.cidrs') }, h30(RT.Textarea, { value: cidrs, placeholder: '10.0.0.0/24', onChange: function (event) { setCidrs(event.target.value) }, style: { minHeight: 48 } })),
+      h30(RT.Field, { label: props.t('scope.domains') }, h30(RT.Textarea, { value: domains, placeholder: 'example.com', onChange: function (event) { setDomains(event.target.value) }, style: { minHeight: 48 } })),
+    ),
+    h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy, onClick: saveScope }, started ? props.t('scope.save') : props.t('start.button')),
+    h30('div', { className: 'rt-divider' }),
+    h30('div', { className: 'rt-section-title' }, props.t('roe.title')),
+    roe.accepted
+      ? h30('div', { className: 'rt-banner safe' },
+        props.t('status.roeOk'),
+        roe.acceptedAt ? ' · ' + RT.fmt.time(roe.acceptedAt) : '',
+        roe.client ? ' · ' + roe.client : '',
+      )
+      : h30('div', { className: 'rt-col' },
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('roe.intro')),
+        h30(RT.Field, { label: props.t('roe.contact') }, h30(RT.Input, { value: contact, onChange: function (event) { setContact(event.target.value) } })),
+        h30(RT.Field, { label: props.t('roe.notes') }, h30(RT.Textarea, { value: notes, onChange: function (event) { setNotes(event.target.value) } })),
+        h30('label', { className: 'rt-row', style: { alignItems: 'flex-start', gap: 7, fontSize: 11.5 } },
+          h30('input', { type: 'checkbox', checked: confirmed, onChange: function (event) { setConfirmed(event.target.checked) }, style: { marginTop: 2 } }),
+          h30('span', null, props.t('roe.confirm')),
+        ),
+        h30('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('roe.disclaimer')),
+        h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy || !confirmed, onClick: accept }, props.t('roe.accept')),
+      ),
+  )
+}
+
+RT.components.ModeModal = function (props) {
+  var next = props.next
+  return h30(RT.Modal, {
+    title: props.t(next === 'default' ? 'mode.confirmTitle' : 'mode.title'),
+    onClose: props.onClose,
+    footer: [
+      h30(RT.Btn, { key: 'cancel', size: 'sm', variant: 'ghost', onClick: props.onClose }, props.t('mode.cancel')),
+      h30(RT.Btn, {
+        key: 'ok', size: 'sm', variant: next === 'default' ? 'danger' : 'primary', disabled: props.busy,
+        onClick: function () { props.onConfirm(next) },
+      }, props.t(next === 'default' ? 'mode.switchToDefault' : 'mode.switchToSafe')),
+    ],
+  },
+    h30('div', { className: 'rt-dim' }, props.t(next === 'default' ? 'mode.confirmBody' : 'mode.safeDesc')),
+  )
+}
+
+RT.components.StartPanel = function (props) {
+  // The first-run panel reuses the scope drawer content inline in the graph tab.
+  return h30('div', { className: 'rt-section' },
+    h30('div', { className: 'rt-section-title' }, props.t('start.title')),
+    h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginBottom: 6 } }, props.t('start.hint')),
+    h30(RT.Btn, { size: 'sm', variant: 'primary', onClick: props.onStart }, props.t('status.start')),
+  )
+}
+
+/* ===== 40-browser.js ===== */
+/* Red Team sidebar — browser session drawer (Chromium sessions from lib/host/browser.js). */
+
+var h40 = RT.h
+
+/* Session cards are bounded so a long-lived engagement cannot flood the drawer. */
+var BROWSER_UI_MAX_SESSIONS = 12
+var BROWSER_UI_ACTION_MAX = 160
+
+/** Render one action-log value as bounded plain text. */
+function browserActionText(value) {
+  if (value === undefined || value === null) return ''
+  if (typeof value === 'string') return value.slice(0, BROWSER_UI_ACTION_MAX)
+  try {
+    return JSON.stringify(value).slice(0, BROWSER_UI_ACTION_MAX)
+  } catch (error) {
+    return String(value).slice(0, BROWSER_UI_ACTION_MAX)
+  }
+}
+
+/** Screenshot route served by the Host; only files under the session artifact dir. */
+function browserShotPath(sessionId, browserId) {
+  return '/dsh-redteam/browser/screenshot?sessionId=' +
+    encodeURIComponent(sessionId === undefined || sessionId === null ? '' : String(sessionId)) +
+    '&id=' + encodeURIComponent(browserId === undefined || browserId === null ? '' : String(browserId)) +
+    '&n=latest'
+}
+
+/** Newest session first; the status payload is not guaranteed to be ordered. */
+function browserSortedSessions(data) {
+  var sessions = (data && data.sessions) || []
+  return sessions.slice().filter(Boolean).sort(function (a, b) {
+    return String((b && b.createdAt) || '').localeCompare(String((a && a.createdAt) || ''))
+  })
+}
+
+RT.components.BrowserDrawer = function BrowserDrawer(props) {
+  var p = props || {}
+  var t = typeof p.t === 'function'
+    ? p.t
+    : function (key, vars) { return RT.t(p.lang || RT.lang, key, vars) }
+  var React = RT.React
+  var snapshotBrowser = (p.snapshot && p.snapshot.browser) || null
+
+  var statusHook = React.useState(null)
+  var localStatus = statusHook[0]
+  var setLocalStatus = statusHook[1]
+  var busyHook = React.useState(false)
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var errorHook = React.useState('')
+  var error = errorHook[0]
+  var setError = errorHook[1]
+  var closingHook = React.useState('')
+  var closing = closingHook[0]
+  var setClosing = closingHook[1]
+  var shotHook = React.useState({})
+  var shotErrors = shotHook[0]
+  var setShotErrors = shotHook[1]
+  var mounted = React.useRef(true)
+  var tried = React.useRef(false)
+
+  function requestStatus() {
+    if (typeof p.act !== 'function') {
+      setError(t('browser.unavailable'))
+      return Promise.resolve()
+    }
+    setBusy(true)
+    return p.act('browserStatus').then(function (response) {
+      if (!mounted.current) return
+      var value = response && response.result ? response.result : null
+      setBusy(false)
+      if (value && typeof value === 'object') {
+        setLocalStatus(value)
+        setError('')
+      } else {
+        setError(t('browser.unavailable'))
+      }
+    }, function (failure) {
+      if (!mounted.current) return
+      setBusy(false)
+      setError(t('browser.unavailable') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function closeSession(session) {
+    if (!session || !session.id || typeof p.act !== 'function' || closing === session.id) return
+    setClosing(session.id)
+    setError('')
+    p.act('browserClose', { id: session.id }).then(function (response) {
+      if (!mounted.current) return
+      setClosing('')
+      var value = response && response.result ? response.result : null
+      if (value && value.ok === false) {
+        setError(String(value.error || value.detail || t('browser.unavailable')))
+        return
+      }
+      if (typeof p.onReload === 'function') p.onReload()
+      else requestStatus()
+    }, function (failure) {
+      if (!mounted.current) return
+      setClosing('')
+      setError(t('browser.unavailable') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function markShotError(id) {
+    setShotErrors(function (previous) {
+      if (previous && previous[id]) return previous
+      var next = Object.assign({}, previous || {})
+      next[id] = true
+      return next
+    })
+  }
+
+  React.useEffect(function () {
+    mounted.current = true
+    return function () { mounted.current = false }
+  }, [])
+
+  React.useEffect(function () {
+    if (snapshotBrowser || localStatus || tried.current) return undefined
+    tried.current = true
+    requestStatus()
+    return undefined
+  }, [snapshotBrowser, localStatus])
+
+  var data = localStatus || snapshotBrowser || {}
+  var allSessions = browserSortedSessions(data)
+  var sessions = allSessions.slice(0, BROWSER_UI_MAX_SESSIONS)
+  var available = Boolean(data.available)
+  var executable = data.executable ? String(data.executable) : ''
+  var version = data.version ? String(data.version) : ''
+  var activeCount = data.active === undefined || data.active === null
+    ? allSessions.length
+    : (Number(data.active) || 0)
+  var maxSessions = Number(data.maxSessions) || 0
+
+  var statusRow = h40('div', { className: 'rt-row' },
+    h40(RT.Icon, { name: 'globe', size: 15 }),
+    h40('strong', null, t('browser.session')),
+    h40(RT.Badge, { tone: available ? 'default' : 'danger' },
+      available ? t('browser.available') : t('browser.unavailable')),
+    h40('span', { className: 'rt-spacer' }),
+    h40(RT.Btn, {
+      size: 'sm',
+      variant: 'ghost',
+      onClick: requestStatus,
+      disabled: busy,
+      title: t('browser.refresh'),
+      ariaLabel: t('browser.refresh'),
+    },
+      h40(RT.Icon, { name: 'refresh' }),
+      h40('span', null, t('browser.refresh')),
+    ),
+  )
+
+  var runtimeLine = h40('div', { className: 'rt-row' },
+    h40('span', { className: 'rt-mono rt-dim', style: { fontSize: 10.5, wordBreak: 'break-all', minWidth: 0 } },
+      [executable, version].filter(Boolean).join(' · ')),
+    h40('span', { className: 'rt-spacer' }),
+    h40('span', { className: 'rt-dim', style: { fontSize: 10.5 } },
+      t('browser.session') + ' ' + activeCount + ' / ' + maxSessions),
+  )
+
+  var scopeNote = h40('div', { className: 'rt-row rt-dim', style: { fontSize: 11, alignItems: 'flex-start' } },
+    h40(RT.Icon, { name: 'shield', size: 13 }),
+    h40('span', { style: { flex: '1 1 160px', minWidth: 0 } }, t('browser.scopeNote')),
+  )
+
+  function renderShot(session) {
+    var label = h40('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 6 } }, t('browser.latestShot'))
+    if (!session.latestScreenshot || (shotErrors && shotErrors[session.id])) {
+      return h40('div', null, label,
+        h40('div', { className: 'rt-dim', style: { fontSize: 11 } }, t('browser.noShot')),
+      )
+    }
+    return h40('div', null, label,
+      h40('img', {
+        src: browserShotPath(p.sessionId, session.id),
+        alt: t('browser.latestShot'),
+        loading: 'lazy',
+        onError: function () { markShotError(session.id) },
+        style: {
+          display: 'block',
+          width: '100%',
+          maxWidth: '100%',
+          maxHeight: 220,
+          objectFit: 'contain',
+          borderRadius: 6,
+          marginTop: 3,
+          background: 'var(--dsw-alias-bg-layer-2, #252932)',
+        },
+      }),
+    )
+  }
+
+  function renderSession(session) {
+    var title = session.title || session.url || session.id || ''
+    var isLive = session.active === undefined ? true : Boolean(session.active)
+    var lastAction = browserActionText(session.lastAction)
+    var counts = h40('div', {
+      className: 'rt-row',
+      role: 'status',
+      'aria-live': 'polite',
+      style: { marginTop: 4 },
+    },
+      h40('span', { className: 'rt-chip' }, t('browser.screenshots') + ' ' + (Number(session.screenshotCount) || 0)),
+      h40('span', { className: 'rt-chip' }, t('browser.network') + ' ' + (Number(session.networkCount) || 0)),
+      h40('span', { className: 'rt-chip' }, t('browser.console') + ' ' + (Number(session.consoleCount) || 0)),
+    )
+    return h40('div', { key: session.id || title, className: 'rt-item rt-col', style: { gap: 2 } },
+      h40('div', { className: 'rt-row' },
+        h40(RT.Icon, { name: 'globe', size: 13 }),
+        h40('strong', { style: { wordBreak: 'break-all', minWidth: 0 } }, title),
+        h40('span', { className: 'rt-spacer' }),
+        h40(RT.Badge, { tone: isLive ? 'default' : 'neutral' }, isLive ? t('browser.active') : t('browser.session')),
+      ),
+      session.url
+        ? h40('div', { className: 'rt-row', style: { marginTop: 2, alignItems: 'flex-start' } },
+          h40('span', { className: 'rt-dim', style: { fontSize: 10.5, flex: 'none' } }, t('browser.url')),
+          h40('span', { className: 'rt-mono rt-dim', style: { wordBreak: 'break-all', minWidth: 0 } }, String(session.url)),
+        )
+        : null,
+      h40('div', { className: 'rt-row', style: { fontSize: 10.5, marginTop: 3 } },
+        h40('span', { className: 'rt-dim' }, t('browser.session') + ' ' + RT.fmt.time(session.createdAt)),
+        h40('span', { className: 'rt-dim' }, '·'),
+        h40('span', { className: 'rt-dim' }, t('browser.lastAction') + ' ' + RT.fmt.time(session.lastActionAt)),
+      ),
+      counts,
+      lastAction
+        ? h40('div', { className: 'rt-row', style: { fontSize: 11, marginTop: 4, alignItems: 'flex-start' } },
+          h40('span', { className: 'rt-dim', style: { flex: 'none' } }, t('browser.lastAction')),
+          h40('span', { className: 'rt-mono', style: { wordBreak: 'break-all', minWidth: 0, flex: '1 1 120px' } }, lastAction),
+        )
+        : null,
+      renderShot(session),
+      h40('div', { className: 'rt-row', style: { marginTop: 6 } },
+        h40(RT.Btn, {
+          size: 'sm',
+          variant: 'danger',
+          onClick: function () { closeSession(session) },
+          disabled: closing === session.id,
+          title: t('browser.close'),
+          ariaLabel: t('browser.close'),
+        }, t('browser.close')),
+      ),
+    )
+  }
+
+  return h40(RT.Drawer, {
+    title: t('browser.title'),
+    icon: 'globe',
+    onClose: p.onClose,
+  },
+    error ? h40('div', { className: 'rt-banner error', role: 'alert' }, error) : null,
+    h40('div', { className: 'rt-col', style: { gap: 5 } },
+      statusRow,
+      h40('div', { className: 'rt-dim', style: { fontSize: 11 } }, t('browser.subtitle')),
+      runtimeLine,
+      scopeNote,
+    ),
+    sessions.length === 0
+      ? h40(RT.Empty, {
+        icon: 'globe',
+        title: t('browser.noSessions'),
+        hint: t('browser.startedByAgent'),
+      })
+      : h40('div', { className: 'rt-col', style: { gap: 8 } }, sessions.map(renderSession)),
+  )
+}
+
+/* ===== 50-api.js ===== */
+/* Red Team sidebar — API inventory drawer (spec/GraphQL discovery and fuzz results). */
+
+var h50 = RT.h
+
+/* Discovery caps the inventory at 300 hosts-side; the drawer stays usable at 200. */
+var API_UI_MAX_ENDPOINTS = 200
+var API_UI_MAX_ANOMALIES = 10
+var API_UI_TEXT_MAX = 120
+
+/** Render one host value as bounded plain text. */
+function apiUiText(value, max) {
+  var limit = max || API_UI_TEXT_MAX
+  if (value === undefined || value === null) return ''
+  if (typeof value === 'string') return value.slice(0, limit)
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value)
+  try {
+    return JSON.stringify(value).slice(0, limit)
+  } catch (error) {
+    return String(value).slice(0, limit)
+  }
+}
+
+/** A count from a number or an array shape. */
+function apiUiCount(value) {
+  if (Array.isArray(value)) return value.length
+  var count = Number(value)
+  return isFinite(count) && count > 0 ? count : 0
+}
+
+function apiUiMethod(endpoint) {
+  return String((endpoint && endpoint.method) || 'GET').toUpperCase()
+}
+
+function apiUiPath(endpoint) {
+  if (!endpoint) return ''
+  return String(endpoint.path || endpoint.url || '')
+}
+
+function apiUiSourceKey(source) {
+  var value = String(source || '').toLowerCase()
+  if (value === 'openapi' || value === 'spec') return 'api.badgeSpec'
+  if (value === 'observed') return 'api.badgeObserved'
+  if (value === 'word' || value === 'wordlist' || value === 'probe') return 'api.badgeWord'
+  if (value === 'script' || value === 'js') return 'api.badgeScript'
+  return ''
+}
+
+function apiUiAuthText(auth) {
+  if (auth === undefined || auth === null || auth === '') return ''
+  if (typeof auth === 'boolean') return auth ? 'true' : ''
+  if (Array.isArray(auth)) return auth.map(String).join(', ').slice(0, API_UI_TEXT_MAX)
+  if (typeof auth === 'object') return apiUiText(auth)
+  return String(auth).slice(0, API_UI_TEXT_MAX)
+}
+
+function apiUiParamsText(params) {
+  if (params === undefined || params === null || params === '') return ''
+  if (Array.isArray(params)) return String(params.length)
+  if (typeof params === 'number') return String(params)
+  if (typeof params === 'object') return String(Object.keys(params).length)
+  return String(params).slice(0, 40)
+}
+
+function apiUiStatusTone(status) {
+  var code = Number(status)
+  if (!isFinite(code) || code <= 0) return 'neutral'
+  if (code >= 500) return 'danger'
+  if (code === 401 || code === 403 || code === 429) return 'safe'
+  if (code >= 200 && code < 400) return 'default'
+  return 'neutral'
+}
+
+/** Accept either the inventory itself or a { result } / { api } wrapper. */
+function apiUiResult(response) {
+  if (!response || typeof response !== 'object') return null
+  var value = response.result
+  if (value === undefined) return null
+  if (value && typeof value === 'object' && value.api && typeof value.api === 'object' && value.endpoints === undefined) {
+    return value.api
+  }
+  return value
+}
+
+RT.components.ApiDrawer = function ApiDrawer(props) {
+  var p = props || {}
+  var t = typeof p.t === 'function'
+    ? p.t
+    : function (key, vars) { return RT.t(p.lang || RT.lang, key, vars) }
+  var React = RT.React
+  var snapshotApi = (p.snapshot && p.snapshot.api) || null
+
+  var localHook = React.useState(null)
+  var localApi = localHook[0]
+  var setLocalApi = localHook[1]
+  var busyHook = React.useState(false)
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var errorHook = React.useState('')
+  var error = errorHook[0]
+  var setError = errorHook[1]
+  var baseHook = React.useState(snapshotApi && snapshotApi.baseUrl ? String(snapshotApi.baseUrl) : '')
+  var baseUrl = baseHook[0]
+  var setBaseUrl = baseHook[1]
+  var copiedHook = React.useState('')
+  var copiedUrl = copiedHook[0]
+  var setCopiedUrl = copiedHook[1]
+  var mounted = React.useRef(true)
+  var tried = React.useRef(false)
+
+  function requestStatus() {
+    if (typeof p.act !== 'function') {
+      setError(t('common.error'))
+      return Promise.resolve()
+    }
+    setBusy(true)
+    return p.act('apiStatus').then(function (response) {
+      if (!mounted.current) return
+      setBusy(false)
+      var value = apiUiResult(response)
+      if (!value || typeof value !== 'object') return
+      if (value.ok === false) {
+        setError(String(value.error || value.detail || t('common.error')))
+        return
+      }
+      setError('')
+      setLocalApi(Object.assign({}, localApi || {}, value))
+      if (!baseUrl && value.baseUrl) setBaseUrl(String(value.baseUrl))
+    }, function (failure) {
+      if (!mounted.current) return
+      setBusy(false)
+      setError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function discover() {
+    var target = String(baseUrl || '').trim()
+    if (!target || busy) return
+    if (typeof p.act !== 'function') {
+      setError(t('common.error'))
+      return
+    }
+    setBusy(true)
+    setError('')
+    p.act('apiDiscover', { baseUrl: target }).then(function (response) {
+      if (!mounted.current) return
+      setBusy(false)
+      var value = apiUiResult(response)
+      if (!value || typeof value !== 'object') {
+        setError(t('common.error'))
+        return
+      }
+      if (value.ok === false) {
+        setError(String(value.error || value.detail || t('common.error')))
+        return
+      }
+      setError('')
+      var previous = localApi || snapshotApi || {}
+      setLocalApi(Object.assign({}, previous, value))
+      if (value.baseUrl) setBaseUrl(String(value.baseUrl))
+      if (typeof p.onReload === 'function') p.onReload()
+    }, function (failure) {
+      if (!mounted.current) return
+      setBusy(false)
+      setError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function copyUrl(endpoint) {
+    if (!endpoint) return
+    var url = endpoint.url || endpoint.path
+    if (!url) return
+    var text = String(url)
+    if (typeof RT.copyText !== 'function') return
+    RT.copyText(text).then(function (ok) {
+      if (!mounted.current) return
+      if (ok) {
+        setCopiedUrl(text)
+        setError('')
+      } else {
+        setError(t('common.error'))
+      }
+    })
+  }
+
+  React.useEffect(function () {
+    mounted.current = true
+    if (snapshotApi || localApi || tried.current) return function () { mounted.current = false }
+    tried.current = true
+    requestStatus()
+    return function () { mounted.current = false }
+  }, [])
+
+  var data = localApi || snapshotApi || {}
+  var spec = data.spec || {}
+  var graphql = data.graphql || null
+  var specFound = Boolean(spec.found)
+  var graphqlFound = Boolean(graphql && graphql.found)
+  var stats = data.stats || {}
+  var allEndpoints = Array.isArray(data.endpoints) ? data.endpoints.filter(Boolean) : []
+  var endpoints = allEndpoints.slice().sort(function (a, b) {
+    var byMethod = apiUiMethod(a).localeCompare(apiUiMethod(b))
+    if (byMethod !== 0) return byMethod
+    return apiUiPath(a).localeCompare(apiUiPath(b))
+  }).slice(0, API_UI_MAX_ENDPOINTS)
+  var endpointCount = allEndpoints.length
+
+  var specMeta = [
+    spec.title ? apiUiText(spec.title, 60) : '',
+    spec.version ? 'v' + apiUiText(spec.version, 20) : '',
+    isFinite(Number(spec.endpointCount))
+      ? t('api.found', { n: Number(spec.endpointCount) })
+      : (endpointCount ? t('api.found', { n: endpointCount }) : ''),
+  ].filter(Boolean).join(' · ')
+  if (!specMeta && specFound) specMeta = t('api.found', { n: endpointCount })
+
+  var graphqlText = ''
+  if (graphqlFound) {
+    graphqlText = apiUiCount(graphql.types) + 'T · ' +
+      apiUiCount(graphql.queries) + 'Q · ' + apiUiCount(graphql.mutations) + 'M'
+  } else if (graphql) {
+    graphqlText = t('api.emptyGraphql')
+  } else {
+    graphqlText = t('api.none')
+  }
+
+  var lastFuzz = data.lastFuzz || null
+  var fuzzSummary = (lastFuzz && lastFuzz.summary) || {}
+  var fuzzAnomalies = lastFuzz && Array.isArray(lastFuzz.anomalies)
+    ? lastFuzz.anomalies.filter(Boolean).slice(0, API_UI_MAX_ANOMALIES)
+    : []
+  var anomalyCount = isFinite(Number(fuzzSummary.anomalies))
+    ? Number(fuzzSummary.anomalies)
+    : fuzzAnomalies.length
+
+  function renderEndpoint(endpoint, index) {
+    var method = apiUiMethod(endpoint)
+    var path = apiUiPath(endpoint)
+    var source = String(endpoint.source || '')
+    var sourceKey = apiUiSourceKey(source)
+    var status = endpoint.status
+    var statusText = status === undefined || status === null || status === '' ? '—' : String(status)
+    var url = String(endpoint.url || endpoint.path || '')
+    return h50('div', {
+      key: String(method) + ' ' + path + ' ' + index,
+      className: 'rt-item rt-col',
+      style: { gap: 3 },
+      'data-rt-api-endpoint': method + ' ' + path,
+    },
+      h50('div', { className: 'rt-row', style: { alignItems: 'flex-start', flexWrap: 'wrap' } },
+        h50('span', { className: 'rt-chip rt-mono', title: t('api.method') }, method),
+        h50('span', { className: 'rt-mono', title: t('api.path'), style: { wordBreak: 'break-all', minWidth: 0, flex: '1 1 120px' } }, path || '—'),
+        h50('span', { className: 'rt-spacer' }),
+        h50(RT.Badge, { tone: apiUiStatusTone(status), title: t('api.status') }, statusText),
+      ),
+      h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 4 } },
+        h50('span', { className: 'rt-chip', title: t('api.source') }, sourceKey ? t(sourceKey) : (apiUiText(source, 24) || '—')),
+        h50('span', { className: 'rt-chip' }, t('api.auth') + ' ' + (apiUiAuthText(endpoint.auth) || '—')),
+        h50('span', { className: 'rt-chip' }, t('api.params') + ' ' + (apiUiParamsText(endpoint.params) || '—')),
+      ),
+      h50('div', { className: 'rt-row' },
+        h50('span', { className: 'rt-spacer' }),
+        h50(RT.Btn, {
+          size: 'sm',
+          variant: 'ghost',
+          onClick: function () { copyUrl(endpoint) },
+          disabled: !url,
+          title: t('api.copy'),
+          ariaLabel: t('api.copy'),
+        },
+          h50(RT.Icon, { name: 'copy' }),
+          h50('span', null, copiedUrl === url ? t('api.copied') : t('api.copy')),
+        ),
+      ),
+    )
+  }
+
+  function renderAnomaly(anomaly, index) {
+    var status = anomaly.status
+    return h50('div', {
+      key: 'anomaly-' + index,
+      className: 'rt-item rt-col',
+      style: { gap: 2 },
+      'data-rt-api-anomaly': 'true',
+    },
+      h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+        h50('strong', { title: t('api.params'), style: { minWidth: 0, wordBreak: 'break-all' } },
+          apiUiText(anomaly.parameter, 40) || '—'),
+        h50('span', { className: 'rt-spacer' }),
+        h50(RT.Badge, { tone: apiUiStatusTone(status) },
+          t('api.status') + ' ' + (status === undefined || status === null ? '—' : String(status))),
+      ),
+      h50('div', { className: 'rt-mono', style: { wordBreak: 'break-all', fontSize: 11 } },
+        apiUiText(anomaly.payload, API_UI_TEXT_MAX) || '—'),
+      h50('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } },
+        apiUiText(anomaly.reason, API_UI_TEXT_MAX) || '—'),
+    )
+  }
+
+  var statusRow = h50('div', {
+    className: 'rt-row',
+    role: 'status',
+    'aria-live': 'polite',
+    'aria-busy': busy ? 'true' : 'false',
+    style: { flexWrap: 'wrap' },
+  },
+    h50(RT.Icon, { name: 'graph', size: 15 }),
+    h50('strong', null, t('api.discovery')),
+    h50('span', { className: 'rt-spacer' }),
+    data.updatedAt
+      ? h50('span', { className: 'rt-dim', style: { fontSize: 10.5 } },
+        t('api.updated') + ' ' + RT.fmt.time(data.updatedAt))
+      : null,
+    h50(RT.Btn, {
+      size: 'sm',
+      variant: 'ghost',
+      onClick: requestStatus,
+      disabled: busy,
+      title: t('common.refresh'),
+      ariaLabel: t('common.refresh'),
+    },
+      h50(RT.Icon, { name: 'refresh' }),
+      h50('span', null, t('common.refresh')),
+    ),
+  )
+
+  var scopeNote = h50('div', { className: 'rt-row rt-dim', style: { fontSize: 11, alignItems: 'flex-start' } },
+    h50(RT.Icon, { name: 'shield', size: 13 }),
+    h50('span', { style: { flex: '1 1 160px', minWidth: 0 } }, t('api.scopeNote')),
+  )
+
+  var discoverBlock = h50('div', { className: 'rt-col', style: { gap: 4 }, 'aria-busy': busy ? 'true' : 'false' },
+    h50(RT.Field, { label: t('api.baseUrl') },
+      h50(RT.Input, {
+        value: baseUrl,
+        placeholder: t('api.baseUrl'),
+        'aria-label': t('api.baseUrl'),
+        onChange: function (event) { setBaseUrl(event.target.value) },
+        onKeyDown: function (event) { if (event.key === 'Enter') discover() },
+      }),
+    ),
+    h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+      h50(RT.Btn, {
+        size: 'sm',
+        variant: 'primary',
+        onClick: discover,
+        disabled: busy,
+        title: t('api.discover'),
+        ariaLabel: t('api.discover'),
+      },
+        h50(RT.Icon, { name: 'globe' }),
+        h50('span', null, busy ? t('api.discovering') : t('api.discover')),
+      ),
+      busy
+        ? h50('span', { className: 'rt-dim', role: 'status', 'aria-live': 'polite' }, t('api.discovering'))
+        : null,
+    ),
+  )
+
+  var badges = h50('div', { className: 'rt-col', style: { gap: 4 } },
+    h50('div', { className: 'rt-item rt-col', style: { gap: 2 }, 'data-rt-api-badge': 'spec' },
+      h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+        h50(RT.Icon, { name: 'file', size: 13 }),
+        h50(RT.Badge, { tone: specFound ? 'default' : 'neutral' }, t('api.spec')),
+        h50('span', { className: 'rt-spacer' }),
+        h50('span', { className: 'rt-dim', style: { fontSize: 10.5 } },
+          specFound ? (specMeta || t('api.found', { n: endpointCount })) : t('api.none')),
+      ),
+      specFound && spec.url
+        ? h50('div', { className: 'rt-mono rt-dim', style: { fontSize: 10.5, wordBreak: 'break-all' } },
+          apiUiText(spec.url, 200))
+        : null,
+    ),
+    h50('div', { className: 'rt-item rt-col', style: { gap: 2 }, 'data-rt-api-badge': 'graphql' },
+      h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+        h50(RT.Icon, { name: 'globe', size: 13 }),
+        h50(RT.Badge, { tone: graphqlFound ? 'default' : 'neutral' }, t('api.graphql')),
+        h50('span', { className: 'rt-spacer' }),
+        h50('span', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, graphqlText),
+      ),
+      graphqlFound && graphql.url
+        ? h50('div', { className: 'rt-mono rt-dim', style: { fontSize: 10.5, wordBreak: 'break-all' } },
+          apiUiText(graphql.url, 200))
+        : null,
+    ),
+  )
+
+  var endpointSection = h50('div', {
+    className: 'rt-col',
+    style: { gap: 5 },
+    role: 'region',
+    'aria-label': t('api.endpoints'),
+  },
+    h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+      h50(RT.Icon, { name: 'list', size: 13 }),
+      h50('strong', null, t('api.endpoints')),
+      h50('span', { className: 'rt-spacer' }),
+      endpointCount
+        ? h50('span', { className: 'rt-chip' }, t('api.found', { n: endpointCount }))
+        : null,
+    ),
+    endpoints.length
+      ? h50('div', { className: 'rt-col', style: { gap: 5 } }, endpoints.map(renderEndpoint))
+      : h50(RT.Empty, {
+        icon: 'globe',
+        title: t('api.noEndpoints'),
+        hint: t('api.scopeNote'),
+      }),
+  )
+
+  var fuzzSection = lastFuzz
+    ? h50('div', {
+      className: 'rt-col',
+      style: { gap: 5 },
+      role: 'region',
+      'aria-label': t('api.lastFuzz'),
+    },
+      h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+        h50(RT.Icon, { name: 'bolt', size: 13 }),
+        h50('strong', null, t('api.lastFuzz')),
+        h50('span', { className: 'rt-spacer' }),
+        h50('span', { className: 'rt-chip' }, t('api.requests') + ' ' + (Number(fuzzSummary.requests) || 0)),
+        h50(RT.Badge, { tone: anomalyCount > 0 ? 'danger' : 'neutral' },
+          t('api.anomalies') + ' ' + anomalyCount),
+      ),
+      fuzzAnomalies.length
+        ? h50('div', { className: 'rt-col', style: { gap: 5 } }, fuzzAnomalies.map(renderAnomaly))
+        : h50('div', { className: 'rt-dim', style: { fontSize: 11 } }, t('api.fuzzNote')),
+    )
+    : null
+
+  return h50(RT.Drawer, {
+    title: t('api.title'),
+    icon: 'globe',
+    onClose: p.onClose,
+  },
+    error ? h50('div', { className: 'rt-banner error', role: 'alert' }, error) : null,
+    h50('div', { className: 'rt-col', style: { gap: 5 } },
+      statusRow,
+      h50('div', { className: 'rt-dim', style: { fontSize: 11 } }, t('api.subtitle')),
+      scopeNote,
+    ),
+    discoverBlock,
+    badges,
+    endpointSection,
+    fuzzSection,
+  )
+}
+
+/* ===== 60-evidence.js ===== */
+/* Red Team sidebar — evidence vault drawer (hash-stamped proofs and packages). */
+
+var h60 = RT.h
+
+/* The snapshot keeps a tail, the Host list defaults to 200; the drawer renders
+   at most the same bound so a long engagement cannot flood the panel. */
+var EVIDENCE_UI_MAX_ITEMS = 200
+var EVIDENCE_UI_PREVIEW_MAX = 240
+
+var EVIDENCE_UI_FILTERS = [
+  { id: 'all', key: 'evidence.filterAll' },
+  { id: 'screenshots', key: 'evidence.screenshots' },
+  { id: 'http', key: 'evidence.http' },
+  { id: 'tool', key: 'evidence.tool' },
+  { id: 'json', key: 'evidence.json' },
+  { id: 'notes', key: 'evidence.notes' },
+]
+
+var EVIDENCE_UI_KIND_KEYS = {
+  screenshot: 'evidence.screenshots',
+  http: 'evidence.http',
+  'tool-output': 'evidence.tool',
+  tool: 'evidence.tool',
+  json: 'evidence.json',
+  scan: 'evidence.json',
+  note: 'evidence.notes',
+}
+
+/** Render one value as bounded plain text (never as HTML). */
+function evidenceUiText(value, max) {
+  var limit = max || EVIDENCE_UI_PREVIEW_MAX
+  if (value === undefined || value === null) return ''
+  if (typeof value === 'string') return value.slice(0, limit)
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value)
+  try {
+    return JSON.stringify(value).slice(0, limit)
+  } catch (error) {
+    return String(value).slice(0, limit)
+  }
+}
+
+function evidenceUiNumber(value, fallback) {
+  var parsed = Number(value)
+  return isFinite(parsed) && parsed >= 0 ? parsed : fallback
+}
+
+/** Host actions answer { result, state } or, in tests, the payload itself. */
+function evidenceUiResult(response) {
+  if (!response || typeof response !== 'object') return null
+  if (response.result !== undefined) return response.result
+  return response
+}
+
+function evidenceUiError(value) {
+  if (!value) return ''
+  if (typeof value === 'string') return value
+  return String(value.error || value.detail || value.message || '')
+}
+
+/** The snapshot carries at most the tail; never render more than the UI cap. */
+function evidenceUiItems(data) {
+  var items = data && Array.isArray(data.items) ? data.items : []
+  return items.filter(Boolean).slice(0, EVIDENCE_UI_MAX_ITEMS)
+}
+
+function evidenceUiFilterIds(item) {
+  var kind = String((item && item.kind) || '').toLowerCase()
+  if (kind === 'screenshot') return ['screenshots']
+  if (kind === 'http') return ['http']
+  if (kind === 'tool-output' || kind === 'tool') return ['tool']
+  if (kind === 'json' || kind === 'scan') return ['json']
+  if (kind === 'note') return ['notes']
+  return []
+}
+
+function evidenceUiKindLabel(t, kind) {
+  var key = EVIDENCE_UI_KIND_KEYS[String(kind || '').toLowerCase()]
+  if (key) return t(key)
+  return evidenceUiText(kind, 40) || t('evidence.kind')
+}
+
+function evidenceUiCounts(items) {
+  var counts = { all: items.length }
+  EVIDENCE_UI_FILTERS.forEach(function (filter) {
+    if (filter.id !== 'all') counts[filter.id] = 0
+  })
+  items.forEach(function (item) {
+    evidenceUiFilterIds(item).forEach(function (id) {
+      counts[id] = (counts[id] || 0) + 1
+    })
+  })
+  return counts
+}
+
+function evidenceUiIsPng(item) {
+  var mime = String((item && item.mime) || '').toLowerCase()
+  if (mime.indexOf('image/png') === 0) return true
+  if (mime && mime.indexOf('image/') !== 0) return false
+  var name = String((item && (item.file || item.originalName)) || '')
+  return /\.png$/i.test(name)
+}
+
+function evidenceUiPreview(item) {
+  if (!item) return ''
+  var value = item.preview
+  if (value === undefined || value === null) value = item.snippet
+  if (value === undefined || value === null) value = item.text
+  if (typeof value !== 'string') return ''
+  return value.slice(0, EVIDENCE_UI_PREVIEW_MAX)
+}
+
+function evidenceUiLink(item) {
+  var links = item && Array.isArray(item.links) ? item.links : []
+  var finding = null
+  links.forEach(function (link) {
+    if (!link || finding) return
+    if (String(link.type || '').toLowerCase() === 'finding') finding = link
+  })
+  return finding || links.filter(Boolean)[0] || null
+}
+
+function evidenceUiShortHash(value) {
+  var text = String(value || '')
+  return text.length > 12 ? text.slice(0, 12) : text
+}
+
+/** Host route served by the evidence vault; path-guarded server-side. */
+function evidenceUiFileUrl(sessionId, id) {
+  return '/dsh-redteam/evidence/file?sessionId=' +
+    encodeURIComponent(sessionId === undefined || sessionId === null ? '' : String(sessionId)) +
+    '&id=' + encodeURIComponent(id === undefined || id === null ? '' : String(id))
+}
+
+function evidenceUiPackageUrl(sessionId, id) {
+  return '/dsh-redteam/evidence/package?sessionId=' +
+    encodeURIComponent(sessionId === undefined || sessionId === null ? '' : String(sessionId)) +
+    '&id=' + encodeURIComponent(id === undefined || id === null ? '' : String(id))
+}
+
+/** Download URL from the package result: a blob/absolute URL wins, else id. */
+function evidenceUiPackageDownload(value, sessionId) {
+  var direct = value && (value.blobUrl || value.downloadUrl || value.url)
+  if (direct) {
+    var text = String(direct)
+    if (/^(blob:|https?:|\/)/.test(text)) return text
+  }
+  var id = value && (value.id || value.packageId)
+  return evidenceUiPackageUrl(sessionId, id)
+}
+
+/** Trigger a download without touching the document root and without focus moves. */
+function evidenceUiSaveFile(url) {
+  if (!url || typeof document === 'undefined' || typeof document.createElement !== 'function') return
+  try {
+    var anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = ''
+    anchor.rel = 'noopener noreferrer'
+    if (typeof anchor.click === 'function') anchor.click()
+  } catch (error) {
+    /* the visible download link below remains available */
+  }
+}
+
+RT.components.EvidenceDrawer = function EvidenceDrawer(props) {
+  var p = props || {}
+  var t = typeof p.t === 'function'
+    ? p.t
+    : function (key, vars) { return RT.t(p.lang || RT.lang, key, vars) }
+  var React = RT.React
+  var snapshotEvidence = (p.snapshot && p.snapshot.evidence) || null
+
+  var localHook = React.useState(null)
+  var localEvidence = localHook[0]
+  var setLocalEvidence = localHook[1]
+  var busyHook = React.useState('')
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var errorHook = React.useState('')
+  var error = errorHook[0]
+  var setError = errorHook[1]
+  var filterHook = React.useState('all')
+  var filter = filterHook[0]
+  var setFilter = filterHook[1]
+  var failedShotsHook = React.useState({})
+  var failedShots = failedShotsHook[0]
+  var setFailedShots = failedShotsHook[1]
+  var copiedHook = React.useState('')
+  var copied = copiedHook[0]
+  var setCopied = copiedHook[1]
+  var packageHook = React.useState(null)
+  var packageInfo = packageHook[0]
+  var setPackageInfo = packageHook[1]
+  var noteOpenHook = React.useState(false)
+  var noteOpen = noteOpenHook[0]
+  var setNoteOpen = noteOpenHook[1]
+  var noteTitleHook = React.useState('')
+  var noteTitle = noteTitleHook[0]
+  var setNoteTitle = noteTitleHook[1]
+  var noteTextHook = React.useState('')
+  var noteText = noteTextHook[0]
+  var setNoteText = noteTextHook[1]
+  var noteLinkHook = React.useState('')
+  var noteLink = noteLinkHook[0]
+  var setNoteLink = noteLinkHook[1]
+  var noteBusyHook = React.useState(false)
+  var noteBusy = noteBusyHook[0]
+  var setNoteBusy = noteBusyHook[1]
+  var noteErrorHook = React.useState('')
+  var noteError = noteErrorHook[0]
+  var setNoteError = noteErrorHook[1]
+  var messageHook = React.useState(null)
+  var message = messageHook[0]
+  var setMessage = messageHook[1]
+  var mounted = React.useRef(true)
+  var tried = React.useRef(false)
+
+  function requestList() {
+    if (typeof p.act !== 'function') {
+      setError(t('common.error'))
+      return Promise.resolve()
+    }
+    setBusy('refresh')
+    setError('')
+    return p.act('evidenceList').then(function (response) {
+      if (!mounted.current) return
+      setBusy('')
+      var value = evidenceUiResult(response)
+      if (Array.isArray(value)) value = { items: value }
+      if (value && value.ok === false) {
+        setError(evidenceUiError(value) || t('common.error'))
+        return
+      }
+      if (!value || typeof value !== 'object') {
+        setError(t('common.error'))
+        return
+      }
+      setLocalEvidence({
+        items: Array.isArray(value.items) ? value.items.filter(Boolean) : [],
+        count: evidenceUiNumber(value.count, undefined),
+        bytes: evidenceUiNumber(value.bytes, undefined),
+      })
+      setError('')
+    }, function (failure) {
+      if (!mounted.current) return
+      setBusy('')
+      setError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function downloadPackage() {
+    if (typeof p.act !== 'function' || busy === 'package') return
+    setBusy('package')
+    setError('')
+    setPackageInfo(null)
+    return p.act('evidencePackage').then(function (response) {
+      if (!mounted.current) return
+      setBusy('')
+      var value = evidenceUiResult(response)
+      if (value && value.ok === false) {
+        setError(evidenceUiError(value) || t('common.error'))
+        return
+      }
+      if (!value || typeof value !== 'object') {
+        setError(t('common.error'))
+        return
+      }
+      var url = evidenceUiPackageDownload(value, p.sessionId)
+      setPackageInfo({
+        url: url,
+        bytes: evidenceUiNumber(value.bytes, undefined),
+        count: evidenceUiNumber(value.count, undefined),
+      })
+      setMessage(null)
+      evidenceUiSaveFile(url)
+    }, function (failure) {
+      if (!mounted.current) return
+      setBusy('')
+      setError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function markShotFailed(id) {
+    if (!id) return
+    setFailedShots(function (previous) {
+      if (previous && previous[id]) return previous
+      var next = Object.assign({}, previous || {})
+      next[id] = true
+      return next
+    })
+  }
+
+  function copyHash(item) {
+    if (!item || !item.sha256 || typeof RT.copyText !== 'function') return
+    var key = item.id ? String(item.id) : String(item.sha256)
+    RT.copyText(String(item.sha256)).then(function (ok) {
+      if (!mounted.current) return
+      if (ok) {
+        setCopied(key)
+        setError('')
+      } else {
+        setError(t('common.error'))
+      }
+    })
+  }
+
+  function openNote() {
+    setNoteTitle('')
+    setNoteText('')
+    setNoteLink('')
+    setNoteError('')
+    setNoteOpen(true)
+  }
+
+  function closeNote() {
+    setNoteOpen(false)
+    setNoteError('')
+  }
+
+  function saveNote() {
+    if (noteBusy || typeof p.act !== 'function') return
+    var title = noteTitle.trim()
+    var text = noteText.trim()
+    var linkNodeId = noteLink.trim()
+    if (!title || !text) return
+    setNoteBusy(true)
+    setNoteError('')
+    p.act('evidenceAdd', {
+      kind: 'note',
+      title: title,
+      text: text,
+      linkNodeId: linkNodeId,
+    }).then(function (response) {
+      if (!mounted.current) return
+      setNoteBusy(false)
+      var value = evidenceUiResult(response)
+      if (value && value.ok === false) {
+        setNoteError(evidenceUiError(value) || t('common.error'))
+        return
+      }
+      setNoteOpen(false)
+      setNoteTitle('')
+      setNoteText('')
+      setNoteLink('')
+      setMessage({ kind: 'ok', text: t('evidence.saved') })
+      if (typeof p.onReload === 'function') p.onReload()
+      else requestList()
+    }, function (failure) {
+      if (!mounted.current) return
+      setNoteBusy(false)
+      setNoteError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  React.useEffect(function () {
+    mounted.current = true
+    return function () { mounted.current = false }
+  }, [])
+
+  React.useEffect(function () {
+    if (snapshotEvidence || localEvidence || tried.current) return
+    tried.current = true
+    requestList()
+  }, [])
+
+  var data = localEvidence || snapshotEvidence || {}
+  var allItems = evidenceUiItems(data)
+  var counts = evidenceUiCounts(allItems)
+  var totalCount = evidenceUiNumber(data.count, allItems.length)
+  var totalBytes = evidenceUiNumber(data.bytes, -1)
+  if (totalBytes < 0) {
+    totalBytes = allItems.reduce(function (sum, item) {
+      return sum + evidenceUiNumber(item && item.bytes, 0)
+    }, 0)
+  }
+  var visible = filter === 'all'
+    ? allItems
+    : allItems.filter(function (item) { return evidenceUiFilterIds(item).indexOf(filter) !== -1 })
+
+  var refreshButton = h60(RT.Btn, {
+    size: 'sm',
+    variant: 'ghost',
+    onClick: requestList,
+    disabled: busy === 'refresh',
+    title: t('common.refresh'),
+    ariaLabel: t('common.refresh'),
+  },
+    h60(RT.Icon, { name: 'refresh' }),
+    h60('span', null, t('common.refresh')),
+  )
+
+  var packageButton = h60(RT.Btn, {
+    size: 'sm',
+    variant: 'primary',
+    onClick: downloadPackage,
+    disabled: busy === 'package' || typeof p.act !== 'function',
+    title: t('evidence.package'),
+    ariaLabel: t('evidence.package'),
+  },
+    h60(RT.Icon, { name: 'download' }),
+    h60('span', null, busy === 'package' ? t('evidence.packaging') : t('evidence.package')),
+  )
+
+  var addNoteButton = h60(RT.Btn, {
+    size: 'sm',
+    variant: 'ghost',
+    onClick: openNote,
+    disabled: typeof p.act !== 'function',
+    title: t('evidence.addNote'),
+    ariaLabel: t('evidence.addNote'),
+  },
+    h60(RT.Icon, { name: 'file' }),
+    h60('span', null, t('evidence.addNote')),
+  )
+
+  var headerActions = h60('div', { className: 'rt-row', style: { gap: 4 } },
+    refreshButton,
+    packageButton,
+  )
+
+  var summaryRow = h60('div', {
+    className: 'rt-row',
+    role: 'status',
+    'aria-live': 'polite',
+    'aria-busy': busy ? 'true' : 'false',
+    style: { flexWrap: 'wrap' },
+  },
+    h60('span', { className: 'rt-chip' }, t('evidence.count', { n: totalCount })),
+    h60('span', { className: 'rt-chip' }, t('evidence.bytes', { size: RT.fmt.bytes(totalBytes) })),
+    h60('span', { className: 'rt-spacer' }),
+    addNoteButton,
+  )
+
+  var filterBar = h60('div', {
+    className: 'rt-tabs',
+    role: 'tablist',
+    'aria-label': t('evidence.title'),
+  },
+    EVIDENCE_UI_FILTERS.map(function (definition) {
+      var count = counts[definition.id] || 0
+      var label = t(definition.key)
+      return h60('button', {
+        key: definition.id,
+        type: 'button',
+        role: 'tab',
+        className: 'rt-tab',
+        'aria-selected': filter === definition.id,
+        'aria-label': label + ' ' + count,
+        title: label + ' ' + count,
+        onClick: function () { setFilter(definition.id) },
+      }, label + ' ' + count)
+    }),
+  )
+
+  function renderCard(item, index) {
+    var id = item && item.id ? String(item.id) : ''
+    var title = evidenceUiText(item && item.title, 160)
+    var kind = String((item && item.kind) || '')
+    var fileUrl = id ? evidenceUiFileUrl(p.sessionId, id) : ''
+    var link = evidenceUiLink(item)
+    var linkedId = link ? String(link.nodeId || '') : ''
+    var sha = String((item && item.sha256) || '')
+    var image = evidenceUiIsPng(item) && fileUrl && !(failedShots && failedShots[id])
+    var preview = image ? '' : evidenceUiPreview(item)
+    var flags = []
+    if (item && item.sensitive) {
+      flags.push(h60(RT.Badge, {
+        key: 'sensitive',
+        tone: 'danger',
+        title: t('evidence.sensitive'),
+      }, t('evidence.sensitive')))
+    }
+    if (item && item.redacted) {
+      flags.push(h60(RT.Badge, {
+        key: 'redacted',
+        tone: 'safe',
+        title: t('evidence.redacted'),
+      }, t('evidence.redacted')))
+    }
+
+    return h60('div', {
+      key: id || 'evidence-' + index,
+      className: 'rt-item rt-col',
+      role: 'listitem',
+      style: { gap: 4 },
+      'data-rt-evidence-card': 'true',
+      'data-rt-evidence-id': id,
+      'data-rt-evidence-kind': kind,
+    },
+      h60('div', { className: 'rt-row', style: { alignItems: 'flex-start', flexWrap: 'wrap' } },
+        h60(RT.Icon, { name: image ? 'file' : 'shield', size: 13 }),
+        h60('strong', { style: { wordBreak: 'break-word', minWidth: 0, flex: '1 1 120px' } }, title || '—'),
+        h60('span', { className: 'rt-spacer' }),
+        h60(RT.Badge, {
+          tone: kind === 'screenshot' ? 'default' : kind === 'http' ? 'safe' : 'neutral',
+          title: t('evidence.kind'),
+        }, evidenceUiKindLabel(t, kind)),
+      ),
+      flags.length
+        ? h60('div', { className: 'rt-row', style: { gap: 4, flexWrap: 'wrap' } }, flags)
+        : null,
+      item && item.target
+        ? h60('div', { className: 'rt-row', style: { fontSize: 11, alignItems: 'flex-start' } },
+          h60('span', { className: 'rt-dim', style: { flex: 'none' } }, t('evidence.target')),
+          h60('span', {
+            className: 'rt-mono rt-dim',
+            style: { wordBreak: 'break-all', minWidth: 0, flex: '1 1 120px' },
+          }, evidenceUiText(item.target, 160)),
+        )
+        : null,
+      h60('div', { className: 'rt-row', style: { fontSize: 10.5, flexWrap: 'wrap' } },
+        h60('span', { className: 'rt-dim' }, t('evidence.collected') + ' ' + RT.fmt.time(item && item.createdAt)),
+        h60('span', { className: 'rt-dim' }, '·'),
+        h60('span', { className: 'rt-dim' }, t('evidence.size') + ' ' + RT.fmt.bytes(item && item.bytes)),
+      ),
+      image
+        ? h60('img', {
+          src: fileUrl,
+          alt: title || t('evidence.screenshots'),
+          loading: 'lazy',
+          onError: function () { markShotFailed(id) },
+          style: {
+            display: 'block',
+            width: '100%',
+            maxWidth: '100%',
+            maxHeight: 220,
+            objectFit: 'contain',
+            borderRadius: 6,
+            marginTop: 2,
+            background: 'var(--dsw-alias-bg-layer-2)',
+          },
+        })
+        : null,
+      !image && preview
+        ? h60('div', {
+          className: 'rt-code',
+          style: { maxHeight: 120, fontSize: 11, marginTop: 2 },
+        }, preview)
+        : null,
+      !image && !preview
+        ? h60('div', { className: 'rt-dim', style: { fontSize: 11 } }, t('evidence.noPreview'))
+        : null,
+      h60('div', { className: 'rt-row', style: { gap: 4, flexWrap: 'wrap' } },
+        h60('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, t('evidence.sha')),
+        h60('span', {
+          className: 'rt-mono',
+          style: { fontSize: 10.5, wordBreak: 'break-all' },
+          title: sha,
+        }, sha ? evidenceUiShortHash(sha) : '—'),
+        h60(RT.Btn, {
+          size: 'sm',
+          variant: 'ghost',
+          onClick: function () { copyHash(item) },
+          disabled: !sha,
+          title: t('evidence.copyHash'),
+          ariaLabel: t('evidence.copyHash'),
+        },
+          h60(RT.Icon, { name: 'copy', size: 12 }),
+          h60('span', null, copied === (id || sha) ? t('evidence.copied') : t('evidence.copyHash')),
+        ),
+      ),
+      h60('div', { className: 'rt-row', style: { gap: 4, flexWrap: 'wrap' } },
+        h60('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, t('evidence.linked')),
+        h60('span', {
+          className: 'rt-mono',
+          style: { fontSize: 10.5, wordBreak: 'break-all' },
+        }, linkedId || t('evidence.none')),
+      ),
+      h60('div', { className: 'rt-row', style: { marginTop: 2, flexWrap: 'wrap' } },
+        h60('span', { className: 'rt-spacer' }),
+        fileUrl
+          ? h60('a', {
+            className: 'rt-link',
+            href: fileUrl,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            'aria-label': t('evidence.open'),
+          }, t('evidence.open'))
+          : null,
+        fileUrl
+          ? h60('a', {
+            className: 'rt-link',
+            href: fileUrl,
+            download: item && item.file ? String(item.file) : '',
+            rel: 'noreferrer',
+            'aria-label': t('evidence.download'),
+          }, t('evidence.download'))
+          : null,
+      ),
+    )
+  }
+
+  var listBlock
+  if (allItems.length === 0) {
+    listBlock = h60(RT.Empty, {
+      icon: 'shield',
+      title: t('evidence.empty'),
+      hint: t('evidence.emptyHint'),
+    })
+  } else if (visible.length === 0) {
+    listBlock = h60(RT.Empty, {
+      icon: 'file',
+      title: t('evidence.filterEmpty'),
+    })
+  } else {
+    listBlock = h60('div', {
+      className: 'rt-col',
+      style: { gap: 8 },
+      role: 'list',
+      'aria-label': t('evidence.title'),
+    }, visible.map(renderCard))
+  }
+
+  var packageNote = packageInfo && packageInfo.url
+    ? h60('div', { className: 'rt-banner default', role: 'status' },
+      h60(RT.Icon, { name: 'check' }),
+      h60('span', { style: { flex: '1 1 140px', minWidth: 0 } }, t('evidence.packageReady')),
+      h60('a', {
+        className: 'rt-link',
+        href: packageInfo.url,
+        download: '',
+        rel: 'noreferrer',
+        'aria-label': t('evidence.download'),
+      }, t('evidence.download')),
+    )
+    : null
+
+  var messageBlock = message
+    ? h60('div', {
+      className: 'rt-banner ' + (message.kind === 'error' ? 'error' : 'default'),
+      role: message.kind === 'error' ? 'alert' : 'status',
+    }, message.text)
+    : null
+
+  var noteModal = noteOpen
+    ? h60(RT.Modal, {
+      title: t('evidence.noteTitle'),
+      onClose: closeNote,
+      footer: [
+        h60(RT.Btn, {
+          key: 'cancel',
+          size: 'sm',
+          variant: 'ghost',
+          onClick: closeNote,
+          title: t('common.cancel'),
+          ariaLabel: t('common.cancel'),
+        }, t('common.cancel')),
+        h60(RT.Btn, {
+          key: 'save',
+          size: 'sm',
+          variant: 'primary',
+          onClick: saveNote,
+          disabled: noteBusy || !noteTitle.trim() || !noteText.trim(),
+          title: t('evidence.save'),
+          ariaLabel: t('evidence.save'),
+        }, t('evidence.save')),
+      ],
+    },
+      noteError ? h60('div', { className: 'rt-banner error', role: 'alert' }, noteError) : null,
+      h60(RT.Field, { label: t('evidence.noteTitle') },
+        h60(RT.Input, {
+          value: noteTitle,
+          placeholder: t('evidence.noteTitle'),
+          'aria-label': t('evidence.noteTitle'),
+          onChange: function (event) { setNoteTitle(event.target.value) },
+        }),
+      ),
+      h60(RT.Field, { label: t('evidence.noteText') },
+        h60(RT.Textarea, {
+          value: noteText,
+          rows: 4,
+          placeholder: t('evidence.noteText'),
+          'aria-label': t('evidence.noteText'),
+          onChange: function (event) { setNoteText(event.target.value) },
+        }),
+      ),
+      h60(RT.Field, { label: t('evidence.selectFinding') },
+        h60(RT.Input, {
+          value: noteLink,
+          placeholder: t('evidence.link'),
+          'aria-label': t('evidence.selectFinding'),
+          onChange: function (event) { setNoteLink(event.target.value) },
+        }),
+      ),
+    )
+    : null
+
+  return h60(RT.Drawer, {
+    title: t('evidence.title'),
+    icon: 'shield',
+    onClose: p.onClose,
+    actions: headerActions,
+  },
+    error ? h60('div', { className: 'rt-banner error', role: 'alert' }, error) : null,
+    messageBlock,
+    packageNote,
+    h60('div', { className: 'rt-col', style: { gap: 5 } },
+      summaryRow,
+      h60('div', { className: 'rt-dim', style: { fontSize: 11 } }, t('evidence.subtitle')),
+    ),
+    filterBar,
+    listBlock,
+    noteModal,
+  )
+}
+
+/* ===== 90-app.js ===== */
+/* Red Team sidebar — application shell: layout, tabs, drawers and modals. */
+
+var h90 = RT.h
+var t90 = RT.t
+
+/** Persisted panel language, independent of the rest of the IDE. */
+function rtStoredLang() {
+  try {
+    var value = window.localStorage.getItem('dsh-redteam.lang')
+    if (value === 'ru' || value === 'en') return value
+  } catch (e) { /* localStorage may be unavailable */ }
+  return RT.defaultLang || 'en'
+}
+
+RT.TabBody = function (props) {
+  var React = RT.React
+  var sessionId = props && props.sessionId ? String(props.sessionId) : ''
+  var langHook = React.useState(rtStoredLang())
+  var lang = langHook[0]
+  var setLang = langHook[1]
+  var tabHook = React.useState('flow')
+  var tab = tabHook[0]
+  var setTab = tabHook[1]
+  var phaseHook = React.useState(null)
+  var phaseFilter = phaseHook[0]
+  var setPhaseFilter = phaseHook[1]
+  var nodeHook = React.useState(null)
+  var selectedId = nodeHook[0]
+  var setSelectedId = nodeHook[1]
+  var drawerHook = React.useState(null)
+  var drawer = drawerHook[0]
+  var setDrawer = drawerHook[1]
+  var modalHook = React.useState(null)
+  var modal = modalHook[0]
+  var setModal = modalHook[1]
+  var findingHook = React.useState(null)
+  var finding = findingHook[0]
+  var setFinding = findingHook[1]
+  var toolFilterHook = React.useState('')
+  var toolFilter = toolFilterHook[0]
+  var setToolFilter = toolFilterHook[1]
+  var workerFilterHook = React.useState('')
+  var workerFilter = workerFilterHook[0]
+  var setWorkerFilter = workerFilterHook[1]
+  var toast = RT.useToast()
+
+  var live = RT.useSnapshot(sessionId, lang)
+  var actions = RT.useActions(sessionId, live.replace)
+  var snapshot = live.snapshot || {}
+  var engagement = snapshot.engagement || {}
+  var phases = snapshot.phases || []
+  var pending = (snapshot.approvals || []).filter(function (item) { return item.status === 'pending' })
+
+  RT.lang = lang
+
+  function t(key, vars) { return t90(lang, key, vars) }
+
+  // Adopt the engagement's language on first view when this browser has no
+  // explicit preference yet.
+  React.useEffect(function () {
+    if (!snapshot.lang || snapshot.lang === lang) return
+    var stored = null
+    try { stored = window.localStorage.getItem('dsh-redteam.lang') } catch (e) { /* ignore */ }
+    if (stored) return
+    setLang(snapshot.lang)
+    RT.applyLang(snapshot.lang)
+  }, [snapshot.lang])
+
+  function changeLang(next) {
+    setLang(next)
+    RT.applyLang(next)
+    try { window.localStorage.setItem('dsh-redteam.lang', next) } catch (e) { /* ignore */ }
+    if (sessionId) {
+      actions.act('setLang', { lang: next }).catch(function () { /* preference still applies locally */ })
+    }
+  }
+
+  function notify(kind, text) {
+    toast.show({ kind: kind, text: text })
+  }
+
+  function act(action, payload) {
+    return actions.act(action, payload)
+  }
+
+  function actWithToast(action, payload, successText) {
+    return act(action, payload).then(function (response) {
+      var message = response && response.result && response.result.message ? response.result.message : successText
+      notify('ok', message || t('toast.saved'))
+      return response
+    }).catch(function (error) {
+      notify('error', String(error.message || error))
+      throw error
+    })
+  }
+
+  var tabs = [
+    { id: 'flow', label: t('tab.flow'), icon: 'graph' },
+    { id: 'activity', label: t('tab.activity'), icon: 'list', count: (snapshot.toolRuns || []).length },
+    { id: 'findings', label: t('tab.findings'), icon: 'shield', count: (snapshot.findings || []).length },
+    { id: 'assets', label: t('tab.assets'), icon: 'globe', count: (snapshot.assets || []).length },
+    { id: 'report', label: t('tab.report'), icon: 'file' },
+    { id: 'audit', label: t('tab.audit'), icon: 'book' },
+  ]
+
+  var nextPhase = snapshot.nextPhase && snapshot.nextPhase.id ? snapshot.nextPhase.id : null
+  var canAdvance = Boolean(engagement.startedAt && nextPhase && nextPhase !== 'pre-engagement')
+
+  function pane() {
+    if (live.loading && !live.snapshot) {
+      return h90(RT.Empty, { title: t('common.loading'), icon: 'refresh' })
+    }
+    if (live.error && !live.snapshot) {
+      return h90(RT.Empty, { title: t('common.error'), hint: live.error },
+        h90(RT.Btn, { size: 'sm', onClick: live.reload }, t('common.retry')),
+      )
+    }
+    if (tab === 'activity') {
+      return h90(RT.components.Activity, {
+        snapshot: snapshot, lang: lang, phaseFilter: phaseFilter,
+        onPhaseFilter: setPhaseFilter, toolFilter: toolFilter, onToolFilter: setToolFilter,
+        workerFilter: workerFilter, onWorkerFilter: setWorkerFilter,
+        onKill: function (run) {
+          if (!window.confirm(t('activity.killConfirm'))) return
+          actWithToast('killRun', { id: run.id }, t('activity.kill')).catch(function () {})
+        },
+        onSelectNode: setSelectedId,
+      })
+    }
+    if (tab === 'findings') {
+      return h90('div', null,
+        h90(RT.components.Findings, {
+          snapshot: snapshot, lang: lang,
+          onOpen: function (node) { setFinding(node) },
+          onPromote: function (node) {
+            actWithToast('promoteFinding', { id: node.id }, t('findings.promoted')).catch(function () {})
+          },
+        }),
+      )
+    }
+    if (tab === 'assets') {
+      return h90(RT.components.Assets, { snapshot: snapshot, lang: lang })
+    }
+    if (tab === 'report') {
+      return h90(RT.components.ReportPanel, {
+        snapshot: snapshot, lang: lang, sessionId: sessionId, t: t,
+        act: function (action, payload) { return act(action, payload) },
+        onReload: function () { live.reload() },
+      })
+    }
+    if (tab === 'audit') {
+      return h90(RT.components.Audit, { snapshot: snapshot, lang: lang, t: t })
+    }
+    return h90('div', { style: { position: 'relative', minHeight: '100%' } },
+      !engagement.startedAt ? h90(RT.components.StartPanel, {
+        lang: lang, t: t,
+        onStart: function () { setDrawer('scope') },
+      }) : null,
+      h90(RT.components.FlowGraph, {
+        snapshot: snapshot,
+        phaseFilter: phaseFilter,
+        selectedId: selectedId,
+        onSelect: setSelectedId,
+        lang: lang,
+      }),
+      selectedId && RT.components.NodeInspector ? h90(RT.components.NodeInspector, {
+        node: (snapshot.nodes || []).filter(function (node) { return node.id === selectedId })[0],
+        snapshot: snapshot,
+        lang: lang,
+        onClose: function () { setSelectedId(null) },
+      }) : null,
+    )
+  }
+
+  return h90('div', { className: 'rt-root', lang: lang },
+    h90(RT.StyleTag),
+    h90(RT.components.StatusBar, {
+      snapshot: snapshot, lang: lang, busy: actions.busy,
+      onLang: changeLang,
+      onMode: function () { setModal({ kind: 'mode', next: engagement.mode === 'default' ? 'safe' : 'default' }) },
+      onScope: function () { setDrawer('scope') },
+      onTools: function () { setDrawer('tools') },
+      onWordlists: function () { setDrawer('wordlists') },
+      onOsint: function () { setDrawer('osint') },
+      onBrowser: function () { setDrawer('browser') },
+      onApi: function () { setDrawer('api') },
+      onEvidence: function () { setDrawer('evidence') },
+      onAudit: function () { setTab('audit') },
+      onApprovals: function () { setDrawer('approvals') },
+    }),
+    h90('div', { className: 'rt-main' },
+      h90(RT.components.PhaseStepper, {
+        snapshot: snapshot, lang: lang, filter: phaseFilter,
+        onFilter: setPhaseFilter,
+        onSetPhase: function (phaseId, status, note) {
+          var payload = { phase: phaseId, status: status }
+          if (note !== undefined) payload.note = note
+          var request = actWithToast('setPhase', payload, t('phase.status.' + status))
+          // The toast already reports the failure; keep the done control's
+          // fire-and-forget contract without an unhandled rejection.
+          request.catch(function () {})
+          return request
+        },
+      }),
+      h90('div', { className: 'rt-content' },
+        h90('div', { className: 'rt-narrow-phases', style: { display: 'none', padding: '6px 10px 0' } },
+          h90(RT.Select, {
+            value: phaseFilter || '',
+            onChange: function (event) { setPhaseFilter(event.target.value || null) },
+            style: { width: '100%' },
+            'aria-label': t('phase.title'),
+          },
+            h90('option', { value: '' }, t('phase.clearFilter')),
+            (phases || []).map(function (phase) {
+              return h90('option', { key: phase.id, value: phase.id }, t('phase.' + phase.id))
+            }),
+          ),
+        ),
+        h90('div', { className: 'rt-tabs', role: 'tablist' },
+          tabs.map(function (item) {
+            return h90('button', {
+              key: item.id, type: 'button', role: 'tab', className: 'rt-tab',
+              'aria-selected': tab === item.id,
+              onClick: function () { setTab(item.id) },
+            }, item.label, item.count ? ' ' + item.count : '')
+          }),
+        ),
+        engagement.startedAt && !engagement.roe.accepted
+          ? h90('div', { className: 'rt-banner safe', style: { margin: '8px 10px 0' } },
+            t('roe.required'),
+            h90('span', { className: 'rt-spacer' }),
+            h90(RT.Btn, { size: 'sm', onClick: function () { setDrawer('scope') } }, t('roe.accept')),
+          )
+          : null,
+        canAdvance && engagement.roe.accepted && tab !== 'report' && tab !== 'audit'
+          ? h90('div', { className: 'rt-row', style: { padding: '6px 10px 0', fontSize: 11.5 } },
+            h90('span', { className: 'rt-dim' }, t('status.progress') + ': ' + (snapshot.progress || 0) + '%'),
+            h90('span', { className: 'rt-spacer' }),
+            h90(RT.Btn, {
+              size: 'sm', onClick: function () {
+                actWithToast('setPhase', { phase: nextPhase, status: 'running' }, t('phase.setRunning')).catch(function () {})
+              },
+            }, t('phase.advance') + ' → ' + t('phase.' + nextPhase)),
+          )
+          : null,
+        h90('div', { className: 'rt-pane', role: 'tabpanel' },
+          h90(RT.ErrorBoundary, { key: tab, lang: lang }, pane()),
+        ),
+      ),
+    ),
+
+    drawer === 'scope' ? h90(RT.components.ScopeDrawer, {
+      snapshot: snapshot, lang: lang, busy: actions.busy, t: t,
+      onClose: function () { setDrawer(null) },
+      act: act,
+      onSaved: function () { setDrawer(null) },
+    }) : null,
+    drawer === 'tools' ? h90(RT.components.ToolManager, {
+      snapshot: snapshot, lang: lang, t: t, act: act,
+      onClose: function () { setDrawer(null) },
+    }) : null,
+    drawer === 'wordlists' ? h90(RT.components.Wordlists, {
+      snapshot: snapshot, lang: lang, sessionId: sessionId, t: t, act: act,
+      onClose: function () { setDrawer(null) },
+      onReload: function () { live.reload() },
+    }) : null,
+    drawer === 'osint' ? h90(RT.components.Osint, {
+      snapshot: snapshot, lang: lang, t: t, act: act,
+      onClose: function () { setDrawer(null) },
+    }) : null,
+    drawer === 'browser' && RT.components.BrowserDrawer ? h90(RT.components.BrowserDrawer, {
+      snapshot: snapshot, lang: lang, sessionId: sessionId, t: t, act: act,
+      onClose: function () { setDrawer(null) },
+      onReload: function () { live.reload() },
+    }) : null,
+    drawer === 'api' && RT.components.ApiDrawer ? h90(RT.components.ApiDrawer, {
+      snapshot: snapshot, lang: lang, sessionId: sessionId, t: t, act: act,
+      onClose: function () { setDrawer(null) },
+      onReload: function () { live.reload() },
+    }) : null,
+    drawer === 'evidence' && RT.components.EvidenceDrawer ? h90(RT.components.EvidenceDrawer, {
+      snapshot: snapshot, lang: lang, sessionId: sessionId, t: t, act: act,
+      onClose: function () { setDrawer(null) },
+      onReload: function () { live.reload() },
+    }) : null,
+    drawer === 'approvals' ? h90(RT.components.ApprovalsDrawer, {
+      snapshot: snapshot, lang: lang, t: t,
+      onClose: function () { setDrawer(null) },
+      onResolve: function (id, decision) {
+        actWithToast('resolveApproval', { id: id, decision: decision }, decision === 'deny' ? t('toast.denied') : t('toast.approved')).catch(function () {})
+      },
+    }) : null,
+
+    pending.length > 0 ? h90(RT.components.ApprovalPrompt, {
+      pending: pending, snapshot: snapshot, lang: lang, busy: Boolean(actions.busy),
+      onResolve: function (id, decision) {
+        actWithToast('resolveApproval', { id: id, decision: decision }, decision === 'deny' ? t('toast.denied') : t('toast.approved')).catch(function () {})
+      },
+    }) : null,
+
+    modal && modal.kind === 'mode' ? h90(RT.components.ModeModal, {
+      next: modal.next, lang: lang, busy: Boolean(actions.busy), t: t,
+      onClose: function () { setModal(null) },
+      onConfirm: function (next) {
+        actWithToast('setMode', { mode: next }, t('toast.modeChanged')).then(function () {
+          setModal(null)
+        }).catch(function () { setModal(null) })
+      },
+    }) : null,
+
+    finding ? h90(RT.components.FindingModal, {
+      node: finding, lang: lang, t: t,
+      onClose: function () { setFinding(null) },
+      onVerify: function (node) {
+        actWithToast('updateFinding', { id: node.id, status: 'verified' }, t('findings.verify')).then(function () {
+          setFinding(function (prev) { return prev ? Object.assign({}, prev, { status: 'verified' }) : prev })
+        }).catch(function () {})
+      },
+      onPromote: function (node) {
+        actWithToast('promoteFinding', { id: node.id }, t('findings.promoted')).then(function () {
+          setFinding(null)
+        }).catch(function () {})
+      },
+    }) : null,
+
+    toast.toast ? h90('div', { className: 'rt-toast ' + (toast.toast.kind === 'error' ? 'error' : 'ok'), role: 'status' },
+      h90(RT.Icon, { name: toast.toast.kind === 'error' ? 'x' : 'check' }),
+      h90('span', { className: 'rt-spacer' }, toast.toast.text),
+      h90(RT.Btn, { size: 'sm', variant: 'ghost', onClick: toast.clear }, h90(RT.Icon, { name: 'x' })),
+    ) : null,
+  )
+}
+
+/* ===== 99-register.js ===== */
+/* Red Team sidebar — registration into the native right Sidebar. */
+
+var RT_TAB_ID = 'dsh-redteam/panel'
+var RT_TAB_KIND = 'redteam'
+RT.defaultLang = RT.defaultLang || 'en'
+
+/** Guide-card glyph for the tab type. */
+function RedTeamGlyph(props) {
+  return RT.h(RT.Icon, { name: 'shield', size: (props && props.size) || 16 })
+}
+
+/**
+ * Register the tab type, its body and live chip title, then open the panel
+ * automatically for a session whose engagement is live (once per page load).
+ */
+function installRedTeamSurface(ctx) {
+  var disposers = []
+
+  if (ctx.locale && typeof ctx.locale.register === 'function') {
+    try {
+      var offLocale = ctx.locale.register('redteam', { en: RT.dicts.en, ru: RT.dicts.ru })
+      if (typeof offLocale === 'function') disposers.push(offLocale)
+    } catch (e) { /* the panel carries its own dictionaries */ }
+  }
+
+  if (ctx.slots && typeof ctx.slots.inject === 'function') {
+    disposers.push(ctx.slots.inject('sidebar.right.pane.tab', function () {
+      return ctx.slots.register({
+        name: 'sidebar.right.pane.tab',
+        key: RT_TAB_ID,
+      }, RT.TabBody)
+    }))
+    disposers.push(ctx.slots.inject('sidebar.right.pane.tab.title', function () {
+      return ctx.slots.register({
+        name: 'sidebar.right.pane.tab.title',
+        key: RT_TAB_ID,
+      }, function RedTeamTitle() {
+        return RT.t(RT.lang, 'app.title')
+      })
+    }))
+  }
+
+  var seat = ctx.inject(['sidebarRightTabs', 'sidebarRight'], function (injected) {
+    var tabs = injected.get('sidebarRightTabs')
+    var right = injected.get('sidebarRight')
+    if (!tabs) return undefined
+
+    var offType
+    try {
+      offType = tabs.register({
+        id: RT_TAB_ID,
+        kind: RT_TAB_KIND,
+        title: function () { return RT.t(RT.lang, 'app.title') },
+        guide: [{
+          id: 'redteam',
+          order: 18,
+          title: function () { return RT.t(RT.lang, 'app.title') },
+          description: function () { return RT.t(RT.lang, 'app.subtitle') },
+          icon: RedTeamGlyph,
+        }],
+      })
+    } catch (error) {
+      console.warn('[dsh-redteam] tab type registration failed:', error)
+      return undefined
+    }
+
+    var opened = new Set()
+    var timer
+    var unsubscribe
+    var disposeType = function () {
+      if (timer) clearInterval(timer)
+      if (typeof unsubscribe === 'function') unsubscribe()
+      if (typeof offType === 'function') offType()
+    }
+
+    // Auto-open once per session when the agent starts an engagement, so the
+    // operator sees the live panel without hunting for it. A session the user
+    // already closed stays closed for this page load.
+    if (right && right.mounted && typeof right.mounted.getSnapshot === 'function' && typeof right.openTab === 'function') {
+      var check = function () {
+        var id
+        try { id = right.mounted.getSnapshot() } catch (e) { return }
+        if (!id) return
+        var key = String(id)
+        if (opened.has(key)) return
+        fetch('/dsh-redteam/state?sessionId=' + encodeURIComponent(key), { cache: 'no-store' })
+          .then(function (response) { return response.ok ? response.json() : null })
+          .then(function (snapshot) {
+            if (!snapshot) return
+            // A pending Safe-mode decision is safety-critical: reveal the panel
+            // even if the operator closed it, once per pending request.
+            var pending = (snapshot.approvals || []).filter(function (item) { return item.status === 'pending' })[0]
+            if (pending) {
+              if (pending.id === lastApproval) return
+              lastApproval = pending.id
+              try { right.openTab(RT_TAB_KIND) } catch (error) { /* no mounted surface yet */ }
+              return
+            }
+            if (!snapshot.engagement || !snapshot.engagement.startedAt) return
+            if (opened.has(key)) return
+            opened.add(key)
+            try { right.openTab(RT_TAB_KIND) } catch (error) { /* no mounted surface yet */ }
+          })
+          .catch(function () { /* Host not reachable yet */ })
+      }
+      check()
+      try {
+        if (typeof right.mounted.subscribe === 'function') unsubscribe = right.mounted.subscribe(check)
+      } catch (e) { /* observable without subscribe */ }
+      timer = setInterval(check, 8000)
+      if (timer && timer.unref) timer.unref()
+    }
+
+    return disposeType
+  })
+  if (typeof seat === 'function') disposers.push(seat)
+
+  return function () {
+    for (var index = disposers.length - 1; index >= 0; index -= 1) {
+      try { disposers[index]() } catch (e) { /* already released */ }
+    }
+  }
+}
+
+return {
+  inject: ['slots', 'locale', 'sidebarRightTabs', 'sidebarRight'],
+  apply: function (ctx) {
+    // Start in the language the rest of the UI uses unless the operator already
+    // chose one for this panel.
+    try {
+      if (ctx.locale && typeof ctx.locale.getLocale === 'function') {
+        var current = ctx.locale.getLocale()
+        var id = current && (current.id || current.locale)
+        if (id && String(id).toLowerCase().indexOf('ru') === 0) RT.defaultLang = 'ru'
+      }
+    } catch (e) { /* locale service may not be ready */ }
+
+    var dispose = installRedTeamSurface(ctx)
+    ctx.effect(function () { return dispose })
+  },
+}
+
+  },
+});

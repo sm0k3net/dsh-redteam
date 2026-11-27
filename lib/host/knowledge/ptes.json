@@ -1,0 +1,281 @@
+{
+  "framework": "Penetration Testing Execution Standard (PTES)",
+  "version": "1.0",
+  "source": "http://www.pentest-standard.org/",
+  "retrievedAt": "2026-11-26",
+  "ptesPhases": [
+    {
+      "id": 1,
+      "name": "Pre-engagement Interactions",
+      "objective": "Agree scope, rules of engagement, and success criteria before any testing begins.",
+      "activities": [
+        "Define objectives, in-scope and out-of-scope assets, and exclusions",
+        "Sign the rules of engagement and written authorization with the client",
+        "Agree test windows, emergency contacts, escalation path, and status reporting",
+        "Agree data-handling, evidence retention, and cleanup expectations",
+        "Select the testing approach and produce a high-level test plan"
+      ],
+      "deliverables": ["Signed rules of engagement", "Scope and exclusions document", "Communication and escalation plan", "Test plan"],
+      "gate": "Rules of engagement accepted, scope non-empty, and contacts, windows, and exclusions agreed.",
+      "mappedDomainPhaseIds": ["pre-engagement"]
+    },
+    {
+      "id": 2,
+      "name": "Intelligence Gathering",
+      "objective": "Build an accurate picture of the target's external and internal footprint.",
+      "activities": [
+        "Passive OSINT on the organization, domains, and public exposures",
+        "DNS enumeration and subdomain discovery",
+        "Network scanning and service/version detection",
+        "Technology and framework fingerprinting",
+        "Review leaked credentials, metadata, and public repositories"
+      ],
+      "deliverables": ["Asset inventory", "Network and service map", "Technology stack list", "Attack surface register"],
+      "gate": "In-scope assets identified and fingerprinted; entry points recorded as facts with evidence.",
+      "mappedDomainPhaseIds": ["recon", "enumeration"]
+    },
+    {
+      "id": 3,
+      "name": "Threat Modeling",
+      "objective": "Turn the attack surface into prioritized, testable threat hypotheses.",
+      "activities": [
+        "Identify actors, assets, and business processes at risk",
+        "Map trust boundaries and data flows",
+        "Enumerate threat scenarios and attack paths",
+        "Rank hypotheses by business impact and likelihood",
+        "Select WSTG test cases and ATT&CK techniques per hypothesis"
+      ],
+      "deliverables": ["Threat model", "Prioritized hypotheses", "Technique selection per hypothesis"],
+      "gate": "Every in-scope asset has at least one hypothesis and a planned test technique.",
+      "mappedDomainPhaseIds": ["enumeration", "vulnerability-analysis"]
+    },
+    {
+      "id": 4,
+      "name": "Vulnerability Analysis",
+      "objective": "Discover and validate weaknesses without exploiting them destructively.",
+      "activities": [
+        "Execute the selected OWASP WSTG test cases",
+        "Review configuration, patching, and hardening",
+        "Run authenticated and unauthenticated scans where authorized",
+        "Manually validate scanner output and eliminate false positives",
+        "Map each confirmed weakness to CWE, OWASP, CVSS, and a remediation"
+      ],
+      "deliverables": ["Validated weakness list with evidence", "CWE/OWASP/CVSS mapping", "Initial risk ranking"],
+      "gate": "Candidates validated or rejected with recorded evidence; no untested high-value entry point remains.",
+      "mappedDomainPhaseIds": ["vulnerability-analysis"]
+    },
+    {
+      "id": 5,
+      "name": "Exploitation",
+      "objective": "Prove exploitability with the least-impact technique that demonstrates real risk.",
+      "activities": [
+        "Craft and run proof-of-concept exploits within the rules of engagement",
+        "Establish a foothold only as far as the objective requires",
+        "Capture real exit codes, commands, stdout, and stderr as evidence",
+        "Document preconditions, side effects, and affected assets",
+        "Avoid destructive, denial-of-service, or data-destroying payloads"
+      ],
+      "deliverables": ["Exploitation evidence", "Reproducible proof-of-concept steps", "Affected assets and impact statement"],
+      "gate": "Exploitation proven with reproducible evidence, scope respected, and no collateral impact.",
+      "mappedDomainPhaseIds": ["exploitation"]
+    },
+    {
+      "id": 6,
+      "name": "Post Exploitation",
+      "objective": "Determine the business impact of a compromise and clean up afterwards.",
+      "activities": [
+        "Escalate privileges and identify effective access level",
+        "Move laterally only inside the authorized scope",
+        "Demonstrate access to sensitive data with minimum necessary collection",
+        "Record the attack narrative, hops, and business impact",
+        "Remove artifacts, persistence, and staged data, then verify cleanup"
+      ],
+      "deliverables": ["Attack narrative", "Compromised asset list", "Impact assessment", "Cleanup record"],
+      "gate": "Impact demonstrated with minimal data, all artifacts and persistence removed, cleanup verified.",
+      "mappedDomainPhaseIds": ["privilege-escalation", "lateral-movement", "post-exploitation"]
+    },
+    {
+      "id": 7,
+      "name": "Reporting",
+      "objective": "Deliver an accurate, evidence-based report and actionable remediation guidance.",
+      "activities": [
+        "Consolidate findings and assign CVSS v3.1 severity and priority",
+        "Write the executive summary and technical sections",
+        "Map findings to OWASP, CWE, and applicable compliance controls",
+        "Quality-review every claim against stored evidence",
+        "Deliver the report and debrief stakeholders"
+      ],
+      "deliverables": ["Final report", "Executive summary", "Remediation roadmap", "Retest plan"],
+      "gate": "Every finding is traceable to store evidence; the report is reviewed and delivered.",
+      "mappedDomainPhaseIds": ["reporting"]
+    }
+  ],
+  "phaseMap": {
+    "pre-engagement": [1],
+    "recon": [2],
+    "enumeration": [2, 3],
+    "vulnerability-analysis": [3, 4],
+    "exploitation": [5],
+    "privilege-escalation": [6],
+    "lateral-movement": [6],
+    "post-exploitation": [6],
+    "reporting": [7]
+  },
+  "phases": [
+    {
+      "id": "pre-engagement",
+      "order": 1,
+      "name": "Pre-engagement",
+      "ptesPhase": 1,
+      "ptesPhases": [1],
+      "objective": "Establish authorization, scope, and rules of engagement before touching any target.",
+      "activities": [
+        "Collect the engagement name, client, and authorized scope (targets, CIDRs, domains, exclusions)",
+        "Confirm the signed rules of engagement, contact details, and valid test window",
+        "Confirm the engagement mode (safe or default) and approval rules",
+        "Agree success criteria, reporting cadence, and emergency stop procedure"
+      ],
+      "deliverables": ["Recorded engagement scope", "Accepted rules of engagement", "Engagement plan"],
+      "gate": "roe.accepted is true and scope contains at least one target, CIDR, or domain."
+    },
+    {
+      "id": "recon",
+      "order": 2,
+      "name": "Reconnaissance",
+      "ptesPhase": 2,
+      "ptesPhases": [2],
+      "objective": "Map the in-scope attack surface passively and with low-impact active probes.",
+      "activities": [
+        "Passive OSINT on domains, certificates, and public exposures",
+        "DNS and subdomain enumeration",
+        "Port and service discovery on in-scope addresses only",
+        "Technology fingerprinting and content discovery",
+        "Record every discovered asset as an asset node with evidence"
+      ],
+      "deliverables": ["Asset inventory", "Service map", "Attack surface register"],
+      "gate": "In-scope assets and entry points are recorded as facts or assets with supporting evidence."
+    },
+    {
+      "id": "enumeration",
+      "order": 3,
+      "name": "Enumeration",
+      "ptesPhase": 2,
+      "ptesPhases": [2, 3],
+      "objective": "Enumerate users, roles, endpoints, parameters, and versions needed to select tests.",
+      "activities": [
+        "Enumerate users, roles, and account policy",
+        "Enumerate endpoints, parameters, headers, and API operations",
+        "Enumerate versions, patches, and exposed management interfaces",
+        "Refine the threat model with the collected detail"
+      ],
+      "deliverables": ["Endpoint and parameter inventory", "Identity and role inventory", "Refined test plan"],
+      "gate": "Every in-scope application has mapped entry points and a selected WSTG test set."
+    },
+    {
+      "id": "vulnerability-analysis",
+      "order": 4,
+      "name": "Vulnerability Analysis",
+      "ptesPhase": 4,
+      "ptesPhases": [3, 4],
+      "objective": "Validate weaknesses against the threat model using the disciplined WSTG test set.",
+      "activities": [
+        "Execute selected OWASP WSTG v4.2 test cases",
+        "Verify configuration, patching, and hardening gaps",
+        "Manually validate scanner results and remove false positives",
+        "Attach evidence to every finding and reject unsupported candidates"
+      ],
+      "deliverables": ["Validated findings with evidence", "CWE/OWASP/CVSS mapping", "Coverage record of tested WSTG IDs"],
+      "gate": "Each candidate is validated or rejected with evidence; tested WSTG IDs are recorded in node meta."
+    },
+    {
+      "id": "exploitation",
+      "order": 5,
+      "name": "Exploitation",
+      "ptesPhase": 5,
+      "ptesPhases": [5],
+      "objective": "Prove exploitability with minimal impact and maximum evidence quality.",
+      "activities": [
+        "Prepare the least-impact payload that demonstrates the finding",
+        "Request Safe mode approval through the approval flow when required",
+        "Execute the proof of concept and capture the real exit code and output",
+        "Record preconditions, observed side effects, and affected assets"
+      ],
+      "deliverables": ["Reproducible proof of concept", "Tool run and exit-code evidence", "Impact statement"],
+      "gate": "Exploitation evidence is stored, reproducible, and within scope; no unauthorized damage occurred."
+    },
+    {
+      "id": "privilege-escalation",
+      "order": 6,
+      "name": "Privilege Escalation",
+      "ptesPhase": 6,
+      "ptesPhases": [6],
+      "objective": "Determine the highest privilege realistically obtainable from the foothold.",
+      "activities": [
+        "Enumerate local and domain privileges from the foothold",
+        "Attempt only in-scope escalation techniques",
+        "Document the escalation path and required preconditions",
+        "Record the resulting privilege level as a finding"
+      ],
+      "deliverables": ["Escalation path", "Privilege evidence", "Resulting access level"],
+      "gate": "Escalation is proven with evidence or documented as not exploitable within scope."
+    },
+    {
+      "id": "lateral-movement",
+      "order": 7,
+      "name": "Lateral Movement",
+      "ptesPhase": 6,
+      "ptesPhases": [6],
+      "objective": "Assess how far an attacker could move inside the authorized network.",
+      "activities": [
+        "Identify reachable in-scope hosts and services",
+        "Use authorized credentials or sessions only",
+        "Record each hop with source, destination, and technique",
+        "Stop immediately at the scope boundary"
+      ],
+      "deliverables": ["Lateral movement map", "Per-hop evidence", "Reachable asset list"],
+      "gate": "Every hop stays inside scope and is recorded; no out-of-scope host was touched."
+    },
+    {
+      "id": "post-exploitation",
+      "order": 8,
+      "name": "Post-exploitation",
+      "ptesPhase": 6,
+      "ptesPhases": [6],
+      "objective": "Quantify business impact with minimum data and leave the environment unchanged.",
+      "activities": [
+        "Demonstrate access to sensitive data only to the extent required",
+        "Capture minimal proof and redact secrets",
+        "Document business impact and affected data classes",
+        "Remove uploaded artifacts, accounts, and persistence, then verify"
+      ],
+      "deliverables": ["Impact assessment", "Minimal proof artifacts", "Cleanup verification record"],
+      "gate": "Cleanup verified, no persistence remains, and collected data is minimized and secured."
+    },
+    {
+      "id": "reporting",
+      "order": 9,
+      "name": "Reporting",
+      "ptesPhase": 7,
+      "ptesPhases": [7],
+      "objective": "Produce a defensible report generated only from the recorded session store.",
+      "activities": [
+        "Generate the report from the store snapshot, never from memory",
+        "Rate findings with CVSS v3.1 and map CWE/OWASP/WSTG",
+        "Provide concrete, prioritized remediation for every finding",
+        "Review, deliver, and archive the report with the engagement ID"
+      ],
+      "deliverables": ["Executive summary", "Technical findings", "Remediation roadmap", "Retest plan"],
+      "gate": "Every finding references stored evidence and the report was generated from the store."
+    }
+  ],
+  "severity": {
+    "cvssVersion": "3.1",
+    "bands": [
+      {"id": "none", "label": "None", "min": 0.0, "max": 0.0},
+      {"id": "low", "label": "Low", "min": 0.1, "max": 3.9},
+      {"id": "medium", "label": "Medium", "min": 4.0, "max": 6.9},
+      {"id": "high", "label": "High", "min": 7.0, "max": 8.9},
+      {"id": "critical", "label": "Critical", "min": 9.0, "max": 10.0}
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+# FAQ
+
+Short answers to the questions that come up before and during a first engagement. Each answer is
+grounded in the plugin's code or the repository docs; environment-dependent claims say so.
+
+### Is it legal to use this?
+
+Only against systems you own or have explicit written authorization to test. Unauthorized access is
+a criminal offence in most jurisdictions. Scope, RoE and approvals keep authorized work inside its
+authorization; they are not a licence.
+
+### Which versions does it need?
+
+DeepSeek Harness `0.2.2-rc.3` or newer and Node.js 20 or newer. CI runs the suite on Node 20 and 22.
+There are no npm runtime dependencies.
+
+### Is Docker required?
+
+No. Docker powers the Kali toolbox; without it the plugin runs binaries already on the host `PATH`
+in a marked degraded mode. Installing and removing packages always needs the container, and `apt`
+never touches the host.
+
+### How do approvals work?
+
+Safe mode is the default. Exploitation, privesc, lateral, exfiltration, credential and
+credential_dump categories create a card showing the command, target, phase, rationale and impact.
+The operator approves once, approves for the phase, or denies; no answer within
+`approvalTimeoutMs` (5 min) expires the request and the call returns a denial.
+
+### Can the agent approve its own action?
+
+No. Approval resolution, RoE acceptance and mode switching are operator actions in the HTTP bridge;
+the engine rejects them for any other actor, and the agent's tools have no equivalent call.
+
+### What else can the agent not do?
+
+It cannot change scope, accept the RoE, lower a tool's category to dodge a gate, redirect out of
+scope, or act before an engagement exists. The doctrine also refuses worm-like behaviour,
+unapproved persistence and exfiltration beyond the approved scope.
+
+### Where is everything stored?
+
+Under `$DSH_HOME/redteam/` (default `~/.dsh/redteam`): `sessions/`, `audit/`, `reports/`,
+`evidence/`, `artifacts/`, `wordlists/` and `keys/`. Directories are `0700`, files `0600`, JSON is
+written atomically and the audit file is append-only.
+
+### Is state per session or global?
+
+Per session. Each chat session has its own engagement, graph, audit trail, evidence and reports. A
+second `pentest_start_engagement` in the same session is refused; use `pentest_update_engagement`.
+Two sessions means two separate engagements.
+
+### Can it work offline?
+
+Mostly. Bundled wordlists, the methodology base, reports, evidence, the panel and the test suite
+need no network. OSINT, AI wordlists, the Kali image pull and `apt` installs need connectivity;
+Docker and Chromium are local processes.
+
+### What data leaves the machine?
+
+Target traffic during testing (inside scope); the query and key to the OSINT provider you chose;
+the AI prompt to the Host model route, category and instruction only by default, context only with
+consent. There is no telemetry and no phone-home path.
+
+### Are API keys mandatory?
+
+No. The plugin installs and runs without keys. Keys are needed only for connectors that declare
+them (Shodan, VirusTotal, Hunter, HIBP, AbuseIPDB, SecurityTrails, Censys, FOFA, ZoomEye, DeHashed,
+LeakCheck); others work keyless or at a lower rate. AI wordlists need a model route, not a key.
+
+### How are secrets stored?
+
+First hit wins: DSH credential service, environment, `$DSH_HOME/osint-keys.env` (0600), then the
+plugin's `keys` object. Values never reach the page, tool output, audit trail or a report. Set keys
+in the OSINT drawer instead of committing them to a profile.
+
+### Are reports auditable?
+
+Yes. Reports render from the stored graph, findings, approvals, runs and audit trail, never from
+model memory. Each report carries the engagement id and an audit appendix, marks itself `draft`
+before closure, and cites evidence by stored SHA-256.
+
+### Can I use custom wordlists?
+
+Yes. Upload a `.txt` of up to 32 MB into a category, or place files in
+`$DSH_HOME/redteam/wordlists/`. `pentest_resolve_wordlist` returns the path the active runtime uses
+and `pentest_wordlists` lists everything with line counts. Bundled lists cannot be removed.
+
+### Which standards are bundled?
+
+PTES phases, OWASP WSTG v4.2 (97 tests), OWASP Top 10 for Web, API, LLM and Mobile, NIST SP
+800-115, CWE (62) and MITRE ATT&CK (57). `pentest_methodology` queries them and recommends tests for
+an asset type or technology.
+
+### Why PTES, and can I use another framework?
+
+The phase engine is fixed to the nine PTES phases with one-step-forward gating and backtracking.
+There is no alternative engine, but WSTG, OWASP, CWE, ATT&CK and NIST are available as data for
+mapping findings. Changing gate order is a product decision, not a config option.
+
+### Can I use it headless, without the sidebar?
+
+Agent tools work in any session and the bridge serves state and downloads without a rendered panel.
+But RoE acceptance, mode switching and approval resolution are operator actions reachable only
+through that bridge, so gated work needs a human at a UI (or an equivalent operator call).
+
+### Is there an HTTP API for automation?
+
+The bridge registers `/dsh-redteam/*`: `health`, `state`, `stream` (SSE), `action`, `report`,
+`wordlist`, `wordlist/upload`, `browser/screenshot`, `evidence/file` and `evidence/package`. They are
+same-origin, method-allowlisted and body-capped. They exist for the panel; treat them as an internal
+contract, not a versioned public API.
+
+### Does it support languages other than English?
+
+The panel and reports ship in English and Russian; report language is independent of UI language.
+Code, comments and docs are English.
+
+### How do I reset an engagement?
+
+There is no reset control. State is one JSON document per session under `redteam/sessions/`, plus a
+separate audit file and evidence/report directories. With DSH stopped you can remove that session's
+file (and optionally its directories) to start clean; prefer a new session for a new client.
+
+### What licence applies?
+
+MIT. Bundled wordlists are compact derivatives of SecLists (MIT) and its upstream corpora; the
+methodology data cites OWASP, NIST, MITRE and the PTES project. See
+[LICENSE](https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE) and
+[docs/ATTRIBUTION.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ATTRIBUTION.md).
+
+### How do I report a bug or a vulnerability?
+
+Bugs and feature requests go to
+[GitHub Issues](https://github.com/sm0k3net/dsh-redteam/issues); Discussions is not enabled.
+Security problems — scope bypass, approval bypass, audit tampering, credential leak, path
+traversal — go privately through
+[SECURITY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md).
+
+Related: [Configuration](Configuration), [Troubleshooting](Troubleshooting) and [scope and safety](Scope-and-Safety).

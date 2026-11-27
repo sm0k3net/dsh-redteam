@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Red Team",
+    "description": "PTES engagement control panel in the right sidebar: live Goal–Intent–Fact–Finding–Asset graph, tool activity, Kali tool lifecycle, wordlists, OSINT, Safe-mode approvals, and report generation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

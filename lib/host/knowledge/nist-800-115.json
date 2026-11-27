@@ -1,0 +1,74 @@
+{
+  "framework": "NIST Special Publication 800-115",
+  "title": "Technical Guide to Information Security Testing and Assessment",
+  "version": "SP 800-115 (September 2008)",
+  "source": "https://csrc.nist.gov/pubs/sp/800/115/final",
+  "retrievedAt": "2026-11-26",
+  "phases": [
+    {
+      "id": "planning",
+      "order": 1,
+      "name": "Planning",
+      "objective": "Define the assessment scope, objectives, rules of engagement, and logistics before testing.",
+      "activities": [
+        "Define assessment goals, scope, and rules of engagement",
+        "Identify constraints, legal requirements, and operational windows",
+        "Develop the assessment plan and select techniques and tools",
+        "Coordinate authorization, contacts, and reporting requirements"
+      ],
+      "deliverables": ["Assessment plan", "Rules of engagement", "Scope and schedule", "Contact list"],
+      "gate": "Plan approved, written authorization obtained, and scope agreed.",
+      "mappedDomainPhases": ["pre-engagement"]
+    },
+    {
+      "id": "discovery",
+      "order": 2,
+      "name": "Discovery",
+      "objective": "Collect information about the target environment and identify potential vulnerabilities.",
+      "activities": [
+        "Network discovery and port scanning of in-scope hosts",
+        "Service and version identification",
+        "Vulnerability scanning and host/application enumeration",
+        "Document the topology and attack surface"
+      ],
+      "deliverables": ["Asset and service inventory", "Scan results and analysis", "Preliminary findings"],
+      "gate": "In-scope hosts and services identified and scan data reviewed for false positives.",
+      "mappedDomainPhases": ["recon", "enumeration", "vulnerability-analysis"]
+    },
+    {
+      "id": "attack",
+      "order": 3,
+      "name": "Attack",
+      "objective": "Exploit identified vulnerabilities to determine actual impact, strictly within authorization.",
+      "activities": [
+        "Validate exploits for confirmed vulnerabilities",
+        "Attempt privilege escalation and lateral movement within scope",
+        "Test access to sensitive data and business functions",
+        "Document results and minimize operational impact"
+      ],
+      "deliverables": ["Exploitation evidence", "Impact assessment", "Validated findings"],
+      "gate": "Exploitation results validated and recorded; no unauthorized damage or out-of-scope access.",
+      "mappedDomainPhases": ["exploitation", "privilege-escalation", "lateral-movement", "post-exploitation"]
+    },
+    {
+      "id": "reporting",
+      "order": 4,
+      "name": "Reporting",
+      "objective": "Deliver findings, risk ratings, and remediation guidance to stakeholders.",
+      "activities": [
+        "Analyze results and assign risk ratings",
+        "Document countermeasures and remediation guidance",
+        "Produce the assessment report and executive summary",
+        "Debrief stakeholders and agree follow-up actions"
+      ],
+      "deliverables": ["Assessment report", "Risk ratings", "Remediation plan", "Executive briefing"],
+      "gate": "Report reviewed, findings traceable to evidence, and delivered to stakeholders.",
+      "mappedDomainPhases": ["reporting"]
+    }
+  ],
+  "testTypes": [
+    {"id": "vulnerability-scanning", "name": "Vulnerability Scanning", "description": "Automated or manual checks for known weaknesses and missing patches."},
+    {"id": "penetration-testing", "name": "Penetration Testing", "description": "Simulated attack that validates exploitability and measures impact."},
+    {"id": "security-assessment", "name": "Security Assessment", "description": "Broader review of policies, architecture, and controls combined with technical testing."}
+  ]
+}

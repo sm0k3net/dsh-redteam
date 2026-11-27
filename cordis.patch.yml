@@ -1,0 +1,46 @@
+- insert:
+    - id: dsh-redteam
+      name: 'dsh-redteam'
+      config:
+        # "safe" gates every exploitation-class call behind an operator approval.
+        # A stored engagement keeps its own mode; this is the first-install default.
+        defaultMode: safe
+        dockerBin: docker
+        containerName: dsh-redteam-kali
+        image: kalilinux/kali-rolling
+        containerWordlistDir: /opt/redteam/wordlists
+        # Hardening applies when the plugin creates a NEW container. The current
+        # container is never recreated unless ensure({recreate:true}) is called.
+        hardened: true
+        capDrop: [ALL]
+        capAdd: [NET_RAW, NET_ADMIN, CHOWN, DAC_OVERRIDE, FOWNER, FSETID, SETGID, SETUID, MKNOD]
+        noNewPrivileges: true
+        init: true
+        pidsLimit: 2048
+        memory: ''
+        cpus: ''
+        # When Docker is unavailable the host toolchain may be used instead.
+        # Installation/removal still requires the Kali container.
+        allowHostFallback: true
+        execTimeoutMs: 900000
+        approvalTimeoutMs: 300000
+        maxAuditTail: 400
+        # AI expansion of wordlists uses the Host model route. Engagement context
+        # (targets, technologies, observed paths) needs explicit operator consent
+        # unless this flag allows it by default.
+        browser:
+          # Empty executable auto-discovers Playwright Chromium or a PATH browser.
+          executable: ''
+          maxSessions: 3
+          idleTimeoutMs: 600000
+          headless: true
+          allowOutOfScope: false
+          noSandbox: false
+          width: 1440
+          height: 900
+        aiEnhancement:
+          enabled: true
+          provider: ''
+          model: ''
+          maxCandidates: 300
+          allowRemoteContext: false

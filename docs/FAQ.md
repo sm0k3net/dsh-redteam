@@ -1,0 +1,201 @@
+# Frequently asked questions
+
+Short answers, each pointing at the document that goes further. Installation detail is in
+[INSTALL.md](INSTALL.md), the panel in [USER-GUIDE.md](USER-GUIDE.md), the tools in
+[TOOLS.md](TOOLS.md), the rules in [SAFETY.md](SAFETY.md).
+
+## Is this legal to use?
+
+The software is legal; using it against a system without prior written authorization is not. The
+plugin is a professional testing tool built for engagements you have been hired or permitted to
+run. It does not verify that permission for you, and the authors accept no liability for misuse.
+Read [SAFETY.md](SAFETY.md) before the first engagement.
+
+## Which DSH version does it need?
+
+DeepSeek Harness `0.2.2-rc.3` or newer, and Node.js 20+. The plugin has no npm dependencies, so
+there is nothing else to install for the Host half. See [INSTALL.md](INSTALL.md#requirements).
+
+## Do I need Docker?
+
+No. Docker is needed only for the Kali toolbox: creating `dsh-redteam-kali`, installing and
+removing packages. Without a reachable daemon the plugin runs binaries already on `PATH` in a
+degraded mode the panel labels `host`, and installation stays disabled. Most of the plugin —
+store, graph, wordlists, OSINT, browser, API testing, evidence, reports — works either way.
+
+## Can the agent exploit a target without my approval?
+
+Not in the default Safe mode. Tool runs in the `exploitation`, `privesc`, `lateral`,
+`exfiltration`, `credential` and `credential_dump` categories block on an approval card that
+shows the exact command, target, phase, rationale and expected impact. Only the operator can
+approve it. After the Rules of Engagement are accepted you may switch to DEFAULT, which removes
+the per-action gate but keeps scope, audit and the authorization disclaimer.
+
+## Can the agent accept the Rules of Engagement?
+
+No. `acceptRoe` rejects any actor other than the operator, and there is no tool that exposes it.
+The agent can start an engagement with a scope, but it cannot authorize itself. The same holds
+for resolving approvals and switching modes.
+
+## Can the agent change the scope or the mode?
+
+No. The `pentest_scope` tool is registered but refuses an agent actor: the call reaches
+`updateScope`, which rejects it and audits the attempt as `scope_denied`. Mode changes are
+operator-only as well. Scope is an authorization boundary, so only the panel's bridge may move
+it.
+
+## Where is my data stored?
+
+Under `$DSH_HOME/redteam/` (default `~/.dsh/redteam/`): `sessions/` for engagement state,
+`audit/` for the append-only JSONL trail, `reports/`, `evidence/`, `artifacts/`, `wordlists/` and
+`browser-profiles/`. OSINT keys, when the credential service is not used, live outside that tree
+in `$DSH_HOME/osint-keys.env`. The full table is in
+[INSTALL.md](INSTALL.md#what-happens-to-the-state).
+
+## Is state per session or global?
+
+Per session. Everything is keyed by the DSH session id: the engagement, phases, graph, tool runs,
+approvals, audit trail, reports and evidence. The panel is per-session too, which is why the
+sidebar entry appears for a session rather than globally, and why two sessions get two separate
+engagements.
+
+## Does it work offline?
+
+Mostly. The store, phases, graph, methodology knowledge base, bundled wordlists, reports, PDF
+generation and in-container tools need no internet. OSINT connectors and web or API testing need
+network access to their targets, and AI wordlist enhancement needs a Host model route, which can
+be a local provider.
+
+## Does it send engagement data anywhere?
+
+Only when you ask it to. OSINT lookups send the query to the service you selected. AI wordlist
+enhancement sends the category and instruction, and sends target, technologies or observed paths
+only with explicit consent (`aiEnhancement.allowRemoteContext` or the drawer checkbox, which
+becomes `consent: true`). There is no telemetry, no analytics endpoint and no vendor callback.
+
+## Which OSINT keys are mandatory?
+
+None. crt.sh, ipinfo, NVD, OTX, GreyNoise, EmailRep, GitHub Advisories and ExploitDB work with no
+key at all (some with lower limits), and every keyed connector returns an explicit
+`not-configured` result instead of inventing data. The full environment-variable table is in
+[INSTALL.md](INSTALL.md#optional-osint-api-keys).
+
+## Are the reports auditable?
+
+Yes, by construction. Reports are rendered from the stored engagement — findings, tool runs,
+approvals, evidence register and audit appendix — never from model memory. Every evidence record
+carries a SHA-256 and the vault packages with `manifest.json` and `sha256sums.txt`, so a reviewer
+can verify integrity independently. `pentest_report` produces a draft; `pentest_complete_engagement`
+refuses to finish while phases are open and produces the final set.
+
+## Can I use my own wordlists?
+
+Yes. The Wordlists drawer uploads a text file (validated name, 32 MB cap), and the agent resolves
+any list to a path the active runtime can use with `pentest_resolve_wordlist`. AI-generated lists
+are written the same way and marked `source: "ai"`. Bundled lists are compact derivatives of
+SecLists and stay read-only.
+
+## Which standards are bundled?
+
+PTES phases; OWASP WSTG v4.2 (97 tests); OWASP Top 10 for Web 2021, API 2023, LLM 2025 and Mobile
+2024 (10 items each); NIST SP 800-115; 62 CWE entries; 57 MITRE ATT&CK techniques. They ship as
+JSON under `lib/host/knowledge/` and are queried with `pentest_methodology`, so the agent cites
+them instead of recalling them.
+
+## Why PTES and not another methodology?
+
+PTES supplies the phase backbone the engine enforces: one step forward at a time, with gates and
+free backtracking when new facts invalidate a finding. The other standards are reference data
+rather than a competing process — WSTG test ids, OWASP categories, CWE, ATT&CK and NIST controls
+are attached to findings and coverage so an engagement can be reported against whichever frame
+the client asks for.
+
+## Can I run it headless without the UI?
+
+The `pentest_*` tools work with no browser open, and state is fully persisted. Operator-only
+actions — RoE acceptance, mode switching, approval resolution — are performed through the same
+HTTP bridge the panel uses, so a headless operator can call `POST /dsh-redteam/action` from the
+DSH host. The panel is a convenience over that bridge, not a requirement for the agent half.
+
+## Does it support English and Russian?
+
+Yes. The panel header toggles language and persists it per browser; the Host accepts the same
+language for messages and reports, and the client dictionaries and report templates are complete
+in both. English is the source language; Russian is a full translation, not a partial fallback.
+
+## Is there an API?
+
+There is an HTTP bridge under `/dsh-redteam` on the DSH Web server: `health`, `state`, `action`,
+`report`, `wordlist`, `wordlist/upload`, `evidence/file`, `evidence/package`,
+`browser/screenshot` and a server-sent `stream`. It is a local operator surface, not a public
+remote API: requests are accepted from the DSH host, mutating routes require a same-origin
+request, and operator-only actions stay operator-only. See [ARCHITECTURE.md](ARCHITECTURE.md) and
+[DEVELOPMENT.md](DEVELOPMENT.md#the-http-bridge-contract).
+
+## Can two sessions share an engagement?
+
+No. State is keyed by session id, so two sessions own two engagements. If you want a second
+window on the same work, open the panel in the same session — the panel is per session, and the
+agent's tools always resolve the engagement from the calling session.
+
+## How are secrets stored?
+
+As OSINT credentials only. They resolve through the DSH credential service, then the process
+environment, then `$DSH_HOME/osint-keys.env` (mode `0600`), then the plugin row. Values are never
+returned to the page, never written to tool output and never written to the audit trail.
+`describe` exposes only whether a key is configured and which layer answered.
+
+## How do I reset everything?
+
+Per engagement, the bridge action `resetEngagement` clears the engagement, graph, runs and
+approvals for that session while keeping the audit trail. For a full wipe, remove the state tree:
+
+```bash
+rm -rf "${DSH_HOME:-$HOME/.dsh}/redteam"
+```
+
+The Kali container is separate: `docker rm -f dsh-redteam-kali`. Uninstalling the plugin does not
+delete either.
+
+## Can I stop a runaway command?
+
+Yes. Runs started by `pentest_exec` are tracked with their process, the Activity tab has a kill
+control, and the bridge action is `killRun`. The executor also enforces `execTimeoutMs` (default
+15 minutes) and caps captured output, so a hung tool cannot hold a phase forever.
+
+## Are findings verified automatically?
+
+No. A finding records a status (`unverified`, `verified`, `exploited` or `reported`) that the
+agent or the operator sets, together with CVSS, CWE, OWASP and WSTG references and the evidence
+that proves it. The plugin does not infer exploitation from a banner and does not promote a
+finding into the report without a stored record behind it.
+
+## What happens if I close the panel mid-engagement?
+
+Nothing stops. The agent keeps working, state stays on disk, and reopening the tab restores the
+live view from the store. One exception matters: a pending approval is still a pending approval,
+and it expires after `approvalTimeoutMs` (five minutes by default) whether or not the panel is
+open.
+
+## Can I import results from another tool?
+
+Partly. `pentest_evidence_add` stores text, JSON or an existing file as evidence, but a file path
+must sit under `$DSH_HOME/redteam/artifacts` or `$DSH_HOME/redteam/evidence` — the vault refuses
+to copy arbitrary files, which prevents the plugin from becoming an exfiltration path. Findings,
+assets and facts are then recorded with `pentest_add_*` against that evidence.
+
+## Does it run on macOS or Windows?
+
+The plugin code is platform-neutral Node, but this project is developed and verified on Linux.
+Two conveniences assume Linux: `scripts/enable-docker-access.sh` (systemd, `setfacl`) and the
+default DejaVu font path, which is configurable. Docker access, browser discovery and font paths
+work the same way on other platforms with the right configuration; that combination is untested,
+so treat it as unsupported rather than promised.
+
+## How do I report a bug or a vulnerability?
+
+Bugs and feature requests go to
+[GitHub issues](https://github.com/sm0k3net/dsh-redteam/issues) with the diagnostics from
+[TROUBLESHOOTING.md](TROUBLESHOOTING.md#collect-diagnostics). Security problems must not be filed
+publicly: follow [SECURITY.md](../SECURITY.md) and disclose privately. Redact target names, client
+names and keys either way.

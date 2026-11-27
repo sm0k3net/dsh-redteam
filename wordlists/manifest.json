@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-26T20:52:16.459Z",
+  "licenseNote": "Bundled lists are compact subsets derived from SecLists (MIT) and its upstream corpora. See README.md.",
+  "lists": [
+    {
+      "id": "dir-common",
+      "file": "dir-common.txt",
+      "name": "Common web paths",
+      "category": "directories",
+      "description": "Compact list of high-value web paths and configuration/backup files for initial content discovery.",
+      "license": "MIT (SecLists; curated subset)",
+      "source": "SecLists Discovery/Web-Content (common.txt) and typical web-root layouts"
+    },
+    {
+      "id": "dir-medium",
+      "file": "dir-medium.txt",
+      "name": "Medium web directories",
+      "category": "directories",
+      "description": "200 common paths plus the most frequent raft directory names; a good default for gobuster/ffuf.",
+      "license": "MIT (SecLists; curated subset)",
+      "source": "SecLists Discovery/Web-Content (common.txt, raft-large-directories.txt)"
+    },
+    {
+      "id": "raft-large-directories",
+      "file": "raft-large-directories.txt",
+      "name": "RAFT directories (subset)",
+      "category": "directories",
+      "description": "First 800 entries of the raft-large-directories list, the highest-frequency directories only.",
+      "license": "MIT (SecLists / RAFT)",
+      "source": "SecLists Discovery/Web-Content/raft-large-directories.txt (800 of 62281 lines)"
+    },
+    {
+      "id": "dns-5000",
+      "file": "dns-5000.txt",
+      "name": "DNS subdomains top 500",
+      "category": "dns",
+      "description": "Top 500 labels from the subdomains-top1million-5000 list for virtual-host and DNS brute force.",
+      "license": "MIT (SecLists)",
+      "source": "SecLists Discovery/DNS/subdomains-top1million-5000.txt (500 of 5000 lines)"
+    },
+    {
+      "id": "passwords-top200",
+      "file": "passwords-top200.txt",
+      "name": "Top 200 passwords",
+      "category": "passwords",
+      "description": "The 200 most common passwords for authorized password-spray and policy checks. Compact derivative of a public breach corpus, not the full rockyou/14M list.",
+      "license": "MIT (SecLists; public breach corpus derivative)",
+      "source": "SecLists Passwords/Common-Credentials/10k-most-common.txt (top 200)"
+    },
+    {
+      "id": "probable-top200",
+      "file": "probable-top200.txt",
+      "name": "Probable passwords top 200",
+      "category": "passwords",
+      "description": "Top 200 entries of probable-v2 (password + common mutation pairs) for hydra/ncrack against in-scope accounts.",
+      "license": "MIT (SecLists)",
+      "source": "SecLists Passwords/Common-Credentials/probable-v2_top-207.txt (200 of 207 lines)"
+    },
+    {
+      "id": "usernames-top100",
+      "file": "usernames-top100.txt",
+      "name": "Usernames top 100",
+      "category": "usernames",
+      "description": "Common local, service and human usernames for user enumeration; pair with a password list.",
+      "license": "MIT (SecLists; curated subset)",
+      "source": "SecLists Usernames/top-usernames-shortlist.txt + common service accounts"
+    },
+    {
+      "id": "lfi-jhaddix",
+      "file": "lfi-jhaddix.txt",
+      "name": "LFI payloads (Jhaddix subset)",
+      "category": "lfi",
+      "description": "80 path-traversal and local-file-inclusion payloads (Linux and Windows targets).",
+      "license": "MIT (SecLists / Jhaddix)",
+      "source": "SecLists Fuzzing/LFI/LFI-Jhaddix.txt (80 of 930 lines)"
+    },
+    {
+      "id": "sqli",
+      "file": "sqli.txt",
+      "name": "SQL injection payloads",
+      "category": "sqli",
+      "description": "60 generic SQL injection probes for parameter fuzzing and error-based detection.",
+      "license": "MIT (SecLists / FuzzDB)",
+      "source": "SecLists Fuzzing/Databases/SQLi/Generic-SQLi.txt (60 of 268 lines)"
+    },
+    {
+      "id": "xss",
+      "file": "xss.txt",
+      "name": "XSS payloads",
+      "category": "xss",
+      "description": "60 cross-site scripting payloads covering tag, attribute and encoded contexts.",
+      "license": "MIT (SecLists / Jhaddix)",
+      "source": "SecLists Fuzzing/XSS/robot-friendly/XSS-Jhaddix.txt (60 of 109 lines)"
+    },
+    {
+      "id": "api-endpoints",
+      "file": "api-endpoints.txt",
+      "name": "API endpoints",
+      "category": "api",
+      "description": "80 common REST/GraphQL API paths for enumeration of documented and undocumented endpoints.",
+      "license": "MIT (SecLists)",
+      "source": "SecLists Discovery/Web-Content/api/api-endpoints.txt (80 of 295 lines)"
+    },
+    {
+      "id": "ad-users",
+      "file": "ad-users.txt",
+      "name": "Active Directory accounts",
+      "category": "ad",
+      "description": "60 default and service account names found in Active Directory environments for authorized user enumeration.",
+      "license": "MIT (curated)",
+      "source": "Curated common AD built-in, service and human account names"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+# Safety model
+
+`dsh-redteam` is a tool for authorized security testing. This document describes exactly what the
+plugin enforces, what the operator is responsible for, and where the boundary between the two
+sits. It is written to be checkable against the code, not aspirational.
+
+> **Only test systems you own or have written permission to test.** Unauthorized access to
+> computer systems is a criminal offence in most jurisdictions. The plugin's safeguards exist to
+> keep authorized work inside its authorization — they are not a licence.
+
+- [Three audiences, three authorities](#three-audiences-three-authorities)
+- [Mode: Safe vs DEFAULT](#mode-safe-vs-default)
+- [Approvals](#approvals)
+- [Tool categories](#tool-categories)
+- [Scope enforcement](#scope-enforcement)
+- [Audit trail](#audit-trail)
+- [Evidence integrity](#evidence-integrity)
+- [Secrets](#secrets)
+- [What leaves the machine](#what-leaves-the-machine)
+- [Operator responsibilities](#operator-responsibilities)
+- [Reporting a vulnerability in this plugin](#reporting-a-vulnerability-in-this-plugin)
+
+## Three audiences, three authorities
+
+| Actor | Can do | Cannot do |
+|---|---|---|
+| **Agent** (38 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
+| **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
+| **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
+
+The split is implemented in the Host, not in the prompt: `acceptRoe`, `setMode` and
+`resolveApproval` exist only as operator actions in the HTTP bridge, and the engine rejects them
+for any other actor. The agent's tool set contains no equivalent call.
+
+## Mode: Safe vs DEFAULT
+
+| | **Safe** (default) | **DEFAULT** |
+|---|---|---|
+| Recon, enumeration, vulnerability analysis | runs directly | runs directly |
+| Exploitation, privesc, lateral, exfiltration, credential categories | **blocked pending an operator decision** | runs directly |
+| Scope checks, audit, evidence, reporting | always on | always on |
+| Who can switch | operator only | operator only |
+
+`defaultMode` seeds the mode of a *new* engagement. A stored engagement keeps its own mode, and
+every change is written to the audit log with the actor and timestamp.
+
+Switching to DEFAULT does not disable scope enforcement, the audit trail, or the authorization
+disclaimer that every report carries.
+
+## Approvals
+
+A gated call creates an approval request *after* the target passed the scope check, so an
+out-of-scope command never reaches the operator's queue. The request records the tool, the full
+command, the target, the phase, the worker, the rationale and the expected impact.
+
+| Decision | Effect |
+|---|---|
+| **Approve once** | The call runs this time only; status `approved_once`. |
+| **Approve for phase** | Grants that category for that phase; later calls in the same phase skip the card. Status `approved_phase`. |
+| **Deny** | The call returns a denial result; status `denied`. The agent is told not to retry in a loop. |
+| **No answer** | Expires after `approvalTimeoutMs` (default 5 min) with status `expired`; the call returns a denial. |
+
+Approvals are never persisted across engagements, never granted automatically, and the agent has
+no tool that can resolve one. A cancelled call or an aborted wait expires the request instead of
+granting it.
+
+## Tool categories
+
+Every execution has a category. The effective category is the **more severe** of the catalogue
+category for that binary and any category the caller explicitly requested — a caller may raise it,
+never lower it, so `nmap` cannot be re-labelled `recon` when it is being used for exploitation.
+
+Categories: `recon`, `enumeration`, `vulnerability`, `exploitation`, `privesc`, `lateral`,
+`exfiltration`, `credential`, `credential_dump`, `utility`.
+
+Gated in Safe mode: `exploitation`, `privesc`, `lateral`, `exfiltration`, `credential`,
+`credential_dump`.
+
+## Scope enforcement
+
+Scope is `{ targets, cidrs, domains, exclusions }` and is checked at the moment of action:
+
+- **Tool execution** — the target is resolved and checked before approval or `spawn`. Refusal is
+  audited as `scope_denied`.
+- **Browser** — launch and navigation accept only `http(s)` URLs whose host matches a target, a
+  domain (including subdomains) or an IPv4 CIDR. Top-level `Document` requests are intercepted, so
+  a redirect cannot escape scope; blocked attempts are logged in the session action log.
+  Subresources still load so that real pages render.
+- **HTTP, API discovery, requests and fuzzing** — the base URL is checked before the first
+  request; probes are same-origin only.
+- **OSINT** — requires an accepted RoE; queries are for a target, not a destination to navigate.
+
+Rules:
+
+1. **Exclusions always win.** A host, domain or range listed under `exclusions` is refused even
+   when another entry matches.
+2. **CIDR exclusions overlap.** A range that touches an excluded range is refused, not just a
+   range fully inside it.
+3. **Metadata endpoints are always blocked**, even if someone puts them in scope:
+   `169.254.169.254`, `100.100.100.200`, `metadata.google.internal`, `metadata.google.com`.
+4. **Only `http:` and `https:`** reach the browser and the HTTP client. `file:`, `data:`,
+   `javascript:`, `chrome:`, `devtools:` and `view-source:` are refused.
+5. **An empty scope means no active testing**, not "everything allowed".
+
+## Audit trail
+
+- Append-only JSONL per session under `$DSH_HOME/redteam/audit/`, 0600.
+- Recorded: engagement creation, scope changes, RoE acceptance, mode switches, phase changes,
+  every tool run (command, category, exit code, runtime), approvals and denials, installs and
+  removals, report generation, evidence capture.
+- The snapshot exposes only a bounded tail (`maxAuditTail`, default 400) for the panel; the file
+  keeps everything.
+- Every report includes an audit appendix and the engagement id. A report generated before the
+  engagement is closed is marked as a draft.
+
+## Evidence integrity
+
+- Each capture is written once under `$DSH_HOME/redteam/evidence/<session>/<id>/` with a per-record
+  `meta.json` and a SHA-256 over the stored bytes.
+- Nothing overwrites an existing record. A session manifest plus an append-only `manifest.jsonl`
+  keep the index consistent.
+- A ZIP package contains `manifest.json`, `README.txt` with the authorization disclaimer, and
+  `sha256sums.txt`, so a third party can verify the hand-off without trusting the report.
+- Paths accepted by the vault and the HTTP bridge are resolved and must stay inside
+  `$DSH_HOME/redteam/`; copying files from arbitrary locations is refused.
+
+## Secrets
+
+- OSINT keys are resolved from the DSH credential service, the environment, `$DSH_HOME/osint-keys.env`
+  or the plugin's `keys`, and are never returned to the page, the tools, the audit trail or a report.
+- `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie` and `X-Api-Key` values are redacted
+  from tool output, HTTP results and text evidence, keeping the header names visible.
+- Query values whose name looks like `token`, `api_key`, `key` or `password` are masked in stored
+  targets.
+- Binary evidence (screenshots) is never rewritten; redaction applies to text only, and the record
+  says which.
+
+## What leaves the machine
+
+| Path | Leaves? | Control |
+|---|---|---|
+| Your target, during testing | Yes, by definition | Scope and RoE |
+| OSINT lookups | The query goes to the third-party service | Configured keys; nothing else is attached |
+| AI wordlist generation | Prompt to the Host's model route | Category and instruction only by default; engagement context needs `consent:true` or `allowRemoteContext:true`; tokens/passwords/authorization values are redacted first |
+| Telemetry | **No telemetry exists** | — |
+| Reports and evidence | Written locally only | You decide what to hand over |
+
+## Operator responsibilities
+
+The plugin enforces authorization, not judgement. You still own:
+
+- **Authorization.** Written scope, signed off by the asset owner, before the first packet.
+- **Proportionality.** Choosing non-destructive checks, limiting fuzzing rates, and not running
+  credential attacks against accounts you were not asked to test.
+- **Data handling.** Evidence can contain personal data and production secrets; store it
+  accordingly and delete it when the engagement ends.
+- **Third-party services.** OSINT lookups may breach a provider's terms if used at scale; your
+  keys, your quota, your responsibility.
+- **Reporting.** Send findings through the agreed channel, not through the target's own systems.
+
+## Reporting a vulnerability in this plugin
+
+If you find a scope bypass, an approval bypass, an audit-tampering path, a credential leak or a
+path-traversal in the HTTP bridge, report it privately — see [SECURITY.md](../SECURITY.md). Do not
+open a public issue with a working exploit.

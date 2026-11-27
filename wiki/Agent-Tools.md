@@ -1,0 +1,118 @@
+# Agent tools
+
+All 38 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+group. Parameters, side effects and result contracts are in
+[docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
+reference the agent works from.
+
+## How a call is governed
+
+Every tool passes the same pipeline: resolve the engagement from the calling session, require the
+Rules of Engagement for acting tools, check the target against the scope with exclusions winning,
+apply the Safe-mode category gate, then write the decision and outcome to the audit trail.
+
+| Gate | Meaning |
+|---|---|
+| — | No engagement gate beyond a valid session. |
+| RoE | Requires an accepted Rules of Engagement. |
+| RoE + scope | Also validates the target against the engagement scope. |
+| RoE + scope + approval | Also passes the Safe-mode category gate. |
+| Operator-only | The agent is refused by design. |
+
+Expected failures return `{ ok: false, error, detail }` rather than throwing. A refusal is a result,
+not an invitation to retry: approval loops are unsupported, and the operator resolves the card in the
+panel.
+
+## Engagement and graph (RoE; `pentest_scope` is operator-only)
+
+- `pentest_start_engagement` — create and start the engagement for this session (scope required).
+- `pentest_scope` — replace the scope. **Operator-only**; the agent is refused.
+- `pentest_state` — read phase, progress, mode, scope, approvals and the next gate reason.
+- `pentest_graph` — return nodes and labelled edges, filtered by type and bounded by `limit`.
+- `pentest_add_goal` — add the outcome the engagement proves.
+- `pentest_add_intent` — add a test under a goal, with WSTG ids for coverage.
+- `pentest_add_fact` — record one real observation, linked to the run that produced it. Never guess.
+- `pentest_add_asset` — record a typed host, service, URL, account or data store.
+- `pentest_add_finding` — record a finding with CVSS/CWE/OWASP/WSTG, evidence and remediation.
+- `pentest_set_phase` — move a phase or change its status, subject to PTES order and notes.
+- `pentest_update_engagement` — edit name, client, notes and RoE metadata; cannot accept the RoE.
+- `pentest_complete_engagement` — close the engagement and generate the final report set.
+
+## Execution and toolbox (RoE; `pentest_exec` adds scope and approval)
+
+- `pentest_exec` — run one tool with an argv array and wait for the real exit code. The target is
+  scope-checked first; gated categories wait for an operator approval.
+- `pentest_setup_toolbox` — create and start the Kali container, run `apt-get update`, sync wordlists.
+- `pentest_tool_inventory` — installed state, versions and the active runtime per tool.
+- `pentest_install_tool` — install one Kali package inside the container, never on the host.
+- `pentest_remove_tool` — remove a package, refusing when another catalogue tool depends on it.
+- `pentest_tool_search` — search the Kali package index for installable tools.
+
+## Wordlists (no engagement gate)
+
+- `pentest_wordlists` — list bundled, uploaded and AI lists with line counts and runtime paths.
+- `pentest_resolve_wordlist` — resolve an id or category to the path the active runtime will accept.
+- `pentest_enhance_wordlist` — generate validated candidates into a new `source:"ai"` list.
+- `pentest_wordlist_feedback` — record hits and misses so the next generation is better.
+- `pentest_wordlist_adapt` — derive variants from real gobuster/ffuf/nmap output, locally or with the
+  model.
+
+## Web and API testing (RoE + scope)
+
+- `pentest_browser` — drive an isolated Chromium session; launch and navigation are scope-checked.
+- `pentest_web_assess` — bounded HTTP pass: headers, cookies, CSRF heuristics, technology, safe
+  probes.
+- `pentest_api_discover` — OpenAPI/Swagger, GraphQL introspection, observed traffic, JS bundles and a
+  bounded path probe.
+- `pentest_api_request` — one scoped request with credential redaction and same-origin redirects.
+- `pentest_api_fuzz` — one parameter at a time across nine payload categories, rate-limited with
+  anomaly detection.
+
+## Evidence (no engagement gate)
+
+- `pentest_evidence_list` — id, kind, title, target, size, SHA-256 and linked findings.
+- `pentest_evidence_add` — add text, JSON or a note, hashed and stored write-once.
+- `pentest_evidence_get` — read one record with a bounded text preview.
+- `pentest_evidence_package` — build the ZIP with manifest, README and `sha256sums.txt`.
+- `pentest_attach_evidence` — link an existing record to a finding, fact or asset.
+
+## Knowledge and governance (RoE for OSINT and reports)
+
+- `pentest_osint` — one lookup across 19 connectors; results become facts, keys never surface.
+- `pentest_methodology` — query PTES, WSTG, OWASP, CWE, ATT&CK or NIST, or recommend tests for an
+  asset type.
+- `pentest_report` — render a draft in `md`, `html`, `json`, `pdf` or `slides`, English or Russian.
+- `pentest_approvals` — list pending approval cards; resolution stays with the operator.
+- `pentest_audit` — the newest audit records, bounded by `limit` (default 100, max 400).
+
+## Worked sequences
+
+**Recon-only engagement.** `pentest_start_engagement { name, targets: ["acme.example"], client }` →
+operator accepts the RoE → `pentest_add_goal` → `pentest_set_phase { phase: "recon" }` →
+`pentest_exec { tool: "nmap", args: ["-sV", "acme.example"], target: "acme.example" }` →
+`pentest_add_fact { title, detail, toolRunId, asset }` → `pentest_add_asset { kind: "host", host,
+factId }` → `pentest_resolve_wordlist { id: "dir-medium" }` → `pentest_exec { tool: "gobuster", … }` →
+skip each untested non-reporting phase with a reason (`pentest_set_phase { phase: "exploitation",
+status: "skipped", note: "Recon-only scope" }`) → `pentest_complete_engagement { formats: ["md", "pdf"] }`.
+
+**Web assessment.** `pentest_web_assess { url: "https://acme.example" }` →
+`pentest_browser { action: "launch", url }` → `snapshot` → `click` / `fill` / `screenshot` for the
+JavaScript-rendered or authenticated path → `pentest_add_finding` per issue with `wstgIds`, evidence
+and remediation → `pentest_attach_evidence` for the screenshots → `pentest_report { format: "html" }`.
+
+**API audit.** `pentest_api_discover { baseUrl: "https://acme.example/api/", browserId }` →
+read the inventory: undocumented paths, auth requirement, parameters → `pentest_api_request` for
+authenticated checks → `pentest_api_fuzz { url, location: "query", parameter, category: "sqli",
+maxRequests: 20, ratePerSecond: 5 }` → widen only after reading the anomalies → record findings; the
+exchanges are already in Evidence.
+
+**Closure.** `pentest_state` (read `completionStatus`: open phases, verified findings, evidence
+count) → close or skip each open non-reporting phase with a note → `pentest_report { format: "md" }`
+as a last draft → `pentest_complete_engagement { formats: ["md", "pdf", "json"], lang: "en" }` →
+`pentest_evidence_package` and hand over both.
+
+## Going deeper
+
+[Engagement and graph](Engagement-and-Graph) · [Scope and safety](Scope-and-Safety) ·
+[docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md) ·
+[Web and API testing](Web-and-API-Testing)

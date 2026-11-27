@@ -1,0 +1,196 @@
+/**
+ * Dependency-free PDF writer tests: Type0/CID font structure, Latin+Cyrillic
+ * extraction with pdftotext, page count with pdfinfo, wrapping and page breaks.
+ * External validation tools are skipped gracefully when unavailable.
+ */
+
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import test from 'node:test'
+
+import { PDF_FONT_PATH, renderPdf } from '../lib/host/pdf.js'
+import { createReports } from '../lib/host/report.js'
+import {
+  SESSION_ID,
+  createReportMethodology,
+  createReportStore,
+  testConfig,
+  testLog,
+} from './fixtures/report-state.mjs'
+
+const HAS_FONT = fs.existsSync(PDF_FONT_PATH)
+
+function toolAvailable(name) {
+  try {
+    execFileSync('which', [name], { stdio: 'ignore' })
+    return true
+  } catch {
+    return false
+  }
+}
+
+function pdfPages(file) {
+  const info = execFileSync('pdfinfo', [file], { encoding: 'utf8' })
+  const match = /Pages:\s+(\d+)/.exec(info)
+  return { pages: match ? Number(match[1]) : 0, info }
+}
+
+function extractText(file, textFile) {
+  execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', file, textFile], { stdio: 'pipe' })
+  return fs.readFileSync(textFile, 'utf8')
+}
+
+function assertNoMojibake(text) {
+  assert.ok(!/Ð[\x80-\xbf]|Ñ[\x80-\xbf]|â€|Ã[\x80-\xbf]/.test(text), 'extracted text contains mojibake')
+  assert.ok(!text.includes('\ufffd'), 'extracted text contains replacement characters')
+}
+
+function createService() {
+  const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-rt-pdf-'))
+  const reports = createReports({
+    store: createReportStore(),
+    methodology: createReportMethodology(),
+    config: testConfig,
+    stateDir,
+    log: message => testLog.warn(message),
+  })
+  return { stateDir, reports }
+}
+
+test('renderPdf embeds a Type0/CIDFontType2 font with ToUnicode', t => {
+  if (!HAS_FONT) return t.skip('DejaVuSans.ttf is not installed')
+  const buffer = renderPdf(
+    {
+      title: 'PDF structure test',
+      blocks: [
+        { type: 'p', text: 'Latin payload and Кириллица.' },
+        { type: 'h2', text: 'Проверка шрифта' },
+      ],
+    },
+    { fontPath: PDF_FONT_PATH, lang: 'ru' },
+  )
+  assert.ok(Buffer.isBuffer(buffer))
+  assert.ok(buffer.length > 50_000, 'expected the full DejaVuSans font to be embedded')
+  const latin = buffer.toString('latin1')
+  assert.match(latin, /^%PDF-1\.4/)
+  assert.ok(latin.includes('/Subtype /Type0'))
+  assert.ok(latin.includes('/Subtype /CIDFontType2'))
+  assert.ok(latin.includes('/Encoding /Identity-H'))
+  assert.ok(latin.includes('/ToUnicode'))
+  assert.ok(latin.includes('/FontFile2'))
+  assert.ok(latin.includes('/CIDToGIDMap /Identity'))
+  assert.ok(latin.endsWith('%%EOF\n'))
+})
+
+test('renderPdf throws a clear error when the font is missing', () => {
+  assert.throws(
+    () => renderPdf({ title: 'missing font', blocks: [{ type: 'p', text: 'hello' }] }, { fontPath: '/nonexistent/DejaVuSans.ttf' }),
+    /PDF font not found/,
+  )
+})
+
+test('PDF validates with pdfinfo and pdftotext (pages, Cyrillic, blocks)', async t => {
+  if (!HAS_FONT) return t.skip('DejaVuSans.ttf is not installed')
+  if (!toolAvailable('pdfinfo') || !toolAvailable('pdftotext')) {
+    return t.skip('pdfinfo/pdftotext are not installed')
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-rt-pdf-tools-'))
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const file = path.join(dir, 'ru-blocks.pdf')
+  const textFile = path.join(dir, 'ru-blocks.txt')
+
+  const buffer = renderPdf(
+    {
+      title: 'Отчёт о тестировании безопасности',
+      blocks: [
+        { type: 'h1', text: 'Краткое резюме' },
+        { type: 'p', text: 'Критическая уязвимость SQL-инъекции обнаружена на портале.' },
+        { type: 'h2', text: 'Проверка форматирования' },
+        { type: 'li', text: 'Проверить параметризацию запросов к базе данных.' },
+        {
+          type: 'table',
+          rows: [
+            ['Параметр', 'Значение'],
+            ['Критичность', 'Критическая'],
+            ['Режим', 'Безопасный'],
+          ],
+        },
+        {
+          type: 'code',
+          text: "sqlmap -u 'https://portal.acme.test/login?user=1' --batch\nexit code: 0",
+        },
+        { type: 'pagebreak' },
+        { type: 'h2', text: 'Приложение' },
+        { type: 'p', text: 'Дополнительный текст для второй страницы отчёта.' },
+      ],
+    },
+    { fontPath: PDF_FONT_PATH, lang: 'ru' },
+  )
+  fs.writeFileSync(file, buffer)
+
+  const { pages, info } = pdfPages(file)
+  assert.ok(pages >= 2, `expected at least two pages, got ${pages}`)
+  assert.ok(info.includes('595.28 x 841.89'), 'expected A4 page size')
+  assert.ok(buffer.length > 50_000)
+
+  const text = extractText(file, textFile)
+  assert.ok(text.length > 200)
+  assert.ok(text.includes('Критическая'), 'Cyrillic paragraph text was not extracted')
+  assert.ok(text.includes('Приложение'), 'second-page heading was not extracted')
+  assert.ok(text.includes('Дополнительный текст'), 'second-page body text was not extracted')
+  assert.ok(text.includes('SQL-инъекции'))
+  assert.ok(text.includes('sqlmap'))
+  assertNoMojibake(text)
+})
+
+test('Russian engagement PDF extracts Cyrillic headings and finding titles', async t => {
+  if (!HAS_FONT) return t.skip('DejaVuSans.ttf is not installed')
+  if (!toolAvailable('pdfinfo') || !toolAvailable('pdftotext')) {
+    return t.skip('pdfinfo/pdftotext are not installed')
+  }
+  const { stateDir, reports } = createService()
+  t.after(() => fs.rmSync(stateDir, { recursive: true, force: true }))
+
+  const result = await reports.generate(SESSION_ID, { format: 'pdf', lang: 'ru' })
+  assert.ok(result.bytes > 100_000)
+  assert.equal(path.extname(result.file), '.pdf')
+  assert.equal(result.encoding, 'base64')
+  assert.equal(fs.readFileSync(result.file).subarray(0, 5).toString('latin1'), '%PDF-')
+
+  const { pages, info } = pdfPages(result.file)
+  assert.ok(pages > 0, 'PDF must contain at least one page')
+  assert.ok(pages >= 5, `expected a multi-page report, got ${pages}`)
+  assert.ok(/PDF version:\s+1\.4/.test(info))
+
+  const textFile = path.join(stateDir, 'engagement-ru.txt')
+  const text = extractText(result.file, textFile)
+  assert.ok(text.includes('Краткое резюме'), 'missing localized executive summary heading')
+  assert.ok(text.includes('Область работ и авторизация') || text.includes('Область работ и'))
+  assert.ok(text.includes('SQL Injection in /login'), 'missing key finding title')
+  assert.ok(text.includes('Stored XSS in profile bio'), 'missing second finding title')
+  assert.ok(text.includes('Критическая'), 'missing localized severity')
+  assert.ok(text.includes('ENG-2026-0042'), 'missing engagement id')
+  assert.ok(text.includes('КОНФИДЕНЦИАЛЬНО'), 'missing classification footer')
+  assert.ok(/Страница \d+ из \d+/.test(text), 'missing localized page numbers')
+  assertNoMojibake(text)
+})
+
+test('English PDF contains its key finding titles', async t => {
+  if (!HAS_FONT) return t.skip('DejaVuSans.ttf is not installed')
+  if (!toolAvailable('pdfinfo') || !toolAvailable('pdftotext')) {
+    return t.skip('pdfinfo/pdftotext are not installed')
+  }
+  const { stateDir, reports } = createService()
+  t.after(() => fs.rmSync(stateDir, { recursive: true, force: true }))
+  const result = await reports.generate(SESSION_ID, { format: 'pdf', lang: 'en' })
+  const textFile = path.join(stateDir, 'engagement-en.txt')
+  const text = extractText(result.file, textFile)
+  assert.ok(text.includes('Executive Summary'))
+  assert.ok(text.includes('SQL Injection in /login'))
+  assert.ok(text.includes('ENG-2026-0042'))
+  assert.ok(!text.includes('Краткое резюме'))
+  assertNoMojibake(text)
+})

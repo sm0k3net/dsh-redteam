@@ -1,0 +1,282 @@
+# User guide
+
+Everything the operator can do in the Red Team panel, in the order a real engagement uses it.
+
+- [Before you start](#before-you-start)
+- [Opening the panel](#opening-the-panel)
+- [Panel anatomy](#panel-anatomy)
+- [Tabs](#tabs)
+- [Drawers](#drawers)
+- [Workflows](#workflows)
+- [Appearance and languages](#appearance-and-languages)
+- [Known behaviours](#known-behaviours)
+
+## Before you start
+
+1. **Authorization.** You need written permission that states the targets, the time window and
+   what is out of bounds. That text is what you enter as scope and RoE.
+2. **A profile with the plugin installed.** See [INSTALL.md](INSTALL.md).
+3. **Docker (recommended).** Without it the plugin runs only the tools already installed on the
+   host, in a marked degraded mode.
+4. **A session.** The panel is per session: each DSH chat session has its own engagement.
+
+## Opening the panel
+
+- Press **+** in the right sidebar and choose **Red Team**, or
+- let the agent start an engagement: the panel opens itself once per session per page load when
+  an engagement begins.
+
+The tab docks like any other sidebar tab: drag to split, float, fullscreen, resize. The layout is
+remembered per session.
+
+## Panel anatomy
+
+```
+┌ Red Team  SAFE  RT-20261127-6A6C                        EN  RU ┐
+│ Container verification · 1 target                    DOCKER   │
+│ RoE not accepted · Session 2d3b2c… · Pre-engagement      6%   │
+│ [Scope & RoE] [Tool manager] [Wordlists] [OSINT] [Web test]   │
+│ [API test] [Evidence] [Approvals]              [Mode switch]  │
+│ ! SAFE MODE — exploitation-class actions wait for your approval│
+├───────────────────────────────────────────────────────────────┤
+│ PHASES                 │ Flow  Activity 2  Findings 1  Assets  │
+│ ● Pre-engagement       │ ─────────────────────────────────────  │
+│ ✓ Recon                │ acceptance banner                     │
+│ ○ Enumeration          │ graph / table / report / audit body    │
+│ …                      │                                       │
+└───────────────────────────────────────────────────────────────┘
+```
+
+- **Header** — engagement name, mode badge, engagement id, language toggle.
+- **Status line** — client/scope summary, RoE state, session id, current phase, progress, runtime
+  badge (`DOCKER` / `HOST` / `UNAVAILABLE`).
+- **Action row** — the eight drawers and the mode switch. The mode switch is disabled until the
+  RoE is accepted.
+- **Banner** — the current constraint: acceptance required, Safe mode active, degraded runtime.
+- **Phase rail** — nine PTES phases with status, timers, tools and workers for the current one.
+- **Body** — the selected tab.
+
+## Tabs
+
+### Flow
+
+The graph is the engagement: `Goal → Intent → Fact → Finding → Asset`, with labelled edges —
+`spawns` (dashed), `yields` (solid), `derived_from` (dotted), `proves` (bold), `parent` (grey).
+
+- **Controls:** zoom, fit, legend, phase filter.
+- **Click a node** to open the inspector: detail, CVSS/CWE/OWASP/WSTG, the tool run behind it with
+  exit code and output excerpt, linked evidence, and the edges in and out.
+- **Empty state** explains the first two calls (`pentest_add_goal`, `pentest_add_intent`) rather
+  than showing a blank canvas.
+
+![Flow tab, light theme](images/flow-light.png)
+
+### Activity
+
+Every tool invocation as a row: command, target, category, runtime (`docker`/`host`), worker,
+exit code, duration, output excerpt with a truncation marker, and a **kill** control for a run
+that will not finish.
+
+Blocked, denied, expired and timed-out runs appear here too — that is how you see a gate working.
+
+### Findings
+
+A sortable table: title, severity, CVSS, CWE, OWASP, WSTG, asset, status (`unverified`,
+`verified`, `exploited`). Selecting a finding shows the evidence and remediation, and promotes it
+into the report. Add findings from the agent side with `pentest_add_finding`, or record them here.
+
+### Assets
+
+Hosts, URLs, services, accounts, cloud resources, data stores, mobile apps and LLM endpoints, with
+port, service and technology metadata. API discovery adds endpoints here automatically.
+
+### Report
+
+- **Formats:** Markdown, self-contained HTML, JSON, PDF, Markdown slide outline.
+- **Languages:** English and Russian, independent of the UI language.
+- **Draft vs final:** a report generated before closure is marked as a draft. The final set is
+  produced by `pentest_complete_engagement` (or the completion control), which refuses while a
+  non-reporting phase is neither done nor skipped with a reason.
+- **Contents:** executive summary, scope and authorization, methodology, risk posture, findings
+  with CVSS/CWE/OWASP/WSTG and evidence, attack narrative, compliance mapping, evidence register,
+  audit appendix and the authorization disclaimer.
+- Download from the row, or from the completion checklist when the set is generated.
+
+![Report tab](images/report-light.png)
+
+### Audit
+
+The bounded tail of the audit trail, newest last: engagement creation, scope changes, RoE
+acceptance, mode switches, phase changes, every execution, approvals and denials, installs,
+report generation and evidence capture. The full trail lives in
+`$DSH_HOME/redteam/audit/<session>.jsonl`.
+
+## Drawers
+
+### Scope & RoE
+
+| Field | Notes |
+|---|---|
+| Targets | Hosts, `host:port`, or full URLs. |
+| CIDRs | IPv4 ranges, e.g. `10.0.0.0/24`. |
+| Domains | Suffix matches, so `example.com` covers `app.example.com`. |
+| Exclusions | Always win, even against a matching target or CIDR overlap. |
+
+**Accept and start** records the RoE (client, contact, start and end dates, notes) and is what
+unlocks gated phases and the mode switch. The agent cannot do this for you.
+
+Scope can be edited later; acceptance survives a scope edit, and both changes are audited.
+
+![Scope and RoE](images/scope-light.png)
+
+### Tool manager
+
+- **Runtime badge:** `DOCKER` with the container name, or `HOST` in degraded mode, or
+  `UNAVAILABLE` with the reason.
+- **Curated catalogue** with version, size and category, one row per tool, install and remove.
+- **Search Kali packages** for anything outside the catalogue.
+- **Set up Kali container** when Docker is reachable but the container does not exist yet. It
+  pulls the image, creates a hardened container, runs `apt-get update` and syncs your wordlists.
+- Installs never touch the host: `apt` runs inside the container only.
+
+![Tool manager](images/tool-manager-light.png)
+
+### Wordlists
+
+- **Bundled lists** for directories, DNS, passwords, usernames, Active Directory accounts, LFI,
+  SQLi, XSS and API endpoints, each with line count and source.
+- **Custom lists:** upload a `.txt` (32 MB cap) into a category.
+- **Preview** the first lines before using a list.
+- **AI enhancement:** choose a base list or category, a candidate count, an instruction, and
+  optionally include scope and observed paths (this is the consent step). The result is saved as a
+  new `source:"ai"` list and synced to the container. Record hits and misses afterwards so the next
+  round is better.
+- The path shown is the one the active runtime will use; the agent resolves it with
+  `pentest_resolve_wordlist`.
+
+![Wordlists](images/wordlists-light.png)
+
+### OSINT
+
+- Nineteen services with configured/unconfigured state, source of the key, quota where the
+  provider reports it, and the last error.
+- Set a key in the drawer: it is written through the DSH credential service when available,
+  otherwise to a 0600 env file. Values are never displayed again.
+- A lookup returns a summary and turns the useful parts into fact nodes.
+- Services without a key return an explicit "not configured" result rather than a guess.
+
+![OSINT](images/osint-light.png)
+
+### Web test
+
+Two capabilities in one drawer:
+
+- **Browser sessions** — isolated Chromium sessions with live URL and title, last action, action
+  log, screenshot preview, and counters for network and console entries. Launch happens on the
+  agent side (`pentest_browser` with `action:"launch"`); the drawer shows what is running and lets
+  you close a session.
+- **HTTP assessment** — `pentest_web_assess` results: security headers, cookie flags, form and CSRF
+  heuristics, technology hints, extracted endpoints, and safe probes for exposed
+  `/.git/HEAD`, `/.env` and `/server-status`, each with a status and the exact evidence.
+
+![Web test](images/browser-light.png)
+
+### API test
+
+- **Base URL + Discover** (or `pentest_api_discover`): OpenAPI/Swagger, GraphQL introspection,
+  browser-observed traffic, JavaScript bundles and a bounded path probe.
+- **Inventory table:** method, path, source (spec, traffic, probe, script), status, parameters,
+  auth requirement; spec title/version and GraphQL type/query/mutation counts above it.
+- **Fuzzing:** payload categories (SQLi, XSS, LFI, SSRF, NoSQL, open redirect, traversal, IDOR,
+  format), location (query, path, body, header), rate and request caps, anomalies against a
+  baseline.
+- Discovery, requests and fuzzing all require an accepted RoE and stay inside the scope.
+
+![API test](images/api-light.png)
+
+### Evidence
+
+- **Filters:** all, screenshots, HTTP, tool output, data, notes.
+- **Per record:** title, kind, target, time, size, SHA-256 (copyable), linked finding, download,
+  and an inline preview for text or an image.
+- **Download evidence package:** a ZIP with `manifest.json`, `README.txt` and `sha256sums.txt`.
+- **Add note:** record an observation that is not a tool output, optionally linked to a finding.
+- Captures are automatic for executions, browser screenshots, HTTP exchanges, API inventories,
+  web assessments and OSINT results.
+
+![Evidence](images/evidence-light.png)
+
+### Approvals
+
+A card per pending request with the tool, the exact command, the target, the phase, the category,
+the rationale and the expected impact.
+
+- **Approve once**, **Approve for phase**, **Deny**.
+- Pending requests expire after `approvalTimeoutMs` (default 5 minutes) and the blocked call
+  returns a denial.
+- The agent sees the decision as a result; it has no way to resolve a card.
+
+![Safe-mode approval](images/approval-light.png)
+
+## Workflows
+
+### Recon-only engagement
+
+1. Operator: create the engagement (or ask the agent), fill scope, accept the RoE.
+2. Agent: `pentest_set_phase` → `recon`; `pentest_exec` nmap/httpx; `pentest_add_fact` per real
+   observation; `pentest_add_asset` per host or service.
+3. Agent: `pentest_set_phase` → `enumeration`; content discovery with a resolved wordlist.
+4. Operator: review Flow and Activity; promote nothing yet.
+5. Agent: skip exploitation with a note; `pentest_complete_engagement` with `md` and `pdf`.
+
+### Web application assessment
+
+1. `pentest_web_assess` for the cheap wins (headers, cookies, CSRF, exposed files).
+2. `pentest_browser` → launch, snapshot, click, fill, screenshot for the parts that need a browser:
+   JavaScript-rendered content, authenticated flows, multi-step forms.
+3. Confirm scope-restricted redirects behave (blocked attempts appear in the session log).
+4. `pentest_add_finding` per issue with WSTG ids, evidence and remediation.
+5. Attach the screenshots from the Evidence drawer, then generate the report.
+
+### API audit
+
+1. `pentest_api_discover` with the base URL, optionally passing a `browserId` to merge real traffic.
+2. Read the inventory: undocumented endpoints, auth-required vs open, parameters.
+3. `pentest_api_request` for authenticated checks; the result redacts credentials.
+4. `pentest_api_fuzz` one parameter at a time, respecting the target's tolerance: start with a
+   small `maxRequests` and low `ratePerSecond`, read the anomalies, then widen.
+5. Record findings; the exchanges are already in Evidence.
+
+### Closing an engagement
+
+1. Every non-reporting phase must be `done` or `skipped` **with a reason** — a skipped phase is a
+   documented limitation, not a silent gap.
+2. Findings should be `verified` or `exploited` where you claim them; `unverified` is allowed but
+   the report says so.
+3. Run the completion control (or `pentest_complete_engagement`) with the formats you need.
+4. Hand over the report plus the evidence package; both carry the engagement id.
+
+## Appearance and languages
+
+- Light, dark and system appearance follow the Host theme tokens; the flow canvas, drawers and
+  modals use token-derived surfaces, so they stay legible on a white sidebar.
+- English and Russian are built in, for the panel **and** for reports; the header toggles the UI
+  language per browser.
+- Layouts were checked at 820 px and 430 px; the modals trap focus, restore focus on close and
+  honour `prefers-reduced-motion`.
+- Each tab body is inside an error boundary: a rendering fault shows a retry card instead of
+  blanking the panel.
+
+## Known behaviours
+
+- **Per-session panel.** A global page (Settings, Plugin Manager) hides the sidebar, so no tab is
+  shown there.
+- **Auto-open is once per session per page load.** Closing it keeps it closed until you reload.
+- **The agent never retries a blocked call in a loop.** If an approval expired, ask again after
+  deciding.
+- **Docker absence degrades rather than blocks.** Recon still works with host tools; install and
+  remove do not.
+- **PDF is a built-in writer.** Headings, paragraphs, lists, code, simple tables, page numbers and
+  embedded text are supported; complex HTML is flattened by design.
+- **Long outputs are truncated** with a marker; the full run is in the evidence vault where it
+  matters.

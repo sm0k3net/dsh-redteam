@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Build client artifact
+        run: node scripts/build-client.mjs
+
+      - name: Verify committed client artifact
+        run: |
+          if ! git diff --exit-code -- client.js; then
+            echo "::error file=client.js::client.js is stale. Run 'node scripts/build-client.mjs' and commit the result."
+            git --no-pager diff --stat -- client.js
+            exit 1
+          fi
+
+      - name: Syntax-check Host entry
+        run: node --check index.js
+
+      - name: Syntax-check client artifact
+        run: node --check client.js
+
+      - name: Run unit tests
+        run: node --test test/*.test.mjs
+
+  # GitHub-hosted runners expose Docker; the step-level guard keeps forks and
+  # self-hosted runners without a daemon from failing the job.
+  docker-tests:
+    name: Live Docker test (opt-in)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: false
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check Docker availability
+        id: docker
+        run: |
+          if command -v docker >/dev/null 2>&1 && timeout 15 docker info >/dev/null 2>&1; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Docker is not available on this runner; the opt-in live test is skipped."
+          fi
+
+      - name: Run live Docker test
+        if: steps.docker.outputs.available == 'true'
+        env:
+          REDTEAM_DOCKER_TEST: '1'
+        run: node --test test/docker-live.test.mjs

@@ -1,0 +1,1635 @@
+/* Flow graph */
+/* Layered left-to-right DAG for an engagement: Goal -> Intent -> Fact -> Finding -> Asset.
+   This file is concatenated raw inside the plugin client factory, so it contains plain
+   function declarations only: no ESM syntax, no CommonJS, and no globals besides the
+   shared RT object created in 00-core.js. */
+
+var FlowReact = RT.React;
+var FlowH = RT.h || (FlowReact && FlowReact.createElement);
+
+var FLOW_NODE_TYPES = ['goal', 'intent', 'fact', 'finding', 'asset'];
+var FLOW_EDGE_KINDS = ['spawns', 'yields', 'derived_from', 'proves', 'parent'];
+var FLOW_MAX_NODES = 120;
+var FLOW_MAX_EDGES = 500;
+var FLOW_MAX_LABELS = 260;
+var FLOW_NODE_H = 96;
+var FLOW_GAP_X = 28;
+var FLOW_GAP_Y = 28;
+var FLOW_DENSE_GAP = 24;
+var FLOW_PAD = 26;
+var FLOW_HEADER_H = 34;
+var FLOW_MIN_W = 210;
+var FLOW_MAX_W = 240;
+var FLOW_LABEL_ZOOM = 0.8;
+var FLOW_MIN_K = 0.16;
+var FLOW_MAX_K = 3.2;
+var FLOW_SEQ = 0;
+
+var FLOW_TYPE_LABEL = {
+  goal: 'Goal',
+  intent: 'Intent',
+  fact: 'Fact',
+  finding: 'Finding',
+  asset: 'Asset'
+};
+
+var FLOW_EDGE_LABEL = {
+  spawns: 'Spawns',
+  yields: 'Yields',
+  derived_from: 'Derived from',
+  proves: 'Proves',
+  parent: 'Parent'
+};
+
+/* Type colours: prefer the panel tokens defined by 00-core, then host alias tokens. */
+var FLOW_TYPE_COLOR = {
+  goal: 'var(--rt-goal, var(--dsw-alias-state-business-primary, #3b82f6))',
+  intent: 'var(--rt-intent, #8b5cf6)',
+  fact: 'var(--rt-fact, var(--dsw-alias-state-success-primary, #2f9e6b))',
+  finding: 'var(--rt-finding, var(--dsw-alias-state-error-primary, #e5484d))',
+  asset: 'var(--rt-asset, var(--dsw-alias-state-warn-primary, #d4a017))'
+};
+
+function flowTypeColor(type) {
+  try {
+    if (RT && typeof RT.typeVar === 'function') {
+      var fromCore = RT.typeVar(type);
+      if (fromCore) return fromCore;
+    }
+  } catch (error) {
+    /* fall back to the local alias chain */
+  }
+  return FLOW_TYPE_COLOR[type] || FLOW_TYPE_COLOR.fact;
+}
+
+var FLOW_ACCENT = 'var(--rt-accent, var(--dsw-alias-state-business-primary, #3b82f6))';
+var FLOW_TEXT = 'var(--dsw-alias-label-primary, currentColor)';
+var FLOW_MUTED = 'var(--dsw-alias-label-secondary, currentColor)';
+var FLOW_FAINT = 'var(--dsw-alias-label-tertiary, currentColor)';
+var FLOW_NODE_BG = 'var(--dsw-alias-card-fill, var(--dsw-alias-bg-layer-1, rgba(127,127,127,.10)))';
+var FLOW_NODE_BORDER = 'var(--dsw-alias-border-l4, rgba(127,127,127,.48))';
+var FLOW_LABEL_BG = 'var(--dsw-alias-bg-layer-2, rgba(127,127,127,.18))';
+var FLOW_SEV_ERROR = 'var(--rt-critical, var(--dsw-alias-state-error-primary, #e5484d))';
+var FLOW_SEV_WARN = 'var(--rt-high, var(--dsw-alias-state-warn-primary, #e07a36))';
+var FLOW_SEV_AMBER = 'var(--rt-medium, var(--dsw-alias-state-warn-secondary, #d4a017))';
+var FLOW_SEV_LOW = 'var(--rt-low, var(--dsw-alias-link, #3b82c4))';
+var FLOW_SEV_NONE = 'var(--dsw-alias-label-secondary, #8a8f98)';
+
+/* CVSS v3.1 bands. `min` is inclusive; the low band starts just above zero. */
+var FLOW_SEV_BANDS = [
+  { id: 'critical', min: 9, color: FLOW_SEV_ERROR, fill: 'rgba(229,72,77,.20)' },
+  { id: 'high', min: 7, color: FLOW_SEV_WARN, fill: 'rgba(224,122,54,.20)' },
+  { id: 'medium', min: 4, color: FLOW_SEV_AMBER, fill: 'rgba(212,160,23,.22)' },
+  { id: 'low', min: 0.0001, color: FLOW_SEV_LOW, fill: 'rgba(59,130,196,.20)' },
+  { id: 'none', min: -1, color: FLOW_SEV_NONE, fill: 'rgba(138,143,152,.18)' }
+];
+
+/* Edge visual language. The stroke pattern is distinct for every kind so meaning is not
+   carried by colour alone. */
+var FLOW_EDGE_STYLES = {
+  spawns: { color: FLOW_FAINT, sw: 1.5, dash: '6 5', arrow: false },
+  yields: { color: FLOW_MUTED, sw: 1.7, dash: null, arrow: true },
+  derived_from: { color: FLOW_FAINT, sw: 1.5, dash: '1.6 4.2', arrow: true },
+  proves: { color: FLOW_ACCENT, sw: 2.8, dash: null, arrow: true },
+  parent: { color: 'var(--dsw-alias-border-l3, rgba(127,127,127,.45))', sw: 1, dash: null, arrow: false }
+};
+
+/* ------------------------------------------------------------------ text helpers */
+
+function flowClamp(value, min, max) {
+  var n = Number(value);
+  if (isNaN(n)) return min;
+  return n < min ? min : (n > max ? max : n);
+}
+
+function flowFill(text, vars) {
+  if (!vars) return text;
+  return String(text).replace(/\{(\w+)\}/g, function (match, key) {
+    var value = vars[key];
+    return value === null || value === undefined ? match : String(value);
+  });
+}
+
+/* RT.t handles en/ru; the local fallback guarantees that a missing key never leaks a raw
+   key name into the UI. */
+function flowT(lang, key, fallback, vars) {
+  var value = null;
+  try {
+    if (RT && typeof RT.t === 'function') value = RT.t(lang, key, vars);
+  } catch (error) {
+    value = null;
+  }
+  if (value === null || value === undefined || value === '' || value === key) value = fallback;
+  value = String(value);
+  return vars ? flowFill(value, vars) : value;
+}
+
+function flowHumanize(value) {
+  if (value === null || value === undefined) return '';
+  var text = String(value).replace(/[_-]+/g, ' ').trim();
+  if (!text) return '';
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function flowNumText(value) {
+  if (value === null || value === undefined || value === '') return '';
+  var num = Number(value);
+  if (isNaN(num)) return String(value);
+  var rounded = Math.round(num * 10) / 10;
+  return rounded === Math.floor(rounded) ? String(Math.round(rounded)) : rounded.toFixed(1);
+}
+
+function flowTypeLabel(lang, type) {
+  if (FLOW_NODE_TYPES.indexOf(type) >= 0) {
+    return flowT(lang, 'flow.node.' + type, FLOW_TYPE_LABEL[type] || flowHumanize(type));
+  }
+  return flowHumanize(type) || FLOW_TYPE_LABEL.fact;
+}
+
+function flowEdgeLabel(lang, kind) {
+  var known = FLOW_EDGE_KINDS.indexOf(kind) >= 0 ? kind : 'parent';
+  return flowT(lang, 'flow.edge.' + known, FLOW_EDGE_LABEL[known]);
+}
+
+function flowTime(node) {
+  var raw = node && (node.createdAt || node.updatedAt);
+  if (!raw) return 0;
+  var parsed = Date.parse(raw);
+  return isNaN(parsed) ? 0 : parsed;
+}
+
+function flowCompareNodes(a, b) {
+  var diff = flowTime(a) - flowTime(b);
+  if (diff !== 0) return diff;
+  return String(a && a.id || '').localeCompare(String(b && b.id || ''));
+}
+
+function flowNewestFirst(a, b) {
+  var diff = flowTime(b) - flowTime(a);
+  if (diff !== 0) return diff;
+  return String(b && b.id || '').localeCompare(String(a && a.id || ''));
+}
+
+function flowTimeText(iso) {
+  if (!iso) return '\u2014';
+  try {
+    if (RT.fmt && typeof RT.fmt.time === 'function') {
+      var formatted = RT.fmt.time(iso);
+      if (formatted) return String(formatted);
+    }
+  } catch (error) {
+    /* fall through to the local formatter */
+  }
+  try {
+    var date = new Date(iso);
+    if (!isNaN(date.getTime())) {
+      return date.toISOString().replace('T', ' ').slice(0, 16) + 'Z';
+    }
+  } catch (error2) {
+    /* ignore */
+  }
+  return String(iso);
+}
+
+function flowDurationText(ms) {
+  if (ms === null || ms === undefined || ms === '') return '\u2014';
+  var value = Number(ms);
+  if (isNaN(value)) return String(ms);
+  try {
+    if (RT.fmt && typeof RT.fmt.duration === 'function') {
+      var formatted = RT.fmt.duration(value);
+      if (formatted) return String(formatted);
+    }
+  } catch (error) {
+    /* fall through */
+  }
+  return Math.round(value) + ' ms';
+}
+
+function flowShortId(id) {
+  if (id === null || id === undefined || id === '') return '';
+  try {
+    if (RT.fmt && typeof RT.fmt.shortId === 'function') {
+      var short = RT.fmt.shortId(id);
+      if (short) return String(short);
+    }
+  } catch (error) {
+    /* fall through */
+  }
+  var text = String(id);
+  return text.length > 12 ? text.slice(0, 10) + '\u2026' : text;
+}
+
+function flowTruncateText(value, limit) {
+  if (value === null || value === undefined) return '';
+  var text = String(value);
+  if (text.length <= limit) return text;
+  return text.slice(0, limit) + '\u2026';
+}
+
+function flowListValue(value) {
+  if (value === null || value === undefined || value === '') return '';
+  if (Array.isArray(value)) return value.map(String).join(', ');
+  return String(value);
+}
+
+function flowSafeJson(value) {
+  if (value === null || value === undefined) return '{}';
+  try {
+    var text = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+    if (typeof text !== 'string') return '\u2014';
+    return text.length > 4000 ? text.slice(0, 4000) + '\u2026' : text;
+  } catch (error) {
+    return '\u2014';
+  }
+}
+
+function flowConfidenceText(node) {
+  if (!node) return '';
+  var raw = node.confidence;
+  if (raw === null || raw === undefined || raw === '') return '';
+  var num = Number(raw);
+  if (isNaN(num)) return String(raw);
+  if (num > 0 && num <= 1) num = num * 100;
+  return Math.round(num) + '%';
+}
+
+function flowPhaseName(snapshot, node, lang) {
+  if (!node) return '';
+  if (node.phaseName) return String(node.phaseName);
+  var phases = (snapshot && snapshot.phases) || [];
+  for (var i = 0; i < phases.length; i++) {
+    if (phases[i] && phases[i].id === node.phase) {
+      var provided = phases[i].name || phases[i].title;
+      if (provided) return String(provided);
+      break;
+    }
+  }
+  if (node.phase) {
+    var translated = flowT(lang, 'phase.' + node.phase, '');
+    return translated || flowHumanize(node.phase);
+  }
+  return '';
+}
+
+function flowSeverity(node) {
+  if (!node) return null;
+  var cvss = null;
+  var raw = node.cvss;
+  if (raw !== null && raw !== undefined && raw !== '') {
+    var parsed = Number(raw);
+    if (!isNaN(parsed)) cvss = parsed;
+  }
+  var sevRaw = node.severity !== null && node.severity !== undefined ? String(node.severity).toLowerCase() : '';
+  var band = null;
+  if (cvss !== null) {
+    for (var i = 0; i < FLOW_SEV_BANDS.length; i++) {
+      if (cvss >= FLOW_SEV_BANDS[i].min) {
+        band = FLOW_SEV_BANDS[i];
+        break;
+      }
+    }
+  } else if (sevRaw) {
+    for (var j = 0; j < FLOW_SEV_BANDS.length; j++) {
+      var id = FLOW_SEV_BANDS[j].id;
+      if (sevRaw === id || (id === 'none' && (sevRaw === 'info' || sevRaw === 'informational'))) {
+        band = FLOW_SEV_BANDS[j];
+        break;
+      }
+    }
+    if (!band) {
+      for (var k = 0; k < FLOW_SEV_BANDS.length; k++) {
+        if (sevRaw.indexOf(FLOW_SEV_BANDS[k].id) >= 0) {
+          band = FLOW_SEV_BANDS[k];
+          break;
+        }
+      }
+    }
+  }
+  if (!band) return null;
+  return {
+    id: band.id,
+    color: band.color,
+    fill: band.fill,
+    cvss: cvss,
+    text: (cvss !== null ? flowNumText(cvss) + ' ' : '') + band.id
+  };
+}
+
+function flowWrapText(value, maxChars, maxLines) {
+  var text = String(value === null || value === undefined ? '' : value).replace(/\s+/g, ' ').trim();
+  if (!text) return [''];
+  var limit = Math.max(6, Math.floor(maxChars) || 6);
+  var lines = [];
+  var rest = text;
+  while (rest && lines.length < maxLines) {
+    if (rest.length <= limit) {
+      lines.push(rest);
+      rest = '';
+      break;
+    }
+    var cut = rest.lastIndexOf(' ', limit);
+    if (cut < Math.floor(limit * 0.5)) cut = limit;
+    lines.push(rest.slice(0, cut).replace(/\s+$/, ''));
+    rest = rest.slice(cut).replace(/^\s+/, '');
+  }
+  if (rest && lines.length) {
+    var last = lines[lines.length - 1];
+    if (last.length >= limit) last = last.slice(0, Math.max(1, limit - 1));
+    lines[lines.length - 1] = last + '\u2026';
+  }
+  return lines;
+}
+
+/* ------------------------------------------------------------------ layout */
+
+function flowSignature(nodes, edges) {
+  var parts = [];
+  for (var i = 0; i < nodes.length; i++) {
+    var n = nodes[i];
+    if (!n) continue;
+    parts.push(n.id, n.type, n.title, n.phase, n.status, n.confidence, n.cvss, n.severity, n.createdAt);
+  }
+  var out = parts.join('|') + '#';
+  var edgeParts = [];
+  for (var j = 0; j < edges.length; j++) {
+    var e = edges[j];
+    if (!e) continue;
+    edgeParts.push(e.id, e.from, e.to, e.kind);
+  }
+  return out + edgeParts.join('|');
+}
+
+function flowCubicMid(p0, p1, p2, p3) {
+  return (p0 + 3 * p1 + 3 * p2 + p3) / 8;
+}
+
+function flowRound(value) {
+  return Math.round(value * 10) / 10;
+}
+
+/* Edges leave the right edge of a node and enter the left edge of the next column.
+   Backwards or same-column edges bulge to the right of both nodes instead of cutting
+   through the node bodies. */
+function flowEdgeGeometry(from, to) {
+  var fx = from.x + from.w;
+  var fy = from.y + from.h / 2;
+  var tx = to.x;
+  var ty = to.y + to.h / 2;
+  if (to.x + to.w <= from.x + from.w + 4) {
+    var bulge = Math.max(from.x + from.w, to.x + to.w) + 30;
+    return {
+      d: 'M ' + flowRound(fx) + ' ' + flowRound(fy) +
+        ' C ' + flowRound(bulge) + ' ' + flowRound(fy) +
+        ', ' + flowRound(bulge) + ' ' + flowRound(ty) +
+        ', ' + flowRound(to.x + to.w) + ' ' + flowRound(ty),
+      mx: flowRound(bulge - 8),
+      my: flowRound((fy + ty) / 2)
+    };
+  }
+  var dx = Math.max(26, Math.min(150, Math.abs(tx - fx) * 0.42));
+  return {
+    d: 'M ' + flowRound(fx) + ' ' + flowRound(fy) +
+      ' C ' + flowRound(fx + dx) + ' ' + flowRound(fy) +
+      ', ' + flowRound(tx - dx) + ' ' + flowRound(ty) +
+      ', ' + flowRound(tx) + ' ' + flowRound(ty),
+    mx: flowRound(flowCubicMid(fx, fx + dx, tx - dx, tx)),
+    my: flowRound(flowCubicMid(fy, fy, ty, ty))
+  };
+}
+
+/* Simple layered layout: five type columns, stable createdAt/id ordering inside a column
+   and vertical centring against the tallest column. No crossing minimisation is needed
+   because ordering is deterministic. */
+function flowLayout(allNodes, allEdges, dense) {
+  var nodes = allNodes || [];
+  var edges = allEdges || [];
+  var gapX = dense ? FLOW_DENSE_GAP : FLOW_GAP_X;
+  var gapY = dense ? FLOW_DENSE_GAP : FLOW_GAP_Y;
+  var nodeH = FLOW_NODE_H;
+  var byType = { goal: [], intent: [], fact: [], finding: [], asset: [] };
+
+  for (var i = 0; i < nodes.length; i++) {
+    var node = nodes[i];
+    if (!node) continue;
+    var type = FLOW_NODE_TYPES.indexOf(node.type) >= 0 ? node.type : 'fact';
+    byType[type].push(node);
+  }
+  FLOW_NODE_TYPES.forEach(function (type) {
+    byType[type].sort(flowCompareNodes);
+  });
+
+  var maxChars = 0;
+  for (var m = 0; m < nodes.length; m++) {
+    if (!nodes[m]) continue;
+    var length = String(nodes[m].title || '').length;
+    if (nodes[m].asset) length += 6;
+    if (length > maxChars) maxChars = length;
+  }
+  var nodeW = Math.round(flowClamp(116 + maxChars * 6.1, FLOW_MIN_W, FLOW_MAX_W));
+
+  var heights = {};
+  var maxH = 0;
+  FLOW_NODE_TYPES.forEach(function (type) {
+    var count = byType[type].length;
+    var height = count === 0 ? 0 : count * nodeH + (count - 1) * gapY;
+    heights[type] = height;
+    if (height > maxH) maxH = height;
+  });
+
+  var columns = [];
+  var outNodes = [];
+  var order = [];
+  FLOW_NODE_TYPES.forEach(function (type, index) {
+    var columnNodes = byType[type];
+    var columnHeight = heights[type];
+    var startY = FLOW_PAD + FLOW_HEADER_H + (maxH - columnHeight) / 2;
+    var x = FLOW_PAD + index * (nodeW + gapX);
+    columns.push({
+      type: type,
+      x: x,
+      w: nodeW,
+      count: columnNodes.length,
+      height: columnHeight,
+      headerY: FLOW_PAD
+    });
+    for (var n = 0; n < columnNodes.length; n++) {
+      outNodes.push({
+        node: columnNodes[n],
+        type: type,
+        x: x,
+        y: startY + n * (nodeH + gapY),
+        w: nodeW,
+        h: nodeH,
+        col: index
+      });
+      order.push(columnNodes[n].id);
+    }
+  });
+
+  var byId = {};
+  for (var o = 0; o < outNodes.length; o++) byId[outNodes[o].node.id] = outNodes[o];
+
+  var outEdges = [];
+  for (var e = 0; e < edges.length && outEdges.length < FLOW_MAX_EDGES; e++) {
+    var edge = edges[e];
+    var from = byId[edge.from];
+    var to = byId[edge.to];
+    if (!from || !to || edge.from === edge.to) continue;
+    var geometry = flowEdgeGeometry(from, to);
+    outEdges.push({
+      id: String(edge.id || (edge.from + '>' + edge.to)),
+      kind: FLOW_EDGE_KINDS.indexOf(edge.kind) >= 0 ? edge.kind : 'parent',
+      label: edge.label || '',
+      d: geometry.d,
+      mx: geometry.mx,
+      my: geometry.my,
+      fromPhase: from.node.phase,
+      toPhase: to.node.phase,
+      fromTitle: from.node.title,
+      toTitle: to.node.title
+    });
+  }
+
+  var contentW = FLOW_PAD * 2 + FLOW_NODE_TYPES.length * nodeW + (FLOW_NODE_TYPES.length - 1) * gapX;
+  var contentH = Math.max(FLOW_PAD * 2 + FLOW_HEADER_H + maxH + 8, 160);
+
+  return {
+    nodes: outNodes,
+    edges: outEdges,
+    columns: columns,
+    order: order,
+    bounds: { minX: 0, minY: 0, width: contentW, height: contentH },
+    nodeW: nodeW,
+    nodeH: nodeH,
+    key: flowSignature(nodes, edges) + '@' + nodeW + '@' + (dense ? 'dense' : 'normal')
+  };
+}
+
+function flowFitView(size, bounds, minScale) {
+  var width = Math.max(1, size && size.w || 0);
+  var height = Math.max(1, size && size.h || 0);
+  var boxW = Math.max(120, bounds ? bounds.width : 120);
+  var boxH = Math.max(120, bounds ? bounds.height : 120);
+  var scale = Math.min((width - 24) / boxW, (height - 24) / boxH, 1.25);
+  // A five-column DAG in a narrow sidebar shrinks past readability at a pure
+  // fit. Keep the overview legible and let the operator pan/zoom from there.
+  scale = flowClamp(scale, minScale || FLOW_MIN_K, 1.25);
+  var minX = bounds ? bounds.minX : 0;
+  var minY = bounds ? bounds.minY : 0;
+  // When the DAG is wider than the pane, left-align instead of centring the
+  // overflow: the Goal column must stay readable and the rest pans into view.
+  var x = (width - boxW * scale) / 2 - minX * scale;
+  var y = (height - boxH * scale) / 2 - minY * scale;
+  if (boxW * scale > width - 24) x = 12 - minX * scale;
+  if (boxH * scale > height - 24) y = 12 - minY * scale;
+  return { k: scale, x: x, y: y };
+}
+
+/* ------------------------------------------------------------------ styles */
+
+var FLOW_CSS = [
+  '.rt-flow-root{position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:400px;min-width:0;box-sizing:border-box;color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px;background:transparent}',
+  '.rt-flow-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
+  '.rt-flow-title{display:flex;align-items:baseline;gap:7px;margin-right:auto;min-width:0;font-weight:600;font-size:12.5px;letter-spacing:.01em}',
+  '.rt-flow-count{font-weight:500;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums}',
+  '.rt-flow-controls{display:flex;align-items:center;gap:4px}',
+  '.rt-flow-btn{appearance:none;-webkit-appearance:none;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));background:var(--dsw-alias-button-tool-bar-fill,rgba(127,127,127,.08));color:inherit;border-radius:7px;height:26px;min-width:26px;padding:0 8px;font:inherit;font-size:11.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:background .14s ease,border-color .14s ease}',
+  '.rt-flow-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.16));border-color:var(--dsw-alias-border-l3,rgba(127,127,127,.4))}',
+  '.rt-flow-btn:active:not(:disabled){background:var(--dsw-alias-interactive-bg-active,rgba(127,127,127,.24))}',
+  '.rt-flow-btn:disabled{opacity:.4;cursor:default}',
+  '.rt-flow-btn:focus-visible{outline:2px solid var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff));outline-offset:2px}',
+  '.rt-flow-zoom{min-width:44px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-flow-filter-chip{display:inline-flex;align-items:center;gap:4px;max-width:190px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-state-warn-primary,rgba(224,160,48,.55));background:var(--dsw-alias-state-warn-tertiary,rgba(224,160,48,.14));color:var(--dsw-alias-label-primary,currentColor);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '.rt-flow-stage{position:relative;flex:1 1 auto;min-height:300px;overflow:hidden;background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 4%,var(--dsw-alias-bg-layer-2,#fff));background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--dsw-alias-label-secondary,#888) 18%,transparent) 1px,transparent 0),radial-gradient(120% 90% at 18% 0%,color-mix(in srgb,var(--rt-accent,#3b82f6) 6%,transparent),transparent 62%);background-size:18px 18px,100% 100%}',
+  '.rt-flow-svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}',
+  '.rt-flow-svg text{font-family:inherit}',
+  '.rt-flow-svg.rt-flow-panning{cursor:grabbing}',
+  '.rt-flow-node{cursor:pointer;outline:none;filter:drop-shadow(0 1.5px 2.5px rgba(0,0,0,.16))}',
+  '.rt-flow-node .rt-flow-focus-ring{opacity:0}',
+  '.rt-flow-node:focus-visible .rt-flow-focus-ring{opacity:1}',
+  '.rt-flow-node:hover .rt-flow-node-bg{stroke-width:1.2;fill:var(--dsw-alias-card-fill-hover,var(--dsw-alias-bg-layer-2,rgba(127,127,127,.16)))}',
+  '.rt-flow-node:focus-visible .rt-flow-node-bg{stroke-width:1.2;stroke:var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff))}',
+  '@supports not selector(:focus-visible){.rt-flow-node:focus .rt-flow-focus-ring{opacity:1}}',
+  '.rt-flow-selected-ring{animation:rt-flow-dash 2.4s linear infinite}',
+  '.rt-flow-no-motion .rt-flow-selected-ring,.rt-flow-no-motion .rt-flow-edge{animation:none!important}',
+  '.rt-flow-edge{transition:opacity .12s ease}',
+  '.rt-flow-edge-hit{stroke:transparent;stroke-width:14;fill:none}',
+  '.rt-flow-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}',
+  '.rt-flow-empty-title{font-size:13px;font-weight:600}',
+  '.rt-flow-empty-hint{margin:0;max-width:380px;font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-flow-empty-types{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}',
+  '.rt-flow-empty-type{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.24));font-size:10.5px;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-flow-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 auto}',
+  '.rt-flow-legend{position:absolute;left:10px;bottom:10px;z-index:3;max-width:246px;padding:7px 9px 8px;border-radius:9px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.26));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.10));box-shadow:0 6px 18px rgba(0,0,0,.16);backdrop-filter:blur(7px)}',
+  '.rt-flow-legend-title{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor);margin-bottom:5px}',
+  '.rt-flow-legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;align-items:center}',
+  '.rt-flow-legend-item{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--dsw-alias-label-secondary,currentColor);min-width:0;white-space:nowrap}',
+  '.rt-flow-legend-sep{grid-column:1/-1;height:1px;margin:3px 0;background:var(--dsw-alias-border-l1,rgba(127,127,127,.24))}',
+  '.rt-flow-swatch{display:inline-block;width:8px;height:8px;border-radius:2px;flex:0 0 auto}',
+  '.rt-flow-more{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}',
+  '.rt-flow-more span{padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.26));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.10));color:var(--dsw-alias-label-secondary,currentColor);font-size:10.5px;white-space:nowrap}',
+  '@keyframes rt-flow-dash{to{stroke-dashoffset:-18}}',
+  '.rt-inspector{position:absolute;top:0;right:0;bottom:0;width:344px;max-width:calc(100% - 12px);display:flex;flex-direction:column;z-index:8;overflow:hidden;background:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-base,#16181d));border-left:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));box-shadow:-14px 0 32px rgba(0,0,0,.22);color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px}',
+  '.rt-inspector-head{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
+  '.rt-inspector-type{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}',
+  '.rt-inspector-close{margin-left:auto;width:28px;height:28px;border-radius:7px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}',
+  '.rt-inspector-close:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.16))}',
+  '.rt-inspector-close:focus-visible,.rt-inspector summary:focus-visible{outline:2px solid var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff));outline-offset:1px}',
+  '.rt-inspector-body{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 12px 20px;display:flex;flex-direction:column;gap:10px}',
+  '.rt-inspector-title{margin:0;font-size:13.5px;line-height:1.4;font-weight:600;word-break:break-word}',
+  '.rt-inspector-sub{font-size:11px;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-inspector-rows{display:flex;flex-direction:column;gap:4px}',
+  '.rt-inspector-row{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline}',
+  '.rt-inspector-label{font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,currentColor);white-space:nowrap}',
+  '.rt-inspector-value{font-size:11.5px;color:var(--dsw-alias-label-primary,currentColor);word-break:break-word}',
+  '.rt-inspector-chips{display:flex;flex-wrap:wrap;gap:5px}',
+  '.rt-inspector-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));font-size:10.5px;background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.08));color:var(--dsw-alias-label-primary,currentColor);white-space:nowrap}',
+  '.rt-inspector-section{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.18));padding-top:9px}',
+  '.rt-inspector-field{display:flex;flex-direction:column;gap:4px}',
+  '.rt-inspector-section-title{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-inspector-pre{margin:0;padding:7px 9px;border-radius:7px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));background:var(--dsw-alias-markdown-code-block,rgba(127,127,127,.08));color:var(--dsw-alias-label-primary,currentColor);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}',
+  '.rt-inspector-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;word-break:break-all}',
+  '.rt-inspector-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex:1 1 auto;padding:26px 18px;text-align:center;color:var(--dsw-alias-label-secondary,currentColor);font-size:11.5px}',
+  '.rt-inspector-details{border-top:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.18));padding-top:8px}',
+  '.rt-inspector-details summary{cursor:pointer;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-inspector-details summary:hover{color:var(--dsw-alias-label-primary,currentColor)}',
+  '@media (prefers-reduced-motion:reduce){.rt-flow-root *,.rt-inspector *{animation:none!important;transition:none!important}}'
+].join('\n');
+
+function FlowStyles() {
+  return FlowH('style', null, FLOW_CSS);
+}
+
+/* ------------------------------------------------------------------ legend */
+
+function FlowLegend(props) {
+  var lang = props && props.lang || 'en';
+  var items = [];
+  FLOW_NODE_TYPES.forEach(function (type) {
+    items.push(FlowH('span', { key: 'n-' + type, className: 'rt-flow-legend-item' },
+      FlowH('i', { className: 'rt-flow-swatch', style: { background: flowTypeColor(type) }, 'aria-hidden': 'true' }),
+      flowTypeLabel(lang, type)
+    ));
+  });
+  items.push(FlowH('div', { key: 'sep', className: 'rt-flow-legend-sep', 'aria-hidden': 'true' }));
+  FLOW_EDGE_KINDS.forEach(function (kind) {
+    var style = FLOW_EDGE_STYLES[kind];
+    items.push(FlowH('span', { key: 'e-' + kind, className: 'rt-flow-legend-item' },
+      FlowH('svg', { width: 24, height: 10, viewBox: '0 0 24 10', 'aria-hidden': 'true' },
+        FlowH('path', {
+          d: 'M1 5 H23',
+          fill: 'none',
+          stroke: style.color,
+          strokeWidth: Math.min(style.sw, 2.4),
+          strokeDasharray: style.dash || undefined,
+          strokeLinecap: 'round'
+        })
+      ),
+      flowEdgeLabel(lang, kind)
+    ));
+  });
+  return FlowH('div', {
+    id: props && props.id,
+    className: 'rt-flow-legend',
+    role: 'group',
+    'aria-label': flowT(lang, 'flow.legend', 'Legend')
+  },
+    FlowH('div', { className: 'rt-flow-legend-title' }, flowT(lang, 'flow.legend', 'Legend')),
+    FlowH('div', { className: 'rt-flow-legend-grid' }, items)
+  );
+}
+
+/* ------------------------------------------------------------------ node + edge drawing */
+
+function flowNodeAriaLabel(lang, item, severity, phaseName) {
+  var node = item.node || {};
+  var parts = [flowTypeLabel(lang, item.type)];
+  var title = String(node.title || '').trim();
+  if (title) parts.push(title);
+  if (node.status) parts.push(flowHumanize(node.status));
+  if (phaseName) parts.push(phaseName);
+  if (severity) {
+    parts.push(severity.cvss !== null ? 'CVSS ' + flowNumText(severity.cvss) + ' ' + severity.id : severity.id);
+  }
+  return parts.join(', ');
+}
+
+function flowNodeElement(item, ctx) {
+  var node = item.node || {};
+  var type = item.type;
+  var color = flowTypeColor(type);
+  var selected = ctx.selectedId === node.id;
+  var dim = ctx.phaseFilter && node.phase !== ctx.phaseFilter;
+  var severity = (type === 'finding' || node.cvss !== null && node.cvss !== undefined && node.cvss !== '') ? flowSeverity(node) : null;
+  var phaseName = flowPhaseName(ctx.snapshot, node, ctx.lang);
+  var phaseText = phaseName || flowHumanize(node.phase);
+  var statusKey = 'nodeStatus.' + String(node.status || '').toLowerCase();
+  var statusText = flowT(ctx.lang, statusKey, '') || flowHumanize(node.status);
+  var titleChars = Math.max(14, Math.floor((item.w - 30) / 6.1));
+  var titleLines = flowWrapText(node.title || '', titleChars, 2);
+  var confidenceText = flowConfidenceText(node);
+  var phaseChars = Math.max(8, Math.floor((item.w - 96) / 5.4));
+  var statusChars = Math.max(6, Math.floor((item.w - 120) / 5.4));
+  var badges = [];
+  var opacity = dim && !selected ? 0.26 : 1;
+
+  if (severity) {
+    var sevText = flowT(ctx.lang, 'severity.' + (severity.id === 'none' ? 'info' : severity.id), severity.text);
+    var sevWidth = Math.min(item.w - 26, Math.max(34, 16 + sevText.length * 5.4));
+    badges.push(FlowH('g', { key: 'sev' },
+      FlowH('rect', {
+        x: 13,
+        y: 51,
+        width: sevWidth,
+        height: 17,
+        rx: 8.5,
+        fill: severity.fill,
+        stroke: severity.color,
+        strokeWidth: 1
+      }),
+      FlowH('text', { x: 13 + 6, y: 63, fill: FLOW_TEXT, fontSize: 9.5, fontWeight: 600 }, sevText)
+    ));
+  } else if (confidenceText) {
+    var confWidth = Math.min(74, Math.max(32, 16 + confidenceText.length * 5.2));
+    badges.push(FlowH('g', { key: 'conf' },
+      FlowH('rect', {
+        x: 13,
+        y: 51,
+        width: confWidth,
+        height: 17,
+        rx: 8.5,
+        fill: 'var(--dsw-alias-bg-layer-2, rgba(127,127,127,.08))',
+        stroke: FLOW_NODE_BORDER,
+        strokeWidth: 1
+      }),
+      FlowH('text', { x: 13 + 6, y: 63, fill: FLOW_MUTED, fontSize: 9.5, fontWeight: 600 }, confidenceText)
+    ));
+  }
+
+  return FlowH('g', {
+    key: 'node-' + node.id,
+    className: 'rt-flow-node',
+    'data-flow-node': node.id,
+    transform: 'translate(' + flowRound(item.x) + ' ' + flowRound(item.y) + ')',
+    role: 'button',
+    tabIndex: 0,
+    'aria-pressed': selected ? 'true' : 'false',
+    'aria-label': flowNodeAriaLabel(ctx.lang, item, severity, phaseName),
+    style: { opacity: opacity },
+    ref: function (element) {
+      if (element) ctx.refs.current[node.id] = element;
+      else delete ctx.refs.current[node.id];
+    },
+    onClick: function (event) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      if (event && event.currentTarget && typeof event.currentTarget.focus === 'function') {
+        try { event.currentTarget.focus(); } catch (error) { /* focus is best effort */ }
+      }
+      ctx.onSelect(node.id);
+    },
+    onKeyDown: function (event) {
+      ctx.onNodeKeyDown(event, node.id);
+    }
+  },
+    FlowH('rect', {
+      className: 'rt-flow-node-bg',
+      x: 0,
+      y: 0,
+      width: item.w,
+      height: item.h,
+      rx: 10,
+      ry: 10,
+      fill: FLOW_NODE_BG,
+      stroke: FLOW_NODE_BORDER,
+      strokeWidth: 1
+    }),
+    FlowH('rect', { x: 1.5, y: 10, width: 3, height: item.h - 20, rx: 1.5, fill: color, 'aria-hidden': 'true' }),
+    FlowH('text', {
+      x: 14,
+      y: 26,
+      fill: FLOW_TEXT,
+      fontSize: 12.5,
+      fontWeight: 600
+    }, titleLines[0] || ''),
+    titleLines[1] ? FlowH('text', {
+      x: 14,
+      y: 41,
+      fill: FLOW_TEXT,
+      fontSize: 12.5,
+      fontWeight: 600
+    }, titleLines[1]) : null,
+    badges,
+    FlowH('text', {
+      x: 14,
+      y: item.h - 11,
+      fill: FLOW_MUTED,
+      fontSize: 9.5
+    }, flowTruncateText(phaseText, phaseChars)),
+    FlowH('text', {
+      x: item.w - 12,
+      y: item.h - 11,
+      fill: FLOW_MUTED,
+      fontSize: 9.5,
+      textAnchor: 'end'
+    }, flowTruncateText(statusText, statusChars)),
+    FlowH('rect', {
+      className: 'rt-flow-focus-ring',
+      x: -3.5,
+      y: -3.5,
+      width: item.w + 7,
+      height: item.h + 7,
+      rx: 13,
+      fill: 'none',
+      stroke: FLOW_ACCENT,
+      strokeWidth: 2
+    }),
+    selected ? FlowH('rect', {
+      className: 'rt-flow-selected-ring',
+      x: -2.5,
+      y: -2.5,
+      width: item.w + 5,
+      height: item.h + 5,
+      rx: 12,
+      fill: 'none',
+      stroke: FLOW_ACCENT,
+      strokeWidth: 2,
+      strokeDasharray: ctx.reduced ? undefined : '5 4',
+      style: ctx.reduced ? null : { animation: 'rt-flow-dash 2.4s linear infinite' }
+    }) : null
+  );
+}
+
+function flowEdgeElement(edge, ctx, showLabel) {
+  var style = FLOW_EDGE_STYLES[edge.kind] || FLOW_EDGE_STYLES.parent;
+  var dim = ctx.phaseFilter && (edge.fromPhase !== ctx.phaseFilter || edge.toPhase !== ctx.phaseFilter);
+  var hovered = ctx.hoveredEdgeId === edge.id;
+  var labelText = edge.label ? flowTruncateText(edge.label, 26) : flowEdgeLabel(ctx.lang, edge.kind);
+  var labelWidth = Math.min(190, Math.max(34, labelText.length * 5.4 + 12));
+  return FlowH('g', {
+    key: 'edge-' + edge.id,
+    className: 'rt-flow-edge',
+    'data-flow-edge': edge.id,
+    style: {
+      opacity: dim ? 0.16 : (hovered ? 1 : 0.82),
+      transition: 'opacity .12s ease'
+    },
+    onPointerEnter: function () { ctx.onHoverEdge(edge.id); },
+    onPointerLeave: function () { ctx.onHoverEdge(null, edge.id); }
+  },
+    FlowH('title', null, flowEdgeLabel(ctx.lang, edge.kind) + ': ' + String(edge.fromTitle || '') + ' \u2192 ' + String(edge.toTitle || '')),
+    FlowH('path', { className: 'rt-flow-edge-hit', d: edge.d, fill: 'none' }),
+    FlowH('path', {
+      d: edge.d,
+      fill: 'none',
+      stroke: style.color,
+      strokeWidth: hovered ? style.sw + 0.6 : style.sw,
+      strokeDasharray: style.dash || undefined,
+      strokeLinecap: 'round',
+      markerEnd: style.arrow ? 'url(#' + ctx.uid + '-arrow-' + edge.kind + ')' : undefined,
+      'aria-hidden': 'true'
+    }),
+    showLabel ? FlowH('g', { key: 'label', 'aria-hidden': 'true' },
+      FlowH('rect', {
+        x: edge.mx - labelWidth / 2,
+        y: edge.my - 8.5,
+        width: labelWidth,
+        height: 17,
+        rx: 5,
+        fill: FLOW_LABEL_BG,
+        stroke: FLOW_NODE_BORDER,
+        strokeWidth: 0.8
+      }),
+      FlowH('text', {
+        x: edge.mx,
+        y: edge.my + 3.5,
+        textAnchor: 'middle',
+        fontSize: 9.5,
+        fill: FLOW_MUTED
+      }, labelText)
+    ) : null
+  );
+}
+
+/* ------------------------------------------------------------------ FlowGraph */
+
+function FlowGraph(props) {
+  var snapshot = props && props.snapshot || {};
+  var phaseFilter = props && props.phaseFilter || null;
+  var selectedId = props && props.selectedId || null;
+  var onSelect = props && props.onSelect;
+  var lang = props && props.lang || snapshot.lang || 'en';
+
+  var stageRef = FlowReact.useRef(null);
+  var svgRef = FlowReact.useRef(null);
+  var nodeElsRef = FlowReact.useRef({});
+  var rafRef = FlowReact.useRef(0);
+  var pendingRef = FlowReact.useRef(null);
+  var dragRef = FlowReact.useRef(null);
+  var interactedRef = FlowReact.useRef(false);
+  var uidRef = FlowReact.useRef(null);
+  var sizeRef = FlowReact.useRef({ w: 960, h: 540 });
+  var viewRef = FlowReact.useRef({ k: 1, x: 0, y: 0 });
+
+  var sizeState = FlowReact.useState({ w: 960, h: 540 });
+  var size = sizeState[0];
+  var setSize = sizeState[1];
+  var viewState = FlowReact.useState({ k: 1, x: 0, y: 0 });
+  var view = viewState[0];
+  var setView = viewState[1];
+  var hoverState = FlowReact.useState(null);
+  var hoverEdgeId = hoverState[0];
+  var setHoverEdgeId = hoverState[1];
+  var legendState = FlowReact.useState(false);
+  var legendOpen = legendState[0];
+  var setLegendOpen = legendState[1];
+  var reducedState = FlowReact.useState(false);
+  var reduced = reducedState[0];
+  var setReduced = reducedState[1];
+  var dragState = FlowReact.useState(false);
+  var dragging = dragState[0];
+  var setDragging = dragState[1];
+
+  sizeRef.current = size;
+  viewRef.current = view;
+  if (uidRef.current === null) {
+    FLOW_SEQ += 1;
+    uidRef.current = 'rtflow' + FLOW_SEQ;
+  }
+  var uid = uidRef.current;
+  var legendId = uid + '-legend';
+
+  var nodesSig = flowSignature(snapshot.nodes || [], snapshot.edges || []);
+
+  /* Layout is memoised on the node/edge signature so a polling snapshot that did not change
+     never recomputes coordinates. */
+  var layout = FlowReact.useMemo(function () {
+    var all = (snapshot.nodes || []).filter(Boolean);
+    var chosen = all;
+    var hiddenNodes = 0;
+    if (all.length > FLOW_MAX_NODES) {
+      chosen = all.slice().sort(flowNewestFirst).slice(0, FLOW_MAX_NODES);
+      hiddenNodes = all.length - chosen.length;
+    }
+    var byId = {};
+    chosen.forEach(function (node) { byId[node.id] = true; });
+    var edges = (snapshot.edges || []).filter(function (edge) {
+      return edge && byId[edge.from] && byId[edge.to];
+    });
+    var base = flowLayout(chosen, edges, chosen.length >= 60);
+    return {
+      nodes: base.nodes,
+      edges: base.edges,
+      columns: base.columns,
+      order: base.order,
+      bounds: base.bounds,
+      nodeW: base.nodeW,
+      nodeH: base.nodeH,
+      key: base.key,
+      hiddenNodes: hiddenNodes
+    };
+  }, [nodesSig]);
+
+  var selectedNodeId = selectedId || null;
+
+  /* ---- viewport plumbing */
+
+  function scheduleView(next) {
+    pendingRef.current = next;
+    if (rafRef.current) return;
+    var run = function () {
+      rafRef.current = 0;
+      var value = pendingRef.current;
+      pendingRef.current = null;
+      if (value) setView(value);
+    };
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      rafRef.current = window.requestAnimationFrame(run);
+    } else {
+      run();
+    }
+  }
+
+  function zoomAt(factor, centerX, centerY) {
+    var current = viewRef.current;
+    var nextScale = flowClamp(current.k * factor, FLOW_MIN_K, FLOW_MAX_K);
+    if (Math.abs(nextScale - current.k) < 0.0005) return;
+    var ratio = nextScale / current.k;
+    interactedRef.current = true;
+    scheduleView({
+      k: nextScale,
+      x: centerX - (centerX - current.x) * ratio,
+      y: centerY - (centerY - current.y) * ratio
+    });
+  }
+
+  function zoomFromCenter(factor) {
+    var box = sizeRef.current;
+    zoomAt(factor, (box.w || 960) / 2, (box.h || 540) / 2);
+  }
+
+  function fitNow() {
+    if (!layout.nodes.length) return;
+    interactedRef.current = false;
+    setView(flowFitView(sizeRef.current, layout.bounds));
+  }
+
+  function selectNode(id) {
+    if (typeof onSelect === 'function') {
+      try { onSelect(id); } catch (error) { /* host selection handler is best effort */ }
+    }
+  }
+
+  function handleNodeKeyDown(event, id) {
+    if (!event) return;
+    var key = event.key;
+    var handled = false;
+    if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+      handled = true;
+      selectNode(id);
+    } else if (key === 'Escape') {
+      handled = true;
+      selectNode(null);
+    } else {
+      var list = layout.order;
+      var index = list.indexOf(id);
+      var next = -1;
+      if (key === 'ArrowRight' || key === 'ArrowDown') next = index + 1;
+      else if (key === 'ArrowLeft' || key === 'ArrowUp') next = index - 1;
+      else if (key === 'Home') next = 0;
+      else if (key === 'End') next = list.length - 1;
+      if (next >= 0 || key === 'Home' || key === 'End') {
+        handled = true;
+        if (next < 0) next = 0;
+        if (next > list.length - 1) next = list.length - 1;
+        var target = nodeElsRef.current[list[next]];
+        if (target && typeof target.focus === 'function') {
+          try { target.focus(); } catch (error) { /* focus is best effort */ }
+        }
+      }
+    }
+    if (handled) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+
+  function handleSvgKeyDown(event) {
+    if (!event) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      selectNode(null);
+      return;
+    }
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'Home') {
+      var first = layout.order[0];
+      if (!first) return;
+      event.preventDefault();
+      var target = nodeElsRef.current[first];
+      if (target && typeof target.focus === 'function') {
+        try { target.focus(); } catch (error) { /* focus is best effort */ }
+      }
+    }
+  }
+
+  function handlePointerDown(event) {
+    if (!event) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    var target = event.target;
+    if (target && typeof target.closest === 'function' && target.closest('[data-flow-node]')) return;
+    dragRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      vx: viewRef.current.x,
+      vy: viewRef.current.y
+    };
+    setDragging(true);
+    if (event.currentTarget && event.currentTarget.setPointerCapture && event.pointerId !== undefined) {
+      try { event.currentTarget.setPointerCapture(event.pointerId); } catch (error) { /* capture is optional */ }
+    }
+  }
+
+  function handlePointerMove(event) {
+    var drag = dragRef.current;
+    if (!drag) return;
+    var dx = event.clientX - drag.x;
+    var dy = event.clientY - drag.y;
+    interactedRef.current = true;
+    scheduleView({ k: viewRef.current.k, x: drag.vx + dx, y: drag.vy + dy });
+  }
+
+  function handlePointerUp(event) {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setDragging(false);
+    if (event && event.currentTarget && event.currentTarget.releasePointerCapture && event.pointerId !== undefined) {
+      try { event.currentTarget.releasePointerCapture(event.pointerId); } catch (error) { /* capture is optional */ }
+    }
+  }
+
+  /* ---- effects */
+
+  FlowReact.useEffect(function () {
+    return function () {
+      if (rafRef.current && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
+    };
+  }, []);
+
+  FlowReact.useEffect(function () {
+    var element = stageRef.current;
+    if (!element) return undefined;
+    function measure() {
+      if (!element || typeof element.getBoundingClientRect !== 'function') return;
+      var rect = element.getBoundingClientRect();
+      var w = Math.max(240, Math.round(rect.width));
+      var h = Math.max(220, Math.round(rect.height));
+      setSize(function (previous) {
+        return previous.w === w && previous.h === h ? previous : { w: w, h: h };
+      });
+    }
+    measure();
+    var observer = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(element);
+    } else if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', measure);
+    }
+    return function () {
+      if (observer) observer.disconnect();
+      else if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
+        window.removeEventListener('resize', measure);
+      }
+    };
+  }, []);
+
+  /* Auto-fit when the graph footprint changes (first paint, nodes added or removed);
+     status-only snapshot updates keep the operator's current zoom and pan. */
+  FlowReact.useEffect(function () {
+    if (!layout.nodes.length) return;
+    setView(flowFitView(sizeRef.current, layout.bounds, 0.55));
+    interactedRef.current = false;
+  }, [layout.bounds.width, layout.bounds.height, layout.nodes.length]);
+
+  FlowReact.useEffect(function () {
+    if (interactedRef.current) return;
+    if (!size.w || !size.h || !layout.nodes.length) return;
+    setView(flowFitView(sizeRef.current, layout.bounds, 0.55));
+  }, [size.w, size.h]);
+
+  FlowReact.useEffect(function () {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    var query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function sync() {
+      setReduced(!!query.matches);
+    }
+    sync();
+    if (typeof query.addEventListener === 'function') query.addEventListener('change', sync);
+    else if (typeof query.addListener === 'function') query.addListener(sync);
+    return function () {
+      if (typeof query.removeEventListener === 'function') query.removeEventListener('change', sync);
+      else if (typeof query.removeListener === 'function') query.removeListener(sync);
+    };
+  }, []);
+
+  /* Wheel zoom needs a non-passive listener so the pane does not scroll the page. */
+  FlowReact.useEffect(function () {
+    var element = stageRef.current;
+    if (!element || typeof element.addEventListener !== 'function') return undefined;
+    function onWheel(event) {
+      if (!event) return;
+      event.preventDefault();
+      var rect = typeof element.getBoundingClientRect === 'function' ? element.getBoundingClientRect() : { left: 0, top: 0 };
+      var factor = Math.exp(-(event.deltaY || 0) * 0.0015);
+      if (!isFinite(factor) || factor <= 0) return;
+      zoomAt(factor, (event.clientX || 0) - rect.left, (event.clientY || 0) - rect.top);
+    }
+    element.addEventListener('wheel', onWheel, { passive: false });
+    return function () {
+      if (typeof element.removeEventListener === 'function') element.removeEventListener('wheel', onWheel);
+    };
+  }, []);
+
+  /* ---- derived render data */
+
+  var filterLabel = '';
+  if (phaseFilter) {
+    filterLabel = String(phaseFilter);
+    var phases = snapshot.phases || [];
+    for (var p = 0; p < phases.length; p++) {
+      if (phases[p] && phases[p].id === phaseFilter) {
+        filterLabel = String(phases[p].name || phases[p].title || phases[p].id);
+        break;
+      }
+    }
+    if (filterLabel === String(phaseFilter)) {
+      for (var pf = 0; pf < layout.nodes.length; pf++) {
+        var candidate = layout.nodes[pf].node;
+        if (candidate.phase === phaseFilter && candidate.phaseName) {
+          filterLabel = String(candidate.phaseName);
+          break;
+        }
+      }
+    }
+  }
+
+  var defs = FlowH('defs', { key: 'defs' }, FLOW_EDGE_KINDS.map(function (kind) {
+    var style = FLOW_EDGE_STYLES[kind];
+    return FlowH('marker', {
+      key: kind,
+      id: uid + '-arrow-' + kind,
+      viewBox: '0 0 10 10',
+      refX: 8.6,
+      refY: 5,
+      markerWidth: 6.5,
+      markerHeight: 6.5,
+      orient: 'auto',
+      markerUnits: 'strokeWidth'
+    },
+      FlowH('path', {
+        d: 'M 1 1.6 L 8.4 5 L 1 8.4',
+        fill: 'none',
+        stroke: style.color,
+        strokeWidth: 1.4,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round'
+      })
+    );
+  }));
+
+  var columnHeads = layout.columns.map(function (column) {
+    var color = flowTypeColor(column.type);
+    return FlowH('g', { key: 'col-' + column.type, className: 'rt-flow-column-head', 'aria-hidden': 'true' },
+      FlowH('text', {
+        x: column.x,
+        y: FLOW_PAD + 13,
+        fill: FLOW_MUTED,
+        fontSize: 11,
+        fontWeight: 600,
+        letterSpacing: '.02em'
+      }, flowTypeLabel(lang, column.type) + ' \u00b7 ' + column.count),
+      FlowH('rect', { x: column.x, y: FLOW_PAD + 18, width: 26, height: 2.5, rx: 1.25, fill: color })
+    );
+  });
+
+  var labelBudget = 0;
+  var edgeEls = layout.edges.map(function (edge) {
+    var visible = hoverEdgeId === edge.id || (view.k >= FLOW_LABEL_ZOOM && labelBudget < FLOW_MAX_LABELS);
+    if (visible) labelBudget += 1;
+    return flowEdgeElement(edge, {
+      lang: lang,
+      phaseFilter: phaseFilter,
+      hoveredEdgeId: hoverEdgeId,
+      uid: uid,
+      onHoverEdge: function (id, onlyIfCurrent) {
+        setHoverEdgeId(function (current) {
+          if (onlyIfCurrent && current !== onlyIfCurrent) return current;
+          return id;
+        });
+      }
+    }, visible);
+  });
+
+  var nodeEls = layout.nodes.map(function (item) {
+    return flowNodeElement(item, {
+      lang: lang,
+      snapshot: snapshot,
+      phaseFilter: phaseFilter,
+      selectedId: selectedNodeId,
+      reduced: reduced,
+      refs: nodeElsRef,
+      onSelect: selectNode,
+      onNodeKeyDown: handleNodeKeyDown
+    });
+  });
+
+  var zoomPercent = Math.round(view.k * 100);
+  var hasNodes = layout.nodes.length > 0;
+  var hiddenNodes = layout.hiddenNodes || 0;
+
+  var stage;
+  if (!hasNodes) {
+    stage = FlowH('div', { className: 'rt-flow-empty', role: 'status', key: 'empty' },
+      FlowH('svg', { width: 54, height: 54, viewBox: '0 0 54 54', 'aria-hidden': 'true' },
+        FlowH('circle', {
+          cx: 27,
+          cy: 27,
+          r: 19,
+          fill: 'none',
+          stroke: 'var(--dsw-alias-border-l3, rgba(127,127,127,.5))',
+          strokeWidth: 1.5,
+          strokeDasharray: '3 5'
+        }),
+        FlowH('circle', { cx: 14, cy: 27, r: 3.5, fill: flowTypeColor('goal') }),
+        FlowH('circle', { cx: 40, cy: 18, r: 3.5, fill: flowTypeColor('fact') }),
+        FlowH('circle', { cx: 40, cy: 36, r: 3.5, fill: flowTypeColor('finding') })
+      ),
+      FlowH('div', { className: 'rt-flow-empty-title' }, flowT(lang, 'flow.empty', 'No graph yet')),
+      FlowH('p', { className: 'rt-flow-empty-hint' },
+        flowT(lang, 'flow.emptyHint', 'Start by capturing a goal, then let recon and enumeration add facts and findings. Nodes appear here as the engagement progresses.')
+      ),
+      FlowH('div', { className: 'rt-flow-empty-types' }, FLOW_NODE_TYPES.map(function (type) {
+        return FlowH('span', { key: type, className: 'rt-flow-empty-type' },
+          FlowH('i', { className: 'rt-flow-dot', style: { background: flowTypeColor(type) }, 'aria-hidden': 'true' }),
+          flowTypeLabel(lang, type)
+        );
+      }))
+    );
+  } else {
+    stage = [
+      FlowH('svg', {
+        key: 'svg',
+        ref: svgRef,
+        className: 'rt-flow-svg' + (dragging ? ' rt-flow-panning' : ''),
+        viewBox: '0 0 ' + Math.max(1, Math.round(size.w)) + ' ' + Math.max(1, Math.round(size.h)),
+        preserveAspectRatio: 'xMidYMid meet',
+        role: 'group',
+        'aria-label': flowT(lang, 'flow.title', 'Flow graph'),
+        tabIndex: 0,
+        onPointerDown: handlePointerDown,
+        onPointerMove: handlePointerMove,
+        onPointerUp: handlePointerUp,
+        onPointerCancel: handlePointerUp,
+        onKeyDown: handleSvgKeyDown
+      },
+        defs,
+        FlowH('g', {
+          key: 'world',
+          transform: 'translate(' + flowRound(view.x) + ' ' + flowRound(view.y) + ') scale(' + view.k.toFixed(4) + ')'
+        },
+          columnHeads,
+          edgeEls,
+          nodeEls
+        )
+      ),
+      legendOpen ? FlowH(FlowLegend, { key: 'legend', lang: lang, id: legendId }) : null
+    ];
+  }
+
+  var moreNote = null;
+  if (hiddenNodes > 0) {
+    moreNote = FlowH('div', { className: 'rt-flow-more', key: 'more', role: 'status' },
+      FlowH('span', { key: 'n' }, flowT(lang, 'flow.more', '+{n} more', { n: hiddenNodes, count: hiddenNodes }))
+    );
+  }
+
+  return FlowH('div', {
+    className: 'rt-flow-root' + (reduced ? ' rt-flow-no-motion' : ''),
+    role: 'group',
+    'aria-label': flowT(lang, 'flow.title', 'Flow graph'),
+    'data-rt-flow': 'graph'
+  },
+    FlowH(FlowStyles, { key: 'styles' }),
+    FlowH('div', { className: 'rt-flow-toolbar', key: 'toolbar' },
+      FlowH('div', { className: 'rt-flow-title' },
+        FlowH('span', null, flowT(lang, 'flow.title', 'Flow graph')),
+        FlowH('span', { className: 'rt-flow-count', 'aria-hidden': 'true' },
+          String(layout.nodes.length) + ' \u00b7 ' + String(layout.edges.length))
+      ),
+      phaseFilter ? FlowH('span', {
+        className: 'rt-flow-filter-chip',
+        key: 'filter',
+        title: flowT(lang, 'flow.filtered', 'Filtered') + ': ' + filterLabel
+      }, flowT(lang, 'flow.filtered', 'Filtered') + ': ' + filterLabel) : null,
+      FlowH('div', { className: 'rt-flow-controls' },
+        FlowH('button', {
+          type: 'button',
+          className: 'rt-flow-btn',
+          onClick: function () { zoomFromCenter(1 / 1.2); },
+          disabled: !hasNodes,
+          'aria-label': flowT(lang, 'flow.zoomOut', 'Zoom out'),
+          title: flowT(lang, 'flow.zoomOut', 'Zoom out')
+        }, '\u2212'),
+        FlowH('span', { className: 'rt-flow-zoom', 'aria-label': zoomPercent + '%' }, zoomPercent + '%'),
+        FlowH('button', {
+          type: 'button',
+          className: 'rt-flow-btn',
+          onClick: function () { zoomFromCenter(1.2); },
+          disabled: !hasNodes,
+          'aria-label': flowT(lang, 'flow.zoomIn', 'Zoom in'),
+          title: flowT(lang, 'flow.zoomIn', 'Zoom in')
+        }, '+'),
+        FlowH('button', {
+          type: 'button',
+          className: 'rt-flow-btn',
+          onClick: fitNow,
+          disabled: !hasNodes,
+          'aria-label': flowT(lang, 'flow.fit', 'Fit'),
+          title: flowT(lang, 'flow.fit', 'Fit')
+        }, flowT(lang, 'flow.fit', 'Fit'))
+      ),
+      FlowH('button', {
+        type: 'button',
+        className: 'rt-flow-btn',
+        onClick: function () { setLegendOpen(function (value) { return !value; }); },
+        disabled: !hasNodes,
+        'aria-expanded': legendOpen ? 'true' : 'false',
+        'aria-controls': legendId,
+        'aria-label': flowT(lang, 'flow.legend', 'Legend'),
+        title: flowT(lang, 'flow.legend', 'Legend')
+      }, flowT(lang, 'flow.legend', 'Legend'))
+    ),
+    FlowH('div', { className: 'rt-flow-stage', key: 'stage', ref: stageRef }, stage, moreNote)
+  );
+}
+
+/* ------------------------------------------------------------------ NodeInspector */
+
+function flowFindToolRun(snapshot, toolRunId) {
+  if (!toolRunId) return null;
+  var runs = (snapshot && snapshot.toolRuns) || [];
+  for (var i = 0; i < runs.length; i++) {
+    if (runs[i] && String(runs[i].id) === String(toolRunId)) return runs[i];
+  }
+  return null;
+}
+
+function flowFindFinding(snapshot, node) {
+  if (!node) return null;
+  var findings = (snapshot && snapshot.findings) || [];
+  for (var i = 0; i < findings.length; i++) {
+    if (findings[i] && String(findings[i].id) === String(node.id)) return findings[i];
+  }
+  return null;
+}
+
+function flowField(primary, secondary, name) {
+  var value = primary ? primary[name] : null;
+  if (value !== null && value !== undefined && value !== '') return value;
+  return secondary ? secondary[name] : null;
+}
+
+function flowInspectorChip(text, key, tone) {
+  if (text === null || text === undefined || text === '') return null;
+  return FlowH('span', {
+    key: key,
+    className: 'rt-inspector-chip',
+    style: tone ? { borderColor: tone.border, background: tone.background } : null
+  }, text);
+}
+
+function flowInspectorRow(label, value, key) {
+  if (value === null || value === undefined || value === '' || value === false) return null;
+  return FlowH('div', { className: 'rt-inspector-row', key: key },
+    FlowH('span', { className: 'rt-inspector-label' }, label),
+    FlowH('span', { className: 'rt-inspector-value' }, value)
+  );
+}
+
+function flowSectionTitle(text) {
+  return FlowH('div', { className: 'rt-inspector-section-title' }, text);
+}
+
+function flowTagged(prefix, value) {
+  var text = flowListValue(value);
+  if (!text) return '';
+  if (text.toUpperCase().indexOf(prefix.toUpperCase()) === 0) return text;
+  return prefix + ' ' + text;
+}
+
+function NodeInspector(props) {
+  var node = props && props.node || null;
+  var snapshot = props && props.snapshot || {};
+  var onClose = props && props.onClose;
+  var lang = props && props.lang || snapshot.lang || 'en';
+  var drawerRef = FlowReact.useRef(null);
+  var closeRef = FlowReact.useRef(null);
+
+  function close() {
+    if (typeof onClose === 'function') {
+      try { onClose(); } catch (error) { /* close handler is best effort */ }
+    }
+  }
+
+  FlowReact.useEffect(function () {
+    var previous = typeof document !== 'undefined' ? document.activeElement : null;
+    if (closeRef.current && typeof closeRef.current.focus === 'function') {
+      try { closeRef.current.focus(); } catch (error) { /* focus is best effort */ }
+    }
+    return function () {
+      if (previous && typeof previous.focus === 'function') {
+        try { previous.focus(); } catch (error) { /* focus is best effort */ }
+      }
+    };
+  }, [node && node.id ? node.id : '']);
+
+  function trapFocus(event) {
+    var root = drawerRef.current;
+    if (!root || typeof root.querySelectorAll !== 'function') return;
+    var focusables = root.querySelectorAll('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])');
+    if (!focusables || !focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    var active = typeof document !== 'undefined' ? document.activeElement : null;
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      try { last.focus(); } catch (error) { /* focus is best effort */ }
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      try { first.focus(); } catch (error) { /* focus is best effort */ }
+    }
+  }
+
+  function handleKeyDown(event) {
+    if (!event) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      return;
+    }
+    if (event.key === 'Tab') trapFocus(event);
+  }
+
+  var closeLabel = flowT(lang, 'inspector.close', 'Close');
+  var typeLabel = node ? flowTypeLabel(lang, node.type) : '';
+  var typeColor = node ? flowTypeColor(node.type) : FLOW_MUTED;
+  var severity = node ? flowSeverity(node) : null;
+
+  var head = [
+    node ? FlowH('span', {
+      key: 'type',
+      className: 'rt-inspector-type',
+      style: { borderColor: typeColor }
+    },
+      FlowH('i', { className: 'rt-flow-dot', style: { background: typeColor }, 'aria-hidden': 'true' }),
+      typeLabel
+    ) : FlowH('span', { key: 'type', className: 'rt-inspector-type' },
+      flowT(lang, 'inspector.title', 'Node inspector')),
+    FlowH('button', {
+      key: 'close',
+      ref: closeRef,
+      type: 'button',
+      className: 'rt-inspector-close',
+      onClick: close,
+      'aria-label': closeLabel,
+      title: closeLabel
+    }, '\u00d7')
+  ];
+
+  var body;
+  if (!node) {
+    body = FlowH('div', { className: 'rt-inspector-empty' },
+      FlowH('div', null, flowT(lang, 'inspector.empty', 'Select a node to inspect it.'))
+    );
+  } else {
+    var phaseName = flowPhaseName(snapshot, node);
+    var confidence = flowConfidenceText(node);
+    var toolRun = flowFindToolRun(snapshot, node.toolRunId);
+    var finding = flowFindFinding(snapshot, node);
+    var remediation = flowField(node, finding, 'remediation');
+    var evidence = flowField(node, finding, 'evidence');
+    var cvssVector = flowField(node, finding, 'cvssVector');
+    var cwe = flowField(node, finding, 'cwe');
+    var owasp = flowField(node, finding, 'owasp');
+    var wstg = flowField(node, finding, 'wstg');
+    var asset = flowField(node, finding, 'asset');
+
+    var chips = [];
+    if (severity) {
+      chips.push(flowInspectorChip(severity.text, 'sev', { border: severity.color, background: severity.fill }));
+      if (severity.cvss !== null) {
+        chips.push(flowInspectorChip('CVSS ' + flowNumText(severity.cvss), 'cvss'));
+      }
+    }
+    if (cwe) chips.push(flowInspectorChip(flowTagged('CWE', cwe), 'cwe'));
+    if (owasp) chips.push(flowInspectorChip(flowTagged('OWASP', owasp), 'owasp'));
+    if (wstg) chips.push(flowInspectorChip(flowTagged('WSTG', wstg), 'wstg'));
+
+    var rows = [
+      flowInspectorRow(flowT(lang, 'inspector.status', 'Status'), flowHumanize(node.status) || '\u2014', 'status'),
+      flowInspectorRow(flowT(lang, 'inspector.phase', 'Phase'), phaseName || '\u2014', 'phase'),
+      flowInspectorRow(flowT(lang, 'inspector.confidence', 'Confidence'), confidence || '\u2014', 'confidence'),
+      flowInspectorRow(flowT(lang, 'inspector.asset', 'Asset'), asset ? String(asset) : '\u2014', 'asset'),
+      flowInspectorRow(flowT(lang, 'inspector.created', 'Created'), flowTimeText(node.createdAt), 'created')
+    ];
+
+    var toolSection = null;
+    if (node.toolRunId || toolRun) {
+      var toolChildren = [];
+      if (toolRun) {
+        var toolMeta = [toolRun.tool, flowHumanize(toolRun.status), flowDurationText(toolRun.durationMs)];
+        toolChildren.push(FlowH('div', { className: 'rt-inspector-sub', key: 'toolmeta' },
+          toolMeta.filter(Boolean).join(' \u00b7 ')));
+        toolChildren.push(flowInspectorRow(flowT(lang, 'inspector.command', 'Command'),
+          FlowH('code', { className: 'rt-inspector-code' }, flowTruncateText(toolRun.command || '\u2014', 600)), 'command'));
+        var exitText = toolRun.exitCode === null || toolRun.exitCode === undefined ? '\u2014' : String(toolRun.exitCode);
+        toolChildren.push(flowInspectorRow(flowT(lang, 'inspector.exit', 'Exit code'), exitText, 'exit'));
+        if (toolRun.stdout) {
+          toolChildren.push(FlowH('div', { className: 'rt-inspector-field', key: 'output' },
+            flowSectionTitle(flowT(lang, 'inspector.output', 'Output')),
+            FlowH('pre', { className: 'rt-inspector-pre' }, flowTruncateText(toolRun.stdout, 1600))
+          ));
+        }
+      } else {
+        toolChildren.push(FlowH('div', { className: 'rt-inspector-sub', key: 'missing' }, flowShortId(node.toolRunId)));
+      }
+      toolSection = FlowH('div', { className: 'rt-inspector-section', key: 'toolrun' },
+        flowSectionTitle(flowT(lang, 'inspector.toolRun', 'Tool run')),
+        toolChildren
+      );
+    }
+
+    var findingSection = null;
+    if (remediation || evidence || cvssVector) {
+      var findingChildren = [];
+      if (remediation) {
+        findingChildren.push(FlowH('div', { className: 'rt-inspector-field', key: 'remediation' },
+          FlowH('div', { className: 'rt-inspector-label' }, flowT(lang, 'findings.remediation', 'Remediation')),
+          FlowH('div', { className: 'rt-inspector-value' }, String(remediation))
+        ));
+      }
+      if (evidence) {
+        findingChildren.push(FlowH('div', { className: 'rt-inspector-field', key: 'evidence' },
+          FlowH('div', { className: 'rt-inspector-label' }, flowT(lang, 'findings.evidence', 'Evidence')),
+          FlowH('pre', { className: 'rt-inspector-pre' },
+            typeof evidence === 'string' ? flowTruncateText(evidence, 1600) : flowSafeJson(evidence))
+        ));
+      }
+      if (cvssVector) {
+        findingChildren.push(FlowH('div', { className: 'rt-inspector-field', key: 'vector' },
+          FlowH('div', { className: 'rt-inspector-label' }, flowT(lang, 'findings.vector', 'CVSS vector')),
+          FlowH('code', { className: 'rt-inspector-code' }, String(cvssVector))
+        ));
+      }
+      findingSection = FlowH('div', { className: 'rt-inspector-section', key: 'finding' },
+        flowSectionTitle(severity ? typeLabel + ' \u00b7 ' + flowHumanize(severity.id) : typeLabel),
+        findingChildren
+      );
+    }
+
+    body = FlowH('div', { className: 'rt-inspector-body' },
+      FlowH('h2', { className: 'rt-inspector-title' }, String(node.title || '')),
+      FlowH('div', { className: 'rt-inspector-rows' }, rows),
+      chips.length ? FlowH('div', { className: 'rt-inspector-chips' }, chips) : null,
+      toolSection,
+      findingSection,
+      FlowH('details', { className: 'rt-inspector-details', key: 'meta' },
+        FlowH('summary', null, flowT(lang, 'inspector.meta', 'Raw meta')),
+        FlowH('pre', { className: 'rt-inspector-pre' }, flowSafeJson(node.meta))
+      )
+    );
+  }
+
+  /* Absolutely positioned drawer: the host pane wrapper supplies position:relative. */
+  return FlowH('div', {
+    className: 'rt-inspector',
+    'data-rt-inspector': 'node',
+    role: 'dialog',
+    'aria-modal': false,
+    'aria-label': flowT(lang, 'inspector.title', 'Node inspector'),
+    ref: drawerRef,
+    onKeyDown: handleKeyDown
+  },
+    FlowH(FlowStyles, { key: 'styles' }),
+    FlowH('div', { className: 'rt-inspector-head', key: 'head' }, head),
+    body
+  );
+}
+
+RT.components = RT.components || {};
+RT.components.FlowGraph = FlowGraph;
+RT.components.NodeInspector = NodeInspector;

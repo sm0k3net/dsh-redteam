@@ -1,0 +1,140 @@
+# Architecture
+
+`dsh-redteam` is a DSH plugin with two halves that share one store: a Host half that owns all
+state and every side effect, and a Web client that renders one snapshot and posts operator
+actions. There is no second copy of the truth and no privileged side channel. Long form:
+[docs/ARCHITECTURE.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md).
+
+## Two halves, one process model
+
+```text
+DSH Host (Node)
+  index.js  apply(ctx, config)
+    Store      $DSH_HOME/redteam/     snapshots + JSONL audit
+    Engine     phases, graph, gates, approvals, exec, evidence, reports
+    services   kali · wordlists · wordlist-ai · osint · keys · methodology
+               browser · web-audit · api-pentest · api-fuzz · report/pdf
+    tools.js   38 pentest_* tools
+    api.js     /dsh-redteam/* routes
+        ▲  HTTP + SSE, same origin
+Browser (DSH Web UI)
+  client.js  build artifact of src-client/*.js
+    six tabs · eight drawers · approval modal
+```
+
+`index.js` exports `inject = ['tools', 'webServer']` and `apply(ctx, config)`. Optional services
+(`credentials`, `llm`, `agentDefaultModel`) are resolved defensively, so a profile without them
+still activates: OSINT keys fall back to the env file and AI wordlists report `available:false`.
+Every registration goes through `ctx.effect`/`ctx.on`; disposal closes child processes, browser
+sessions and timers.
+
+## Module map
+
+| Module | Responsibility |
+|---|---|
+| `store.js`, `domain.js` | Per-session JSON, atomic writes, append-only JSONL, plus node/edge/phase vocabulary. |
+| `engine.js` | Snapshot assembly, phase gates, node/edge operations, approvals, execution, evidence capture, reports, completion checklist. |
+| `scope.js` | Host, domain, CIDR and exclusion matching; blocked schemes and metadata addresses. |
+| `tools.js` | The 38 tool definitions: name, description, JSON schema, thin handler. |
+| `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
+| `kali.js` | Docker lifecycle, argv-only exec, catalogue, apt search/install, host fallback, process tracking. |
+| `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
+| `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception. |
+| `web-audit.js` | Bounded fetch assessment: headers, cookies, forms, technology, endpoints, safe probes. |
+| `api-pentest.js`, `api-fuzz.js` | OpenAPI/GraphQL discovery, JS mining, scoped requests, nine-category fuzzing with anomaly detection. |
+| `osint.js` / `keys.js` | Nineteen connectors and the four-layer credential chain. |
+| `methodology.js` | Query layer over `lib/host/knowledge/*.json`. |
+| `evidence.js` | Write-once vault, SHA-256, manifests, redaction, path guards, ZIP packaging. |
+| `report.js` / `pdf.js` | Deterministic report model, five formats, en/ru templates, dependency-free PDF. |
+
+## State directory
+
+Everything lives under `$DSH_HOME/redteam/` with `0700` directories and `0600` files; JSON writes
+go through a temporary file and `rename`, the audit file is append-only, and session ids are
+sanitised into one path segment.
+
+```text
+redteam/
+  sessions/<session>.json      engagement, graph, runs, approvals
+  audit/<session>.jsonl        append-only audit trail
+  reports/<session>/           md, html, json, pdf, slides
+  evidence/<session>/          <evId>/<slug>, meta.json, manifest.json, manifest.jsonl
+  artifacts/<session>/browser/ screenshots and HTML snapshots
+  wordlists/                   custom and AI lists, _meta.json, ai-meta.json
+```
+
+## Data model
+
+`engine.snapshot(sessionId)` returns plain JSON with no secret inside:
+```js
+{
+  rev, sessionId, lang,
+  engagement: { id, name, client, status, scope, roe, mode, modeChangedAt },
+  phases: [{ id, order, status, startedAt, endedAt, note, workers, tools }],
+  nodes:  [{ id, type, title, detail, phase, status, severity, cvss, cwe, owasp,
+             wstg, remediation, evidence, toolRunId, parentId, createdAt, meta }],
+  edges:  [{ id, from, to, kind, label, createdAt }],
+  toolRuns: [{ id, tool, command, target, category, exitCode, status, runtime }],
+  findings, assets, approvals, toolState, wordlists, osint, engine, report, audit,
+  evidence, api, browser, ai
+}
+```
+
+Node types: `goal`, `intent`, `fact`, `finding`, `asset`. Edge kinds: `spawns` (dashed), `yields`
+(solid), `derived_from` (dotted), `proves` (bold), `parent` (grey). The nine phases, in fixed order:
+pre-engagement, recon, enumeration, vulnerability-analysis, exploitation, privilege-escalation,
+lateral-movement, post-exploitation, reporting. A phase advances at most one step forward and may be
+revisited; completion needs every non-reporting phase `done` or `skipped` with a reason.
+
+## HTTP bridge
+
+Routes are registered under `/dsh-redteam`:
+
+| Route | Method | Purpose |
+|---|---|---|
+| `/health` | GET | Liveness, version, revision, routes, effective config. |
+| `/state?sessionId=` | GET | One bounded snapshot. |
+| `/stream?sessionId=` | GET (SSE) | Frames on store change, coalesced at 350 ms, with heartbeats. |
+| `/action` | POST | Operator actions: `acceptRoe`, `setMode`, `resolveApproval`, installs, scope edits. |
+| `/report?sessionId=&id=&format=` | GET | Download a generated report. |
+| `/wordlist`, `/wordlist/upload` | GET, POST | Preview and upload wordlists. |
+| `/browser/screenshot` | GET | Serve a screenshot from a session's artifact directory. |
+| `/evidence/file`, `/evidence/package` | GET | Download one record or the ZIP package. |
+
+Shared gates: a method allowlist per route, a JSON content-type check, a 512 KiB JSON cap and
+32 MiB upload cap, an Origin/Host check for mutations, bounded errors, and realpath checks that
+confine every path to the session directory. The bridge labels calls `actor: 'operator'`; the engine
+rejects `acceptRoe`, `setMode` and `resolveApproval` for any other actor.
+
+## Client build and slots
+
+`scripts/build-client.mjs` concatenates `src-client/*.js` in filename order into one
+`window.__ModuleLoader__.load({...})` call. `client.js` is committed and CI fails on drift; sources
+must not use `import`/`export`.
+
+The client registers a tab type (`dsh-redteam/panel`, kind `redteam`) through
+`sidebarRightTabs`, injects `sidebar.right.pane.tab` and `.title`, and auto-opens once per session
+per page load when an engagement starts or an approval is pending. `useSnapshot` subscribes to
+`/stream` with polling fallback every five seconds; strings go through `RT.t(lang, key)`.
+
+## Nine security invariants
+
+1. No agent path to operator authority: RoE, mode and approvals are operator actions only.
+2. No execution without scope and an accepted RoE: every acting entry point checks first.
+3. Gated categories block in Safe mode; approvals never happen implicitly and expire.
+4. No shell interpolation: argv arrays only, validated tool names, no `shell: true`.
+5. Secrets never cross the boundary: keys and credential headers are redacted everywhere.
+6. Evidence is immutable and verifiable: write-once, SHA-256, manifest and `sha256sums.txt`.
+7. Paths stay inside the vault: bridge and evidence paths are resolved and confined.
+8. The audit trail is append-only; every report contains the audit appendix it read.
+9. No self-propagation: no worm, no unapproved persistence, no exfiltration path.
+
+## Testing
+
+`node --test test/*.test.mjs` runs 361 cases with Node builtins only: store atomicity, phase gates
+and engine policy, tool schemas, wordlist resolution, AI generation against a fake model route,
+OSINT normalisation with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP,
+every report format including the PDF text layer, client components under a React shim, and browser
+flows that skip when Chromium is absent. Tests never touch the network or a real container; the one
+opt-in test (`test/docker-live.test.mjs`) runs only with `REDTEAM_DOCKER_TEST=1`. CI runs on Node 20
+and 22, rebuilds the client artifact, fails on drift, and syntax-checks both entries.
