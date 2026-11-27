@@ -9,7 +9,7 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
 [![Tools](https://img.shields.io/badge/agent%20tools-41-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-469%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-498%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 [![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
