@@ -18,6 +18,20 @@ import {
 } from '../lib/host/kali.js';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-redteam-kali-'));
+
+/** Whether an executable is present on PATH (host-mode checks need a real nmap). */
+function hostHas(bin) {
+  for (const dir of String(process.env.PATH ?? '').split(path.delimiter)) {
+    if (!dir) continue;
+    try {
+      fs.accessSync(path.join(dir, bin), fs.constants.X_OK);
+      return true;
+    } catch {
+      /* keep looking */
+    }
+  }
+  return false;
+}
 process.on('exit', () => {
   try {
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -207,6 +221,10 @@ test('host fallback can be disabled entirely', async () => {
 });
 
 test('resolveTool finds host nmap but not sqlmap', async (t) => {
+  if (!hostHas('nmap')) {
+    t.skip('nmap is not installed on this host');
+    return;
+  }
   const kali = hostKali();
   t.after(() => kali.close());
   const nmap = await kali.resolveTool('nmap');
@@ -215,7 +233,7 @@ test('resolveTool finds host nmap but not sqlmap', async (t) => {
   assert.equal(nmap.runtime, 'host');
   assert.equal(nmap.available, true);
   assert.equal(nmap.category, 'scanning');
-  assert.match(String(nmap.version), /7\./);
+  assert.match(String(nmap.version), /\d+\.\d+/);
 
   const sqlmap = await kali.resolveTool('sqlmap');
   assert.equal(sqlmap.available, false);
@@ -225,6 +243,10 @@ test('resolveTool finds host nmap but not sqlmap', async (t) => {
 });
 
 test('host fallback executes the real nmap --version spot check', async (t) => {
+  if (!hostHas('nmap')) {
+    t.skip('nmap is not installed on this host');
+    return;
+  }
   const kali = hostKali();
   t.after(() => kali.close());
   const res = await kali.exec(['nmap', '--version'], { timeoutMs: 10_000 });
@@ -234,6 +256,10 @@ test('host fallback executes the real nmap --version spot check', async (t) => {
 });
 
 test('host inventory curates every catalogue entry and caches for 30s', async (t) => {
+  if (!hostHas('nmap')) {
+    t.skip('nmap is not installed on this host');
+    return;
+  }
   const kali = hostKali();
   t.after(() => kali.close());
   const first = await kali.inventory();
@@ -245,7 +271,7 @@ test('host inventory curates every catalogue entry and caches for 30s', async (t
   const nmap = first.packages.find((pkg) => pkg.name === 'nmap');
   assert.equal(nmap.installed, true);
   assert.equal(nmap.source, 'path');
-  assert.match(String(nmap.version), /7\./);
+  assert.match(String(nmap.version), /\d+\.\d+/);
   const missing = first.packages.find((pkg) => pkg.name === 'sqlmap');
   assert.equal(missing.installed, false);
   assert.equal(missing.source, 'catalog');

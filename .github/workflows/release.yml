@@ -82,8 +82,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: ${{ github.ref_name }}
-          generate_release_notes: true
+          # Notes are curated by the maintainer in the Release UI (or the API);
+          # this workflow only attaches the verified source archive and checksums.
           fail_on_unmatched_files: true
           token: ${{ secrets.GITHUB_TOKEN }}
           files: |

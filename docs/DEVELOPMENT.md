@@ -117,9 +117,9 @@ One opt-in suite needs a Docker daemon and creates a throwaway container named a
 REDTEAM_DOCKER_TEST=1 node --test test/docker-live.test.mjs
 ```
 
-CI runs the unit suite on Node 20 and 22, rebuilds the client and refuses a stale artifact,
-syntax-checks `index.js` and `client.js`, and runs the live Docker test only when a daemon is
-available.
+CI runs the unit suite on Node 20 and 22, rebuilds the client and refuses a stale artifact, and
+syntax-checks `index.js` and `client.js`. The live Docker test is deliberately outside CI: it
+needs a daemon that grants `NET_RAW`, so run it locally with the command above.
 
 ### Conventions used in `test/`
 
@@ -301,7 +301,8 @@ the vault cannot be turned into a general file-copy primitive.
 4. Commit, then tag the release `v<version>` and push the tag.
 5. `.github/workflows/release.yml` verifies the artifact, syntax and tests, refuses a tag that
    does not match `package.json`, builds `dsh-redteam-<tag>.tar.gz` plus `SHA256SUMS`, and
-   publishes the GitHub Release with generated notes.
+   attaches both to the GitHub Release. Write the release notes yourself before or after the tag
+   push; the workflow never overwrites them.
 
 The archive is the install artifact described in
 [INSTALL.md](INSTALL.md#install-from-a-release-tarball). There is no npm publish step; the package
