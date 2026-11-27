@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dsh-redteam — Open Graph card</title>
+<style>
+  @page { size: 1200px 630px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    background: #0a0b0e;
+    color: #e9ecf1;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow {
+    position: absolute; inset: -220px auto auto -160px; width: 900px; height: 700px;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(217, 45, 51, 0.30), transparent 72%);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(80% 80% at 20% 40%, #000 10%, transparent 78%);
+  }
+  .wrap { position: relative; padding: 58px 64px; height: 100%; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 13px; font-size: 23px; font-weight: 650; letter-spacing: -0.01em; }
+  .brand svg { width: 38px; height: 38px; }
+  h1 {
+    margin: 40px 0 0; font-size: 62px; line-height: 1.03; letter-spacing: -0.038em;
+    font-weight: 680; max-width: 720px;
+  }
+  h1 em { font-style: normal; color: #ff7a7f; }
+  p.sub { margin: 20px 0 0; font-size: 21px; line-height: 1.5; color: #b8c0cd; max-width: 620px; }
+  .facts { margin-top: auto; display: flex; gap: 9px; flex-wrap: wrap; max-width: 700px; }
+  .fact {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14px; color: #c9d0db;
+    border: 1px solid rgba(255,255,255,.14); border-radius: 999px;
+    padding: 7px 13px; background: rgba(255,255,255,.03);
+  }
+  .fact b { color: #fff; font-weight: 600; }
+  .by { margin-top: 16px; font-size: 14.5px; color: #8b94a3; }
+  .by b { color: #d7dce5; font-weight: 600; }
+
+  .shot {
+    position: absolute; left: 806px; top: 84px; width: 470px; height: 560px;
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.16);
+    background: #12141a;
+    box-shadow: 0 50px 100px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.4);
+    transform: rotate(-5deg);
+  }
+  .shot img { width: 100%; display: block; }
+  .shot::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,11,14,0) 55%, rgba(10,11,14,.55));
+  }
+  .badge {
+    position: absolute; left: 1006px; top: 548px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; letter-spacing: .08em;
+    padding: 9px 14px; border-radius: 9px;
+    background: #d92d33; color: #fff; font-weight: 650;
+    box-shadow: 0 16px 34px -10px rgba(217,45,51,.8);
+    transform: rotate(-5deg);
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="grid"></div>
+
+  <div class="shot" aria-hidden="true">
+    <img src="../website/assets/img/flow-dark.png" alt="">
+  </div>
+  <div class="badge">SAFE MODE</div>
+
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="#e9ecf1" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#ff5c62" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+      dsh-redteam
+    </div>
+    <h1>Red team <em>engagements</em>, not chat logs.</h1>
+    <p class="sub">PTES workbench for DeepSeek Harness: live attack graph, hardened Kali toolbox, browser and API testing, immutable evidence.</p>
+    <div class="facts">
+      <span class="fact"><b>38</b> agent tools</span>
+      <span class="fact"><b>31</b> Kali tools</span>
+      <span class="fact"><b>19</b> OSINT</span>
+      <span class="fact">MIT · no deps</span>
+    </div>
+    <div class="by">Built by <b>Uladzislau Murashka</b> · sm0k3.net</div>
+  </div>
+</body>
+</html>

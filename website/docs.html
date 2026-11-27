@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation — dsh-redteam</title>
+<meta name="description" content="Install, configure and run dsh-redteam: requirements, first engagement, configuration reference, the safety model and the full agent tool list.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/docs.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Documentation — dsh-redteam">
+<meta property="og:description" content="Install, configure and run dsh-redteam: requirements, first engagement, configuration reference, safety model and tool list.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/docs.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (() => {
+    try {
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      document.documentElement.classList.add('js');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="index.html#capabilities">Capabilities</a>
+      <a href="index.html#workflow">Workflow</a>
+      <a href="index.html#panel">Panel</a>
+      <a href="index.html#safety">Safety</a>
+      <a href="resources.html">Resources</a>
+      <a href="docs.html" aria-current="page">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="doc-hero">
+    <div class="wrap">
+      <p class="eyebrow">Documentation</p>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Everything is written to be checked against the code.</h1>
+      <p class="lede">Each document below is part of the repository and reviewed with the code it describes. Where this page and the source disagree, the source wins.</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-nav" aria-label="Documentation sections">
+      <div class="grp">Start</div>
+      <a href="#requirements">Requirements</a>
+      <a href="#install">Install</a>
+      <a href="#first-run">First engagement</a>
+      <div class="grp">Run</div>
+      <a href="#config">Configuration</a>
+      <a href="#safety">Safety model</a>
+      <a href="#clinical">Known behaviour</a>
+      <div class="grp">Build</div>
+      <a href="#architecture">Architecture</a>
+      <a href="#contributing">Contributing</a>
+      <div class="grp">Reference</div>
+      <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">Agent tools</a>
+      <a href="resources.html">Resource catalogue</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki">Wiki</a>
+    </aside>
+
+    <article class="doc-body">
+      <h2 id="requirements">Requirements</h2>
+      <p>DeepSeek Harness <code>0.2.2-rc.3</code> or newer, and Node.js 22 (Node 20 works for everything except the browser drawers, which need the global <code>WebSocket</code> added in Node 21). Docker is optional: the Kali toolbox uses it, and without it the executor runs tools already on your <code>PATH</code> in a marked degraded mode. Chromium or Playwright is needed for the browser and Web-test drawers.</p>
+
+      <h2 id="install">Install</h2>
+      <p>The plugin is not published to npm. Install it from a clone or from a release tarball; the profile links the directory, so a <code>git pull</code> is an upgrade.</p>
+      <div class="install" style="max-width:100%;margin:18px 0">
+        <div class="install-bar">
+          <span class="install-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          shell
+          <button class="copy-btn" type="button" data-copy="#install-docs">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V5a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+        <pre id="install-docs"><span class="prompt">$</span> git clone https://github.com/sm0k3net/dsh-redteam.git
+<span class="prompt">$</span> dsh plugin --profile web add "$PWD/dsh-redteam"
+<span class="prompt">$</span> sudo ./dsh-redteam/scripts/enable-docker-access.sh "$USER"   # optional, Docker</pre>
+      </div>
+      <p>Refresh the Web page, open the right sidebar, press <strong>+</strong> and pick <strong>Red Team</strong> — or start an engagement with the agent and the panel opens itself once per session.</p>
+      <div class="callout"><strong>Verify:</strong> <code>curl -s http://&lt;host&gt;:&lt;port&gt;/dsh-redteam/health</code> should answer with the plugin version and the effective mode.</div>
+
+      <h2 id="first-run">First engagement</h2>
+      <p>Authorization comes first: you fill in targets, CIDRs, domains and exclusions, and accept the Rules of Engagement. Only then do gated phases unlock and the mode switch become available.</p>
+      <ul>
+        <li>Ask the agent to create the engagement and record a goal or two.</li>
+        <li>Accept the RoE in <strong>Scope &amp; RoE</strong>, then let the agent run recon.</li>
+        <li>Watch <strong>Flow</strong> and <strong>Activity</strong>: every fact, asset and finding is a node, and every node points at the run that produced it.</li>
+        <li>When the phases are done or explicitly skipped with a reason, close the engagement and generate the final report set.</li>
+      </ul>
+      <p>The <a href="https://github.com/sm0k3net/dsh-redteam/wiki/Quick-Start">Quick Start</a> page walks through a first session, including a local lab target.</p>
+
+      <h2 id="config">Configuration</h2>
+      <p>Defaults are safe and nothing has to be set. The keys that matter most:</p>
+      <ul>
+        <li><code>defaultMode</code> — <code>safe</code> (default) or <code>default</code>, for new engagements only.</li>
+        <li><code>allowHostFallback</code> — run host tools when Docker is unavailable (default <code>true</code>).</li>
+        <li><code>hardened</code>, <code>capAdd</code>, <code>pidsLimit</code>, <code>memory</code>, <code>cpus</code> — applied when the Kali container is created, never to an existing one.</li>
+        <li><code>browser.maxSessions</code>, <code>browser.idleTimeoutMs</code>, <code>browser.noSandbox</code>.</li>
+        <li><code>aiEnhancement.allowRemoteContext</code> — sends engagement context to the model only when explicitly allowed.</li>
+      </ul>
+      <p>The full table, including validation ranges and environment variables, is in <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/CONFIGURATION.md">CONFIGURATION.md</a>.</p>
+
+      <h2 id="safety">Safety model</h2>
+      <p>Three decisions belong to the operator and are refused for the agent: accepting the Rules of Engagement, switching the security mode, and resolving an approval. Scope is validated at the moment of action, exclusions always win, and cloud metadata endpoints are blocked even if someone adds them to scope.</p>
+      <p>In Safe mode, exploitation, privilege escalation, lateral movement, exfiltration and credential categories create an approval card with the exact command, target, phase, rationale and expected impact. Ignoring the card expires it; it never defaults to approved.</p>
+      <p>Read <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md">SAFETY.md</a> before pointing this at anything.</p>
+
+      <h2 id="clinical">Known behaviour</h2>
+      <ul>
+        <li><strong>Per-session panel</strong> — a global page (Settings, Plugin Manager) hides the sidebar, so no tab is shown there.</li>
+        <li><strong>Auto-open once</strong> — closing the panel keeps it closed until the page reloads.</li>
+        <li><strong>Docker absence degrades, not breaks</strong> — recon still works with host tools; install and remove do not.</li>
+        <li><strong>PDF is a built-in writer</strong> — headings, lists, code, simple tables, page numbers and embedded Latin/Cyrillic text; complex HTML is flattened by design.</li>
+        <li><strong>Live Docker test is opt-in</strong> — it creates a real container, so it is not part of CI.</li>
+      </ul>
+
+      <h2 id="architecture">Architecture</h2>
+      <p>Two halves talk over one session store: a Host half that owns every side effect (store, engine, executor, browser, evidence, reports) and a client half that only renders and posts operator actions. There are no runtime dependencies — Node builtins and the DSH Host and Client APIs only.</p>
+      <p>The data model, the HTTP bridge routes and the nine security invariants are documented in <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a>.</p>
+
+      <h2 id="contributing">Contributing</h2>
+      <p>Issues and pull requests are welcome. Start with <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>; report security problems privately per <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md">SECURITY.md</a>. The build is one command and the suite needs no network.</p>
+      <div class="install" style="max-width:100%;margin:18px 0">
+        <div class="install-bar"><span class="install-dots" aria-hidden="true"><i></i><i></i><i></i></span>develop</div>
+        <pre><span class="prompt">$</span> node scripts/build-client.mjs      <span class="cmt"># rebuild the client artifact</span>
+<span class="prompt">$</span> node --test test/*.test.mjs         <span class="cmt"># 361 tests, no network</span>
+<span class="prompt">$</span> node scripts/build-resources.mjs    <span class="cmt"># regenerate the resource catalogue</span></pre>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

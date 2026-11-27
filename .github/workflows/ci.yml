@@ -41,6 +41,9 @@ jobs:
             exit 1
           fi
 
+      - name: Verify the resource catalogue is in sync
+        run: node scripts/build-resources.mjs --check
+
       - name: Syntax-check Host entry
         run: node --check index.js
 

@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource catalogue — dsh-redteam</title>
+<meta name="description" content="Every wordlist, dictionary, tool, OSINT connector, methodology base and upstream repository used by dsh-redteam — with licence, maintenance signal and review date.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/resources.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resource catalogue — dsh-redteam">
+<meta property="og:description" content="Wordlists, tools, OSINT connectors, methodology data and upstream repositories used by dsh-redteam, each with licence and review date.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/resources.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (() => {
+    try {
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      document.documentElement.classList.add('js');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="index.html#capabilities">Capabilities</a>
+      <a href="index.html#workflow">Workflow</a>
+      <a href="index.html#panel">Panel</a>
+      <a href="index.html#safety">Safety</a>
+      <a href="resources.html" aria-current="page">Resources</a>
+      <a href="docs.html">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="doc-hero">
+    <div class="wrap">
+      <p class="eyebrow">Resource catalogue</p>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Everything the plugin uses, and why.</h1>
+      <p class="lede">
+        Wordlists and dictionaries, the Kali tool set, OSINT connectors, methodology data, payload
+        collections and the upstream repositories behind them. Each entry records what it is used
+        for, its licence, whether it ships with the plugin, and when it was last reviewed — so the
+        list stays honest instead of growing into a link dump.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap" data-resources>
+      <!-- BEGIN GENERATED RESOURCES — run `node scripts/build-resources.mjs` -->
+<div class="filterbar">
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span class="sr-only">Filter resources</span>
+    <input type="search" placeholder="Filter by name, tool, licence…" data-res-search autocomplete="off">
+  </label>
+  <div class="chips" role="group" aria-label="Filter by group">
+    <button class="chip" type="button" data-res-group="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-res-group="agent-skills" aria-pressed="false">Agent skills and playbooks</button>
+    <button class="chip" type="button" data-res-group="wordlists" aria-pressed="false">Wordlists and dictionaries</button>
+    <button class="chip" type="button" data-res-group="tools" aria-pressed="false">Tools</button>
+    <button class="chip" type="button" data-res-group="osint" aria-pressed="false">OSINT sources</button>
+    <button class="chip" type="button" data-res-group="methodology" aria-pressed="false">Methodology and knowledge</button>
+    <button class="chip" type="button" data-res-group="payloads" aria-pressed="false">Payloads and exploit data</button>
+    <button class="chip" type="button" data-res-group="repositories" aria-pressed="false">Repositories and platform</button>
+  </div>
+</div>
+<p class="count-line"><span data-res-count>110 resources</span> · catalogue updated 2026-11-27 · review interval 180 days</p>
+<section class="res-group" data-res-group-block id="agent-skills">
+  <h2>Agent skills and playbooks <small>12</small></h2>
+  <p class="intro">What the agent can actually do in an engagement, and the rules it operates under.</p>
+  <div class="res-table">
+    <div class="res-row res-head" aria-hidden="true">
+      <span>Resource</span><span>Used for</span><span>Integration</span><span>Licence</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="adaptive wordlist skill expands a base list with model-proposed candidates, validates and deduplicates them, and folds recorded hits and misses into later runs. mit (this repository) bundled engagement context is sent only with explicit consent.">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_enhance_wordlist" rel="noopener">Adaptive wordlist skill</a>
+        <span>Engagement context is sent only with explicit consent.</span>
+      </span>
+      <span class="res-use">Expands a base list with model-proposed candidates, validates and deduplicates them, and folds recorded hits and misses into later runs.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (this repository)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="api discovery and fuzzing skill inventories openapi, graphql, bundle and browser-observed endpoints, then fuzzes one parameter at a time with rate limits. mit (this repository) bundled">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#api-test" rel="noopener">API discovery and fuzzing skill</a>
+      </span>
+      <span class="res-use">Inventories OpenAPI, GraphQL, bundle and browser-observed endpoints, then fuzzes one parameter at a time with rate limits.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (this repository)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="approval workflow blocks exploitation-class commands on an operator decision with approve-once, approve-for-phase and deny semantics that expire. mit (this repository) doctrine">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md#approvals" rel="noopener">Approval workflow</a>
+      </span>
+      <span class="res-use">Blocks exploitation-class commands on an operator decision with approve-once, approve-for-phase and deny semantics that expire.</span>
+      <span><span class="tag tag--knowledge">Agent doctrine</span></span>
+      <span class="res-lic">MIT (this repository)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="browser automation skill drives isolated chromium sessions for javascript-rendered and authenticated flows, with navigation restricted to the engagement scope. mit (this repository) bundled">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#web-test" rel="noopener">Browser automation skill</a>
+      </span>
+      <span class="res-use">Drives isolated Chromium sessions for JavaScript-rendered and authenticated flows, with navigation restricted to the engagement scope.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (this repository)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="evidence discipline captures tool output, screenshots, http exchanges and osint results with a sha-256 hash and links each record to the node it proves. mit (this repository) doctrine">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#evidence" rel="noopener">Evidence discipline</a>
+      </span>
+      <span class="res-use">Captures tool output, screenshots, HTTP exchanges and OSINT results with a SHA-256 hash and links each record to the node it proves.</span>
+      <span><span class="tag tag--knowledge">Agent doctrine</span></span>
+      <span class="res-lic">MIT (this repository)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="operating doctrine injects ptes order, evidence discipline, approval rules and reporting constraints into a session with a live engagement. mit (this repository) doctrine no tool output is ever invented; approvals are operator decisions.">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md" rel="noopener">Operating doctrine</a>
+        <span>No tool output is ever invented; approvals are operator decisions.</span>
+      </span>
+      <span class="res-use">Injects PTES order, evidence discipline, approval rules and reporting constraints into a session with a live engagement.</span>
+      <span><span class="tag tag--knowledge">Agent doctrine</span></span>
+      <span class="res-lic">MIT (this repository)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="ptes phase engine enforces the nine ptes phases one step forward at a time, with free backtracking and a written reason for every skipped phase. mit (this repository) bundled">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md#5-data-model" rel="noopener">PTES phase engine</a>
+      </span>
+      <span class="res-use">Enforces the nine PTES phases one step forward at a time, with free backtracking and a written reason for every skipped phase.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (this repository)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="report generation skill renders the deliverable from the stored graph, findings, approvals and audit trail — never from model memory — in five formats and two languages. mit (this repository) bundled">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#report" rel="noopener">Report generation skill</a>
+      </span>
+      <span class="res-use">Renders the deliverable from the stored graph, findings, approvals and audit trail — never from model memory — in five formats and two languages.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (this repository)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="web assessment skill runs a bounded http pass: security headers, cookie flags, csrf heuristics, technology hints and safe exposed-file probes. mit (this repository) bundled">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#web-test" rel="noopener">Web assessment skill</a>
+      </span>
+      <span class="res-use">Runs a bounded HTTP pass: security headers, cookie flags, CSRF heuristics, technology hints and safe exposed-file probes.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (this repository)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="wstg test selection recommends wstg v4.2 tests for an asset type or technology and links them to intents so coverage can be computed. cc-by-sa-4.0 (wstg data) knowledge">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_methodology" rel="noopener">WSTG test selection</a>
+      </span>
+      <span class="res-use">Recommends WSTG v4.2 tests for an asset type or technology and links them to intents so coverage can be computed.</span>
+      <span><span class="tag tag--knowledge">Knowledge</span></span>
+      <span class="res-lic">CC-BY-SA-4.0 (WSTG data)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="hexstrike ai mcp server exposing security tooling to ai agents; reference pattern for agent-to-tool integration. mit recommended third-party project; review its prompts and shell permissions before use.">
+      <span class="res-name">
+        <a href="https://github.com/0x4m4/hexstrike-ai" rel="noopener">HexStrike AI</a>
+        <span>Third-party project; review its prompts and shell permissions before use.</span>
+      </span>
+      <span class="res-use">MCP server exposing security tooling to AI agents; reference pattern for agent-to-tool integration.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="agent-skills" data-search="pentagi autonomous multi-agent penetration testing system; reference architecture for agent-run engagements. mit recommended third-party; run only in isolated infrastructure with explicit authorization.">
+      <span class="res-name">
+        <a href="https://github.com/vxcontrol/pentagi" rel="noopener">PentAGI</a>
+        <span>Third-party; run only in isolated infrastructure with explicit authorization.</span>
+      </span>
+      <span class="res-use">Autonomous multi-agent penetration testing system; reference architecture for agent-run engagements.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+  </div>
+</section>
+<section class="res-group" data-res-group-block id="wordlists">
+  <h2>Wordlists and dictionaries <small>19</small></h2>
+  <p class="intro">Bundled compact lists plus the upstream dictionaries worth knowing.</p>
+  <div class="res-table">
+    <div class="res-row res-head" aria-hidden="true">
+      <span>Resource</span><span>Used for</span><span>Integration</span><span>Licence</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="active directory accounts ad. active directory account name shapes. mit (curated) bundled curated common ad built-in, service and human account names.">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/ad-users.txt" rel="noopener">Active Directory accounts</a>
+        <span>Curated common AD built-in, service and human account names.</span>
+      </span>
+      <span class="res-use">Ad. Active Directory account name shapes.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (curated)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="api endpoints api. common api paths and version prefixes. mit (seclists) bundled seclists discovery/web-content/api/api-endpoints.txt (80 of 295 lines).">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/api-endpoints.txt" rel="noopener">API endpoints</a>
+        <span>SecLists Discovery/Web-Content/api/api-endpoints.txt (80 of 295 lines).</span>
+      </span>
+      <span class="res-use">Api. Common API paths and version prefixes.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="common web paths directories. high-value paths plus configuration and backup files. mit (seclists; curated subset) bundled seclists discovery/web-content (common.txt) and typical web-root layouts.">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/dir-common.txt" rel="noopener">Common web paths</a>
+        <span>SecLists Discovery/Web-Content (common.txt) and typical web-root layouts.</span>
+      </span>
+      <span class="res-use">Directories. High-value paths plus configuration and backup files.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists; curated subset)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="dns subdomains top 500 dns. top 500 labels for vhost and dns brute force. mit (seclists) bundled seclists discovery/dns/subdomains-top1million-5000.txt (500 of 5000 lines).">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/dns-5000.txt" rel="noopener">DNS subdomains top 500</a>
+        <span>SecLists Discovery/DNS/subdomains-top1million-5000.txt (500 of 5000 lines).</span>
+      </span>
+      <span class="res-use">Dns. Top 500 labels for vhost and DNS brute force.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="lfi payloads (jhaddix subset) lfi. path traversal and local file inclusion payloads. mit (seclists / jhaddix) bundled seclists fuzzing/lfi/lfi-jhaddix.txt (80 of 930 lines).">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/lfi-jhaddix.txt" rel="noopener">LFI payloads (Jhaddix subset)</a>
+        <span>SecLists Fuzzing/LFI/LFI-Jhaddix.txt (80 of 930 lines).</span>
+      </span>
+      <span class="res-use">Lfi. Path traversal and local file inclusion payloads.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists / Jhaddix)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="medium web directories directories. common paths merged with the most frequent raft directories. mit (seclists; curated subset) bundled seclists discovery/web-content (common.txt, raft-large-directories.txt).">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/dir-medium.txt" rel="noopener">Medium web directories</a>
+        <span>SecLists Discovery/Web-Content (common.txt, raft-large-directories.txt).</span>
+      </span>
+      <span class="res-use">Directories. Common paths merged with the most frequent raft directories.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists; curated subset)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="probable passwords top 200 passwords. password plus common mutation pairs. mit (seclists) bundled seclists passwords/common-credentials/probable-v2_top-207.txt (200 of 207 lines).">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/probable-top200.txt" rel="noopener">Probable passwords top 200</a>
+        <span>SecLists Passwords/Common-Credentials/probable-v2_top-207.txt (200 of 207 lines).</span>
+      </span>
+      <span class="res-use">Passwords. Password plus common mutation pairs.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="raft directories (subset) directories. highest-frequency raft directories only. mit (seclists / raft) bundled seclists discovery/web-content/raft-large-directories.txt (800 of 62281 lines).">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/raft-large-directories.txt" rel="noopener">RAFT directories (subset)</a>
+        <span>SecLists Discovery/Web-Content/raft-large-directories.txt (800 of 62281 lines).</span>
+      </span>
+      <span class="res-use">Directories. Highest-frequency raft directories only.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists / RAFT)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="sql injection payloads sqli. generic sql injection probes for parameter fuzzing. mit (seclists / fuzzdb) bundled seclists fuzzing/databases/sqli/generic-sqli.txt (60 of 268 lines).">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/sqli.txt" rel="noopener">SQL injection payloads</a>
+        <span>SecLists Fuzzing/Databases/SQLi/Generic-SQLi.txt (60 of 268 lines).</span>
+      </span>
+      <span class="res-use">Sqli. Generic SQL injection probes for parameter fuzzing.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists / FuzzDB)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="top 200 passwords passwords. most common passwords for authorized spray and policy checks. mit (seclists; public breach corpus derivative) bundled seclists passwords/common-credentials/10k-most-common.txt (top 200).">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/passwords-top200.txt" rel="noopener">Top 200 passwords</a>
+        <span>SecLists Passwords/Common-Credentials/10k-most-common.txt (top 200).</span>
+      </span>
+      <span class="res-use">Passwords. Most common passwords for authorized spray and policy checks.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists; public breach corpus derivative)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="usernames top 100 usernames. local, service and human usernames. mit (seclists; curated subset) bundled seclists usernames/top-usernames-shortlist.txt + common service accounts.">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/usernames-top100.txt" rel="noopener">Usernames top 100</a>
+        <span>SecLists Usernames/top-usernames-shortlist.txt + common service accounts.</span>
+      </span>
+      <span class="res-use">Usernames. Local, service and human usernames.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists; curated subset)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="xss payloads xss. tag, attribute and encoded xss contexts. mit (seclists / jhaddix) bundled seclists fuzzing/xss/robot-friendly/xss-jhaddix.txt (60 of 109 lines).">
+      <span class="res-name">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/wordlists/xss.txt" rel="noopener">XSS payloads</a>
+        <span>SecLists Fuzzing/XSS/robot-friendly/XSS-Jhaddix.txt (60 of 109 lines).</span>
+      </span>
+      <span class="res-use">Xss. Tag, attribute and encoded XSS contexts.</span>
+      <span><span class="tag tag--bundled">Bundled</span></span>
+      <span class="res-lic">MIT (SecLists / Jhaddix)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="assetnote wordlists continuously regenerated web-content, api and parameter wordlists for discovery beyond the compact bundle. apache-2.0 recommended large per-technology lists; use the smallest list that fits the target stack.">
+      <span class="res-name">
+        <a href="https://github.com/assetnote/wordlists" rel="noopener">Assetnote Wordlists</a>
+        <span>Large per-technology lists; use the smallest list that fits the target stack.</span>
+      </span>
+      <span class="res-use">Continuously regenerated web-content, API and parameter wordlists for discovery beyond the compact bundle.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">Apache-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="dnspop dns record analysis that produced the popularity ordering behind seclists subdomain lists. mit recommended no commits since 2016; data is still referenced by the seclists dns corpus.">
+      <span class="res-name">
+        <a href="https://github.com/bitquark/dnspop" rel="noopener">dnspop</a>
+        <span>No commits since 2016; data is still referenced by the SecLists DNS corpus.</span>
+      </span>
+      <span class="res-use">DNS record analysis that produced the popularity ordering behind SecLists subdomain lists.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="fuzzdb attack-pattern dictionary whose sqli corpus reaches the bundle through the seclists generic-sqli list. bsd-3-clause + cc-by (fuzzdb custom) upstream readme states new bsd plus cc-by and requires citation; last push 2023-11.">
+      <span class="res-name">
+        <a href="https://github.com/fuzzdb-project/fuzzdb" rel="noopener">FuzzDB</a>
+        <span>README states New BSD plus CC-BY and requires citation; last push 2023-11.</span>
+      </span>
+      <span class="res-use">Attack-pattern dictionary whose SQLi corpus reaches the bundle through the SecLists Generic-SQLi list.</span>
+      <span><span class="tag ">Upstream</span></span>
+      <span class="res-lic">BSD-3-Clause + CC-BY (FuzzDB custom)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="onelistforall consolidated web-fuzzing dictionary ('rockyou for web fuzzing') for directory and parameter discovery. unclear — verify before bundling recommended repo ships no license file; ~418 category lists (~930 mb), 6 files omitted for size.">
+      <span class="res-name">
+        <a href="https://github.com/six2dez/OneListForAll" rel="noopener">OneListForAll</a>
+        <span>Repo ships no LICENSE file; ~418 category lists (~930 MB), 6 files omitted for size.</span>
+      </span>
+      <span class="res-use">Consolidated web-fuzzing dictionary ('rockyou for web fuzzing') for directory and parameter discovery.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">Unclear — verify before bundling</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="probable-wordlists probability-sorted password lists; the probable-v2 top-207 variant feeds the bundled probable-top200 list via seclists. cc-by-sa-4.0 recommended only 200 of 207 probable-v2 lines are bundled; the full corpora are not.">
+      <span class="res-name">
+        <a href="https://github.com/berzerk0/Probable-Wordlists" rel="noopener">Probable-Wordlists</a>
+        <span>Only 200 of 207 probable-v2 lines are bundled; the full corpora are not.</span>
+      </span>
+      <span class="res-use">Probability-sorted password lists; the probable-v2 top-207 variant feeds the bundled probable-top200 list via SecLists.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">CC-BY-SA-4.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="seclists upstream corpus for 11 of the 12 bundled lists: web paths, raft directories, dns labels, passwords, usernames, lfi/sqli/xss and api endpoints. mit upstream all bundled lists are compact derivatives (~30 kb total), not full seclists files; ad-users is curated.">
+      <span class="res-name">
+        <a href="https://github.com/danielmiessler/SecLists" rel="noopener">SecLists</a>
+        <span>All bundled lists are compact derivatives (~30 KB total), not full SecLists files; ad-users is curated.</span>
+      </span>
+      <span class="res-use">Upstream corpus for 11 of the 12 bundled lists: web paths, raft directories, DNS labels, passwords, usernames, LFI/SQLi/XSS and API endpoints.</span>
+      <span><span class="tag ">Upstream</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="wordlists" data-search="weakpass public password-wordlist and hash-lookup service offering large cracked-password collections for authorized cracking. unclear — site terms apply recommended no open licence stated; service terms govern download and reuse.">
+      <span class="res-name">
+        <a href="https://weakpass.com/" rel="noopener">Weakpass</a>
+        <span>No open licence stated; service terms govern download and reuse.</span>
+      </span>
+      <span class="res-use">Public password-wordlist and hash-lookup service offering large cracked-password collections for authorized cracking.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">Unclear — site terms apply</span>
+    </div>
+  </div>
+</section>
+<section class="res-group" data-res-group-block id="tools">
+  <h2>Tools <small>39</small></h2>
+  <p class="intro">The curated Kali catalogue, installable from the Tool manager, plus candidates for the next revision.</p>
+  <div class="res-table">
+    <div class="res-row res-head" aria-hidden="true">
+      <span>Resource</span><span>Used for</span><span>Integration</span><span>Licence</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="arjun http parameter discovery by fuzzing common and wordlist-derived parameter names. agpl-3.0 catalogue last push 2025-02; stable but low activity.">
+      <span class="res-name">
+        <a href="https://github.com/s0md3v/Arjun" rel="noopener">Arjun</a>
+        <span>Last push 2025-02; stable but low activity.</span>
+      </span>
+      <span class="res-use">HTTP parameter discovery by fuzzing common and wordlist-derived parameter names.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">AGPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="chisel tcp/udp tunnelling over http for pivoting and firewall traversal. mit catalogue">
+      <span class="res-name">
+        <a href="https://github.com/jpillora/chisel" rel="noopener">Chisel</a>
+      </span>
+      <span class="res-use">TCP/UDP tunnelling over HTTP for pivoting and firewall traversal.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="curl scriptable http(s) client for api testing, header/body inspection and evidence capture. curl (mit-like) catalogue">
+      <span class="res-name">
+        <a href="https://github.com/curl/curl" rel="noopener">curl</a>
+      </span>
+      <span class="res-use">Scriptable HTTP(S) client for API testing, header/body inspection and evidence capture.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">curl (MIT-like)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="dnsx bulk dns resolution and record queries with wildcard filtering, usually chained after subfinder. mit catalogue">
+      <span class="res-name">
+        <a href="https://github.com/projectdiscovery/dnsx" rel="noopener">dnsx</a>
+      </span>
+      <span class="res-use">Bulk DNS resolution and record queries with wildcard filtering, usually chained after subfinder.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="exploit-db / searchsploit offline search over the exploit-db archive for known exploits affecting a discovered service or version. gpl-2.0 catalogue legacy github mirror (offensive-security/exploitdb) is archived; gitlab is the active repo.">
+      <span class="res-name">
+        <a href="https://gitlab.com/exploit-database/exploitdb" rel="noopener">Exploit-DB / searchsploit</a>
+        <span>Legacy GitHub mirror (offensive-security/exploitdb) is archived; GitLab is the active repo.</span>
+      </span>
+      <span class="res-use">Offline search over the Exploit-DB archive for known exploits affecting a discovered service or version.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="feroxbuster recursive content discovery in rust with response filtering and automatic recursion. mit catalogue">
+      <span class="res-name">
+        <a href="https://github.com/epi052/feroxbuster" rel="noopener">feroxbuster</a>
+      </span>
+      <span class="res-use">Recursive content discovery in Rust with response filtering and automatic recursion.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="ffuf fast web fuzzer for directories, parameters, vhosts and post bodies using wordlists and matchers. mit catalogue">
+      <span class="res-name">
+        <a href="https://github.com/ffuf/ffuf" rel="noopener">ffuf</a>
+      </span>
+      <span class="res-use">Fast web fuzzer for directories, parameters, vhosts and POST bodies using wordlists and matchers.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="gnu wget non-interactive download of urls and recursive site grabs for artifact collection. gpl-3.0 catalogue latest tarball 1.25.0 (nov 2024); gnu project, no github repo.">
+      <span class="res-name">
+        <a href="https://www.gnu.org/software/wget/" rel="noopener">GNU Wget</a>
+        <span>Latest tarball 1.25.0 (Nov 2024); GNU project, no GitHub repo.</span>
+      </span>
+      <span class="res-use">Non-interactive download of URLs and recursive site grabs for artifact collection.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="gobuster directory, file, dns and vhost brute forcing against wordlists with concurrent requests. apache-2.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/OJ/gobuster" rel="noopener">Gobuster</a>
+      </span>
+      <span class="res-use">Directory, file, DNS and vhost brute forcing against wordlists with concurrent requests.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">Apache-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="hashcat gpu-accelerated offline hash cracking with masks, rules and a large mode catalogue. mit catalogue">
+      <span class="res-name">
+        <a href="https://github.com/hashcat/hashcat" rel="noopener">hashcat</a>
+      </span>
+      <span class="res-use">GPU-accelerated offline hash cracking with masks, rules and a large mode catalogue.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="httpx multi-purpose http probing of host lists: status codes, titles, tls, technology detection and screenshots. mit catalogue kali package is httpx-toolkit; binary name is httpx-toolkit.">
+      <span class="res-name">
+        <a href="https://github.com/projectdiscovery/httpx" rel="noopener">httpx</a>
+        <span>Kali package is httpx-toolkit; binary name is httpx-toolkit.</span>
+      </span>
+      <span class="res-use">Multi-purpose HTTP probing of host lists: status codes, titles, TLS, technology detection and screenshots.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="impacket python protocol library (smb, msrpc, kerberos, ldap) plus example scripts for ad attack paths. apache-1.1 (modified) catalogue licence is apache 1.1 with a fortra attribution clause; verify before redistribution.">
+      <span class="res-name">
+        <a href="https://github.com/fortra/impacket" rel="noopener">Impacket</a>
+        <span>Licence is Apache 1.1 with a Fortra attribution clause; verify before redistribution.</span>
+      </span>
+      <span class="res-use">Python protocol library (SMB, MSRPC, Kerberos, LDAP) plus example scripts for AD attack paths.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">Apache-1.1 (modified)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="john the ripper (jumbo) offline password hash cracking with format autodetection and rule-based mangling. gpl-2.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/openwall/john" rel="noopener">John the Ripper (jumbo)</a>
+      </span>
+      <span class="res-use">Offline password hash cracking with format autodetection and rule-based mangling.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="jq json filtering and reshaping for tool output and api responses in pipelines. mit catalogue">
+      <span class="res-name">
+        <a href="https://github.com/jqlang/jq" rel="noopener">jq</a>
+      </span>
+      <span class="res-use">JSON filtering and reshaping for tool output and API responses in pipelines.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="ligolo-ng tun-interface tunnelling agent and proxy for stable network pivoting. gpl-3.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/nicocha30/ligolo-ng" rel="noopener">Ligolo-ng</a>
+      </span>
+      <span class="res-use">TUN-interface tunnelling agent and proxy for stable network pivoting.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="masscan asynchronous syn scanning to enumerate open ports at internet scale, typically paired with nmap for service detail. agpl-3.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/robertdavidgraham/masscan" rel="noopener">masscan</a>
+      </span>
+      <span class="res-use">Asynchronous SYN scanning to enumerate open ports at internet scale, typically paired with nmap for service detail.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">AGPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="metasploit framework exploitation framework with modules, payloads, handlers and post-exploitation tooling. bsd-3-clause catalogue framework is bsd-3-clause; metasploit pro is a separate commercial product.">
+      <span class="res-name">
+        <a href="https://github.com/rapid7/metasploit-framework" rel="noopener">Metasploit Framework</a>
+        <span>Framework is BSD-3-Clause; Metasploit Pro is a separate commercial product.</span>
+      </span>
+      <span class="res-use">Exploitation framework with modules, payloads, handlers and post-exploitation tooling.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">BSD-3-Clause</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="netcat (openbsd) raw tcp/udp read-write, listeners and simple file transfer for shell handling. bsd-3-clause catalogue kali page covers netcat-openbsd and netcat-traditional; debian package 1.239-1.">
+      <span class="res-name">
+        <a href="https://www.kali.org/tools/netcat/" rel="noopener">netcat (OpenBSD)</a>
+        <span>Kali page covers netcat-openbsd and netcat-traditional; Debian package 1.239-1.</span>
+      </span>
+      <span class="res-use">Raw TCP/UDP read-write, listeners and simple file transfer for shell handling.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">BSD-3-Clause</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="netexec smb/winrm/ldap/mssql protocol toolkit for ad enumeration, credential validation and lateral checks. bsd-2-clause catalogue successor to crackmapexec; kali package name is netexec, binary nxc.">
+      <span class="res-name">
+        <a href="https://github.com/Pennyw0rth/NetExec" rel="noopener">NetExec</a>
+        <span>Successor to CrackMapExec; Kali package name is netexec, binary nxc.</span>
+      </span>
+      <span class="res-use">SMB/WinRM/LDAP/MSSQL protocol toolkit for AD enumeration, credential validation and lateral checks.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">BSD-2-Clause</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="nikto web server misconfiguration and outdated-component scanner for a fast baseline. gpl-2.0 (code); data files separate catalogue database files are not gpl and may only ship with the official nikto package.">
+      <span class="res-name">
+        <a href="https://github.com/sullo/nikto" rel="noopener">Nikto</a>
+        <span>Database files are not GPL and may only ship with the official Nikto package.</span>
+      </span>
+      <span class="res-use">Web server misconfiguration and outdated-component scanner for a fast baseline.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0 (code); data files separate</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="nmap tcp/udp port scanning, service and version detection, nse scripts and os fingerprinting for recon and enumeration. npsl (custom) catalogue nmap public source license is not osi-approved; check terms before redistribution.">
+      <span class="res-name">
+        <a href="https://github.com/nmap/nmap" rel="noopener">Nmap</a>
+        <span>Nmap Public Source License is not OSI-approved; check terms before redistribution.</span>
+      </span>
+      <span class="res-use">TCP/UDP port scanning, service and version detection, NSE scripts and OS fingerprinting for recon and enumeration.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">NPSL (custom)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="nuclei template-driven vulnerability scanner for cve, misconfiguration and exposure checks. mit catalogue templates come from projectdiscovery/nuclei-templates, listed under payloads.">
+      <span class="res-name">
+        <a href="https://github.com/projectdiscovery/nuclei" rel="noopener">Nuclei</a>
+        <span>Templates come from projectdiscovery/nuclei-templates, listed under payloads.</span>
+      </span>
+      <span class="res-use">Template-driven vulnerability scanner for CVE, misconfiguration and exposure checks.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="owasp amass attack-surface mapping and asset discovery, including subdomain enumeration and relationship graphs. apache-2.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/owasp-amass/amass" rel="noopener">OWASP Amass</a>
+      </span>
+      <span class="res-use">Attack-surface mapping and asset discovery, including subdomain enumeration and relationship graphs.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">Apache-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="responder llmnr/nbt-ns/mdns poisoner that captures netntlm hashes on an in-scope network segment. gpl-3.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/lgandx/Responder" rel="noopener">Responder</a>
+      </span>
+      <span class="res-use">LLMNR/NBT-NS/mDNS poisoner that captures NetNTLM hashes on an in-scope network segment.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="socat bidirectional socket relay and tls/pty bridging for redirections and shell upgrades. gpl-2.0 catalogue latest release 1.8.1.3; no github mirror. upstream https serves a self-signed certificate.">
+      <span class="res-name">
+        <a href="https://www.kali.org/tools/socat/" rel="noopener">socat</a>
+        <span>Latest release 1.8.1.3; no GitHub mirror. Upstream HTTPS serves a self-signed certificate.</span>
+      </span>
+      <span class="res-use">Bidirectional socket relay and TLS/PTY bridging for redirections and shell upgrades.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="sqlmap automated sql injection detection and exploitation, including dbms fingerprinting and data extraction. gpl-2.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/sqlmapproject/sqlmap" rel="noopener">sqlmap</a>
+      </span>
+      <span class="res-use">Automated SQL injection detection and exploitation, including DBMS fingerprinting and data extraction.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="subfinder passive subdomain enumeration from public sources to build the dns inventory of an in-scope domain. mit catalogue">
+      <span class="res-name">
+        <a href="https://github.com/projectdiscovery/subfinder" rel="noopener">subfinder</a>
+      </span>
+      <span class="res-use">Passive subdomain enumeration from public sources to build the DNS inventory of an in-scope domain.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="thc hydra online password brute forcing and spraying against in-scope network services. agpl-3.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/vanhauser-thc/thc-hydra" rel="noopener">THC Hydra</a>
+      </span>
+      <span class="res-use">Online password brute forcing and spraying against in-scope network services.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">AGPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="wfuzz python web fuzzer with composable payloads and iterators for path and parameter fuzzing. gpl-2.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/xmendez/wfuzz" rel="noopener">Wfuzz</a>
+      </span>
+      <span class="res-use">Python web fuzzer with composable payloads and iterators for path and parameter fuzzing.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="whatweb web technology fingerprinting (cms, frameworks, server headers) used to select relevant tests. gpl-2.0 catalogue">
+      <span class="res-name">
+        <a href="https://github.com/urbanadventurer/WhatWeb" rel="noopener">WhatWeb</a>
+      </span>
+      <span class="res-use">Web technology fingerprinting (CMS, frameworks, server headers) used to select relevant tests.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="zap (zed attack proxy) intercepting proxy, spider and active/passive scanner for authenticated web application assessment. apache-2.0 catalogue kali package is zaproxy; the add-on marketplace extends scanning.">
+      <span class="res-name">
+        <a href="https://github.com/zaproxy/zaproxy" rel="noopener">ZAP (Zed Attack Proxy)</a>
+        <span>Kali package is zaproxy; the add-on marketplace extends scanning.</span>
+      </span>
+      <span class="res-use">Intercepting proxy, spider and active/passive scanner for authenticated web application assessment.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">Apache-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="bloodhound community edition active directory and entra attack-path collection and graph analysis; community edition is the free build. apache-2.0 recommended specterops maintains ce; collectors are separate sharphound/azurehound binaries.">
+      <span class="res-name">
+        <a href="https://github.com/SpecterOps/BloodHound" rel="noopener">BloodHound Community Edition</a>
+        <span>SpecterOps maintains CE; collectors are separate SharpHound/AzureHound binaries.</span>
+      </span>
+      <span class="res-use">Active Directory and Entra attack-path collection and graph analysis; Community Edition is the free build.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">Apache-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="burp suite community edition manual interception proxy with repeater and basic scanning for authenticated web testing. proprietary/free recommended free community edition; pro features are paid. vendor releases dated 2026-11-25.">
+      <span class="res-name">
+        <a href="https://portswigger.net/burp/communitydownload" rel="noopener">Burp Suite Community Edition</a>
+        <span>Free Community Edition; Pro features are paid. Vendor releases dated 2026-11-25.</span>
+      </span>
+      <span class="res-use">Manual interception proxy with Repeater and basic scanning for authenticated web testing.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">Proprietary/free</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="caido web security proxy with replay and automate tooling for manual testing; free tier available. proprietary/free recommended commercial product with a free plan; licence terms per vendor.">
+      <span class="res-name">
+        <a href="https://caido.io/" rel="noopener">Caido</a>
+        <span>Commercial product with a free plan; licence terms per vendor.</span>
+      </span>
+      <span class="res-use">Web security proxy with Replay and Automate tooling for manual testing; free tier available.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">Proprietary/free</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="certipy ad certificate services enumeration and abuse, including esc misconfigurations and pkinit. mit recommended">
+      <span class="res-name">
+        <a href="https://github.com/ly4k/Certipy" rel="noopener">Certipy</a>
+      </span>
+      <span class="res-use">AD Certificate Services enumeration and abuse, including ESC misconfigurations and PKINIT.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="gowitness headless-chrome screenshotting of many urls to triage large web surfaces visually. gpl-3.0 recommended">
+      <span class="res-name">
+        <a href="https://github.com/sensepost/gowitness" rel="noopener">gowitness</a>
+      </span>
+      <span class="res-use">Headless-Chrome screenshotting of many URLs to triage large web surfaces visually.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">GPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="kerbrute kerberos pre-auth user enumeration and password spraying without triggering account lockout. apache-2.0 recommended last push 2024-08; widely used but low activity.">
+      <span class="res-name">
+        <a href="https://github.com/ropnop/kerbrute" rel="noopener">kerbrute</a>
+        <span>Last push 2024-08; widely used but low activity.</span>
+      </span>
+      <span class="res-use">Kerberos pre-auth user enumeration and password spraying without triggering account lockout.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">Apache-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="mitmproxy interactive tls-intercepting proxy with scriptable flows for api and mobile client testing. mit recommended">
+      <span class="res-name">
+        <a href="https://github.com/mitmproxy/mitmproxy" rel="noopener">mitmproxy</a>
+      </span>
+      <span class="res-use">Interactive TLS-intercepting proxy with scriptable flows for API and mobile client testing.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="rustscan fast port scanner that hands discovered ports to nmap for service and version detection. gpl-3.0 recommended">
+      <span class="res-name">
+        <a href="https://github.com/RustScan/RustScan" rel="noopener">RustScan</a>
+      </span>
+      <span class="res-use">Fast port scanner that hands discovered ports to nmap for service and version detection.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">GPL-3.0</span>
+    </div>
+  </div>
+</section>
+<section class="res-group" data-res-group-block id="osint">
+  <h2>OSINT sources <small>19</small></h2>
+  <p class="intro">The providers behind pentest_osint, with key handling and quota notes.</p>
+  <div class="res-table">
+    <div class="res-row res-head" aria-hidden="true">
+      <span>Resource</span><span>Used for</span><span>Integration</span><span>Licence</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="abuseipdb abuse reports and confidence for an address. provider terms (free tier where offered) connector key: abuseipdb_api_key.">
+      <span class="res-name">
+        <a href="https://www.abuseipdb.com/" rel="noopener">AbuseIPDB</a>
+        <span>Key: ABUSEIPDB_API_KEY.</span>
+      </span>
+      <span class="res-use">Abuse reports and confidence for an address.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="alienvault otx threat-intel pulses and passive dns for the indicator. provider terms (free tier where offered) connector key: otx_api_key.">
+      <span class="res-name">
+        <a href="https://otx.alienvault.com/" rel="noopener">AlienVault OTX</a>
+        <span>Key: OTX_API_KEY.</span>
+      </span>
+      <span class="res-use">Threat-intel pulses and passive DNS for the indicator.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="censys internet-wide host and certificate search. commercial api (provider terms) connector key: censys_api_id.">
+      <span class="res-name">
+        <a href="https://search.censys.io/" rel="noopener">Censys</a>
+        <span>Key: CENSYS_API_ID.</span>
+      </span>
+      <span class="res-use">Internet-wide host and certificate search.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Commercial API (provider terms)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="crt.sh certificate transparency search for subdomain discovery; no key required. provider terms (free tier where offered) connector keyless.">
+      <span class="res-name">
+        <a href="https://crt.sh/" rel="noopener">crt.sh</a>
+        <span>Keyless.</span>
+      </span>
+      <span class="res-use">Certificate transparency search for subdomain discovery; no key required.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="dehashed credential exposure search against authorized identifiers. commercial api (provider terms) connector key: dehashed_api_key.">
+      <span class="res-name">
+        <a href="https://dehashed.com/" rel="noopener">DeHashed</a>
+        <span>Key: DEHASHED_API_KEY.</span>
+      </span>
+      <span class="res-use">Credential exposure search against authorized identifiers.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Commercial API (provider terms)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="emailrep reputation and exposure signals for an email address. provider terms (free tier where offered) connector key: emailrep_api_key.">
+      <span class="res-name">
+        <a href="https://emailrep.io/" rel="noopener">EmailRep</a>
+        <span>Key: EMAILREP_API_KEY.</span>
+      </span>
+      <span class="res-use">Reputation and exposure signals for an email address.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="exploitdb (searchsploit) local exploit-db search through searchsploit when installed. provider terms (free tier where offered) connector keyless.">
+      <span class="res-name">
+        <a href="https://www.exploit-db.com/" rel="noopener">ExploitDB (searchsploit)</a>
+        <span>Keyless.</span>
+      </span>
+      <span class="res-use">Local Exploit-DB search through searchsploit when installed.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="fofa asset search with favicon and body fingerprints. commercial api (provider terms) connector key: fofa_api_key.">
+      <span class="res-name">
+        <a href="https://fofa.info/" rel="noopener">FOFA</a>
+        <span>Key: FOFA_API_KEY.</span>
+      </span>
+      <span class="res-use">Asset search with favicon and body fingerprints.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Commercial API (provider terms)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="github advisories vulnerability advisories for a package or ecosystem. provider terms (free tier where offered) connector key: github_token.">
+      <span class="res-name">
+        <a href="https://github.com/advisories" rel="noopener">GitHub Advisories</a>
+        <span>Key: GITHUB_TOKEN.</span>
+      </span>
+      <span class="res-use">Vulnerability advisories for a package or ecosystem.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="greynoise scanner and noise classification for an address. provider terms (free tier where offered) connector key: greynoise_api_key.">
+      <span class="res-name">
+        <a href="https://viz.greynoise.io/" rel="noopener">GreyNoise</a>
+        <span>Key: GREYNOISE_API_KEY.</span>
+      </span>
+      <span class="res-use">Scanner and noise classification for an address.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="have i been pwned breach exposure for an in-scope account. commercial api (provider terms) connector key: hibp_api_key.">
+      <span class="res-name">
+        <a href="https://haveibeenpwned.com/" rel="noopener">Have I Been Pwned</a>
+        <span>Key: HIBP_API_KEY.</span>
+      </span>
+      <span class="res-use">Breach exposure for an in-scope account.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Commercial API (provider terms)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="hunter.io corporate email pattern and contact discovery for the in-scope domain. provider terms (free tier where offered) connector key: hunter_api_key.">
+      <span class="res-name">
+        <a href="https://hunter.io/" rel="noopener">Hunter.io</a>
+        <span>Key: HUNTER_API_KEY.</span>
+      </span>
+      <span class="res-use">Corporate email pattern and contact discovery for the in-scope domain.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="ipinfo.io asn, organisation and geolocation for an address. provider terms (free tier where offered) connector key: ipinfo_token.">
+      <span class="res-name">
+        <a href="https://ipinfo.io/" rel="noopener">ipinfo.io</a>
+        <span>Key: IPINFO_TOKEN.</span>
+      </span>
+      <span class="res-use">ASN, organisation and geolocation for an address.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="leakcheck leaked credential search for in-scope accounts. commercial api (provider terms) connector key: leakcheck_api_key.">
+      <span class="res-name">
+        <a href="https://leakcheck.io/" rel="noopener">LeakCheck</a>
+        <span>Key: LEAKCHECK_API_KEY.</span>
+      </span>
+      <span class="res-use">Leaked credential search for in-scope accounts.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Commercial API (provider terms)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="nist nvd cve lookup and keyword search with cvss data. provider terms (free tier where offered) connector key: nvd_api_key.">
+      <span class="res-name">
+        <a href="https://nvd.nist.gov/" rel="noopener">NIST NVD</a>
+        <span>Key: NVD_API_KEY.</span>
+      </span>
+      <span class="res-use">CVE lookup and keyword search with CVSS data.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (free tier where offered)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="securitytrails historical dns and subdomain records. commercial api (provider terms) connector key: securitytrails_api_key.">
+      <span class="res-name">
+        <a href="https://securitytrails.com/" rel="noopener">SecurityTrails</a>
+        <span>Key: SECURITYTRAILS_API_KEY.</span>
+      </span>
+      <span class="res-use">Historical DNS and subdomain records.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Commercial API (provider terms)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="shodan exposed services, banners and host history for an in-scope address or domain. commercial api (provider terms) connector key: shodan_api_key.">
+      <span class="res-name">
+        <a href="https://www.shodan.io/" rel="noopener">Shodan</a>
+        <span>Key: SHODAN_API_KEY.</span>
+      </span>
+      <span class="res-use">Exposed services, banners and host history for an in-scope address or domain.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Commercial API (provider terms)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="virustotal reputation and resolution history for a domain or ip. commercial api (provider terms) connector key: vt_api_key.">
+      <span class="res-name">
+        <a href="https://www.virustotal.com/" rel="noopener">VirusTotal</a>
+        <span>Key: VT_API_KEY.</span>
+      </span>
+      <span class="res-use">Reputation and resolution history for a domain or IP.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Commercial API (provider terms)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="zoomeye host and service fingerprinting across regions. commercial api (provider terms) connector key: zoomeye_api_key.">
+      <span class="res-name">
+        <a href="https://www.zoomeye.org/" rel="noopener">ZoomEye</a>
+        <span>Key: ZOOMEYE_API_KEY.</span>
+      </span>
+      <span class="res-use">Host and service fingerprinting across regions.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Commercial API (provider terms)</span>
+    </div>
+  </div>
+</section>
+<section class="res-group" data-res-group-block id="methodology">
+  <h2>Methodology and knowledge <small>10</small></h2>
+  <p class="intro">Standards data shipped with the plugin, plus reference material for the operator.</p>
+  <div class="res-table">
+    <div class="res-row res-head" aria-hidden="true">
+      <span>Resource</span><span>Used for</span><span>Integration</span><span>Licence</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="common weakness enumeration 62 weakness records for finding classification and remediation hints. mitre terms of use (free, attribution) knowledge">
+      <span class="res-name">
+        <a href="https://cwe.mitre.org/" rel="noopener">Common Weakness Enumeration</a>
+      </span>
+      <span class="res-use">62 weakness records for finding classification and remediation hints.</span>
+      <span><span class="tag tag--knowledge">Knowledge</span></span>
+      <span class="res-lic">MITRE terms of use (free, attribution)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="mitre att&amp;ck enterprise 57 techniques for adversary-behaviour mapping in the report narrative. mitre att&amp;ck terms of use (free, attribution) knowledge">
+      <span class="res-name">
+        <a href="https://attack.mitre.org/" rel="noopener">MITRE ATT&amp;CK Enterprise</a>
+      </span>
+      <span class="res-use">57 techniques for adversary-behaviour mapping in the report narrative.</span>
+      <span><span class="tag tag--knowledge">Knowledge</span></span>
+      <span class="res-lic">MITRE ATT&amp;CK terms of use (free, attribution)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="nist sp 800-115 technical testing phases and test-type language for assessment reports. public domain (us government work) knowledge">
+      <span class="res-name">
+        <a href="https://csrc.nist.gov/pubs/sp/800/115/final" rel="noopener">NIST SP 800-115</a>
+      </span>
+      <span class="res-use">Technical testing phases and test-type language for assessment reports.</span>
+      <span><span class="tag tag--knowledge">Knowledge</span></span>
+      <span class="res-lic">Public domain (US Government work)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="owasp top 10 families web 2021, api 2023, llm 2025 and mobile 2024 categories mapped onto findings. cc-by-sa-4.0 knowledge">
+      <span class="res-name">
+        <a href="https://owasp.org/www-project-top-ten/" rel="noopener">OWASP Top 10 families</a>
+      </span>
+      <span class="res-use">Web 2021, API 2023, LLM 2025 and Mobile 2024 categories mapped onto findings.</span>
+      <span><span class="tag tag--knowledge">Knowledge</span></span>
+      <span class="res-lic">CC-BY-SA-4.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="owasp web security testing guide v4.2 97 test cases used for recommendations, finding references and coverage reporting. cc-by-sa-4.0 knowledge">
+      <span class="res-name">
+        <a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">OWASP Web Security Testing Guide v4.2</a>
+      </span>
+      <span class="res-use">97 test cases used for recommendations, finding references and coverage reporting.</span>
+      <span><span class="tag tag--knowledge">Knowledge</span></span>
+      <span class="res-lic">CC-BY-SA-4.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="ptes — penetration testing execution standard the nine-phase engagement model the plugin enforces, with objectives and deliverables per phase. gfdl-1.2 (ptes source text) knowledge official site timed out when last checked; this mirror reproduces the text.">
+      <span class="res-name">
+        <a href="https://github.com/pentest-standard/docs" rel="noopener">PTES — Penetration Testing Execution Standard</a>
+        <span>Official site timed out when last checked; this mirror reproduces the text.</span>
+      </span>
+      <span class="res-use">The nine-phase engagement model the plugin enforces, with objectives and deliverables per phase.</span>
+      <span><span class="tag tag--knowledge">Knowledge</span></span>
+      <span class="res-lic">GFDL-1.2 (PTES source text)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="ptes technical guidelines phase-by-phase technical test descriptions used to expand ptes phases into concrete checks. gfdl-1.2 (ptes source text) knowledge same unofficial mirror; upstream site unreachable at check time.">
+      <span class="res-name">
+        <a href="https://github.com/pentest-standard/docs/blob/master/technical_guidelines.rst" rel="noopener">PTES Technical Guidelines</a>
+        <span>Same unofficial mirror; upstream site unreachable at check time.</span>
+      </span>
+      <span class="res-use">Phase-by-phase technical test descriptions used to expand PTES phases into concrete checks.</span>
+      <span><span class="tag tag--knowledge">Knowledge</span></span>
+      <span class="res-lic">GFDL-1.2 (PTES source text)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="hacktricks operator knowledge base for technique detail behind a finding; not used programmatically. cc-by-nc-4.0 recommended reference for the human, not bundled or queried by the agent.">
+      <span class="res-name">
+        <a href="https://book.hacktricks.wiki/" rel="noopener">HackTricks</a>
+        <span>Reference for the human, not bundled or queried by the agent.</span>
+      </span>
+      <span class="res-use">Operator knowledge base for technique detail behind a finding; not used programmatically.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">CC-BY-NC-4.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="owasp asvs application security verification requirements (l1-l3) used for secure-code and control-level checks. cc-by-sa-4.0 recommended repo owasp/asvs is cc-by-sa-4.0; site redirects to asvs.owasp.org.">
+      <span class="res-name">
+        <a href="https://owasp.org/www-project-application-security-verification-standard/" rel="noopener">OWASP ASVS</a>
+        <span>Repo OWASP/ASVS is CC-BY-SA-4.0; site redirects to asvs.owasp.org.</span>
+      </span>
+      <span class="res-use">Application security verification requirements (L1-L3) used for secure-code and control-level checks.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">CC-BY-SA-4.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="methodology" data-search="owasp mastg operator reference for mobile application testing beyond this plugin's built-in coverage. cc-by-sa-4.0 recommended">
+      <span class="res-name">
+        <a href="https://mas.owasp.org/MASTG/" rel="noopener">OWASP MASTG</a>
+      </span>
+      <span class="res-use">Operator reference for mobile application testing beyond this plugin's built-in coverage.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">CC-BY-SA-4.0</span>
+    </div>
+  </div>
+</section>
+<section class="res-group" data-res-group-block id="payloads">
+  <h2>Payloads and exploit data <small>5</small></h2>
+  <p class="intro">Collections used for controlled fuzzing and authorised exploitation.</p>
+  <div class="res-table">
+    <div class="res-row res-head" aria-hidden="true">
+      <span>Resource</span><span>Used for</span><span>Integration</span><span>Licence</span>
+    </div>
+    <div class="res-row" data-res-row data-group="payloads" data-search="awesomexss curated xss payload collection for manual validation beyond the bundled 60-payload list. mit recommended replaces payloadbox/xss-payload-list, whose url now returns 404; last push 2024-10.">
+      <span class="res-name">
+        <a href="https://github.com/s0md3v/AwesomeXSS" rel="noopener">AwesomeXSS</a>
+        <span>Replaces payloadbox/xss-payload-list, whose URL now returns 404; last push 2024-10.</span>
+      </span>
+      <span class="res-use">Curated XSS payload collection for manual validation beyond the bundled 60-payload list.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="payloads" data-search="nuclei templates community template corpus consumed by the nuclei catalogue tool for cve, exposure and misconfiguration checks. mit recommended review community templates before running them against production scope.">
+      <span class="res-name">
+        <a href="https://github.com/projectdiscovery/nuclei-templates" rel="noopener">Nuclei Templates</a>
+        <span>Review community templates before running them against production scope.</span>
+      </span>
+      <span class="res-use">Community template corpus consumed by the nuclei catalogue tool for CVE, exposure and misconfiguration checks.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="payloads" data-search="payloads all the things payload and bypass cheat-sheets for web, api and cloud testing; upstream lineage for the bundled sqli and xss lists. mit recommended very large single-page references; cite the project when copying payloads.">
+      <span class="res-name">
+        <a href="https://github.com/swisskyrepo/PayloadsAllTheThings" rel="noopener">Payloads All The Things</a>
+        <span>Very large single-page references; cite the project when copying payloads.</span>
+      </span>
+      <span class="res-use">Payload and bypass cheat-sheets for web, API and cloud testing; upstream lineage for the bundled SQLi and XSS lists.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="payloads" data-search="php-reverse-shell php reverse-shell script for obtaining an interactive shell after authorized remote code execution. gpl-2.0 recommended last commit 2024-08; edit the callback host/port before upload.">
+      <span class="res-name">
+        <a href="https://github.com/pentestmonkey/php-reverse-shell" rel="noopener">php-reverse-shell</a>
+        <span>Last commit 2024-08; edit the callback host/port before upload.</span>
+      </span>
+      <span class="res-use">PHP reverse-shell script for obtaining an interactive shell after authorized remote code execution.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="payloads" data-search="revshells.com online generator for reverse and bind shell one-liners across languages and encodings. unclear — web service, no licence stated recommended client-side generator with no stated licence; treat output as untrusted.">
+      <span class="res-name">
+        <a href="https://www.revshells.com/" rel="noopener">revshells.com</a>
+        <span>Client-side generator with no stated licence; treat output as untrusted.</span>
+      </span>
+      <span class="res-use">Online generator for reverse and bind shell one-liners across languages and encodings.</span>
+      <span><span class="tag ">Recommended</span></span>
+      <span class="res-lic">Unclear — web service, no licence stated</span>
+    </div>
+  </div>
+</section>
+<section class="res-group" data-res-group-block id="repositories">
+  <h2>Repositories and platform <small>6</small></h2>
+  <p class="intro">The infrastructure projects the plugin is built on.</p>
+  <div class="res-table">
+    <div class="res-row res-head" aria-hidden="true">
+      <span>Resource</span><span>Used for</span><span>Integration</span><span>Licence</span>
+    </div>
+    <div class="res-row" data-res-row data-group="repositories" data-search="debian package archive the kali image builds on; every tool install goes through apt inside the container. mixed (dfsg) upstream">
+      <span class="res-name">
+        <a href="https://www.debian.org/" rel="noopener">Debian</a>
+      </span>
+      <span class="res-use">Package archive the Kali image builds on; every tool install goes through apt inside the container.</span>
+      <span><span class="tag ">Upstream</span></span>
+      <span class="res-lic">Mixed (DFSG)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="repositories" data-search="deepseek harness the host application: plugin api, sidebar slots, tools, credentials and web server. mit upstream">
+      <span class="res-name">
+        <a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener">DeepSeek Harness</a>
+      </span>
+      <span class="res-use">The host application: plugin API, sidebar slots, tools, credentials and web server.</span>
+      <span><span class="tag ">Upstream</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="repositories" data-search="dejavu fonts truetype font embedded in generated pdfs so latin and cyrillic render without a browser. bitstream vera / public domain additions upstream">
+      <span class="res-name">
+        <a href="https://dejavu-fonts.github.io/" rel="noopener">DejaVu fonts</a>
+      </span>
+      <span class="res-use">TrueType font embedded in generated PDFs so Latin and Cyrillic render without a browser.</span>
+      <span><span class="tag ">Upstream</span></span>
+      <span class="res-lic">Bitstream Vera / public domain additions</span>
+    </div>
+    <div class="res-row" data-res-row data-group="repositories" data-search="kali linux base image and apt repositories for the optional plugin-owned toolbox container. mixed (debian + kali packaging) upstream">
+      <span class="res-name">
+        <a href="https://www.kali.org/" rel="noopener">Kali Linux</a>
+      </span>
+      <span class="res-use">Base image and apt repositories for the optional plugin-owned toolbox container.</span>
+      <span><span class="tag ">Upstream</span></span>
+      <span class="res-lic">Mixed (Debian + Kali packaging)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="repositories" data-search="node.js runtime for the host half, the client build and the test suite (node 22 recommended). mit upstream">
+      <span class="res-name">
+        <a href="https://nodejs.org/" rel="noopener">Node.js</a>
+      </span>
+      <span class="res-use">Runtime for the host half, the client build and the test suite (Node 22 recommended).</span>
+      <span><span class="tag ">Upstream</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="repositories" data-search="playwright chromium builds headless chromium binaries discovered for the browser and web-test drawers. apache-2.0 (playwright); bsd-3-clause (chromium) upstream">
+      <span class="res-name">
+        <a href="https://playwright.dev/" rel="noopener">Playwright Chromium builds</a>
+      </span>
+      <span class="res-use">Headless Chromium binaries discovered for the browser and Web-test drawers.</span>
+      <span><span class="tag ">Upstream</span></span>
+      <span class="res-lic">Apache-2.0 (Playwright); BSD-3-Clause (Chromium)</span>
+    </div>
+  </div>
+</section>
+<p class="res-empty" data-res-empty>No resource matches that filter.</p>
+<!-- END GENERATED RESOURCES -->
+    </div>
+  </section>
+
+  <section class="section section--band" id="policy">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Maintenance</p>
+        <h2 class="h2">How this list stays current.</h2>
+        <p class="lede">The catalogue is a checked-in JSON file rendered into this page and into <span class="mono">docs/RESOURCES.md</span>. CI fails if the rendered output drifts from the data, so the list cannot silently go stale.</p>
+      </div>
+      <div class="policy">
+        <div class="card">
+          <h3>Quarterly review</h3>
+          <p>Every entry carries a <span class="mono">reviewedAt</span> date. Anything older than the review interval is reported by the build script, and the maintainer either re-verifies the link and licence or moves the entry to <em>retired</em>.</p>
+        </div>
+        <div class="card">
+          <h3>Additions are verified</h3>
+          <p>A new entry needs a working URL, a licence, a one-sentence purpose and an integration type. Unverifiable links are rejected; the licence must be compatible with redistribution before anything can be bundled.</p>
+        </div>
+        <div class="card">
+          <h3>Retirement is explicit</h3>
+          <p>Upstream projects get archived. When that happens the entry moves to the retired section with the reason and the date, instead of disappearing, so the changelog of the catalogue is readable.</p>
+        </div>
+      </div>
+      <p class="mt-24">
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/RESOURCES.md">Reference view</a> ·
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/resources/catalogue.json">Source JSON</a> ·
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/CONTRIBUTING.md#adding-a-resource">Propose an entry</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="contribute-resource">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contribute</p>
+        <h2 class="h2">Know a resource worth adding?</h2>
+        <p class="lede">Open an issue with the name, URL and why it belongs, or send the JSON record directly. The bar is simple: real, maintained, licence-clear, and useful inside an authorized engagement.</p>
+      </div>
+      <a class="btn btn--primary" href="https://github.com/sm0k3net/dsh-redteam/issues/new?labels=resources&amp;title=Resource%20proposal%3A%20">
+        Propose a resource
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — dsh-redteam</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/dsh-redteam/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/dsh-redteam/assets/css/site.css">
+<script>
+  (() => {
+    try {
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      document.documentElement.classList.add('js');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+</head>
+<body>
+<main id="main" class="hero" style="min-height:70vh;display:grid;place-items:center;text-align:center">
+  <div class="wrap" style="max-width:640px">
+    <p class="eyebrow" style="justify-content:center">404</p>
+    <h1 style="font-size:clamp(2rem,5vw,3rem)">That page is out of scope.</h1>
+    <p class="lede" style="margin-inline:auto">The URL does not exist on this site. The catalogue and the documentation are one click away.</p>
+    <div class="hero-actions" style="justify-content:center;margin-top:26px">
+      <a class="btn btn--primary" href="/dsh-redteam/">Home</a>
+      <a class="btn btn--ghost" href="/dsh-redteam/resources.html">Resources</a>
+      <a class="btn btn--ghost" href="/dsh-redteam/docs.html">Docs</a>
+    </div>
+  </div>
+</main>
+<script src="/dsh-redteam/assets/js/site.js" defer></script>
+</body>
+</html>
