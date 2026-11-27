@@ -157,6 +157,27 @@ Changes to the gates are product decisions. Open a feature request and get maint
 agreement before writing the patch. Any accepted gate change needs a regression test that
 proves the gate still denies the unapproved path.
 
+## Adding a resource
+
+The project keeps a tracked catalogue of everything it uses or recommends: wordlists,
+dictionaries, tools, OSINT connectors, methodology data, payload collections and platform
+repositories. The source of truth is `resources/catalogue.json`; `docs/RESOURCES.md` and the
+website catalogue page are generated from it.
+
+1. Verify the URL and read the licence. Record an SPDX id when there is one, or a short honest
+   description when the licence is custom, unclear or non-redistributable.
+2. Choose the integration type: `bundled`, `catalogue`, `connector`, `knowledge`, `doctrine`,
+   `recommended` or `upstream`. Anything `bundled` or `catalogue` needs a licence that permits
+   redistribution; when in doubt use `recommended` and say why in the pull request.
+3. Write `usedFor` as one factual sentence about its role in this plugin or workflow.
+4. Set `reviewedAt` to the date you checked it, and `maintenance` from the upstream's own signals.
+5. Run `node scripts/build-resources.mjs` and include the regenerated `docs/RESOURCES.md` and
+   `website/resources.html` in the same commit — CI fails on drift.
+6. If you are replacing something, retire the old entry with `retiredAt` and a reason instead of
+   deleting it silently.
+
+Full schema and policy: [resources/README.md](resources/README.md).
+
 ## Commit and pull-request style
 
 - Write an imperative subject line, at most about 72 characters, for example

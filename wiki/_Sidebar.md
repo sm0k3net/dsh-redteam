@@ -16,6 +16,7 @@
 - [Web and API testing](Web-and-API-Testing)
 - [Evidence and reports](Evidence-and-Reports)
 - [Scope and safety](Scope-and-Safety)
+- [Resources](Resources)
 - [Architecture](Architecture)
 
 **Operations**
