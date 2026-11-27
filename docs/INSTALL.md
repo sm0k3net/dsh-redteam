@@ -77,8 +77,8 @@ extracted directory:
 
 ```bash
 sha256sum -c SHA256SUMS
-tar -xzf dsh-redteam-v1.1.0.tar.gz
-dsh plugin --profile web add "$PWD/dsh-redteam-v1.1.0"
+tar -xzf dsh-redteam-v1.1.1.tar.gz
+dsh plugin --profile web add "$PWD/dsh-redteam-v1.1.1"
 ```
 
 The directory you add must be the plugin root — the one containing `package.json` with the

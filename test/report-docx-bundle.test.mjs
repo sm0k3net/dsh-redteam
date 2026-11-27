@@ -586,15 +586,34 @@ test('DOCX uses effective classification/distribution and keeps tokens opt-in', 
   const document = documentOf(entries)
   assert.ok(!entries.has('word/media/logo.png'))
   assert.ok(document.includes('[COMPANY LOGO]'), 'unconfigured logo keeps a visible placeholder box')
-  assert.ok(document.includes('[COMPANY NAME]'))
-  assert.ok(document.includes('[REPORT VERSION]'))
+  assert.ok(document.includes('DSH Red Team'), 'default prepared-by/company resolve to the generator identity')
+  assert.ok(document.includes('security@example.com'))
+  assert.ok(document.includes('https://example.com'))
+  assert.ok(document.includes('Client representative'))
+  assert.ok(document.includes('ENG-2026-0042'), 'default report id follows the engagement id')
+  assert.ok(document.includes('2026-11-20'), 'default authorization date follows the report date')
   assert.ok(document.includes('CONFIDENTIAL'))
   assert.ok(document.includes('Authorized distribution only.'))
-  assert.ok(!document.includes('[CLASSIFICATION]'), 'classification placeholder must not leak into document control')
-  assert.ok(!document.includes('[DISTRIBUTION]'), 'distribution placeholder must not leak into a heading/footer')
-  assert.ok(document.includes('[CLIENT SIGN-OFF]'))
-  assert.ok(document.includes('[AUTHORIZATION DATE]'))
-  assert.ok(document.includes('[REPORT ID]'))
+  for (const token of [
+    '[COMPANY NAME]',
+    '[PREPARED BY]',
+    '[REVIEWED BY]',
+    '[CONTACT]',
+    '[WEBSITE]',
+    '[REPORT VERSION]',
+    '[CLASSIFICATION]',
+    '[DISTRIBUTION]',
+    '[CLIENT SIGN-OFF]',
+    '[AUTHORIZATION DATE]',
+    '[REPORT ID]',
+  ]) {
+    assert.ok(!document.includes(token), `default DOCX still shows unresolved ${token}`)
+  }
+  const header = entries.get('word/header1.xml').data.toString('utf8')
+  const footer = entries.get('word/footer1.xml').data.toString('utf8')
+  assert.ok(header.includes('DSH Red Team'))
+  assert.ok(header.includes('1.0'))
+  assert.ok(footer.includes('1.0'))
 
   const template = buildReportModel(createReportState(), {
     methodology: createReportMethodology(),
@@ -617,6 +636,46 @@ test('DOCX uses effective classification/distribution and keeps tokens opt-in', 
   ]) {
     assert.ok(templateDocument.includes(token), `template page is missing ${token}`)
   }
+})
+
+test('DOCX evidence register shows friendly finding ids and no raw node links', () => {
+  const state = createReportState()
+  state.evidence = {
+    count: 2,
+    bytes: 11,
+    items: [
+      {
+        id: 'ev-links-1',
+        kind: 'http',
+        title: 'Linked HTTP capture',
+        createdAt: '2026-11-18T15:36:00.000Z',
+        target: 'portal.acme.test/login',
+        bytes: 10,
+        sha256: 'a'.repeat(64),
+        links: [
+          { nodeId: 'F-001', type: 'finding' },
+          { nodeId: 'nd_fact_9x', type: 'fact' },
+          { nodeId: 'nd_toolrun_9x', type: 'tool-run' },
+        ],
+      },
+      {
+        id: 'ev-links-2',
+        kind: 'note',
+        title: 'Unlinked note',
+        createdAt: '2026-11-18T15:40:00.000Z',
+        bytes: 1,
+        sha256: 'b'.repeat(64),
+        links: [{ nodeId: 'nd_fact_only', type: 'fact' }],
+      },
+    ],
+  }
+  const model = buildReportModel(state, { methodology: createReportMethodology() })
+  const document = documentOf(readZipEntries(renderDocx(model)))
+  assert.ok(document.includes('F-01'), 'client DOCX shows the friendly finding id')
+  assert.ok(!document.includes('nd_fact_9x'))
+  assert.ok(!document.includes('nd_toolrun_9x'))
+  assert.ok(!document.includes('nd_fact_only'))
+  assert.ok(!/nd_/.test(document), 'no raw node ids in the DOCX evidence register')
 })
 
 test('DOCX internal copy restores process appendices, tool runs and audit trail', () => {

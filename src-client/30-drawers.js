@@ -990,15 +990,30 @@ RT.components.CompletionCard = function (props) {
 RT.components.ReportPanel = function (props) {
   var s = props.snapshot || {}
   var report = s.report || {}
+  var engagement = s.engagement || {}
+  var completion = s.completion || {}
   var reportFinal = report.final === true
   var reportDraft = report.draft === true
   var reportTone = reportFinal ? 'default' : 'neutral'
+  /* A completed engagement already owns its final report set. Generating again
+     would mint a second final set, so the action is demoted to a state chip and
+     an explicit download of the existing set. Draft generation stays available
+     while the engagement is still open. */
+  var engagementComplete = engagement.status === 'completed' || completion.complete === true
+  var finalReady = reportFinal || engagementComplete
+  /* The completion card owns the single primary CTA while Finish is available;
+     report generation then stays a secondary draft action. */
+  var finishOwnsPrimary = !finalReady && completion.canComplete === true
+  var latestHref = report.lastId
+    ? '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(report.lastId)
+    : ''
   var formatHook = RT.React.useState('md')
   var format = formatHook[0]
   var setFormat = formatHook[1]
   var listHook = RT.React.useState([])
   var list = listHook[0]
   var setList = listHook[1]
+  var reportFiles = Array.isArray(report.files) ? report.files : []
   var busyHook = RT.React.useState(false)
   var busy = busyHook[0]
   var setBusy = busyHook[1]
@@ -1014,6 +1029,7 @@ RT.components.ReportPanel = function (props) {
   RT.React.useEffect(function () { loadList() }, [report.lastId])
 
   function generate() {
+    if (busy || finalReady) return
     setBusy(true)
     setNote(null)
     props.act('generateReport', { format: format, lang: props.lang }).then(function (response) {
@@ -1063,9 +1079,44 @@ RT.components.ReportPanel = function (props) {
           options: formats.map(function (item) { return { value: item, label: item.toUpperCase() } }),
           onChange: setFormat,
         }),
-        h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy, onClick: generate }, busy ? props.t('report.generating') : props.t('report.generate')),
+        finalReady
+          ? h30(RT.Btn, {
+            size: 'sm',
+            variant: 'ghost',
+            disabled: true,
+            title: props.t('report.finalReadyHint'),
+            ariaLabel: props.t('report.finalReady'),
+            'data-rt-report': 'locked',
+          }, h30(RT.Icon, { name: 'check', size: 14 }), props.t('report.finalReady'))
+          : h30(RT.Btn, {
+            size: 'sm',
+            variant: finishOwnsPrimary ? 'default' : 'primary',
+            disabled: busy,
+            title: props.t('report.generateHint'),
+            ariaLabel: props.t('report.generate'),
+            'data-rt-report': 'generate',
+            onClick: generate,
+          }, busy ? props.t('report.generating') : props.t('report.generate')),
         h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy, title: props.t('report.bundleHint'), onClick: exportBundle }, busy ? props.t('report.bundling') : props.t('report.bundle')),
       ),
+      finalReady ? h30('div', {
+        className: 'rt-banner safe',
+        role: 'status',
+        'data-rt-report': 'final-ready',
+        style: { marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+      },
+        h30(RT.Icon, { name: 'check', size: 16 }),
+        h30('strong', null, props.t('report.finalReady')),
+        h30('span', { className: 'rt-dim', style: { fontSize: 11.5, flex: '1 1 170px', minWidth: 0 } }, props.t('report.finalReadyHint')),
+        latestHref ? h30('a', {
+          className: 'rt-btn sm primary',
+          href: latestHref,
+          download: true,
+          style: { marginLeft: 'auto' },
+          title: props.t('report.downloadLatest'),
+          'data-rt-report': 'download-latest',
+        }, h30(RT.Icon, { name: 'download', size: 14 }), props.t('report.downloadLatest')) : null,
+      ) : null,
       h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('report.bundleHint')),
       note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'), style: { marginTop: 8 } }, note.text) : null,
       report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
@@ -1075,12 +1126,12 @@ RT.components.ReportPanel = function (props) {
     ),
     h30('div', { className: 'rt-section' },
       h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
-      list.length === 0 ? h30(RT.Empty, {
+      list.length === 0 && reportFiles.length === 0 ? h30(RT.Empty, {
         title: props.t('report.empty'),
         icon: 'file',
-        hint: props.t('report.emptyHint'),
-        action: { label: props.t('report.generate'), onClick: generate, variant: 'default' },
-      }) : h30('div', { className: 'rt-list' }, list.map(function (item) {
+        hint: props.t(finalReady ? 'report.emptyFinalHint' : 'report.emptyHint'),
+        action: finalReady ? null : { label: props.t('report.generate'), onClick: generate, variant: 'default' },
+      }) : h30('div', { className: 'rt-list' }, (list.length ? list : reportFiles).map(function (item) {
         var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
         var current = report.lastId === item.id
         var badgeKey = current ? (reportFinal ? 'completion.final' : (reportDraft ? 'completion.draft' : null)) : null

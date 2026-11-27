@@ -241,7 +241,7 @@ lib/host/             Store, engine, Kali, wordlists, OSINT, skills, methodology
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 469 node:test cases (467 pass, 2 environment-dependent skips)
+test/                 498 node:test cases (496 pass, 2 environment-dependent skips)
 ```
 
 The architecture, module contracts and data model are in

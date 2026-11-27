@@ -29,6 +29,7 @@
 **Project**
 - [Contributing](Contributing)
 - [Roadmap](Roadmap)
+- [Release notes 1.1.1](Release-Notes-1.1.1)
 - [Release notes 1.1.0](Release-Notes-1.1.0)
 - [Release notes 1.0.0](Release-Notes-1.0.0)
 - [Repository](https://github.com/sm0k3net/dsh-redteam)

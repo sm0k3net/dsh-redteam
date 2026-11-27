@@ -12,10 +12,11 @@ import path from 'node:path'
 import test from 'node:test'
 
 import { PDF_FONT_PATH, renderPdf } from '../lib/host/pdf.js'
-import { createReports } from '../lib/host/report.js'
+import { buildPdfBlocks, buildReportModel, createReports } from '../lib/host/report.js'
 import {
   SESSION_ID,
   createReportMethodology,
+  createReportState,
   createReportStore,
   testConfig,
   testLog,
@@ -236,5 +237,80 @@ test('English client PDF carries branding placeholders, charts and template fiel
     assert.ok(!text.includes(phrase), `internal process leaked into PDF: ${phrase}`)
   }
   assert.ok(/Page \d+ of \d+/.test(text))
+  assertNoMojibake(text)
+})
+
+test('default PDF resolves branding defaults and keeps evidence links friendly', t => {
+  if (!HAS_FONT) return t.skip('DejaVuSans.ttf is not installed')
+
+  const state = createReportState()
+  state.evidence = {
+    count: 2,
+    bytes: 11,
+    items: [
+      {
+        id: 'ev-links-1',
+        kind: 'http',
+        title: 'Linked HTTP capture',
+        createdAt: '2026-11-18T15:36:00.000Z',
+        target: 'portal.acme.test/login',
+        bytes: 10,
+        sha256: 'a'.repeat(64),
+        links: [
+          { nodeId: 'F-001', type: 'finding' },
+          { nodeId: 'nd_fact_9x', type: 'fact' },
+          { nodeId: 'nd_toolrun_9x', type: 'tool-run' },
+        ],
+      },
+      {
+        id: 'ev-links-2',
+        kind: 'note',
+        title: 'Unlinked note',
+        createdAt: '2026-11-18T15:40:00.000Z',
+        bytes: 1,
+        sha256: 'b'.repeat(64),
+        links: [{ nodeId: 'nd_fact_only', type: 'fact' }],
+      },
+    ],
+  }
+  const model = buildReportModel(state, { methodology: createReportMethodology() })
+  const buffer = renderPdf({ title: 'default-branding', blocks: buildPdfBlocks(model) }, { lang: 'en' })
+
+  const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-rt-pdf-default-'))
+  t.after(() => fs.rmSync(stateDir, { recursive: true, force: true }))
+  const file = path.join(stateDir, 'default.pdf')
+  fs.writeFileSync(file, buffer)
+  const text = extractText(file, path.join(stateDir, 'default.txt'))
+
+  // Default identity fields resolve; only the logo stays a placeholder.
+  for (const value of [
+    'DSH Red Team',
+    'security@example.com',
+    'https://example.com',
+    'Client representative',
+    'ENG-2026-0042',
+    '2026-11-20',
+  ]) {
+    assert.ok(text.includes(value), `default PDF is missing ${value}`)
+  }
+  assert.ok(text.includes('[COMPANY LOGO]'))
+  for (const token of [
+    '[COMPANY NAME]',
+    '[PREPARED BY]',
+    '[REVIEWED BY]',
+    '[CONTACT]',
+    '[WEBSITE]',
+    '[REPORT VERSION]',
+    '[CLASSIFICATION]',
+    '[DISTRIBUTION]',
+    '[CLIENT SIGN-OFF]',
+    '[AUTHORIZATION DATE]',
+    '[REPORT ID]',
+  ]) {
+    assert.ok(!text.includes(token), `default PDF still shows unresolved ${token}`)
+  }
+  // Evidence links stay friendly finding ids; raw node ids never print.
+  assert.ok(text.includes('F-01'))
+  assert.ok(!/nd_/.test(text), 'PDF evidence rows must not contain raw node ids')
   assertNoMojibake(text)
 })

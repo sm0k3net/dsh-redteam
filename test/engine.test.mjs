@@ -160,6 +160,18 @@ before(() => {
     feedback: async payload => ({ ok: true, listId: payload.listId, hits: 1, misses: 0, total: 1 }),
     adapt: async () => ({ ok: true, added: 2, candidates: ['admin/', 'backup.bak'], list: { id: 'ai-adapt-test' }, meta: { mode: 'local' } }),
   }
+  const evidenceLinks = []
+  const evidence = {
+    get: (_sessionId, id) => (id === 'ev-known' ? { ok: true, record: { id, kind: 'note', title: 'known' } } : { ok: false, error: 'not-found' }),
+    list: (_sessionId, options = {}) => {
+      const items = evidenceLinks.filter(item => !options.nodeId || item.nodeId === options.nodeId)
+      return { count: items.length, bytes: 10, items }
+    },
+    link: (sessionId, id, payload = {}) => {
+      evidenceLinks.push({ sessionId, id, nodeId: payload.nodeId })
+      return { ok: true, record: { id, links: [{ nodeId: payload.nodeId }] } }
+    },
+  }
   engine = createEngine({
     store,
     config: { defaultMode: 'safe', approvalTimeoutMs: 400, execTimeoutMs: 5000, containerName: 'dsh-redteam-kali', image: 'kalilinux/kali-rolling' },
@@ -172,6 +184,7 @@ before(() => {
     apiPentest,
     apiFuzz,
     osint,
+    evidence,
     reports,
     log: () => {},
   })
@@ -481,4 +494,133 @@ test('bundle export reuses the final report set, generates only missing formats,
   assert.deepEqual(second.reports, first.reports, 'bundle report names stay deterministic')
   assert.deepEqual(second.generatedFormats, [])
   assert.deepEqual(engine.stateOf(id).report.files.map(entry => entry.id), finalIds)
+})
+
+test('snapshot coverage is derived and persisted after report generation', async () => {
+  const id = 'coverage-session'
+  engine.startEngagement(id, { name: 'Coverage lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true, client: 'Acme' }, 'operator')
+  engine.addIntent(id, { title: 'Probe authentication', wstgIds: ['WSTG-ATHN-01', 'WSTG-ATHN-02'] }, 'agent')
+  engine.addFinding(id, { title: 'Weak authentication', severity: 'high', owasp: 'A07:2021', wstgIds: ['WSTG-ATHN-01'] }, 'agent')
+
+  const beforeReport = await engine.snapshot(id)
+  assert.equal(beforeReport.coverage.percent, 0, 'seed coverage starts empty')
+  await engine.generateReport(id, { format: 'md', lang: 'en' }, 'operator')
+
+  const state = engine.stateOf(id)
+  assert.ok(state.coverage.testedWstg.includes('WSTG-ATHN-01'))
+  assert.ok(state.coverage.testedWstg.includes('WSTG-ATHN-02'))
+  assert.equal(state.coverage.byOwasp.A07, 1)
+  assert.ok(state.coverage.percent > 0)
+
+  const snapshot = await engine.snapshot(id)
+  assert.deepEqual(snapshot.coverage, state.coverage, 'snapshot exposes the derived coverage, not a stale 0')
+  assert.equal(snapshot.coverage.percent, state.coverage.percent)
+  assert.equal(snapshot.coverage.percent, 0 + snapshot.coverage.percent, 'coverage is numeric')
+
+  for (const phase of [
+    'recon',
+    'enumeration',
+    'vulnerability-analysis',
+    'exploitation',
+    'privilege-escalation',
+    'lateral-movement',
+    'post-exploitation',
+    'reporting',
+  ]) {
+    engine.setPhase(id, phase, { status: 'done' }, 'operator')
+  }
+  const completed = await engine.completeEngagement(id, { formats: ['md'] }, 'operator')
+  assert.ok(completed.reports.length >= 1)
+  const completedSnapshot = await engine.snapshot(id)
+  assert.deepEqual(completedSnapshot.coverage, engine.stateOf(id).coverage)
+})
+
+test('finding evidenceIds are validated, linked, and reported when missing', () => {
+  const id = 'evidence-finding-session'
+  engine.startEngagement(id, { name: 'Evidence lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true, client: 'Acme' }, 'operator')
+
+  const result = engine.addFinding(
+    id,
+    {
+      title: 'Authenticated SQL injection',
+      severity: 'high',
+      owasp: 'A03:2021',
+      evidenceIds: ['ev-known', 'ev-missing'],
+    },
+    'agent',
+  )
+  assert.deepEqual(result.linkedEvidenceIds, ['ev-known'])
+  assert.deepEqual(result.missingEvidenceIds, ['ev-missing'])
+  assert.match(result.message, /not found in the vault/i)
+  assert.match(result.warning, /ev-missing/)
+
+  const stored = engine.stateOf(id).nodes.find(node => node.id === result.node.id)
+  assert.deepEqual(stored.meta.evidenceIds, ['ev-known'])
+  assert.ok(!stored.meta.evidenceIds.includes('ev-missing'), 'missing evidence must not be persisted as linked')
+
+  const unproven = engine.addFinding(
+    id,
+    { title: 'Unverified assertion', severity: 'high', status: 'verified', evidenceIds: ['ev-missing'] },
+    'agent',
+  )
+  assert.equal(unproven.node.status, 'unverified', 'a missing evidence id is not proof')
+  assert.ok(unproven.downgraded)
+})
+
+test('generateReport after FINAL reuses the final file set unless force is set', async () => {
+  const id = 'final-reuse-session'
+  engine.startEngagement(id, { name: 'Final reuse lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true, client: 'Acme' }, 'operator')
+  for (const phase of [
+    'recon',
+    'enumeration',
+    'vulnerability-analysis',
+    'exploitation',
+    'privilege-escalation',
+    'lateral-movement',
+    'post-exploitation',
+    'reporting',
+  ]) {
+    engine.setPhase(id, phase, { status: 'done' }, 'operator')
+  }
+  const formats = ['md', 'html', 'json', 'pdf', 'docx']
+  await engine.completeEngagement(id, { formats }, 'operator')
+  const finalFiles = engine.stateOf(id).report.files.map(entry => ({ id: entry.id, format: entry.format }))
+  assert.equal(finalFiles.length, formats.length, 'all five final formats remain available')
+
+  const callsAfterCompletion = reportCalls
+  for (const format of formats) {
+    const reused = await engine.generateReport(id, { format }, 'operator')
+    assert.equal(reused.reused, true, `${format} final file is reused`)
+    assert.equal(reused.final, true)
+    assert.equal(reused.format, format)
+  }
+  assert.equal(reportCalls, callsAfterCompletion, 'no final format is regenerated without force')
+  assert.deepEqual(engine.stateOf(id).report.files.map(entry => ({ id: entry.id, format: entry.format })), finalFiles)
+
+  const forced = await engine.generateReport(id, { format: 'md', force: true }, 'operator')
+  assert.equal(forced.reused, false)
+  assert.equal(reportCalls, callsAfterCompletion + 1, 'force mints a fresh report')
+  const merged = engine.stateOf(id).report.files
+  assert.equal(merged.find(entry => entry.format === 'md').id, forced.id, 'the forced file replaces the md slot')
+  assert.equal(merged.filter(entry => entry.format === 'md').length, 1, 'no duplicate md entry')
+})
+
+test('displayed commands are POSIX-quoted while execution keeps the argv array', async () => {
+  const id = 'quoting-session'
+  engine.startEngagement(id, { name: 'Quoting lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true, client: 'Acme' }, 'operator')
+  const args = ['-p', '443', 'host=127.0.0.1; id', 'with space', "it's"]
+  const result = await engine.execute(id, { tool: 'nmap', args }, {})
+  assert.equal(result.status, 'ok')
+  assert.deepEqual(result.run.args, args, 'execution still receives the argv array')
+  assert.equal(
+    result.run.command,
+    `nmap -p 443 'host=127.0.0.1; id' 'with space' 'it'\\''s'`,
+  )
+  const stored = engine.stateOf(id).toolRuns.find(run => run.id === result.run.id)
+  assert.equal(stored.command, result.run.command)
+  assert.deepEqual(stored.args, args)
 })

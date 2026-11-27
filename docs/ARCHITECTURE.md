@@ -268,7 +268,7 @@ These are the rules a pull request must not weaken, and each is covered by tests
 
 ## 10. Testing
 
-`node --test test/*.test.mjs` runs 469 cases (467 passing, 0 failing, 2 environment-dependent skips) with
+`node --test test/*.test.mjs` runs 498 cases (496 passing, 0 failing, 2 environment-dependent skips) with
 only Node builtins: store atomicity and audit tail, phase gates and engine policy, tool schemas,
 wordlist resolution and AI generation with a fake model route, scope-AI parsing and validation,
 the skills registry and its ATT&CK/WSTG references, OSINT normalization and safety gates with fake

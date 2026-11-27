@@ -409,6 +409,96 @@ test('report panel badges draft and final reports and exposes the final formats 
   assert.ok(badges.some(node => textOf(node).includes('completion.final')), 'a Final badge must render')
 })
 
+test('report panel demotes generation once the final report set exists', async () => {
+  const path = '/var/lib/dsh/redteam/reports/s1/engagement-1.md'
+  const finalReport = {
+    lastId: 'engagement-1.md',
+    lastFormat: 'md',
+    lastAt: '2026-01-02T03:04:05.000Z',
+    formats: ['md', 'html', 'pdf'],
+    files: [
+      { id: 'engagement-1.md', format: 'md', file: path, bytes: 120 },
+      { id: 'engagement-1.pdf', format: 'pdf', file: path.replace('.md', '.pdf'), bytes: 240 },
+    ],
+    final: true,
+    draft: false,
+  }
+  const list = [{ id: 'engagement-1.md', format: 'md', file: path, bytes: 120, generatedAt: '2026-01-02T03:04:05.000Z' }]
+  const harness = loadDrawers()
+  harness.rt.api = () => Promise.resolve({ reports: list })
+  const base = {
+    sessionId: 's1',
+    lang: 'en',
+    t: (key) => key,
+    act: () => Promise.resolve({ result: { ok: true } }),
+    onReload: () => {},
+  }
+  async function renderPanel(snapshot) {
+    harness.render('ReportPanel', Object.assign({}, base, { snapshot }))
+    await flush()
+    return harness.rerender('ReportPanel')
+  }
+
+  // An open engagement keeps the draft action enabled and primary.
+  let tree = await renderPanel({
+    engagement: { status: 'active' },
+    completion: { complete: false, canComplete: false, openPhases: ['reporting'] },
+    report: { lastId: null, formats: [], final: false, draft: false },
+  })
+  const generate = findAll(tree, node => node.props && node.props['data-rt-report'] === 'generate')
+  assert.equal(generate.length, 1, 'incomplete engagements keep draft generation')
+  assert.equal(generate[0].props.disabled, false, 'draft generation stays clickable')
+  assert.equal(generate[0].props.variant, 'primary', 'draft generation is the report drawer primary action')
+  assert.equal(findAll(tree, node => node.props && node.props['data-rt-report'] === 'final-ready').length, 0,
+    'an open engagement has no final-ready banner')
+
+  // While Finish is available it owns the single primary CTA; generation is secondary.
+  tree = await renderPanel({
+    engagement: { status: 'active' },
+    completion: { complete: false, canComplete: true, openPhases: [] },
+    report: { lastId: null, formats: [], final: false, draft: false },
+  })
+  assert.equal(findAll(tree, node => node.props && node.props['data-rt-report'] === 'generate')[0].props.variant, 'default',
+    'draft generation is demoted while Finish is the primary CTA')
+  assert.equal(buttons(tree).filter(node => node.props.variant === 'primary').length, 1,
+    'the report drawer exposes exactly one primary action before completion')
+
+  // A completed engagement demotes generation to a state chip plus a download.
+  tree = await renderPanel({
+    engagement: { status: 'completed' },
+    completion: { complete: true, canComplete: true, openPhases: [] },
+    report: finalReport,
+  })
+  assert.equal(findAll(tree, node => node.props && node.props['data-rt-report'] === 'generate').length, 0,
+    'a completed engagement must not offer a second final generation')
+  const locked = findAll(tree, node => node.props && node.props['data-rt-report'] === 'locked')
+  assert.equal(locked.length, 1, 'generation is replaced by a final-ready state chip')
+  assert.equal(locked[0].props.disabled, true)
+  assert.equal(locked[0].props.variant, 'ghost', 'the locked state is not a primary action')
+  const banner = findAll(tree, node => node.props && node.props['data-rt-report'] === 'final-ready')
+  assert.equal(banner.length, 1, 'a final-ready banner explains the state')
+  assert.ok(allText(tree).includes('report.finalReady'), 'the final-ready label must be visible')
+  assert.ok(allText(tree).includes('report.finalReadyHint'), 'the final-ready hint must be visible')
+  const download = findAll(tree, node => node.type === 'a' && node.props && node.props.download === true)
+  assert.ok(download.some(node => String(node.props.href).includes('id=engagement-1.md')),
+    'the final set exposes a direct download of the latest report')
+  const latest = findAll(tree, node => node.props && node.props['data-rt-report'] === 'download-latest')
+  assert.equal(latest.length, 1, 'one primary download replaces generation')
+  assert.ok(String(latest[0].props.className).includes('primary'), 'the download is the drawer primary action')
+  assert.equal(buttons(tree).filter(node => node.props.variant === 'primary').length, 0,
+    'no primary generation CTA remains after the final set exists')
+
+  // The final report flag alone locks generation even if the status lags behind.
+  tree = await renderPanel({
+    engagement: { status: 'active' },
+    completion: { complete: false, canComplete: false, openPhases: ['reporting'] },
+    report: finalReport,
+  })
+  assert.equal(findAll(tree, node => node.props && node.props['data-rt-report'] === 'generate').length, 0,
+    'an existing final report disables generation regardless of engagement status')
+  assert.equal(findAll(tree, node => node.props && node.props['data-rt-report'] === 'locked').length, 1)
+})
+
 function phaseProps(overrides) {
   return Object.assign({
     snapshot: {
@@ -609,6 +699,61 @@ test('header toolbar keeps accessible names and collapses secondary actions into
   assert.equal(summary.props['aria-label'], 'toolbar.more')
   assert.ok(findAll(details[0], node => node.props && node.props.role === 'menuitem').length === 6,
     'every secondary action is reachable from the menu')
+})
+
+test('report and evidence drawers expose one primary action and the layout cannot overflow', () => {
+  const rawEvidence = readFileSync(join(sourceDir, '60-evidence.js'), 'utf8')
+  const drawerBody = rawEvidence.slice(0, rawEvidence.indexOf('var noteModal'))
+  assert.equal((drawerBody.match(/variant:\s*'primary'/g) || []).length, 1,
+    'the evidence drawer keeps exactly one primary CTA (package download)')
+  assert.ok(drawerBody.includes("variant: 'ghost'"), 'secondary evidence actions use the ghost variant')
+  assert.match(drawerBody, /evidence\.package/, 'the package download stays the primary CTA')
+
+  assert.match(rawCore, /\.rt-main\{[^}]*min-width:0/, 'the main column can shrink without page overflow')
+  assert.match(rawCore, /\.rt-toolbar\{[^}]*flex-wrap:wrap/, 'toolbar actions wrap instead of overflowing')
+  assert.match(rawCore, /\.rt-toolbar\{[^}]*min-width:0/, 'the toolbar can shrink inside the sidebar')
+  assert.match(rawCore, /\.rt-pane\{[^}]*overflow:auto/, 'panes scroll internally, not the page')
+  assert.match(rawCore, /#rt-tabpanel-flow\{display:flex;flex-direction:column;overflow:hidden;\}/,
+    'the flow pane clips its own canvas instead of creating page overflow')
+})
+
+test('toolbar keeps Scope, the mode action and More labelled with no blank buttons', () => {
+  const harness = loadPhases()
+  for (const mode of ['default', 'safe']) {
+    const snapshot = statusProps().snapshot
+    const tree = harness.render('StatusBar', statusProps({
+      snapshot: Object.assign({}, snapshot, {
+        engagement: Object.assign({}, snapshot.engagement, { mode }),
+      }),
+    }))
+    const toolbar = findAll(tree, node => node.type === 'div' && node.props.className === 'rt-toolbar')[0]
+    assert.ok(toolbar, 'toolbar must render')
+
+    const toolbarButtons = findAll(toolbar, node => node.type === 'button')
+    assert.ok(toolbarButtons.length > 0, 'toolbar must expose actions')
+    for (const button of toolbarButtons) {
+      const label = String(textOf(button) || '').trim() || String(button.props['aria-label'] || '').trim()
+      assert.ok(label.length > 0, 'no toolbar button may render without a text label or aria-label')
+      assert.ok(button.props.onClick || button.props.disabled, 'a toolbar button without a handler must be disabled')
+    }
+
+    const scope = toolbarButtons.find(node => String(node.props.className || '').includes('rt-toolbar-primary'))
+    assert.ok(scope, 'Scope must stay visible at 820 and 420')
+    assert.ok(String(scope.props['aria-label'] || '').length > 0, 'Scope needs an accessible name')
+    assert.equal(findAll(scope, node => node.type === 'span' && String(node.props.className || '').includes('rt-btn-label')).length, 2,
+      'Scope keeps a full and a compact label for both widths')
+
+    const modeButton = toolbarButtons.find(node => String(node.props.className || '').includes('rt-toolbar-mode'))
+    assert.ok(modeButton, 'the SAFE/DEFAULT action must stay visible')
+    assert.match(String(modeButton.props['aria-label']), /SAFE|DEFAULT/,
+      'the mode action must name the mode it switches to')
+    assert.ok(String(textOf(modeButton)).trim().length > 0, 'the mode action cannot be blank')
+
+    const summary = findAll(tree, node => node.type === 'summary')[0]
+    assert.ok(summary, 'the More disclosure must exist')
+    assert.ok(String(textOf(summary)).includes('···'), 'the More trigger keeps its dots')
+    assert.ok(String(summary.props['aria-label'] || '').length > 0, 'the More trigger needs an accessible name')
+  }
 })
 
 test('responsive CSS removes toolbar clipping, adapts the phase rail and keeps motion user-safe', () => {

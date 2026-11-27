@@ -460,6 +460,39 @@ test('fit reaches every column while the default stays readable and starts at co
   assert.ok(readableFit.k <= 1.25, 'fit never zooms past the natural scale');
 });
 
+test('420px default camera keeps the first two columns fully inside the pane', () => {
+  const stub = makeStubRT();
+  const model = stub.RT.flowModel;
+  const graph = sampleGraph(12);
+  const layout = model.layout(graph.nodes, graph.edges, false, { maxPerColumn: 8 });
+  const firstTwo = layout.columns.slice(0, 2);
+  assert.equal(firstTwo.length, 2, 'goal and intent columns must exist');
+
+  const narrow = model.defaultView({ w: 420, h: 700 }, layout.bounds);
+  assert.ok(narrow.k >= model.constants.narrowMinZoom, 'narrow default stays above the readability floor');
+  assert.ok(narrow.k < 0.7, 'narrow default trades some readability for a complete first column pair');
+  assert.equal(narrow.x, 14, 'narrow default is anchored, not centred');
+
+  for (const width of [420, 400, 360]) {
+    const view = model.defaultView({ w: width, h: 700 }, layout.bounds);
+    for (const column of firstTwo) {
+      const left = column.x * view.k + view.x;
+      const right = (column.x + column.w) * view.k + view.x;
+      assert.ok(left >= 0, `${column.type} column must not start off the left edge at ${width}px`);
+      assert.ok(right <= width - 20 + 0.001, `${column.type} column must be fully visible at ${width}px (right ${right})`);
+    }
+  }
+
+  const wide = model.defaultView({ w: 820, h: 520 }, layout.bounds);
+  assert.equal(wide.k, 0.7, 'the readable default is unchanged above the narrow breakpoint');
+  assert.equal(wide.x, 14);
+  assert.ok(
+    !/offscreenColumns > 0 && view\.k >= FLOW_READABLE_K/.test(code),
+    'the more-columns affordance must survive a below-readable narrow default zoom'
+  );
+  assert.match(code, /offscreenColumns > 0 \? FlowH\('button'/, 'off-screen columns keep their fit affordance');
+});
+
 test('renders empty, populated, filtered, sparse and dense graphs with a React stub', () => {
   const stub = makeStubRT();
   const types = ['goal', 'intent', 'fact', 'finding', 'asset'];

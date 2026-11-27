@@ -255,7 +255,7 @@ prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the st
 
 ## Verification
 
-Version 1.1.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+Version 1.1.1 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
 baseline and the 1.1 test suite is the automated evidence for this release:
 
 - installation and activation, all 41 `pentest_*` tools registered and reachable;
@@ -278,7 +278,7 @@ baseline and the 1.1 test suite is the automated evidence for this release:
 - a hardened `dsh-redteam-kali` container running nmap, gobuster and Metasploit with
   `runtime: docker`, where the Metasploit call blocked in Safe mode until the operator approved it.
 
-Automated checks: `node --test test/*.test.mjs` runs 469 cases (467 pass; two environment-dependent
+Automated checks: `node --test test/*.test.mjs` runs 498 cases (496 pass; two environment-dependent
 skips: the opt-in live Docker test and a browser demo whose external target was unreachable), and CI rebuilds `client.js` from `src-client/` and fails if the committed artifact
 drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
 `systemd` and `setfacl`.

@@ -138,7 +138,7 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 469 cases (467 passing, 0 failing, 2 environment-dependent skips) with
+`node --test test/*.test.mjs` runs 498 cases (496 passing, 0 failing, 2 environment-dependent skips) with
 Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
 normalisation with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every

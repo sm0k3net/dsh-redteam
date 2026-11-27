@@ -545,6 +545,58 @@ test('evidence register lists id, kind, target, hash, links and file in every fo
   assert.ok(blocks.every(block => block.type !== 'image'), 'no image embedding in PDF evidence')
 })
 
+test('evidence register shows only friendly finding ids, never raw node links', () => {
+  const state = withEvidence([
+    {
+      id: 'ev-links-1',
+      kind: 'http',
+      title: 'Linked HTTP capture',
+      createdAt: '2026-11-18T15:36:00.000Z',
+      target: 'portal.acme.test/login',
+      bytes: 10,
+      sha256: 'a'.repeat(64),
+      file: 'ev-links-1/request.http',
+      links: [
+        { nodeId: 'F-001', type: 'finding' },
+        { nodeId: 'nd_fact_9x', type: 'fact' },
+        { nodeId: 'nd_toolrun_9x', type: 'tool-run' },
+        { nodeId: 'nd_evidence_9x', type: 'evidence' },
+      ],
+    },
+    {
+      id: 'ev-links-2',
+      kind: 'note',
+      title: 'Unlinked note',
+      createdAt: '2026-11-18T15:40:00.000Z',
+      bytes: 1,
+      sha256: 'b'.repeat(64),
+      links: [
+        { nodeId: 'nd_fact_only', type: 'fact' },
+        { nodeId: 'nd_toolrun_only', type: 'tool-run' },
+      ],
+    },
+  ])
+  const model = buildReportModel(state, { methodology: createReportMethodology() })
+  assert.deepEqual(model.evidence.items[0].findingLinks, [{ id: 'F-01', anchorId: 'finding-F-01' }])
+  assert.deepEqual(model.evidence.items[1].findingLinks, [])
+
+  const markdown = renderMarkdown(model)
+  const html = renderHtml(model)
+  const rawIds = ['nd_fact_9x', 'nd_toolrun_9x', 'nd_evidence_9x', 'nd_fact_only', 'nd_toolrun_only']
+  for (const [name, text] of [['Markdown', markdown], ['HTML', html]]) {
+    for (const raw of rawIds) assert.ok(!text.includes(raw), `${name} leaks raw evidence link ${raw}`)
+    assert.ok(text.includes('F-01'), `${name} is missing the friendly finding id`)
+  }
+  assert.match(html, /<dd>None<\/dd>/, 'a record with no finding link shows None')
+  // Machine JSON keeps the raw ids for downstream tooling.
+  const json = JSON.parse(renderJson(model))
+  assert.ok(json.evidence.items[0].linkIds.includes('nd_fact_9x'))
+  // PDF text rows share the same friendly-link data.
+  const blocks = JSON.stringify(buildPdfBlocks(model))
+  assert.ok(!/nd_/.test(blocks), 'PDF evidence rows must not contain raw node ids')
+  assert.ok(blocks.includes('F-01'))
+})
+
 test('evidence register heading and summary are localized in Russian', async t => {
   const state = withEvidence(evidenceItems())
   const { stateDir, reports } = evidenceService(state)
@@ -796,24 +848,40 @@ const BRANDING = {
   reportId: 'RPT-2026-0042',
 }
 
-test('branding tokens default to bracketed placeholders, never blank', () => {
+test('branding resolves sensible defaults and keeps only the logo placeholder', () => {
   const model = buildReportModel(createReportState(), { methodology: createReportMethodology(), includeTemplate: true })
   const html = renderHtml(model)
-  const markdown = renderMarkdown(model)
+  const body = buildReportModel(createReportState(), { methodology: createReportMethodology() })
+  const bodyHtml = renderHtml(body)
+  const bodyMarkdown = renderMarkdown(body)
+
+  // Default client copy carries usable identity fields, never raw tokens.
+  assert.equal(model.branding.companyName, 'DSH Red Team')
+  assert.equal(model.branding.preparedBy, 'DSH Red Team')
+  assert.equal(model.branding.reviewedBy, 'DSH Red Team')
+  assert.equal(model.branding.contact, 'security@example.com')
+  assert.equal(model.branding.website, 'https://example.com')
+  assert.equal(model.branding.reportVersion, '1.0')
+  assert.equal(model.branding.clientSignOff, 'Client representative')
+  assert.equal(model.branding.authorizationDate, '2026-11-20')
+  assert.equal(model.branding.reportId, 'ENG-2026-0042')
   for (const token of BRANDING_TOKENS) {
-    assert.ok(html.includes(token), `HTML is missing placeholder ${token}`)
+    if (token === '[COMPANY LOGO]') continue
+    assert.ok(!bodyHtml.includes(token), `default HTML body still shows ${token}`)
+    assert.ok(!bodyMarkdown.includes(token), `default Markdown still shows ${token}`)
   }
-  assert.ok(markdown.includes('[COMPANY NAME]'))
-  assert.ok(markdown.includes('TEMPLATE FIELDS'))
+  assert.ok(bodyHtml.includes('[COMPANY LOGO]'), 'the logo stays a deliberate replaceable placeholder')
+
+  // The opt-in template page still documents every token.
+  for (const token of BRANDING_TOKENS) assert.ok(html.includes(token), `template page is missing ${token}`)
   assert.ok(html.includes('TEMPLATE FIELDS'))
   assert.ok(html.includes('DELETE BEFORE DELIVERY'))
   assert.ok(!html.includes('{{'))
-  assert.ok(!markdown.includes('{{'))
-  // Placeholders are real text, not empty table cells.
-  for (const token of BRANDING_TOKENS) assert.notEqual(token, '')
-  // Template fields page lists every token and replacement hint.
+  assert.ok(!bodyMarkdown.includes('{{'))
   assert.equal(model.branding.tokens.length, 12)
-  assert.ok(model.branding.tokens.every(entry => entry.token.startsWith('[') && entry.value === entry.token))
+  assert.ok(model.branding.tokens.every(entry => entry.token.startsWith('[')))
+  // Only the logo remains an unresolved bracketed value by default.
+  assert.equal(model.branding.tokens.filter(entry => entry.value === entry.token).length, 1)
 })
 
 test('configured branding replaces placeholders in every renderer', async t => {
@@ -1212,6 +1280,17 @@ test('classification and distribution agree on cover, document control and foote
   assert.ok(!html.includes('[CLASSIFICATION]'))
   assert.ok(!html.includes('[DISTRIBUTION]'))
   assert.ok(html.includes('Authorized distribution only.'))
+  // Cover, document control, brand bar and footer agree on identity fields.
+  assert.ok(html.includes('DSH Red Team'))
+  assert.ok(html.includes('ENG-2026-0042'))
+  assert.ok(html.includes('2026-11-20'))
+  assert.match(html, /<footer class="report-footer">[\s\S]*?Report version 1\.0[\s\S]*?<\/footer>/)
+  assert.doesNotMatch(
+    html,
+    /<footer class="report-footer">[\s\S]*?Generated by DSH Red Team · \d{4}-\d{2}-\d{2}/,
+    'the footer must not repeat the generation timestamp next to Generated by',
+  )
+  assert.doesNotMatch(html, /Generated by DSH Red Team · \d{2}:\d{2}/)
 
   const markdown = renderMarkdown(model)
   assert.ok(markdown.includes('| Classification | CONFIDENTIAL |'))
@@ -1291,7 +1370,7 @@ test('WSTG coverage falls back to finding evidence when state coverage is empty'
   assert.ok(markdown.includes('Overall WSTG coverage: 60%.'))
 })
 
-test('findings use friendly sequential display ids while machine ids and anchors stay stable', () => {
+test('findings use friendly sequential display ids and friendly anchors while machine ids stay in JSON', () => {
   const state = createReportState()
   state.nodes = state.nodes.filter(node => node.type !== 'finding')
   state.findings = [
@@ -1308,7 +1387,7 @@ test('findings use friendly sequential display ids while machine ids and anchors
   assert.ok(markdown.includes('### F-01 — Beta'))
   assert.ok(!markdown.includes('### nd_beta — Beta'))
   const html = renderHtml(model)
-  assert.match(html, /id="finding-nd_beta"/)
+  assert.match(html, /id="finding-F-01"/)
   assert.match(html, /class="finding-id">F-01</)
   assert.ok(!html.includes('class="finding-id">nd_beta<'))
   const blocks = buildPdfBlocks(model)

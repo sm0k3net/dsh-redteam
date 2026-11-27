@@ -30,6 +30,12 @@ var FLOW_DEFAULT_K = 0.8;
    camera never drops below FLOW_READABLE_K. */
 var FLOW_FIT_MIN_K = 0.25;
 var FLOW_READABLE_K = 0.7;
+/* Below this pane width even the readable 0.7 camera clips the second column.
+   The default view then trades a little readability for a complete Goal/Intent
+   pair, but never drops under the narrow floor. */
+var FLOW_NARROW_MAX_W = 420;
+var FLOW_NARROW_MIN_K = 0.45;
+var FLOW_NARROW_GUTTER = 24;
 var FLOW_SEQ = 0;
 
 var FLOW_TYPE_LABEL = {
@@ -700,11 +706,25 @@ function flowFitView(size, bounds, minScale, anchor) {
 }
 
 /* Default view: the natural fit when it is readable, otherwise the 0.7 reading
-   view anchored to the start so Goal/Intent/Fact cards are never half-cut. */
+   view anchored to the start so Goal/Intent/Fact cards are never half-cut.
+   Narrow panes (<= 420px) scale the reading view down just enough that the
+   first two columns stay fully inside the pane; Fit still reaches every column. */
+function flowTwoColumnScale(size) {
+  var width = Math.max(1, size && size.w || 0);
+  var firstTwoRight = FLOW_PAD + FLOW_NODE_W + FLOW_GAP_X + FLOW_NODE_W;
+  var usable = width - FLOW_START_PAD - FLOW_NARROW_GUTTER;
+  var scale = usable > 0 ? usable / firstTwoRight : FLOW_NARROW_MIN_K;
+  return flowClamp(scale, FLOW_NARROW_MIN_K, FLOW_READABLE_K);
+}
+
 function flowDefaultView(size, bounds) {
   var natural = flowNaturalScale(size, bounds);
   if (natural >= FLOW_DEFAULT_K) return flowViewAt(size, bounds, FLOW_DEFAULT_K);
   if (natural >= FLOW_READABLE_K) return flowViewAt(size, bounds, natural);
+  var width = Math.max(1, size && size.w || 0);
+  if (width <= FLOW_NARROW_MAX_W) {
+    return flowViewAt(size, bounds, flowTwoColumnScale(size), 'start');
+  }
   return flowViewAt(size, bounds, FLOW_READABLE_K, 'start');
 }
 
@@ -1656,7 +1676,7 @@ function FlowGraph(props) {
       ),
       graphWider ? FlowH('div', { key: 'panhint', className: 'rt-flow-hint', 'aria-hidden': 'true' },
         flowT(lang, 'flow.panHint', 'Drag to pan · scroll to zoom')) : null,
-      offscreenColumns > 0 && view.k >= FLOW_READABLE_K - 0.001 ? FlowH('button', {
+      offscreenColumns > 0 ? FlowH('button', {
         key: 'offscreen',
         type: 'button',
         className: 'rt-flow-btn rt-flow-offscreen',
@@ -2037,7 +2057,9 @@ RT.flowModel = {
     minZoom: FLOW_MIN_K,
     maxZoom: FLOW_MAX_K,
     defaultZoom: FLOW_DEFAULT_K,
-    fitMinZoom: FLOW_FIT_MIN_K
+    fitMinZoom: FLOW_FIT_MIN_K,
+    narrowMaxWidth: FLOW_NARROW_MAX_W,
+    narrowMinZoom: FLOW_NARROW_MIN_K
   }
 };
 

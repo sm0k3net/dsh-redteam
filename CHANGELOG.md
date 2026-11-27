@@ -8,6 +8,34 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.1.1] — 2026-11-27
+
+### Fixed
+
+- **Completed engagements keep one final report set.** `pentest_report` on a completed
+  engagement now reuses the existing final file instead of minting a second final set; the tool
+  reports `reused`, points at the existing file, and accepts `force: true` to regenerate
+  deliberately. The Report drawer demotes generation to a state chip with a download action once
+  the engagement is complete, and the completion card keeps the single primary action.
+- **Finding evidence links are validated.** `pentest_add_finding` accepts `evidenceIds`; ids that
+  are absent from the vault are returned as `missingEvidenceIds` with a warning instead of being
+  silently dropped, and linked ids come back in the tool result.
+- **DOCX deliverables no longer show placeholder brackets.** The default document-control block
+  uses real names, classification, distribution and the engagement id instead of
+  `[COMPANY NAME]`-style tokens, and the evidence register shows the friendly finding ids rather
+  than raw graph node ids.
+- **Coverage counts normalise mixed WSTG/OWASP id shapes**, so findings recorded through
+  different tools, imports or older engagements still contribute to the WSTG and OWASP coverage
+  figures in the report dashboard.
+- **Flow graph stays readable in narrow panes.** Below 420 px the two-column reading view scales
+  down to keep the Goal/Intent pair fully visible, while Fit still reaches every column.
+
+### Tests
+
+- 498 `node:test` cases, 496 passing with 2 environment-dependent skips. New coverage for report
+  reuse and `force`, evidence-id validation, DOCX document control and evidence ids, PDF
+  rendering, flow scaling and report rendering.
+
 ## [1.1.0] — 2026-11-27
 
 A reporting and hand-off release: DOCX and screenshot-rich deliverables, a one-archive bundle
@@ -240,6 +268,7 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.1.1...HEAD
 [1.1.0]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.0.0
+[1.1.1]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.1.1

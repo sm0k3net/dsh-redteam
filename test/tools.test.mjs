@@ -4,7 +4,7 @@ import { registerTools } from '../lib/host/tools.js'
 
 function harness() {
   const definitions = new Map()
-  const calls = { addFinding: [] }
+  const calls = { addFinding: [], generateReport: [] }
   const ctx = {
     tools: {
       register(definition) {
@@ -46,7 +46,10 @@ function harness() {
     wordlistFor: id => ({ id, arg: '/w' }),
     lookupOsint: async () => ({ ok: true, data: {}, facts: [], factIds: [] }),
     methodology: { phases: [] },
-    generateReport: async () => ({ id: 'rep1', format: 'md', file: '/r.md', bytes: 1 }),
+    generateReport: async (...args) => {
+      calls.generateReport.push(args)
+      return { id: 'rep1', format: 'md', file: '/r.md', bytes: 1 }
+    },
     action: async () => ({ ok: true, runtime: 'docker', sync: { copied: [] }, toolState: { runtime: 'docker' } }),
     enhanceWordlist: async () => ({ ok: true, added: 1, overlap: 0, list: { id: 'ai-dir-1', name: 'ai-dir-1' }, meta: {}, candidates: ['admin'] }),
     wordlistFeedback: async () => ({ ok: true, listId: 'ai-dir-1', hits: 1, misses: 0, total: 1 }),
@@ -162,4 +165,29 @@ test('pentest_api_discover surfaces a truncation reason', async () => {
   assert.equal(result.ok, true)
   assert.equal(result.data.truncation.truncated, true)
   assert.equal(result.data.truncation.reason, 'test limit')
+})
+
+test('pentest_add_finding exposes evidenceIds and reports vault warnings', async () => {
+  const { definitions, calls } = harness()
+  const definition = definitions.get('pentest_add_finding')
+  assert.ok(definition.parameters.properties.evidenceIds, 'evidenceIds must be part of the public schema')
+  assert.equal(definition.parameters.properties.evidenceIds.type, 'array')
+  const result = await definition.execute(
+    { title: 'SQL injection', evidenceIds: ['ev1', 'ev-missing'] },
+    { agent: { session: { id: 's1' } } },
+  )
+  assert.equal(result.ok, true)
+  assert.deepEqual(calls.addFinding.at(-1)[1].evidenceIds, ['ev1', 'ev-missing'])
+  assert.ok(result.data.linkedEvidenceIds)
+  assert.ok(Array.isArray(result.data.missingEvidenceIds))
+})
+
+test('pentest_report exposes force and forwards it, surfacing reuse', async () => {
+  const { definitions, calls } = harness()
+  const definition = definitions.get('pentest_report')
+  assert.equal(definition.parameters.properties.force.type, 'boolean')
+  const result = await definition.execute({ format: 'md', force: true }, { agent: { session: { id: 's1' } } })
+  assert.equal(result.ok, true)
+  assert.equal(calls.generateReport.at(-1)[1].force, true)
+  assert.equal(result.data.reused, false)
 })
