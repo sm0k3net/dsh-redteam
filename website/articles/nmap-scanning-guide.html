@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to scan with Nmap, without breaking things — dsh-redteam</title>
+<meta name="description" content="Host discovery, port states, service detection, NSE scripts and output formats — a practical sequence from first packet to a report-ready inventory.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/nmap-scanning-guide.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to scan with Nmap, without breaking things">
+<meta property="og:description" content="Host discovery, port states, service detection, NSE scripts and output formats — a practical sequence from first packet to a report-ready inventory.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/nmap-scanning-guide.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to scan with Nmap, without breaking things",
+  "description": "Host discovery, port states, service detection, NSE scripts and output formats — a practical sequence from first packet to a report-ready inventory.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Person", "name": "Uladzislau Murashka", "url": "https://www.sm0k3.net",
+              "sameAs": ["https://www.linkedin.com/in/sm0k3/", "https://github.com/sm0k3net"] },
+  "publisher": { "@type": "Organization", "name": "dsh-redteam", "url": "https://sm0k3net.github.io/dsh-redteam/" },
+  "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/nmap-scanning-guide.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="index.html" aria-current="page">Articles</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">Tooling</a></p>
+      <h1>How to scan with Nmap, without breaking things</h1>
+      <p class="article-deck">Host discovery, port states, service detection, NSE scripts and output formats — a practical sequence from first packet to a report-ready inventory.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>9 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#authorization">Permission first</a></li>
+        <li><a href="#discovery-and-states">Discovery and port states</a></li>
+        <li><a href="#service-detection">Services, versions and NSE</a></li>
+        <li><a href="#timing-output">Timing and output</a></li>
+        <li><a href="#sequences">Two sequences and the limits</a></li>
+        <li><a href="#takeaways">Key takeaways</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p>A scan is not a reconnaissance report. It is a sequence of packets that somebody's firewall, IDS or on-call engineer may notice, and the difference between a professional job and an incident is usually preparation. This guide uses Nmap 7.993, released on 23 October 2026; every option below was checked against that release's reference guide.</p>
+
+      <h2 id="authorization">Permission first</h2>
+      <div class="callout warn">
+        <span class="k">Before the first packet</span>
+        <p>Do not scan a host you do not own or have written authorization to test. Port scanning is logged, attributable and, in many jurisdictions, criminal without permission. Get the scope, the permitted window and the exclusions in writing, agree who to call when something breaks, and confirm which source addresses the client expects to see.</p>
+      </div>
+      <p>Three things before you type a command: the exact targets and CIDR ranges, the ports or protocols you may touch, and a rate the client's infrastructure can survive. A scan of a /24 is 256 addresses; at Nmap's default 1,000 TCP ports that is about 256,000 probes in a short window, enough to trip rate limiting on a load balancer or fill a small firewall's log disk. If the engagement lives in a harness, put those boundaries in the tool: the <a href="../index.html#safety">plugin's scope check</a> rejects out-of-scope targets before execution, and the approval gate covers intrusive categories.</p>
+
+      <h2 id="discovery-and-states">Discovery and port states</h2>
+      <p><code>-sn</code> is host discovery with no port scan — the old <code>-sP</code>. On IPv4 it sends four probes by default: an ICMP echo request, a TCP SYN to port 443, a TCP ACK to port 80 and an ICMP timestamp request, plus ARP for targets on the local Ethernet segment. Plenty of networks drop ICMP echo while happily serving HTTPS, so a ping sweep reports a healthy host as down; conversely, a firewall that answers for every address makes a dead range look alive.</p>
+      <p><code>-Pn</code> removes the guesswork by skipping discovery and treating every address as up. It is the right choice when you know the host exists — a specific server in scope — and the wrong choice for a range, because the manual is explicit that a /16 becomes 65,536 addresses of full scanning. Use <code>-sn</code> to map a range, <code>-Pn</code> on hosts you care about.</p>
+
+
+      <p>Nmap has six port states: <code>open</code>, <code>closed</code>, <code>filtered</code>, <code>unfiltered</code>, <code>open|filtered</code> and <code>closed|filtered</code>. These are not properties of the port but of the path and the probe. That is what stops a report claiming "port 22 is closed" when the truth is "my scan from this vantage point received nothing".</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 660 350" role="img" aria-labelledby="nm-states-title nm-states-desc">
+          <title id="nm-states-title">How Nmap decides a port is open, closed or filtered</title>
+          <desc id="nm-states-desc">A probe is sent, then the reply determines the state: a SYN/ACK means open — a SYN scan resets the connection, a connect scan completes it — a TCP reset or ICMP port unreachable means closed, and silence or an administrative ICMP error means filtered. UDP silence produces open or filtered because Nmap cannot distinguish the two.</desc>
+          <rect class="box" x="10" y="128" width="146" height="76" rx="8"/>
+          <text class="lbl" x="20" y="152">Probe sent</text>
+          <text class="sub" x="20" y="170">SYN, or UDP</text>
+          <text class="sub" x="20" y="186">datagram</text>
+
+          <rect class="box box-accent" x="420" y="14" width="230" height="64" rx="8"/>
+          <text class="lbl" x="430" y="38">open</text>
+          <text class="sub" x="430" y="58">SYN/ACK → RST (-sS), ACK (-sT)</text>
+
+          <rect class="box" x="420" y="126" width="230" height="64" rx="8"/>
+          <text class="lbl" x="430" y="150">closed</text>
+          <text class="sub" x="430" y="170">RST or ICMP port unreachable</text>
+
+          <rect class="box" x="420" y="238" width="230" height="64" rx="8"/>
+          <text class="lbl" x="430" y="262">filtered</text>
+          <text class="sub" x="430" y="282">silence or ICMP admin deny</text>
+
+          <line class="edge-accent" x1="156" y1="154" x2="410" y2="50"/>
+          <path class="glyph" d="M404 42 L414 47 L408 54 Z"/>
+          <line class="edge" x1="156" y1="166" x2="414" y2="160"/>
+          <path class="glyph" d="M408 156 L414 160 L408 164 Z"/>
+          <line class="edge" x1="156" y1="180" x2="410" y2="264"/>
+          <path class="glyph" d="M408 260 L414 267 L404 272 Z"/>
+
+          <text class="sub" x="10" y="330">UDP silence is open|filtered, not open: only TCP separates all three states reliably.</text>
+        </svg>
+        <figcaption><b>Figure 1.</b> Port states describe how Nmap sees a port, not what the port is. The same host can show 8080 as open from inside the network and filtered from the internet.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Scan</th><th>What it sends</th><th>Needs</th><th>Separates</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="white-space:nowrap"><code>-sS</code> SYN</td><td>SYN, never completes the handshake</td><td>Raw sockets (root)</td><td>open, closed, filtered — fast and clear</td></tr>
+            <tr><td style="white-space:nowrap"><code>-sT</code> connect</td><td>Full TCP connection via the OS</td><td>No special privilege</td><td>The same states, but every connection is visible to the application</td></tr>
+            <tr><td style="white-space:nowrap"><code>-sU</code> UDP</td><td>Protocol-specific UDP payloads</td><td>Raw sockets (root)</td><td>open, closed, open|filtered — slow and lossy</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The seductive claim is that <code>-sS</code> is stealthy. The manual says it is "relatively unobtrusive and stealthy since it never completes TCP connections", a reasonable description of a 1990s network. In 2026, half-open describes the TCP state, not the record: a stateful firewall logs every denied SYN, an NDR sensor sees a thousand SYNs to a thousand ports in a second as a textbook horizontal sweep, and the host itself may log the attempt. Treat <code>-sS</code> as fast and precise, not invisible.</p>
+
+      <h2 id="service-detection">Services, versions and NSE</h2>
+      <p>An open port is a guess about a service. <code>-sV</code> turns it into a version: after the port scan, Nmap sends probes from <code>nmap-service-probes</code> and matches the responses, reporting the protocol, application, version, hostname where available, device type and a CPE string. The default intensity is 7 on a 0–9 scale; <code>--version-light</code> is intensity 2, and <code>--version-all</code> is 9, which tries every probe and costs time. Raise it for a handful of hosts that matter, not for a /24 you are still triaging.</p>
+      <p>Version strings lie in ordinary ways: backported patches, proxies, tarpits and services that stay quiet. Record the evidence — the banner or probe output — and treat "Apache 2.4.52" as a hypothesis to test, not a fact to report. <code>-O</code> is the same argument with more noise: it fingerprints the TCP/IP stack against the <code>nmap-os-db</code> database of more than 2,600 fingerprints, produces a useful guess only when at least one open and one closed port were found, requires raw privileges, and gets unreliable across NAT, proxies and virtualised hosts. OS detection is a supporting detail; the service version is what drives the next step.</p>
+      <p>NSE is where a scan becomes enumeration. There are 14 script categories — <code>auth</code>, <code>broadcast</code>, <code>brute</code>, <code>default</code>, <code>discovery</code>, <code>dos</code>, <code>exploit</code>, <code>external</code>, <code>fuzzer</code>, <code>intrusive</code>, <code>malware</code>, <code>safe</code>, <code>version</code> and <code>vuln</code> — and <code>--script</code> takes category names, script names, directories, wildcards or Boolean expressions such as <code>"safe and not intrusive"</code>. <code>-sC</code> is shorthand for <code>--script=default</code>, and <code>--script-args</code> passes per-script parameters.</p>
+      <p>The distinction that matters is between <code>default</code> and <code>safe</code>. <code>default</code> is a curated set chosen for speed, usefulness and reliability; <code>safe</code> means the scripts were not designed to crash services, saturate bandwidth or exploit holes — not that they are guaranteed harmless. <code>intrusive</code> scripts like <code>http-open-proxy</code> or <code>snmp-brute</code> can absolutely upset production, and the manual warns that scripts are not sandboxed. Read <code>--script-help</code> before you run a category you have not used on that client's kit.</p>
+
+      <h2 id="timing-output">Timing and output</h2>
+      <p>The timing templates run from <code>-T0</code> (paranoid) to <code>-T5</code> (insane). <code>-T4</code> is the sane default on modern, reliable networks: it caps the dynamic scan delay at 10 ms and is what the Nmap book recommends for broadband or Ethernet. <code>-T5</code> lowers that cap to 5 ms and, in the book's own words, is "too aggressive for my taste". On production infrastructure, the failure mode is not politeness: retransmits and bursty SYNs trip rate limits, fragile appliances drop management sessions, and the resulting <code>filtered</code> states make your report wrong.</p>
+      <p>Fine-grained controls beat templates when you know the environment: <code>--min-rate N</code> sets a floor in packets per second (and forces Nmap to keep up), <code>--max-rate</code> caps it, <code>--max-retries</code> limits retransmissions so a rate-limited host stops looking filtered, and <code>--host-timeout 15m</code> keeps one dead device from stalling the run. A single host tolerates <code>-T4</code> and <code>-sV</code>; a /24 needs a rate you chose deliberately, an exclusion list for printers and appliances, and a stop condition agreed with the client.</p>
+      <p>Output is part of the deliverable. <code>-oA basename</code> writes the normal, XML and grepable formats at once (<code>.nmap</code>, <code>.xml</code>, <code>.gnmap</code>), and <code>-oX -</code> sends XML to stdout for a pipeline. The XML is the one to keep: it preserves ports, service and CPE data, script output and timestamps, which is what a parser or workbench needs. Normal output is for humans and grep; grepable output is a legacy convenience, not an archive format.</p>
+      <pre><code><span class="cmt"># one host, full detail, named output that sorts by date</span>
+nmap -Pn -sS -sV --version-all -O --script "safe and not intrusive" \
+     -T4 --max-retries 2 --host-timeout 15m \
+     -oA "acme-web-$(date +%Y%m%d-%H%M)" 10.20.30.40</code></pre>
+
+      <h2 id="sequences">Two sequences and the limits</h2>
+      <p>Two sequences cover most work. The fast one answers "what is there" in minutes per host and is safe to run on a first pass. The thorough one costs more time and more packets, so it belongs on a shortlist of hosts you have already triaged.</p>
+      <pre><code><span class="cmt"># triage: which hosts answer, which common ports are open</span>
+nmap -sn 10.20.30.0/24 -oA "acme-sweep-$(date +%Y%m%d-%H%M)"
+nmap -Pn -sS --top-ports 200 --open -T4 10.20.30.41 10.20.30.42 \
+     -oA "acme-triage-$(date +%Y%m%d-%H%M)"
+
+<span class="cmt"># assessment: every TCP port, targeted UDP, versions, safe NSE, XML</span>
+nmap -Pn -sS -p- -T4 --min-rate 800 --max-retries 2 --host-timeout 30m \
+     10.20.30.41 -oA "acme-tcp-all-$(date +%Y%m%d-%H%M)"
+nmap -Pn -sU --top-ports 200 --max-retries 1 --host-timeout 30m \
+     10.20.30.41 -oA "acme-udp-$(date +%Y%m%d-%H%M)"
+nmap -Pn -sV --version-all --script "default and safe" \
+     10.20.30.41 -oA "acme-svc-$(date +%Y%m%d-%H%M)"</code></pre>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 660 210" role="img" aria-labelledby="nm-seq-title nm-seq-desc">
+          <title id="nm-seq-title">A defensible Nmap sequence from discovery to report</title>
+          <desc id="nm-seq-desc">Five stages: host discovery with -sn, a TCP SYN sweep of the ports that matter, version detection with -sV, safe NSE enumeration, and structured output with -oA so every stage lands in the same XML archive.</desc>
+          <rect class="box" x="10" y="62" width="112" height="76" rx="8"/>
+          <text class="lbl" x="20" y="86">Discover</text>
+          <text class="sub" x="20" y="104">-sn</text>
+          <text class="sub" x="20" y="120">range sweep</text>
+
+          <rect class="box" x="146" y="62" width="112" height="76" rx="8"/>
+          <text class="lbl" x="156" y="86">SYN sweep</text>
+          <text class="sub" x="156" y="104">-sS -p-</text>
+          <text class="sub" x="156" y="120">or --top-ports</text>
+
+          <rect class="box" x="282" y="62" width="112" height="76" rx="8"/>
+          <text class="lbl" x="292" y="86">Versions</text>
+          <text class="sub" x="292" y="104">-sV</text>
+          <text class="sub" x="292" y="120">intensity 7</text>
+
+          <rect class="box" x="418" y="62" width="112" height="76" rx="8"/>
+          <text class="lbl" x="428" y="86">NSE</text>
+          <text class="sub" x="428" y="104">--script safe</text>
+          <text class="sub" x="428" y="120">and default</text>
+
+          <rect class="box box-accent" x="554" y="62" width="96" height="76" rx="8"/>
+          <text class="lbl" x="564" y="86">Report</text>
+          <text class="sub" x="564" y="104">-oA</text>
+          <text class="sub" x="564" y="120">XML kept</text>
+
+          <line class="edge" x1="122" y1="100" x2="140" y2="100"/>
+          <path class="glyph" d="M140 96 L146 100 L140 104 Z"/>
+          <line class="edge" x1="258" y1="100" x2="276" y2="100"/>
+          <path class="glyph" d="M276 96 L282 100 L276 104 Z"/>
+          <line class="edge" x1="394" y1="100" x2="412" y2="100"/>
+          <path class="glyph" d="M412 96 L418 100 L412 104 Z"/>
+          <line class="edge" x1="530" y1="100" x2="548" y2="100"/>
+          <path class="glyph" d="M548 96 L554 100 L548 104 Z"/>
+
+          <text class="sub" x="10" y="176">Each stage adds detail to the same host record; none of them proves a vulnerability.</text>
+        </svg>
+        <figcaption><b>Figure 2.</b> Discovery, a TCP sweep, version detection, safe NSE and structured output. The sequence is deliberately linear so every later claim can be traced to an earlier packet.</figcaption>
+      </figure>
+
+      <p>What Nmap will not tell you is just as important. It cannot say whether a service is patched: a version string is a claim, and backports are invisible. It cannot tell you whether an open port is intentional, whether authentication is any good, or whether a business rule can be abused. <code>filtered</code> is not <code>closed</code>, a <code>vuln</code> script is a check rather than an exploit, and UDP results are inherently lossy. None of that is a finding until someone validates it.</p>
+      <p>What it can do is start a workbench. The XML gives you assets (host, port, protocol, service, version, CPE) and the service version is the key that unlocks everything downstream: template scanners for known exposures, exploit mapping for the versions that are actually present, and a coverage list for the report. In dsh-redteam, <code>pentest_exec</code> runs Nmap inside the plugin's Kali container with the engagement scope enforced, and each run's real output becomes a fact with a tool-run id, so assets and findings inherit the evidence. The catalogue entry, including the NPSL licence note, is on the <a href="../resources.html#tools">resources page</a>; the tool contract is in <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_exec" rel="noopener">TOOLS.md</a>.</p>
+
+      <div class="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>Authorisation, scope and a rate limit come before any flag; a /24 is 256 addresses and 250,000 probes at default settings.</li>
+          <li><code>-sn</code> maps a range, <code>-Pn</code> scans specific hosts. ICMP silence does not mean a host is down.</li>
+          <li><code>-sS</code> is fast and precise, not stealthy: stateful firewalls and NDR sensors log and detect it.</li>
+          <li><code>-sV</code> at intensity 7 is the default for a reason; raise it selectively, and treat version strings as claims.</li>
+          <li>Use <code>safe</code> and <code>default</code> NSE categories, read <code>--script-help</code>, and keep every run's XML with <code>-oA</code>.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2 id="sources">Sources</h2>
+        <ol>
+          <li><a href="https://nmap.org/book/man.html" rel="noopener">Nmap Reference Guide — Nmap Network Scanning, chapter 15</a></li>
+          <li><a href="https://github.com/nmap/nmap" rel="noopener">nmap/nmap — the Nmap repository and changelog</a></li>
+          <li><a href="https://nmap.org/book/man-host-discovery.html" rel="noopener">Host Discovery — default probes, <code>-sn</code> and <code>-Pn</code></a></li>
+          <li><a href="https://nmap.org/book/man-port-scanning-basics.html" rel="noopener">Port Scanning Basics — the six port states</a></li>
+          <li><a href="https://nmap.org/book/man-port-scanning-techniques.html" rel="noopener">Port Scanning Techniques — SYN, connect and UDP scans</a></li>
+          <li><a href="https://nmap.org/book/man-version-detection.html" rel="noopener">Service and Version Detection — intensity 0–9, default 7</a></li>
+          <li><a href="https://nmap.org/book/man-os-detection.html" rel="noopener">OS Detection — 2,600+ fingerprints and its limits</a></li>
+          <li><a href="https://nmap.org/book/nse-usage.html" rel="noopener">NSE Usage and Examples — 14 categories, <code>--script</code> expressions</a></li>
+          <li><a href="https://nmap.org/book/man-performance.html" rel="noopener">Timing and Performance — <code>-T4</code>, <code>--min-rate</code>, <code>--host-timeout</code></a></li>
+          <li><a href="https://nmap.org/book/man-output.html" rel="noopener">Output — <code>-oA</code>, XML and grepable formats</a></li>
+          <li><a href="https://nmap.org/changelog.html" rel="noopener">Nmap changelog — 7.993 released 23 October 2026</a></li>
+          <li><a href="https://nmap.org/book/man-legal.html" rel="noopener">Nmap legal notices — NPSL terms and redistribution</a></li>
+          <li><a href="https://nmap.org/npsl/" rel="noopener">Nmap Public Source License — GPLv2-based, with additional terms</a></li>
+        </ol>
+      </div>
+
+      <div class="article-footer">
+        <div class="article-author">
+          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka">
+          <div class="who">
+            <b>Uladzislau Murashka</b>
+            <span>Offensive security · AI &amp; automation engineering · <a href="https://www.sm0k3.net" rel="noopener">sm0k3.net</a></span>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.0.0</a>
+          <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="More articles">
+        <a class="prev" href="what-is-owasp-wstg.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">What is the OWASP Web Security Testing Guide?</span>
+        </a>
+        <a class="next" href="top-open-source-pentest-tools.html">
+          <span class="dir">Next</span>
+          <span class="ttl">Ten open-source pentest tools worth mastering</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" style="font-size:15px">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resources.html">Resources</a>
+        <a href="index.html">Articles</a>
+        <a href="../docs.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  /* article-only behaviour: reading progress + TOC highlighting */
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+</body>
+</html>

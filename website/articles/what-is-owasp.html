@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is OWASP, and why does it matter? — dsh-redteam</title>
+<meta name="description" content="An open, vendor-neutral foundation behind the Top 10, the Testing Guide, ASVS and the tooling ecosystem — and how practitioners actually use its output.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is OWASP, and why does it matter?">
+<meta property="og:description" content="An open, vendor-neutral foundation behind the Top 10, the Testing Guide, ASVS and the tooling ecosystem — and how practitioners actually use its output.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What is OWASP, and why does it matter?",
+  "description": "An open, vendor-neutral foundation behind the Top 10, the Testing Guide, ASVS and the tooling ecosystem — and how practitioners actually use its output.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Person", "name": "Uladzislau Murashka", "url": "https://www.sm0k3.net",
+              "sameAs": ["https://www.linkedin.com/in/sm0k3/", "https://github.com/sm0k3net"] },
+  "publisher": { "@type": "Organization", "name": "dsh-redteam", "url": "https://sm0k3net.github.io/dsh-redteam/" },
+  "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="index.html" aria-current="page">Articles</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">OWASP</a></p>
+      <h1>What is OWASP, and why does it matter?</h1>
+      <p class="article-deck">An open, vendor-neutral foundation behind the Top 10, the Testing Guide, ASVS and the tooling ecosystem — and how practitioners actually use its output.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>8 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#what">What OWASP actually is</a></li>
+        <li><a href="#projects">The project map that matters</a></li>
+        <li><a href="#not">What OWASP is not</a></li>
+        <li><a href="#consume">How practitioners consume it</a></li>
+        <li><a href="#cargo">Using it without cargo-culting</a></li>
+        <li><a href="#takeaways">Key takeaways</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p>The name arrives before the thing it names. A developer hears "OWASP Top 10" in a stand-up, a manager sees it in a vendor questionnaire, and an auditor asks whether the application is "OWASP compliant". None of those three people is talking about the same object, and the confusion is expensive: it produces checklists that measure nothing and reports that claim coverage nobody tested.</p>
+
+      <h2 id="what">What OWASP actually is</h2>
+      <p>OWASP is an open, vendor-neutral community organised as a nonprofit. Its own <a href="https://owasp.org/about/" rel="noopener">About page</a> dates the project's launch to 1 December 2001 and its incorporation as the OWASP Foundation, Inc., a United States 501(c)(3) nonprofit, to 21 April 2004. Today it claims more than 250 local chapters, over 275 active projects and tens of thousands of members. Project and chapter leaders are volunteers; a small staff handles finance, events, IT and governance.</p>
+      <p>The name itself has moved. The organisation now styles itself the <em>Open Worldwide Application Security Project</em>; for most of its history it was the <em>Open Web Application Security Project</em>. The acronym survived; the scope widened to APIs, mobile and LLM applications.</p>
+      <p>Two structures are worth keeping apart. A <strong>chapter</strong> is a local group — a city meetup with talks and a mailing list. A <strong>project</strong> is an artefact: a document, a standard, a tool or a training application. Project governance is defined by the <a href="https://owasp.org/www-policy/operational/projects" rel="noopener">Project Policy</a> adopted in September 2021: between two and five recognised leaders, at least one release a year to stay active, and a Project Committee that reviews promotions. Maturity runs from Incubator through Lab to Production, with <strong>Flagship</strong> a strategic award layered on top rather than a rung on the ladder — a distinction OWASP formalised in <a href="https://owasp.org/blog/2022/10/03/project-maturity-levels" rel="noopener">October 2022</a>.</p>
+      <p>That structure explains both the strength and the weakness. No central editorial board approves every sentence of every project, so a flagship standard and a half-finished tool can carry the same logo. The brand is an umbrella, not a warranty.</p>
+
+      <h2 id="projects">The project map that matters</h2>
+      <p>OWASP projects do six jobs, and mixing them up causes most bad procurement. The <a href="https://owasp.org/www-project-top-ten/" rel="noopener">OWASP Top 10</a> is the awareness document: ten risk categories with data behind the ordering. It is now a family — the web edition, the <a href="https://owasp.org/API-Security/" rel="noopener">API Security Top 10</a> (2023), the <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" rel="noopener">Top 10 for LLM Applications</a> (2026) and the <a href="https://owasp.org/www-project-mobile-top-10/" rel="noopener">Mobile Top 10</a> (2024). The <a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">Web Security Testing Guide</a> is the test catalogue: 97 test cases in its stable v4.2, with v5.0 in development. The <a href="https://owasp.org/www-project-application-security-verification-standard/" rel="noopener">Application Security Verification Standard</a> (ASVS) is the requirement set, currently 5.0.0, written so that each requirement can be verified rather than merely asserted.</p>
+      <p>For mobile, the <a href="https://mas.owasp.org/MASVS/" rel="noopener">Mobile Application Security</a> project supplies MASVS for controls and <a href="https://mas.owasp.org/MASTG/" rel="noopener">MASTG</a> for tests. For process, <a href="https://owasp.org/www-project-samm/" rel="noopener">SAMM</a> — the Software Assurance Maturity Model, version 2 — gives an organisation a way to assess and improve its secure-development programme. For learning, <a href="https://owasp.org/www-project-juice-shop/" rel="noopener">Juice Shop</a> is an intentionally vulnerable application with scored challenges, MIT licensed and currently at v20.2.0. For tooling, <a href="https://owasp.org/www-project-amass/" rel="noopener">Amass</a> maps attack surfaces and <a href="https://owasp.org/www-project-dependency-check/" rel="noopener">Dependency-Check</a> performs software composition analysis; both are flagship projects under Apache 2.0. And the <a href="https://owasp.org/www-project-cheat-sheets/" rel="noopener">Cheat Sheet Series</a> compresses implementation guidance into 121 concise documents, mapped back to ASVS, MASVS and the Top 10.</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 400" role="img" aria-labelledby="fig1-title fig1-desc">
+          <title id="fig1-title">The OWASP project map, grouped by the job each project does</title>
+          <desc id="fig1-desc">Four columns: awareness, containing the web Top 10 2025, API 2023, LLM 2026 and Mobile 2024 lists; verification, containing the WSTG v4.2 with 97 tests and MASTG; assurance, containing ASVS 5.0.0 and MASVS; and process, containing SAMM v2. A bottom band lists education and tooling projects: Juice Shop, Amass, Dependency-Check and the Cheat Sheet Series.</desc>
+          <text class="sub" x="24" y="16">AWARENESS</text>
+          <text class="sub" x="204" y="16">VERIFICATION</text>
+          <text class="sub" x="384" y="16">ASSURANCE</text>
+          <text class="sub" x="564" y="16">PROCESS</text>
+
+          <rect class="box box-accent" x="24" y="30" width="164" height="64" rx="7"/>
+          <text class="lbl" x="34" y="52">Top 10 · web</text>
+          <text class="sub" x="34" y="70">2025 edition</text>
+
+          <rect class="box" x="24" y="102" width="164" height="56" rx="7"/>
+          <text class="lbl" x="34" y="124">Top 10 · API</text>
+          <text class="sub" x="34" y="142">2023 edition</text>
+
+          <rect class="box" x="24" y="166" width="164" height="56" rx="7"/>
+          <text class="lbl" x="34" y="188">Top 10 · LLM</text>
+          <text class="sub" x="34" y="206">2026 edition</text>
+
+          <rect class="box" x="24" y="230" width="164" height="56" rx="7"/>
+          <text class="lbl" x="34" y="252">Top 10 · Mobile</text>
+          <text class="sub" x="34" y="270">2024 edition</text>
+
+          <rect class="box box-accent" x="204" y="30" width="164" height="64" rx="7"/>
+          <text class="lbl" x="214" y="52">WSTG</text>
+          <text class="sub" x="214" y="70">v4.2 · 97 tests</text>
+
+          <rect class="box" x="204" y="102" width="164" height="56" rx="7"/>
+          <text class="lbl" x="214" y="124">MASTG</text>
+          <text class="sub" x="214" y="142">mobile tests</text>
+
+          <rect class="box box-accent" x="384" y="30" width="164" height="64" rx="7"/>
+          <text class="lbl" x="394" y="52">ASVS</text>
+          <text class="sub" x="394" y="70">5.0.0 · requirements</text>
+
+          <rect class="box" x="384" y="102" width="164" height="56" rx="7"/>
+          <text class="lbl" x="394" y="124">MASVS</text>
+          <text class="sub" x="394" y="142">mobile controls</text>
+
+          <rect class="box" x="564" y="30" width="164" height="64" rx="7"/>
+          <text class="lbl" x="574" y="52">SAMM</text>
+          <text class="sub" x="574" y="70">v2 · maturity model</text>
+
+          <line class="edge" x1="24" y1="312" x2="728" y2="312"/>
+
+          <rect class="box" x="24" y="328" width="704" height="52" rx="7"/>
+          <text class="sub" x="36" y="350">EDUCATION &amp; TOOLING</text>
+          <text class="sub" x="36" y="368">Juice Shop (MIT) · Amass (Apache 2.0) · Dependency-Check (Apache 2.0) · Cheat Sheet Series (CC BY-SA 4.0)</text>
+        </svg>
+        <figcaption><b>Figure 1.</b> Read left to right as increasing specificity: risk category, test procedure, requirement, programme.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Project</th><th>What it gives you</th><th>Current state</th><th>Licence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>OWASP Top 10</td><td>Risk categories for awareness and prioritisation</td><td>Web 2025; API 2023; LLM 2026; Mobile 2024</td><td>CC BY 3.0 (2025 site)</td></tr>
+            <tr><td>OWASP WSTG</td><td>Test procedures with stable identifiers</td><td>v4.2 stable, 97 tests; v5.0 in development</td><td>CC BY-SA 4.0</td></tr>
+            <tr><td>OWASP ASVS</td><td>Verifiable security requirements, in levels</td><td>5.0.0</td><td>CC BY-SA 4.0</td></tr>
+            <tr><td>MASVS / MASTG</td><td>Mobile controls and the tests that verify them</td><td>Maintained under the MAS project</td><td>CC BY 4.0</td></tr>
+            <tr><td>OWASP SAMM</td><td>A maturity model for a secure-development programme</td><td>Version 2</td><td>CC BY-SA 4.0</td></tr>
+            <tr><td>Amass</td><td>Attack-surface mapping and asset discovery</td><td>Active flagship</td><td>Apache 2.0</td></tr>
+            <tr><td>Dependency-Check</td><td>Software composition analysis against NVD data</td><td>v13.0</td><td>Apache 2.0</td></tr>
+            <tr><td>Cheat Sheet Series</td><td>Concise implementation guidance</td><td>121 cheat sheets</td><td>CC BY-SA 4.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="k">Common mistake</span>
+        <p><b>ZAP is no longer an OWASP project.</b> The Zed Attack Proxy left OWASP in August 2023 and is now an independent project supported by Checkmarx; the project's own page states plainly that <a href="https://www.zaproxy.org/docs/nowaspzap/" rel="noopener">ZAP is not an OWASP project</a> and that the name "OWASP ZAP" is out of date.</p>
+      </div>
+
+      <h2 id="not">What OWASP is not</h2>
+      <p>It is not a certification body. The MASVS project says it directly: "OWASP, as a vendor-neutral not-for-profit organization, does not certify any vendors, verifiers or software", and any trust mark claiming OWASP or MASVS certification is not vetted or registered by OWASP. Anyone selling you an "OWASP certification" is selling you their own assessment with OWASP's name attached, which the <a href="https://mas.owasp.org/MASVS/04-Assessment_and_Certification/" rel="noopener">project's guidance</a> explicitly asks them not to do.</p>
+      <p>It is not a scanner. Nothing in the Top 10, the WSTG or ASVS runs against a target. Those documents describe risks, procedures and requirements; people and tools do the testing and produce the evidence. </p>
+      <p>It is not a compliance regime. OWASP runs no certification scheme, issues no certificates and has no legal authority. Regulators and procurement teams reference OWASP documents because they are free and widely understood, but that is the buyer's choice. "OWASP compliant" has no defined meaning; "verified against ASVS Level 2 by an assessor who recorded evidence" does.</p>
+      <p>And "we did the Top 10" is not an assessment. OWASP's own guidance is unusually blunt about this: the Top 10 is "primarily an awareness document", and using it as a coding or testing standard makes it "the bare minimum and just a starting point". It recommends ASVS for anything that must be verified, and discourages claims of full Top 10 coverage because tools cannot deliver it. A team that maps its findings to Top 10 categories has done classification, not testing.</p>
+
+      <h2 id="consume">How practitioners consume it</h2>
+      <p>The six modes map onto six questions. For awareness, the Top 10 answers "what kinds of risk should we be talking about?" For a test plan, the WSTG answers "which procedure applies to this asset, and what is its identifier?" For an assurance requirement, ASVS answers "what must be true, and at which level?" For education, Juice Shop answers "what does this look like when it is broken?" For tooling, Amass and Dependency-Check answer "what is exposed, and what is outdated?" For process, SAMM answers "where is our programme weak, and what should we fix next?"</p>
+      <p>A workable sequence: adopt ASVS Level 1 as the requirement baseline, choose WSTG tests for the assets in scope, use the Top 10 to explain priorities to people outside security, and use SAMM to plan the next two quarters. The Top 10 is the vocabulary; ASVS and the WSTG are the substance. This is also the composition used in our <a href="penetration-testing-methodologies.html">comparison of testing methodologies</a>, where the standards are stacked into a single engagement spine rather than treated as rival checklists.</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 330" role="img" aria-labelledby="fig2-title fig2-desc">
+          <title id="fig2-title">Choosing an OWASP project from the question you need answered</title>
+          <desc id="fig2-desc">One decision node on the left fans out to four answers: for awareness, the Top 10 and Cheat Sheets; for a test plan, the WSTG; for a verifiable requirement, ASVS or MASVS; for a programme, SAMM. A note at the bottom separates documents, which describe, from assessments, which measure.</desc>
+          <text class="sub" x="20" y="16">START FROM THE QUESTION, NOT THE BRAND</text>
+
+          <rect class="box box-accent" x="20" y="118" width="170" height="76" rx="8"/>
+          <text class="lbl" x="32" y="146">What do you need?</text>
+          <text class="sub" x="32" y="166">a document, or a</text>
+          <text class="sub" x="32" y="180">measurement?</text>
+
+          <rect class="box" x="300" y="16" width="300" height="56" rx="7"/>
+          <text class="lbl" x="312" y="38">Awareness</text>
+          <text class="sub" x="312" y="56">Top 10 + Cheat Sheets</text>
+
+          <rect class="box" x="300" y="86" width="300" height="56" rx="7"/>
+          <text class="lbl" x="312" y="108">A test plan</text>
+          <text class="sub" x="312" y="126">WSTG v4.2, per asset and technology</text>
+
+          <rect class="box" x="300" y="156" width="300" height="56" rx="7"/>
+          <text class="lbl" x="312" y="178">A verifiable requirement</text>
+          <text class="sub" x="312" y="196">ASVS 5.0.0 · MASVS for mobile</text>
+
+          <rect class="box" x="300" y="226" width="300" height="56" rx="7"/>
+          <text class="lbl" x="312" y="248">A programme roadmap</text>
+          <text class="sub" x="312" y="266">SAMM v2</text>
+
+          <line class="edge-accent" x1="190" y1="144" x2="296" y2="44"/>
+          <line class="edge-accent" x1="190" y1="152" x2="296" y2="114"/>
+          <line class="edge-accent" x1="190" y1="160" x2="296" y2="184"/>
+          <line class="edge-accent" x1="190" y1="168" x2="296" y2="254"/>
+
+          <text class="sub" x="20" y="308">Documents describe; assessments measure. Pick the document first.</text>
+        </svg>
+        <figcaption><b>Figure 2.</b> Four different questions, four different projects. Most "OWASP strategy" failures are one of these answers being used for another question.</figcaption>
+      </figure>
+
+      <h2 id="cargo">Using it without cargo-culting</h2>
+      <p>The first discipline is version pinning. "The OWASP Top 10" is not a stable object: the web list changed in 2021 and again in 2025, and the categories were renamed in both editions. Cite the edition and the date. The same applies to the WSTG: stable v4.2 is a different document from the v5.0 branch. A report that cites "ASVS" without a version cannot be retested.</p>
+      <div class="callout">
+        <span class="k">Licences</span>
+        <p>OWASP documents are not all under one licence. The Top 10 site carries CC BY 3.0; the WSTG, ASVS, SAMM and Cheat Sheet Series use CC BY-SA 4.0; MASVS and MASTG use CC BY 4.0, with attribution but no share-alike; Juice Shop is MIT; Amass and Dependency-Check are Apache 2.0. CC BY-SA means attribution <em>and</em> share-alike: if you republish an adapted table in a client deliverable, keep the notice and license the adaptation the same way. Quoting a category name with attribution is fine; pasting a whole document into a commercial template is not.</p>
+      </div>
+      <p>The second discipline is reading the project's own caveats. The Top 10 tells you it is an awareness document and that its ordering is data-informed, not a severity scale. The WSTG tells you its tests have objectives, not pass criteria. ASVS tells you which level a control belongs to. SAMM tells you it is a model, not a certification. </p>
+      <p>The third is accepting that volunteer projects vary. Flagship status is a signal of strategic value, not a service-level agreement. Some projects are revised every year; others have a stable text that has not moved in a decade. Check the last release date before building an argument on a document.</p>
+      <p>None of this diminishes OWASP. A foundation that publishes free, vendor-neutral requirements, tests and awareness material, and lets anyone check the work, does something no vendor can. Use it as a library of specific artefacts, each with a version and a purpose, not as a badge. The <a href="owasp-top-10-history.html">history of the Top 10</a> shows what happens when a list is treated as a standard: it starts to be quoted for things it never claimed.</p>
+
+      <div class="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>OWASP is a volunteer, vendor-neutral 501(c)(3) foundation, launched in December 2001 and incorporated in April 2004; projects are artefacts, chapters are local groups.</li>
+          <li>The Top 10 is awareness, the WSTG is a test catalogue, ASVS is a requirement set, SAMM is a process model — using one for another's job is the common failure.</li>
+          <li>OWASP certifies nothing and scans nothing; "OWASP compliant" is not a defined claim, and ZAP has not been an OWASP project since August 2023.</li>
+          <li>Version-pin every citation: web Top 10 2025, WSTG v4.2, ASVS 5.0.0, SAMM v2.</li>
+          <li>Licences differ: CC BY 3.0 (Top 10 site), CC BY-SA 4.0 (WSTG, ASVS, SAMM, Cheat Sheets), CC BY 4.0 (MASVS/MASTG), MIT or Apache 2.0 (code).</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2 id="sources">Sources</h2>
+        <ol>
+          <li><a href="https://owasp.org/about/" rel="noopener">About OWASP — launch and incorporation</a></li>
+          <li><a href="https://owasp.org/www-policy/operational/projects" rel="noopener">OWASP Project Policy (adopted 28 September 2021)</a></li>
+          <li><a href="https://owasp.org/blog/2022/10/03/project-maturity-levels" rel="noopener">Introducing the Production maturity level — OWASP, 3 October 2022</a></li>
+          <li><a href="https://owasp.org/www-project-top-ten/" rel="noopener">OWASP Top 10 — project page</a></li>
+          <li><a href="https://top10.owasp.org/2025/" rel="noopener">OWASP Top 10:2025 — the current web edition</a></li>
+          <li><a href="https://owasp.org/API-Security/" rel="noopener">OWASP API Security Top 10 — 2023</a></li>
+          <li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" rel="noopener">OWASP Top 10 for LLM Applications 2026</a></li>
+          <li><a href="https://owasp.org/www-project-mobile-top-10/" rel="noopener">OWASP Mobile Top 10 — 2024 release</a></li>
+          <li><a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">OWASP Web Security Testing Guide — project page and v4.2 release</a></li>
+          <li><a href="https://owasp.org/www-project-application-security-verification-standard/" rel="noopener">OWASP ASVS 5.0.0</a></li>
+          <li><a href="https://owasp.org/www-project-samm/" rel="noopener">OWASP SAMM v2</a></li>
+          <li><a href="https://owasp.org/www-project-juice-shop/" rel="noopener">OWASP Juice Shop — v20.2.0, MIT</a></li>
+          <li><a href="https://owasp.org/www-project-amass/" rel="noopener">OWASP Amass — Apache 2.0</a></li>
+          <li><a href="https://owasp.org/www-project-dependency-check/" rel="noopener">OWASP Dependency-Check — v13.0</a></li>
+          <li><a href="https://owasp.org/www-project-cheat-sheets/" rel="noopener">OWASP Cheat Sheet Series — 121 cheat sheets</a></li>
+          <li><a href="https://www.zaproxy.org/docs/nowaspzap/" rel="noopener">ZAP is no longer an OWASP project — ZAP project</a></li>
+          <li><a href="https://mas.owasp.org/MASVS/04-Assessment_and_Certification/" rel="noopener">OWASP's stance on MASVS certifications and trust marks</a></li>
+          <li><a href="https://top10.owasp.org/2021/A00_2021_How_to_use_the_OWASP_Top_10_as_a_standard/" rel="noopener">How to use the OWASP Top 10 — OWASP</a></li>
+        </ol>
+      </div>
+
+      <div class="article-footer">
+        <div class="article-author">
+          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka">
+          <div class="who">
+            <b>Uladzislau Murashka</b>
+            <span>Offensive security · AI &amp; automation engineering · <a href="https://www.sm0k3.net" rel="noopener">sm0k3.net</a></span>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.0.0</a>
+          <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="More articles">
+        <a class="prev" href="penetration-testing-methodologies.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">Penetration testing methodologies, compared</span>
+        </a>
+        <a class="next" href="owasp-top-10-history.html">
+          <span class="dir">Next</span>
+          <span class="ttl">The OWASP Top 10: a history of the list</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" style="font-size:15px">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resources.html">Resources</a>
+        <a href="index.html">Articles</a>
+        <a href="../docs.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  /* article-only behaviour: reading progress + TOC highlighting */
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+</body>
+</html>

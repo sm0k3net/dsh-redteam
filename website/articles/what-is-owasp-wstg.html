@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is the OWASP Web Security Testing Guide? — dsh-redteam</title>
+<meta name="description" content="The WSTG is a test catalogue, not a checklist to tick blindly. How its 90-plus tests are structured, versioned and mapped onto a real engagement.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp-wstg.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is the OWASP Web Security Testing Guide?">
+<meta property="og:description" content="The WSTG is a test catalogue, not a checklist to tick blindly. How its 90-plus tests are structured, versioned and mapped onto a real engagement.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp-wstg.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What is the OWASP Web Security Testing Guide?",
+  "description": "The WSTG is a test catalogue, not a checklist to tick blindly. How its 90-plus tests are structured, versioned and mapped onto a real engagement.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Person", "name": "Uladzislau Murashka", "url": "https://www.sm0k3.net",
+              "sameAs": ["https://www.linkedin.com/in/sm0k3/", "https://github.com/sm0k3net"] },
+  "publisher": { "@type": "Organization", "name": "dsh-redteam", "url": "https://sm0k3net.github.io/dsh-redteam/" },
+  "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp-wstg.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="index.html" aria-current="page">Articles</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">OWASP</a></p>
+      <h1>What is the OWASP Web Security Testing Guide?</h1>
+      <p class="article-deck">The WSTG is a test catalogue, not a checklist to tick blindly. How its 90-plus tests are structured, versioned and mapped onto a real engagement.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>8 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#catalogue">A catalogue, not a scanner</a></li>
+        <li><a href="#categories">The twelve categories</a></li>
+        <li><a href="#worked-example">From test ID to finding</a></li>
+        <li><a href="#failure-modes">How teams use it badly</a></li>
+        <li><a href="#dsh-redteam">Inside dsh-redteam</a></li>
+        <li><a href="#takeaways">Key takeaways</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p>Most testers meet the WSTG the same way: a colleague sends a spreadsheet with four hundred rows, half the cells say <em>N/A</em>, and the client asks why the report is late. That is not what the guide is for. Used properly, it is a reference you consult before you touch the target, and a vocabulary you borrow so that a reader can trace a finding back to a test other people can repeat.</p>
+
+      <h2 id="catalogue">A catalogue, not a scanner</h2>
+      <p>The OWASP Web Security Testing Guide is a flagship OWASP documentation project: a catalogue of tests for web applications and web services. The current stable release is <strong>v4.2</strong>, published on 3 December 2020, and it contains <strong>97 test cases across 12 categories</strong> under the CC-BY-SA-4.0 licence. Those numbers are what a report has to pin itself to.</p>
+      <p>Each test case is a short, self-contained chapter with the same spine: a <em>Summary</em>, <em>Test Objectives</em>, a <em>How to Test</em> section with real requests, a <em>Tools</em> list, and <em>References</em>. The objectives are written as things a human should establish — "determine whether the application enforces a unique identity", not "run scanner X". That is the whole design: the guide describes intent and procedure, and leaves execution, judgement and severity to you.</p>
+      <p>The guide also carries the parts people forget to read: an introduction and testing framework chapter, a reporting chapter, and an appendix of fuzz vectors and encoded-injection examples. The reporting chapter is worth an hour before your first engagement, because it describes the evidence a reader should be able to check — screenshots, request and response pairs, and the exact preconditions — rather than the severity labels people argue about.</p>
+
+      <p>So what is it not? It is not an automated scanner; nothing in the WSTG runs against a target. It is not a compliance checklist: it defines no pass criteria, no severity scale and no evidence format. The shipped checklist has a Status column you can fill with Pass, Fail or N/A, but the guide never tells you what counts as a pass. And it is not a complete methodology: infrastructure, Active Directory and social engineering sit outside it. If your engagement needs those, the WSTG is one input, not the spine. Our <a href="penetration-testing-methodologies.html">comparison of testing methodologies</a> covers how it fits with PTES and NIST SP 800-115.</p>
+      <p>On the development branch, v5.0 is still in progress: chapter 4 is being flattened into top-level chapters, API testing grows from a single GraphQL test to ten tests, and a new WebAssembly chapter with four tests appears. Test identifiers survive the reorganisation, which is exactly why the project asks authors to cite them with a version prefix — <code>WSTG-v42-ATHN-02</code> — rather than assuming "latest" will mean the same thing in three years.</p>
+
+      <h2 id="categories">The twelve categories</h2>
+      <p>The identifier format is <code>WSTG-&lt;category&gt;-&lt;number&gt;</code>, where the number is zero-padded from 01 to 99. The categories are not equal in size, and the imbalance is informative: input validation carries 19 tests because injection and encoding problems still account for a large share of real findings, while the API chapter has exactly one test in v4.2. A guide is a snapshot of what its contributors knew how to test, not an even grid.</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 660 360" role="img" aria-labelledby="wstg-map-title wstg-map-desc">
+          <title id="wstg-map-title">The twelve WSTG v4.2 categories grouped by the question they answer</title>
+          <desc id="wstg-map-desc">Four columns group the categories: surface mapping (INFO, CONF), identity and access (IDNT, ATHN, ATHZ, SESS), input and logic (INPV, ERRH, CRYP, BUSL) and client and API (CLNT, APIT). Each box shows the test count for that category, totalling 97 tests.</desc>
+          <text class="sub" x="8" y="14">SURFACE</text>
+          <text class="sub" x="170" y="14">IDENTITY &amp; ACCESS</text>
+          <text class="sub" x="332" y="14">INPUT &amp; LOGIC</text>
+          <text class="sub" x="494" y="14">CLIENT &amp; API</text>
+
+          <rect class="box" x="8" y="26" width="150" height="58" rx="8"/>
+          <text class="lbl" x="18" y="48">WSTG-INFO</text>
+          <text class="sub" x="18" y="66">Information gathering</text>
+          <text class="num" x="148" y="48" text-anchor="end">10</text>
+
+          <rect class="box" x="8" y="94" width="150" height="58" rx="8"/>
+          <text class="lbl" x="18" y="116">WSTG-CONF</text>
+          <text class="sub" x="18" y="134">Config &amp; deployment</text>
+          <text class="num" x="148" y="116" text-anchor="end">11</text>
+
+          <rect class="box" x="170" y="26" width="150" height="58" rx="8"/>
+          <text class="lbl" x="180" y="48">WSTG-IDNT</text>
+          <text class="sub" x="180" y="66">Identity management</text>
+          <text class="num" x="310" y="48" text-anchor="end">5</text>
+
+          <rect class="box" x="170" y="94" width="150" height="58" rx="8"/>
+          <text class="lbl" x="180" y="116">WSTG-ATHN</text>
+          <text class="sub" x="180" y="134">Authentication</text>
+          <text class="num" x="310" y="116" text-anchor="end">10</text>
+
+          <rect class="box" x="170" y="162" width="150" height="58" rx="8"/>
+          <text class="lbl" x="180" y="184">WSTG-ATHZ</text>
+          <text class="sub" x="180" y="202">Authorization</text>
+          <text class="num" x="310" y="184" text-anchor="end">4</text>
+
+          <rect class="box" x="170" y="230" width="150" height="58" rx="8"/>
+          <text class="lbl" x="180" y="252">WSTG-SESS</text>
+          <text class="sub" x="180" y="270">Session management</text>
+          <text class="num" x="310" y="252" text-anchor="end">9</text>
+
+          <rect class="box box-accent" x="332" y="26" width="150" height="58" rx="8"/>
+          <text class="lbl" x="342" y="48">WSTG-INPV</text>
+          <text class="sub" x="342" y="66">Input validation</text>
+          <text class="num" x="472" y="48" text-anchor="end">19</text>
+
+          <rect class="box" x="332" y="94" width="150" height="58" rx="8"/>
+          <text class="lbl" x="342" y="116">WSTG-ERRH</text>
+          <text class="sub" x="342" y="134">Error handling</text>
+          <text class="num" x="472" y="116" text-anchor="end">2</text>
+
+          <rect class="box" x="332" y="162" width="150" height="58" rx="8"/>
+          <text class="lbl" x="342" y="184">WSTG-CRYP</text>
+          <text class="sub" x="342" y="202">Weak cryptography</text>
+          <text class="num" x="472" y="184" text-anchor="end">4</text>
+
+          <rect class="box" x="332" y="230" width="150" height="58" rx="8"/>
+          <text class="lbl" x="342" y="252">WSTG-BUSL</text>
+          <text class="sub" x="342" y="270">Business logic</text>
+          <text class="num" x="472" y="252" text-anchor="end">9</text>
+
+          <rect class="box" x="494" y="26" width="150" height="58" rx="8"/>
+          <text class="lbl" x="504" y="48">WSTG-CLNT</text>
+          <text class="sub" x="504" y="66">Client-side</text>
+          <text class="num" x="634" y="48" text-anchor="end">13</text>
+
+          <rect class="box" x="494" y="94" width="150" height="58" rx="8"/>
+          <text class="lbl" x="504" y="116">WSTG-APIT</text>
+          <text class="sub" x="504" y="134">API testing</text>
+          <text class="num" x="634" y="116" text-anchor="end">1</text>
+
+          <text class="sub" x="8" y="336">97 test cases · WSTG v4.2 (December 2020) · CC-BY-SA-4.0</text>
+        </svg>
+        <figcaption><b>Figure 1.</b> The v4.2 taxonomy. Counts are test cases per category in the official checklist, not the number of pages you are expected to execute on every job.</figcaption>
+      </figure>
+
+      <p>Two naming details matter before you copy an identifier. The official checklist labels the business-logic and client-side section headers <code style="white-space:nowrap">WSTG-BUSLOGIC</code> and <code style="white-space:nowrap">WSTG-CLIENT</code>, while the individual test IDs use <code style="white-space:nowrap">WSTG-BUSL-nn</code> and <code style="white-space:nowrap">WSTG-CLNT-nn</code>. And the category names in the guide are processes ("Testing for Weak Cryptography"), not weakness names — do not expect them to line up one-to-one with the OWASP Top 10.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Category</th><th>Tests</th><th>The question it answers</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="white-space:nowrap"><code>WSTG-INFO</code></td><td>10</td><td>What is exposed before authentication — infrastructure, metadata, entry points, architecture?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-CONF</code></td><td>11</td><td>Is the deployment configured defensibly — headers, methods, backups, admin interfaces, cloud storage?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-IDNT</code></td><td>5</td><td>Are roles and registration defined tightly enough to test against?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-ATHN</code></td><td>10</td><td>Can authentication be bypassed, guessed, reset or downgraded?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-ATHZ</code></td><td>4</td><td>Can one identity reach another identity's objects or functions?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-SESS</code></td><td>9</td><td>Do cookies, tokens and logout behaviour survive scrutiny?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-INPV</code></td><td>19</td><td>Does untrusted input reach an interpreter, template, file system or outbound request?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-ERRH</code></td><td>2</td><td>Do error paths leak stack traces, versions or internal identifiers?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-CRYP</code></td><td>4</td><td>Are transport, storage and randomness using algorithms that still count?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-BUSL</code></td><td>9</td><td>Can a workflow, limit or integrity check be abused without breaking a parser?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-CLNT</code></td><td>13</td><td>What executes in the browser — DOM sinks, postMessage, WebSockets, storage, CORS?</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-APIT</code></td><td>1</td><td>Does GraphQL introspection, authorization or injection give more than intended?</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="worked-example">From test ID to finding</h2>
+      <p>Take a concrete job: an authenticated SaaS application at <code>app.example.com</code>, two test accounts supplied by the client, scope limited to that host, and rules of engagement that permit authenticated testing during a four-hour window. A defensible selection is three tests, not ninety-seven.</p>
+      <p>Start from the asset type and technology, not from the table of contents. An authenticated web application with a JSON API and JWT sessions points at the identity, authorization and session chapters. Three tests earn their place immediately: <code>WSTG-ATHN-02</code> (default credentials on the login and admin surfaces), <code>WSTG-ATHZ-04</code> (insecure direct object references between the two accounts), and <code>WSTG-SESS-02</code> (cookie attributes on the session and refresh tokens). Each has a narrow objective and produces an artefact you can hand over.</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 660 262" role="img" aria-labelledby="wstg-flow-title wstg-flow-desc">
+          <title id="wstg-flow-title">From a WSTG test identifier to a reported finding and coverage figure</title>
+          <desc id="wstg-flow-desc">Five stages: choose tests from the asset type and technology, select a handful, run the procedure, capture request and response evidence with a hash, record a finding that cites the WSTG identifier, then derive coverage as tested applicable tests divided by applicable tests.</desc>
+          <rect class="box" x="10" y="40" width="110" height="82" rx="8"/>
+          <text class="lbl" x="20" y="62">Asset type</text>
+          <text class="sub" x="20" y="80">web · api · spa</text>
+          <text class="sub" x="20" y="96">+ technology</text>
+
+          <rect class="box" x="142" y="40" width="110" height="82" rx="8"/>
+          <text class="lbl" x="152" y="62">Select</text>
+          <text class="sub" x="152" y="80">3 tests, not</text>
+          <text class="sub" x="152" y="96">97</text>
+
+          <rect class="box" x="274" y="40" width="110" height="82" rx="8"/>
+          <text class="lbl" x="284" y="62">Execute</text>
+          <text class="sub" x="284" y="80">manual probe</text>
+          <text class="sub" x="284" y="96">inside scope</text>
+
+          <rect class="box" x="406" y="40" width="110" height="82" rx="8"/>
+          <text class="lbl" x="416" y="62">Evidence</text>
+          <text class="sub" x="416" y="80">request +</text>
+          <text class="sub" x="416" y="96">response, hash</text>
+
+          <rect class="box box-accent" x="538" y="40" width="110" height="82" rx="8"/>
+          <text class="lbl" x="548" y="62">Finding</text>
+          <text class="sub" x="548" y="80">WSTG-ATHZ-04</text>
+          <text class="sub" x="548" y="96">+ CWE, CVSS</text>
+
+          <line class="edge" x1="120" y1="81" x2="136" y2="81"/>
+          <path class="glyph" d="M136 77 L142 81 L136 85 Z"/>
+          <line class="edge" x1="252" y1="81" x2="268" y2="81"/>
+          <path class="glyph" d="M268 77 L274 81 L268 85 Z"/>
+          <line class="edge" x1="384" y1="81" x2="400" y2="81"/>
+          <path class="glyph" d="M400 77 L406 81 L400 85 Z"/>
+          <line class="edge" x1="516" y1="81" x2="532" y2="81"/>
+          <path class="glyph" d="M532 77 L538 81 L532 85 Z"/>
+
+          <rect class="box" x="10" y="160" width="638" height="56" rx="8"/>
+          <text class="lbl" x="22" y="182">Coverage</text>
+          <text class="sub" x="22" y="201">tested applicable ÷ applicable, with the tested list printed in the report</text>
+          <line class="edge-accent" x1="593" y1="122" x2="593" y2="154"/>
+          <path class="glyph" d="M589 148 L593 154 L597 148 Z"/>
+        </svg>
+        <figcaption><b>Figure 2.</b> The chain a WSTG identifier has to survive: selection, execution, evidence, finding, coverage. Break it anywhere and the identifier becomes decoration.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Test</th><th>What you actually do</th><th>Evidence it produces</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="white-space:nowrap"><code>WSTG-ATHN-02</code></td><td>Try vendor defaults on the login form and the admin console, rate-limited and within the agreed window.</td><td>Full request/response pair, screenshot of the authenticated session, timestamp and source IP.</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-ATHZ-04</code></td><td>With account A, replay account B's object identifiers and compare status, body shape and record count.</td><td>Two paired requests with both session cookies redacted, plus the diff that proves the object was returned.</td></tr>
+            <tr><td style="white-space:nowrap"><code>WSTG-SESS-02</code></td><td>Read <code>Set-Cookie</code> on login and refresh; check <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code> and path scope.</td><td>Raw response headers, and a note on which cookie is reachable from JavaScript.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The finding is then a sentence with identifiers attached: a CVSS v3.1 vector, a CWE weakness, an OWASP Top 10 family and the WSTG test that produced it. Severity belongs to your judgement, not to the guide — <code>WSTG-ATHZ-04</code> does not come with a score, and an IDOR that exposes one draft document is a different finding from one that exposes every tenant's billing history.</p>
+
+      <h2 id="failure-modes">How teams use it badly</h2>
+      <ul>
+        <li><strong>Breadth without depth.</strong> Running all 97 tests to "cover the guide" produces 97 shallow observations and no proof. Three tests with evidence beat ninety-seven with a tick.</li>
+        <li><strong>Business logic as <em>N/A</em>.</strong> The nine <code>WSTG-BUSL</code> tests need domain knowledge — refund limits, approval chains, multi-step checkout — so they are the first to be dropped. They are also where the expensive findings live.</li>
+        <li><strong>Pass/fail thinking.</strong> The WSTG has no verdict, no severity and no evidence format. A row that says "PASS" tells a reader nothing about what was tested or how.</li>
+        <li><strong>Client-side and API skipped.</strong> A single-page app moves its logic into the browser and its data into JSON endpoints; 13 client-side tests and one API test are exactly the chapters that apply, and exactly the ones testers skip because they need a proxy and a browser, not a scanner.</li>
+      </ul>
+
+      <h2 id="dsh-redteam">Inside dsh-redteam</h2>
+      <p>The plugin ships the v4.2 dataset as structured knowledge: 97 tests and 12 categories, each test carrying its objective, suggested tools, asset types, technology tags and OWASP mapping, retrieved on 26 November 2026. <code>pentest_methodology</code> exposes it with <code>kind: "recommend"</code>: technology matches come first, asset-type matches next, and the result is capped at 20 tests — a selection, not a dump.</p>
+      <p>Every intent can carry <code>wstgIds</code>, and every finding records the identifiers it proves. The report then computes coverage as tested applicable tests divided by applicable tests, and prints the tested list with it. The dataset is CC-BY-SA-4.0, so attribution and share-alike apply to anything derived from it. The full inventory is on the <a href="../resources.html#methodology">resources page</a>; the tool contract is in the repository's <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_methodology" rel="noopener">TOOLS.md</a>.</p>
+
+      <div class="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>The WSTG is a catalogue of test procedures, not a scanner and not a compliance standard. Pin the version: v4.2 is the stable release, with 97 tests in 12 categories.</li>
+          <li>Select by asset type and technology, then execute a handful of tests properly with request-level evidence.</li>
+          <li>Cite identifiers with their version prefix, and attach CWE and OWASP mappings yourself — the guide supplies none.</li>
+          <li>Business logic, client-side and API chapters are where coverage quietly disappears; budget for them explicitly.</li>
+          <li>Coverage is only meaningful as tested applicable tests over applicable tests, with the list shown.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2 id="sources">Sources</h2>
+        <ol>
+          <li><a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">OWASP Web Security Testing Guide — project page (latest version 4.2; v5.0 in development)</a></li>
+          <li><a href="https://github.com/OWASP/wstg" rel="noopener">OWASP/wstg — repository, README and versioning guidance</a></li>
+          <li><a href="https://github.com/OWASP/wstg/blob/v4.2/checklist/Testing_Checklist.md" rel="noopener">WSTG v4.2 testing checklist — 97 test IDs and category counts</a></li>
+          <li><a href="https://github.com/OWASP/wstg/blob/v4.2/document/4-Web_Application_Security_Testing/12-API_Testing/01-Testing_GraphQL.md" rel="noopener">WSTG-APIT-01 Testing GraphQL — the only API test in v4.2</a></li>
+          <li><a href="https://github.com/OWASP/wstg/releases/tag/v4.2" rel="noopener">WSTG v4.2 release — 3 December 2020</a></li>
+          <li><a href="https://owasp.org/www-project-application-security-verification-standard/" rel="noopener">OWASP ASVS — requirements, the complement to testing procedures</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_methodology" rel="noopener">dsh-redteam — pentest_methodology tool reference</a></li>
+        </ol>
+      </div>
+
+      <div class="article-footer">
+        <div class="article-author">
+          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka">
+          <div class="who">
+            <b>Uladzislau Murashka</b>
+            <span>Offensive security · AI &amp; automation engineering · <a href="https://www.sm0k3.net" rel="noopener">sm0k3.net</a></span>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.0.0</a>
+          <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="More articles">
+        <a class="prev" href="top-open-source-pentest-tools.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">Ten open-source pentest tools worth mastering</span>
+        </a>
+        <a class="next" href="nmap-scanning-guide.html">
+          <span class="dir">Next</span>
+          <span class="ttl">How to scan with Nmap, without breaking things</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" style="font-size:15px">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resources.html">Resources</a>
+        <a href="index.html">Articles</a>
+        <a href="../docs.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  /* article-only behaviour: reading progress + TOC highlighting */
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+</body>
+</html>

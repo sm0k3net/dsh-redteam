@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is DeepSeek Harness? — dsh-redteam</title>
+<meta name="description" content="A language model on its own has no tools, no permissions, no session state and no interface. DeepSeek Harness is the runtime that supplies them — and the plugin system that lets a domain workflow become a first-class surface.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/what-is-deepseek-harness.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is DeepSeek Harness?">
+<meta property="og:description" content="A language model on its own has no tools, no permissions, no session state and no interface. DeepSeek Harness is the runtime that supplies them — and the plugin system that lets a domain workflow become a first-class surface.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/what-is-deepseek-harness.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What is DeepSeek Harness?",
+  "description": "A language model on its own has no tools, no permissions, no session state and no interface. DeepSeek Harness is the runtime that supplies them — and the plugin system that lets a domain workflow become a first-class surface.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Person", "name": "Uladzislau Murashka", "url": "https://www.sm0k3.net",
+              "sameAs": ["https://www.linkedin.com/in/sm0k3/", "https://github.com/sm0k3net"] },
+  "publisher": { "@type": "Organization", "name": "dsh-redteam", "url": "https://sm0k3net.github.io/dsh-redteam/" },
+  "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/what-is-deepseek-harness.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="index.html" aria-current="page">Articles</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">DeepSeek Harness</a></p>
+      <h1>What is DeepSeek Harness?</h1>
+      <p class="article-deck">A language model on its own has no tools, no permissions, no session state and no interface. DeepSeek Harness is the runtime that supplies them — and the plugin system that lets a domain workflow become a first-class surface.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>9 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#the-missing-runtime">A model is not an agent</a></li>
+        <li><a href="#what-dsh-is">What DeepSeek Harness is</a></li>
+        <li><a href="#how-plugins-fit">How a plugin becomes part of the harness</a></li>
+        <li><a href="#client-surfaces">Why the client side matters</a></li>
+        <li><a href="#limits">What the harness is not</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <h2 id="the-missing-runtime">A model is not an agent</h2>
+      <p>An API call to a language model is a text transformation: messages in, tokens out. That is a useful primitive, but it is not an agent. An agent is a loop that decides to act, acts through tools, observes the result and continues — and every one of those verbs implies machinery the model does not have.</p>
+      <p>Consider what has to exist before a model can do a day of work on a codebase or a target list:</p>
+      <ul>
+        <li><strong>Tool definitions and execution.</strong> The model must be told which capabilities exist, in a schema it can call reliably, and something must translate a call into a real process, API request or file write.</li>
+        <li><strong>Permissions.</strong> A tool call is an action taken with your account's authority. Someone, or something, has to decide whether this particular action may run, ask a human when the answer is not obvious, and refuse when nobody answers.</li>
+        <li><strong>State.</strong> A conversation window is not a record. The runtime needs a durable log of what was said and done, so a session can be resumed, audited, compacted or replayed.</li>
+        <li><strong>An interface.</strong> Someone has to stream the work, show pending approvals, display artifacts and let a human intervene without editing JSON.</li>
+        <li><strong>An extension path that is not a fork.</strong> Every domain — security testing, data analysis, support — needs its own tools and its own panel. If adding them means patching the core, the runtime is already dead.</li>
+      </ul>
+      <p>That list is the job of an <em>agent harness</em>. DeepSeek Harness, abbreviated <code>dsh</code>, is DeepSeek AI's open-source implementation of one. Its own documentation describes the design in one line: everything is a plugin.</p>
+
+      <h2 id="what-dsh-is">What DeepSeek Harness is</h2>
+      <p>DeepSeek Harness is an agent runtime written in TypeScript/Node and published under the MIT licence at <a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener">deepseek-ai/deepseek-harness</a>. It ships as the npm package <a href="https://www.npmjs.com/package/@deepseek-ai/dsh" rel="noopener"><code>@deepseek-ai/dsh</code></a> and as a signed desktop application. At the time of writing, the registry's latest release is <strong>0.2.2-rc.5</strong> (18 November 2026); the source checks behind this article were made against the installed <strong>0.2.2-rc.3</strong> (13 November 2026), the release this site's plugin verifies against. The package declares <strong>Node.js &gt;= 24.9.0</strong> and is explicitly a <em>developer preview</em>: the repository warns that compatibility-breaking changes will happen.</p>
+      <p>The architecture is unusual in one respect that matters more than any feature list. dsh is built on <a href="https://github.com/cordiverse/cordis" rel="noopener">Cordis</a>, a plugin framework where plugins contribute services, typed events and reversible effects to a shared context. There is no privileged core to patch: the model adapter, the tool registry, the session log and the agent loop are themselves plugins. A running <code>dsh</code> is therefore composed as a plugin tree at boot rather than an application with a fixed extension API, and every part of it can be replaced from configuration.</p>
+      <p>That tree is assembled in layers. A <strong>profile</strong> — <code>web</code>, <code>headless</code>, <code>sdk</code>, <code>sdk-minimal</code> or <code>acp</code> — names an ordered set of <strong>bundles</strong>; the profile's own <code>cordis.patch.yml</code>, the user's home patch and any <code>--patch</code> overlay are applied on top. A patch inserts rows or replaces one row's whole configuration, which is why a third-party plugin can add a tool without forking the bundle beneath it.</p>
+
+      <figure style="overflow-x:auto">
+        <svg class="dgm" style="min-width:700px" viewBox="0 0 760 440" role="img" aria-label="Diagram of a running DeepSeek Harness: a browser client above a Node host process containing the agent loop, model adapter, tool registry, execution layer, session store, web server and plugin manager, above the operating system.">
+          <title>Anatomy of a running DeepSeek Harness</title>
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10 Z" style="fill:var(--line-strong)"/>
+            </marker>
+          </defs>
+
+          <rect class="box" x="20" y="20" width="720" height="70" rx="10"/>
+          <text class="lbl" x="38" y="47">Web client — browser</text>
+          <text class="sub" x="38" y="68">Cordis client plugins · slots · right-sidebar tabs · theme tokens</text>
+
+          <rect class="box-accent" x="20" y="110" width="720" height="220" rx="10"/>
+          <text class="lbl" x="38" y="134">dsh host process (Node)</text>
+
+          <rect class="box" x="40" y="150" width="150" height="56" rx="8"/>
+          <text class="lbl" x="54" y="174">Agent loop</text>
+          <text class="sub" x="54" y="192">turn → step</text>
+
+          <rect class="box" x="206" y="150" width="160" height="56" rx="8"/>
+          <text class="lbl" x="220" y="174">Tool registry</text>
+          <text class="sub" x="220" y="192">ctx.tools · schemas</text>
+
+          <rect class="box" x="382" y="150" width="150" height="56" rx="8"/>
+          <text class="lbl" x="396" y="174">Execution</text>
+          <text class="sub" x="396" y="192">approval · sandbox</text>
+
+          <rect class="box" x="548" y="150" width="172" height="56" rx="8"/>
+          <text class="lbl" x="562" y="174">Web server</text>
+          <text class="sub" x="562" y="192">HTTP + SSE · plugin routes</text>
+
+          <rect class="box" x="40" y="232" width="150" height="58" rx="8"/>
+          <text class="lbl" x="54" y="256">Model adapter</text>
+          <text class="sub" x="54" y="274">ctx.llm</text>
+
+          <rect class="box" x="206" y="232" width="200" height="58" rx="8"/>
+          <text class="lbl" x="220" y="256">Session store</text>
+          <text class="sub" x="220" y="274">append-only events · JSONL</text>
+
+          <rect class="box" x="420" y="232" width="140" height="58" rx="8"/>
+          <text class="lbl" x="434" y="256">Plugin manager</text>
+          <text class="sub" x="434" y="274">bundles · profiles</text>
+
+          <text class="sub" x="40" y="316">state under $DSH_HOME · one plugin tree per profile</text>
+
+          <line class="edge" x1="190" y1="178" x2="204" y2="178" marker-end="url(#a1)"/>
+          <line class="edge" x1="366" y1="178" x2="380" y2="178" marker-end="url(#a1)"/>
+          <line class="edge" x1="115" y1="232" x2="115" y2="208" marker-end="url(#a1)"/>
+          <line class="edge" x1="600" y1="232" x2="600" y2="208" marker-end="url(#a1)"/>
+          <line class="edge" x1="634" y1="90" x2="634" y2="148" marker-end="url(#a1)"/>
+          <text class="sub" x="644" y="122">HTTP + SSE</text>
+          <line class="edge" x1="260" y1="232" x2="180" y2="208" stroke-dasharray="3 3" marker-end="url(#a1)"/>
+          <line class="edge" x1="457" y1="206" x2="457" y2="358" marker-end="url(#a1)"/>
+          <text class="sub" x="466" y="350">argv · filesystem · network</text>
+
+          <rect class="box" x="20" y="360" width="720" height="56" rx="10"/>
+          <text class="lbl" x="38" y="386">Your account, the OS and the network</text>
+          <text class="sub" x="38" y="406">the real boundary: user permissions, containers and network policy</text>
+        </svg>
+        <figcaption><b>The two halves of a running harness.</b> The Node host owns the loop, the tools, the policy decisions and the state; the browser is a client assembled from the same plugin graph. Only the host touches the filesystem and the network.</figcaption>
+      </figure>
+
+      <p>A session is the unit of work, and the session log is the source of truth. dsh records durable <code>SessionEvent</code>s — turns, steps, messages, tool calls, tool results — in an append-only log and derives what the model sees from it. The documentation states the invariant bluntly: <em>model-visible means logged</em>. Every request must be reconstructable from the log, which is what makes resume, forking, transcripts and audit possible without a second, drifting record.</p>
+      <p>Work proceeds in a loop of turns and steps. A step is one model request plus the tools it calls; the request passes through prompt assembly and a tool pipeline that applies hooks, permission checks and sandbox policy before a tool body runs. The approval seam answers exactly one question — may this specific action proceed — with a closed set of outcomes. Only <code>allowed-once</code> opens the gate; a missing answerer, a rejection or a cancellation fails closed. The sandbox seam separately bounds file effects with three modes: <code>read-only</code>, <code>workspace-write</code> and <code>danger-full-access</code>. Note what that vocabulary covers: filesystem effects, not network reach or process visibility.</p>
+      <p>Around the loop sit the capabilities most users meet first. <strong>Skills</strong> are optional instruction packs — discovered from providers, loaded on demand by the model through a <code>skill</code> tool — that teach procedure without consuming context until needed. <strong>Agent presets</strong> are YAML-declared compositions that give one session a different capability set from another. And <strong>storage</strong> is a seam with JSON and SQLite backends for everything that is not a session event, rooted by default under <code>$DSH_HOME</code> or <code>~/.dsh</code>.</p>
+
+      <h2 id="how-plugins-fit">How a plugin becomes part of the harness</h2>
+      <p>Installable extensions in dsh are <strong>bundles</strong>. A bundle is an ordinary package that declares a patch file in its manifest:</p>
+      <pre><code>{
+  "name": "dsh-redteam",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-slots", "@deepseek-ai/dsh-client-ui-sidebar-right"]
+    }
+  }
+}</code></pre>
+      <p>The patch is a loader document, not code. It inserts rows into the composed tree, and each row names a module and carries that plugin's configuration:</p>
+      <pre><code>- insert:
+    - id: dsh-redteam
+      name: 'dsh-redteam'
+      config:
+        defaultMode: default</code></pre>
+      <p>The Host half is a Cordis plugin with the standard export shape: an <code>apply(ctx, config)</code> function, an optional <code>inject</code> list naming the services it needs, and an optional <code>Config</code> schema that validates the row. Registrations go through <code>ctx.effect()</code> or <code>ctx.on()</code>, so unloading the plugin unwinds its tools, routes and listeners in order. The redteam bundle, for example, injects <code>tools</code> and <code>webServer</code>, registers its agent tools on the former and an HTTP bridge on the latter.</p>
+
+      <figure style="overflow-x:auto">
+        <svg class="dgm" style="min-width:700px" viewBox="0 0 760 420" role="img" aria-label="Diagram of a bundle: package.json declares the patch, client entry and display resources; the patch mounts a host plugin and the client bundle; locale, icon and detail document are read by the Plugin Manager.">
+          <title>Anatomy of a bundle</title>
+          <defs>
+            <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10 Z" style="fill:var(--line-strong)"/>
+            </marker>
+          </defs>
+
+          <rect class="box" x="20" y="28" width="250" height="170" rx="8"/>
+          <text class="lbl" x="34" y="52">package.json</text>
+          <text class="sub" x="34" y="78">name · version · files</text>
+          <text class="sub" x="34" y="98">exports: "." · "./client"</text>
+          <text class="sub" x="34" y="118">dsh.bundle.patch → patch file</text>
+          <text class="sub" x="34" y="138">dsh.client: platform, inject</text>
+          <text class="sub" x="34" y="158">locale and icon exports</text>
+          <text class="sub" x="34" y="182">no dependencies required</text>
+
+          <rect class="box-accent" x="300" y="28" width="200" height="110" rx="8"/>
+          <text class="lbl" x="314" y="52">cordis.patch.yml</text>
+          <text class="sub" x="314" y="78">- insert:</text>
+          <text class="sub" x="314" y="96">  - id: dsh-redteam</text>
+          <text class="sub" x="314" y="114">    name: 'dsh-redteam'</text>
+
+          <rect class="box" x="540" y="18" width="200" height="82" rx="8"/>
+          <text class="lbl" x="554" y="42">Host plugin</text>
+          <text class="sub" x="554" y="64">index.js · apply(ctx, config)</text>
+          <text class="sub" x="554" y="82">inject: tools, webServer</text>
+
+          <rect class="box" x="540" y="116" width="200" height="82" rx="8"/>
+          <text class="lbl" x="554" y="140">Client bundle</text>
+          <text class="sub" x="554" y="162">client.js · slots.register</text>
+          <text class="sub" x="554" y="180">sidebarRightTabs</text>
+
+          <line class="edge" x1="270" y1="83" x2="298" y2="83" marker-end="url(#a2)"/>
+          <line class="edge" x1="500" y1="70" x2="538" y2="60" marker-end="url(#a2)"/>
+          <line class="edge" x1="270" y1="150" x2="538" y2="157" marker-end="url(#a2)"/>
+          <text class="sub" x="352" y="142">dsh.client</text>
+
+          <rect class="box" x="300" y="250" width="150" height="92" rx="8"/>
+          <text class="lbl" x="314" y="274">locale/en.json</text>
+          <text class="sub" x="314" y="296">meta.title</text>
+          <text class="sub" x="314" y="314">meta.description</text>
+          <text class="sub" x="314" y="332">meta.detail</text>
+
+          <rect class="box" x="466" y="250" width="110" height="92" rx="8"/>
+          <text class="lbl" x="480" y="274">icon.svg</text>
+          <text class="sub" x="480" y="296">read without</text>
+          <text class="sub" x="480" y="314">activating the</text>
+          <text class="sub" x="480" y="332">plugin</text>
+
+          <rect class="box" x="592" y="250" width="148" height="92" rx="8"/>
+          <text class="lbl" x="606" y="274">docs/DETAIL.md</text>
+          <text class="sub" x="606" y="296">bundle detail</text>
+          <text class="sub" x="606" y="314">page; relative</text>
+          <text class="sub" x="606" y="332">links stay text</text>
+
+          <line class="edge" x1="110" y1="198" x2="360" y2="248" marker-end="url(#a2)"/>
+          <text class="sub" x="196" y="234">exports</text>
+
+          <text class="sub" x="24" y="386">Rows mount the Host plugin at boot; the Client bundle is fetched by the module loader when the page loads.</text>
+        </svg>
+        <figcaption><b>One package, three audiences.</b> The manifest is what the installer reads, the patch is what the loader composes, and the locale, icon and detail document are what the Plugin Manager shows before anything is activated.</figcaption>
+      </figure>
+
+      <p>The manifest also carries the display contract. <code>locale/en.json</code> supplies <code>meta.title</code>, <code>meta.description</code> and an optional <code>meta.detail</code> document; <code>./icon</code> exports an SVG, PNG, JPEG or WebP under 256 KiB. The Plugin Manager reads those files directly, without activating the plugin, so a bundle has a name, a description, a detail page and an icon before it ever runs.</p>
+      <p>Installation is deliberately boring. <code>dsh plugin --profile web add &lt;path&gt;</code> forwards to pnpm inside the profile, records the link, and appends the bundle to <code>dsh.profile.bundles</code>. Because the package declares <code>dsh.bundle.patch</code>, dsh selects the bundle too. The link points at the checkout rather than copying it, which is convenient during development and means moving the directory breaks the install.</p>
+
+      <h2 id="client-surfaces">Why the client side matters</h2>
+      <p>Most agent tooling stops at the chat box: a plugin adds a tool, the model calls it, and the human reads a wall of text. dsh's client is a second Cordis application assembled from independently loaded plugins, and its composition system — <strong>slots</strong> — is typed. A feature registers a React component into a declared slot with <code>ctx.slots.inject()</code> and <code>ctx.slots.register()</code>; registering into an undeclared slot fails at activation rather than silently rendering nothing. Registrations follow the plugin's effect lifetime and disappear when it unloads.</p>
+      <p>That is how a plugin gets a first-class panel instead of a slash command. The right sidebar is itself a docking surface with a tab-type registry: a plugin registers a tab type, a body and a title, and inherits drag, split, float, fullscreen, resize and per-session layout memory. The redteam bundle registers its panel as the <code>redteam</code> kind through <code>sidebarRightTabs</code>, contributes into <code>sidebar.right.pane.tab</code> and <code>.title</code>, and follows the Host's <code>--dsw-alias-*</code> theme tokens so light, dark and system appearance work without a second stylesheet.</p>
+      <p>The practical difference: a panel can show state the model never speaks aloud — a phase rail, a live graph, pending approvals, a hash list — and the agent's tools can write to the same store. An operator action and an agent action become two views of one object rather than two conversations about it. That is the design <a href="dsh-redteam-plugin-guide.html">the dsh-redteam guide</a> exercises end to end, and it is why the client architecture is worth understanding even if you only write Host tools.</p>
+
+      <h2 id="limits">What the harness is not</h2>
+      <p>The honest limits are as important as the features, and dsh documents several of them itself.</p>
+      <ul>
+        <li><strong>It is not a hosted service.</strong> You run the process: <code>npx @deepseek-ai/dsh web</code> serves the UI on <code>127.0.0.1:3080</code> by default, and a public deployment is your reverse proxy and your problem. Sessions, credentials and state live in your <code>$DSH_HOME</code>.</li>
+        <li><strong>It is not a security boundary by itself.</strong> Approvals are a policy seam, not a jail: a missing or broken answerer fails closed, but <code>danger-full-access</code> deliberately bypasses file confinement, and the sandbox vocabulary covers filesystem effects only — not network egress, not process visibility. The boundary is the OS account, the container and the network policy around the process.</li>
+        <li><strong>It does not authorize anything.</strong> A harness can run a tool with your authority; it cannot verify that you were permitted to point that tool at a target. Controls such as scope checks and Rules of Engagement are properties of the plugins that implement them, with a human still owning the authorization.</li>
+        <li><strong>It is not finished.</strong> The project labels itself a developer preview and warns of breaking changes; plugin APIs, session formats and profile composition have already moved between release candidates.</li>
+        <li><strong>It is not the model.</strong> A better harness gives a model better tools, memory and review; it does not make a weak model reliable or a careless operator safe.</li>
+      </ul>
+      <p>Read that list as a map of where to invest. If you need a managed agent platform, this is not it. If you need a runtime you can inspect, extend and run yourself — with the extension mechanism documented down to the manifest field — dsh is a credible base. The <a href="deepseek-harness-cybersecurity-use-cases.html">next article</a> takes the harness into security work, and the <a href="dsh-redteam-plugin-guide.html">third</a> shows one bundle that turns it into an engagement workbench.</p>
+
+      <div class="takeaways">
+        <h2>Key takeaways</h2>
+        <ul>
+          <li>A model is a text transformation; an agent needs a loop, tools, permissions, durable state and an interface. dsh supplies that runtime.</li>
+          <li>dsh is MIT-licensed, built on Cordis and composed entirely of plugins: profiles order bundles, patches insert or override rows, and nothing is privileged.</li>
+          <li>A bundle is a package declaring <code>dsh.bundle.patch</code>; a Host plugin is <code>apply(ctx, config)</code> with injected services, and a Client bundle registers typed slots into the Web UI.</li>
+          <li>Sessions are append-only event logs, and the documentation's invariant is that everything model-visible is logged.</li>
+          <li>Approvals fail closed and the sandbox bounds filesystem effects only — the real security boundary is still the OS account, container and network around the process.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener">DeepSeek Harness repository and README — deepseek-ai (MIT, developer preview)</a></li>
+          <li><a href="https://www.npmjs.com/package/@deepseek-ai/dsh" rel="noopener">@deepseek-ai/dsh on npm — version 0.2.2-rc.5, MIT, engines.node &gt;= 24.9.0</a></li>
+          <li><a href="https://deepseek-harness.github.io/deepseek-harness/" rel="noopener">DeepSeek Harness documentation site</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md" rel="noopener">Architecture — profiles, bundles, turn flow, session log and capability seams</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/tool-execution-pipeline.md" rel="noopener">Tool execution pipeline — pre-execute, approval, sandbox and post-execute</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/approval.md" rel="noopener">User approval subsystem — fail-closed outcomes and per-session policy</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/sandbox.md" rel="noopener">Process sandbox subsystem — filesystem-only modes</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/slots.md" rel="noopener">Web client slots — typed registration and lifetimes</a></li>
+          <li><a href="https://github.com/cordiverse/cordis" rel="noopener">Cordis plugin framework — the composition model under dsh</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md" rel="noopener">dsh-redteam architecture — a worked example of a Host/Client bundle</a></li>
+        </ol>
+      </div>
+
+      <div class="article-footer">
+        <div class="article-author">
+          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka">
+          <div class="who">
+            <b>Uladzislau Murashka</b>
+            <span>Offensive security · AI &amp; automation engineering · <a href="https://www.sm0k3.net" rel="noopener">sm0k3.net</a></span>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.0.0</a>
+          <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="More articles">
+        <a class="prev" href="dsh-redteam-plugin-guide.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">The dsh-redteam plugin: guidance and use cases</span>
+        </a>
+        <a class="next" href="deepseek-harness-cybersecurity-use-cases.html">
+          <span class="dir">Next</span>
+          <span class="ttl">DeepSeek Harness in cybersecurity: real use cases</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" style="font-size:15px">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resources.html">Resources</a>
+        <a href="index.html">Articles</a>
+        <a href="../docs.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  /* article-only behaviour: reading progress + TOC highlighting */
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+</body>
+</html>

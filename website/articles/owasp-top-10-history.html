@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The OWASP Top 10: a history of the list that shaped AppSec — dsh-redteam</title>
+<meta name="description" content="From the 2003 first edition to today: every revision, the categories that came and went, and what the changelog says about how web risk moves.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/owasp-top-10-history.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The OWASP Top 10: a history of the list that shaped AppSec">
+<meta property="og:description" content="From the 2003 first edition to today: every revision, the categories that came and went, and what the changelog says about how web risk moves.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/owasp-top-10-history.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "The OWASP Top 10: a history of the list that shaped AppSec",
+  "description": "From the 2003 first edition to today: every revision, the categories that came and went, and what the changelog says about how web risk moves.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Person", "name": "Uladzislau Murashka", "url": "https://www.sm0k3.net",
+              "sameAs": ["https://www.linkedin.com/in/sm0k3/", "https://github.com/sm0k3net"] },
+  "publisher": { "@type": "Organization", "name": "dsh-redteam", "url": "https://sm0k3net.github.io/dsh-redteam/" },
+  "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/owasp-top-10-history.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="index.html" aria-current="page">Articles</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">OWASP</a></p>
+      <h1>The OWASP Top 10: a history of the list that shaped AppSec</h1>
+      <p class="article-deck">From the 2003 first edition to today: every revision, the categories that came and went, and what the changelog says about how web risk moves.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>9 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#origins">Why the list exists</a></li>
+        <li><a href="#editions">Every edition, and what changed</a></li>
+        <li><a href="#mechanics">How the list is made</a></li>
+        <li><a href="#changelog">What entered and left</a></li>
+        <li><a href="#use">Using the list correctly</a></li>
+        <li><a href="#takeaways">Key takeaways</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p>The OWASP Top 10 has been quoted in procurement documents, used as a syllabus, and cited in breach reports by people who could not name a single category in it. That is an unusual fate for a document that describes itself, in almost every edition, as an awareness piece. Its history explains how it got there: a short list that kept being asked to do a standard's job.</p>
+
+      <h2 id="origins">Why the list exists</h2>
+      <p>OWASP started in December 2001, and the first Top 10 followed quickly. The <a href="https://github.com/OWASP/Top10/blob/master/2003/OWASPWebApplicationSecurityTopTen-Version1.pdf" rel="noopener">2003 document</a> is dated January 2003 and opens with a statement of intent: the list "was created to focus government and industry on the most serious of these vulnerabilities". It was modelled on the SANS/FBI Top Twenty, and its method was explicit — "the combined wisdom of dozens of leading application security experts". Mark Curphey is credited as OWASP's founder and chair. The document describes no data call, no survey and no scoring formula; there was a group of practitioners and a shared view of what hurt most.</p>
+      <p>The 2003 list shows how different the concerns were. Unvalidated parameters sat at A1, buffer overflows at A5, and remote administration flaws at A9. Web applications were still being discussed as an extension of network security, and the document argues that they are part of the security perimeter because attacks arrive inside legal HTTP requests. The list was short, free and translatable, which is why it spread further than the longer guides it summarised.</p>
+
+      <h2 id="editions">Every edition, and what changed</h2>
+      <p>Across eight editions, the shape of the project is clear. The 2004 update aligned the list with the OASIS Web Application Security Technical Committee's vocabulary. 2007 was a rewrite driven by MITRE's 2006 vulnerability trends. 2010 was the turn to risk. 2013 brought larger datasets, 2017 added a community survey, 2021 opened the data call to any CWE, and 2025 processed 2.8 million applications.</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 300" role="img" aria-labelledby="fig1-title fig1-desc">
+          <title id="fig1-title">Timeline of OWASP Top 10 editions from 2003 to 2025</title>
+          <desc id="fig1-desc">Eight editions along a horizontal axis: 2003 first edition by expert consensus, 2004 update adding denial of service, 2007 rewrite from MITRE CVE trends, 2010 risk-based ranking, 2013 eight datasets and 500,000 vulnerabilities, 2017 survey plus 114,000 applications, 2021 500,000 applications and three new categories, 2025 2.8 million applications with two new categories and one consolidation. Three brackets mark the dominant method of each period.</desc>
+          <text class="sub" x="24" y="16">EIGHT EDITIONS, THREE METHODS</text>
+
+          <line class="edge" x1="40" y1="120" x2="724" y2="120"/>
+
+          <circle class="box" cx="50" cy="120" r="7"/>
+          <text class="lbl" x="50" y="102" text-anchor="middle">2003</text>
+          <text class="sub" x="50" y="146" text-anchor="middle">first edition</text>
+          <text class="sub" x="50" y="160" text-anchor="middle">consensus</text>
+
+          <circle class="box" cx="142" cy="120" r="7"/>
+          <text class="lbl" x="142" y="102" text-anchor="middle">2004</text>
+          <text class="sub" x="142" y="146" text-anchor="middle">update</text>
+          <text class="sub" x="142" y="160" text-anchor="middle">DoS added</text>
+
+          <circle class="box" cx="234" cy="120" r="7"/>
+          <text class="lbl" x="234" y="102" text-anchor="middle">2007</text>
+          <text class="sub" x="234" y="146" text-anchor="middle">rewrite</text>
+          <text class="sub" x="234" y="160" text-anchor="middle">MITRE trends</text>
+
+          <circle class="box" cx="326" cy="120" r="7"/>
+          <text class="lbl" x="326" y="102" text-anchor="middle">2010</text>
+          <text class="sub" x="326" y="146" text-anchor="middle">risk-based</text>
+          <text class="sub" x="326" y="160" text-anchor="middle">ranking</text>
+
+          <circle class="box" cx="418" cy="120" r="7"/>
+          <text class="lbl" x="418" y="102" text-anchor="middle">2013</text>
+          <text class="sub" x="418" y="146" text-anchor="middle">8 datasets</text>
+          <text class="sub" x="418" y="160" text-anchor="middle">500k vulns</text>
+
+          <circle class="box" cx="510" cy="120" r="7"/>
+          <text class="lbl" x="510" y="102" text-anchor="middle">2017</text>
+          <text class="sub" x="510" y="146" text-anchor="middle">516 survey</text>
+          <text class="sub" x="510" y="160" text-anchor="middle">responses</text>
+
+          <circle class="box" cx="602" cy="120" r="7"/>
+          <text class="lbl" x="602" y="102" text-anchor="middle">2021</text>
+          <text class="sub" x="602" y="146" text-anchor="middle">3 new</text>
+          <text class="sub" x="602" y="160" text-anchor="middle">categories</text>
+
+          <circle class="box box-accent" cx="694" cy="120" r="7"/>
+          <text class="lbl" x="694" y="102" text-anchor="middle">2025</text>
+          <text class="sub" x="694" y="146" text-anchor="middle">2 new, 1</text>
+          <text class="sub" x="694" y="160" text-anchor="middle">consolidated</text>
+
+          <line class="edge" x1="40" y1="206" x2="286" y2="206"/>
+          <line class="edge" x1="40" y1="198" x2="40" y2="214"/>
+          <line class="edge" x1="286" y1="198" x2="286" y2="214"/>
+          <text class="sub" x="163" y="226" text-anchor="middle">CONSENSUS</text>
+
+          <line class="edge" x1="286" y1="206" x2="540" y2="206"/>
+          <line class="edge" x1="540" y1="198" x2="540" y2="214"/>
+          <text class="sub" x="413" y="226" text-anchor="middle">DATA AND RISK</text>
+
+          <line class="edge" x1="540" y1="206" x2="724" y2="206"/>
+          <line class="edge" x1="724" y1="198" x2="724" y2="214"/>
+          <text class="sub" x="632" y="226" text-anchor="middle">INCIDENCE AT SCALE</text>
+
+          <text class="sub" x="24" y="262">The brackets mark the dominant method, not a clean break: every edition mixed data with judgement.</text>
+        </svg>
+        <figcaption><b>Figure 1.</b> The editions and the method behind each. The 2025 list is the current release; its site switch happened on 24 December 2025.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Edition</th><th>Headline changes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>2003</strong></td><td>First edition, ten categories by expert consensus: unvalidated parameters at A1, buffer overflows at A5, remote administration flaws at A9.</td></tr>
+            <tr><td><strong>2004</strong></td><td>Update aligned to the OASIS WAS thesaurus; denial of service added at A9 and remote administration folded into A2.</td></tr>
+            <tr><td><strong>2007</strong></td><td>Full rewrite from MITRE's 2006 vulnerability trends; malicious file execution, direct object references, CSRF and insecure communications enter.</td></tr>
+            <tr><td><strong>2010</strong></td><td>Ranking moves from frequency to estimated risk; security misconfiguration returns; unvalidated redirects and forwards enter.</td></tr>
+            <tr><td><strong>2013</strong></td><td>Eight datasets and about 500,000 vulnerabilities; known vulnerable components enter at A9; sensitive data exposure merges cryptography and transport.</td></tr>
+            <tr><td><strong>2017</strong></td><td>23 data contributors covering ~114,000 applications plus a 516-response survey; XXE, insecure deserialization and insufficient logging enter; CSRF and unvalidated redirects leave.</td></tr>
+            <tr><td><strong>2021</strong></td><td>Over 500,000 applications; insecure design, integrity failures and SSRF enter; XSS folds into injection and XXE into misconfiguration; four categories renamed or rescoped.</td></tr>
+            <tr><td><strong>2025</strong></td><td>2.8 million applications and 589 CWEs; software supply chain failures and mishandling of exceptional conditions enter; SSRF consolidates into A01; two categories renamed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The project's own account of its history is a little loose, which is worth knowing if you are reconstructing anything from it. The 2010 preface calls 2004 and 2007 "minor updates", while the 2007 document describes itself as "totally re-written". Both statements are defensible from inside the project, but they cannot both be precise. Cite the edition you used, not a summary of the editions. The 2004 edition borrowed the OASIS WAS thesaurus; 2007 dropped it as out of date.</p>
+
+      <h2 id="mechanics">How the list is made</h2>
+      <p>Modern editions start with a public call for data. Vendors, consultancies, bug-bounty platforms and internal teams submit, per application, whether a given CWE was found. In 2017 that produced 40-plus submissions and a usable set from 23 contributors covering roughly 114,000 applications. The <a href="https://github.com/OWASP/Top10/blob/master/2021/docs/en/A00_2021_Introduction.md" rel="noopener">2021 introduction</a> describes data for over 500,000 applications; the <a href="https://top10.owasp.org/2025/0x00_2025-Introduction/" rel="noopener">2025 introduction</a> puts it at 2.8 million, with 589 CWEs analysed and 248 CWEs distributed across the ten categories.</p>
+      <p>The key statistical choice arrived in 2017: incidence rather than frequency. Instead of counting how many times a weakness appeared, the analysis counts how many applications had at least one instance. That change was made because tool-generated findings drown human ones — a scanner will report four thousand XSS instances in one application, while a tester reports the class once. Counting applications gives a comparable prevalence figure across tool-assisted and human-assisted testing.</p>
+      <p>Two further inputs shape the ordering. Exploitability and technical impact are estimated from CVE data: by 2025 the project had extracted roughly 175,000 CVE-to-CWE records and their CVSS scores. And because data can only describe what the industry already tests for, a community survey promotes risks the data underrepresents: two places in 2021, and two promotions from a twelve-category data ranking in 2025. A release candidate is then published for public comment; the 2025 candidate was still carrying an RC watermark on the project site until the final switch on 24 December 2025, recorded in the <a href="https://github.com/OWASP/Top10/commit/cbb7ae9cc8a66d5a575a146dc3dcd40a1479cb26" rel="noopener">repository's redirect commit</a>.</p>
+      <p>The criticism follows from that method, and most of it is fair. Data looks backwards: by the time a weakness is testable at scale, the architecture that produced it may have moved. Contributors are not a random sample — they skew towards organisations with automated testing, which is why the project itself calls the result "data-informed, but not blindly data-driven". Categories are broad buckets of 5 to 40 CWEs, so a rank is not a severity. And renaming a category, however justified, breaks longitudinal comparison for everyone who cited the old name. The 2007 document was candid about the same tension: its authors admitted the method "biases the Top 10 towards discoveries by the security researcher community", and they still put CSRF in at A5 even though the raw data ranked it 36th.</p>
+
+      <h2 id="changelog">What entered and left</h2>
+      <p>The 2021 edition made three additions and several renames. Insecure design entered at A04, arguing that some risks cannot be fixed by better implementation because the control was never designed. Software and data integrity failures entered at A08, absorbing insecure deserialization. SSRF entered at A10 on the strength of the community survey rather than the data. Broken access control took first place, where it has stayed. Cross-site scripting lost its own category and folded into injection; XXE folded into security misconfiguration. Most of the 2017 names were replaced: sensitive data exposure became cryptographic failures (A02), broken authentication became identification and authentication failures (A07), insecure deserialization was absorbed into software and data integrity failures (A08), insufficient logging and monitoring became security logging and monitoring failures (A09), and using components with known vulnerabilities became vulnerable and outdated components (A06).</p>
+      <p>The 2025 edition added two categories and consolidated one. Software supply chain failures entered at A03, expanding the old vulnerable-components category to cover build systems and distribution infrastructure; mishandling of exceptional conditions entered at A10 with 24 CWEs about error handling, failing open and abnormal states. SSRF was rolled into broken access control at A01, which now carries 40 CWEs. Identification and authentication failures became authentication failures, and security logging and monitoring failures became security logging and alerting failures — small edits that change what the category asks you to verify.</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 430" role="img" aria-labelledby="fig2-title fig2-desc">
+          <title id="fig2-title">Rank movement of six recurring OWASP Top 10 themes across eight editions</title>
+          <desc id="fig2-desc">A bump chart plots rank from one to ten for injection, broken access control, cryptographic failures, security misconfiguration, authentication failures and the components or supply chain theme. Injection starts at sixth in 2003, reaches first from 2010 to 2017 and falls to fifth by 2025. Broken access control starts second, drops to tenth in 2007 and reaches first in 2021 and 2025. Cryptographic failures move from eighth to second in 2021 then fourth. Security misconfiguration is absent in 2007 and rises to second in 2025. The components theme enters at ninth in 2013 and reaches third in 2025.</desc>
+          <text class="sub" x="24" y="16">RANK BY EDITION · 1 IS HIGHEST</text>
+
+          <line class="edge" x1="44" y1="56" x2="704" y2="56" opacity="0.22"/>
+          <line class="edge" x1="44" y1="89" x2="704" y2="89" opacity="0.22"/>
+          <line class="edge" x1="44" y1="122" x2="704" y2="122" opacity="0.22"/>
+          <line class="edge" x1="44" y1="155" x2="704" y2="155" opacity="0.22"/>
+          <line class="edge" x1="44" y1="188" x2="704" y2="188" opacity="0.22"/>
+          <line class="edge" x1="44" y1="221" x2="704" y2="221" opacity="0.22"/>
+          <line class="edge" x1="44" y1="254" x2="704" y2="254" opacity="0.22"/>
+          <line class="edge" x1="44" y1="287" x2="704" y2="287" opacity="0.22"/>
+          <line class="edge" x1="44" y1="320" x2="704" y2="320" opacity="0.22"/>
+          <line class="edge" x1="44" y1="353" x2="704" y2="353" opacity="0.22"/>
+
+          <text class="sub" x="36" y="60" text-anchor="end">1</text>
+          <text class="sub" x="36" y="93" text-anchor="end">2</text>
+          <text class="sub" x="36" y="126" text-anchor="end">3</text>
+          <text class="sub" x="36" y="159" text-anchor="end">4</text>
+          <text class="sub" x="36" y="192" text-anchor="end">5</text>
+          <text class="sub" x="36" y="225" text-anchor="end">6</text>
+          <text class="sub" x="36" y="258" text-anchor="end">7</text>
+          <text class="sub" x="36" y="291" text-anchor="end">8</text>
+          <text class="sub" x="36" y="324" text-anchor="end">9</text>
+          <text class="sub" x="36" y="357" text-anchor="end">10</text>
+
+          <text class="sub" x="60" y="34" text-anchor="middle">2003</text>
+          <text class="sub" x="150" y="34" text-anchor="middle">2004</text>
+          <text class="sub" x="240" y="34" text-anchor="middle">2007</text>
+          <text class="sub" x="330" y="34" text-anchor="middle">2010</text>
+          <text class="sub" x="420" y="34" text-anchor="middle">2013</text>
+          <text class="sub" x="510" y="34" text-anchor="middle">2017</text>
+          <text class="sub" x="600" y="34" text-anchor="middle">2021</text>
+          <text class="sub" x="690" y="34" text-anchor="middle">2025</text>
+
+          <polyline class="edge" style="stroke: var(--cyan)" opacity="0.95" points="60,221 150,221 240,89 330,56 420,56 510,56 600,122 690,188"/>
+          <polyline class="edge" style="stroke: var(--accent)" opacity="0.95" points="60,89 150,89 240,353 330,287 420,254 510,188 600,56 690,56"/>
+          <polyline class="edge" style="stroke: var(--warn)" opacity="0.95" points="60,287 150,287 240,287 330,254 420,221 510,122 600,89 690,155"/>
+          <polyline class="edge" style="stroke: var(--ok)" opacity="0.95" points="60,353 150,353"/>
+          <polyline class="edge" style="stroke: var(--ok)" opacity="0.95" points="330,221 420,188 510,221 600,188 690,89"/>
+          <polyline class="edge" style="stroke: var(--muted)" opacity="0.95" points="60,122 150,122 240,254 330,122 420,89 510,89 600,254 690,254"/>
+          <polyline class="edge" style="stroke: var(--faint)" opacity="0.95" points="420,320 510,320 600,221 690,122"/>
+
+          <circle style="fill: var(--cyan)" cx="60" cy="221" r="3.2"/>
+          <circle style="fill: var(--cyan)" cx="150" cy="221" r="3.2"/>
+          <circle style="fill: var(--cyan)" cx="240" cy="89" r="3.2"/>
+          <circle style="fill: var(--cyan)" cx="330" cy="56" r="3.2"/>
+          <circle style="fill: var(--cyan)" cx="420" cy="56" r="3.2"/>
+          <circle style="fill: var(--cyan)" cx="510" cy="56" r="3.2"/>
+          <circle style="fill: var(--cyan)" cx="600" cy="122" r="3.2"/>
+          <circle style="fill: var(--cyan)" cx="690" cy="188" r="3.2"/>
+
+          <circle style="fill: var(--accent)" cx="60" cy="89" r="3.2"/>
+          <circle style="fill: var(--accent)" cx="150" cy="89" r="3.2"/>
+          <circle style="fill: var(--accent)" cx="240" cy="353" r="3.2"/>
+          <circle style="fill: var(--accent)" cx="330" cy="287" r="3.2"/>
+          <circle style="fill: var(--accent)" cx="420" cy="254" r="3.2"/>
+          <circle style="fill: var(--accent)" cx="510" cy="188" r="3.2"/>
+          <circle style="fill: var(--accent)" cx="600" cy="56" r="3.2"/>
+          <circle style="fill: var(--accent)" cx="690" cy="56" r="3.2"/>
+
+          <circle style="fill: var(--warn)" cx="60" cy="287" r="3.2"/>
+          <circle style="fill: var(--warn)" cx="150" cy="287" r="3.2"/>
+          <circle style="fill: var(--warn)" cx="240" cy="287" r="3.2"/>
+          <circle style="fill: var(--warn)" cx="330" cy="254" r="3.2"/>
+          <circle style="fill: var(--warn)" cx="420" cy="221" r="3.2"/>
+          <circle style="fill: var(--warn)" cx="510" cy="122" r="3.2"/>
+          <circle style="fill: var(--warn)" cx="600" cy="89" r="3.2"/>
+          <circle style="fill: var(--warn)" cx="690" cy="155" r="3.2"/>
+
+          <circle style="fill: var(--ok)" cx="60" cy="353" r="3.2"/>
+          <circle style="fill: var(--ok)" cx="150" cy="353" r="3.2"/>
+          <circle style="fill: var(--ok)" cx="330" cy="221" r="3.2"/>
+          <circle style="fill: var(--ok)" cx="420" cy="188" r="3.2"/>
+          <circle style="fill: var(--ok)" cx="510" cy="221" r="3.2"/>
+          <circle style="fill: var(--ok)" cx="600" cy="188" r="3.2"/>
+          <circle style="fill: var(--ok)" cx="690" cy="89" r="3.2"/>
+
+          <circle style="fill: var(--muted)" cx="60" cy="122" r="3.2"/>
+          <circle style="fill: var(--muted)" cx="150" cy="122" r="3.2"/>
+          <circle style="fill: var(--muted)" cx="240" cy="254" r="3.2"/>
+          <circle style="fill: var(--muted)" cx="330" cy="122" r="3.2"/>
+          <circle style="fill: var(--muted)" cx="420" cy="89" r="3.2"/>
+          <circle style="fill: var(--muted)" cx="510" cy="89" r="3.2"/>
+          <circle style="fill: var(--muted)" cx="600" cy="254" r="3.2"/>
+          <circle style="fill: var(--muted)" cx="690" cy="254" r="3.2"/>
+
+          <circle style="fill: var(--faint)" cx="420" cy="320" r="3.2"/>
+          <circle style="fill: var(--faint)" cx="510" cy="320" r="3.2"/>
+          <circle style="fill: var(--faint)" cx="600" cy="221" r="3.2"/>
+          <circle style="fill: var(--faint)" cx="690" cy="122" r="3.2"/>
+
+          <line style="stroke: var(--accent)" x1="60" y1="390" x2="84" y2="390"/>
+          <text class="sub" x="92" y="394">Broken access control</text>
+          <line style="stroke: var(--cyan)" x1="270" y1="390" x2="294" y2="390"/>
+          <text class="sub" x="302" y="394">Injection</text>
+          <line style="stroke: var(--warn)" x1="440" y1="390" x2="464" y2="390"/>
+          <text class="sub" x="472" y="394">Cryptographic failures</text>
+
+          <line style="stroke: var(--ok)" x1="60" y1="412" x2="84" y2="412"/>
+          <text class="sub" x="92" y="416">Security misconfiguration</text>
+          <line style="stroke: var(--muted)" x1="330" y1="412" x2="354" y2="412"/>
+          <text class="sub" x="362" y="416">Authentication failures</text>
+          <line style="stroke: var(--faint)" x1="560" y1="412" x2="584" y2="412"/>
+          <text class="sub" x="592" y="416">Components / supply chain</text>
+        </svg>
+        <figcaption><b>Figure 2.</b> Ranks are positions in a list, not severity scores. In 2007 access control was split between A4 (direct object references) and A10 (failure to restrict URL access); the chart plots A10. A missing point means the theme was absent from that edition.</figcaption>
+      </figure>
+
+      <p>Two lineages are worth tracing because they explain most of the churn. The components theme entered in 2013 as "using known vulnerable components" at A9, stayed at A9 in 2017 as "using components with known vulnerabilities", became A06 "vulnerable and outdated components" in 2021, and in 2025 was expanded into A03 "software supply chain failures". The name changed because the risk changed: a vulnerable library is one failure mode of a supply chain that includes build systems and distribution. Injection, by contrast, has never left. It was A6 in 2003, A2 in 2007, first from 2010 to 2017, third in 2021 and fifth in 2025 — a category that keeps being renamed and re-scoped but never becomes irrelevant.</p>
+
+      <h2 id="use">Using the list correctly</h2>
+      <p>Treat the Top 10 as a prioritisation heuristic and a shared vocabulary, not a test plan. It tells you which risk families to discuss first with a development team; it does not tell you which request to send. For that you need the <a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">WSTG</a>, and for verifiable requirements you need <a href="https://owasp.org/www-project-application-security-verification-standard/" rel="noopener">ASVS</a>. OWASP's own guidance is that using the Top 10 as a standard makes it "the bare minimum and just a starting point", and that claims of full Top 10 coverage are untrue by construction. The edition in force matters as much as the category names: 2021 and 2025 disagree about where cryptographic failures rank and about whether SSRF is a category at all.</p>
+      <h3 id="what-the-changelog-tells-you">What the changelog tells you about web risk</h3>
+      <p>The changelog is a record of what the industry learned to measure, not only of what became dangerous. Access control and injection persist because they are structural: every new framework recreates the same authorization and interpolation decisions. Categories rise when testing catches up with them — misconfiguration at second place in 2025 reflects configuration-driven architectures as much as a change in attacker behaviour. New entries track architecture: supply chains in 2025, alongside separate API and LLM lists that appeared in 2019 and 2023. And a category can leave without being solved: CSRF fell away as defences moved into frameworks, unvalidated redirects were edged out by XXE, and SSRF left in 2025 only because it was folded into a larger category. Reading the list as a changelog, rather than as a scoreboard, is the most useful thing you can do with it — and the reason <a href="what-is-owasp.html">OWASP's other projects</a> exist to turn each entry into something testable.</p>
+
+      <div class="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>The first edition was January 2003, built by expert consensus; the modern list is data-informed, with eight categories ranked from contributed data and two promoted by survey.</li>
+          <li>The 2025 edition is current: it added software supply chain failures and mishandling of exceptional conditions, consolidated SSRF into A01, and renamed two categories.</li>
+          <li>Injection has appeared in every edition; broken access control has held first place since 2021; the components theme became supply chain in 2025.</li>
+          <li>Ranks reflect prevalence and estimated exploitability across contributed datasets, not the risk of your application.</li>
+          <li>Use the list for awareness and prioritisation, pair it with the WSTG for tests and ASVS for requirements, and always cite the edition.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2 id="sources">Sources</h2>
+        <ol>
+          <li><a href="https://owasp.org/www-project-top-ten/" rel="noopener">OWASP Top 10 — project page and edition archive</a></li>
+          <li><a href="https://github.com/OWASP/Top10/blob/master/2003/OWASPWebApplicationSecurityTopTen-Version1.pdf" rel="noopener">The Ten Most Critical Web Application Security Vulnerabilities, January 2003</a></li>
+          <li><a href="https://github.com/OWASP/Top10/blob/master/2004/OWASP_Top_Ten_2004.pdf" rel="noopener">OWASP Top Ten 2004 Update, 27 January 2004</a></li>
+          <li><a href="https://github.com/OWASP/Top10/blob/master/2007/OWASP%20Top%2010%202007.pdf" rel="noopener">OWASP Top 10 2007 — methodology from MITRE 2006 data</a></li>
+          <li><a href="https://github.com/OWASP/Top10/blob/master/2010/OWASP%20Top%2010%20-%202010%20English.pdf" rel="noopener">OWASP Top 10 2010 — release notes and risk-based ranking</a></li>
+          <li><a href="https://github.com/OWASP/Top10/blob/master/2013/OWASP%20Top%2010%20-%202013.pdf" rel="noopener">OWASP Top 10 2013 — datasets and category changes</a></li>
+          <li><a href="https://github.com/OWASP/Top10/blob/master/2017/OWASP%20Top%2010-2017%20(en).pdf" rel="noopener">OWASP Top 10 2017 — methodology, data call and survey</a></li>
+          <li><a href="https://github.com/OWASP/Top10/blob/master/2021-2003_Comparison/OWASP_Top_Ten_-_Comparison_of_2003%2C2004%2C2007%2C2010%2C2013%2C2017_and_2021_Releases.pdf" rel="noopener">Comparison of the 2003–2021 releases — OWASP</a></li>
+          <li><a href="https://github.com/OWASP/Top10/blob/master/2021/docs/en/A00_2021_Introduction.md" rel="noopener">OWASP Top 10:2021 introduction and methodology</a></li>
+          <li><a href="https://top10.owasp.org/2025/0x00_2025-Introduction/" rel="noopener">OWASP Top 10:2025 introduction — changes, data and method</a></li>
+          <li><a href="https://top10.owasp.org/2025/" rel="noopener">OWASP Top 10:2025 list</a></li>
+          <li><a href="https://github.com/OWASP/Top10/commit/cbb7ae9cc8a66d5a575a146dc3dcd40a1479cb26" rel="noopener">Commit switching the Top 10 site to the 2025 release, 24 December 2025</a></li>
+          <li><a href="https://top10.owasp.org/2021/A00_2021_How_to_use_the_OWASP_Top_10_as_a_standard/" rel="noopener">How to use the OWASP Top 10 as a standard — OWASP</a></li>
+          <li><a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">OWASP Web Security Testing Guide — project page</a></li>
+          <li><a href="https://owasp.org/www-project-application-security-verification-standard/" rel="noopener">OWASP ASVS 5.0.0</a></li>
+        </ol>
+      </div>
+
+      <div class="article-footer">
+        <div class="article-author">
+          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka">
+          <div class="who">
+            <b>Uladzislau Murashka</b>
+            <span>Offensive security · AI &amp; automation engineering · <a href="https://www.sm0k3.net" rel="noopener">sm0k3.net</a></span>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.0.0</a>
+          <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="More articles">
+        <a class="prev" href="what-is-owasp.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">What is OWASP, and why does it matter?</span>
+        </a>
+        <a class="next" href="what-is-owasp-wstg.html">
+          <span class="dir">Next</span>
+          <span class="ttl">What is the OWASP Web Security Testing Guide?</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" style="font-size:15px">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resources.html">Resources</a>
+        <a href="index.html">Articles</a>
+        <a href="../docs.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  /* article-only behaviour: reading progress + TOC highlighting */
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles — dsh-redteam</title>
+<meta name="description" content="Field notes on penetration testing methodology, OWASP, tooling and running AI-assisted engagements with DeepSeek Harness.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Articles — dsh-redteam">
+<meta property="og:description" content="Field notes on penetration testing methodology, OWASP, tooling and AI-assisted engagements with DeepSeek Harness.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="index.html" aria-current="page">Articles</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="insights-head">
+    <div class="wrap">
+      <p class="eyebrow">Articles</p>
+      <h1>Field notes from real engagements.</h1>
+      <p class="lede">Methodology, standards and tooling, written to be used — not skimmed. Every claim is checked against the primary source, and the practitioner notes come from running these techniques under authorization.</p>
+      <div class="insights-filters" role="group" aria-label="Filter articles by topic" data-insight-filters>
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-cat="methodology" aria-pressed="false">Methodology</button>
+        <button class="chip" type="button" data-cat="owasp" aria-pressed="false">OWASP</button>
+        <button class="chip" type="button" data-cat="tooling" aria-pressed="false">Tooling</button>
+        <button class="chip" type="button" data-cat="dsh" aria-pressed="false">DeepSeek Harness</button>
+      </div>
+      <p class="count-line" data-insight-count>9 articles</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="insights-grid" data-insights>
+
+      <a class="insight-card" href="penetration-testing-methodologies.html" data-cat="methodology">
+        <span class="cat">Methodology</span>
+        <h2>Penetration testing methodologies, compared</h2>
+        <p>PTES, OWASP WSTG, NIST SP 800-115, OSSTMM and MITRE ATT&amp;CK: what each one is for, where they overlap, and how to pick a spine for an engagement.</p>
+        <span class="foot"><span>10 min read</span><span class="more">Read →</span></span>
+      </a>
+
+      <a class="insight-card" href="what-is-owasp.html" data-cat="owasp">
+        <span class="cat">OWASP</span>
+        <h2>What is OWASP, and why does it matter?</h2>
+        <p>An open, vendor-neutral foundation behind the Top 10, the Testing Guide, ASVS and the tooling ecosystem — and how practitioners actually use its output.</p>
+        <span class="foot"><span>9 min read</span><span class="more">Read →</span></span>
+      </a>
+
+      <a class="insight-card" href="owasp-top-10-history.html" data-cat="owasp">
+        <span class="cat">OWASP</span>
+        <h2>The OWASP Top 10: a history of the list that shaped AppSec</h2>
+        <p>From the 2003 first edition to today: every revision, the categories that came and went, and what the changelog says about how web risk moves.</p>
+        <span class="foot"><span>10 min read</span><span class="more">Read →</span></span>
+      </a>
+
+      <a class="insight-card" href="what-is-owasp-wstg.html" data-cat="owasp">
+        <span class="cat">OWASP</span>
+        <h2>What is the OWASP Web Security Testing Guide?</h2>
+        <p>The WSTG is a test catalogue, not a checklist to tick blindly. How its 90-plus tests are structured, versioned and mapped onto a real engagement.</p>
+        <span class="foot"><span>8 min read</span><span class="more">Read →</span></span>
+      </a>
+
+      <a class="insight-card" href="nmap-scanning-guide.html" data-cat="tooling">
+        <span class="cat">Tooling</span>
+        <h2>How to scan with Nmap, without breaking things</h2>
+        <p>Host discovery, port states, service detection, NSE scripts and output formats — a practical sequence from first packet to a report-ready inventory.</p>
+        <span class="foot"><span>9 min read</span><span class="more">Read →</span></span>
+      </a>
+
+      <a class="insight-card" href="top-open-source-pentest-tools.html" data-cat="tooling">
+        <span class="cat">Tooling</span>
+        <h2>Ten open-source penetration testing tools worth mastering</h2>
+        <p>Recon, web, credentials, Active Directory and exploitation: the tools that earn their place in a toolkit, with licences and honest trade-offs.</p>
+        <span class="foot"><span>10 min read</span><span class="more">Read →</span></span>
+      </a>
+
+      <a class="insight-card" href="what-is-deepseek-harness.html" data-cat="dsh">
+        <span class="cat">DeepSeek Harness</span>
+        <h2>What is DeepSeek Harness?</h2>
+        <p>An agent runtime with tools, skills, presets and a browser UI — and a plugin system that lets a domain workflow become a first-class surface.</p>
+        <span class="foot"><span>10 min read</span><span class="more">Read →</span></span>
+      </a>
+
+      <a class="insight-card" href="deepseek-harness-cybersecurity-use-cases.html" data-cat="dsh">
+        <span class="cat">DeepSeek Harness</span>
+        <h2>DeepSeek Harness in cybersecurity: real use cases</h2>
+        <p>Where an agent runtime genuinely helps a security team — triage, recon, detection engineering, reporting — and where it must stay on a leash.</p>
+        <span class="foot"><span>10 min read</span><span class="more">Read →</span></span>
+      </a>
+
+      <a class="insight-card" href="dsh-redteam-plugin-guide.html" data-cat="dsh">
+        <span class="cat">DeepSeek Harness</span>
+        <h2>The dsh-redteam plugin: guidance and use cases</h2>
+        <p>Install it, scope an engagement, run the phases, survive the approval gate and hand over hashed evidence — with the workflows we use ourselves.</p>
+        <span class="foot"><span>11 min read</span><span class="more">Read →</span></span>
+      </a>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" style="font-size:15px">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resources.html">Resources</a>
+        <a href="index.html">Articles</a>
+        <a href="../docs.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  (() => {
+    const root = document.querySelector('[data-insights]');
+    if (!root) return;
+    const cards = [...root.querySelectorAll('[data-cat]')];
+    const chips = [...document.querySelectorAll('[data-insight-filters] [data-cat]')];
+    const count = document.querySelector('[data-insight-count]');
+    const apply = (cat) => {
+      let visible = 0;
+      for (const card of cards) {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+      if (count) count.textContent = `${visible} ${visible === 1 ? 'article' : 'articles'}`;
+    };
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        for (const other of chips) other.setAttribute('aria-pressed', String(other === chip));
+        apply(chip.dataset.cat);
+      });
+    }
+  })();
+</script>
+</body>
+</html>

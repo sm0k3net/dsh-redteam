@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penetration testing methodologies, compared — dsh-redteam</title>
+<meta name="description" content="PTES, OWASP WSTG, NIST SP 800-115, OSSTMM and MITRE ATT&amp;CK: what each one is for, where they overlap, and how to pick a spine for an engagement.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-methodologies.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Penetration testing methodologies, compared">
+<meta property="og:description" content="PTES, OWASP WSTG, NIST SP 800-115, OSSTMM and MITRE ATT&amp;CK: what each one is for, where they overlap, and how to pick a spine for an engagement.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-methodologies.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Penetration testing methodologies, compared",
+  "description": "PTES, OWASP WSTG, NIST SP 800-115, OSSTMM and MITRE ATT&CK: what each one is for, where they overlap, and how to pick a spine for an engagement.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Person", "name": "Uladzislau Murashka", "url": "https://www.sm0k3.net",
+              "sameAs": ["https://www.linkedin.com/in/sm0k3/", "https://github.com/sm0k3net"] },
+  "publisher": { "@type": "Organization", "name": "dsh-redteam", "url": "https://sm0k3net.github.io/dsh-redteam/" },
+  "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-methodologies.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="index.html" aria-current="page">Articles</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">Methodology</a></p>
+      <h1>Penetration testing methodologies, compared</h1>
+      <p class="article-deck">PTES, OWASP WSTG, NIST SP 800-115, OSSTMM and MITRE ATT&amp;CK: what each one is for, where they overlap, and how to pick a spine for an engagement.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>9 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#why">Why a methodology exists</a></li>
+        <li><a href="#ptes">PTES: seven phases, seven deliverables</a></li>
+        <li><a href="#others">The test catalogue and the measurement manual</a></li>
+        <li><a href="#compare">ATT&amp;CK, and how the five compare</a></li>
+        <li><a href="#spine">One spine, and what it does not guarantee</a></li>
+        <li><a href="#takeaways">Key takeaways</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p>A methodology does not make a test good. It makes the test legible: to the client who paid for it, to the engineer who repeats it next quarter, and to the auditor who has to decide whether the evidence supports the finding. Most methodology arguments go wrong because the people having them are comparing documents that answer different questions.</p>
+
+      <h2 id="why">Why a methodology exists</h2>
+      <p>Four things are being bought when an organisation adopts one. The first is repeatability: a second tester can follow the same route and arrive at a comparable result, which is what makes a retest meaningful. The second is evidence discipline — a shared answer to what counts as proof, who records it, and how long it is kept. The third is expectation management: the client knows which decisions happen before testing, which during, and which only they can authorise. The fourth is scope discipline, and it is the one that prevents incidents. Pre-engagement questions about exclusions, test windows, emergency contacts and data handling are not paperwork around the technical work; they are the technical work's boundary conditions.</p>
+      <p>What a methodology cannot do is find vulnerabilities. It contains no judgement about which test applies to a particular application, no skill in interpreting a response, and no way to tell whether a finding is real. A methodology is a spine, not a nervous system. The useful question is therefore not "which framework is best" but "which document do I need at this point in the engagement".</p>
+
+      <h2 id="ptes">PTES: seven phases, seven deliverables</h2>
+      <p>The Penetration Testing Execution Standard began early in 2009, according to <a href="https://github.com/pentest-standard/docs/blob/master/faq.rst" rel="noopener">its own FAQ</a>, as a reaction to how inconsistently penetration testing was being sold. Its text defines <strong>seven</strong> sections, each with an objective and a set of deliverables: pre-engagement interactions, intelligence gathering, threat modeling, vulnerability analysis, exploitation, post exploitation, and reporting. The seventh is not an afterthought — the standard treats the report as the product the client actually receives.</p>
+      <p>Each phase ends in an artefact rather than a feeling:</p>
+      <ul>
+        <li><strong>Pre-engagement</strong> — signed rules of engagement, a scope and exclusions document, an escalation plan, a test plan.</li>
+        <li><strong>Intelligence gathering</strong> — an asset inventory, a network and service map, a technology list.</li>
+        <li><strong>Threat modeling</strong> — prioritised hypotheses, with a planned technique for each.</li>
+        <li><strong>Vulnerability analysis</strong> — validated weaknesses, false positives removed, each mapped to a weakness class and a remediation.</li>
+        <li><strong>Exploitation</strong> — reproducible proof, preconditions, side effects, affected assets.</li>
+        <li><strong>Post exploitation</strong> — demonstrated impact, the reach actually achieved, and a clean-up record.</li>
+        <li><strong>Reporting</strong> — findings traceable to evidence, risk ratings, and remediation guidance.</li>
+      </ul>
+      <p>PTES is deliberately abstract. The standard's own introduction says it does not provide technical guidelines for executing a test, which is why a separate technical guidelines document exists. That abstraction is a feature for a manager and a frustration for a junior tester: it tells you what must be decided and delivered, not which request to send.</p>
+      <p>Many implementations, including this plugin, map the seven phases onto <strong>nine</strong> operational stages. The extra granularity comes from splitting intelligence gathering into recon and enumeration, and post exploitation into privilege escalation, lateral movement and post exploitation. Threat modeling is not a stage of its own in that model; it runs alongside enumeration and vulnerability analysis, where hypotheses are actually formed. The split reflects where tooling, approvals and evidence capture change, not a correction of PTES.</p>
+      <p>The project's state deserves a note. The official site, <code>pentest-standard.org</code>, did not respond when checked on 27 November 2026. The accessible text is the <a href="https://github.com/pentest-standard/docs" rel="noopener">pentest-standard/docs repository</a>, whose README describes itself as an <em>unofficial</em> fork that reproduces the original material under the GNU Free Documentation License 1.2. The repository also carries a GPLv3 licence file, while the original text is reproduced under GFDL 1.2. Treat PTES as a stable, frozen vocabulary — the text still calls itself v1.0 and refers to a planned v2.0 — rather than a standard under active revision.</p>
+
+      <h2 id="others">The test catalogue and the measurement manual</h2>
+      <h3>OWASP WSTG: the test catalogue</h3>
+      <p>The <a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">OWASP Web Security Testing Guide</a> is a flagship OWASP documentation project and, at the time of writing, ships <strong>97 test cases in 12 categories</strong> in its stable v4.2 release; v5.0 is in development. It is not an engagement methodology. It is a catalogue of procedures for web applications and web services, each with objectives, a how-to-test section, tools and references. It slots into an engagement at exactly one point: after scope and asset inventory, when you decide which tests are applicable. Cite it with a version, because identifiers persist while content changes.</p>
+      <h3>NIST SP 800-115: the assessment vocabulary</h3>
+      <p><a href="https://csrc.nist.gov/pubs/sp/800/115/final" rel="noopener">NIST SP 800-115</a>, published in September 2008 and superseding SP 800-42, is the document to reach for in government, defence and regulated environments. It separates the general assessment lifecycle into planning, execution and post-execution, and then describes penetration testing itself as four phases — planning, discovery, attack and reporting — with a deliberate loop back from attack to discovery. It also supplies a vocabulary that procurement documents recognise: review techniques, target identification and analysis, and target vulnerability validation, the last of which includes penetration testing and application security testing. It is a U.S. Government work and, in its own words, "not subject to copyright, though attribution is desired". What it does not give you is a test list; it gives you phases, logistics, and the language to describe them.</p>
+      <h3>OSSTMM: the measurement manual</h3>
+      <p>The <a href="https://www.isecom.org/OSSTMM.3.pdf" rel="noopener">Open Source Security Testing Methodology Manual</a>, published by ISECOM, takes a different position: testing should produce verified facts and a comparable metric, not an opinion about risk. OSSTMM 3, dated 14 December 2010, covers human, physical, wireless, telecommunications and data-network channels in one methodology, and defines an attack-surface metric (<em>rav</em>) plus a Security Test Audit Report (STAR) as the output. It is the right document when you need to measure and compare exposure over time, or when the scope includes physical and human channels. Its licence is the constraint: Creative Commons Attribution-NonCommercial-NoDerivs 3.0 plus the Open Methodology License, which permits use but not adaptation or commercial redistribution of the text.</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 452" role="img" aria-labelledby="fig1-title fig1-desc">
+          <title id="fig1-title">PTES, the nine operational stages and NIST SP 800-115 compared by phase count</title>
+          <desc id="fig1-desc">Three columns cut the same engagement three ways. PTES has seven phases, each with its own deliverable. The dsh-redteam model has nine stages: it splits intelligence gathering into recon and enumeration and post exploitation into privilege escalation, lateral movement and post exploitation. NIST SP 800-115 describes four penetration-testing phases: planning, discovery, attack and reporting.</desc>
+          <text class="sub" x="24" y="16">PTES · 7 PHASES</text>
+          <text class="sub" x="275" y="16">DSH-REDTEAM · 9 STAGES</text>
+          <text class="sub" x="526" y="16">NIST SP 800-115 · 4 PHASES</text>
+
+          <rect class="box" x="24" y="36" width="210" height="48" rx="7"/>
+          <text class="lbl" x="34" y="56">Pre-engagement</text>
+          <text class="sub" x="34" y="72">RoE, scope, test plan</text>
+
+          <rect class="box" x="24" y="87.5" width="210" height="48" rx="7"/>
+          <text class="lbl" x="34" y="107">Intelligence gathering</text>
+          <text class="sub" x="34" y="123">asset and service inventory</text>
+
+          <rect class="box" x="24" y="139" width="210" height="48" rx="7"/>
+          <text class="lbl" x="34" y="159">Threat modeling</text>
+          <text class="sub" x="34" y="175">hypotheses + techniques</text>
+
+          <rect class="box" x="24" y="190.5" width="210" height="48" rx="7"/>
+          <text class="lbl" x="34" y="210">Vulnerability analysis</text>
+          <text class="sub" x="34" y="226">validated weaknesses</text>
+
+          <rect class="box" x="24" y="242" width="210" height="48" rx="7"/>
+          <text class="lbl" x="34" y="262">Exploitation</text>
+          <text class="sub" x="34" y="278">reproducible proof</text>
+
+          <rect class="box" x="24" y="293.5" width="210" height="48" rx="7"/>
+          <text class="lbl" x="34" y="313">Post exploitation</text>
+          <text class="sub" x="34" y="329">impact, reach, clean-up</text>
+
+          <rect class="box box-accent" x="24" y="345" width="210" height="48" rx="7"/>
+          <text class="lbl" x="34" y="365">Reporting</text>
+          <text class="sub" x="34" y="381">findings + evidence</text>
+
+          <rect class="box" x="275" y="36" width="210" height="37" rx="7"/>
+          <text class="lbl" x="285" y="59">Pre-engagement</text>
+
+          <rect class="box" x="275" y="75.7" width="210" height="37" rx="7"/>
+          <text class="lbl" x="285" y="98.7">Recon</text>
+
+          <rect class="box" x="275" y="115.4" width="210" height="37" rx="7"/>
+          <text class="lbl" x="285" y="138.4">Enumeration</text>
+
+          <rect class="box" x="275" y="155.1" width="210" height="37" rx="7"/>
+          <text class="lbl" x="285" y="178.1">Vulnerability analysis</text>
+
+          <rect class="box" x="275" y="194.8" width="210" height="37" rx="7"/>
+          <text class="lbl" x="285" y="217.8">Exploitation</text>
+
+          <rect class="box" x="275" y="234.5" width="210" height="37" rx="7"/>
+          <text class="lbl" x="285" y="257.5">Privilege escalation</text>
+
+          <rect class="box" x="275" y="274.2" width="210" height="37" rx="7"/>
+          <text class="lbl" x="285" y="297.2">Lateral movement</text>
+
+          <rect class="box" x="275" y="313.9" width="210" height="37" rx="7"/>
+          <text class="lbl" x="285" y="336.9">Post-exploitation</text>
+
+          <rect class="box" x="275" y="353.6" width="210" height="37" rx="7"/>
+          <text class="lbl" x="285" y="376.6">Reporting</text>
+
+          <rect class="box" x="526" y="36" width="210" height="86" rx="7"/>
+          <text class="lbl" x="536" y="60">Planning</text>
+          <text class="sub" x="536" y="80">rules, approval, goals</text>
+          <text class="sub" x="536" y="96">no testing yet</text>
+
+          <rect class="box" x="526" y="125.5" width="210" height="86" rx="7"/>
+          <text class="lbl" x="536" y="149.5">Discovery</text>
+          <text class="sub" x="536" y="169.5">scan, enumerate,</text>
+          <text class="sub" x="536" y="185.5">analyse</text>
+
+          <rect class="box" x="526" y="215" width="210" height="86" rx="7"/>
+          <text class="lbl" x="536" y="239">Attack</text>
+          <text class="sub" x="536" y="259">verify by exploitation;</text>
+          <text class="sub" x="536" y="275">loops back to discovery</text>
+
+          <rect class="box box-accent" x="526" y="304.5" width="210" height="86" rx="7"/>
+          <text class="lbl" x="536" y="328.5">Reporting</text>
+          <text class="sub" x="536" y="348.5">runs alongside the</text>
+          <text class="sub" x="536" y="364.5">other three phases</text>
+
+          <text class="sub" x="24" y="424">Same engagement, three granularities. The boundaries are not 1:1 — PTES threat modelling spans two stages here.</text>
+        </svg>
+        <figcaption><b>Figure 1.</b> Three ways to cut an engagement into phases. Count the boxes, not the labels: the nine-stage model exists so that tooling, approvals and evidence capture change at the right moments, not because PTES miscounted.</figcaption>
+      </figure>
+
+      <h2 id="compare">ATT&amp;CK, and how the five compare</h2>
+      <p><a href="https://attack.mitre.org/" rel="noopener">MITRE ATT&amp;CK</a> is the odd one out. It is not a methodology. It describes itself as "a knowledge base of cyber adversary behavior and taxonomy for adversarial actions across their lifecycle", started in 2013, updated twice a year, and currently at <a href="https://attack.mitre.org/resources/versions/" rel="noopener">version 20.1</a> across Enterprise, Mobile and ICS matrices. Tactics describe why an adversary acts, techniques describe how, and procedures describe observed use in the wild.</p>
+      <p>ATT&amp;CK does not tell you what to test, in what order, or with what evidence. Its <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/" rel="noopener">terms of use</a> are explicit that it does not enumerate all possibilities and that mapping to it does not guarantee defensive coverage. What it does do is give a report a second axis. Instead of recording only "SQL injection on the search endpoint", a finding can also record the behaviour it enables — exploitation of a public-facing application, credential access, or discovery — which is the language detection engineers and threat-intelligence teams already use. That makes ATT&amp;CK a reporting and detection-alignment tool, not an engagement plan.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Document</th><th>Purpose</th><th>Scope</th><th>Output</th><th>Licence</th><th>Use it when</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PTES</strong></td><td>Engagement lifecycle and deliverables</td><td>Any penetration test</td><td>Phase artefacts, from RoE to report</td><td>GFDL 1.2 (text); unofficial mirror</td><td>You need a repeatable engagement spine</td></tr>
+            <tr><td><strong>OWASP WSTG</strong></td><td>Test catalogue</td><td>Web applications and APIs</td><td>Test procedures and identifiers</td><td>CC BY-SA 4.0</td><td>You are choosing tests for an asset</td></tr>
+            <tr><td><strong>NIST SP 800-115</strong></td><td>Assessment vocabulary and technique guidance</td><td>Systems, networks, applications</td><td>Phases, logistics, technique classes</td><td>U.S. Government work, not copyrighted</td><td>Government, defence, regulated procurement</td></tr>
+            <tr><td><strong>OSSTMM 3</strong></td><td>Measurement methodology</td><td>Human, physical, wireless, telecom, data networks</td><td>Attack-surface metric (rav), STAR</td><td>CC BY-NC-ND 3.0 + OML</td><td>You need comparable exposure over time</td></tr>
+            <tr><td><strong>MITRE ATT&amp;CK</strong></td><td>Adversary-behaviour knowledge base</td><td>Enterprise, mobile, ICS</td><td>Tactic, technique and procedure IDs</td><td>MITRE terms, attribution</td><td>You are aligning findings with detection</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="spine">One spine, and what it does not guarantee</h2>
+      <p>The documents compose because they answer different questions at different moments. PTES supplies the phase boundaries and the gate between them. The WSTG supplies the tests that fill the vulnerability-analysis phase. OWASP Top 10 categories and CWE identifiers classify what was found; ATT&amp;CK maps what the finding would let an adversary do; NIST vocabulary makes the whole thing readable to a regulated client. That is the composition this plugin implements: PTES phases, WSTG test selection, OWASP categories, ATT&amp;CK mapping, with evidence captured per step. NIST's own guidance supports the approach rather than contradicting it: SP 800-115 states that it does not endorse one methodology over another, and that "no one technique can provide a complete picture".</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 336" role="img" aria-labelledby="fig2-title fig2-desc">
+          <title id="fig2-title">Composing PTES, WSTG, OWASP Top 10, CWE, ATT&amp;CK and NIST into one engagement pipeline</title>
+          <desc id="fig2-desc">Five pipeline stages from scope and rules of engagement to reporting. PTES supplies the phase gates and the pre-engagement and post-exploitation phases, the WSTG supplies test identifiers per asset, OWASP Top 10 and CWE classify findings, ATT&amp;CK maps behaviour, and NIST supplies assessment vocabulary. Two panels separate what the composition guarantees from what it does not.</desc>
+          <text class="sub" x="20" y="16">STANDARDS COMPOSED INTO ONE WORKFLOW</text>
+
+          <rect class="box" x="20" y="30" width="128" height="76" rx="7"/>
+          <text class="lbl" x="30" y="52">Scope &amp; RoE</text>
+          <text class="sub" x="30" y="70">authorization,</text>
+          <text class="sub" x="30" y="84">exclusions</text>
+          <text class="num" x="30" y="100">PTES 1</text>
+
+          <rect class="box" x="168" y="30" width="128" height="76" rx="7"/>
+          <text class="lbl" x="178" y="52">Test selection</text>
+          <text class="sub" x="178" y="70">WSTG IDs per</text>
+          <text class="sub" x="178" y="84">asset and stack</text>
+          <text class="num" x="178" y="100">WSTG 4.2</text>
+
+          <rect class="box" x="316" y="30" width="128" height="76" rx="7"/>
+          <text class="lbl" x="326" y="52">Execution</text>
+          <text class="sub" x="326" y="70">least impact</text>
+          <text class="sub" x="326" y="84">technique</text>
+          <text class="num" x="326" y="100">PTES 4–6</text>
+
+          <rect class="box" x="464" y="30" width="128" height="76" rx="7"/>
+          <text class="lbl" x="474" y="52">Classification</text>
+          <text class="sub" x="474" y="70">category, CWE,</text>
+          <text class="sub" x="474" y="84">severity</text>
+          <text class="num" x="474" y="100">OWASP · CWE</text>
+
+          <rect class="box box-accent" x="612" y="30" width="128" height="76" rx="7"/>
+          <text class="lbl" x="622" y="52">Report</text>
+          <text class="sub" x="622" y="70">per audience,</text>
+          <text class="sub" x="622" y="84">evidence-backed</text>
+          <text class="num" x="622" y="100">PTES 7 · ATT&amp;CK</text>
+
+          <path class="edge-accent" d="M152 63 l6 5 -6 5"/>
+          <path class="edge-accent" d="M300 63 l6 5 -6 5"/>
+          <path class="edge-accent" d="M448 63 l6 5 -6 5"/>
+          <path class="edge-accent" d="M596 63 l6 5 -6 5"/>
+
+          <line class="edge" x1="20" y1="122" x2="740" y2="122"/>
+          <text class="sub" x="20" y="140">Phase gates: one step forward at a time, free backtracking when new facts invalidate a conclusion.</text>
+
+          <rect class="box" x="20" y="170" width="350" height="146" rx="8"/>
+          <text class="sub" x="34" y="192">GUARANTEES</text>
+          <text class="sub" x="34" y="216">· Scope and authorization recorded before testing</text>
+          <text class="sub" x="34" y="236">· Every finding traceable to a test and an artefact</text>
+          <text class="sub" x="34" y="256">· Coverage stated as tested ÷ applicable</text>
+          <text class="sub" x="34" y="276">· One report readable by engineer, manager, auditor</text>
+          <text class="sub" x="34" y="296">· A defensible reason for every skipped phase</text>
+
+          <rect class="box" x="390" y="170" width="350" height="146" rx="8"/>
+          <text class="sub" x="404" y="192">DOES NOT GUARANTEE</text>
+          <text class="sub" x="404" y="216">· Completeness — no list enumerates every flaw</text>
+          <text class="sub" x="404" y="236">· Correct severity — CVSS is context-free</text>
+          <text class="sub" x="404" y="256">· Safety — tools still break things</text>
+          <text class="sub" x="404" y="276">· Skill — a spine is not judgement</text>
+          <text class="sub" x="404" y="296">· That the client will act on any of it</text>
+        </svg>
+        <figcaption><b>Figure 2.</b> A composition, not a hierarchy. Each stage cites the document that governs it, so a reader can check the rule that was applied rather than trusting the narrative.</figcaption>
+      </figure>
+
+      <p>The guarantees are real but limited. A composed spine gives you a defensible scope, a traceable chain from test to evidence to finding, a coverage number you can explain, and a report that several audiences can read. It does not give you completeness — OWASP's own guidance is that no tool comprehensively covers the Top 10, and ATT&amp;CK says the same about its technique list. It does not give you correct severity, because CVSS scores context-free impact while your client's risk depends on context. And it does not give you judgement. The methodology is the part you can hand to a reviewer; the findings still depend on who ran the test and what they noticed.</p>
+      <p>If you take one practice from all of this, take version pinning. Cite WSTG v4.2, not "the WSTG". Cite the OWASP Top 10 edition that was current when the work was done — which, since December 2025, is <a href="owasp-top-10-history.html">the 2025 edition</a>, not 2021. Pin PTES 1.0 as the frozen text it is. A methodology whose version you cannot name is a mood, not a method. Pin it, and read <a href="what-is-owasp.html">what OWASP actually is</a> before quoting its documents.</p>
+
+      <div class="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>PTES defines seven phases, each ending in a deliverable; implementations that use nine operational stages split intelligence gathering and post exploitation, and run threat modelling alongside enumeration and analysis.</li>
+          <li>The WSTG is a 97-test catalogue (v4.2) for web applications, not an engagement methodology; the stable version is what you cite.</li>
+          <li>NIST SP 800-115 supplies assessment vocabulary and four penetration-testing phases, and explicitly declines to endorse one methodology over another.</li>
+          <li>OSSTMM measures exposure (rav, STAR) and covers physical and human channels, but its no-derivatives licence constrains reuse.</li>
+          <li>ATT&amp;CK is a behaviour knowledge base — use it to align findings with detection, never as a test plan.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2 id="sources">Sources</h2>
+        <ol>
+          <li><a href="https://github.com/pentest-standard/docs" rel="noopener">PTES documentation repository — unofficial GitHub mirror, GFDL 1.2</a></li>
+          <li><a href="https://github.com/pentest-standard/docs/blob/master/faq.rst" rel="noopener">PTES FAQ: origin of the standard — PTES project</a></li>
+          <li><a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">OWASP Web Security Testing Guide — project page</a></li>
+          <li><a href="https://wstg.owasp.org/" rel="noopener">OWASP WSTG stable guide (v4.2)</a></li>
+          <li><a href="https://csrc.nist.gov/pubs/sp/800/115/final" rel="noopener">NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (September 2008)</a></li>
+          <li><a href="https://www.isecom.org/OSSTMM.3.pdf" rel="noopener">OSSTMM 3 — ISECOM (14 December 2010)</a></li>
+          <li><a href="https://attack.mitre.org/" rel="noopener">MITRE ATT&amp;CK — knowledge base of adversary behaviour</a></li>
+          <li><a href="https://attack.mitre.org/resources/versions/" rel="noopener">ATT&amp;CK version history (v20.1 current)</a></li>
+          <li><a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/" rel="noopener">ATT&amp;CK terms of use — The MITRE Corporation</a></li>
+          <li><a href="https://owasp.org/www-project-top-ten/" rel="noopener">OWASP Top 10 — project page</a></li>
+          <li><a href="https://owasp.org/www-project-application-security-verification-standard/" rel="noopener">OWASP ASVS 5.0.0 — project site</a></li>
+          <li><a href="https://top10.owasp.org/2021/A00_2021_How_to_use_the_OWASP_Top_10_as_a_standard/" rel="noopener">How to use the OWASP Top 10 as a standard — OWASP</a></li>
+        </ol>
+      </div>
+
+      <div class="article-footer">
+        <div class="article-author">
+          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka">
+          <div class="who">
+            <b>Uladzislau Murashka</b>
+            <span>Offensive security · AI &amp; automation engineering · <a href="https://www.sm0k3.net" rel="noopener">sm0k3.net</a></span>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.0.0</a>
+          <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="More articles">
+        <a class="prev" href="what-is-owasp-wstg.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">What is the OWASP Web Security Testing Guide?</span>
+        </a>
+        <a class="next" href="what-is-owasp.html">
+          <span class="dir">Next</span>
+          <span class="ttl">What is OWASP, and why does it matter?</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" style="font-size:15px">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resources.html">Resources</a>
+        <a href="index.html">Articles</a>
+        <a href="../docs.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  /* article-only behaviour: reading progress + TOC highlighting */
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+</body>
+</html>

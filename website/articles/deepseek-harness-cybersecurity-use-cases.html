@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek Harness in cybersecurity: real use cases — dsh-redteam</title>
+<meta name="description" content="Agents are useful where work is repetitive, evidence-heavy and tool-mediated. They are dangerous where authority has to be human. Five security use cases, each with the control that keeps it honest.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/deepseek-harness-cybersecurity-use-cases.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepSeek Harness in cybersecurity: real use cases">
+<meta property="og:description" content="Agents are useful where work is repetitive, evidence-heavy and tool-mediated. They are dangerous where authority has to be human. Five security use cases, each with the control that keeps it honest.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/deepseek-harness-cybersecurity-use-cases.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "DeepSeek Harness in cybersecurity: real use cases",
+  "description": "Agents are useful where work is repetitive, evidence-heavy and tool-mediated. They are dangerous where authority has to be human. Five security use cases, each with the control that keeps it honest.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Person", "name": "Uladzislau Murashka", "url": "https://www.sm0k3.net",
+              "sameAs": ["https://www.linkedin.com/in/sm0k3/", "https://github.com/sm0k3net"] },
+  "publisher": { "@type": "Organization", "name": "dsh-redteam", "url": "https://sm0k3net.github.io/dsh-redteam/" },
+  "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/deepseek-harness-cybersecurity-use-cases.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="index.html" aria-current="page">Articles</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">DeepSeek Harness</a></p>
+      <h1>DeepSeek Harness in cybersecurity: real use cases</h1>
+      <p class="article-deck">Agents are useful where work is repetitive, evidence-heavy and tool-mediated. They are dangerous where authority has to be human. Five security use cases, each with the control that keeps it honest.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>9 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#frame">The question is not whether the agent can do it</a></li>
+        <li><a href="#use-cases">Five use cases that hold up</a></li>
+        <li><a href="#controls">Control design: what actually constrains an agent</a></li>
+        <li><a href="#misfit">Where it does not fit</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <h2 id="frame">The question is not whether the agent can do it</h2>
+      <p>Given a shell, a browser and a set of security tools, a capable model can do a great deal of what a junior tester does in the first two days of an engagement. That is not the interesting question. The interesting question is which of those actions should require a human decision, and whether the runtime can enforce that decision rather than suggest it.</p>
+      <p>Three properties separate work that suits an agent from work that only looks like it does:</p>
+      <ul>
+        <li><strong>Repetition.</strong> The task has a stable shape and is performed many times: parsing scan output, correlating a CVE against an asset inventory, turning a traffic capture into an endpoint list. Agents do not get bored, and they do not skip the tenth item to finish early.</li>
+        <li><strong>Evidence weight.</strong> The value is in the record, not the click. A triage note or a recon inventory is only useful if it is complete, timestamped and reproducible. A runtime that logs every tool call and result is a better fit than a chat window that forgets.</li>
+        <li><strong>Tool mediation.</strong> The action goes through a known tool with a known interface. HTTP requests, Nmap invocations and OSINT lookups can be bounded, rate-limited and validated. A judgement call about whether a production outage is acceptable cannot.</li>
+      </ul>
+      <p>Now invert the list. Work that requires authority — authorising a test, accepting risk, deciding that an exploit is proportionate, signing a report, notifying a regulator — is exactly where an agent must not be the decision-maker. Not because a model cannot produce a plausible answer, but because accountability cannot be delegated to a process that has no standing to accept it.</p>
+
+      <figure style="overflow-x:auto">
+        <svg class="dgm" style="min-width:700px" viewBox="0 0 760 430" role="img" aria-label="Matrix plotting five security use cases by authority required and evidence weight; a dashed vertical line marks where human authorisation becomes mandatory.">
+          <title>Security use cases by authority and evidence weight</title>
+          <defs>
+            <marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10 Z" style="fill:var(--line-strong)"/>
+            </marker>
+          </defs>
+
+          <text class="sub" x="30" y="34">evidence weight — conversational → client deliverable</text>
+          <text class="sub" x="520" y="34">human decision required</text>
+          <line class="edge" x1="520" y1="44" x2="520" y2="356" stroke-dasharray="4 4" marker-end="url(#b1)"/>
+
+          <line class="edge" x1="80" y1="360" x2="700" y2="360" marker-end="url(#b1)"/>
+          <line class="edge" x1="80" y1="360" x2="80" y2="54" marker-end="url(#b1)"/>
+          <text class="sub" x="300" y="404">authority required to act →</text>
+
+          <rect class="box" x="140" y="240" width="150" height="44" rx="8"/>
+          <text class="lbl" x="154" y="259">Triage &amp; enrichment</text>
+          <text class="sub" x="154" y="275">read-only lookups</text>
+
+          <rect class="box" x="250" y="170" width="160" height="44" rx="8"/>
+          <text class="lbl" x="264" y="189">Recon &amp; inventory</text>
+          <text class="sub" x="264" y="205">scoped, rate-limited</text>
+
+          <rect class="box" x="170" y="92" width="180" height="44" rx="8"/>
+          <text class="lbl" x="184" y="111">Detection engineering</text>
+          <text class="sub" x="184" y="127">drafts and mappings</text>
+
+          <rect class="box" x="560" y="150" width="160" height="44" rx="8"/>
+          <text class="lbl" x="574" y="169">Web / API assessment</text>
+          <text class="sub" x="574" y="185">bounded probing</text>
+
+          <rect class="box" x="150" y="300" width="180" height="44" rx="8"/>
+          <text class="lbl" x="164" y="319">Reporting &amp; hand-off</text>
+          <text class="sub" x="164" y="335">draft; human signs</text>
+
+          <text class="sub" x="96" y="72">high</text>
+          <text class="sub" x="96" y="340">low</text>
+          <text class="sub" x="96" y="378">agent acts</text>
+          <text class="sub" x="636" y="378">operator acts</text>
+        </svg>
+        <figcaption><b>Authority, not difficulty, decides placement.</b> Triage and detection work sit left of the gate because the agent can read and draft without asking. Web and API assessment sits right of it: the actions are technically easy for a model, which is precisely why an operator has to authorise them.</figcaption>
+      </figure>
+
+      <p>Difficulty and risk are different axes: a web assessment is easier for a model than a detection-rule review, yet its blast radius is higher.</p>
+
+      <h2 id="use-cases">Five use cases that hold up</h2>
+
+      <h3>1. Triage and enrichment</h3>
+      <p>An alert arrives with an IP, a hostname and a hash. The agent's job is to gather context: resolve the address, check reputation and exposure sources, map the hash to known advisories, find the asset in the inventory, and write each observation into a structured record. This is repetition with a paper trail, which is the sweet spot.</p>
+      <p><strong>What it must not do</strong> is act on the alert: close the ticket, suppress the rule, block the address at the perimeter or email the client. Those are operational decisions with consequences outside the record.</p>
+      <p><strong>Control:</strong> read-only tools, a narrow credential set, and evidence capture on every lookup. The runtime's job is to make the reads cheap and the writes to production impossible — not to trust a system prompt that says "do not remediate".</p>
+
+      <h3>2. Reconnaissance and asset inventory under written scope</h3>
+      <p>Scope in, inventory out. The agent runs discovery and fingerprinting tools, records each host, port and service as a fact and an asset, deduplicates, and stops at the boundary of the authorised range. This is the clearest case for an agent in offensive work because it is high-volume, low-judgement and naturally structured.</p>
+      <p><strong>What it must not do:</strong> expand scope because a discovered host "looks related", scan the internet, or raise rates to finish faster. The first exceeds the authorisation, the second turns a scoped test into indiscriminate scanning, and the third is how outages happen.</p>
+      <p><strong>Control:</strong> scope as code with exclusions that win, per-call target validation, rate and request caps, and an audit entry for every refusal. A domain that matches a suffix is still checked per host; a CIDR exclusion that overlaps an in-scope range still refuses the range.</p>
+
+      <h3>3. Web and API assessment assistance</h3>
+      <p>The agent reads the application, selects the applicable OWASP WSTG tests, checks headers and cookie flags, drives a real browser through JavaScript-rendered and authenticated flows, discovers API endpoints from specifications and observed traffic, and probes one parameter at a time with bounded payloads. It is genuinely useful at the tedious edges of a manual assessment.</p>
+      <p><strong>What it must not do:</strong> fire destructive payloads, brute-force credentials, attack a production dependency that was never in scope, or declare an exploit "confirmed" from an ambiguous response.</p>
+      <p><strong>Control:</strong> bounded request budgets and rates, same-origin restrictions, a WSTG identifier attached to every finding, and a human who reviews anything labelled exploitation before it runs. The agent produces candidates and evidence; the tester owns the conclusion.</p>
+
+      <h3>4. Detection engineering and purple-team mapping</h3>
+      <p>Given a technique, a log source and a hypothesis, the agent can draft a detection rule, map it to MITRE ATT&amp;CK, list the telemetry it needs, and write the test procedure that would validate it. It can also read an existing rule set and point out techniques with no coverage — a review task that humans consistently postpone.</p>
+      <p><strong>What it must not do:</strong> deploy rules to production, claim coverage because a rule exists, or treat a technique mapping as proof that the behaviour would be detected.</p>
+      <p><strong>Control:</strong> drafts only, a review and merge gate outside the agent, and citations from a maintained knowledge base rather than recalled technique ids. Coverage claims need test evidence, not a plausible paragraph.</p>
+
+      <h3>5. Reporting and evidence hand-off</h3>
+      <p>Findings, evidence, hashes, an audit trail and a template: the agent assembles the deliverable from what was recorded, not from what it remembers. It writes the narrative, applies CVSS and mappings already stored on each finding, and produces the formats the client asked for.</p>
+      <p><strong>What it must not do:</strong> invent a finding, soften a severity without a reason, rewrite evidence, or mark a report final before the engagement is closed.</p>
+      <p><strong>Control:</strong> generate from the store, keep evidence immutable and hashed, distinguish drafts from final deliverables, and require a named human to sign. The agent can write the report; it cannot be the author of record.</p>
+
+      <h2 id="controls">Control design: what actually constrains an agent</h2>
+      <p>Every failed "AI security agent" story reduces to the same mistake: the constraint lived in the prompt. A system prompt is an instruction to a stochastic model, not a policy. It can be ignored, argued around, truncated by context, or overridden by a later message. Controls that survive contact with a real engagement are enforced in code, at the boundary where the action happens, and recorded where they cannot be edited afterwards.</p>
+
+      <figure style="overflow-x:auto">
+        <svg class="dgm" style="min-width:700px" viewBox="0 0 760 400" role="img" aria-label="Control stack diagram: authorisation by a human, scope validation, approval for irreversible actions, confined execution, hashed evidence and an append-only audit trail.">
+          <title>The control stack around an agent action</title>
+          <defs>
+            <marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10 Z" style="fill:var(--line-strong)"/>
+            </marker>
+          </defs>
+
+          <rect class="box-accent" x="40" y="46" width="470" height="52" rx="8"/>
+          <text class="lbl" x="56" y="68">1 · Authorisation</text>
+          <text class="sub" x="56" y="86">written scope and Rules of Engagement, accepted by a named human</text>
+
+          <rect class="box" x="40" y="112" width="470" height="52" rx="8"/>
+          <text class="lbl" x="56" y="134">2 · Scope validation</text>
+          <text class="sub" x="56" y="152">target resolved and checked before an approval exists; exclusions win</text>
+
+          <rect class="box" x="40" y="178" width="470" height="52" rx="8"/>
+          <text class="lbl" x="56" y="200">3 · Approval</text>
+          <text class="sub" x="56" y="218">irreversible actions wait for an operator; no answer means deny</text>
+
+          <rect class="box" x="40" y="244" width="470" height="52" rx="8"/>
+          <text class="lbl" x="56" y="266">4 · Confined execution</text>
+          <text class="sub" x="56" y="284">argv arrays, no shell interpolation, timeouts, sandboxed file effects</text>
+
+          <rect class="box" x="40" y="310" width="470" height="52" rx="8"/>
+          <text class="lbl" x="56" y="332">5 · Evidence and audit</text>
+          <text class="sub" x="56" y="350">SHA-256 captures, append-only trail, report generated from the store</text>
+
+          <line class="edge" x1="275" y1="98" x2="275" y2="110" marker-end="url(#c1)"/>
+          <line class="edge" x1="275" y1="164" x2="275" y2="176" marker-end="url(#c1)"/>
+          <line class="edge" x1="275" y1="230" x2="275" y2="242" marker-end="url(#c1)"/>
+          <line class="edge" x1="275" y1="296" x2="275" y2="308" marker-end="url(#c1)"/>
+
+          <text class="sub" x="540" y="66">human</text>
+          <text class="sub" x="540" y="132">code</text>
+          <text class="sub" x="540" y="198">human gate</text>
+          <text class="sub" x="540" y="264">process</text>
+          <text class="sub" x="540" y="330">storage</text>
+          <text class="sub" x="40" y="386">each layer answers a different question; none of them is "the model was asked nicely"</text>
+        </svg>
+        <figcaption><b>Controls stack; they do not substitute for each other.</b> Authorisation decides whether the work may exist at all, scope decides which targets, approval decides which actions, execution limits the damage, and evidence makes the whole chain reviewable afterwards.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Control</th><th>Enforced at</th><th>Fails how</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Written authorisation</td><td>Human, before the first packet</td><td>Gated phases refuse to start without acceptance</td></tr>
+            <tr><td>Scope</td><td>Every outward-facing call, in code</td><td>Out-of-scope target refused before an approval exists</td></tr>
+            <tr><td>Approval</td><td>Irreversible action boundary</td><td>No answer, denial or expiry returns a refusal</td></tr>
+            <tr><td>Execution confinement</td><td>Process spawn and file effects</td><td>Bad argument rejected; timeout and output caps apply</td></tr>
+            <tr><td>Evidence integrity</td><td>Write-once vault with hashes</td><td>A record cannot be overwritten; a hand-off is verifiable</td></tr>
+            <tr><td>Audit</td><td>Append-only log</td><td>History cannot be rewritten by tool or report</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Two details make the difference between a control and a gesture. First, order: the scope check must happen <em>before</em> the approval request, or an operator is asked to authorise a target they never agreed to test. Second, fail-closed behaviour: a missing answerer, an expired request or a cancelled call must return a denial, not proceed. DeepSeek Harness implements the approval seam this way — the outcome vocabulary is closed, and only <code>allowed-once</code> opens the gate.</p>
+      <p>It is worth being precise about what the harness itself guarantees. Its sandbox bounds filesystem effects, with a deliberate <code>danger-full-access</code> mode that bypasses confinement; it does not bound network reach or process visibility. So "the agent runs sandboxed" is not a security claim on its own. The boundary is the operating-system account, the container and the network policy, and the plugin's own scope logic on top.</p>
+
+      <figure>
+        <img src="../assets/img/scope-light.png" width="820" height="1000" alt="Scope and Rules of Engagement drawer with targets, exclusions, CIDR ranges, domains and the authorisation checkbox" loading="lazy">
+        <figcaption><b>Scope as an object, not a paragraph.</b> Targets, CIDRs, domains and exclusions are separate fields; acceptance is a recorded operator action that unlocks gated phases. The Rules of Engagement text is what the report later cites as authorisation.</figcaption>
+      </figure>
+
+      <p>One more property deserves attention: <strong>authority must be unavailable to the agent, not merely discouraged.</strong> If a tool exists that can accept authorisation, switch a security mode or resolve an approval, a sufficiently creative model will eventually be talked into calling it. The robust design keeps those operations outside the agent's tool set entirely and rejects them at the engine for any actor that is not the operator. That is what <a href="dsh-redteam-plugin-guide.html">dsh-redteam</a> does with its Rules of Engagement, mode switch and approval resolution — and it is the pattern to copy, whether or not you use that plugin.</p>
+
+      <h2 id="misfit">Where it does not fit</h2>
+      <p>Some security work should stay human or stay offline, and no amount of tooling changes that:</p>
+      <ul>
+        <li><strong>Unattended scanning of the internet.</strong> An agent that hunts for vulnerable hosts without a named target is not doing authorised testing; it is building a target list. Scope enforcement exists to make that refusal explicit.</li>
+        <li><strong>Exploitation without authorisation.</strong> The technical capability is not the constraint. A model can write an exploit; it cannot accept the legal and operational responsibility for running one.</li>
+        <li><strong>Destructive testing on production.</strong> Availability impact is a business decision, not a tool parameter. If a test can take a service down, a human decides whether and when.</li>
+        <li><strong>Regulated decisions.</strong> Breach notification, disclosure timelines, risk acceptance and audit attestations have owners. An agent can prepare the evidence; it cannot be the accountable party.</li>
+        <li><strong>Secret handling beyond the engagement.</strong> Credentials, personal data and client evidence need a retention policy. Automating collection without a deletion plan makes the exposure worse.</li>
+      </ul>
+      <p>The practical test: can the action be bounded by a tool interface, and can its result be recorded as evidence? If either answer is no, the task needs a human for the whole action.</p>
+      <p>That is the frame I use when evaluating any agent runtime for security work, including <a href="what-is-deepseek-harness.html">DeepSeek Harness</a>. The harness supplies the loop, the log, the approval seam and the extension model; the security properties come from the layer built on top. The <a href="dsh-redteam-plugin-guide.html">dsh-redteam guide</a> shows one implementation of that layer, with its phases, scope checks and hashed evidence — useful as a worked example even if you build your own.</p>
+
+      <div class="takeaways">
+        <h2>Key takeaways</h2>
+        <ul>
+          <li>Favour agents for repetitive, evidence-heavy, tool-mediated work; keep authority with humans for decisions that carry accountability.</li>
+          <li>The five use cases that hold up are triage, scoped recon, web/API assessment assistance, detection engineering and reporting — each with a clearly stated "must not" and a technical control.</li>
+          <li>A prompt is not a control. Enforcement has to sit at the action boundary, in code, with a fail-closed default.</li>
+          <li>Order matters: validate scope before asking for approval, and make authority unavailable to the agent rather than discouraged.</li>
+          <li>Harness-level sandboxing bounds file effects only; network, process and legal boundaries remain the operator's responsibility.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/approval.md" rel="noopener">User approval subsystem — closed, fail-closed outcomes — DeepSeek Harness docs</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/sandbox.md" rel="noopener">Process sandbox — filesystem-effect modes and enforcement limits — DeepSeek Harness docs</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/tool-execution-pipeline.md" rel="noopener">Tool execution pipeline — pre-execute, approval, execute, post-execute — DeepSeek Harness docs</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md" rel="noopener">dsh-redteam safety model — scope, approvals, audit, evidence and secrets</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md" rel="noopener">dsh-redteam architecture — operator-only actions and security invariants</a></li>
+          <li><a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">OWASP Web Security Testing Guide — test catalogue used for web assessment scoping</a></li>
+          <li><a href="https://csrc.nist.gov/pubs/sp/800/115/final" rel="noopener">NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment</a></li>
+          <li><a href="https://attack.mitre.org/" rel="noopener">MITRE ATT&amp;CK — technique knowledge base for detection mapping</a></li>
+          <li><a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener">DeepSeek Harness repository — runtime, profiles and plugin model</a></li>
+        </ol>
+      </div>
+
+      <div class="article-footer">
+        <div class="article-author">
+          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka">
+          <div class="who">
+            <b>Uladzislau Murashka</b>
+            <span>Offensive security · AI &amp; automation engineering · <a href="https://www.sm0k3.net" rel="noopener">sm0k3.net</a></span>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.0.0</a>
+          <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="More articles">
+        <a class="prev" href="what-is-deepseek-harness.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">What is DeepSeek Harness?</span>
+        </a>
+        <a class="next" href="dsh-redteam-plugin-guide.html">
+          <span class="dir">Next</span>
+          <span class="ttl">The dsh-redteam plugin: guidance and use cases</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" style="font-size:15px">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" style="width:24px;height:24px">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resources.html">Resources</a>
+        <a href="index.html">Articles</a>
+        <a href="../docs.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  /* article-only behaviour: reading progress + TOC highlighting */
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+</body>
+</html>

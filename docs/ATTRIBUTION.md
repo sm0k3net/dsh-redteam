@@ -21,8 +21,12 @@ classification metadata. They are not verbatim copies of the upstream documents.
 - **OWASP Top 10** — Web 2021, API 2023, LLM 2025 and Mobile 2024 families. Upstream:
   <https://owasp.org/www-project-top-ten/>, <https://owasp.org/API-Security/>,
   <https://genai.owasp.org/llm-top-10/> and
-  <https://owasp.org/www-project-mobile-top-10/>. OWASP project content, CC BY-SA 4.0.
-- **NIST SP 800-115** — four assessment phases and test types. Upstream:
+  <https://owasp.org/www-project-mobile-top-10/>. OWASP project content: the current Top 10
+  web pages are CC BY 3.0, the 2017 PDF edition is CC BY-SA 4.0, and the API, LLM and Mobile
+  lists are CC BY-SA 4.0. The OWASP Top 10:2025 edition is the current web release; the bundled
+  knowledge base still ships the 2021 web families.
+- **NIST SP 800-115** — three-phase assessment lifecycle plus the four-phase penetration test
+  method and test types. Upstream:
   <https://csrc.nist.gov/pubs/sp/800/115/final>. U.S. Government work, public domain.
 - **MITRE ATT&CK Enterprise** — 57 technique ids, names, tactics and summaries. Upstream:
   <https://attack.mitre.org/>. MITRE ATT&CK terms of use; attribution required.

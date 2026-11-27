@@ -3,4 +3,14 @@
   <url><loc>https://sm0k3net.github.io/dsh-redteam/</loc><priority>1.0</priority></url>
   <url><loc>https://sm0k3net.github.io/dsh-redteam/resources.html</loc><priority>0.8</priority></url>
   <url><loc>https://sm0k3net.github.io/dsh-redteam/docs.html</loc><priority>0.8</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/</loc><priority>0.7</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-methodologies.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/owasp-top-10-history.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp-wstg.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/nmap-scanning-guide.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/top-open-source-pentest-tools.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/what-is-deepseek-harness.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/deepseek-harness-cybersecurity-use-cases.html</loc><priority>0.6</priority></url>
+  <url><loc>https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html</loc><priority>0.6</priority></url>
 </urlset>
