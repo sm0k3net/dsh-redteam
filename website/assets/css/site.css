@@ -16,7 +16,7 @@
   --text: #e9ecf1;
   --text-soft: #c3c9d4;
   --muted: #98a1b0;
-  --faint: #6f7887;
+  --faint: #7e8796;
 
   --accent: #ff7a7f;
   --accent-strong: #d92d33;
@@ -58,7 +58,7 @@
   --text: #10141c;
   --text-soft: #2b3240;
   --muted: #59616f;
-  --faint: #7c8492;
+  --faint: #636b79;
 
   --accent: #b3121a;
   --accent-strong: #a20f16;
@@ -262,6 +262,35 @@ code, kbd, pre { font-family: var(--mono); }
 
 .nav-toggle { display: none; }
 
+.header-cta { gap: 7px; padding: 7px 13px; height: 35px; font-size: 13px; }
+.header-cta svg { width: 15px; height: 15px; }
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.nav a { position: relative; }
+.nav a[aria-current="location"] { color: var(--text); }
+.nav a[aria-current="location"]::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-strong);
+}
+
 /* ---------------------------------------------------------------- buttons */
 .btn {
   display: inline-flex;
@@ -299,6 +328,19 @@ code, kbd, pre { font-family: var(--mono); }
 
 .btn svg { width: 16px; height: 16px; }
 
+.link-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 2px;
+  padding: 6px 2px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.link-ghost:hover { color: var(--text); text-decoration: none; }
+.link-ghost svg { width: 15px; height: 15px; }
+
 /* ---------------------------------------------------------------- hero */
 .hero {
   position: relative;
@@ -333,6 +375,14 @@ code, kbd, pre { font-family: var(--mono); }
   gap: clamp(28px, 4vw, 56px);
   align-items: center;
 }
+
+/* grid children must be allowed to shrink below their content width */
+.hero-grid > *,
+.doc-layout > *,
+.safety > *,
+.split > *,
+.steps > *,
+.footer-grid > * { min-width: 0; }
 
 .hero h1 {
   font-size: clamp(2.35rem, 5.1vw, 4rem);
@@ -993,10 +1043,12 @@ code, kbd, pre { font-family: var(--mono); }
   margin-top: 34px;
   padding-top: 22px;
   border-top: 1px solid var(--line);
-  color: var(--faint);
+  color: var(--muted);
   font-size: 12.5px;
 }
 .footer-bottom .disclaimer { max-width: 70ch; color: var(--muted); }
+.footer-bottom .site-meta { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.01em; color: var(--muted); }
+.footer-bottom .site-meta .sep { color: var(--faint); }
 
 /* ---------------------------------------------------------------- utilities */
 .muted { color: var(--muted); }
@@ -1015,20 +1067,160 @@ code, kbd, pre { font-family: var(--mono); }
   border: 0;
 }
 
+/* ---------------------------------------------------------------- motion
+   Every effect is CSS-driven and gated behind prefers-reduced-motion.
+   Durations stay in the 150-700 ms band; the only loop is the ambient hero
+   glow, which is deliberately slow enough to read as light, not movement. */
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes node-settle {
+  0% { border-color: var(--line); box-shadow: 0 0 0 0 transparent; }
+  35% { border-color: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  100% { border-color: var(--line); box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* hero entrance — one short rise per block, 70 ms apart */
+html.js .hero-enter > * { animation: hero-rise 0.55s cubic-bezier(0.22, 0.72, 0.24, 1) both; }
+html.js .hero-enter > *:nth-child(1) { animation-delay: 40ms; }
+html.js .hero-enter > *:nth-child(2) { animation-delay: 110ms; }
+html.js .hero-enter > *:nth-child(3) { animation-delay: 180ms; }
+html.js .hero-enter > *:nth-child(4) { animation-delay: 250ms; }
+html.js .hero-enter > *:nth-child(5) { animation-delay: 320ms; }
+html.js .hero-enter > *:nth-child(6) { animation-delay: 390ms; }
+html.js .hero-float { animation: hero-rise 0.6s cubic-bezier(0.22, 0.72, 0.24, 1) 520ms both; }
+
+/* inner-page heroes get the same, shorter */
+html.js .doc-hero > .wrap > * { animation: hero-rise 0.5s cubic-bezier(0.22, 0.72, 0.24, 1) both; }
+html.js .doc-hero > .wrap > *:nth-child(1) { animation-delay: 40ms; }
+html.js .doc-hero > .wrap > *:nth-child(2) { animation-delay: 110ms; }
+html.js .doc-hero > .wrap > *:nth-child(3) { animation-delay: 180ms; }
+html.js .doc-hero > .wrap > *:nth-child(4) { animation-delay: 240ms; }
+
+/* ambient accent glow beneath the hero frame (18 s loop, opacity only) */
+.hero-shot::after { animation: glow-breathe 18s ease-in-out infinite; }
+
+/* staggered reveal inside repetitive grids */
+html.js .grid-3 > .reveal:nth-child(3n + 2),
+html.js .doc-grid > .reveal:nth-child(3n + 2),
+html.js .steps > .reveal:nth-child(2),
+html.js .policy > .reveal:nth-child(2),
+html.js .trust-inner > .reveal:nth-child(2) { transition-delay: 70ms; }
+html.js .grid-3 > .reveal:nth-child(3n + 3),
+html.js .doc-grid > .reveal:nth-child(3n + 3),
+html.js .steps > .reveal:nth-child(3),
+html.js .policy > .reveal:nth-child(3),
+html.js .trust-inner > .reveal:nth-child(3) { transition-delay: 140ms; }
+html.js .trust-inner > .reveal:nth-child(4) { transition-delay: 210ms; }
+
+/* ---------------------------------------------------------------- flow motif
+   Scope -> evidence, drawn once when the strip scrolls into view. */
+.flow-caption {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.flow {
+  display: flex;
+  align-items: center;
+  margin: 0 0 clamp(26px, 3.5vw, 40px);
+  padding: 0;
+}
+.flow-node {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.flow-t { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.flow-s { font-family: var(--mono); font-size: 10px; letter-spacing: 0.02em; color: var(--faint); white-space: nowrap; }
+.flow-edge {
+  position: relative;
+  flex: 1 1 20px;
+  min-width: 20px;
+  align-self: center;
+  height: 1px;
+  margin-inline: 7px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.flow-edge i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  transform: none;
+  transform-origin: left center;
+}
+html.js .flow-edge i {
+  transform: scaleX(0);
+  transition: transform 0.42s cubic-bezier(0.3, 0.75, 0.25, 1);
+}
+html.js .flow.in .flow-edge i { transform: scaleX(1); }
+html.js .flow.in .flow-node { animation: node-settle 0.5s ease-out both; }
+html.js .flow.in .flow-edge:nth-child(2) i { transition-delay: 80ms; }
+html.js .flow.in .flow-edge:nth-child(4) i { transition-delay: 140ms; }
+html.js .flow.in .flow-edge:nth-child(6) i { transition-delay: 200ms; }
+html.js .flow.in .flow-edge:nth-child(8) i { transition-delay: 260ms; }
+html.js .flow.in .flow-edge:nth-child(10) i { transition-delay: 320ms; }
+html.js .flow.in .flow-edge:nth-child(12) i { transition-delay: 380ms; }
+html.js .flow.in .flow-node:nth-child(3) { animation-delay: 80ms; }
+html.js .flow.in .flow-node:nth-child(5) { animation-delay: 140ms; }
+html.js .flow.in .flow-node:nth-child(7) { animation-delay: 200ms; }
+html.js .flow.in .flow-node:nth-child(9) { animation-delay: 260ms; }
+html.js .flow.in .flow-node:nth-child(11) { animation-delay: 320ms; }
+html.js .flow.in .flow-node:nth-child(13) { animation-delay: 380ms; }
+
+/* ---------------------------------------------------------------- link rows */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 20px;
+  font-size: 13.5px;
+}
+.link-row a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-weight: 600; }
+.link-row a:hover { color: var(--accent); text-decoration: none; }
+.link-row svg { width: 15px; height: 15px; }
+.doc-hero .link-row { margin-top: 18px; }
+
 /* Progressive enhancement: content is visible by default and only hidden once
    JS has confirmed it can observe the element. */
 .reveal { opacity: 1; transform: none; }
-html.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
-html.js .reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  html.js .reveal { opacity: 1; transform: none; transition: none; }
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s cubic-bezier(0.22, 0.72, 0.24, 1), transform 0.5s cubic-bezier(0.22, 0.72, 0.24, 1);
 }
+html.js .reveal.in { opacity: 1; transform: none; }
 @media print {
   html.js .reveal { opacity: 1; transform: none; }
+  html.js .hero-enter > *,
+  html.js .hero-float,
+  html.js .doc-hero > .wrap > * { animation: none; opacity: 1; transform: none; }
 }
 
 /* ---------------------------------------------------------------- responsive */
 @media (max-width: 1000px) {
+  .header-inner { gap: 14px; }
+  .nav { gap: 2px; margin-left: 4px; }
+  .nav a { padding: 7px 9px; font-size: 14px; }
+  .header-cta { padding: 7px 11px; font-size: 12.5px; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-shot { max-width: 620px; }
   .float-card { right: 8px; }
@@ -1041,8 +1233,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .doc-nav .grp { width: 100%; }
 }
 
-@media (max-width: 720px) {
-  body { font-size: 16px; }
+@media (max-width: 980px) {
   .nav { display: none; }
   .nav-toggle { display: inline-flex; }
   .nav.open {
@@ -1058,6 +1249,19 @@ html.js .reveal.in { opacity: 1; transform: none; }
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
+}
+
+@media (max-width: 880px) {
+  .flow { flex-direction: column; align-items: stretch; }
+  .flow-node { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 9px; padding: 9px 12px; }
+  .flow-edge { flex: none; width: 1px; height: 14px; margin: 2px 0 2px 26px; }
+  .flow-edge i { background: linear-gradient(180deg, var(--accent-strong), var(--accent)); transform-origin: center top; }
+  html.js .flow-edge i { transform: scaleY(0); }
+  html.js .flow.in .flow-edge i { transform: scaleY(1); }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
   .nav.open a { padding: 12px 10px; }
   .grid-3, .grid-2, .doc-grid, .policy, .split, .compare { grid-template-columns: 1fr; }
   .compare-col + .compare-col { border-left: 0; border-top: 1px solid var(--line); }
@@ -1070,4 +1274,23 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .float-card { display: none; }
   .footer-grid { grid-template-columns: 1fr; }
   .step { grid-template-columns: 54px minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .header-cta { width: 36px; padding: 0; justify-content: center; }
+  .header-cta-label { display: none; }
+  .link-ghost { margin-left: 0; }
+}
+
+/* Reduced motion is resolved last: every motion effect collapses to its
+   finished, fully visible state, whatever the viewport. */
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+  html.js .hero-enter > *,
+  html.js .hero-float,
+  html.js .doc-hero > .wrap > * { animation: none; opacity: 1; transform: none; }
+  .hero-shot::after { animation: none; opacity: 0.85; }
+  html.js .flow-edge i,
+  html.js .flow.in .flow-edge i,
+  html.js .flow.in .flow-node { animation: none; transition: none; transform: none; }
 }

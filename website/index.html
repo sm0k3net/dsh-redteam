@@ -89,6 +89,10 @@
           <path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/>
         </svg>
       </a>
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.0.0 source release">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="header-cta-label">Download v1.0.0</span>
+      </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -96,13 +100,14 @@
       </button>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
 </header>
 
 <main id="main">
   <!-- ---------------------------------------------------------------- hero -->
   <section class="hero">
     <div class="wrap hero-grid">
-      <div>
+      <div class="hero-enter">
         <p class="eyebrow">DeepSeek Harness plugin</p>
         <h1>Red team <em>engagements</em>,<br>not chat logs.</h1>
         <p class="lede">
@@ -112,14 +117,18 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn--primary" href="https://github.com/sm0k3net/dsh-redteam#install">
-            Get started
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="btn btn--primary" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">
+            Download v1.0.0
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="btn btn--ghost" href="docs.html">Read the docs</a>
+          <a class="link-ghost" href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+            View source
+          </a>
         </div>
 
-        <div class="install">
+        <div class="install" id="install">
           <div class="install-bar">
             <span class="install-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             install
@@ -137,7 +146,7 @@
           <li><strong>MIT</strong> licence</li>
           <li>DSH <strong>0.2.2-rc.3</strong></li>
           <li><strong>38</strong> agent tools</li>
-          <li><strong>361</strong> tests</li>
+          <li><strong>362</strong> tests</li>
           <li>no runtime deps</li>
         </ul>
       </div>
@@ -149,10 +158,10 @@
             <span class="shot-url">DeepSeek Harness · right sidebar · Red Team</span>
           </div>
           <img src="assets/img/flow-dark.png" data-src-light="assets/img/flow-light.png" data-src-dark="assets/img/flow-dark.png"
-               width="820" height="1000" alt="Red Team panel: PTES phase rail on the left, live Goal–Intent–Fact–Finding–Asset graph in the centre, with the engagement header and security mode badge.">
+               width="820" height="1000" fetchpriority="high" alt="Red Team panel: PTES phase rail on the left, live Goal–Intent–Fact–Finding–Asset graph in the centre, with the engagement header and security mode badge.">
         </figure>
 
-        <div class="float-card" aria-hidden="true">
+        <div class="float-card hero-float" aria-hidden="true">
           <div class="fc-title">
             <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3 20h18L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v5M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             Safe mode · approval required
@@ -168,10 +177,10 @@
   <section class="trust" aria-label="At a glance">
     <div class="wrap" style="padding-inline:0">
       <div class="trust-inner">
-        <div class="trust-item"><div class="n">9</div><div class="l">PTES phases, gated in order</div></div>
-        <div class="trust-item"><div class="n">31</div><div class="l">curated tools in the Kali toolbox</div></div>
-        <div class="trust-item"><div class="n">19</div><div class="l">OSINT connectors, keys never leak</div></div>
-        <div class="trust-item"><div class="n">5</div><div class="l">report formats, English and Russian</div></div>
+        <div class="trust-item reveal"><div class="n" data-count="9">9</div><div class="l">PTES phases, gated in order</div></div>
+        <div class="trust-item reveal"><div class="n" data-count="31">31</div><div class="l">curated tools in the Kali toolbox</div></div>
+        <div class="trust-item reveal"><div class="n" data-count="19">19</div><div class="l">OSINT connectors, keys never leak</div></div>
+        <div class="trust-item reveal"><div class="n" data-count="5">5</div><div class="l">report formats, English and Russian</div></div>
       </div>
     </div>
   </section>
@@ -179,7 +188,7 @@
   <!-- ---------------------------------------------------------------- why -->
   <section class="section" id="why">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">The problem</p>
         <h2 class="h2">Most "AI pentest" setups are a chat window with shell access.</h2>
         <p class="lede">
@@ -216,7 +225,7 @@
   <!-- ---------------------------------------------------------------- capabilities -->
   <section class="section section--band" id="capabilities">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">Capabilities</p>
         <h2 class="h2">One store, two surfaces, no hidden state.</h2>
         <p class="lede">
@@ -268,9 +277,26 @@
   <!-- ---------------------------------------------------------------- workflow -->
   <section class="section" id="workflow">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">Workflow</p>
         <h2 class="h2">Authorize, execute, prove.</h2>
+      </div>
+
+      <p class="flow-caption">From authorization to hashed evidence</p>
+      <div class="flow reveal" role="list" aria-label="Engagement flow from scope to evidence">
+        <div class="flow-node" role="listitem"><span class="flow-t">Scope</span><span class="flow-s">targets, exclusions</span></div>
+        <div class="flow-edge" aria-hidden="true"><i></i></div>
+        <div class="flow-node" role="listitem"><span class="flow-t">RoE</span><span class="flow-s">operator only</span></div>
+        <div class="flow-edge" aria-hidden="true"><i></i></div>
+        <div class="flow-node" role="listitem"><span class="flow-t">Phase</span><span class="flow-s">one step at a time</span></div>
+        <div class="flow-edge" aria-hidden="true"><i></i></div>
+        <div class="flow-node" role="listitem"><span class="flow-t">Tool run</span><span class="flow-s">real exit code</span></div>
+        <div class="flow-edge" aria-hidden="true"><i></i></div>
+        <div class="flow-node" role="listitem"><span class="flow-t">Fact</span><span class="flow-s">evidence linked</span></div>
+        <div class="flow-edge" aria-hidden="true"><i></i></div>
+        <div class="flow-node" role="listitem"><span class="flow-t">Finding</span><span class="flow-s">proof chain</span></div>
+        <div class="flow-edge" aria-hidden="true"><i></i></div>
+        <div class="flow-node" role="listitem"><span class="flow-t">Evidence</span><span class="flow-s">sha-256</span></div>
       </div>
 
       <div class="steps">
@@ -302,7 +328,7 @@
   <!-- ---------------------------------------------------------------- panel gallery -->
   <section class="section section--band" id="panel">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">The panel</p>
         <h2 class="h2">Six tabs, eight drawers, one session.</h2>
         <p class="lede">It docks like any other sidebar tab: drag, split, float, fullscreen, resize — with light, dark and system appearance, English and Russian.</p>
@@ -349,7 +375,7 @@
   <!-- ---------------------------------------------------------------- tools -->
   <section class="section" id="tools">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">Agent surface</p>
         <h2 class="h2">38 tools, six groups, one policy pipeline.</h2>
         <p class="lede">Engagement and graph, execution, wordlists, web and API, evidence, and knowledge. Every call resolves the engagement, checks the Rules of Engagement, validates scope, classifies the tool category and writes an audit entry.</p>
@@ -388,7 +414,7 @@
   <!-- ---------------------------------------------------------------- safety -->
   <section class="section section--band" id="safety">
     <div class="wrap safety">
-      <div>
+      <div class="reveal">
         <p class="eyebrow">Safety model</p>
         <h2 class="h2">Human authority is structural, not a prompt.</h2>
         <p class="lede">
@@ -442,7 +468,7 @@
   <!-- ---------------------------------------------------------------- resources teaser -->
   <section class="section" id="resources-teaser">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">Curated library</p>
         <h2 class="h2">Everything the plugin uses, in one tracked catalogue.</h2>
         <p class="lede">
@@ -474,17 +500,17 @@
   <!-- ---------------------------------------------------------------- docs -->
   <section class="section section--band" id="docs">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">Documentation</p>
         <h2 class="h2">Written to be checked against the code.</h2>
       </div>
       <div class="doc-grid">
-        <a class="doc-card" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/INSTALL.md"><span class="k">Start</span><h3>Installation</h3><p>Requirements, install, Docker access, upgrade, uninstall and backup.</p></a>
-        <a class="doc-card" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md"><span class="k">Guide</span><h3>User guide</h3><p>Every tab and drawer, the approval lifecycle, and four end-to-end workflows.</p></a>
-        <a class="doc-card" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md"><span class="k">Reference</span><h3>Agent tools</h3><p>All 38 tools with parameters, gates and side effects.</p></a>
-        <a class="doc-card" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md"><span class="k">Security</span><h3>Safety model</h3><p>Modes, approvals, scope rules, audit, evidence integrity and egress.</p></a>
-        <a class="doc-card" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md"><span class="k">Internals</span><h3>Architecture</h3><p>Host and client halves, data model, HTTP bridge and the nine invariants.</p></a>
-        <a class="doc-card" href="https://github.com/sm0k3net/dsh-redteam/wiki"><span class="k">Wiki</span><h3>Task guides</h3><p>Quick start, panel tour, Kali toolbox, wordlists, OSINT, troubleshooting and FAQ.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/INSTALL.md"><span class="k">Start</span><h3>Installation</h3><p>Requirements, install, Docker access, upgrade, uninstall and backup.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md"><span class="k">Guide</span><h3>User guide</h3><p>Every tab and drawer, the approval lifecycle, and four end-to-end workflows.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md"><span class="k">Reference</span><h3>Agent tools</h3><p>All 38 tools with parameters, gates and side effects.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md"><span class="k">Security</span><h3>Safety model</h3><p>Modes, approvals, scope rules, audit, evidence integrity and egress.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md"><span class="k">Internals</span><h3>Architecture</h3><p>Host and client halves, data model, HTTP bridge and the nine invariants.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/wiki"><span class="k">Wiki</span><h3>Task guides</h3><p>Quick start, panel tour, Kali toolbox, wordlists, OSINT, troubleshooting and FAQ.</p></a>
       </div>
     </div>
   </section>
@@ -544,7 +570,7 @@
         <a href="#capabilities">Capabilities</a>
         <a href="resources.html">Resources</a>
         <a href="docs.html">Documentation</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/releases">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
       </div>
       <div class="footer-col">
         <h4>Project</h4>
@@ -561,7 +587,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT</span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.0.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
     </div>
   </div>

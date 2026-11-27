@@ -140,6 +140,90 @@
     for (const node of reveals) node.classList.add('in');
   }
 
+  /* ---------------------------------------------------------------- counters
+     The final number is already in the DOM; this only animates towards it,
+     once, and only when motion is welcome. */
+  const counters = [...document.querySelectorAll('[data-count]')];
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (counters.length && 'IntersectionObserver' in window && !prefersReduced.matches) {
+    const countUp = (node) => {
+      const target = Number.parseInt(node.dataset.count, 10);
+      if (!Number.isFinite(target)) return;
+      const duration = 700;
+      const start = performance.now();
+      node.textContent = '0';
+      const step = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        node.textContent = String(Math.round(target * eased));
+        if (progress < 1) window.requestAnimationFrame(step);
+        else node.textContent = String(target);
+      };
+      window.requestAnimationFrame(step);
+    };
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        countUp(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    }, { threshold: 0.6 });
+
+    for (const node of counters) counterObserver.observe(node);
+  }
+
+  /* ---------------------------------------------------------------- scroll progress */
+  const progressBar = document.querySelector('[data-progress]');
+  if (progressBar) {
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(paint);
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    paint();
+  }
+
+  /* ---------------------------------------------------------------- active section */
+  const sectionPairs = [...document.querySelectorAll('[data-nav] a[href^="#"]')]
+    .map((link) => ({ link, section: document.getElementById(link.getAttribute('href').slice(1)) }))
+    .filter((pair) => pair.section);
+
+  if (sectionPairs.length && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    let current = null;
+
+    const updateCurrent = () => {
+      const first = sectionPairs.find((pair) => visible.has(pair.section)) || null;
+      const next = first ? first.link : null;
+      if (next === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = next;
+      if (current) current.setAttribute('aria-current', 'location');
+    };
+
+    const navObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      updateCurrent();
+    }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+
+    for (const pair of sectionPairs) navObserver.observe(pair.section);
+    updateCurrent();
+  }
+
   /* ---------------------------------------------------------------- resource filters */
   const filterRoot = document.querySelector('[data-resources]');
   if (filterRoot) {
