@@ -2,15 +2,16 @@
 
 # dsh-redteam
 
-**A Red Team workbench for [DeepSeek Harness](https://github.com/deepseek-ai/dsh) — PTES engagement engine, live attack graph, Kali toolbox and evidence-backed reporting inside the agent's own sidebar.**
+**A Red Team workbench for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — PTES engagement engine, live attack graph, Kali toolbox and evidence-backed reporting inside the agent's own sidebar.**
 
 [![CI](https://github.com/sm0k3net/dsh-redteam/actions/workflows/ci.yml/badge.svg)](https://github.com/sm0k3net/dsh-redteam/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
-[![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/dsh)
+[![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
 [![Tools](https://img.shields.io/badge/agent%20tools-38-2f855a.svg)](docs/TOOLS.md)
 [![Tests](https://img.shields.io/badge/tests-362%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
+[![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-dark.png">
@@ -246,6 +247,8 @@ The architecture, module contracts and data model are in
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Symptoms and fixes |
 | [docs/FAQ.md](docs/FAQ.md) | Short answers |
 | [Wiki](https://github.com/sm0k3net/dsh-redteam/wiki) | Task-oriented guides and recipes |
+| [Website](https://sm0k3net.github.io/dsh-redteam/) | Project site, screenshots and the filterable [resource catalogue](https://sm0k3net.github.io/dsh-redteam/resources.html) |
+| [docs/RESOURCES.md](docs/RESOURCES.md) | Every wordlist, tool, connector and methodology source in one tracked catalogue |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## Contributing
