@@ -7,6 +7,7 @@ Everything the operator can do in the Red Team panel, in the order a real engage
 - [Panel anatomy](#panel-anatomy)
 - [Tabs](#tabs)
 - [Drawers](#drawers)
+- [Assurance and verification](#assurance-and-verification)
 - [Workflows](#workflows)
 - [Appearance and languages](#appearance-and-languages)
 - [Known behaviours](#known-behaviours)
@@ -40,6 +41,7 @@ remembered per session.
 │ Full PTES chain inside the accepted RoE · SAFE stays opt-in   │
 ├───────────────────────────────────────────────────────────────┤
 │ PHASES                 │ Flow  Activity 2  Findings 1  Assets  │
+│                        │ Report  Team 3  Audit                 │
 │ ● Pre-engagement       │ ─────────────────────────────────────  │
 │ ✓ Recon                │ acceptance banner                     │
 │ ○ Enumeration          │ graph / table / report / audit body    │
@@ -115,6 +117,27 @@ port, service and technology metadata. API discovery adds endpoints here automat
 - Download from the row, or from the completion checklist when the set is generated.
 
 ![Report tab](images/report-light.png)
+
+### Team
+
+The delegation board and the plan in one place. The tab badge counts team tasks.
+
+- **Empty state** offers one primary **Plan team** action: the agent (or the button) creates a
+  role/phase plan from the engagement, then mirrors it into the plan surface.
+- **Delegation plan** — objective, plan steps, `maxParallel`, budgets and the independent critic
+  verdict with its checks.
+- **Roles and shared tasks** — grouped by status (`pending`, `in progress`, `review`, `blocked`,
+  `done`), each card showing owner, focus agents, priority, phase, dependencies, write scopes and
+  the task budget. A task is one owner and one artifact; focus agents stay read-only.
+- **Task editor** — update status, focus agents on a task, reassign, or hand off with a reason.
+  **Mark done** and **Run critic** are the ordinary close-out actions.
+- **Delegation prompt** — select a task and copy or download the complete native `subagent`
+  prompt; it names the task id, scope, budget, deliverable, stop conditions and the duty to claim
+  and complete the task. With Agent Teams enabled, **publish** creates the matching native tasks
+  in dependency order.
+
+The agent is the lead: it plans the board, spawns the children and owns the final critic. The panel
+is where you check that the board is truthful and that independent QC ran.
 
 ### Audit
 
@@ -245,6 +268,64 @@ the rationale and the expected impact.
 - The agent sees the decision as a result; it has no way to resolve a card.
 
 ![Safe-mode approval](images/approval-light.png)
+
+## Assurance and verification
+
+These capabilities are driven by the agent and visible in the snapshot and the audit trail —
+and, where the finding is affected, in the report. They never replace the scope or approval gates.
+
+### Deterministic verification
+
+`pentest_verify` checks one finding against evidence already captured — vault records, tool runs
+and the finding reproduction — and returns `confirmed`, `refuted` or `inconclusive` with named
+checks, confidence and missing proof. It sends no request. Results are kept in
+`finding.meta.validation` (last five) and rendered in every report format. `apply: true` promotes
+an `unverified` finding to `verified` only on a confirmed verdict; it never sets `exploited`.
+Rules cover CWE-78, 79, 89, 22, 352, 319, 693, 200, 918 and 601.
+
+### Identity matrix
+
+`pentest_identity` records the accounts an engagement can act as, their privilege, auth method,
+MFA and per-asset access, then derives an account × asset matrix and deterministic gaps:
+`no-mfa`, `admin-without-need`, `account-without-access` and `untested-asset`. Secrets are never
+stored: passwords and tokens are rejected or redacted, and only whitelisted fields are kept. Add,
+remove and test records require an accepted RoE; reads do not.
+
+### Out-of-band canaries
+
+`pentest_oob` creates a local callback for SSRF, XXE and blind-injection proof:
+`/dsh-redteam/canary/<token>`. The target calls it; the route answers a 1×1 PNG and records source
+address, user agent, method and path, with a 5-second dedupe window and per-token rate limit.
+Canaries expire (default 60 minutes, maximum 24 hours) and are pruned on demand. Tokens are bearer
+capabilities: they are redacted from the panel snapshot, the audit tail and exported bundles. The
+agent can create one with an optional in-scope `target`; without `publicBaseUrl` the live Web
+origin is used.
+
+### Retest replay
+
+`pentest_retest` turns a stored raw HTTP request or `curl` command into a replay plan, then — only
+with `confirm: true` — sends exactly one request to an in-scope URL. Only `GET`, `HEAD` and `POST`
+are allowed; non-HTTP(S) targets and clearly destructive paths are refused. Authentication is
+reused from the stored request; credential header values are redacted in the lifecycle record.
+The verdict is `fixed`, `still-vulnerable` or `inconclusive`; the finding's status is never changed
+to `exploited`. A JSON evidence record and
+a lifecycle entry in `state.retests` are captured.
+
+### SARIF export
+
+`pentest_sarif` writes SARIF 2.1.0 for the engagement's findings under
+`$DSH_HOME/redteam/reports/<session>/`, with one rule per CWE, OWASP/WSTG tags, the CVSS score
+in result properties, stable fingerprints and evidence ids. Bodies, headers and tool output are
+never exported, and credential-shaped query values are scrubbed. `write: false` returns the log
+without a file. Every bundle also carries `findings/findings.sarif`.
+
+### Plan and critic
+
+`pentest_plan` stores one plan with an objective, steps, dependencies and tool/token/minute
+budgets. The critic is deterministic: it returns `pass`, `warn` or `block` with a score and checks
+for unproven findings, phase gaps, open approvals, budget overruns, duplicate steps, destructive
+risk and scope flags. Every tool call except `pentest_plan` itself consumes one tool and an
+estimated token count; a hard overrun is reported, never silently clamped. The plan and critic are visible in the **Team** tab.
 
 ## Workflows
 

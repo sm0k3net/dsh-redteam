@@ -118,6 +118,21 @@ longer code-path explanations:
 | Evidence manifest heals on open | Corrupt or missing `manifest.json` | The vault rebuilds from `meta.json` and logs it; verify hashes after a heal. |
 | Disk full during evidence | Per-record and package caps still need free space | Free space; caps are 32 MiB per record and 256 MiB per package, not quotas. |
 
+## Assurance and team
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Team tab empty, **Plan team** does nothing | No plan yet, or the guarded planner failed | Create the plan via `pentest_plan`/`pentest_team`; if the log says `Planner is unavailable`, restart and read the import error. |
+| `publish: true` warns "Agent Teams unavailable" | Native Team mode is off or the service is not registered | The local board is saved; enable Agent Teams or keep the local plan. |
+| OOB canary never fires | Target cannot reach DSH, wrong origin, closed/expired canary, or the token was not embedded | Set `publicBaseUrl` to a target-reachable origin, create a new canary, keep the token out of logs and reports. |
+| `pentest_verify` always `inconclusive` | No recognised CWE, or no probative stored evidence | Record the CWE and the evidence, then re-run; the verifier does not guess from a title. |
+| `pentest_retest` refuses to run | No replayable HTTP/curl evidence, unsupported method, destructive path, out-of-scope URL or missing `confirm` | Read the `plan` result; fix evidence/scope and pass `confirm: true` only after review. |
+| SARIF export is empty or truncated | No findings, or more than 1000 results | The log records `truncated: true`; use the bundle for the full finding set. |
+
+The callback route is intentionally unauthenticated — the token is the capability — so treat a
+canary URL like a credential. The verifier never sends a request, and a retest never changes a
+finding's status to `exploited`.
+
 ## Collect diagnostics
 
 Attach these to an issue; they answer most questions without a round trip.

@@ -12,6 +12,15 @@ function rtStoredLang() {
   return RT.defaultLang || 'en'
 }
 
+/** Team task count for the tab badge; tolerant of raw state or a status snapshot. */
+function rtTeamTaskCount(snapshot) {
+  var source = (snapshot && (snapshot.teamStatus || snapshot.team)) || null
+  var tasks = source && source.tasks
+  if (Array.isArray(tasks)) return tasks.length
+  if (tasks && typeof tasks === 'object') return Object.keys(tasks).length
+  return 0
+}
+
 RT.TabBody = function (props) {
   var React = RT.React
   var sessionId = props && props.sessionId ? String(props.sessionId) : ''
@@ -101,6 +110,7 @@ RT.TabBody = function (props) {
     { id: 'findings', label: t('tab.findings'), icon: 'shield', count: (snapshot.findings || []).length },
     { id: 'assets', label: t('tab.assets'), icon: 'globe', count: (snapshot.assets || []).length },
     { id: 'report', label: t('tab.report'), icon: 'file' },
+    { id: 'team', label: t('tab.team'), icon: 'users', count: rtTeamTaskCount(snapshot) },
     { id: 'audit', label: t('tab.audit'), icon: 'book' },
   ]
 
@@ -162,6 +172,16 @@ RT.TabBody = function (props) {
       return h90(RT.components.ReportPanel, {
         snapshot: snapshot, lang: lang, sessionId: sessionId, t: t,
         act: function (action, payload) { return act(action, payload) },
+        onReload: function () { live.reload() },
+      })
+    }
+    if (tab === 'team') {
+      return h90(RT.components.TeamPanel, {
+        snapshot: snapshot,
+        lang: lang,
+        t: t,
+        busy: Boolean(actions.busy),
+        act: act,
         onReload: function () { live.reload() },
       })
     }

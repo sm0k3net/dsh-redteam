@@ -5,6 +5,9 @@
         # "safe" gates every exploitation-class call behind an operator approval.
         # A stored engagement keeps its own mode; this is the first-install default.
         defaultMode: default
+        # Public origin used in OOB canary URLs (for example https://dsh.example:3080).
+        # Empty uses the live Web server origin, then a relative path for headless hosts.
+        publicBaseUrl: ''
         dockerBin: docker
         containerName: dsh-redteam-kali
         image: kalilinux/kali-rolling

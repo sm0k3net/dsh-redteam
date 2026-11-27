@@ -77,8 +77,8 @@ extracted directory:
 
 ```bash
 sha256sum -c SHA256SUMS
-tar -xzf dsh-redteam-v1.1.1.tar.gz
-dsh plugin --profile web add "$PWD/dsh-redteam-v1.1.1"
+tar -xzf dsh-redteam-v1.2.0.tar.gz
+dsh plugin --profile web add "$PWD/dsh-redteam-v1.2.0"
 ```
 
 The directory you add must be the plugin root — the one containing `package.json` with the
@@ -94,10 +94,10 @@ Five checks, in the order they fail:
 
 | Check | Expected result |
 |---|---|
-| Tab registered | The right sidebar's **+** menu lists **Red Team**; the panel opens with its six tabs. |
+| Tab registered | The right sidebar's **+** menu lists **Red Team**; the panel opens with its seven tabs. |
 | Health route | `GET /dsh-redteam/health` answers `ok: true` with the plugin version and route list. |
 | Composed row | `dsh --profile web --dump-config` shows a `dsh-redteam` layer with no `disabled: true`. |
-| Tool Manager | The drawer shows a `DOCKER` badge and an `installed / 31` catalogue counter. |
+| Tool Manager | The drawer shows a `DOCKER` badge and an `installed / 47` catalogue counter. |
 | Agent tools | The agent can call `pentest_state`; a first engagement starts from it. |
 
 ### The health endpoint
@@ -132,7 +132,7 @@ A fresh install shows the runtime badge and the curated catalogue count:
 | `HOST` | Degraded mode: no container, tools already on `PATH` are used instead. |
 | `UNAVAILABLE` | Neither Docker nor the host executor is usable. |
 
-The counter is `installed / 31`, where 31 is the current catalogue size. A fresh image reports
+The counter is `installed / 47`, where 47 is the current catalogue size. A fresh image reports
 only the few catalogue packages that ship with it; the first **Set up Kali container** creates
 `dsh-redteam-kali`, runs `apt-get update`, and installs then move the counter. The drawer itself
 is described in [USER-GUIDE.md](USER-GUIDE.md).
@@ -352,7 +352,7 @@ regardless.
 ## Next steps
 
 - [USER-GUIDE.md](USER-GUIDE.md) — every tab and drawer.
-- [TOOLS.md](TOOLS.md) — the 41 `pentest_*` tools.
+- [TOOLS.md](TOOLS.md) — the 48 `pentest_*` tools.
 - [CONFIGURATION.md](CONFIGURATION.md) — Host row fields and defaults.
 - [SAFETY.md](SAFETY.md) — modes, approvals, scope and audit.
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — symptoms and fixes.

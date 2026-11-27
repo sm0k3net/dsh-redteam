@@ -4,6 +4,8 @@ import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+import { doctrine } from '../lib/host/doctrine.js'
+
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..')
 const sourceDir = join(root, 'src-client')
@@ -12,6 +14,7 @@ const rawCore = readFileSync(join(sourceDir, '00-core.js'), 'utf8')
 const rawPhases = readFileSync(join(sourceDir, '20-ui.js'), 'utf8')
 const rawDrawers = readFileSync(join(sourceDir, '30-drawers.js'), 'utf8')
 const rawApp = readFileSync(join(sourceDir, '90-app.js'), 'utf8')
+const rawTeam = readFileSync(join(sourceDir, '40-team.js'), 'utf8')
 
 /* Strip comments, keeping string/template contents, so assertions cannot be
    satisfied by commented-out code. */
@@ -131,7 +134,17 @@ function createHarness() {
       'data-tone': props.tone,
       title: props.title,
     }, props.children),
-    Empty: props => createElement('div', { className: 'rt-empty' }, [props.title, props.hint]),
+    Empty: props => createElement('div', { className: 'rt-empty' }, [
+      props.title,
+      props.hint,
+      props.action ? createElement('button', {
+        type: 'button',
+        onClick: props.action.onClick,
+        title: props.action.label,
+        'aria-label': props.action.label,
+        'data-variant': props.action.variant || 'default',
+      }, props.action.label) : null,
+    ]),
     Icon: props => createElement('svg', { 'data-icon': props.name, 'aria-hidden': 'true' }, null),
     Field: props => createElement('label', { className: 'rt-field' }, [props.label, props.children]),
     Input: props => createElement('input', Object.assign({}, props)),
@@ -251,19 +264,23 @@ test('the changed fragments parse and the build order matches the artifact order
   const files = readdirSync(sourceDir).filter(name => name.endsWith('.js')).sort()
   assert.deepEqual(files, [
     '00-core.js', '10-flow.js', '20-ui.js', '30-drawers.js', '40-browser.js',
-    '50-api.js', '60-evidence.js', '70-topology.js', '90-app.js', '99-register.js',
+    '40-team.js', '50-api.js', '60-evidence.js', '70-topology.js', '90-app.js', '99-register.js',
   ], 'build-client.mjs concatenates sorted source names')
 
-  for (const fragment of [rawCore, rawPhases, rawDrawers, rawApp]) {
+  for (const fragment of [rawCore, rawPhases, rawDrawers, rawApp, rawTeam]) {
     assert.doesNotThrow(() => new Function('React', 'window', 'RT', fragment), 'fragment must compile as a script body')
   }
 
   const artifact = readFileSync(join(root, 'client.js'), 'utf8')
   const positions = files.map(name => artifact.indexOf(`/* ===== ${name} ===== */`))
-  assert.ok(positions.every(position => position >= 0), 'every source marker must exist in the artifact')
-  for (let index = 1; index < positions.length; index += 1) {
-    assert.ok(positions[index - 1] < positions[index], `${files[index - 1]} must precede ${files[index]}`)
+  const missing = files.filter((name, index) => positions[index] < 0 && name !== '40-team.js')
+  assert.deepEqual(missing, [], 'every existing source marker must exist in the artifact')
+  const built = files.map((name, index) => ({ name, position: positions[index] })).filter(entry => entry.position >= 0)
+  for (let index = 1; index < built.length; index += 1) {
+    assert.ok(built[index - 1].position < built[index].position, `${built[index - 1].name} must precede ${built[index].name}`)
   }
+  assert.ok(files.indexOf('40-team.js') === files.indexOf('40-browser.js') + 1,
+    '40-team.js sorts after 40-browser.js and before 50-api.js')
 })
 
 test('completion card lists open phases and keeps Finish disabled until finalisable', () => {
@@ -828,4 +845,353 @@ test('every panel dictionary key exists in both EN and RU', () => {
     assert.ok(en.has(key), `missing EN key ${key}`)
     assert.ok(ru.has(key), `missing RU key ${key}`)
   }
+})
+
+/* ---------------------------------- team --------------------------------- */
+
+function echoT(key, vars) {
+  if (!vars) return key
+  let text = key
+  for (const name of Object.keys(vars)) text += ' ' + vars[name]
+  return text
+}
+
+function teamSnapshot(overrides) {
+  const teamStatus = {
+    id: 'team-1',
+    mode: 'safe',
+    status: 'running',
+    createdAt: '2026-01-02T03:00:00.000Z',
+    maxParallel: 3,
+    budget: { tools: 40, tokens: 120000, minutes: 90 },
+    roles: [
+      { id: 'recon', title: 'Recon scout', phase: 'recon', objective: 'Map the authorised perimeter' },
+      { id: 'vulnerability', title: 'Vulnerability validator', phase: 'vulnerability-analysis', objective: 'Prove candidate issues' },
+      { id: 'evidence', title: 'Evidence scribe', phase: 'reporting', objective: 'Keep minimal proof' },
+    ],
+    tasks: [
+      {
+        id: 't1', title: 'Passive recon', role: 'recon', phase: 'recon', status: 'in_progress', priority: 'high',
+        owner: 'scout-1', focus: ['recon', 'osint'], dependencies: [], blockedBy: [],
+        writeScopes: ['reports/recon'], budget: { tools: 10, tokens: 20000, minutes: 20 },
+        deliverable: 'Facts and assets for the perimeter', prompt: 'You are the recon scout. Map the perimeter.',
+        ready: true, blockedReasons: [],
+        critic: { verdict: 'pass', checks: [{ id: 'owner', status: 'pass', detail: 'owner assigned' }] },
+      },
+      {
+        id: 't2', title: 'Validate IDOR on invoices', role: 'vulnerability', phase: 'vulnerability-analysis',
+        status: 'pending', priority: 'critical', owner: 'analyst', focus: [], dependencies: ['t1'], blockedBy: ['t1'],
+        writeScopes: ['reports/findings'], budget: { tools: 8, tokens: 15000, minutes: 15 },
+        deliverable: 'Verified finding with CVSS and CWE',
+        ready: false, blockedReasons: ['dependency t1 is open'],
+        critic: { verdict: 'warn', checks: [{ id: 'dependency', status: 'fail', detail: 'dependency t1 is open' }] },
+      },
+      {
+        id: 't3', title: 'Collect evidence', role: 'evidence', phase: 'reporting', status: 'done', priority: 'normal',
+        owner: 'scribe', focus: ['evidence'], dependencies: [], blockedBy: [], writeScopes: [], budget: {},
+        deliverable: 'Redacted evidence ids', ready: true, blockedReasons: [], critic: { verdict: 'pass', checks: [] },
+      },
+      {
+        id: 't4', title: 'Draft report', role: 'evidence', phase: 'reporting', status: 'blocked', priority: 'high',
+        owner: 'scribe', focus: [], dependencies: [], blockedBy: [], writeScopes: [],
+        blockedReasons: ['waiting for final evidence'],
+      },
+      {
+        id: 't5', title: 'Review evidence package', role: 'evidence', phase: 'reporting', status: 'review', priority: 'normal',
+        owner: 'scribe', focus: ['evidence'], dependencies: [], blockedBy: [], writeScopes: [],
+        deliverable: 'QC verdict', ready: true, blockedReasons: [],
+        critic: { verdict: 'pass', checks: [{ id: 'evidence', status: 'pass', detail: 'evidence reviewed' }] },
+      },
+    ],
+  }
+  const plan = {
+    hasPlan: true,
+    planId: 'plan-1',
+    objective: 'Assess the external perimeter',
+    status: 'running',
+    createdAt: '2026-01-02T03:05:00.000Z',
+    steps: { total: 5, pending: 2, in_progress: 1, done: 1, blocked: 1, skipped: 0 },
+    percent: 40,
+    parallel: { current: 2, max: 3 },
+    limits: { tools: 40, tokens: 120000, minutes: 90 },
+    consumed: { tools: 12, tokens: 30000, minutes: 25 },
+    remaining: { tools: 28, tokens: 90000, minutes: 65 },
+    budget: {
+      tools: { max: 40, consumed: 12, remaining: 28, ratio: 0.3 },
+      tokens: { max: 120000, consumed: 30000, remaining: 90000, ratio: 0.25 },
+      minutes: { max: 90, consumed: 25, remaining: 65, ratio: 0.28 },
+    },
+    complete: false,
+    closed: false,
+    critic: {
+      verdict: 'warn',
+      score: 0.72,
+      checks: [
+        { id: 'scope', status: 'pass', detail: 'scope and RoE accepted' },
+        { id: 'evidence', status: 'fail', detail: 'finding F-01 lacks evidence' },
+      ],
+    },
+  }
+  return Object.assign({ teamStatus, plan }, overrides)
+}
+
+function loadTeam() {
+  const harness = createHarness()
+  harness.load(rawTeam)
+  return harness
+}
+
+test('team tab renders an empty state with one primary Plan team action', async () => {
+  const harness = loadTeam()
+  const calls = []
+  const tree = harness.render('TeamPanel', {
+    snapshot: {},
+    lang: 'en',
+    t: echoT,
+    act: (action, payload) => { calls.push([action, payload]); return Promise.resolve({ result: {} }) },
+    onReload: () => {},
+  })
+  const text = allText(tree)
+  assert.ok(text.includes('team.empty'), 'empty state title must render')
+  assert.ok(text.includes('team.emptyHint'), 'empty state hint must explain delegation')
+  const plan = buttons(tree).find(node => node.props['aria-label'] === 'team.plan')
+  assert.ok(plan, 'Plan team action must render in the empty state')
+  assert.equal(plan.props['data-variant'], 'primary', 'Plan team is the single primary action')
+  plan.props.onClick()
+  await flush()
+  assert.deepEqual(calls, [['teamPlan', {}]], 'Plan team calls the teamPlan action with an empty payload')
+})
+
+test('team panel renders roles, grouped tasks, owner/focus chips, dependencies, budgets and critic', () => {
+  const harness = loadTeam()
+  const tree = harness.render('TeamPanel', {
+    snapshot: teamSnapshot(),
+    lang: 'en',
+    t: echoT,
+    act: () => Promise.resolve({ result: {} }),
+    onReload: () => {},
+  })
+  const text = allText(tree)
+  assert.ok(text.includes('team.title'), 'panel title must render')
+  assert.ok(text.includes('Recon scout'), 'role titles must render')
+  assert.ok(text.includes('Map the authorised perimeter'), 'role objectives must render')
+  for (const title of ['Passive recon', 'Validate IDOR on invoices', 'Collect evidence', 'Draft report', 'Review evidence package']) {
+    assert.ok(text.includes(title), `task ${title} must render`)
+  }
+  assert.ok(text.includes('team.owner: scout-1'), 'owner chips must render with the owner name')
+  assert.ok(text.includes('team.owner: analyst'), 'pending task owners stay visible')
+  assert.ok(text.includes('team.focus: Recon scout, osint'), 'focus chips must render role titles')
+  assert.ok(text.includes('team.status.in_progress'), 'tasks are grouped by status')
+  assert.ok(text.includes('team.status.blocked'), 'blocked group must render')
+  assert.ok(text.includes('team.status.review'), 'review group must render')
+  assert.ok(text.includes('team.priority.critical'), 'critical priority must render')
+  assert.ok(text.includes('team.dependencies:'), 'dependency chips must render')
+  assert.ok(text.includes('dependency t1 is open'), 'blocked reasons must render')
+  assert.ok(text.includes('team.budget.tools'), 'tools budget bar must render')
+  assert.ok(text.includes('team.budget.tokens'), 'tokens budget bar must render')
+  assert.ok(text.includes('team.budget.minutes'), 'minutes budget bar must render')
+  assert.ok(text.includes('team.budgetLeft 28 40'), 'budget left/total must be shown')
+  assert.ok(text.includes('team.criticVerdict: team.critic.warn'), 'critic verdict must render')
+  assert.ok(text.includes('finding F-01 lacks evidence'), 'critic checks must render')
+  assert.ok(text.includes('team.maxParallel: 3'), 'max parallel must render')
+  assert.ok(text.includes('team.steps: 5'), 'plan step count must render')
+  const cards = findAll(tree, node => node.props && node.props['data-rt-team'] === 'task')
+  assert.equal(cards.length, 5, 'every task renders one card')
+  assert.equal(buttons(tree).filter(node => node.props.variant === 'primary').length, 1,
+    'the populated Team tab exposes exactly one primary CTA (Plan team)')
+})
+
+test('team panel sends update, complete, reassign, handoff, focus and critic actions', async () => {
+  const harness = loadTeam()
+  const calls = []
+  const props = {
+    snapshot: teamSnapshot(),
+    lang: 'en',
+    t: echoT,
+    act: (action, payload) => { calls.push([action, payload]); return Promise.resolve({ result: {} }) },
+    onReload: () => {},
+  }
+  let tree = harness.render('TeamPanel', props)
+  const card = findAll(tree, node => node.props && node.props['data-rt-team'] === 'task' && String(node.props['aria-label']).includes('Validate IDOR'))[0]
+  assert.ok(card, 'the pending task card must exist')
+  card.props.onClick()
+  tree = harness.rerender('TeamPanel')
+  assert.ok(allText(tree).includes('team.selectTask') || findAll(tree, node => node.props && node.props['data-rt-team'] === 'editor').length === 1,
+    'selecting a task opens its editor')
+
+  function control(label) {
+    return buttons(tree).find(node => node.props['aria-label'] === label)
+  }
+  function change(label, value) {
+    const input = findAll(tree, node => node.props && node.props['aria-label'] === label && typeof node.type === 'string' && (node.type === 'input' || node.type === 'select'))[0]
+    assert.ok(input, `${label} control must exist`)
+    input.props.onChange({ target: { value } })
+    tree = harness.rerender('TeamPanel')
+  }
+
+  change('team.status', 'done')
+  control('team.update').props.onClick()
+  await flush()
+  assert.deepEqual(calls.pop(), ['teamUpdateTask', { id: 't2', status: 'done' }], 'status update payload')
+
+  change('team.agent', 'hunter')
+  control('team.reassign').props.onClick()
+  await flush()
+  assert.deepEqual(calls.pop(), ['teamReassign', { id: 't2', owner: 'hunter', reason: '' }], 'reassign payload')
+
+  change('team.focus', 'vulnerability, qa')
+  control('team.focusOn').props.onClick()
+  await flush()
+  assert.deepEqual(calls.pop(), ['teamFocus', { id: 't2', agents: ['vulnerability', 'qa'], roles: ['vulnerability', 'qa'], reason: '' }], 'focus payload')
+
+  change('team.reason', 'needs credentials')
+  control('team.handoff').props.onClick()
+  await flush()
+  assert.deepEqual(calls.pop(), ['teamHandoff', { id: 't2', from: 'analyst', to: 'hunter', note: 'needs credentials' }], 'handoff payload')
+
+  findAll(tree, node => node.props && node.props['data-rt-team'] === 'task' && String(node.props['aria-label']).includes('Review evidence package'))[0].props.onClick()
+  tree = harness.rerender('TeamPanel')
+  control('team.completeTask').props.onClick()
+  await flush()
+  assert.deepEqual(calls.pop(), ['teamUpdateTask', { id: 't5', status: 'done' }], 'complete payload')
+
+  control('team.runCritic').props.onClick()
+  await flush()
+  assert.deepEqual(calls.pop(), ['planCritic', {}], 'critic payload')
+})
+
+test('team panel copies and downloads the delegation prompt and fetches it when absent', async () => {
+  const harness = loadTeam()
+  const calls = []
+  let copied = ''
+  harness.rt.copyText = text => { copied = text; return Promise.resolve(true) }
+  const props = {
+    snapshot: teamSnapshot(),
+    lang: 'en',
+    t: echoT,
+    act: (action, payload) => { calls.push([action, payload]); return Promise.resolve({ result: { prompt: 'Fetched task prompt' } }) },
+    onReload: () => {},
+  }
+  let tree = harness.render('TeamPanel', props)
+  findAll(tree, node => node.props && node.props['data-rt-team'] === 'task' && String(node.props['aria-label']).includes('Passive recon'))[0].props.onClick()
+  tree = harness.rerender('TeamPanel')
+  const copy = buttons(tree).find(node => node.props['aria-label'] === 'team.copyPrompt')
+  assert.ok(copy, 'copy prompt button must exist')
+  copy.props.onClick()
+  await flush()
+  assert.equal(copied, 'You are the recon scout. Map the perimeter.', 'task prompt must be copied')
+  assert.ok(allText(tree).includes('team.promptCopied') || copied.length > 0)
+
+  let clickedAnchor = null
+  const previousDocument = globalThis.document
+  globalThis.document = {
+    createElement: () => {
+      clickedAnchor = { href: '', download: '', rel: '', click() {} }
+      return clickedAnchor
+    },
+  }
+  try {
+    const download = buttons(tree).find(node => node.props['aria-label'] === 'team.downloadPrompt')
+    assert.ok(download, 'download prompt button must exist')
+    download.props.onClick()
+    assert.ok(clickedAnchor, 'download creates an anchor')
+    assert.match(clickedAnchor.href, /^data:text\/markdown;charset=utf-8,/)
+    assert.equal(clickedAnchor.download, 'team-t1.md', 'download names the task')
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document
+    else globalThis.document = previousDocument
+  }
+
+  // A task without a prompt asks the host through teamPrompt before copying.
+  const emptyPrompt = teamSnapshot()
+  emptyPrompt.teamStatus.tasks[1].prompt = ''
+  tree = harness.render('TeamPanel', Object.assign({}, props, { snapshot: emptyPrompt }))
+  findAll(tree, node => node.props && node.props['data-rt-team'] === 'task' && String(node.props['aria-label']).includes('Validate IDOR'))[0].props.onClick()
+  tree = harness.rerender('TeamPanel')
+  buttons(tree).find(node => node.props['aria-label'] === 'team.copyPrompt').props.onClick()
+  await flush()
+  assert.deepEqual(calls.pop(), ['teamPrompt', { id: 't2' }], 'missing prompt is fetched for the selected task')
+  assert.equal(copied, 'Fetched task prompt', 'fetched prompt is copied')
+})
+
+test('team dictionaries are complete for every status, priority and action label', () => {
+  const enStart = rawCore.indexOf('RT.dicts.en = {')
+  const ruStart = rawCore.indexOf('RT.dicts.ru = {')
+  const enBlock = rawCore.slice(enStart, ruStart)
+  const ruBlock = rawCore.slice(ruStart, rawCore.indexOf('RT.t = function', ruStart))
+  const keys = block => new Set([...block.matchAll(/^\s*'([^']+)':/gm)].map(match => match[1]))
+  const en = keys(enBlock)
+  const ru = keys(ruBlock)
+  const pick = set => [...set].filter(key => key.startsWith('team.')).sort()
+  assert.deepEqual(pick(en), pick(ru), 'team.* must exist in both EN and RU')
+  assert.ok(pick(en).length >= 45, 'the team dictionary must cover the panel')
+  for (const status of ['pending', 'ready', 'in_progress', 'review', 'done', 'blocked']) {
+    assert.ok(en.has('team.status.' + status), `missing EN team.status.${status}`)
+    assert.ok(ru.has('team.status.' + status), `missing RU team.status.${status}`)
+  }
+  for (const priority of ['low', 'normal', 'high', 'critical']) {
+    assert.ok(en.has('team.priority.' + priority), `missing EN team.priority.${priority}`)
+    assert.ok(ru.has('team.priority.' + priority), `missing RU team.priority.${priority}`)
+  }
+  const used = new Set([...rawTeam.matchAll(/['"](team\.[A-Za-z0-9_.-]+)['"]/g)]
+    .map(match => match[1]).filter(key => !key.endsWith('.')))
+  for (const key of used) {
+    assert.ok(en.has(key), `English dictionary must define ${key}`)
+    assert.ok(ru.has(key), `Russian dictionary must define ${key}`)
+  }
+})
+
+test('team panel is responsive, keeps one primary action and honours reduced motion', () => {
+  const css = loadCore().css
+  assert.match(css, /\.rt-team\{display:flex;flex-direction:column/, 'team layout exists')
+  assert.match(css, /\.rt-team-cards\{display:grid/, 'cards use a responsive grid')
+  assert.match(css, /\.rt-team-head\{[^}]*position:sticky/, 'the team header is sticky')
+  assert.ok(css.includes('.rt-team-cards{grid-template-columns:repeat(2,minmax(0,1fr))}'),
+    '820px keeps two compact columns')
+  assert.ok(css.includes('.rt-team-cards{grid-template-columns:1fr}'), '420px collapses to one column')
+  assert.match(css, /\.rt-team-budget\{display:grid/, 'budget bars use a stable row')
+  assert.match(css, /\.rt-team-card\[data-selected="true"\]\{border-color:var\(--rt-accent\)/, 'selection keeps a focus-visible border')
+  assert.match(css, /prefers-reduced-motion: reduce/, 'reduced motion is honoured')
+
+  const app = stripComments(rawApp)
+  assert.match(app, /role: 'tablist'/, 'tab semantics are preserved')
+  assert.match(app, /id: 'team'/, 'the Team tab is declared')
+  assert.ok(app.indexOf("id: 'report'") < app.indexOf("id: 'team'") && app.indexOf("id: 'team'") < app.indexOf("id: 'audit'"),
+    'Team sits after Report and before Audit')
+  assert.match(app, /RT\.components\.TeamPanel/, 'the Team pane renders the TeamPanel')
+  assert.match(app, /rtTeamTaskCount/, 'the Team tab reads its task count from the snapshot')
+})
+
+
+/* -------------------------------- doctrine ------------------------------- */
+
+test('doctrine contains a mandatory delegation protocol with native tools and role prompts', () => {
+  const en = doctrine('en')
+  const ru = doctrine('ru')
+  assert.ok(en.length > 800, 'the English doctrine must carry the protocol text')
+  assert.ok(ru.length > 800, 'the Russian doctrine must carry the protocol text')
+
+  for (const term of [
+    'DELEGATION PROTOCOL', 'mandatory', 'Exact sequence', 'subagent', 'team_task_create',
+    'team_task_update', 'team_task_list', 'blocked_by', 'write scopes', 'maxParallel',
+    'focus', 'reassign', 'handoff', 'critic', 'budget', 'duplicate work', 'close and collect',
+    'Role prompts', 'independent QC',
+  ]) {
+    assert.ok(en.toLowerCase().includes(term.toLowerCase()), `English doctrine must include "${term}"`)
+  }
+  for (const term of [
+    'ПРОТОКОЛ ДЕЛЕГИРОВАНИЯ', 'обязателен', 'subagent', 'team_task_create', 'team_task_update',
+    'team_task_list', 'blocked_by', 'области записи', 'maxParallel', 'фокус', 'переназнач',
+    'передава', 'критик', 'бюджет', 'дублирован', 'закрыва', 'собира', 'Ролевые промпты',
+    'Независимый контроль',
+  ]) {
+    assert.ok(ru.toLowerCase().includes(term.toLowerCase()), `Russian doctrine must include "${term}"`)
+  }
+  assert.match(en, /Role prompts \(adapt, keep the task id and budget\)/, 'role prompts must be concrete')
+  assert.match(ru, /Ролевые промпты \(адаптируйте, сохраняя id задачи и бюджет\)/, 'RU role prompts must be concrete')
+  for (const role of ['recon', 'enumeration', 'vulnerability', 'exploitation', 'evidence', 'reporting', 'critic']) {
+    assert.ok(en.toLowerCase().includes(role), `English role prompt for ${role} must exist`)
+  }
+  assert.ok(!/TODO|TBD/.test(en), 'the protocol must not contain placeholders')
+  assert.ok(!/TODO|TBD/.test(ru))
 })

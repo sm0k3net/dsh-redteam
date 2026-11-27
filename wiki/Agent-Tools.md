@@ -1,6 +1,6 @@
 # Agent tools
 
-All 41 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+All 48 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
 group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
@@ -76,8 +76,8 @@ panel.
 - `pentest_evidence_add` — add text, JSON or a note, hashed and stored write-once.
 - `pentest_evidence_get` — read one record with a bounded text preview.
 - `pentest_evidence_package` — build the vault-only ZIP with manifest, README and `sha256sums.txt`.
-- `pentest_export_bundle` — export one deterministic ZIP with reports, evidence, findings CSV/JSON,
-  state, audit and tool runs.
+- `pentest_export_bundle` — export one deterministic ZIP with reports, evidence, findings CSV/JSON
+  and SARIF, state, audit and tool runs.
 - `pentest_attach_evidence` — link an existing record to a finding, fact or asset.
 
 ## Knowledge and governance (RoE for OSINT and reports)
@@ -92,6 +92,31 @@ panel.
   Russian; HTML and DOCX embed evidence screenshots.
 - `pentest_approvals` — list pending approval cards; resolution stays with the operator.
 - `pentest_audit` — the newest audit records, bounded by `limit` (default 100, max 400).
+
+## Assurance (RoE for verify; engagement for retest planning)
+
+- `pentest_verify` — deterministic, evidence-only check of one finding: `confirmed`, `refuted` or
+  `inconclusive` with named checks and confidence. Never sets `exploited`; `apply: true` may promote
+  `unverified → verified` on a confirmed verdict.
+- `pentest_identity` — accounts, roles, auth/MFA and per-asset access; `add`, `remove`, `list`,
+  `matrix`, `gaps` and `recordTest`. Secrets are never stored; mutations need an accepted RoE.
+- `pentest_oob` — create/check/close/prune a local callback canary
+  (`/dsh-redteam/canary/<token>`) for SSRF/XXE/blind proof. The token is the capability and is
+  redacted everywhere else.
+- `pentest_sarif` — write SARIF 2.1.0 for the findings (CWE rules, OWASP/WSTG tags, CVSS
+  score/vector in result properties, stable fingerprints). Metadata only; capped at 1000 results.
+- `pentest_retest` — `plan` a replay from stored raw-HTTP/`curl` evidence, then `run` one
+  GET/HEAD/POST with `confirm: true` against an in-scope URL. Verdicts `fixed`/`still-vulnerable`/
+  `inconclusive`; the finding is never set to `exploited`.
+
+## Planning and team (no engagement gate)
+
+- `pentest_plan` — one plan with objective, steps, dependencies, `maxParallel` and tool/token/minute
+  budgets; `status`, `update`, `consume`, `critic` and `close`. The critic is deterministic and
+  returns `pass`/`warn`/`block` with checks and a score.
+- `pentest_team` — plan a nine-role team, add/update tasks, focus read-only helpers, reassign or
+  hand off with a reason, and build the native `subagent` prompt. `publish: true` creates real DSH
+  Agent Teams tasks when enabled; otherwise the local board is saved with a warning.
 
 ## Worked sequences
 
@@ -113,6 +138,12 @@ read the inventory: undocumented paths, auth requirement, parameters → `pentes
 authenticated checks → `pentest_api_fuzz { url, location: "query", parameter, category: "sqli",
 maxRequests: 20, ratePerSecond: 5 }` → widen only after reading the anomalies → record findings; the
 exchanges are already in Evidence.
+
+**Assurance pass.** `pentest_verify { findingId }` → if `inconclusive`, attach the missing evidence
+and re-run → `pentest_identity { action: "add", label, role, mfa, access }` →
+`pentest_identity { action: "gaps" }` → `pentest_oob { action: "create", label: "ssrf", target }`,
+embed the URL in the payload → `pentest_oob { action: "check", id }` after the target fires →
+`pentest_sarif {}` for CI and `pentest_retest { action: "plan", findingId }` before any replay.
 
 **Closure.** `pentest_state` (read `completionStatus`: open phases, verified findings, evidence
 count) → close or skip each open non-reporting phase with a note → `pentest_report { format: "md" }`

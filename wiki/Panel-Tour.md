@@ -13,10 +13,10 @@ audit tail. Open it from **+**, or let the agent start an engagement and it open
 - **Banner** — the current constraint: SAFE mode active, acceptance required, or a degraded runtime.
 - **Phase rail** — the nine PTES phases with status and timer, **Set done** for the running phase, and
   **Show all phases** below 820 px.
-- **Tab strip and body** — six tabs with counts, each body inside an error boundary. Light and dark
+- **Tab strip and body** — seven tabs with counts, each body inside an error boundary. Light and dark
   follow Host theme tokens; layouts are checked at 820 px and 430 px.
 
-## The six tabs
+## The seven tabs
 
 ### Flow
 
@@ -50,6 +50,16 @@ draft; the final set comes from `pentest_complete_engagement`, and **Export bund
 reports, evidence, findings and state with a manifest and SHA-256 sums.
 
 ![Report tab: format, language and generated artifacts](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/report-light.png)
+
+
+### Team
+
+The delegation board: the plan objective and steps, `maxParallel`, role list, status-grouped task
+cards (owner, focus agents, priority, dependencies, write scopes and budgets), the independent
+critic verdict with its checks, and task actions — update, focus, reassign, hand off, mark done.
+**Plan team** fills an empty board; select a task to copy or download its complete native
+`subagent` prompt. When DSH Agent Teams is enabled, publishing creates the matching native tasks in
+dependency order.
 
 ### Audit
 

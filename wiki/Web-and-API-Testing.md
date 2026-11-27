@@ -154,4 +154,44 @@ Read the inventory first: undocumented endpoints and endpoints that answer witho
 interesting ones. Then confirm behaviour with one authenticated request, and only then fuzz one
 parameter with a small budget. Every exchange is already in the evidence vault.
 
+## OOB canaries
+
+Some issues are proven by the target calling you: SSRF, blind XXE and similar. `pentest_oob`
+creates a local callback URL and records the hit.
+
+```text
+pentest_oob { action: "create", label: "ssrf", target: "https://app.example" }   → url
+# embed the url in the vulnerable parameter, then let the target fetch it
+pentest_oob { action: "check", id: "canary_1" }
+pentest_oob { action: "list" }
+```
+
+- The route is `/dsh-redteam/canary/rt-…`; it answers a 1×1 PNG and records source address, user
+  agent, method and path. It is rate-limited per token (60/min), dedupes identical metadata inside
+  five seconds and caps bodies at 4 KiB.
+- Canaries expire (default 60 minutes, maximum 24 hours) and are removed with `prune`. A late hit
+  on an expired canary is still kept as evidence until pruning.
+- Tokens are bearer capabilities. They are redacted from the panel snapshot, the audit tail and
+  bundles; never paste a canary URL into a public ticket or report.
+- If DSH is behind a proxy or not reachable by the target on its current origin, set
+  `publicBaseUrl` to the reachable origin and create a new canary. No external interactsh/webhook
+  provider is used by default.
+
+## Retest replay
+
+`pentest_retest` turns a stored request into a bounded replay so a fix can be verified.
+
+```text
+pentest_retest { action: "plan", findingId: "finding_3" }
+pentest_retest { action: "run", findingId: "finding_3", confirm: true }
+```
+
+`plan` parses raw-HTTP or `curl` evidence offline and reports the method, URL, risk and expected
+marker/status. `run` sends exactly one request, requires `confirm: true` and an in-scope URL, permits only
+GET, HEAD and POST, and refuses non-HTTP(S) targets and clearly destructive paths. The replay reuses
+the stored request headers; the lifecycle record redacts credential header values. The verdict is
+`fixed`, `still-vulnerable` or `inconclusive`; the finding
+is never changed to `exploited`. The response is captured as JSON evidence and a lifecycle record
+is added to `state.retests`.
+
 Related: [Scope and safety](Scope-and-Safety) and [Evidence and reports](Evidence-and-Reports).

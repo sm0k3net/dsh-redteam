@@ -24,7 +24,7 @@ git clone https://github.com/sm0k3net/dsh-redteam.git
 cd dsh-redteam
 node --version                 # 20.x or 22.x
 node scripts/build-client.mjs  # regenerate client.js from src-client/
-node --test test/*.test.mjs    # full suite: 498 cases (496 pass, 0 fail, 2 environment-dependent skips)
+node --test test/*.test.mjs    # full suite: 632 cases (631 pass, 0 fail, 1 environment-dependent skip)
 ```
 
 Useful variants:
@@ -46,7 +46,7 @@ for `apt-get update`, and removes the container afterwards. It never touches the
 | `index.js` | Host entry: composition, lifecycle, doctrine section. |
 | `client.js` | Generated client artifact; never edit by hand. |
 | `src-client/` | Concatenated client sources, ordered by filename. |
-| `lib/host/` | Store, engine, Kali, wordlists, OSINT, browser, web/API testing, evidence, reports, PDF, i18n. |
+| `lib/host/` | Store, engine, Kali, wordlists, OSINT, browser, web/API testing, evidence, reports, PDF, i18n, and the 1.2 assurance modules (`verifiers`, `identity`, `oob`, `planner`, `team`, `sarif`, `retest`). |
 | `lib/host/knowledge/` | Citation data: PTES, WSTG, OWASP, CWE, ATT&CK, NIST. |
 | `wordlists/` | Bundled lists and `manifest.json`. |
 | `test/` | `node:test` suites, fixtures and the opt-in Docker test. |
@@ -61,7 +61,9 @@ for `apt-get update`, and removes the container afterwards. It never touches the
 3. If the tool can act on a target, route it through the existing RoE and scope checks. If it is
    exploitation-class, it must go through the approval path with an honest rationale and impact.
 4. Add tests to `test/tools.test.mjs` for registration count, schema and refusal paths, and to the
-   engine suite for policy. The registration count is asserted, so update it when the count changes.
+   engine suite for policy. The registration count is asserted (48 in 1.2.0), so update it when the
+   count changes. A new pure module gets its own `test/<module>.test.mjs` and is wired into the
+   guarded factory in `index.js`.
 5. Document it in
    [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md) and in the
    README tool list.

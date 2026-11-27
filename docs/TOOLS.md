@@ -1,6 +1,6 @@
 # Agent tools
 
-All 41 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 48 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
@@ -13,6 +13,7 @@ reference the agent works from; the operator's equivalent controls are described
 - [Web and API testing](#web-and-api-testing)
 - [Evidence](#evidence)
 - [Knowledge, reporting and governance](#knowledge-reporting-and-governance)
+- [Assurance, planning and team](#assurance-planning-and-team)
 
 ## How tools are governed
 
@@ -804,7 +805,7 @@ Export the whole project as one ZIP: reports (md/html/pdf/docx/slides/json), evi
 
 **Notes**
 
-- Layout: `reports/`, `evidence/<kind>/`, `findings/findings.csv`, `findings/findings.json`, `state/engagement.json`, `state/audit.jsonl`, `state/tool-runs.json`, `state/commands.txt`.
+- Layout: `reports/`, `evidence/<kind>/`, `findings/findings.csv`, `findings/findings.json`, `findings/findings.sarif`, `state/engagement.json`, `state/audit.jsonl`, `state/tool-runs.json`, `state/commands.txt`.
 - Written to `$DSH_HOME/redteam/bundles/<session>/`; returns path, size, entry count and SHA-256.
 - The archive is deterministic for the same engagement state, so hashes are comparable between exports.
 
@@ -949,6 +950,237 @@ Read the newest audit records for this engagement (mode switches, approvals, too
 
 - Newest records first, bounded by `limit` (default 100). The same data feeds the report appendix.
 
+
+## Assurance, planning and team
+
+Evidence-only verification, identity coverage, out-of-band proof, machine-readable export, safe
+retest replay and the delegation board. All are scoped to the session, audited where state
+changes, and never replace the DEFAULT/SAFE approval or scope gates.
+
+### `pentest_verify`
+
+Verify one finding against evidence the engagement already captured (vault records, tool runs
+and the finding reproduction). Deterministic and evidence-only: returns
+`confirmed`/`refuted`/`inconclusive` with named checks and a confidence. It never sets
+`exploited`; `apply: true` may lift an `unverified` finding to `verified` only when the verdict is
+confirmed.
+
+**Gate:** RoE
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `findingId` | string | yes | Finding node id to verify. |
+| `evidenceIds` | string[] | no | Evidence vault ids to inspect; omit to use evidence already linked to the finding. |
+| `apply` | boolean | no | Apply a confirmed verdict to an unverified finding (never sets `exploited`). |
+
+**Notes**
+
+- Rules cover CWE-78, CWE-79, CWE-89, CWE-22, CWE-352, CWE-319, CWE-693, CWE-200, CWE-918 and
+  CWE-601; an unrecognised CWE returns an inconclusive fallback instead of a guess.
+- Reads only stored evidence: no request is sent and nothing is fetched.
+- The last five records are kept in `finding.meta.validation`; a confirmed verdict also creates a
+  fact node with a `proves` edge. Refuted and inconclusive results stay in the history and audit
+  trail but never create proof.
+- Reports render the verdict, confidence and checks in Markdown, HTML, PDF and DOCX.
+
+### `pentest_identity`
+
+Manage the engagement identity/access matrix: add or remove accounts, list them, build the
+account × asset privilege matrix, list coverage/privilege gaps, or record an identity test against
+an asset. Secrets are never stored: only the whitelisted account fields are kept.
+
+**Gate:** RoE for `add`, `remove` and `recordTest`; — for `list`, `matrix` and `gaps`
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `action` | enum | yes | `add`, `remove`, `list`, `matrix`, `gaps` or `recordTest`. |
+| `id` | string | for `remove` | Account id. |
+| `accountId` | string | for `recordTest` | Account id under test. |
+| `label` | string | for `add` | Human label for the account. |
+| `role` | string | no | Role such as `user`, `admin` or `service`; defaults to `user`. |
+| `email` | string | no | Account email, stored as text only. |
+| `auth` | enum | no | `password`, `sso`, `token`, `key` or `none`. |
+| `mfa` | boolean | no | Whether MFA is enabled. |
+| `tags` | string[] | no | Free-form tags. |
+| `privileges` | string[] | no | Privileges the account carries. |
+| `access` | object[] | no | Access entries: `{asset, level: read\|write\|admin\|none, evidenceId?}`. |
+| `notes` | string | no | Notes; credential-shaped fragments are redacted. |
+| `asset` | string | no | Asset for `recordTest` or a `list` filter. |
+| `level` | enum | no | Access level for `recordTest` or a `list` filter. |
+| `result` | enum | for `recordTest` | `pass`, `fail`, `partial` or `blocked`. |
+| `method` | string | no | How the identity test was performed. |
+| `evidenceId` | string | no | Evidence vault id supporting a test record. |
+| `q` | string | no | Free-text filter for `list`. |
+| `assets` | string[] | no | Extra matrix/gap columns. |
+| `limit` | integer | no | Maximum accounts to return (cap 200). |
+
+**Notes**
+
+- Caps: 200 accounts, 50 access entries per account, 500 test records. `add` dedupes by label plus
+  role and updates the existing account.
+- Gaps are deterministic: `no-mfa`, `admin-without-need`, `account-without-access` and
+  `untested-asset`.
+- Matrix columns come from recorded access, the explicit `assets` argument and asset nodes in the
+  engagement graph.
+- Passwords, tokens and keys are rejected or redacted; bundles never contain them.
+
+### `pentest_oob`
+
+Manage local out-of-band canaries for SSRF/XXE/blind callbacks. Create returns the token URL
+(`/dsh-redteam/canary/<token>`); check/hit/close/list/prune inspect recorded interactions. A
+supplied target must be inside the accepted engagement scope. The token is the bearer capability.
+
+**Gate:** RoE + scope when `target` is supplied; — otherwise
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `action` | enum | yes | `create`, `check`, `hit`, `close`, `list` or `prune`. |
+| `label` | string | no | Canary label, for example `ssrf` or `xxe`. |
+| `id` | string | for `check`/`close` | Canary id. |
+| `token` | string | for `check`/`close`/`hit` | Canary token (also accepted as `id`). |
+| `ttlMinutes` | integer | no | Lifetime in minutes, 1–1440; default 60. |
+| `target` | string | no | Optional in-scope target this canary supports. |
+| `ip` | string | for `hit` | Source address reported by the caller. |
+| `ua` | string | for `hit` | User agent. |
+| `method` | string | for `hit` | HTTP method. |
+| `path` | string | for `hit` | Request path. |
+
+**Notes**
+
+- The local route answers `GET`/`POST` `/dsh-redteam/canary/rt-…` with a 1×1 PNG, rate-limits to
+  60 requests per minute per token, caps bodies at 4 KiB and never echoes target data.
+- Caps: 200 canaries, 100 hits per canary, 5000 hits total; identical metadata inside 5 seconds is
+  one hit. Expired canaries keep late hits as evidence until pruned.
+- Tokens and canary URLs are redacted from the panel snapshot, audit tail and exported bundles.
+- `publicBaseUrl` overrides the origin used in generated URLs; when unset the live Web server
+  origin is used, with a relative path fallback for headless hosts.
+- No external interactsh or webhook provider is enabled by default.
+
+### `pentest_sarif`
+
+Build a SARIF 2.1.0 log from the engagement findings and write it to
+`$DSH_HOME/redteam/reports/<session>/`. Use it for CI and triage tooling; pass `write: false` to
+return the log without writing a file.
+
+**Gate:** —
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `write` | boolean | no | Write the `.sarif` file; defaults to `true`. |
+
+**Notes**
+
+- One rule per CWE with OWASP and WSTG tags, the CVSS score and vector in result properties, a
+  severity-mapped SARIF level and a stable `dshFinding/v1` partial fingerprint.
+- Results are sorted deterministically and capped at 1000; the log records `truncated` when the
+  engagement is larger.
+- Request/response bodies, headers and tool output are never exported; credential-shaped query
+  values are scrubbed from artifact URLs.
+- Every bundle includes the same log as `findings/findings.sarif`.
+
+### `pentest_retest`
+
+Plan or replay a stored HTTP proof for a finding. `plan` parses captured request/response evidence
+into a replay plan; `run` requires `confirm: true`, only GET/HEAD/POST, and an in-scope URL. It
+records a retest lifecycle record and evidence, but never changes a finding to `exploited`.
+
+**Gate:** Engagement; `run` also requires scope and `confirm: true`
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `action` | enum | yes | `plan` or `run`. |
+| `findingId` | string | yes | Finding whose stored HTTP proof is replayed. |
+| `confirm` | boolean | for `run` | Must be `true`: confirms you reviewed the replay plan. |
+| `evidenceId` | string | no | Specific evidence vault id to replay; omit to use evidence linked to the finding. |
+
+**Notes**
+
+- Parses a raw HTTP request block or a `curl` command; non-HTTP(S) targets and clearly destructive
+  paths or actions are refused.
+- `run` sends exactly one request and requires an in-scope URL; authentication headers are
+  reused from the stored request and credential header values are redacted in the record.
+- The immutable record is stored in `state.retests` (last 200) and summarised on
+  `finding.meta.retest`; the response is captured as a JSON evidence record.
+- Verdicts: `fixed`, `still-vulnerable` or `inconclusive`; finding status is not changed.
+
+### `pentest_plan`
+
+Manage the engagement plan: create it from an objective and steps, read budget/step status, update
+one step, consume usage, run the plan critic, or close it. The planner enforces caps, step
+transitions and budget overruns deterministically.
+
+**Gate:** —
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `action` | enum | yes | `create`, `status`, `update`, `consume`, `critic` or `close`. |
+| `objective` | string | for `create` | Plan objective (max 500 characters). |
+| `steps` | object[] | no | Step objects: `phase`, `objective`, `owner`, `status`, `tools`, `deliverable`, `budget`. |
+| `stepId` | string | for `update` | Step id, for example `step-1`. |
+| `patch` | object | for `update` | Step fields to change: `status`, `phase`, `objective`, `owner`, `tools`, `deliverable`, `budget`. |
+| `usage` | object | for `consume` | Consumed usage: `{tools, tokens, minutes}`. |
+| `note` | string | no | Close note. |
+
+**Notes**
+
+- Caps: 50 steps and `maxParallel` 8; default plan budgets are 1000 tools, 2,000,000 tokens and
+  480 minutes, and caller-supplied limits are clamped into absolute ceilings.
+- Step transitions are validated; `in_progress` steps may not exceed `maxParallel`.
+- The critic is deterministic (no clock, model or randomness) and returns `pass`/`warn`/`block`
+  with a score. It blocks on an exploited finding without evidence, a hard budget overrun or an
+  unsafe/out-of-scope risk flag.
+- Every tool call except `pentest_plan` itself consumes one tool and an estimated token count
+  automatically; the plan is advisory and overruns are reported rather than silently clamped.
+- Credential-shaped keys and values are rejected before anything is stored.
+
+### `pentest_team`
+
+Manage the engagement team plan: create role/phase tasks, read the board, add or update a task,
+set focus, reassign, hand off, build a delegation prompt, or close the team. `publish: true` on
+`plan`/`prompt` creates matching native Agent Teams tasks in dependency order when Team mode is
+enabled.
+
+**Gate:** —
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `action` | enum | yes | `plan`, `status`, `add`, `update`, `focus`, `reassign`, `handoff`, `prompt` or `close`. |
+| `id` | string | no | Local team task id, for example `t-01`. |
+| `title` | string | for `add` | Task title. |
+| `role` | string | no | Role id for the task. |
+| `phase` | string | no | PTES phase. |
+| `status` | enum | no | `pending`, `in_progress`, `review`, `done` or `blocked`. |
+| `dependencies` | string[] | no | Task ids that must complete first. |
+| `owner` | string | no | Agent that owns the task. |
+| `focus` | string[] | no | Additional read-only agents focused on the task. |
+| `writeScopes` | string[] | no | Files or paths the owner may write. |
+| `priority` | integer | no | Sort priority 1–5, where lower is more urgent. |
+| `budget` | object | no | `{tools, tokens, minutes}` for the task. |
+| `deliverable` | string | no | Expected artifact. |
+| `patch` | object | for `update` | Task fields to change. |
+| `roles` | string[] | for `plan` | Roles to plan for. |
+| `phases` | string[] | for `plan` | PTES phases to cover. |
+| `maxParallel` | integer | no | Parallel task ceiling (max 8). |
+| `mode` | string | no | Planning mode passed to the planner. |
+| `agents` | string[] | for `focus` | Agents to focus on the task. |
+| `from` | string | for `reassign` | Current owner. |
+| `to` | string | for `reassign` | New owner. |
+| `reason` | string | for `handoff` | Why the task changes hands. |
+| `note` | string | no | Close note. |
+| `publish` | boolean | no | Publish native Agent Teams tasks on `plan`/`prompt`. |
+
+**Notes**
+
+- Nine roles: lead, recon, network, web-api, exploitation, privesc-ad, cloud, evidence-qc and
+  reporting; each carries a phase, objective, tool set, stop conditions and deliverable.
+- The board enforces transitions (`pending → in_progress → review → done`), `blocked_by`
+  dependencies, disjoint write scopes, `maxParallel`, per-task budgets and a handoff reason.
+- `prompt` returns a complete native `subagent` prompt plus the `team_task_create` payload; the
+  plugin keeps the engagement-level plan and never runs the task itself.
+- `publish: true` creates real tasks with `blocked_by` and write scopes when DSH Agent Teams is
+  enabled; otherwise the local board is still saved and the result carries a warning.
+- Tool calls made by child agents resolve to the root session, so subagents share the engagement,
+  plan and team board.
 
 ## See also
 

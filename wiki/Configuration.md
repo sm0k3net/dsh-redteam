@@ -22,6 +22,7 @@ before they reach Docker or a process, and container settings apply only at crea
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `defaultMode` | `safe` \| `default` | `default` | Seeds the mode of a new engagement. `default` runs the full PTES chain inside the accepted RoE; `safe` gates exploitation-class actions on approval. A stored engagement keeps its own mode. Any other value falls back to `default`. |
+| `publicBaseUrl` | string | `""` | Public origin used in OOB canary URLs. Empty uses the live Web origin; set `https://host:port` (or a path) when the target reaches DSH through a proxy or another hostname. |
 
 ## Kali container
 

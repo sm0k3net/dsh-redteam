@@ -4,7 +4,8 @@ import { registerTools } from '../lib/host/tools.js'
 
 function harness() {
   const definitions = new Map()
-  const calls = { addFinding: [], generateReport: [] }
+  const calls = { addFinding: [], generateReport: [], verifyFinding: [], identityAction: [], oobAction: [], sarifExport: [], retestAction: [], planAction: [], teamAction: [], snapshot: [] }
+  const nativeTasks = []
   const ctx = {
     tools: {
       register(definition) {
@@ -12,11 +13,28 @@ function harness() {
         return () => definitions.delete(definition.name)
       },
     },
+    subagents: {
+      rootOf(agent) {
+        return agent?.session?.id === 'child-session' ? { session: { id: 'root-session' } } : agent
+      },
+    },
+    get(name) {
+      if (name !== 'agentTeams') return undefined
+      return {
+        isEnabled: () => true,
+        async createTask(agent, request) {
+          nativeTasks.push({ agent, request })
+          return { id: `native-${nativeTasks.length}`, ready: nativeTasks.length === 1 }
+        },
+      }
+    },
   }
   const engine = {
     startEngagement: () => ({ state: { engagement: { id: 'RT-1' } }, message: 'started' }),
     updateScope: () => ({ state: { engagement: { scope: {} } }, message: 'updated' }),
-    snapshot: async () => ({
+    snapshot: async (sessionId) => {
+      calls.snapshot.push(sessionId)
+      return ({
       engagement: { id: 'RT-1', mode: 'safe' },
       progress: 10,
       nextPhase: { id: 'recon', reason: '' },
@@ -25,7 +43,8 @@ function harness() {
       toolState: { runtime: 'host', packages: [{ name: 'nmap', installed: true }] },
       wordlists: [{ id: 'dir-common', category: 'dir', containerPath: '/w' }],
       findings: [],
-    }),
+      })
+    },
     summaryFor: () => 'summary',
     nextPhaseOf: () => ({ id: 'recon' }),
     graph: () => ({}),
@@ -71,10 +90,60 @@ function harness() {
     updateEngagement: () => ({ message: 'Engagement details updated.', engagement: { id: 'RT-1', name: 'Lab' } }),
     completeEngagement: async () => ({ message: 'Engagement completed; final report: /tmp/r.md', completion: { complete: true }, reports: [{ format: 'md', file: '/tmp/r.md' }], failures: [] }),
     pendingApprovals: () => [],
+    verifyFinding: (...args) => {
+      calls.verifyFinding.push(args)
+      return { ok: true, findingId: args[1].findingId, verdict: 'confirmed', confidence: 0.92, applied: args[1].apply === true, status: args[1].apply === true ? 'verified' : 'unverified', checks: [{ id: 'reflection', ok: true }], validation: { missing: [] }, factId: 'f1' }
+    },
+    identityAction: (...args) => {
+      calls.identityAction.push(args)
+      const action = args[1].action
+      if (action === 'list') return { ok: true, accounts: [{ id: 'acct_1', label: 'admin' }] }
+      if (action === 'matrix') return { ok: true, matrix: { summary: { accounts: 1, assets: 2, tests: 1 }, rows: [] } }
+      if (action === 'gaps') return { ok: true, gaps: [{ id: 'gap_1', type: 'no-mfa' }] }
+      if (action === 'recordTest') return { ok: true, test: { result: 'pass', asset: 'api' }, matrix: { summary: {} } }
+      return { ok: true, account: { id: 'acct_1', label: args[1].label, role: args[1].role ?? 'user' }, accounts: [] }
+    },
+    oobAction: (...args) => {
+      calls.oobAction.push(args)
+      const action = args[1].action
+      if (action === 'create') return { ok: true, canary: { id: 'canary_1', token: 'rt-abc', url: `http://oob.test/dsh-redteam/canary/rt-abc`, hitCount: 0, status: 'active' }, url: 'http://oob.test/dsh-redteam/canary/rt-abc', target: args[1].target ?? '' }
+      if (action === 'list') return { ok: true, canaries: [{ id: 'canary_1' }] }
+      if (action === 'prune') return { ok: true, removedCanaries: 1, removedHits: 2, canaries: [] }
+      if (action === 'hit') return { ok: true, hit: { id: 'hit_1' }, canary: { id: 'canary_1', hitCount: 1 } }
+      return { ok: true, canary: { id: 'canary_1', status: 'closed', hitCount: 1 } }
+    },
+    sarifExport: (...args) => {
+      calls.sarifExport.push(args)
+      return { ok: true, sarif: { version: '2.1.0', runs: [{ results: [{ ruleId: 'CWE-79' }] }] }, file: '/tmp/findings.sarif', bytes: 10, count: 1 }
+    },
+    retestAction: async (...args) => {
+      calls.retestAction.push(args)
+      if (args[1].action === 'plan') return { ok: true, findingId: args[1].findingId, plan: { ok: true, method: 'GET', url: 'http://127.0.0.1/x', risk: 'low' } }
+      return { ok: true, findingId: args[1].findingId, evaluation: { verdict: 'fixed', checks: [] }, record: { id: 'rt_1' }, evidenceId: 'ev1' }
+    },
+    planAction: (...args) => {
+      calls.planAction.push(args)
+      return { ok: true, plan: { hasPlan: true, planId: 'plan-1', status: 'active', percent: 0, steps: { total: 2 } }, critic: { verdict: 'pass', score: 100 }, steps: [] }
+    },
+    teamAction: (...args) => {
+      calls.teamAction.push(args)
+      const team = {
+        hasTeam: true,
+        id: 'team-1',
+        status: 'active',
+        counts: { total: 2, done: 0 },
+        tasks: [
+          { id: 't-01', title: 'Recon', dependencies: [], prompt: 'do recon', writeScopes: ['plugins/x'] },
+          { id: 't-02', title: 'Report', dependencies: ['t-01'], prompt: 'do report', writeScopes: [] },
+        ],
+      }
+      if (args[1].action === 'prompt') return { ok: true, taskId: args[1].id ?? 't-01', prompt: 'p', teamTask: { title: 'Recon' }, team }
+      return { ok: true, team }
+    },
     store: { readAudit: () => [] },
   }
   registerTools(ctx, engine)
-  return { definitions, engine, calls }
+  return { definitions, engine, calls, nativeTasks }
 }
 
 test('registers the documented pentest tool surface', () => {
@@ -85,7 +154,8 @@ test('registers the documented pentest tool surface', () => {
     'pentest_add_finding', 'pentest_set_phase', 'pentest_exec', 'pentest_setup_toolbox', 'pentest_tool_inventory',
     'pentest_install_tool', 'pentest_remove_tool', 'pentest_tool_search', 'pentest_wordlists',
     'pentest_resolve_wordlist', 'pentest_enhance_wordlist', 'pentest_wordlist_feedback', 'pentest_wordlist_adapt', 'pentest_browser', 'pentest_web_assess', 'pentest_api_discover', 'pentest_api_request', 'pentest_api_fuzz', 'pentest_nuclei', 'pentest_skills', 'pentest_evidence_list', 'pentest_evidence_add', 'pentest_evidence_get', 'pentest_evidence_package', 'pentest_export_bundle', 'pentest_attach_evidence', 'pentest_update_engagement', 'pentest_complete_engagement', 'pentest_osint', 'pentest_methodology', 'pentest_report',
-    'pentest_approvals', 'pentest_audit',
+    'pentest_approvals', 'pentest_audit', 'pentest_verify', 'pentest_identity',
+    'pentest_oob', 'pentest_sarif', 'pentest_retest', 'pentest_plan', 'pentest_team',
   ]
   for (const name of expected) assert.ok(definitions.has(name), `missing ${name}`)
   assert.equal(definitions.size, expected.length)
@@ -190,4 +260,102 @@ test('pentest_report exposes force and forwards it, surfacing reuse', async () =
   assert.equal(result.ok, true)
   assert.equal(calls.generateReport.at(-1)[1].force, true)
   assert.equal(result.data.reused, false)
+})
+
+test('pentest_verify forwards apply and never claims an exploited promotion', async () => {
+  const { definitions, calls } = harness()
+  const result = await definitions.get('pentest_verify').execute(
+    { findingId: 'f1', evidenceIds: ['ev1'], apply: true },
+    { agent: { session: { id: 's1' } } },
+  )
+  assert.equal(result.ok, true)
+  assert.equal(result.data.verdict, 'confirmed')
+  assert.equal(result.data.applied, true)
+  assert.equal(calls.verifyFinding.at(-1)[1].apply, true)
+  assert.deepEqual(calls.verifyFinding.at(-1)[1].evidenceIds, ['ev1'])
+})
+
+test('pentest_identity forwards every documented action', async () => {
+  const { definitions, calls } = harness()
+  for (const action of ['add', 'list', 'matrix', 'gaps', 'recordTest']) {
+    const result = await definitions.get('pentest_identity').execute(
+      { action, label: 'admin', role: 'admin', accountId: 'acct_1', asset: 'api', result: 'pass' },
+      { agent: { session: { id: 's1' } } },
+    )
+    assert.equal(result.ok, true, action)
+  }
+  assert.deepEqual(calls.identityAction.map(call => call[1].action), ['add', 'list', 'matrix', 'gaps', 'recordTest'])
+})
+
+test('pentest_oob forwards create options and returns the canary URL', async () => {
+  const { definitions, calls } = harness()
+  const result = await definitions.get('pentest_oob').execute(
+    { action: 'create', label: 'ssrf', ttlMinutes: 15, target: 'http://127.0.0.1' },
+    { agent: { session: { id: 's1' } } },
+  )
+  assert.equal(result.ok, true)
+  assert.match(result.data.url, /\/dsh-redteam\/canary\/rt-/)
+  assert.equal(calls.oobAction.at(-1)[1].ttlMinutes, 15)
+  assert.equal(calls.oobAction.at(-1)[1].target, 'http://127.0.0.1')
+})
+
+test('pentest_sarif writes by default and can return in-memory output', async () => {
+  const { definitions, calls } = harness()
+  const written = await definitions.get('pentest_sarif').execute({}, { agent: { session: { id: 's1' } } })
+  assert.equal(written.ok, true)
+  assert.equal(written.data.sarif.version, '2.1.0')
+  assert.equal(calls.sarifExport.at(-1)[1].write, true)
+  await definitions.get('pentest_sarif').execute({ write: false }, { agent: { session: { id: 's1' } } })
+  assert.equal(calls.sarifExport.at(-1)[1].write, false)
+})
+
+test('pentest_retest exposes plan and refuses an unconfirmed run through the engine', async () => {
+  const { definitions, calls } = harness()
+  const planned = await definitions.get('pentest_retest').execute(
+    { action: 'plan', findingId: 'f1' },
+    { agent: { session: { id: 's1' } } },
+  )
+  assert.equal(planned.ok, true)
+  assert.equal(planned.data.plan.method, 'GET')
+  const run = await definitions.get('pentest_retest').execute(
+    { action: 'run', findingId: 'f1' },
+    { agent: { session: { id: 's1' } } },
+  )
+  assert.equal(run.ok, true)
+  assert.equal(calls.retestAction.at(-1)[1].confirm, false)
+})
+
+test('pentest_plan forwards plan actions', async () => {
+  const { definitions, calls } = harness()
+  const result = await definitions.get('pentest_plan').execute(
+    { action: 'create', objective: 'Test auth', steps: [{ objective: 'Recon', phase: 'recon' }] },
+    { agent: { session: { id: 's1' } } },
+  )
+  assert.equal(result.ok, true)
+  assert.equal(result.data.plan.hasPlan, true)
+  assert.equal(calls.planAction.at(-1)[1].objective, 'Test auth')
+})
+
+test('pentest_team publishes native tasks in dependency order when Team mode is enabled', async () => {
+  const { definitions, nativeTasks } = harness()
+  const result = await definitions.get('pentest_team').execute(
+    { action: 'plan', roles: ['recon', 'reporting'], phases: ['recon', 'reporting'], publish: true },
+    { agent: { session: { id: 's1' } } },
+  )
+  assert.equal(result.ok, true)
+  assert.equal(result.data.publish.ok, true)
+  assert.deepEqual(result.data.publish.ids, ['native-1', 'native-2'])
+  assert.deepEqual(nativeTasks.map(task => task.request.subject), ['Recon', 'Report'])
+  assert.deepEqual(nativeTasks[1].request.blockedBy, ['native-1'])
+})
+
+
+test('a child agent resolves the Red Team engagement at its tree root', async () => {
+  const { definitions, calls } = harness()
+  const result = await definitions.get('pentest_state').execute(
+    {},
+    { agent: { session: { id: 'child-session' } } },
+  )
+  assert.equal(result.ok, true)
+  assert.deepEqual(calls.snapshot, ['root-session'])
 })

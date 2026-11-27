@@ -45,7 +45,7 @@ docs/                     User, tool, configuration, safety, architecture and op
 | `lib/host/domain.js` | Phase, node, edge, category and status vocabulary plus the initial session state; dependency-free so everything can import it. |
 | `lib/host/store.js` | Durable per-session state: cached JSON documents, atomic writes, append-only audit JSONL, subscriptions. |
 | `lib/host/engine.js` | The engagement engine: phases and gates, graph mutations, execution with approvals, OSINT/browser/API/evidence orchestration, actions, snapshot. |
-| `lib/host/tools.js` | The 41 `pentest_*` tool definitions and their text output contract. |
+| `lib/host/tools.js` | The 48 `pentest_*` tool definitions and their text output contract. |
 | `lib/host/api.js` | The `/dsh-redteam` HTTP bridge: snapshot, actions, reports, wordlists, evidence and the SSE stream. |
 | `lib/host/kali.js` | Docker container lifecycle, catalogue, install/remove, executor with a strict host fallback. |
 | `lib/host/wordlists.js` | Bundled and custom lists, upload, resolve per runtime, preview, container sync. |
@@ -58,6 +58,13 @@ docs/                     User, tool, configuration, safety, architecture and op
 | `lib/host/api-pentest.js` | API discovery: OpenAPI/Swagger, GraphQL introspection, JS mining, path probing, single requests. |
 | `lib/host/api-fuzz.js` | Parameter fuzzing with a baseline, anomaly detection, rate limits and bounded concurrency. |
 | `lib/host/evidence.js` | Immutable hashed evidence vault, redaction, linking, ZIP packaging. |
+| `lib/host/verifiers.js` | Deterministic evidence-only CWE verifiers with checks, confidence and missing proof. |
+| `lib/host/identity.js` | Account/access matrix, coverage gaps and identity test records; no secrets. |
+| `lib/host/oob.js` | Local OOB canary tokens, TTL, deduped hits and caps. |
+| `lib/host/planner.js` | One plan with steps, dependencies and budgets plus a deterministic critic. |
+| `lib/host/team.js` | Nine-role team board, dependencies, focus/reassign/handoff and delegation prompts. |
+| `lib/host/sarif.js` | Pure SARIF 2.1.0 exporter for findings. |
+| `lib/host/retest.js` | Offline retest planner/evaluator for stored HTTP evidence. |
 | `lib/host/keys.js` | OSINT key resolution across credential service, environment, `osint-keys.env` and config. |
 | `lib/host/osint.js` | The 36 OSINT connectors, normalised into at most 12 facts per lookup. |
 | `lib/host/methodology.js` | Query layer over the shipped knowledge JSON. |

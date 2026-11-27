@@ -31,6 +31,11 @@ before filing an issue.
 | PDF opens blank | The report reflects an empty store, or the font failed | Check the file size, then `pdftotext -layout`. |
 | `EACCES` writing `$DSH_HOME/redteam` | Files were created by another user, often root | Restore ownership to the DSH user. |
 | Plugin does not activate after a DSH upgrade | Host API changed, or the bundle was rejected | Read the startup diagnostics and the Plugin Manager state. |
+| Team tab is empty or **Plan team** does nothing | No engagement/plan yet, or the planner is unavailable | Start or reload the engagement; check the `[dsh-redteam]` log for `Planner is unavailable`. |
+| Team publish warns "Agent Teams unavailable" | Native Team mode is off or the service is not registered | The local board is still saved; enable Agent Teams or keep the local plan. |
+| OOB canary never receives a hit | Target cannot reach DSH, wrong origin, expired/closed canary, or the token was never embedded | Set `publicBaseUrl` to a reachable origin, recreate the canary, confirm the token in the request. |
+| Verifier returns `inconclusive` | Finding has no recognised CWE, or nothing probative is stored | Record CWE/evidence, then re-run `pentest_verify`. |
+| Retest refuses to run | No replayable HTTP evidence, method not GET/HEAD/POST, destructive path, out-of-scope URL, or `confirm` missing | Fix the evidence/scope, pass `confirm: true` after reviewing the plan. |
 | Two identical plugin rows or two panels | Bundle selected twice, or a manual `insert` row | Remove the duplicate entry, restart. |
 
 ## The Red Team tab is missing after install
@@ -370,6 +375,46 @@ Remove the duplicate from `dsh.profile.bundles` (or the manual insert from the p
 path, and restart. Removing the package with `dsh plugin --profile web remove dsh-redteam`
 removes both the dependency and its layer. State is not duplicated: it is keyed by session id
 under `$DSH_HOME/redteam/`.
+
+## The Team tab stays empty or publishing warns
+
+The Team tab renders `snapshot.teamStatus` and `snapshot.plan`. An empty state means no plan has
+been created for the engagement yet: call `pentest_plan`/`pentest_team` (or press **Plan team**) and
+reload. If the panel logs `Planner is unavailable` or `Team planner is unavailable`, the guarded
+module failed to initialise; the rest of the plugin keeps working, and restarting DSH surfaces the
+real import error in the `[dsh-redteam]` log.
+
+`publish: true` needs DSH Agent Teams to be enabled and its service registered. A warning such as
+"Agent Teams mode is not enabled for this session" is not a failure of the local plan — the board,
+dependencies and budgets are saved regardless. Enable the Agent Teams feature or keep the local
+board.
+
+## An OOB canary never receives a hit
+
+A canary only fires if the target can reach the DSH Web server at the URL the plugin generated.
+
+1. Check the URL returned by `pentest_oob` (`action: "create"`). It is
+   `/dsh-redteam/canary/rt-…`; the token is redacted in the panel snapshot, but the tool result
+   shows it at creation time.
+2. If DSH is behind a proxy or not on the target's network, set `publicBaseUrl` to the origin the
+   target can reach (`https://host:port`) and create a new canary.
+3. Confirm the canary is still `active` — hits are rejected after close, and `prune` removes
+   expired and closed canaries with their hits.
+4. Very fast repeated requests are deduped within five seconds; a hit is still evidence.
+
+The callback route is intentionally unauthenticated: the token is the capability. Do not put a
+canary URL in a public report or ticket.
+
+## A verifier or retest result is inconclusive
+
+`pentest_verify` is deterministic and evidence-only. It returns `inconclusive` when the finding has
+no recognised CWE id or no probative stored evidence (command output, evidence text, HTTP exchange
+or a linked vault record). Record the CWE and the proof, then re-run it; it will not guess from a
+title.
+
+`pentest_retest` refuses to run when there is no replayable raw-HTTP/`curl` evidence, the method is
+not GET/HEAD/POST, the path looks destructive, the URL is outside scope, or `confirm` is not
+`true`. Review the `plan` result first: it states the method, URL, risk and refusal reason.
 
 ## Collect diagnostics
 

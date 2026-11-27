@@ -30,6 +30,9 @@ function fakeContext() {
         routes.set(route.path, route)
         return () => routes.delete(route.path)
       },
+      getOrigin() {
+        return 'http://localhost:3080'
+      },
     },
     effect(callback) {
       const dispose = callback()
@@ -48,13 +51,14 @@ test('the host entry activates against the minimum services', async () => {
   assert.deepEqual(module.inject.sort(), ['tools', 'webServer'])
   const { ctx, routes, tools } = fakeContext()
   module.apply(ctx, { defaultMode: 'safe', containerName: 'dsh-redteam-kali' })
-  assert.equal(tools.size, 41)
+  assert.equal(tools.size, 48)
   assert.ok(routes.has('/dsh-redteam/state'))
   assert.ok(routes.has('/dsh-redteam/action'))
   assert.ok(routes.has('/dsh-redteam/report'))
   assert.ok(routes.has('/dsh-redteam/wordlist'))
   assert.ok(routes.has('/dsh-redteam/stream'))
   assert.ok(routes.has('/dsh-redteam/health'))
+  assert.ok(routes.has('/dsh-redteam/canary'), 'OOB canary prefix route is mounted')
 })
 
 test('the health route reports the effective configuration', async () => {
@@ -104,4 +108,113 @@ test('the action route refuses a cross-origin mutation', async () => {
   )
   assert.equal(status, 403)
   assert.match(payload.error, /origin/)
+})
+
+function pluginRequest({ method = 'GET', url = '/', headers = {}, body } = {}) {
+  return {
+    method,
+    url,
+    headers,
+    socket: { remoteAddress: '127.0.0.1' },
+    async *[Symbol.asyncIterator]() {
+      if (body !== undefined) yield Buffer.isBuffer(body) ? body : Buffer.from(body)
+    },
+  }
+}
+
+function pluginResponse() {
+  const chunks = []
+  return {
+    status: undefined,
+    headers: {},
+    ended: false,
+    writeHead(code, headers) {
+      this.status = code
+      this.headers = { ...headers }
+      return this
+    },
+    end(chunk) {
+      this.ended = true
+      if (Buffer.isBuffer(chunk)) chunks.push(chunk)
+      else if (chunk !== undefined && chunk !== null) chunks.push(Buffer.from(String(chunk)))
+    },
+    body() {
+      return Buffer.concat(chunks)
+    },
+  }
+}
+
+async function postAction(routes, body) {
+  const response = pluginResponse()
+  await routes.get('/dsh-redteam/action').handler(
+    pluginRequest({
+      method: 'POST',
+      url: '/dsh-redteam/action',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+    response,
+  )
+  return response
+}
+
+test('the canary route serves a pixel for a live token and 404 after close', async () => {
+  const module = await import(`../index.js?canary=${Date.now()}`)
+  const { ctx, routes } = fakeContext()
+  module.apply(ctx, { defaultMode: 'safe' })
+  const sessionId = 'canary-session'
+
+  const started = await postAction(routes, {
+    sessionId,
+    action: 'startEngagement',
+    payload: { name: 'Canary lab', targets: ['127.0.0.1'] },
+  })
+  assert.equal(started.status, 200)
+  const roe = await postAction(routes, {
+    sessionId,
+    action: 'acceptRoe',
+    payload: { confirmed: true, client: 'Acme' },
+  })
+  assert.equal(roe.status, 200)
+
+  const created = await postAction(routes, {
+    sessionId,
+    action: 'oobAction',
+    payload: { action: 'create', label: 'ssrf', target: 'http://127.0.0.1/cb' },
+  })
+  assert.equal(created.status, 200)
+  const payload = JSON.parse(created.body().toString('utf8'))
+  const canaryUrl = payload.result.canary.url
+  assert.match(canaryUrl, /^http:\/\/localhost:3080\/dsh-redteam\/canary\/rt-[a-z0-9]+$/)
+  const token = canaryUrl.split('/').pop()
+
+  const route = routes.get('/dsh-redteam/canary')
+  const first = pluginResponse()
+  await route.handler(pluginRequest({ url: `/dsh-redteam/canary/${token}` }), first)
+  assert.equal(first.status, 200)
+  assert.equal(first.headers['content-type'], 'image/png')
+  assert.equal(first.headers['cache-control'].includes('no-store'), true)
+  assert.deepEqual(first.body().subarray(0, 8), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
+
+  const checked = await postAction(routes, {
+    sessionId,
+    action: 'oobAction',
+    payload: { action: 'check', token },
+  })
+  assert.equal(JSON.parse(checked.body().toString('utf8')).result.canary.hitCount, 1)
+
+  const unknown = pluginResponse()
+  await route.handler(pluginRequest({ url: '/dsh-redteam/canary/rt-unknown' }), unknown)
+  assert.equal(unknown.status, 404)
+  assert.equal(unknown.headers['content-type'], 'image/png')
+
+  const closed = await postAction(routes, {
+    sessionId,
+    action: 'oobAction',
+    payload: { action: 'close', token },
+  })
+  assert.equal(closed.status, 200)
+  const afterClose = pluginResponse()
+  await route.handler(pluginRequest({ url: `/dsh-redteam/canary/${token}` }), afterClose)
+  assert.equal(afterClose.status, 404)
 })

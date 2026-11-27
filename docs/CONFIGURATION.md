@@ -41,6 +41,7 @@ plugin, or set the same values when the plugin is added. Defaults below match
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `defaultMode` | `safe` \| `default` | `default` | First-install security mode for a new engagement. `default` runs the full PTES chain inside the accepted RoE; `safe` gates exploitation-class actions on operator approval. A stored engagement keeps its own mode; this only seeds new ones. Only `safe` and `default` are accepted — anything else falls back to `default`. |
+| `publicBaseUrl` | string | `''` | Public origin used in generated OOB canary URLs (`https://host:port`); an http(s) URL, a path or a `host:port` value. Empty uses the live Web server origin, with a relative-path fallback for headless hosts. Set it when the target must reach DSH through a proxy or a different hostname. |
 
 ## Kali container
 

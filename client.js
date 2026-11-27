@@ -199,6 +199,7 @@ RT.dicts.en = {
   'tab.findings': 'Findings',
   'tab.assets': 'Assets',
   'tab.report': 'Report',
+  'tab.team': 'Team',
   'tab.audit': 'Audit',
   'tabs.label': 'Workbench sections',
   'phase.title': 'Phases',
@@ -545,6 +546,82 @@ RT.dicts.en = {
   'start.exclusions': 'Exclusions',
   'start.button': 'Start engagement',
   'start.starting': 'Starting…',
+  'team.title': 'Agent team',
+  'team.plan': 'Plan team',
+  'team.planning': 'Planning…',
+  'team.planned': 'Plan ready',
+  'team.empty': 'No team plan yet',
+  'team.emptyHint': 'Plan the engagement to assign roles, shared tasks, budgets and independent QC. Then delegate with the native subagent and team_task tools.',
+  'team.planTitle': 'Delegation plan',
+  'team.goal': 'Goal',
+  'team.steps': 'Plan steps',
+  'team.maxParallel': 'Max parallel',
+  'team.roles': 'Roles',
+  'team.rolesEmpty': 'No roles assigned',
+  'team.tasks': 'Shared tasks',
+  'team.noTasks': 'No shared tasks yet',
+  'team.focus': 'Focus',
+  'team.owner': 'Owner',
+  'team.unassigned': 'Unassigned',
+  'team.role': 'Role',
+  'team.budget': 'Budget',
+  'team.budgetLeft': '{left} of {total} left',
+  'team.budgetUnlimited': 'No limit',
+  'team.budget.tools': 'Tools',
+  'team.budget.tokens': 'Tokens',
+  'team.budget.minutes': 'Minutes',
+  'team.dependencies': 'Dependencies',
+  'team.blockedBy': 'Blocked by',
+  'team.noDeps': 'No dependencies',
+  'team.status': 'Status',
+  'team.priority': 'Priority',
+  'team.status.pending': 'Pending',
+  'team.status.ready': 'Ready',
+  'team.status.in_progress': 'In progress',
+  'team.status.review': 'In review',
+  'team.status.running': 'In progress',
+  'team.status.blocked': 'Blocked',
+  'team.status.done': 'Done',
+  'team.status.completed': 'Done',
+  'team.status.failed': 'Failed',
+  'team.priority.low': 'Low',
+  'team.priority.normal': 'Normal',
+  'team.priority.high': 'High',
+  'team.priority.critical': 'Critical',
+  'team.critic': 'Independent QC',
+  'team.criticVerdict': 'Verdict',
+  'team.criticChecks': 'Checks',
+  'team.critic.pass': 'Pass',
+  'team.critic.fail': 'Fail',
+  'team.critic.warn': 'Warn',
+  'team.critic.none': 'No critic verdict yet',
+  'team.runCritic': 'Run critic',
+  'team.update': 'Update task',
+  'team.completeTask': 'Mark done',
+  'team.focusOn': 'Focus agents',
+  'team.reassign': 'Reassign',
+  'team.handoff': 'Hand off',
+  'team.prompt': 'Delegation prompt',
+  'team.copyPrompt': 'Copy prompt',
+  'team.downloadPrompt': 'Download prompt',
+  'team.promptCopied': 'Prompt copied',
+  'team.promptFailed': 'Could not copy the prompt',
+  'team.agent': 'Agent',
+  'team.agentPlaceholder': 'agent-name',
+  'team.agentsPlaceholder': 'agent-a, agent-b',
+  'team.reason': 'Reason',
+  'team.reasonPlaceholder': 'Why this change is needed',
+  'team.openTask': 'Select task',
+  'team.selectTask': 'Select a task to update it',
+  'team.updated': 'Team updated',
+  'team.busy': 'Working…',
+  'team.planMissing': 'Plan not generated',
+  'team.ownerRequired': 'Enter an agent name',
+  'team.reasonRequired': 'A handoff needs a reason',
+  'team.handoffNoOwner': 'Only an owned task can be handed off',
+  'team.selectFirst': 'Select a task first',
+  'team.tools': 'Tools',
+  'team.created': 'Created',
   'toast.saved': 'Saved',
   'toast.error': 'Action failed',
   'toast.copied': 'Copied',
@@ -735,6 +812,7 @@ RT.dicts.ru = {
   'tab.findings': 'Находки',
   'tab.assets': 'Активы',
   'tab.report': 'Отчёт',
+  'tab.team': 'Команда',
   'tab.audit': 'Аудит',
   'tabs.label': 'Разделы панели',
   'phase.title': 'Фазы',
@@ -1081,6 +1159,82 @@ RT.dicts.ru = {
   'start.exclusions': 'Исключения',
   'start.button': 'Начать работы',
   'start.starting': 'Запуск…',
+  'team.title': 'Команда агентов',
+  'team.plan': 'Спланировать команду',
+  'team.planning': 'Планирование…',
+  'team.planned': 'План готов',
+  'team.empty': 'Плана команды пока нет',
+  'team.emptyHint': 'Спланируйте работы, чтобы назначить роли, общие задачи, бюджеты и независимый контроль. Затем делегируйте нативными инструментами subagent и team_task.',
+  'team.planTitle': 'План делегирования',
+  'team.goal': 'Цель',
+  'team.steps': 'Шаги плана',
+  'team.maxParallel': 'Максимум параллельно',
+  'team.roles': 'Роли',
+  'team.rolesEmpty': 'Роли не назначены',
+  'team.tasks': 'Общие задачи',
+  'team.noTasks': 'Общих задач пока нет',
+  'team.focus': 'Фокус',
+  'team.owner': 'Владелец',
+  'team.unassigned': 'Не назначен',
+  'team.role': 'Роль',
+  'team.budget': 'Бюджет',
+  'team.budgetLeft': 'Осталось {left} из {total}',
+  'team.budgetUnlimited': 'Без лимита',
+  'team.budget.tools': 'Инструменты',
+  'team.budget.tokens': 'Токены',
+  'team.budget.minutes': 'Минуты',
+  'team.dependencies': 'Зависимости',
+  'team.blockedBy': 'Блокируется',
+  'team.noDeps': 'Зависимостей нет',
+  'team.status': 'Статус',
+  'team.priority': 'Приоритет',
+  'team.status.pending': 'Ожидает',
+  'team.status.ready': 'Готова',
+  'team.status.in_progress': 'В работе',
+  'team.status.review': 'На проверке',
+  'team.status.running': 'В работе',
+  'team.status.blocked': 'Заблокирована',
+  'team.status.done': 'Готово',
+  'team.status.completed': 'Готово',
+  'team.status.failed': 'Провалена',
+  'team.priority.low': 'Низкий',
+  'team.priority.normal': 'Обычный',
+  'team.priority.high': 'Высокий',
+  'team.priority.critical': 'Критический',
+  'team.critic': 'Независимый контроль',
+  'team.criticVerdict': 'Вердикт',
+  'team.criticChecks': 'Проверки',
+  'team.critic.pass': 'Пройдено',
+  'team.critic.fail': 'Провалено',
+  'team.critic.warn': 'Предупреждение',
+  'team.critic.none': 'Вердикта критика пока нет',
+  'team.runCritic': 'Запустить критика',
+  'team.update': 'Обновить задачу',
+  'team.completeTask': 'Закрыть задачу',
+  'team.focusOn': 'Сфокусировать агентов',
+  'team.reassign': 'Переназначить',
+  'team.handoff': 'Передать',
+  'team.prompt': 'Промпт делегирования',
+  'team.copyPrompt': 'Копировать промпт',
+  'team.downloadPrompt': 'Скачать промпт',
+  'team.promptCopied': 'Промпт скопирован',
+  'team.promptFailed': 'Не удалось скопировать промпт',
+  'team.agent': 'Агент',
+  'team.agentPlaceholder': 'agent-name',
+  'team.agentsPlaceholder': 'agent-a, agent-b',
+  'team.reason': 'Причина',
+  'team.reasonPlaceholder': 'Почему нужно изменение',
+  'team.openTask': 'Выбрать задачу',
+  'team.selectTask': 'Выберите задачу для изменения',
+  'team.updated': 'Команда обновлена',
+  'team.busy': 'Выполняется…',
+  'team.planMissing': 'План не сформирован',
+  'team.ownerRequired': 'Укажите имя агента',
+  'team.reasonRequired': 'Для передачи нужна причина',
+  'team.handoffNoOwner': 'Передать можно только задачу с владельцем',
+  'team.selectFirst': 'Сначала выберите задачу',
+  'team.tools': 'Инструменты',
+  'team.created': 'Создано',
   'toast.saved': 'Сохранено',
   'toast.error': 'Действие не выполнено',
   'toast.copied': 'Скопировано',
@@ -1494,6 +1648,36 @@ RT.css = [
   '.rt-field{display:flex;flex-direction:column;gap:3px;font-size:12px;}',
   '.rt-field>span{color:var(--dsw-alias-label-secondary,#9aa0aa);}',
   '.rt-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}',
+  '.rt-team{display:flex;flex-direction:column;gap:0;min-width:0;}',
+  '.rt-team-head{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);position:sticky;top:0;z-index:8;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));flex-wrap:wrap;min-width:0;}',
+  '.rt-team-head strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+  '.rt-team-section{padding:9px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,#30343b);min-width:0;}',
+  '.rt-team-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-top:6px;}',
+  '.rt-team-card,.rt-team-card-head strong,.rt-team-meta,.rt-team-focus{overflow-wrap:anywhere;word-break:break-word;}',
+  '.rt-team-card .rt-chip{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left;}',
+  '.rt-team-card .rt-team-meta{min-width:0;}',
+  '.rt-team-card,.rt-team-card-head strong,.rt-team-meta,.rt-team-focus{overflow-wrap:anywhere;word-break:break-word;}',
+  '.rt-team-card .rt-chip{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left;}',
+  '.rt-team-card .rt-team-meta{min-width:0;}',
+  '.rt-team-card{border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:8px;background:var(--dsw-alias-bg-layer-1,#1d2026);padding:7px 8px;min-width:0;display:flex;flex-direction:column;gap:4px;}',
+  '.rt-team-card[data-selected="true"]{border-color:var(--rt-accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rt-accent) 45%,transparent);}',
+  '.rt-team-card-head{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap;}',
+  '.rt-team-card-head strong{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0;}',
+  '.rt-team-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-team-focus{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--rt-accent) 45%,transparent);font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+  '.rt-team-budgets{display:flex;flex-direction:column;gap:5px;margin-top:6px;}',
+  '.rt-team-budget{display:grid;grid-template-columns:minmax(58px,72px) minmax(40px,1fr) auto;gap:7px;align-items:center;font-size:11.5px;min-width:0;}',
+  '.rt-team-budget>span:first-child{color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-team-budget>span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-team-editor{display:flex;flex-direction:column;gap:6px;border:1px solid var(--dsw-alias-border-l2,#464b55);border-radius:8px;padding:8px;background:color-mix(in srgb,var(--rt-accent) 4%,var(--dsw-alias-bg-layer-1,#1d2026));margin-top:6px;min-width:0;}',
+  '.rt-team-editor .rt-row{gap:5px;}',
+  '.rt-team-editor .rt-input,.rt-team-editor .rt-select{min-width:0;flex:1 1 96px;}',
+  '.rt-team-critic{display:flex;flex-direction:column;gap:5px;margin-top:5px;}',
+  '.rt-team-checks{display:flex;flex-direction:column;gap:3px;}',
+  '.rt-team-check{display:flex;align-items:flex-start;gap:5px;font-size:11.5px;min-width:0;}',
+  '.rt-team-check .rt-dot{margin-top:4px;}',
+  '.rt-team-prompt{white-space:pre-wrap;max-height:180px;overflow:auto;}',
+  '.rt-team-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;}',
   '.rt-toast{position:absolute;left:12px;right:12px;bottom:12px;padding:7px 10px;border-radius:7px;font-size:12px;display:flex;gap:8px;align-items:center;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.28);}',
   '.rt-toast.error{background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 20%,var(--dsw-alias-bg-layer-2,#252932));border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 50%,transparent);}',
   '.rt-toast.ok{background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 18%,var(--dsw-alias-bg-layer-2,#252932));border:1px solid color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 45%,transparent);}',
@@ -1555,7 +1739,7 @@ RT.css = [
   '.rt-mono,.rt-code,code{overflow-wrap:anywhere;word-break:break-word;min-width:0}',
   /* 820 px and below: primary keeps its label, secondary actions move into the
      overflow menu and the phase rail narrows to a single line. */
-  '@container rt-root (max-width: 820px){.rt-toolbar-secondary{display:none!important}.rt-more{display:block}.rt-toolbar .rt-toolbar-action{min-width:32px;min-height:32px;justify-content:center}.rt-toolbar .rt-toolbar-action .rt-btn-label{display:none}.rt-toolbar .rt-more-trigger .rt-btn-label{display:inline;font-size:11px}.rt-toolbar .rt-toolbar-mode .rt-btn-label{display:inline;font-size:11px;font-weight:700}}',
+  '@container rt-root (max-width: 820px){.rt-toolbar-secondary{display:none!important}.rt-more{display:block}.rt-team-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-team-budget{grid-template-columns:minmax(50px,60px) minmax(32px,1fr) auto}.rt-toolbar .rt-toolbar-action{min-width:32px;min-height:32px;justify-content:center}.rt-toolbar .rt-toolbar-action .rt-btn-label{display:none}.rt-toolbar .rt-more-trigger .rt-btn-label{display:inline;font-size:11px}.rt-toolbar .rt-toolbar-mode .rt-btn-label{display:inline;font-size:11px;font-weight:700}}',
   '@container rt-main (max-width: 819px){.rt-phasebar{width:150px}}',
   '@container rt-main (min-width: 681px) and (max-width: 819px){.rt-phasebar{width:160px}.rt-phase-meta{font-size:11.5px}}',
   '@container rt-main (max-width: 680px){.rt-phase-meta{display:none}}',
@@ -1564,7 +1748,7 @@ RT.css = [
      the overflow trigger keeps a visible "···" glyph. */
   '@container rt-root (max-width: 599px){.rt-toolbar .rt-toolbar-primary .rt-label-full{display:none}.rt-toolbar .rt-toolbar-primary .rt-label-compact{display:inline}.rt-toolbar .rt-btn.sm,.rt-more-trigger{min-width:36px;min-height:36px;justify-content:center}.rt-tabs{padding:5px 8px 0}.rt-tab{padding:7px 8px}.rt-header{padding:9px 10px;gap:6px}.rt-title{font-size:14px}.rt-progress-label{display:none}}',
   '@container rt-root (max-width: 560px){.rt-drawer{width:100%;max-width:100%;border-left:0}.rt-drawer-head{padding:7px 10px}.rt-drawer-body{padding:9px 10px}.rt-overlay .rt-modal{width:100%}}',
-  '@container rt-root (max-width: 420px){.rt-header{padding:8px 9px}.rt-grid2{grid-template-columns:1fr}.rt-kv{grid-template-columns:minmax(66px,88px) minmax(0,1fr)}.rt-status-strip{padding:0 7px;gap:5px}.rt-status-strip .rt-phase-chip,.rt-strip-note{display:none}.rt-progress-value{min-width:28px}.rt-banner{font-size:11.5px;padding:4px 8px}.rt-tab{padding:7px 7px}}',
+  '@container rt-root (max-width: 420px){.rt-header{padding:8px 9px}.rt-team-cards{grid-template-columns:1fr}.rt-team-head{padding:7px 8px}.rt-team-section{padding:8px}.rt-team-budget{grid-template-columns:52px minmax(30px,1fr) auto}.rt-grid2{grid-template-columns:1fr}.rt-kv{grid-template-columns:minmax(66px,88px) minmax(0,1fr)}.rt-status-strip{padding:0 7px;gap:5px}.rt-status-strip .rt-phase-chip,.rt-strip-note{display:none}.rt-progress-value{min-width:28px}.rt-banner{font-size:11.5px;padding:4px 8px}.rt-tab{padding:7px 7px}}',
   '@media (max-width:560px){.rt-drawer{width:100vw;max-width:100vw;border-left:0}.rt-drawer-body{padding:8px 10px}}',
 
 ].join('\n')
@@ -1629,6 +1813,12 @@ RT.icons = {
   copy: [{ attrs: { d: 'M5.5 5.5h7v7h-7z', stroke: 'currentColor', strokeWidth: '1.2' } }, { attrs: { d: 'M3.5 10.5v-7h7', stroke: 'currentColor', strokeWidth: '1.2' } }],
   upload: [{ attrs: { d: 'M8 13V5m0 0L5 8m3-3l3 3M3 2.5h10', stroke: 'currentColor', strokeWidth: '1.3', strokeLinecap: 'round' } }],
   stop: [{ attrs: { d: 'M4.5 4.5h7v7h-7z', fill: 'currentColor' } }],
+  users: [
+    { attrs: { cx: '5.5', cy: '5.5', r: '2.2', stroke: 'currentColor', strokeWidth: '1.2' } },
+    { attrs: { d: 'M1.8 13.2c.4-2.3 1.9-3.5 3.7-3.5s3.3 1.2 3.7 3.5', stroke: 'currentColor', strokeWidth: '1.2', fill: 'none' } },
+    { attrs: { cx: '11', cy: '5', r: '1.8', stroke: 'currentColor', strokeWidth: '1.1' } },
+    { attrs: { d: 'M9.6 12.9c.3-1.9 1.4-2.9 2.8-2.9 1.3 0 2.3 1 2.6 2.9', stroke: 'currentColor', strokeWidth: '1.1', fill: 'none' } },
+  ],
   more: [
     { tag: 'circle', attrs: { cx: '3', cy: '8', r: '1.25', fill: 'currentColor', stroke: 'none' } },
     { tag: 'circle', attrs: { cx: '8', cy: '8', r: '1.25', fill: 'currentColor', stroke: 'none' } },
@@ -6281,6 +6471,740 @@ RT.components.BrowserDrawer = function BrowserDrawer(props) {
   )
 }
 
+/* ===== 40-team.js ===== */
+/* Red Team sidebar — Team tab: roles, shared tasks, budgets and independent QC. */
+
+var h40 = RT.h
+var t40 = RT.t
+
+function teamLabel(props, key, vars) {
+  if (props && typeof props.t === 'function') return props.t(key, vars)
+  return t40((props && props.lang) || RT.lang, key, vars)
+}
+
+function teamArray(value) {
+  if (Array.isArray(value)) return value
+  if (!value || typeof value !== 'object') return []
+  return Object.keys(value).map(function (key) {
+    var item = value[key]
+    if (!item || typeof item !== 'object') return null
+    return Object.assign({ id: item.id || key }, item)
+  }).filter(Boolean)
+}
+
+function teamNumber(value) {
+  if (value === null || value === undefined || value === '') return null
+  var number = Number(value)
+  return isFinite(number) ? number : null
+}
+
+/** Snapshot may expose the TeamStatus directly or under teamStatus. */
+function teamStatusOf(snapshot) {
+  var source = snapshot || {}
+  var candidates = [source.teamStatus, source.team]
+  for (var index = 0; index < candidates.length; index += 1) {
+    var value = candidates[index]
+    if (!value || typeof value !== 'object') continue
+    if (Array.isArray(value.tasks) || value.tasks) return value
+    if (value.roles || value.team) return value
+  }
+  return null
+}
+
+function teamTasksOf(team) {
+  return teamArray(team && team.tasks)
+}
+
+function teamRoleEntry(entry) {
+  if (typeof entry === 'string') return { id: entry, title: entry }
+  if (!entry || typeof entry !== 'object') return null
+  return Object.assign({ id: entry.id || entry.role, title: entry.title || entry.id || entry.role }, entry)
+}
+
+function teamRolesOf(team, tasks) {
+  var roles = teamArray(team && team.roles).map(teamRoleEntry).filter(function (role) { return role && role.id })
+  if (roles.length > 0) return roles
+  var seen = {}
+  ;(tasks || []).forEach(function (task) {
+    var id = task && task.role
+    if (!id || seen[id]) return
+    seen[id] = true
+    roles.push({ id: id, title: id, phase: task.phase })
+  })
+  return roles
+}
+
+function teamPlanOf(snapshot, team) {
+  var source = snapshot || {}
+  return source.plan || (team && team.plan) || (source.teamStatus && source.teamStatus.plan) || null
+}
+
+function teamPlanStepsOf(plan) {
+  if (!plan || typeof plan !== 'object') return []
+  if (Array.isArray(plan.steps)) return plan.steps
+  if (plan.plan && Array.isArray(plan.plan.steps)) return plan.plan.steps
+  return []
+}
+
+function teamStepsSummary(plan) {
+  var steps = plan && plan.steps
+  if (Array.isArray(steps)) {
+    var counted = { total: steps.length, pending: 0, in_progress: 0, done: 0, blocked: 0, skipped: 0 }
+    steps.forEach(function (step) {
+      var status = teamStatusKey(step && step.status)
+      if (counted[status] !== undefined) counted[status] += 1
+    })
+    return counted
+  }
+  if (steps && typeof steps === 'object') {
+    return {
+      total: teamNumber(steps.total) || 0,
+      pending: teamNumber(steps.pending) || 0,
+      in_progress: teamNumber(steps.in_progress) || 0,
+      done: teamNumber(steps.done) || 0,
+      blocked: teamNumber(steps.blocked) || 0,
+      skipped: teamNumber(steps.skipped) || 0,
+    }
+  }
+  return null
+}
+
+function teamStatusKey(status) {
+  var value = String(status || '').toLowerCase()
+  if (value === 'running' || value === 'active') return 'in_progress'
+  if (value === 'completed' || value === 'complete') return 'done'
+  if (value === 'failed' || value === 'error') return 'blocked'
+  if (value === 'open') return 'pending'
+  return value || 'pending'
+}
+
+var teamStatusOrder = ['pending', 'ready', 'in_progress', 'review', 'done', 'blocked']
+var teamPriorityRank = { critical: 0, high: 1, normal: 2, low: 3 }
+
+function teamPriorityKey(priority) {
+  var value = String(priority === null || priority === undefined ? '' : priority).toLowerCase()
+  if (value === '1' || value === 'urgent' || value === 'p0') return 'critical'
+  if (value === '2') return 'high'
+  if (value === '4') return 'low'
+  if (value === '5') return 'low'
+  if (value === 'medium' || value === '') return 'normal'
+  return teamPriorityRank[value] === undefined ? 'normal' : value
+}
+
+/* Mirrors the Host transition table so the select cannot offer an invalid move. */
+var teamStatusTransitions = {
+  pending: ['in_progress', 'blocked'],
+  in_progress: ['pending', 'review', 'blocked'],
+  review: ['in_progress', 'done', 'blocked'],
+  blocked: ['pending', 'in_progress'],
+  done: [],
+}
+
+function teamStatusDot(status) {
+  var key = teamStatusKey(status)
+  if (key === 'done') return 'var(--dsw-alias-state-success-primary,#2f9e6b)'
+  if (key === 'blocked') return 'var(--dsw-alias-state-error-primary,#e5484d)'
+  if (key === 'in_progress') return 'var(--rt-accent)'
+  if (key === 'review') return 'var(--dsw-alias-state-warn-primary,#e0a030)'
+  return 'var(--dsw-alias-state-idle-primary,#6b7280)'
+}
+
+function teamUnique(values) {
+  var seen = {}
+  return (values || []).filter(function (value) {
+    if (value === null || value === undefined || value === '') return false
+    var key = String(value)
+    if (seen[key]) return false
+    seen[key] = true
+    return true
+  })
+}
+
+function teamWorstVerdict(verdicts) {
+  var order = { block: 3, fail: 3, warn: 2, pass: 1, none: 0 }
+  var worst = 'none'
+  ;(verdicts || []).forEach(function (verdict) {
+    var key = String(verdict || '').toLowerCase()
+    if (key === 'blocked') key = 'block'
+    if (key === 'failed') key = 'fail'
+    if (order[key] === undefined) return
+    if (order[key] > order[worst]) worst = key === 'fail' ? 'block' : key
+  })
+  return worst
+}
+
+function teamChecksOf(critic) {
+  var checks = teamArray(critic && critic.checks)
+  return checks.map(function (check, index) {
+    if (typeof check === 'string') return { id: 'check-' + index, detail: check, status: 'pass' }
+    return {
+      id: check.id || ('check-' + index),
+      detail: check.detail || check.label || check.title || '',
+      status: String(check.status || check.result || 'pass').toLowerCase(),
+    }
+  })
+}
+
+function teamCheckTone(status) {
+  var key = String(status || '').toLowerCase()
+  if (key === 'fail' || key === 'failed' || key === 'block' || key === 'blocked' || key === 'error') return 'danger'
+  if (key === 'warn' || key === 'warning' || key === 'pending') return 'neutral'
+  return 'default'
+}
+
+function teamCriticOf(plan, team, tasks, extra) {
+  var source = (plan && plan.critic) || (team && team.critic) || extra || null
+  var checks = source ? teamChecksOf(source) : []
+  var verdict = source ? String(source.verdict || source.status || '').toLowerCase() : ''
+  var derived = false
+  if (!verdict || verdict === 'none') {
+    derived = !source
+    verdict = teamWorstVerdict((tasks || []).map(function (task) {
+      return task && task.critic ? task.critic.verdict : null
+    }))
+    ;(tasks || []).forEach(function (task) {
+      if (!task || !task.critic) return
+      teamChecksOf(task.critic).forEach(function (check) {
+        if (checks.length < 12) checks.push(Object.assign({}, check, { id: (task.id || 'task') + ':' + check.id }))
+      })
+    })
+  }
+  if (verdict === 'fail' || verdict === 'failed') verdict = 'block'
+  if (verdict === 'ok' || verdict === 'approved') verdict = 'pass'
+  if (!verdict) verdict = 'none'
+  return { verdict: verdict, checks: checks, derived: derived }
+}
+
+function teamBudgetRows(plan, team) {
+  var keys = ['tools', 'tokens', 'minutes']
+  var rows = []
+  keys.forEach(function (key) {
+    var max = null
+    var used = 0
+    var source = plan && plan.budget && plan.budget[key]
+    if (source && typeof source === 'object') {
+      max = teamNumber(source.max)
+      used = teamNumber(source.consumed) || 0
+    } else {
+      if (plan && plan.limits) max = teamNumber(plan.limits[key])
+      if (max === null && team && team.budget) max = teamNumber(team.budget[key])
+      if (plan && plan.consumed) used = teamNumber(plan.consumed[key]) || 0
+    }
+    if (max === null && used === 0) return
+    if (max !== null && max <= 0) max = null
+    var left = max === null ? null : Math.max(0, max - used)
+    var percent = max ? Math.min(100, Math.round((used / max) * 100)) : 0
+    rows.push({ key: key, max: max, used: used, left: left, percent: percent })
+  })
+  return rows
+}
+
+/** Select the prompt text a task (or plan) carries, tolerating host variants. */
+function teamPromptOf(task, plan, team, draft) {
+  if (draft) return String(draft)
+  if (task && task.prompt) return String(task.prompt)
+  if (task && task.teamTask && task.teamTask.prompt) return String(task.teamTask.prompt)
+  if (plan && typeof plan.prompt === 'string' && plan.prompt) return String(plan.prompt)
+  if (plan && typeof plan.delegationPrompt === 'string' && plan.delegationPrompt) return String(plan.delegationPrompt)
+  if (team && typeof team.prompt === 'string' && team.prompt) return String(team.prompt)
+  return ''
+}
+
+function teamResultPrompt(response) {
+  if (!response || typeof response !== 'object') return ''
+  if (typeof response.prompt === 'string') return response.prompt
+  var result = response.result
+  if (result && typeof result === 'object') {
+    if (typeof result.prompt === 'string') return result.prompt
+    if (result.teamTask && typeof result.teamTask.prompt === 'string') return result.teamTask.prompt
+    if (typeof result.message === 'string' && result.prompt === undefined) return ''
+  }
+  if (response.teamTask && typeof response.teamTask.prompt === 'string') return response.teamTask.prompt
+  return ''
+}
+
+RT.components.TeamPanel = function TeamPanel(props) {
+  var p = props || {}
+  var React = RT.React
+  function t(key, vars) { return teamLabel(p, key, vars) }
+  var act = typeof p.act === 'function' ? p.act : function () { return Promise.resolve(null) }
+  var snapshot = p.snapshot || {}
+  var team = teamStatusOf(snapshot)
+  var tasks = teamTasksOf(team)
+  var roles = teamRolesOf(team, tasks)
+  var plan = teamPlanOf(snapshot, team)
+  var planSteps = teamPlanStepsOf(plan)
+  var planSummary = teamStepsSummary(plan)
+  var budgets = teamBudgetRows(plan, team)
+  var critic = teamCriticOf(plan, team, tasks, snapshot.critic || snapshot.planCritic || null)
+
+  var selectedHook = React.useState(null)
+  var selectedId = selectedHook[0]
+  var setSelectedId = selectedHook[1]
+  var statusHook = React.useState('pending')
+  var statusDraft = statusHook[0]
+  var setStatusDraft = statusHook[1]
+  var ownerHook = React.useState('')
+  var ownerDraft = ownerHook[0]
+  var setOwnerDraft = ownerHook[1]
+  var focusHook = React.useState('')
+  var focusDraft = focusHook[0]
+  var setFocusDraft = focusHook[1]
+  var reasonHook = React.useState('')
+  var reasonDraft = reasonHook[0]
+  var setReasonDraft = reasonHook[1]
+  var promptHook = React.useState('')
+  var promptDraft = promptHook[0]
+  var setPromptDraft = promptHook[1]
+  var busyHook = React.useState('')
+  var busy = busyHook[0]
+  var setBusy = busyHook[1]
+  var errorHook = React.useState('')
+  var error = errorHook[0]
+  var setError = errorHook[1]
+  var noticeHook = React.useState('')
+  var notice = noticeHook[0]
+  var setNotice = noticeHook[1]
+  var pending = Boolean(busy) || Boolean(p.busy)
+
+  var selectedTask = null
+  for (var cursor = 0; cursor < tasks.length; cursor += 1) {
+    if (tasks[cursor] && tasks[cursor].id === selectedId) { selectedTask = tasks[cursor]; break }
+  }
+  var promptText = teamPromptOf(selectedTask, plan, team, promptDraft)
+  var hasPlan = Boolean(plan && (plan.hasPlan !== false) && (plan.objective || plan.createdAt || plan.status || planSummary)) ||
+    Boolean(team && (team.id || team.status || team.createdAt)) || tasks.length > 0
+
+  function run(action, payload, successKey) {
+    if (pending) return Promise.resolve(null)
+    setBusy(action)
+    setError('')
+    setNotice('')
+    return Promise.resolve().then(function () {
+      return act(action, payload)
+    }).then(function (response) {
+      setBusy('')
+      setNotice(t(successKey || 'team.updated'))
+      if (typeof p.onReload === 'function') p.onReload()
+      return response
+    }).catch(function (failure) {
+      setBusy('')
+      setError(String((failure && failure.message) || failure))
+      return null
+    })
+  }
+
+  function planTeam() {
+    return run('teamPlan', {}, 'team.planned')
+  }
+
+  function selectTask(task) {
+    setSelectedId(task && task.id ? String(task.id) : null)
+    setStatusDraft(teamStatusKey(task && task.status))
+    setOwnerDraft(task && task.owner ? String(task.owner) : '')
+    var focus = teamArray(task && task.focus).map(function (entry) {
+      return typeof entry === 'string' ? entry : (entry && (entry.id || entry.role)) || ''
+    }).filter(Boolean)
+    setFocusDraft(focus.join(', '))
+    setReasonDraft('')
+    setPromptDraft(task && task.prompt ? String(task.prompt) : '')
+    setError('')
+    setNotice('')
+  }
+
+  function updateTask() {
+    if (!selectedTask) return Promise.resolve(null)
+    return run('teamUpdateTask', { id: selectedTask.id, status: teamStatusKey(statusDraft) })
+  }
+
+  function completeTask() {
+    if (!selectedTask) return Promise.resolve(null)
+    return run('teamUpdateTask', { id: selectedTask.id, status: 'done' })
+  }
+
+  function reassign() {
+    if (!selectedTask) return Promise.resolve(null)
+    if (!ownerDraft.trim()) { setError(t('team.ownerRequired')); return Promise.resolve(null) }
+    return run('teamReassign', { id: selectedTask.id, owner: ownerDraft.trim(), reason: reasonDraft.trim() })
+  }
+
+  function handoff() {
+    if (!selectedTask) return Promise.resolve(null)
+    if (!ownerDraft.trim()) { setError(t('team.ownerRequired')); return Promise.resolve(null) }
+    if (!reasonDraft.trim()) { setError(t('team.reasonRequired')); return Promise.resolve(null) }
+    if (!selectedTask.owner) { setError(t('team.handoffNoOwner')); return Promise.resolve(null) }
+    return run('teamHandoff', {
+      id: selectedTask.id,
+      from: selectedTask.owner,
+      to: ownerDraft.trim(),
+      note: reasonDraft.trim(),
+    })
+  }
+
+  function focusAgents() {
+    if (!selectedTask) return Promise.resolve(null)
+    var agents = focusDraft.split(',').map(function (entry) { return entry.trim() }).filter(Boolean)
+    if (agents.length === 0) { setError(t('team.ownerRequired')); return Promise.resolve(null) }
+    return run('teamFocus', { id: selectedTask.id, agents: agents, roles: agents, reason: reasonDraft.trim() })
+  }
+
+  function runCritic() {
+    return run('planCritic', {})
+  }
+
+  function finishCopy(text) {
+    RT.copyText(text).then(function (ok) {
+      if (ok) setNotice(t('team.promptCopied'))
+      else setError(t('team.promptFailed'))
+    })
+  }
+
+  function finishDownload(text) {
+    if (typeof document === 'undefined' || typeof document.createElement !== 'function') return
+    try {
+      var anchor = document.createElement('a')
+      anchor.href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(text)
+      anchor.download = 'team-' + (selectedTask && selectedTask.id ? selectedTask.id : 'plan') + '.md'
+      anchor.rel = 'noopener noreferrer'
+      if (typeof anchor.click === 'function') anchor.click()
+    } catch (failure) {
+      setError(String((failure && failure.message) || failure))
+    }
+  }
+
+  function fetchPrompt(then) {
+    var payload = selectedTask ? { id: selectedTask.id } : {}
+    return Promise.resolve().then(function () {
+      return act('teamPrompt', payload)
+    }).then(function (response) {
+      var text = teamResultPrompt(response)
+      if (!text) {
+        setError(t('team.promptFailed'))
+        return null
+      }
+      setPromptDraft(text)
+      then(text)
+      return text
+    }).catch(function (failure) {
+      setError(String((failure && failure.message) || failure))
+      return null
+    })
+  }
+
+  function copyPrompt() {
+    if (promptText) { finishCopy(promptText); return }
+    return fetchPrompt(finishCopy)
+  }
+
+  function downloadPrompt() {
+    if (promptText) { finishDownload(promptText); return }
+    return fetchPrompt(finishDownload)
+  }
+
+  function roleTitle(roleId) {
+    for (var index = 0; index < roles.length; index += 1) {
+      if (roles[index] && roles[index].id === roleId) return roles[index].title || roles[index].id
+    }
+    return roleId
+  }
+
+  function dependencyTitle(dependency) {
+    var id = typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
+    for (var index = 0; index < tasks.length; index += 1) {
+      if (tasks[index] && tasks[index].id === id) return tasks[index].title || id
+    }
+    return id || ''
+  }
+
+  function roleAssignments(roleId) {
+    return teamUnique(tasks.filter(function (task) { return task && task.role === roleId && task.owner })
+      .map(function (task) { return task.owner }))
+  }
+
+  function taskCard(task) {
+    var status = teamStatusKey(task.status)
+    var priority = teamPriorityKey(task.priority)
+    var focus = teamArray(task.focus).map(function (entry) {
+      return typeof entry === 'string' ? entry : (entry && (entry.id || entry.role)) || ''
+    }).filter(Boolean)
+    var dependencies = teamUnique([].concat(task.dependencies || [], task.blockedBy || []))
+    var blockedReasons = [].concat(task.blockedReasons || [])
+    var taskCritic = task.critic ? teamChecksOf(task.critic) : []
+    var selected = task.id === selectedId
+    function open() { selectTask(task) }
+    return h40('div', {
+      key: task.id,
+      className: 'rt-team-card',
+      'data-rt-team': 'task',
+      'data-selected': selected ? 'true' : 'false',
+      'aria-label': (task.title || task.id) + ' · ' + t('team.status.' + status),
+      onClick: open,
+    },
+      h40('div', { className: 'rt-team-card-head' },
+        h40('span', { className: 'rt-dot', style: { background: teamStatusDot(status) } }),
+        h40('strong', { title: task.title || task.id }, task.title || task.id || t('team.tasks')),
+        h40('span', { className: 'rt-chip' + (priority === 'critical' ? ' rt-err' : priority === 'high' ? ' rt-warn' : '') },
+          t('team.priority.' + priority)),
+      ),
+      h40('div', { className: 'rt-team-meta' },
+        task.role ? h40('span', { className: 'rt-chip' }, roleTitle(task.role)) : null,
+        h40('span', { className: 'rt-chip' }, t('team.status.' + status)),
+        h40('span', { className: 'rt-chip', title: t('team.owner') }, t('team.owner') + ': ' + (task.owner || t('team.unassigned'))),
+      ),
+      focus.length > 0 ? h40('div', { className: 'rt-team-meta' },
+        h40('span', { className: 'rt-team-focus', title: t('team.focus') }, t('team.focus') + ': ' + focus.map(roleTitle).join(', ')),
+      ) : null,
+      task.deliverable ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 }, title: task.deliverable }, String(task.deliverable).slice(0, 180)) : null,
+      dependencies.length > 0 ? h40('div', { className: 'rt-team-meta' },
+        h40('span', { className: 'rt-dim' }, t('team.dependencies') + ':'),
+        dependencies.map(function (dependency) {
+          var id = typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
+          return h40('span', { key: 'dep-' + id, className: 'rt-chip', title: t('team.blockedBy') + ' ' + dependencyTitle(id) },
+            dependencyTitle(id))
+        }),
+      ) : null,
+      blockedReasons.length > 0 ? h40('div', { className: 'rt-err', style: { fontSize: 11.5 } },
+        blockedReasons.join(' · '),
+      ) : null,
+      Array.isArray(task.writeScopes) && task.writeScopes.length ? h40('div', { className: 'rt-team-meta' },
+        task.writeScopes.map(function (scope) {
+          return h40('span', { key: 'scope-' + scope, className: 'rt-chip rt-mono', title: scope }, String(scope))
+        }),
+      ) : null,
+      taskCritic.length > 0 ? h40('div', { className: 'rt-team-meta' },
+        h40(RT.Badge, { tone: teamCheckTone(task.critic.verdict) }, t('team.critic') + ': ' + t('team.critic.' + (task.critic.verdict === 'block' ? 'fail' : task.critic.verdict === 'warn' ? 'warn' : 'pass'))),
+        h40('span', { className: 'rt-dim' }, String(taskCritic.length)),
+      ) : null,
+      h40('div', { className: 'rt-team-actions' },
+        h40(RT.Btn, {
+          size: 'sm',
+          ariaLabel: t('team.openTask') + ' ' + (task.title || task.id),
+          onClick: function (event) { event.stopPropagation(); open() },
+        }, t('team.openTask')),
+      ),
+    )
+  }
+
+  if (!hasPlan && tasks.length === 0 && roles.length === 0) {
+    return h40('div', { className: 'rt-list', style: { padding: 10 }, 'data-rt-team': 'empty' },
+      h40(RT.Empty, {
+        title: t('team.empty'),
+        icon: 'users',
+        hint: t('team.emptyHint'),
+        action: { label: busy === 'teamPlan' ? t('team.planning') : t('team.plan'), variant: 'primary', onClick: planTeam },
+      }),
+      notice ? h40('div', { className: 'rt-ok', role: 'status' }, notice) : null,
+      error ? h40('div', { className: 'rt-err', role: 'alert' }, error) : null,
+    )
+  }
+
+  var grouped = teamStatusOrder.map(function (status) {
+    var items = tasks.filter(function (task) { return teamStatusKey(task.status) === status })
+    items.sort(function (left, right) {
+      var priorityDelta = (teamPriorityRank[teamPriorityKey(left.priority)] || 2) - (teamPriorityRank[teamPriorityKey(right.priority)] || 2)
+      if (priorityDelta !== 0) return priorityDelta
+      return String(left.title || left.id).localeCompare(String(right.title || right.id))
+    })
+    return { status: status, tasks: items }
+  }).filter(function (group) { return group.tasks.length > 0 })
+
+  return h40('div', { className: 'rt-team', 'data-rt-team': 'root' },
+    h40('div', { className: 'rt-team-head' },
+      h40('strong', null, t('team.title')),
+      h40('span', { className: 'rt-chip' }, t('team.tasks') + ': ' + tasks.length),
+      h40('span', { className: 'rt-chip' }, t('team.maxParallel') + ': ' + String((plan && plan.parallel && plan.parallel.max) || (team && team.maxParallel) || '—')),
+      h40('span', { className: 'rt-spacer' }),
+      h40(RT.Btn, {
+        size: 'sm',
+        variant: 'primary',
+        disabled: pending,
+        ariaLabel: t('team.plan'),
+        onClick: planTeam,
+      }, busy === 'teamPlan' ? t('team.planning') : t('team.plan')),
+    ),
+
+    plan || hasPlan ? h40('div', { className: 'rt-team-section', 'data-rt-team': 'plan' },
+      h40('div', { className: 'rt-section-title' }, t('team.planTitle')),
+      plan && plan.objective ? h40('div', { className: 'rt-dim' }, plan.objective) : null,
+      !plan ? h40('div', { className: 'rt-dim' }, t('team.planMissing')) : null,
+      h40('div', { className: 'rt-team-meta' },
+        plan && plan.status ? h40('span', { className: 'rt-chip' }, String(plan.status)) : null,
+        planSummary
+          ? h40('span', { className: 'rt-chip' }, t('team.steps') + ': ' + planSummary.total)
+          : null,
+        planSummary
+          ? h40('span', { className: 'rt-chip' }, t('team.status.done') + ': ' + planSummary.done)
+          : null,
+        planSummary
+          ? h40('span', { className: 'rt-chip' }, t('team.status.in_progress') + ': ' + planSummary.in_progress)
+          : null,
+        planSummary
+          ? h40('span', { className: 'rt-chip' }, t('team.status.blocked') + ': ' + planSummary.blocked)
+          : null,
+        plan && plan.createdAt ? h40('span', { className: 'rt-dim' }, t('team.created') + ' ' + RT.fmt.time(plan.createdAt)) : null,
+      ),
+      plan && plan.percent !== undefined ? h40('div', { className: 'rt-team-budget' },
+        h40('span', null, t('team.steps')),
+        h40(RT.Progress, { value: plan.percent, title: String(plan.percent) + '%' }),
+        h40('span', null, String(plan.percent) + '%'),
+      ) : null,
+      !budgets.length ? h40('div', { className: 'rt-dim', style: { marginTop: 5 } }, t('team.budgetUnlimited')) : null,
+    ) : h40('div', { className: 'rt-team-section' },
+      h40('div', { className: 'rt-section-title' }, t('team.planTitle')),
+      h40('div', { className: 'rt-dim' }, t('team.planMissing')),
+    ),
+
+    budgets.length > 0 ? h40('div', { className: 'rt-team-section', 'data-rt-team': 'budget' },
+      h40('div', { className: 'rt-section-title' }, t('team.budget')),
+      h40('div', { className: 'rt-team-budgets' }, budgets.map(function (row) {
+        return h40('div', { className: 'rt-team-budget', key: row.key },
+          h40('span', null, t('team.budget.' + row.key)),
+          h40(RT.Progress, {
+            value: row.percent,
+            title: (row.left === null ? t('team.budgetUnlimited') : t('team.budgetLeft', { left: row.left, total: row.max })),
+          }),
+          h40('span', null, row.max === null ? String(row.used) : t('team.budgetLeft', { left: row.left, total: row.max })),
+        )
+      })),
+    ) : null,
+
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'roles' },
+      h40('div', { className: 'rt-section-title' }, t('team.roles')),
+      roles.length === 0
+        ? h40('div', { className: 'rt-dim' }, t('team.rolesEmpty'))
+        : h40('div', { className: 'rt-team-cards' }, roles.map(function (role) {
+          var assignments = roleAssignments(role.id)
+          return h40('div', { key: role.id, className: 'rt-team-card', 'data-rt-team': 'role' },
+            h40('div', { className: 'rt-team-card-head' },
+              h40('strong', { title: role.title || role.id }, role.title || role.id),
+              role.phase ? h40('span', { className: 'rt-chip' }, t('phase.' + role.phase)) : null,
+            ),
+            role.objective ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, role.objective) : null,
+            h40('div', { className: 'rt-team-meta' },
+              h40('span', { className: 'rt-chip', title: t('team.owner') }, t('team.owner') + ': ' + (assignments.length ? assignments.join(', ') : t('team.unassigned'))),
+            ),
+          )
+        })),
+    ),
+
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'tasks' },
+      h40('div', { className: 'rt-section-title' }, t('team.tasks')),
+      grouped.length === 0
+        ? h40('div', { className: 'rt-dim' }, t('team.noTasks'))
+        : grouped.map(function (group) {
+          return h40('div', { key: group.status, 'data-rt-team': 'group', 'data-status': group.status },
+            h40('div', { className: 'rt-row', style: { marginTop: group.status === grouped[0].status ? 0 : 8 } },
+              h40('span', { className: 'rt-dot', style: { background: teamStatusDot(group.status) } }),
+              h40('strong', { style: { fontSize: 11.5, textTransform: 'uppercase', letterSpacing: '.04em' } },
+                t('team.status.' + group.status) + ' · ' + group.tasks.length),
+            ),
+            h40('div', { className: 'rt-team-cards' }, group.tasks.map(taskCard)),
+          )
+        }),
+    ),
+
+    selectedTask ? h40('div', { className: 'rt-team-section', 'data-rt-team': 'editor' },
+      h40('div', { className: 'rt-section-title' }, t('team.update') + ': ' + (selectedTask.title || selectedTask.id)),
+      h40('div', { className: 'rt-team-editor' },
+        h40('div', { className: 'rt-row' },
+          h40(RT.Select, {
+            value: teamStatusKey(statusDraft),
+            'aria-label': t('team.status'),
+            onChange: function (event) { setStatusDraft(event.target.value) },
+          }, (function () {
+            var current = teamStatusKey(selectedTask.status)
+            var allowed = [current].concat(teamStatusTransitions[current] || [])
+            return teamStatusOrder.filter(function (status) {
+              return status !== 'ready' && allowed.indexOf(status) >= 0
+            })
+          })().map(function (status) {
+            return h40('option', { key: status, value: status }, t('team.status.' + status))
+          })),
+          h40(RT.Btn, {
+            size: 'sm',
+            disabled: pending,
+            ariaLabel: t('team.update'),
+            onClick: updateTask,
+          }, t('team.update')),
+        ),
+        h40('div', { className: 'rt-row' },
+          h40(RT.Input, {
+            value: ownerDraft,
+            placeholder: t('team.agentPlaceholder'),
+            'aria-label': t('team.agent'),
+            onChange: function (event) { setOwnerDraft(event.target.value) },
+          }),
+          h40(RT.Btn, { size: 'sm', disabled: pending, ariaLabel: t('team.reassign'), onClick: reassign }, t('team.reassign')),
+          h40(RT.Btn, { size: 'sm', disabled: pending, ariaLabel: t('team.handoff'), onClick: handoff }, t('team.handoff')),
+        ),
+        h40('div', { className: 'rt-row' },
+          h40(RT.Input, {
+            value: focusDraft,
+            placeholder: t('team.agentsPlaceholder'),
+            'aria-label': t('team.focus'),
+            onChange: function (event) { setFocusDraft(event.target.value) },
+          }),
+          h40(RT.Btn, { size: 'sm', disabled: pending, ariaLabel: t('team.focusOn'), onClick: focusAgents }, t('team.focusOn')),
+        ),
+        h40('div', { className: 'rt-row' },
+          h40(RT.Input, {
+            value: reasonDraft,
+            placeholder: t('team.reasonPlaceholder'),
+            'aria-label': t('team.reason'),
+            onChange: function (event) { setReasonDraft(event.target.value) },
+          }),
+        ),
+        h40('div', { className: 'rt-team-actions' },
+          h40(RT.Btn, { size: 'sm', disabled: pending || teamStatusKey(selectedTask.status) !== 'review', ariaLabel: t('team.completeTask'), onClick: completeTask }, t('team.completeTask')),
+        ),
+      ),
+    ) : h40('div', { className: 'rt-team-section' },
+      h40('div', { className: 'rt-dim' }, t('team.selectTask')),
+    ),
+
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'critic' },
+      h40('div', { className: 'rt-section-title' }, t('team.critic')),
+      h40('div', { className: 'rt-row' },
+        critic.verdict === 'none'
+          ? h40('span', { className: 'rt-dim' }, t('team.critic.none'))
+          : h40(RT.Badge, { tone: critic.verdict === 'block' ? 'danger' : critic.verdict === 'warn' ? 'neutral' : 'default' },
+            t('team.criticVerdict') + ': ' + (critic.verdict === 'block' ? t('team.critic.fail') : critic.verdict === 'warn' ? t('team.critic.warn') : t('team.critic.pass'))),
+        h40('span', { className: 'rt-spacer' }),
+        h40(RT.Btn, {
+          size: 'sm',
+          disabled: pending,
+          ariaLabel: t('team.runCritic'),
+          onClick: runCritic,
+        }, t('team.runCritic')),
+      ),
+      critic.checks.length > 0 ? h40('div', { className: 'rt-team-critic' },
+        h40('div', { className: 'rt-dim' }, t('team.criticChecks') + ': ' + critic.checks.length),
+        h40('div', { className: 'rt-team-checks' }, critic.checks.map(function (check) {
+          return h40('div', { key: check.id, className: 'rt-team-check' },
+            h40('span', { className: 'rt-dot', style: { background: check.status === 'fail' || check.status === 'block' ? 'var(--dsw-alias-state-error-primary,#e5484d)' : check.status === 'warn' ? 'var(--dsw-alias-state-warn-primary,#e0a030)' : 'var(--dsw-alias-state-success-primary,#2f9e6b)' } }),
+            h40('span', { style: { minWidth: 0, wordBreak: 'break-word' } }, check.detail || check.id),
+            h40(RT.Badge, { tone: teamCheckTone(check.status) }, check.status),
+          )
+        })),
+      ) : null,
+    ),
+
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'prompt' },
+      h40('div', { className: 'rt-section-title' }, t('team.prompt')),
+      promptText
+        ? h40('pre', { className: 'rt-code rt-team-prompt', 'data-rt-team': 'prompt-text' }, promptText)
+        : h40('div', { className: 'rt-dim' }, t('team.selectTask')),
+      h40('div', { className: 'rt-team-actions' },
+        h40(RT.Btn, { size: 'sm', variant: 'ghost', disabled: pending, ariaLabel: t('team.copyPrompt'), onClick: copyPrompt }, t('team.copyPrompt')),
+        h40(RT.Btn, { size: 'sm', variant: 'ghost', disabled: pending, ariaLabel: t('team.downloadPrompt'), onClick: downloadPrompt }, t('team.downloadPrompt')),
+      ),
+    ),
+
+    notice ? h40('div', { className: 'rt-ok', role: 'status' }, notice) : null,
+    error ? h40('div', { className: 'rt-err', role: 'alert', style: { padding: '0 10px 10px' } }, error) : null,
+  )
+}
+
 /* ===== 50-api.js ===== */
 /* Red Team sidebar — API inventory drawer (spec/GraphQL discovery and fuzz results). */
 
@@ -9685,6 +10609,15 @@ function rtStoredLang() {
   return RT.defaultLang || 'en'
 }
 
+/** Team task count for the tab badge; tolerant of raw state or a status snapshot. */
+function rtTeamTaskCount(snapshot) {
+  var source = (snapshot && (snapshot.teamStatus || snapshot.team)) || null
+  var tasks = source && source.tasks
+  if (Array.isArray(tasks)) return tasks.length
+  if (tasks && typeof tasks === 'object') return Object.keys(tasks).length
+  return 0
+}
+
 RT.TabBody = function (props) {
   var React = RT.React
   var sessionId = props && props.sessionId ? String(props.sessionId) : ''
@@ -9774,6 +10707,7 @@ RT.TabBody = function (props) {
     { id: 'findings', label: t('tab.findings'), icon: 'shield', count: (snapshot.findings || []).length },
     { id: 'assets', label: t('tab.assets'), icon: 'globe', count: (snapshot.assets || []).length },
     { id: 'report', label: t('tab.report'), icon: 'file' },
+    { id: 'team', label: t('tab.team'), icon: 'users', count: rtTeamTaskCount(snapshot) },
     { id: 'audit', label: t('tab.audit'), icon: 'book' },
   ]
 
@@ -9835,6 +10769,16 @@ RT.TabBody = function (props) {
       return h90(RT.components.ReportPanel, {
         snapshot: snapshot, lang: lang, sessionId: sessionId, t: t,
         act: function (action, payload) { return act(action, payload) },
+        onReload: function () { live.reload() },
+      })
+    }
+    if (tab === 'team') {
+      return h90(RT.components.TeamPanel, {
+        snapshot: snapshot,
+        lang: lang,
+        t: t,
+        busy: Boolean(actions.busy),
+        act: act,
         onReload: function () { live.reload() },
       })
     }

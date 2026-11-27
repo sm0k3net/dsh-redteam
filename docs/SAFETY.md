@@ -24,7 +24,7 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (41 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
+| **Agent** (48 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
 | **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
@@ -106,12 +106,65 @@ Rules:
    `localhost`, `127.0.0.0/8` or `::1` is refused before execution: inside the container it would
    address the container, not the Host, and the plugin does not provide a Host bridge.
 
+## Assurance operations
+
+The 1.2 assurance surfaces are designed to prove less, not more: they read stored evidence and
+never expand the authorization boundary.
+
+### Deterministic verification
+
+`pentest_verify` reads evidence the engagement already captured, runs a fixed per-CWE rule and
+returns `confirmed`, `refuted` or `inconclusive` with named checks. It sends no request, does not
+consult a model and never invents proof. Only a confirmed verdict may promote an `unverified`
+finding to `verified`; the tool has no path to `exploited`.
+
+### Identity matrix
+
+`pentest_identity` stores who an engagement can act as and what each account can reach. Only
+whitelisted fields are persisted — label, role, email, auth kind, MFA flag, tags, privileges,
+per-asset access level, notes and test records. Passwords, tokens and keys are rejected or
+redacted, and bundles never contain them. Mutations require an accepted RoE and are audited;
+`list`, `matrix` and `gaps` are read-only. Gaps are advisory coverage findings, not automatic
+findings: no graph node or severity is created.
+
+### OOB canaries
+
+`pentest_oob` creates a local callback URL; the target triggers it. This is the one route outside
+the Connection trust fence, because the target cannot authenticate — the unguessable `rt-…` token
+*is* the capability.
+
+- The route answers only a 1×1 PNG, rate-limits per token (60/min), caps bodies at 4 KiB and
+  records source, user agent, method and path.
+- Canaries belong to one session. Creation accepts an optional target; it is refused when outside
+  the accepted scope and recorded in the audit entry (the canary itself stores only its label and
+  TTL).
+- Tokens expire (default 60 minutes, maximum 24 hours) and can be closed or pruned.
+- Tokens and URLs are redacted from the panel snapshot, audit tail and every exported bundle.
+- No external interactsh or webhook service is called by default; if you expose DSH through a
+  proxy, set `publicBaseUrl` so generated URLs are reachable by the target.
+
+### Retest replay
+
+`pentest_retest` is the only tool that re-sends a stored request, and it is deliberately narrow:
+`plan` is offline; `run` requires `confirm: true`, one request, GET/HEAD/POST only, HTTP(S) only and
+an in-scope URL. Non-HTTP targets and clearly destructive paths/actions are refused. Credentials
+are reused from the stored request; credential header values are redacted in the lifecycle record.
+The verdict never changes a finding to `exploited`.
+
+### SARIF and the plan
+
+`sarif.js` exports findings metadata only — no bodies, headers, tool output or excerpts — with
+credential-shaped query values scrubbed, capped at 1000 results. The planner is advisory: budgets
+record what happened and the deterministic critic reports overruns or missing proof; neither
+changes the approval, scope or audit rules.
+
 ## Audit trail
 
 - Append-only JSONL per session under `$DSH_HOME/redteam/audit/`, 0600.
 - Recorded: engagement creation, scope changes, RoE acceptance, mode switches, phase changes,
   every tool run (command, category, exit code, runtime), approvals and denials, installs and
-  removals, report generation, evidence capture.
+  removals, report generation, evidence capture, finding verification, identity changes and tests,
+  OOB canary creation/hits/close/prune, SARIF export, retest plan/run and plan/team changes.
 - The snapshot exposes only a bounded tail (`maxAuditTail`, default 400) for the panel; the file
   keeps everything.
 - The client report includes the engagement id and tool inventory; phase/tool/approval/audit records are in `process/engagement-process.md` inside the bundle, not the client document. A report generated before the
@@ -141,6 +194,8 @@ Rules:
   from tool output, HTTP results and text evidence, keeping the header names visible.
 - Query values whose name looks like `token`, `api_key`, `key` or `password` are masked in stored
   targets.
+- OOB tokens are bearer capabilities: they are redacted from snapshots, audit entries, state copies
+  and bundles, and the SARIF/retest exporters never include request bodies or headers.
 - Binary evidence (screenshots) is never rewritten; redaction applies to text only, and the record
   says which.
 
@@ -151,6 +206,7 @@ Rules:
 | Your target, during testing | Yes, by definition | Scope and RoE |
 | OSINT lookups | The query goes to the third-party service | Configured keys; nothing else is attached; `osintAllowlist`, explicit leak approval and hourly budgets bound sensitive connectors |
 | AI wordlist generation | Prompt to the Host's model route | Category and instruction only by default; engagement context needs `consent:true` or `allowRemoteContext:true`; tokens/passwords/authorization values are redacted first |
+| OOB canary hit | Inbound only: the target requests the canary URL | The token is the capability; TTL, per-token rate limit, 4 KiB body cap; token/URL redacted from snapshots, audit and bundles |
 | AI scope draft | The operator-authored description only | No engagement document, target list or graph is attached; credentials are redacted and the reply is re-validated locally |
 | Telemetry | **No telemetry exists** | — |
 | Reports and evidence | Written locally only | You decide what to hand over |

@@ -20,6 +20,42 @@ No. Docker powers the Kali toolbox; without it the plugin runs binaries already 
 in a marked degraded mode. Installing and removing packages always needs the container, and `apt`
 never touches the host.
 
+### Are findings verified automatically?
+
+Not implicitly. A finding's status (`unverified`, `verified`, `exploited`, `reported`) is set from
+stored evidence, never inferred from a banner or model output. `pentest_verify` adds an explicit
+deterministic check for ten CWE families: it reads already-captured evidence, returns
+`confirmed`/`refuted`/`inconclusive` with named checks, and may lift `unverified → verified` — never
+to `exploited`.
+
+### What is the Team tab?
+
+The delegation board. It shows the engagement plan, `maxParallel`, step and task budgets, the
+nine roles, status-grouped tasks with owners/focus/dependencies and the independent critic verdict.
+The agent remains the lead: it creates the plan, publishes native tasks when Agent Teams is enabled,
+spawns children and closes with the critic. Child agents' tool calls resolve to the root session,
+so the team shares one engagement and one store.
+
+### Can I retest a finding?
+
+Yes. `pentest_retest` plans a replay from stored raw-HTTP or `curl` evidence; `run` sends one
+GET/HEAD/POST to an in-scope URL and requires `confirm: true`. The verdict is `fixed`,
+`still-vulnerable` or `inconclusive`, and the finding is never changed to `exploited`.
+
+### What is an OOB canary?
+
+A local callback for SSRF, blind XXE and similar proof: `pentest_oob` returns
+`/dsh-redteam/canary/<token>`, the target calls it, and the plugin records the hit. The token is a
+bearer capability and is redacted from the panel, audit and bundles; canaries expire (60 minutes by
+default) and no external interactsh service is used. Set `publicBaseUrl` if the target reaches DSH
+through a proxy.
+
+### Can I export SARIF?
+
+Yes. `pentest_sarif` writes SARIF 2.1.0 under `redteam/reports/<session>/` with CWE rules,
+OWASP/WSTG tags, CVSS and stable fingerprints, and every bundle includes
+`findings/findings.sarif`. It is metadata only — no bodies or headers.
+
 ### How do approvals work?
 
 DEFAULT mode is the default; SAFE is opt-in (or `defaultMode: safe` for new engagements).
@@ -110,7 +146,8 @@ through that bridge, so gated work needs a human at a UI (or an equivalent opera
 The bridge registers `/dsh-redteam/*`: `health`, `state`, `stream` (SSE), `action`, `report`,
 `wordlist`, `wordlist/upload`, `browser/screenshot`, `evidence/file` and `evidence/package`. They are
 same-origin, method-allowlisted and body-capped. They exist for the panel; treat them as an internal
-contract, not a versioned public API.
+contract, not a versioned public API. The one exception is `/canary/<token>`: it is intentionally
+unauthenticated because the target calls it, and it answers only a 1×1 PNG.
 
 ### Does it support languages other than English?
 

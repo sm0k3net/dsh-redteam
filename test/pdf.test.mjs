@@ -286,8 +286,8 @@ test('default PDF resolves branding defaults and keeps evidence links friendly',
   // Default identity fields resolve; only the logo stays a placeholder.
   for (const value of [
     'DSH Red Team',
-    'security@example.com',
-    'https://example.com',
+    'Not recorded',
+    'Not recorded',
     'Client representative',
     'ENG-2026-0042',
     '2026-11-20',

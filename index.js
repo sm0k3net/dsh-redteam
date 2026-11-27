@@ -22,6 +22,13 @@ import { createKeys } from './lib/host/keys.js'
 import { createOsint } from './lib/host/osint.js'
 import { createMethodology } from './lib/host/methodology.js'
 import { createReports } from './lib/host/report.js'
+import { createVerifiers } from './lib/host/verifiers.js'
+import { createIdentity } from './lib/host/identity.js'
+import { createOob } from './lib/host/oob.js'
+import { createPlanner } from './lib/host/planner.js'
+import { createTeam } from './lib/host/team.js'
+import { buildSarif } from './lib/host/sarif.js'
+import { planRetest, evaluateRetest, buildRecord } from './lib/host/retest.js'
 import { registerTools } from './lib/host/tools.js'
 import { registerRoutes } from './lib/host/api.js'
 import { doctrine, situation } from './lib/host/doctrine.js'
@@ -67,6 +74,9 @@ export function apply(ctx, config = {}) {
     evidence: config.evidence && typeof config.evidence === 'object' ? config.evidence : {},
     report: config.report && typeof config.report === 'object' ? config.report : {},
     fontPath: config.fontPath,
+    // Optional public origin for OOB canary URLs. When unset the live Web
+    // server origin is used, falling back to a relative path in headless hosts.
+    publicBaseUrl: String(config.publicBaseUrl ?? ''),
     artifactsDir: join(redteamRoot(), 'artifacts'),
     browser: {
       executable: String(config.browser?.executable ?? ''),
@@ -281,6 +291,100 @@ export function apply(ctx, config = {}) {
   )
 
   let engineRef
+  // Roadmap modules: pure state helpers with deterministic output. A broken
+  // module must never take the whole plugin (or the sidebar) down, so each one
+  // is guarded and the engine receives an inert fallback instead.
+  const verifiers = guard('Finding verifiers', () => createVerifiers(), {
+    list: () => [],
+    get: () => null,
+    verify: () => ({
+      ok: false,
+      cwe: null,
+      rule: 'unavailable',
+      verdict: 'inconclusive',
+      confidence: 0,
+      checks: [],
+      missing: ['finding verifier'],
+      signals: {},
+    }),
+  })
+  const identity = guard('Identity matrix', () => createIdentity(), {
+    add: () => null,
+    remove: () => null,
+    list: () => [],
+    matrix: () => ({ assets: [], rows: [], summary: {} }),
+    gaps: () => [],
+    recordTest: () => null,
+  })
+  const publicBaseUrl = (() => {
+    try {
+      return String(ctx.webServer?.getOrigin?.() || settings.publicBaseUrl || '')
+    } catch {
+      return settings.publicBaseUrl
+    }
+  })()
+  const oob = guard('OOB canaries', () => createOob({ baseUrl: publicBaseUrl }), {
+    create: () => null,
+    hit: () => null,
+    check: () => null,
+    close: () => null,
+    list: () => [],
+    prune: () => ({ removedCanaries: 0, removedHits: 0 }),
+  })
+  const planner = guard('Engagement planner', () => createPlanner(), {
+    create: () => {
+      throw new Error('Planner is unavailable.')
+    },
+    get: () => null,
+    updateStep: () => {
+      throw new Error('Planner is unavailable.')
+    },
+    consume: () => {
+      throw new Error('Planner is unavailable.')
+    },
+    status: () => ({ hasPlan: false }),
+    critic: () => ({ verdict: 'pass', checks: [], score: 100 }),
+    close: () => {
+      throw new Error('Planner is unavailable.')
+    },
+  })
+  const team = guard('Team planner', () => createTeam(), {
+    plan: () => {
+      throw new Error('Team planner is unavailable.')
+    },
+    addTask: () => {
+      throw new Error('Team planner is unavailable.')
+    },
+    updateTask: () => {
+      throw new Error('Team planner is unavailable.')
+    },
+    focus: () => {
+      throw new Error('Team planner is unavailable.')
+    },
+    reassign: () => {
+      throw new Error('Team planner is unavailable.')
+    },
+    handoff: () => {
+      throw new Error('Team planner is unavailable.')
+    },
+    status: () => ({ hasTeam: false, tasks: [] }),
+    close: () => {
+      throw new Error('Team planner is unavailable.')
+    },
+    promptFor: () => {
+      throw new Error('Team planner is unavailable.')
+    },
+  })
+  const sarif = guard('SARIF exporter', () => ({ build: buildSarif }), { build: () => ({ version: '2.1.0', runs: [] }) })
+  const retest = guard(
+    'Retest planner',
+    () => ({ plan: planRetest, evaluate: evaluateRetest, record: buildRecord }),
+    {
+      plan: () => ({ ok: false, reason: 'Retest planner is unavailable.' }),
+      evaluate: () => ({ verdict: 'inconclusive', checks: [] }),
+      record: () => null,
+    },
+  )
   const reportStore = {
     snapshot: sessionId => (engineRef ? engineRef.snapshotSync(sessionId) : store.get(sessionId)),
     audit: (sessionId, limit) => store.readAudit(sessionId, limit),
@@ -317,6 +421,13 @@ export function apply(ctx, config = {}) {
     skills,
     osint,
     reports,
+    verifiers,
+    identity,
+    oob,
+    planner,
+    team,
+    sarif,
+    retest,
     log,
   })
   engineRef = engine

@@ -26,6 +26,7 @@ Most evidence is created by the engine; `pentest_evidence_add` stores the kind y
 | API discovery inventory and fuzz summary | `json` |
 | `pentest_web_assess` result | `json` assessment plus a fact |
 | `pentest_osint` result | `json` with the normalised facts |
+| `pentest_retest { action: "run" }` | `json` retest lifecycle record (verdict, response summary, hash) |
 
 A record can be linked to a finding, fact or asset with `pentest_attach_evidence`; linking is
 idempotent.
@@ -75,8 +76,9 @@ and `/evidence/package`, with a realpath check confining both to the session dir
 ## The full project bundle
 
 `pentest_export_bundle` (or **Export bundle (ZIP)** in the Report tab) is the hand-off archive.
-It contains the reports, the evidence vault files grouped by kind, `findings/findings.csv` and
-`findings/findings.json`, the engagement state, the audit trail and the tool-run log, plus a
+It contains the reports, the evidence vault files grouped by kind, `findings/findings.csv`,
+`findings/findings.json` and `findings/findings.sarif`, the engagement state, the audit trail and
+the tool-run log, plus a
 `manifest.json` (counts, bytes, per-file SHA-256), `README.txt` and `sha256sums.txt`. The archive
 is written under `$DSH_HOME/redteam/bundles/<session>/`, recorded in `state.bundle` and the audit
 trail, and is deterministic for the same recorded state. The vault-only
@@ -100,11 +102,24 @@ Sections, in order: document control and contents, executive summary with a dash
 index, severity mix, phase/WSTG/evidence coverage, recorded attack path), scope, methodology,
 risk, findings with CVSS base-metric breakdown and remediation/retest registers, narrative,
 simulation, compliance and audit. Findings carry severity, CVSS and vector, CWE, OWASP, WSTG ids,
-evidence excerpts and remediation. The risk index and recommended SLAs are additive triage aids,
+evidence excerpts, remediation and, when `pentest_verify` has run, the deterministic verdict with
+its confidence and checks. A retest verdict appears in the retest register and on the finding. The risk index and recommended SLAs are additive triage aids,
 not CVSS or client-agreed values. The audit appendix is the bounded tail (400 entries) of the
 same append-only trail, and the evidence register is capped at 200 rows with an explicit
 truncation line when there are more. English and Russian templates are built in, independent of
 the UI language.
+
+## Deterministic validation and retest
+
+`pentest_verify` stores its result on the finding (`meta.validation`, last five records) and the
+report model renders it in every format: verdict (`confirmed`/`refuted`/`inconclusive`),
+confidence, CWE and the named checks. It is evidence-only — no request is sent — and a confirmed
+verdict may promote an `unverified` finding to `verified`; it never sets `exploited`.
+
+`pentest_retest` stores a lifecycle record in `state.retests` and summarises it on
+`finding.meta.retest`. The retest register in the report shows the method, URL, expected and actual
+status and verdict; the response is captured as JSON evidence and linked to the finding. Neither
+surface rewrites the original evidence.
 
 ## Draft versus final
 

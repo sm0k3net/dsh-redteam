@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
@@ -11,6 +11,7 @@ let store
 let engine
 let execCalls = 0
 let reportCalls = 0
+let apiRequestCalls = 0
 let lastExecOptions
 const originalDshHome = process.env.DSH_HOME
 
@@ -131,7 +132,10 @@ before(() => {
       graphql: { found: false },
       stats: { requests: 1, truncated: payload?.maxRequests === 7 },
     }),
-    request: async () => ({ ok: true, status: 200, body: '{"ok":true}', bodyBytes: 11, durationMs: 4, headers: {} }),
+    request: async () => {
+      apiRequestCalls += 1
+      return { ok: true, status: 200, body: '{"ok":true}', bodyBytes: 11, durationMs: 4, headers: {} }
+    },
   }
   const apiFuzz = {
     fuzz: async () => ({ ok: true, summary: { requests: 2, anomalies: 1 }, anomalies: [{ parameter: 'id', payload: '1 OR 1=1', status: 500, reason: 'status-change' }], results: [] }),
@@ -161,7 +165,13 @@ before(() => {
     adapt: async () => ({ ok: true, added: 2, candidates: ['admin/', 'backup.bak'], list: { id: 'ai-adapt-test' }, meta: { mode: 'local' } }),
   }
   const evidenceLinks = []
+  const evidenceRecords = []
   const evidence = {
+    add: (_sessionId, input) => {
+      const record = { id: `ev_${evidenceRecords.length + 1}`, kind: input.kind ?? 'note', title: input.title ?? '', bytes: 10, links: [] }
+      evidenceRecords.push({ input, record })
+      return { ok: true, record }
+    },
     get: (_sessionId, id) => (id === 'ev-known' ? { ok: true, record: { id, kind: 'note', title: 'known' } } : { ok: false, error: 'not-found' }),
     list: (_sessionId, options = {}) => {
       const items = evidenceLinks.filter(item => !options.nodeId || item.nodeId === options.nodeId)
@@ -484,6 +494,7 @@ test('bundle export reuses the final report set, generates only missing formats,
   const callsAfterCompletion = reportCalls
   const first = await engine.exportBundle(id, { formats: ['md', 'html', 'json'] }, 'agent')
   assert.equal(first.ok, true)
+  assert.equal(first.sarif, 'findings/findings.sarif', 'the bundle carries a SARIF log')
   assert.equal(reportCalls, callsAfterCompletion, 'no final format is regenerated')
   assert.deepEqual(first.reports, finalIds)
   assert.deepEqual(first.generatedFormats, [])
@@ -623,4 +634,254 @@ test('displayed commands are POSIX-quoted while execution keeps the argv array',
   const stored = engine.stateOf(id).toolRuns.find(run => run.id === result.run.id)
   assert.equal(stored.command, result.run.command)
   assert.deepEqual(stored.args, args)
+})
+
+/* --------------------------- roadmap wiring ------------------------------ */
+
+test('verifyFinding confirms inline proof, applies once and never sets exploited', () => {
+  const id = 'verify-roadmap-session'
+  engine.startEngagement(id, { name: 'Verifier lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true, client: 'Acme' }, 'operator')
+  const finding = engine.addFinding(id, {
+    title: 'Reflected XSS in search',
+    cwe: 'CWE-79',
+    cvss: 6.1,
+    asset: 'http://127.0.0.1/search',
+    evidence: 'GET /search?q=<script>alert(1)</script> HTTP/1.1\nHost: 127.0.0.1\n\nHTTP/1.1 200 OK\nContent-Type: text/html\n\n<script>alert(1)</script>',
+  }, 'agent').node
+
+  const first = engine.verifyFinding(id, { findingId: finding.id, apply: true }, 'agent')
+  assert.equal(first.ok, true)
+  assert.equal(first.verdict, 'confirmed')
+  assert.ok(first.confidence > 0.5)
+  assert.ok(first.checks.length > 0)
+  assert.equal(first.applied, true)
+  const stored = engine.stateOf(id).nodes.find(node => node.id === finding.id)
+  assert.equal(stored.status, 'verified')
+  assert.notEqual(stored.status, 'exploited')
+  assert.equal(stored.meta.validation.length, 1)
+
+  for (let index = 0; index < 7; index += 1) {
+    engine.verifyFinding(id, { findingId: finding.id, apply: true }, 'agent')
+  }
+  const capped = engine.stateOf(id).nodes.find(node => node.id === finding.id)
+  assert.equal(capped.meta.validation.length, 5, 'validation history is capped at 5')
+  assert.equal(capped.status, 'verified', 'a verified finding is not re-promoted')
+  assert.equal(capped.status === 'exploited', false)
+  assert.ok(engine.stateOf(id).nodes.some(node => node.type === 'fact' && /Verification/.test(node.title)))
+})
+
+test('verifyFinding refutes an encoded-only reflection without applying a status', () => {
+  const id = 'verify-refute-session'
+  engine.startEngagement(id, { name: 'Verifier refute', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true }, 'operator')
+  const finding = engine.addFinding(id, {
+    title: 'Encoded XSS claim',
+    cwe: 'CWE-79',
+    evidence: 'GET /q=<script>alert(1)</script> HTTP/1.1\nHost: 127.0.0.1\n\nHTTP/1.1 200 OK\n\n&lt;script&gt;alert(1)&lt;/script&gt;',
+  }, 'agent').node
+  const result = engine.verifyFinding(id, { findingId: finding.id, apply: true }, 'agent')
+  assert.equal(result.verdict, 'refuted')
+  assert.equal(result.applied, false)
+  assert.equal(engine.stateOf(id).nodes.find(node => node.id === finding.id).status, 'unverified')
+})
+
+test('identity actions build the matrix, gaps and test records', () => {
+  const id = 'identity-session'
+  engine.startEngagement(id, { name: 'Identity lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true }, 'operator')
+  const added = engine.identityAction(id, {
+    action: 'add',
+    label: 'Admin',
+    role: 'admin',
+    mfa: false,
+    access: [{ asset: 'https://api.test', level: 'admin' }],
+  }, 'agent')
+  assert.equal(added.ok, true)
+  const accountId = added.account.id
+  assert.equal(engine.identityAction(id, { action: 'list' }, 'agent').accounts.length, 1)
+  const matrix = engine.identityAction(id, { action: 'matrix' }, 'agent').matrix
+  assert.equal(matrix.summary.accounts, 1)
+  assert.ok(matrix.summary.assets >= 1)
+  const gaps = engine.identityAction(id, { action: 'gaps' }, 'agent').gaps
+  assert.ok(gaps.some(gap => gap.type === 'no-mfa'))
+  const tested = engine.identityAction(id, {
+    action: 'recordTest',
+    accountId,
+    asset: 'https://api.test',
+    result: 'pass',
+  }, 'agent')
+  assert.equal(tested.test.result, 'pass')
+  assert.equal(engine.identityAction(id, { action: 'matrix' }, 'agent').matrix.summary.tests, 1)
+  const removed = engine.identityAction(id, { action: 'remove', id: accountId }, 'agent')
+  assert.equal(removed.ok, true)
+  assert.equal(engine.identityAction(id, { action: 'list' }, 'agent').accounts.length, 0)
+})
+
+test('OOB canaries enforce scope, record hits and stop after close', () => {
+  const id = 'oob-session'
+  engine.startEngagement(id, { name: 'OOB lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true }, 'operator')
+  assert.throws(
+    () => engine.oobAction(id, { action: 'create', label: 'ssrf', target: 'http://evil.example/x' }, 'agent'),
+    /scope/i,
+  )
+  const created = engine.oobAction(id, {
+    action: 'create',
+    label: 'ssrf',
+    ttlMinutes: 15,
+    target: 'http://127.0.0.1/cb',
+  }, 'agent')
+  assert.equal(created.ok, true)
+  assert.match(created.canary.url, /\/dsh-redteam\/canary\/rt-/)
+  const token = created.canary.token
+  assert.equal(engine.oobAction(id, { action: 'list' }, 'agent').canaries.length, 1)
+  const canary = engine.oobHit(token, { ip: '203.0.113.9', ua: 'probe/1', method: 'GET', path: '/cb?x=1' })
+  assert.equal(canary.hitCount, 1)
+  assert.equal(engine.oobAction(id, { action: 'check', token }, 'agent').canary.hitCount, 1)
+  engine.oobAction(id, { action: 'close', token }, 'agent')
+  assert.equal(engine.oobHit(token, { ip: '203.0.113.9' }), null)
+})
+
+test('sarifExport builds a valid log and writes it under the reports directory', () => {
+  const id = 'sarif-session'
+  engine.startEngagement(id, { name: 'SARIF lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true }, 'operator')
+  engine.addFinding(id, {
+    title: 'SQL injection',
+    cwe: 'CWE-89',
+    severity: 'high',
+    cvss: 8.8,
+    asset: 'http://127.0.0.1/api',
+    evidence: "GET /api?id=1' OR '1'='1 HTTP/1.1\nHost: 127.0.0.1\n\nSQL syntax error",
+  }, 'agent')
+  const result = engine.sarifExport(id, { write: true }, 'agent')
+  assert.equal(result.ok, true)
+  assert.equal(result.sarif.version, '2.1.0')
+  assert.equal(result.count, 1)
+  assert.match(result.file, /\.sarif$/)
+  assert.ok(existsSync(result.file))
+  assert.ok(result.bytes > 0)
+  const memory = engine.sarifExport(id, { write: false }, 'agent')
+  assert.equal(memory.file, null)
+  assert.equal(memory.sarif.version, '2.1.0')
+})
+
+test('retest requires confirmation, replays once and never marks the finding exploited', async () => {
+  const id = 'retest-session'
+  engine.startEngagement(id, { name: 'Retest lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true }, 'operator')
+  const finding = engine.addFinding(id, {
+    title: 'Reflected input',
+    cwe: 'CWE-79',
+    asset: 'http://127.0.0.1/search',
+    evidence: 'GET /search?q=test HTTP/1.1\nHost: 127.0.0.1\n\nHTTP/1.1 200 OK\nContent-Type: text/html\n\nhello world',
+  }, 'agent').node
+
+  const before = apiRequestCalls
+  await assert.rejects(
+    () => engine.retestAction(id, { action: 'run', findingId: finding.id }, {}, 'agent'),
+    /confirm/i,
+  )
+  assert.equal(apiRequestCalls, before, 'an unconfirmed run never sends a request')
+
+  const planned = await engine.retestAction(id, { action: 'plan', findingId: finding.id }, {}, 'agent')
+  assert.equal(planned.ok, true)
+  assert.equal(planned.plan.method, 'GET')
+  assert.match(planned.plan.url, /\/search/)
+
+  const run = await engine.retestAction(id, { action: 'run', findingId: finding.id, confirm: true }, {}, 'agent')
+  assert.equal(apiRequestCalls, before + 1, 'the run sends exactly one request')
+  assert.equal(run.ok, true)
+  assert.equal(run.evaluation.verdict, 'still-vulnerable')
+  const state = engine.stateOf(id)
+  assert.equal(state.retests.length, 1)
+  const stored = state.nodes.find(node => node.id === finding.id)
+  assert.ok(stored.meta.retest)
+  assert.equal(stored.meta.retest.verdict, 'still-vulnerable')
+  assert.equal(stored.status, 'unverified', 'retest never promotes the finding')
+})
+
+test('plan actions create, advance, consume, criticise and close a plan', () => {
+  const id = 'plan-session'
+  const created = engine.planAction(id, {
+    action: 'create',
+    objective: 'Validate authentication',
+    steps: [
+      { id: 's1', objective: 'Recon the login', phase: 'recon' },
+      { id: 's2', objective: 'Test auth bypass', phase: 'vulnerability-analysis' },
+    ],
+  }, 'agent')
+  assert.equal(created.plan.hasPlan, true)
+  assert.equal(created.plan.steps.total, 2)
+  assert.equal(engine.planAction(id, { action: 'update', stepId: 's1', patch: { status: 'in_progress' } }, 'agent').plan.steps.in_progress, 1)
+  assert.equal(engine.planAction(id, { action: 'update', stepId: 's1', patch: { status: 'done' } }, 'agent').plan.percent, 50)
+  const consumed = engine.planAction(id, { action: 'consume', usage: { tools: 1, tokens: 10 } }, 'agent')
+  assert.equal(consumed.plan.consumed.tools, 1)
+  const critic = engine.planAction(id, { action: 'critic' }, 'agent')
+  assert.ok(['pass', 'warn', 'block'].includes(critic.critic.verdict))
+  engine.planAction(id, { action: 'update', stepId: 's2', patch: { status: 'in_progress' } }, 'agent')
+  assert.equal(engine.planAction(id, { action: 'update', stepId: 's2', patch: { status: 'done' } }, 'agent').plan.percent, 100)
+  assert.equal(engine.planAction(id, { action: 'close', note: 'done' }, 'agent').plan.status, 'closed')
+})
+
+test('team actions plan, prompt, focus, reassign, hand off and close', () => {
+  const id = 'team-session'
+  const planned = engine.teamAction(id, {
+    action: 'plan',
+    roles: ['recon', 'reporting'],
+    phases: ['recon', 'reporting'],
+  }, 'agent')
+  assert.equal(planned.team.hasTeam, true)
+  assert.ok(planned.team.tasks.length >= 2)
+  assert.equal(engine.teamAction(id, { action: 'status' }, 'agent').team.id, 'team-1')
+  const prompt = engine.teamAction(id, { action: 'prompt', id: 't-01' }, 'agent')
+  assert.equal(prompt.taskId, 't-01')
+  assert.ok(prompt.prompt.length > 40)
+  assert.ok(prompt.teamTask)
+  engine.teamAction(id, { action: 'focus', id: 't-01', agents: ['recon'] }, 'agent')
+  engine.teamAction(id, { action: 'reassign', id: 't-01', agent: 'analyst' }, 'agent')
+  engine.teamAction(id, { action: 'handoff', id: 't-01', from: 'analyst', to: 'lead', note: 'shift change' }, 'agent')
+  engine.teamAction(id, { action: 'update', id: 't-01', patch: { status: 'in_progress' } }, 'agent')
+  engine.teamAction(id, { action: 'update', id: 't-01', patch: { status: 'review' } }, 'agent')
+  engine.teamAction(id, { action: 'update', id: 't-01', patch: { status: 'done' } }, 'agent')
+  engine.teamAction(id, { action: 'update', id: 't-02', patch: { status: 'in_progress' } }, 'agent')
+  engine.teamAction(id, { action: 'update', id: 't-02', patch: { status: 'review' } }, 'agent')
+  engine.teamAction(id, { action: 'update', id: 't-02', patch: { status: 'done' } }, 'agent')
+  const closed = engine.teamAction(id, { action: 'close' }, 'agent')
+  assert.equal(closed.team.closed, true)
+})
+
+test('snapshot exposes plan, team, identity, OOB and retest surfaces', async () => {
+  const id = 'roadmap-snapshot-session'
+  engine.startEngagement(id, { name: 'Roadmap snapshot', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true }, 'operator')
+  engine.planAction(id, { action: 'create', objective: 'Snapshot plan', steps: [{ id: 's1', objective: 'Recon', phase: 'recon' }] }, 'agent')
+  engine.teamAction(id, { action: 'plan', roles: ['recon'], phases: ['recon'] }, 'agent')
+  engine.identityAction(id, { action: 'add', label: 'user', role: 'user', access: [{ asset: 'api', level: 'read' }] }, 'agent')
+  engine.oobAction(id, { action: 'create', label: 'ssrf' }, 'agent')
+  const snapshot = await engine.snapshot(id)
+  assert.equal(snapshot.plan.hasPlan, true)
+  assert.equal(snapshot.teamStatus.hasTeam, true)
+  assert.equal(snapshot.identity.length, 1)
+  assert.ok(Array.isArray(snapshot.identityGaps))
+  assert.equal(snapshot.oob.length, 1)
+  assert.deepEqual(snapshot.retests, [])
+  const sync = engine.snapshotSync(id)
+  assert.equal(sync.plan.hasPlan, true)
+  assert.equal(sync.teamStatus.hasTeam, true)
+  assert.equal(sync.identity.length, 1)
+  assert.equal(sync.oob.length, 1)
+})
+
+test('snapshot redacts OOB tokens and preserves every audit entry object', async () => {
+  const state = engine.stateOf(session)
+  state.audit = Array.isArray(state.audit) ? state.audit : []
+  for (let index = 0; index < 20; index += 1) {
+    state.audit.push({ at: new Date().toISOString(), actor: 'test', type: 'audit_entry', detail: `entry ${index} /dsh-redteam/canary/rt-abcdef0123456789` })
+  }
+  const snapshot = await engine.snapshot(session)
+  assert.ok(snapshot.audit.length >= 20)
+  assert.ok(snapshot.audit.every(entry => entry && typeof entry === 'object'), 'audit entries stay objects')
+  assert.ok(!JSON.stringify(snapshot.audit).includes('rt-abcdef0123456789'), 'OOB token is redacted in audit')
 })

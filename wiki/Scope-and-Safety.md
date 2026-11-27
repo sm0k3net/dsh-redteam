@@ -12,7 +12,7 @@ what the operator owns and where the line sits; the authoritative text is
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (41 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch mode, resolve its own approvals, change scope |
+| **Agent** (48 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch mode, resolve its own approvals, change scope |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -70,6 +70,28 @@ check the base URL, and OSINT requires an accepted RoE.
 6. Top-level `Document` requests are intercepted, so a redirect cannot leave scope; blocked attempts
    are logged and subresources still load so real pages render.
 
+## Assurance surfaces
+
+The 1.2 assurance tools prove less, not more: they read stored state and never widen the
+authorization boundary.
+
+- **Verification** (`pentest_verify`) is evidence-only; it sends no request, does not consult a
+  model and may only promote `unverified → verified` on a confirmed verdict.
+- **Identity matrix** (`pentest_identity`) is not credential storage. Only whitelisted account
+  fields persist; passwords, tokens and keys are rejected or redacted. Changes need an accepted RoE.
+- **OOB canaries** (`pentest_oob`) are the one unauthenticated bridge route, because the target
+  cannot authenticate: the unguessable token is the capability. The route answers only a 1×1 PNG,
+  is rate-limited and body-capped, and tokens are redacted from snapshots, audit and bundles. A
+  supplied target is checked against scope before creation.
+- **Retest replay** (`pentest_retest`) is the only re-send: `confirm: true`, one request,
+  GET/HEAD/POST, HTTP(S) only, in-scope URL, destructive paths refused. Authentication headers are
+  reused from the stored evidence and redacted in the record, and the finding is never set to
+  `exploited`.
+- **SARIF** (`pentest_sarif`) is metadata only: no bodies, headers, tool output or excerpts;
+  credential-shaped query values are scrubbed and the log is capped at 1000 results.
+- **Planner and team** are advisory state. Budget accounting never changes approval, scope or audit
+  behaviour; the critic is deterministic and cannot approve anything.
+
 ## Audit trail
 
 Append-only JSONL per session under `$DSH_HOME/redteam/audit/`, `0600`. Recorded: engagement creation,
@@ -99,6 +121,7 @@ never rewritten; redaction is text-only and the record says which.
 |---|---|---|
 | Your target, during testing | Yes, by definition | Scope and RoE |
 | OSINT lookups | The query goes to the third-party service | Configured keys; nothing else attached |
+| OOB canary hit | Inbound only: the target calls the canary URL | Unguessable token, TTL, rate limit, body cap; token redacted in state and bundles |
 | AI wordlist generation | Prompt to the Host's model route | Category and instruction only by default; engagement context needs explicit consent, and secrets are redacted first |
 | Telemetry | **No telemetry exists** | — |
 | Reports and evidence | Written locally only | You decide what to hand over |

@@ -8,8 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tools](https://img.shields.io/badge/agent%20tools-41-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-498%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tools](https://img.shields.io/badge/agent%20tools-48-2f855a.svg)](docs/TOOLS.md)
+[![Tests](https://img.shields.io/badge/tests-632%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 [![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
@@ -24,7 +24,7 @@
 ---
 
 `dsh-redteam` turns DeepSeek Harness into an operator-controlled penetration-testing
-workbench. The agent gets 41 `pentest_*` tools; you get a native right-sidebar panel that
+workbench. The agent gets 48 `pentest_*` tools; you get a native right-sidebar panel that
 shows the engagement as it happens — phases, findings, command output, approvals, evidence
 and the final report. Both halves read and write the same store, so nothing the agent does is
 invisible and nothing you approve is unrecorded.
@@ -85,6 +85,26 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   SQLi/XSS/LFI/SSRF/NoSQL/redirect/traversal/IDOR/format fuzzing with anomaly detection against
   a benign baseline; scoped, rate-limited Nuclei template scans via `pentest_nuclei`.
 
+### Assurance & team
+
+- **Deterministic verification** — `pentest_verify` checks a finding against already-captured
+  evidence with fixed per-CWE rules (78, 79, 89, 22, 352, 319, 693, 200, 918, 601). It returns
+  `confirmed`/`refuted`/`inconclusive` with named checks, confidence and missing proof, sends no
+  request, and may only promote `unverified → verified`.
+- **Identity matrix** — `pentest_identity` records accounts, roles, auth/MFA and per-asset access,
+  then derives an account × asset matrix and deterministic coverage gaps. Secrets are never
+  stored; mutations need an accepted RoE.
+- **Local OOB canaries** — `pentest_oob` returns a callback URL for SSRF/XXE/blind proof. The
+  route answers a 1×1 PNG, records deduped hits with TTL and caps, and redacts the bearer token
+  from the panel, audit and bundles.
+- **Safe retest and SARIF** — `pentest_retest` plans a replay from stored HTTP evidence and, with
+  `confirm: true`, sends one GET/HEAD/POST to an in-scope URL; `pentest_sarif` exports SARIF 2.1.0
+  (also `findings/findings.sarif` inside every bundle).
+- **Planner and team board** — `pentest_plan` adds budgets and a deterministic critic;
+  `pentest_team` adds nine roles, a dependency-ordered task board, focus/reassign/handoff and
+  delegation prompts, with optional native Agent Teams publish. The panel's **Team** tab shows the
+  plan, tasks, budgets and critic; child agents share the root engagement.
+
 ### Knowledge & artifacts
 
 - **Wordlists** — bundled compact lists (directories, DNS, passwords, usernames, LFI, SQLi,
@@ -103,8 +123,8 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   a vault-only ZIP package and a full engagement bundle that adds reports, findings and state.
 - **Reports** — Markdown, self-contained HTML with embedded screenshots, JSON, PDF (embedded
   font, Latin and Cyrillic), DOCX (Word TOC, headers/footers, evidence images) and a Markdown
-  slide outline; English and Russian; executive dashboard, CVSS breakdown, remediation and
-  retest registers, evidence gallery and tool inventory; the internal process record ships separately in the bundle. `pentest_report` yields a draft,
+  slide outline; English and Russian; executive dashboard, CVSS breakdown, deterministic
+  validation, remediation and retest registers, evidence gallery and tool inventory; the internal process record ships separately in the bundle. `pentest_report` yields a draft,
   `pentest_complete_engagement` refuses to finish while phases are open and produces the final
   set; `pentest_export_bundle` packs every artefact into one deterministic ZIP.
 
@@ -187,27 +207,36 @@ exploitation-class commands wait for your click only in optional SAFE mode.
 
 ## The panel
 
-Six tabs — **Flow**, **Activity**, **Findings**, **Assets**, **Report**, **Audit** — plus eight
-drawers: **Scope & RoE**, **Tool manager**, **Wordlists**, **OSINT**, **Web test**, **API test**,
+Seven tabs — **Flow**, **Activity**, **Findings**, **Assets**, **Report**, **Team**, **Audit** — plus
+eight drawers: **Scope & RoE**, **Tool manager**, **Wordlists**, **OSINT**, **Web test**, **API test**,
 **Evidence**, **Approvals**. Assets combines the asset table with the target topology; Report
-adds the **Export bundle (ZIP)** action; Scope & RoE includes the optional AI draft. It docks
+adds the **Export bundle (ZIP)** action; Team shows the delegation plan, task board, budgets and
+independent critic; Scope & RoE includes the optional AI draft. It docks
 like every other DSH sidebar tab: drag, split, float, fullscreen, resize, per-session layout
 memory. Light, dark and system appearance are inherited from the Host theme tokens; English and
 Russian are built in.
 
 ## Agent tools
 
-41 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
+48 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
 `add_goal`, `add_intent`, `add_fact`, `add_asset`, `add_finding`, `set_phase`,
 `update_engagement`, `complete_engagement`), execution (`exec`, `setup_toolbox`,
 `tool_inventory`, `install_tool`, `remove_tool`, `tool_search`), wordlists (`wordlists`,
 `resolve_wordlist`, `enhance_wordlist`, `wordlist_feedback`, `wordlist_adapt`), web & API
 (`browser`, `web_assess`, `api_discover`, `api_request`, `api_fuzz`, `nuclei`), evidence (`evidence_list`,
 `evidence_add`, `evidence_get`, `evidence_package`, `export_bundle`, `attach_evidence`), knowledge and
-governance (`skills`, `osint`, `methodology`, `report`, `approvals`, `audit`).
+governance (`skills`, `osint`, `methodology`, `report`, `approvals`, `audit`), assurance and team
+(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`).
 
 Every tool: parameters, effects and safety class are documented in
 [docs/TOOLS.md](docs/TOOLS.md).
+
+## Assurance, planning and team
+
+The 1.2 surfaces — deterministic verification, identity matrix, local OOB canaries, safe retest
+replay, SARIF export, the planner/critic and the nine-role team board — are documented per tool in
+[docs/TOOLS.md](docs/TOOLS.md), operator-side in [docs/USER-GUIDE.md](docs/USER-GUIDE.md), and at
+the module level in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Safety model
 
@@ -237,11 +266,12 @@ index.js              Host entry: composition, doctrine, lifecycle
 client.js             Generated client artifact (built from src-client/)
 src-client/           Client sources, concatenated by scripts/build-client.mjs
 lib/host/             Store, engine, Kali, wordlists, OSINT, skills, methodology,
-                      browser, web/API testing, evidence, reports, DOCX/PDF, bundle, i18n
+                      browser, web/API testing, evidence, reports, DOCX/PDF, bundle, i18n,
+                      verifiers, identity, OOB, planner, team, SARIF, retest
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 498 node:test cases (496 pass, 2 environment-dependent skips)
+test/                 632 node:test cases (631 pass, 1 environment-dependent skip)
 ```
 
 The architecture, module contracts and data model are in
@@ -254,7 +284,7 @@ The architecture, module contracts and data model are in
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Requirements, install, upgrade, uninstall, Docker access |
 | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end |
-| [docs/TOOLS.md](docs/TOOLS.md) | The 41 agent tools with parameters and effects |
+| [docs/TOOLS.md](docs/TOOLS.md) | The 48 agent tools with parameters and effects |
 | [docs/SKILLS.md](docs/SKILLS.md) | The 20 offensive-security playbooks behind `pentest_skills` |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `cordis.patch.yml` fields, defaults, tuning |
 | [docs/SAFETY.md](docs/SAFETY.md) | Modes, approvals, scope, audit, legal use |

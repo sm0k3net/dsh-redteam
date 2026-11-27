@@ -243,22 +243,29 @@ returned to the browser and never appear in tool output or the audit trail.
 
 ## Agent tools
 
-`pentest_start_engagement`, `pentest_scope`, `pentest_state`, `pentest_graph`,
-`pentest_add_goal`, `pentest_add_intent`, `pentest_add_fact`, `pentest_add_asset`,
-`pentest_add_finding`, `pentest_set_phase`, `pentest_exec`, `pentest_setup_toolbox`, `pentest_tool_inventory`,
+`pentest_start_engagement`, `pentest_scope`, `pentest_state`, `pentest_graph`, `pentest_add_goal`,
+`pentest_add_intent`, `pentest_add_fact`, `pentest_add_asset`, `pentest_add_finding`,
+`pentest_set_phase`, `pentest_exec`, `pentest_setup_toolbox`, `pentest_tool_inventory`,
 `pentest_install_tool`, `pentest_remove_tool`, `pentest_tool_search`, `pentest_wordlists`,
-`pentest_resolve_wordlist`, `pentest_skills`, `pentest_osint`, `pentest_methodology`,
-`pentest_report`, `pentest_export_bundle`, `pentest_nuclei`, `pentest_approvals`, `pentest_audit`.
+`pentest_resolve_wordlist`, `pentest_enhance_wordlist`, `pentest_wordlist_feedback`,
+`pentest_wordlist_adapt`, `pentest_browser`, `pentest_web_assess`, `pentest_api_discover`,
+`pentest_api_request`, `pentest_api_fuzz`, `pentest_evidence_list`, `pentest_evidence_add`,
+`pentest_evidence_get`, `pentest_evidence_package`, `pentest_export_bundle`,
+`pentest_attach_evidence`, `pentest_nuclei`, `pentest_skills`, `pentest_osint`,
+`pentest_methodology`, `pentest_report`, `pentest_update_engagement`,
+`pentest_complete_engagement`, `pentest_approvals`, `pentest_audit`, `pentest_verify`,
+`pentest_identity`, `pentest_oob`, `pentest_sarif`, `pentest_retest`, `pentest_plan`,
+`pentest_team`
 
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
 ## Verification
 
-Version 1.1.1 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
-baseline and the 1.1 test suite is the automated evidence for this release:
+Version 1.2.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.2 test suite is the automated evidence for this release:
 
-- installation and activation, all 41 `pentest_*` tools registered and reachable;
+- installation and activation, all 48 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
@@ -278,8 +285,15 @@ baseline and the 1.1 test suite is the automated evidence for this release:
 - a hardened `dsh-redteam-kali` container running nmap, gobuster and Metasploit with
   `runtime: docker`, where the Metasploit call blocked in Safe mode until the operator approved it.
 
-Automated checks: `node --test test/*.test.mjs` runs 498 cases (496 pass; two environment-dependent
-skips: the opt-in live Docker test and a browser demo whose external target was unreachable), and CI rebuilds `client.js` from `src-client/` and fails if the committed artifact
+The 1.2 automated suite additionally exercises deterministic verification of a stored finding
+(`pentest_verify`, confirmed verdict, checks and optional `unverified → verified` promotion), an
+identity matrix with a recorded test, an OOB canary hit through the local route with token
+redaction in the snapshot/audit, SARIF 2.1.0 export and its presence in the bundle, a retest plan
+and evaluation that never changes a finding to `exploited`, and a plan/team board with delegation
+prompt, focus, reassign and handoff.
+
+Automated checks: `node --test test/*.test.mjs` runs 632 cases (631 pass; one environment-dependent
+skip: the opt-in live Docker test), and CI rebuilds `client.js` from `src-client/` and fails if the committed artifact
 drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
 `systemd` and `setfacl`.
 

@@ -587,8 +587,8 @@ test('DOCX uses effective classification/distribution and keeps tokens opt-in', 
   assert.ok(!entries.has('word/media/logo.png'))
   assert.ok(document.includes('[COMPANY LOGO]'), 'unconfigured logo keeps a visible placeholder box')
   assert.ok(document.includes('DSH Red Team'), 'default prepared-by/company resolve to the generator identity')
-  assert.ok(document.includes('security@example.com'))
-  assert.ok(document.includes('https://example.com'))
+  assert.ok(document.includes('Not recorded'))
+  assert.ok(document.includes('Not recorded'))
   assert.ok(document.includes('Client representative'))
   assert.ok(document.includes('ENG-2026-0042'), 'default report id follows the engagement id')
   assert.ok(document.includes('2026-11-20'), 'default authorization date follows the report date')
@@ -702,4 +702,26 @@ test('DOCX findings use friendly display ids and concise impact fallback', () =>
   assert.ok(document.includes('Business impact'))
   assert.ok(document.includes('Not recorded'))
   assert.ok(!document.includes('No business impact statement was recorded'))
+})
+
+test('assembleBundle carries a supplied SARIF log next to the findings table', () => {
+  const log = {
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    version: '2.1.0',
+    runs: [{ tool: { driver: { name: 'DSH Red Team', rules: [] } }, results: [] }],
+  }
+  const fromObject = assembleBundle({ engagement: { id: 'RT-SARIF' }, sarif: log })
+  const objectEntries = readZipEntries(fromObject.buffer)
+  assert.ok(objectEntries.has('findings/findings.sarif'))
+  const parsed = JSON.parse(objectEntries.get('findings/findings.sarif').data.toString('utf8'))
+  assert.equal(parsed.version, '2.1.0')
+  assert.equal(parsed.runs.length, 1)
+
+  const fromString = assembleBundle({ engagement: { id: 'RT-SARIF' }, sarif: JSON.stringify(log) })
+  const stringEntries = readZipEntries(fromString.buffer)
+  assert.ok(stringEntries.has('findings/findings.sarif'))
+  assert.equal(JSON.parse(stringEntries.get('findings/findings.sarif').data.toString('utf8')).version, '2.1.0')
+
+  const empty = assembleBundle({ engagement: { id: 'RT-SARIF' }, sarif: '   ' })
+  assert.equal(readZipEntries(empty.buffer).has('findings/findings.sarif'), false)
 })

@@ -1,6 +1,6 @@
 {
   "name": "dsh-redteam",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Red Team workbench for DeepSeek Harness: PTES engagement engine, live attack graph, Kali toolbox, evidence vault and audits in the native sidebar.",
   "type": "module",
   "license": "MIT",
@@ -46,6 +46,7 @@
     "locale/*.json",
     "docs",
     "!docs/CAPABILITY-REVIEW.md",
+    "!docs/ROADMAP-MODULES.md",
     "icon.svg",
     "scripts/build-client.mjs",
     "scripts/enable-docker-access.sh"

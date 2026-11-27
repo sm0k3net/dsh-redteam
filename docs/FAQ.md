@@ -63,7 +63,8 @@ engagements.
 ## Does it work offline?
 
 Mostly. The store, phases, graph, methodology knowledge base, bundled wordlists, reports and the
-PDF/DOCX writers, bundle assembly and in-container tools need no internet. OSINT connectors and
+PDF/DOCX writers, bundle assembly, deterministic verification, identity matrix, the local OOB
+canary, retest planning, SARIF export, planner and team board need no internet. OSINT connectors and
 web or API testing need network access to their targets; AI wordlist enhancement and the AI scope
 draft need a Host model route, which can be a local provider.
 
@@ -133,14 +134,17 @@ There is an HTTP bridge under `/dsh-redteam` on the DSH Web server: `health`, `s
 `report`, `wordlist`, `wordlist/upload`, `evidence/file`, `evidence/package`,
 `browser/screenshot` and a server-sent `stream`. It is a local operator surface, not a public
 remote API: requests are accepted from the DSH host, mutating routes require a same-origin
-request, and operator-only actions stay operator-only. See [ARCHITECTURE.md](ARCHITECTURE.md) and
+request, and operator-only actions stay operator-only. The one unauthenticated route is the OOB
+canary callback (`/dsh-redteam/canary/<token>`), which exists for the target and answers only a
+1×1 PNG; it is not part of the operator API. See [ARCHITECTURE.md](ARCHITECTURE.md) and
 [DEVELOPMENT.md](DEVELOPMENT.md#the-http-bridge-contract).
 
 ## Can two sessions share an engagement?
 
-No. State is keyed by session id, so two sessions own two engagements. If you want a second
-window on the same work, open the panel in the same session — the panel is per session, and the
-agent's tools always resolve the engagement from the calling session.
+No, not between top-level sessions: state is keyed by session id, so two sessions own two
+engagements. Child agents started with `subagent` are different — their `pentest_*` calls resolve
+to the root session, so a delegated team shares the engagement, plan and task board. If you want a
+second window on the same work, open the panel in the same session.
 
 ## How are secrets stored?
 
@@ -169,10 +173,12 @@ control, and the bridge action is `killRun`. The executor also enforces `execTim
 
 ## Are findings verified automatically?
 
-No. A finding records a status (`unverified`, `verified`, `exploited` or `reported`) that the
-agent or the operator sets, together with CVSS, CWE, OWASP and WSTG references and the evidence
-that proves it. The plugin does not infer exploitation from a banner and does not promote a
-finding into the report without a stored record behind it.
+Not implicitly. A finding records a status (`unverified`, `verified`, `exploited` or `reported`)
+that the agent or the operator sets, together with CVSS, CWE, OWASP and WSTG references and the
+evidence that proves it. The plugin does not infer exploitation from a banner and does not promote
+a finding into the report without a stored record behind it. `pentest_verify` adds an explicit
+deterministic check: it reads already-captured evidence, returns `confirmed`, `refuted` or
+`inconclusive` with named checks, and can lift `unverified` to `verified` — never to `exploited`.
 
 ## What happens if I close the panel mid-engagement?
 
@@ -180,6 +186,27 @@ Nothing stops. The agent keeps working, state stays on disk, and reopening the t
 live view from the store. One exception matters: a pending approval is still a pending approval,
 and it expires after `approvalTimeoutMs` (five minutes by default) whether or not the panel is
 open.
+
+## Can I retest a finding?
+
+Yes. `pentest_retest` plans a replay from stored raw-HTTP or `curl` evidence, then — only with
+`confirm: true` — sends one GET, HEAD or POST to an in-scope URL. Destructive paths are refused and
+the result never changes a finding to `exploited`. See
+[USER-GUIDE.md](USER-GUIDE.md#retest-replay).
+
+## What is the OOB canary for?
+
+Blind callbacks: SSRF, XXE and similar issues where the proof is that the target contacted you.
+`pentest_oob` creates a local `/dsh-redteam/canary/<token>` URL that answers a 1×1 PNG and records
+the hit. Tokens are bearer capabilities and are redacted from the panel, audit and bundles; they
+expire (60 minutes by default) and can be closed or pruned. Set `publicBaseUrl` if the target must
+reach DSH through another hostname or proxy.
+
+## Can I export findings to a CI tool?
+
+Yes. `pentest_sarif` writes SARIF 2.1.0 under `$DSH_HOME/redteam/reports/<session>/`, with one rule
+per CWE, OWASP/WSTG tags, the CVSS score in result properties and stable fingerprints; every bundle also
+contains `findings/findings.sarif`. It is metadata only — no request or response bodies.
 
 ## Can I import results from another tool?
 

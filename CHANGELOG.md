@@ -8,6 +8,104 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.2.0] — 2026-11-27
+
+The assurance and collaboration release: deterministic finding verification, an identity/access
+matrix, local OOB canaries, SARIF export, safe retest replay, a budgeted planner with a
+deterministic critic, a nine-role team board and a new **Team** tab. It also makes delegated
+subagents share the root engagement and adds a canary callback route to the HTTP bridge.
+
+### Added
+
+- **Deterministic finding verification (`lib/host/verifiers.js`, `pentest_verify`).** Evidence-only
+  rules for CWE-78, CWE-79, CWE-89, CWE-22, CWE-352, CWE-319, CWE-693, CWE-200, CWE-918 and
+  CWE-601 plus an inconclusive fallback. Each verdict is `confirmed`/`refuted`/`inconclusive` with
+  named checks, confidence and missing proof; the last five records live on
+  `finding.meta.validation`, and a confirmed verdict creates a `proves` fact. `apply: true` may
+  promote `unverified → verified`, never to `exploited`.
+- **Identity/access matrix (`lib/host/identity.js`, `pentest_identity`).** Accounts, roles, auth
+  kind, MFA, privileges and per-asset access levels; `add`/`remove`/`list`/`matrix`/`gaps`/
+  `recordTest`; deterministic gaps (`no-mfa`, `admin-without-need`, `account-without-access`,
+  `untested-asset`). Only whitelisted fields are stored; passwords and tokens are rejected or
+  redacted. Mutations require an accepted RoE.
+- **Local OOB canaries (`lib/host/oob.js`, `pentest_oob`, `/dsh-redteam/canary/<token>`).**
+  Unguessable `rt-…` tokens tied to a session; an optional in-scope target is validated and
+  recorded in the audit entry. A 1×1-PNG callback route with a per-token rate limit (60/min), a
+  4 KiB body cap and a 5-second hit dedupe.
+  TTL 1–1440 minutes (default 60); caps 200 canaries, 100 hits per canary and 5000 hits total;
+  hits, closes and prunes are audited. Tokens and URLs are redacted from snapshots, audit entries
+  and bundles. New `publicBaseUrl` setting for proxies and alternate origins.
+- **SARIF 2.1.0 export (`lib/host/sarif.js`, `pentest_sarif`).** One rule per CWE with OWASP/WSTG
+  tags, the CVSS score and vector in result properties, a severity-mapped level and stable
+  `dshFinding/v1` fingerprints; deterministic ordering and a 1000-result cap. Bodies, headers
+  and tool output are never exported, and credential-shaped query values are scrubbed. Every
+  bundle now carries `findings/findings.sarif`.
+- **Safe retest planning and replay (`lib/host/retest.js`, `pentest_retest`).** `plan` parses raw
+  HTTP or `curl` evidence offline; `run` requires `confirm: true`, sends exactly one GET/HEAD/POST
+  to an in-scope HTTP(S) URL, refuses destructive paths, and redacts credential headers in the
+  lifecycle record.
+  Verdicts `fixed`/`still-vulnerable`/`inconclusive`; records are stored in `state.retests`
+  (last 200), on `finding.meta.retest` and as JSON evidence. A retest never sets `exploited`.
+- **Planner and deterministic critic (`lib/host/planner.js`, `pentest_plan`).** One plan with an
+  objective, steps, dependencies, `maxParallel` and tool/token/minute budgets; validated
+  transitions, hard caps and a deterministic `pass`/`warn`/`block` critic with a score. Every
+  tool call except `pentest_plan` itself consumes one tool and an estimated token count; overruns
+  are reported, never clamped. Credential-shaped input is rejected.
+- **Team orchestration (`lib/host/team.js`, `pentest_team`).** Nine roles (lead, recon, network,
+  web-api, exploitation, privesc-ad, cloud, evidence-qc, reporting), a dependency-ordered task
+  board with owners/focus, disjoint write scopes, per-task budgets, focus/reassign/handoff and
+  deterministic delegation prompts plus the matching `team_task_create` payload. `publish: true`
+  creates native Agent Teams tasks in dependency order when the service is enabled, and falls back
+  to the saved local board with a warning otherwise.
+- **Team tab (`src-client/40-team.js`).** A seventh panel tab with the delegation plan, plan
+  steps and `maxParallel`, roles, status-grouped task cards (owner, focus, priority, dependencies,
+  write scopes, budgets), editor actions (update, focus, reassign, handoff, mark done), the critic
+  verdict/checks and a copy/download delegation prompt, in English and Russian.
+- **Delegation protocol in the operating doctrine.** EN/RU guidance for choosing roles, creating
+  `team_task_create` tasks with `blocked_by` and write scopes, spawning named children, claiming
+  and completing tasks, respecting `maxParallel` and budgets, and running independent QC.
+- **Subagent session resolution.** `pentest_*` calls made by delegated agents now resolve to the
+  root session through `ctx.subagents.rootOf`, so children share the engagement, plan and task
+  board instead of starting isolated state.
+- **`docs/ROADMAP-MODULES.md`** — internal design record for the seven modules (excluded from the
+  package like `CAPABILITY-REVIEW.md`).
+
+### Changed
+
+- **Reports render deterministic validation.** Markdown, HTML, PDF and DOCX findings gain a
+  verdict/confidence/checks block from `finding.meta.validation`; the report model normalises it
+  and caps the check list. Report and DOCX document-control defaults now say "Not recorded"
+  instead of example contact details, and the OWASP checklist explains that untested families are
+  not claims of testing.
+- **Bundles are redaction- and SARIF-aware.** `assembleBundle` writes `findings/findings.sarif`
+  when supplied, and `pentest_export_bundle` passes the built log; OOB bearer tokens and canary
+  URLs are stripped from the state and audit copies inside the archive.
+- **`pentest_export_bundle`** reports the SARIF path and keeps the existing deterministic
+  manifest/summary contract.
+- **API health endpoint** reports plugin `1.2.0` and revision `2026-11-27.6`.
+- **Package metadata** bumps to `1.2.0` and excludes the internal roadmap module record.
+
+### Fixed
+
+- **Delegated tool calls no longer split the engagement.** A child agent's `pentest_*` call used
+  to resolve its own session; it now resolves the root session, so verification, evidence and
+  reporting see one store.
+- **OOB material cannot leak through exports.** Canary tokens and callback URLs are redacted from
+  the panel snapshot, the audit tail, `state/*` and the bundle.
+- **Report/PDF/DOCX validation parity.** The same validation record is rendered in all four
+  formats instead of only being stored on the finding.
+- **Document-control placeholders removed.** Default reports no longer present
+  `security@example.com` or `https://example.com` as if they were engagement data.
+
+### Tests
+
+- 632 `node:test` cases: 631 passing, 0 failing, 1 environment-dependent skip (the opt-in live
+  Docker check, `REDTEAM_DOCKER_TEST=1`). New suites for `identity` (10), `oob` (10), `planner`
+  (11), `retest` (10), `sarif` (7), `team` (9) and `verifiers` (49), plus engine wiring, tool
+  forwarding, snapshot redaction, report defaults and Team-tab UI coverage.
+- `node scripts/build-client.mjs` regenerates `client.js` deterministically from `src-client/`;
+  the committed artifact matches a fresh build.
+
 ## [1.1.1] — 2026-11-27
 
 ### Fixed
@@ -268,7 +366,8 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.1.1...v1.2.0
 [1.1.0]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.0.0
 [1.1.1]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.1.1

@@ -45,7 +45,7 @@ A DSH plugin has two halves that are loaded and executed separately:
 │    ├─ services     kali · wordlists · wordlist-ai · scope-ai · skills · osint    │
 │    │               methodology · browser · web-audit · api-pentest · api-fuzz    │
 │    │               evidence · report/docx/pdf · bundle                           │
-│    ├─ tools.js     registers 41 `pentest_*` tools on ctx.tools                   │
+│    ├─ tools.js     registers 48 `pentest_*` tools on ctx.tools                   │
 │    └─ api.js       registers `/dsh-redteam/*` routes on ctx.webServer            │
 └──────────────────────────────────────────────────────────────────────────────────┘
                                    ▲   HTTP + SSE (same origin)
@@ -54,7 +54,7 @@ A DSH plugin has two halves that are loaded and executed separately:
 │  client.js  (build artifact of src-client/*.js)                                  │
 │    RT.dicts / RT.api / RT.useSnapshot  → EventSource /state + /stream            │
 │    sidebar.right.pane.tab + .title slots, plus the sidebarRight service          │
-│    six tabs · eight drawers · topology view · approval modal                      │
+│    seven tabs · eight drawers · topology view · approval modal                   │
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -80,6 +80,7 @@ src-client/               Client sources, concatenated in filename order
   30-drawers.js           Scope & RoE (incl. AI draft), tool manager, wordlists, OSINT,
                           approvals, report panel
   40-browser.js           Browser sessions and the Web test drawer
+  40-team.js              Team tab: plan, roles, task board, budgets, critic, prompts
   50-api.js               API inventory and fuzzing drawer
   60-evidence.js          Evidence drawer, previews, packages
   70-topology.js          Assets topology model, layout and SVG component
@@ -109,7 +110,7 @@ programming errors throw.
 | `domain.js` | Vocabulary and rules: node types, edge kinds, the fixed phase order, statuses, transitions. |
 | `engine.js` | The heart: snapshot assembly, phase gates, node/edge operations, approval lifecycle, execution, evidence auto-capture, report orchestration, completion checklist. |
 | `scope.js` | `urlInScope` / `targetInScope`: host, domain (including subdomains), CIDR and exclusion matching, plus blocked schemes and metadata addresses. |
-| `tools.js` | The 41 `pentest_*` tool definitions: name, description, JSON schema, handler. Kept thin — validation and policy live in the engine. |
+| `tools.js` | The 48 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
 | `api.js` | The HTTP bridge (§7): routing, method allowlists, origin gate, body caps, error shaping, report download, SSE. |
 | `util.js` | Paths (`dshHome`, `redteamRoot`, `safeSessionId`), atomic JSON, bounded text, JSON response helpers. |
 | `i18n.js` | Host-side message dictionaries (en/ru). |
@@ -137,7 +138,19 @@ programming errors throw.
 | `methodology.js` | Query layer over `lib/host/knowledge/*.json`: WSTG (97 tests), OWASP families, CWE (62), ATT&CK (57), NIST phases, PTES, recommendation and coverage. |
 | `evidence.js` | Immutable vault: SHA-256, per-record `meta.json`, session `manifest.json` + append-only `manifest.jsonl`, redaction, path guards, ZIP packaging. Also exports the deterministic `buildZip` used by reports and bundles. |
 | `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Report model from the snapshot, six formats (md/html/json/pdf/slides/docx), English/Russian templates, dependency-free PDF 1.4 writer with an embedded TrueType font and a dependency-free WordprocessingML (DOCX) writer with embedded PNG evidence images. |
-| `bundle.js` | Pure bundle assembler: reports, evidence files, state, audit, tool runs and findings CSV/JSON plus `manifest.json` and `sha256sums.txt`, packed deterministically by `buildZip`. |
+| `bundle.js` | Pure bundle assembler: reports, evidence files, state, audit, tool runs, findings CSV/JSON and SARIF (`findings/findings.sarif`) plus `manifest.json` and `sha256sums.txt`, packed deterministically by `buildZip`. |
+
+### Assurance, planning and team
+
+| Module | Responsibility |
+|---|---|
+| `verifiers.js` | Deterministic, evidence-only per-CWE verifiers (78, 79, 89, 22, 352, 319, 693, 200, 918, 601) plus an inconclusive fallback: named checks, confidence, missing proof and redacted signals. No network, clock or randomness. |
+| `identity.js` | Accounts, roles, auth/MFA, privileges and per-asset access; account × asset matrix and deterministic coverage gaps. Whitelisted fields only; credential-shaped text is redacted. |
+| `oob.js` | Local OOB canary state: unguessable `rt-…` tokens, TTL, hit dedupe, caps and a derived active/expired/closed status. Never opens a socket; the Host route feeds it hit metadata. |
+| `planner.js` | One engagement plan with steps, dependencies, tool/token/minute budgets and `maxParallel`; validated transitions and a deterministic critic (pass/warn/block + score). Rejects credential-shaped input. |
+| `team.js` | Nine-role red-team team plan: dependency-ordered task board, owners/focus, write scopes, per-task budgets, focus/reassign/handoff, and deterministic delegation prompts + `team_task_create` payloads. |
+| `sarif.js` | Pure SARIF 2.1.0 exporter: one rule per CWE, OWASP/WSTG tags, CVSS score/vector, severity-mapped level, stable `dshFinding/v1` fingerprints, evidence ids. Never exports bodies, headers or tool output. |
+| `retest.js` | Offline replay planner/evaluator: parses raw HTTP or curl evidence, allows GET/HEAD/POST over HTTP(S), refuses destructive paths, records fixed/still-vulnerable/inconclusive and a secret-free lifecycle record. |
 
 ## 5. Data model
 
@@ -153,7 +166,8 @@ programming errors throw.
   phases: [{ id, order, status, startedAt, endedAt, note, workers, tools }],
   nodes:  [{ id, type, title, detail, phase, status, confidence, asset, severity,
              cvss, cvssVector, cwe, owasp, wstg, remediation, evidence, toolRunId,
-             parentId, phaseName, createdAt, updatedAt, meta }],
+             parentId, phaseName, createdAt, updatedAt,
+             meta: { validation?, retest?, attack?, ... } }],
   edges:  [{ id, from, to, kind, label, createdAt }],
   toolRuns: [{ id, tool, args, command, target, phase, category, startedAt, endedAt,
                durationMs, exitCode, status, stdout, stderr, truncated, approvalId, runtime }],
@@ -162,7 +176,13 @@ programming errors throw.
                 status, createdAt, resolvedAt, resolvedBy }],
   toolState: { runtime, degraded, docker, container, packages, lastSync, lastError },
   wordlists, osint, skills, engine, progress, report, audit, evidence, api, browser, ai,
-  bundle
+  bundle,
+  // 1.2 surfaces (all derived from state, never a parallel cache)
+  plan, planCritic,              // planner status + step detail + deterministic critic
+  teamStatus,                    // roles, task board, budgets, counts, critic
+  identity, identityGaps,        // accounts and the deterministic gap list
+  oob,                           // canaries with redacted tokens and hits
+  retests                        // last 200 retest lifecycle records
 }
 ```
 
@@ -208,6 +228,7 @@ Routes are registered on the Host web server under `/dsh-redteam`:
 | `/wordlist` · `/wordlist/upload` | GET · POST | Preview and upload wordlists |
 | `/browser/screenshot` | GET | Serve a screenshot inside one session's artifact dir |
 | `/evidence/file` · `/evidence/package` | GET | Download evidence or its ZIP package |
+| `/canary/<token>` | GET · POST | Local OOB callback: records one hit and answers a 1×1 PNG. Outside the Connection trust fence by design — the unguessable token is the capability; per-token rate limit, 4 KiB body cap, no JSON and no echoed data. |
 
 Shared gates: a method allowlist per route, a JSON content-type check, a body cap
 (512 KiB JSON, 32 MiB upload), an Origin/Host check for mutations, bounded and sanitised error
@@ -236,7 +257,9 @@ The shared `RT` object (`00-core.js`) provides `React`/`h`, `api`, `useSnapshot`
 - Each tab body is wrapped in an error boundary, so a rendering fault degrades to a retry card.
 - The Flow canvas uses a deterministic 8 px grid, orthogonal lanes and a bottom rail for back
   edges, and collapses each type column above eight cards. The tab strip supports roving-focus
-  keyboard navigation. The Assets tab renders the topology model from `70-topology.js`.
+  keyboard navigation. The Assets tab renders the topology model from `70-topology.js`; the Team
+  tab (`40-team.js`) renders the plan, roles, grouped task board, budgets and critic from the
+  snapshot, and exposes focus/reassign/handoff and delegation-prompt actions.
 
 ## 9. Security invariants
 
@@ -265,21 +288,37 @@ These are the rules a pull request must not weaken, and each is covered by tests
 11. **Artifacts are verifiable and reproducible.** Reports and bundles carry deterministic content
     for a given state; bundles include a manifest and SHA-256 sums, and report files are written
     `0600` with exclusive-create names.
+12. **Verification is evidence-only and one-way.** `pentest_verify` never sends a request, never
+    invents evidence, and may promote `unverified → verified` on a confirmed verdict — never to
+    `exploited`.
+13. **OOB tokens are bearer capabilities.** Canary tokens and URLs are redacted from the snapshot,
+    audit tail and bundles; the callback route is rate-limited, body-capped and answers only a
+    1×1 PNG. No external callback provider is enabled by default.
+14. **Retest replay is bounded.** Only GET/HEAD/POST over HTTP(S), one request per run, explicit
+    `confirm: true`, in-scope URL, destructive paths refused; authentication headers are reused from
+    the stored evidence and redacted in the record. A retest never changes a finding to `exploited`.
+15. **Identity data is not credential storage.** Only whitelisted account fields are persisted;
+    passwords, tokens and keys are rejected or redacted, and bundles never carry them.
+16. **The plan is advisory, the audit is not.** Budget consumption records real usage and reports
+    overruns; it never clamps or rewrites history, and the critic is deterministic.
 
 ## 10. Testing
 
-`node --test test/*.test.mjs` runs 498 cases (496 passing, 0 failing, 2 environment-dependent skips) with
+`node --test test/*.test.mjs` runs 632 cases (631 passing, 0 failing, 1 environment-dependent skip) with
 only Node builtins: store atomicity and audit tail, phase gates and engine policy, tool schemas,
 wordlist resolution and AI generation with a fake model route, scope-AI parsing and validation,
 the skills registry and its ATT&CK/WSTG references, OSINT normalization and safety gates with fake
 fetch, methodology data integrity, evidence hashing, redaction and ZIP structure, report rendering
 in every format including DOCX package structure, XML escaping, embedded images, the PDF text
-layer and the deterministic bundle, client component behaviour and topology layout under a
-minimal React shim, and browser flows that skip gracefully when Chromium is absent.
+layer and the deterministic bundle, the deterministic verifiers, identity matrix, OOB token/hit
+redaction, planner transitions and critic, the team board and prompts, SARIF shape and fingerprints,
+retest parsing/refusal, client component behaviour and topology layout under a minimal React shim,
+and browser flows that skip gracefully when Chromium is absent.
 
 Tests never touch the network or a real Kali container. The live Docker check
-(`test/docker-live.test.mjs`) runs only when `REDTEAM_DOCKER_TEST=1`; the browser end-to-end demo
-skips when its external target is unreachable. Both are environment-dependent, not failures.
+(`test/docker-live.test.mjs`) runs only when `REDTEAM_DOCKER_TEST=1`; browser end-to-end cases skip
+when Chromium or their external demo target is unavailable. Skips are environment-dependent, not
+failures; the 1.2.0 release run has exactly one (the opt-in Docker check).
 
 ## 11. Extension points
 
@@ -287,6 +326,7 @@ skips when its external target is unreachable. Both are environment-dependent, n
 |---|---|
 | Add a tool | Define it in `lib/host/tools.js`, implement the policy in `engine.js`, add a case to `test/tools.test.mjs`. |
 | Add a drawer | Add a `src-client/NN-*.js` exporting `RT.components.<Name>Drawer`, wire it in `90-app.js`, rebuild `client.js`. |
+| Add a pure assurance module | Create `lib/host/<module>.js` with no I/O, wire it through `guard()` in `index.js`, add an engine action and tool case, and give it a `test/<module>.test.mjs`; update `docs/ARCHITECTURE.md` and `TOOLS.md`. |
 | Add an OSINT connector | Add a catalog entry and a normalizer in `lib/host/osint.js`, then extend `test/osint.test.mjs`. |
 | Add methodology data | Edit `lib/host/knowledge/*.json`; the tests assert ids, counts and required fields. |
 | Add a report section | Extend the report model in `report.js` (and `report-i18n.js`), then cover it in `test/report.test.mjs`. |
