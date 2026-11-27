@@ -242,6 +242,7 @@ test('English client PDF carries branding placeholders, charts and template fiel
 
 test('default PDF resolves branding defaults and keeps evidence links friendly', t => {
   if (!HAS_FONT) return t.skip('DejaVuSans.ttf is not installed')
+  if (!toolAvailable('pdftotext')) return t.skip('pdftotext is not installed')
 
   const state = createReportState()
   state.evidence = {
