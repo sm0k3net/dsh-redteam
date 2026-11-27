@@ -296,6 +296,7 @@ The architecture, module contracts and data model are in
 | [docs/FAQ.md](docs/FAQ.md) | Short answers |
 | [Wiki](https://github.com/sm0k3net/dsh-redteam/wiki) | Task-oriented guides and recipes |
 | [Website](https://sm0k3net.github.io/dsh-redteam/) | Project site, screenshots and the filterable [resource catalogue](https://sm0k3net.github.io/dsh-redteam/resources.html) |
+| [Guides](https://sm0k3net.github.io/dsh-redteam/guides/) | The 13-chapter field manual: install, scope, run, exploit, evidence, reports, bundle, team |
 | [docs/RESOURCES.md](docs/RESOURCES.md) | Every wordlist, tool, connector and methodology source in one tracked catalogue |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 

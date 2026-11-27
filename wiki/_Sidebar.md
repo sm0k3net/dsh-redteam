@@ -1,6 +1,7 @@
 **dsh-redteam**
 
 - [Website](https://sm0k3net.github.io/dsh-redteam/)
+- [Field manual](https://sm0k3net.github.io/dsh-redteam/guides/)
 - [Sample deliverables](Samples)
 
 **Start here**
