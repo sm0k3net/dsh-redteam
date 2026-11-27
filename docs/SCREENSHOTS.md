@@ -1,7 +1,10 @@
 # Screenshots
 
 All 24 PNG files in `docs/images/` are curated screenshots of the Red Team panel running
-against a local demo engagement. The lab targets are `172.17.0.1:8899`, `127.0.0.1:8899` and
+against a local demo engagement. They were captured during the 1.0 release; the 1.1 UI added
+the target topology, the export-bundle action, the rebuilt report dashboard and a denser
+workflow strip, so treat the images as illustrations of the workflow rather than a pixel-exact
+picture of the current build. The lab targets are `172.17.0.1:8899`, `127.0.0.1:8899` and
 `acme.example`; all names, findings, hashes and tool output are synthetic. No real client
 data, credentials or third-party targets appear in these captures.
 
@@ -21,7 +24,7 @@ exact labels can change between releases; the layout and the workflow are the st
 
 | View | Light | Dark | Caption |
 |---|---|---|---|
-| Tool manager | ![Tool manager, light theme](images/tool-manager-light.png) | ![Tool manager, dark theme](images/tool-manager-dark.png) | Docker connected, 31 of 31 curated tools installed in `dsh-redteam-kali`, with apt versions, sizes and per-tool removal. |
+| Tool manager | ![Tool manager, light theme](images/tool-manager-light.png) | ![Tool manager, dark theme](images/tool-manager-dark.png) | Docker connected with the curated catalogue installed in `dsh-redteam-kali`, showing apt versions, sizes and per-tool removal. The capture predates the 1.1 catalogue expansion to 47 tools. |
 
 ## Web and API
 

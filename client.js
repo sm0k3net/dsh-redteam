@@ -66,12 +66,19 @@ RT.dicts.en = {
   'status.lang': 'Language',
   'status.approvals': '{n} pending approval(s)',
   'status.approvalsShort': 'Approvals',
+  'toolbar.label': 'Panel actions',
+  'toolbar.more': 'More actions',
+  'toolbar.moreShort': 'More',
   'tools.curatedCount': 'curated tools installed',
   'tools.containerRequired': 'Requires the Kali container',
   'tools.dockerError': 'Docker error detail',
   'tools.retryDocker': 'Retry Docker',
   'wordlists.linesShown': 'lines shown',
   'osint.keyHelp': 'Keys are stored in the Host credential store and never returned to this page. Free services work without a key.',
+  'osint.all': 'All',
+  'osint.darkweb': 'Dark web',
+  'osint.leak': 'Leak / breach',
+  'osint.legalWarning': 'Leak and dark-web lookups are explicit, budgeted, audited and require authorization. Never store plaintext credentials.',
   'approval.queue': 'Request {index} of {total}',
   'approval.inScope': 'In scope',
   'approval.scopeYes': 'yes',
@@ -193,6 +200,7 @@ RT.dicts.en = {
   'tab.assets': 'Assets',
   'tab.report': 'Report',
   'tab.audit': 'Audit',
+  'tabs.label': 'Workbench sections',
   'phase.title': 'Phases',
   'phase.pre-engagement': 'Pre-engagement',
   'phase.recon': 'Recon',
@@ -247,6 +255,12 @@ RT.dicts.en = {
   'flow.empty': 'The graph is empty',
   'flow.emptyHint': 'Goals, intents, facts, findings and assets appear here as the engagement runs.',
   'flow.fit': 'Fit',
+  'flow.fitHint': 'Fit the whole graph, including every column',
+  'flow.fitAll': 'Fit all',
+  'flow.fitAllHint': 'Zoom out so every column is visible at once',
+  'flow.offscreen': '\u2192 {n} more columns',
+  'flow.offscreenOne': '\u2192 1 more column',
+  'flow.offscreenHint': 'Fit all columns to reveal the rest of the graph',
   'flow.zoomIn': 'Zoom in',
   'flow.zoomOut': 'Zoom out',
   'flow.legend': 'Legend',
@@ -277,6 +291,8 @@ RT.dicts.en = {
   'inspector.empty': 'Select a node to inspect it.',
   'activity.title': 'Tool activity',
   'activity.empty': 'No tool calls yet.',
+  'activity.emptyHint': 'Tool calls recorded by the agent appear here with their output and runtime.',
+  'activity.clearFilters': 'Clear filters',
   'activity.filter.phase': 'Phase',
   'activity.filter.tool': 'Tool',
   'activity.filter.worker': 'Worker',
@@ -301,6 +317,9 @@ RT.dicts.en = {
   'activity.truncated': 'output truncated',
   'findings.title': 'Findings',
   'findings.empty': 'No findings recorded.',
+  'findings.emptyHint': 'Findings appear here as the agent records and verifies them.',
+  'findings.filterEmpty': 'No findings with this severity.',
+  'findings.showAll': 'Show all severities',
   'findings.severity': 'Severity',
   'findings.name': 'Finding',
   'findings.asset': 'Asset',
@@ -318,6 +337,7 @@ RT.dicts.en = {
   'findings.verify': 'Mark verified',
   'assets.title': 'Assets',
   'assets.empty': 'No assets recorded.',
+  'assets.emptyHint': 'Start an engagement or let the agent enumerate the scope to populate assets.',
   'assets.kind': 'Kind',
   'assets.value': 'Asset',
   'assets.phase': 'Phase',
@@ -328,9 +348,14 @@ RT.dicts.en = {
   'report.generating': 'Generating…',
   'report.download': 'Download',
   'report.empty': 'No report generated yet.',
+  'report.emptyHint': 'Generate a report from the stored graph, findings and evidence.',
   'report.generatedAt': 'Generated',
   'report.note': 'Built only from the stored graph, findings, approvals and audit trail.',
   'report.history': 'Generated files',
+  'report.bundle': 'Export bundle (ZIP)',
+  'report.bundling': 'Packing…',
+  'report.bundleHint': 'One archive with reports, evidence, findings CSV and state.',
+  'toast.bundleReady': 'Bundle ready',
   'completion.title': 'Completion',
   'completion.status': 'Status',
   'completion.final': 'Final',
@@ -486,6 +511,16 @@ RT.dicts.en = {
   'approval.status.denied': 'denied',
   'approval.status.expired': 'expired',
   'approval.category': 'Category',
+  'scope.ai.title': 'Build scope with AI',
+  'scope.ai.prompt': 'Describe the authorized scope in one prompt',
+  'scope.ai.placeholder': 'Example: External perimeter of example.com and 203.0.113.0/24, exclude 203.0.113.5 and internal.example, authorized by Acme, no internal ranges.',
+  'scope.ai.build': 'Build scope',
+  'scope.ai.busy': 'Building scope…',
+  'scope.ai.hint': 'The AI only drafts scope. Review every target and the RoE before accepting; nothing is applied automatically.',
+  'scope.ai.summary': 'AI summary',
+  'scope.ai.assumptions': 'Assumptions',
+  'scope.ai.confidence': 'Confidence',
+  'scope.ai.applied': 'Scope fields updated — review and save.',
   'scope.title': 'Scope & engagement',
   'scope.targets': 'Targets',
   'scope.cidrs': 'CIDR ranges',
@@ -562,12 +597,19 @@ RT.dicts.ru = {
   'status.lang': 'Язык',
   'status.approvals': 'Ожидают подтверждения: {n}',
   'status.approvalsShort': 'Подтверждения',
+  'toolbar.label': 'Действия панели',
+  'toolbar.more': 'Ещё действия',
+  'toolbar.moreShort': 'Ещё',
   'tools.curatedCount': 'инструментов установлено',
   'tools.containerRequired': 'Требуется контейнер Kali',
   'tools.dockerError': 'Детали ошибки Docker',
   'tools.retryDocker': 'Повторить Docker',
   'wordlists.linesShown': 'строк показано',
   'osint.keyHelp': 'Ключи хранятся в службе учётных данных хоста и не возвращаются на страницу. Бесплатные сервисы работают без ключа.',
+  'osint.all': 'Все',
+  'osint.darkweb': 'Даркнет',
+  'osint.leak': 'Утечки / breaches',
+  'osint.legalWarning': 'Запросы к утечкам и даркнету выполняются явно, с бюджетом, аудитом и требуют авторизации. Никогда не сохраняйте пароли в открытом виде.',
   'approval.queue': 'Запрос {index} из {total}',
   'approval.inScope': 'В скоупе',
   'approval.scopeYes': 'да',
@@ -689,6 +731,7 @@ RT.dicts.ru = {
   'tab.assets': 'Активы',
   'tab.report': 'Отчёт',
   'tab.audit': 'Аудит',
+  'tabs.label': 'Разделы панели',
   'phase.title': 'Фазы',
   'phase.pre-engagement': 'Подготовка',
   'phase.recon': 'Разведка',
@@ -743,6 +786,12 @@ RT.dicts.ru = {
   'flow.empty': 'Граф пуст',
   'flow.emptyHint': 'Цели, интенты, факты, находки и активы появятся здесь по ходу работ.',
   'flow.fit': 'Вписать',
+  'flow.fitHint': 'Вписать весь граф, включая все колонки',
+  'flow.fitAll': 'Всё сразу',
+  'flow.fitAllHint': 'Отдалить так, чтобы все колонки были видны одновременно',
+  'flow.offscreen': '\u2192 ещё колонок: {n}',
+  'flow.offscreenOne': '\u2192 ещё 1 колонка',
+  'flow.offscreenHint': 'Вписать все колонки, чтобы увидеть остальную часть графа',
   'flow.zoomIn': 'Приблизить',
   'flow.zoomOut': 'Отдалить',
   'flow.legend': 'Обозначения',
@@ -773,6 +822,8 @@ RT.dicts.ru = {
   'inspector.empty': 'Выберите узел для просмотра.',
   'activity.title': 'Активность инструментов',
   'activity.empty': 'Вызовов инструментов ещё не было.',
+  'activity.emptyHint': 'Здесь появятся вызовы инструментов с выводом и средой выполнения.',
+  'activity.clearFilters': 'Сбросить фильтры',
   'activity.filter.phase': 'Фаза',
   'activity.filter.tool': 'Инструмент',
   'activity.filter.worker': 'Воркер',
@@ -797,6 +848,9 @@ RT.dicts.ru = {
   'activity.truncated': 'вывод обрезан',
   'findings.title': 'Находки',
   'findings.empty': 'Находок нет.',
+  'findings.emptyHint': 'Находки появятся здесь, когда агент зафиксирует и проверит их.',
+  'findings.filterEmpty': 'Находок этой критичности нет.',
+  'findings.showAll': 'Показать все уровни',
   'findings.severity': 'Критичность',
   'findings.name': 'Находка',
   'findings.asset': 'Актив',
@@ -814,6 +868,7 @@ RT.dicts.ru = {
   'findings.verify': 'Отметить проверенной',
   'assets.title': 'Активы',
   'assets.empty': 'Активов нет.',
+  'assets.emptyHint': 'Начните работы или дайте агенту перечислить скоуп, чтобы заполнить активы.',
   'assets.kind': 'Тип',
   'assets.value': 'Актив',
   'assets.phase': 'Фаза',
@@ -824,9 +879,14 @@ RT.dicts.ru = {
   'report.generating': 'Формирование…',
   'report.download': 'Скачать',
   'report.empty': 'Отчёт ещё не сформирован.',
+  'report.emptyHint': 'Сформируйте отчёт по сохранённому графу, находкам и доказательствам.',
   'report.generatedAt': 'Сформирован',
   'report.note': 'Строится только по сохранённому графу, находкам, подтверждениям и журналу аудита.',
   'report.history': 'Файлы отчётов',
+  'report.bundle': 'Экспорт архива (ZIP)',
+  'report.bundling': 'Упаковка…',
+  'report.bundleHint': 'Один архив: отчёты, доказательства, таблица находок и состояние.',
+  'toast.bundleReady': 'Архив готов',
   'completion.title': 'Завершение',
   'completion.status': 'Статус',
   'completion.final': 'Итоговый',
@@ -982,6 +1042,16 @@ RT.dicts.ru = {
   'approval.status.denied': 'отклонено',
   'approval.status.expired': 'истекло',
   'approval.category': 'Категория',
+  'scope.ai.title': 'Собрать скоуп с AI',
+  'scope.ai.prompt': 'Опишите авторизованный скоуп одним запросом',
+  'scope.ai.placeholder': 'Пример: внешний периметр example.com и 203.0.113.0/24, исключить 203.0.113.5 и internal.example, заказчик Acme, внутренние диапазоны не включать.',
+  'scope.ai.build': 'Собрать скоуп',
+  'scope.ai.busy': 'Сбор скоупа…',
+  'scope.ai.hint': 'AI только готовит черновик. Проверьте каждую цель и RoE перед принятием; ничего не применяется автоматически.',
+  'scope.ai.summary': 'Резюме AI',
+  'scope.ai.assumptions': 'Допущения',
+  'scope.ai.confidence': 'Уверенность',
+  'scope.ai.applied': 'Поля скоупа заполнены — проверьте и сохраните.',
   'scope.title': 'Скоуп и работы',
   'scope.targets': 'Цели',
   'scope.cidrs': 'Диапазоны CIDR',
@@ -1140,6 +1210,22 @@ RT.splitLines = function (text) {
   return String(text || '').split(/\r?\n/).map(function (line) { return line.trim() }).filter(Boolean)
 }
 
+/**
+ * Next focusable tab for a roving tablist. Returns null when the key is not a
+ * tablist navigation key, so callers can leave the event to the browser.
+ */
+RT.nextTabIndex = function (count, index, key) {
+  var total = Number(count) || 0
+  if (total < 1) return null
+  var current = Number(index)
+  if (!isFinite(current) || current < 0 || current >= total) current = 0
+  if (key === 'ArrowRight' || key === 'ArrowDown') return (current + 1) % total
+  if (key === 'ArrowLeft' || key === 'ArrowUp') return (current - 1 + total) % total
+  if (key === 'Home') return 0
+  if (key === 'End') return total - 1
+  return null
+}
+
 RT.copyText = function (text) {
   if (!text) return Promise.resolve(false)
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true }).catch(function () { return false })
@@ -1286,17 +1372,17 @@ RT.useActions = function (sessionId, applySnapshot) {
 /* ---------------------------------- styles -------------------------------- */
 
 RT.css = [
-  '.rt-root{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;color:var(--dsw-alias-label-primary,#e6e6e6);font-size:13px;line-height:1.45;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));}',
+  '.rt-root{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;color:var(--dsw-alias-label-primary,#e6e6e6);font-size:13px;line-height:1.45;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));container:rt-root / inline-size;}',
   '.rt-root{--rt-accent:var(--dsw-alias-state-business-primary,#3b82f6); --rt-goal:var(--dsw-alias-state-business-primary,#3b82f6); --rt-intent:#8b5cf6; --rt-fact:var(--dsw-alias-state-success-primary,#22c55e); --rt-finding:var(--dsw-alias-state-error-primary,#ef4444); --rt-asset:var(--dsw-alias-state-warn-primary,#f59e0b); --rt-critical:var(--dsw-alias-state-error-primary,#ef4444); --rt-high:#e07a36; --rt-medium:var(--dsw-alias-state-warn-primary,#f59e0b); --rt-low:var(--dsw-alias-state-business-primary,#3b82f6); --rt-ok-text:color-mix(in srgb,var(--dsw-alias-state-success-primary,#22c55e) 60%,var(--dsw-alias-label-primary,#111)); --rt-warn-text:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#f59e0b) 55%,var(--dsw-alias-label-primary,#111)); --rt-err-text:color-mix(in srgb,var(--dsw-alias-state-error-primary,#ef4444) 68%,var(--dsw-alias-label-primary,#111));}',
   '.rt-root *{box-sizing:border-box;scrollbar-width:thin;}',
   '.rt-root h1,.rt-root h2,.rt-root h3,.rt-root h4{margin:0;font-weight:600;}',
   '.rt-scroll{overflow:auto;min-height:0;}',
-  '.rt-header{border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);padding:10px 12px;display:flex;flex-direction:column;gap:8px;flex:none;}',
-  '.rt-title-row{display:flex;align-items:center;gap:8px;min-width:0;}',
-  '.rt-title{font-size:14px;font-weight:650;letter-spacing:.01em;white-space:nowrap;}',
-  '.rt-sub{font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-header{border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);padding:10px 12px;display:flex;flex-direction:column;gap:7px;flex:none;min-width:0;position:sticky;top:0;z-index:20;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));}',
+  '.rt-title-row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;}',
+  '.rt-title{font-size:15px;font-weight:650;letter-spacing:.01em;white-space:nowrap;}',
+  '.rt-sub{font-size:12px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
   '.rt-spacer{flex:1 1 auto;}',
-  '.rt-badge{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:650;letter-spacing:.04em;border:1px solid transparent;white-space:nowrap;}',
+  '.rt-badge{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:650;letter-spacing:.04em;border:1px solid transparent;white-space:nowrap;}',
   '.rt-badge.safe{color:var(--dsw-alias-label-primary,#e6e6e6);border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 55%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 16%,var(--dsw-alias-bg-layer-1,#1d2026));}',
   '.rt-badge.safe::before{content:"";width:6px;height:6px;border-radius:999px;flex:none;background:var(--dsw-alias-state-warn-primary,#e0a030);}',
   '.rt-badge.default{color:var(--dsw-alias-label-primary,#e6e6e6);border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 55%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 16%,var(--dsw-alias-bg-layer-1,#1d2026));}',
@@ -1304,32 +1390,44 @@ RT.css = [
   '.rt-badge.neutral{color:var(--dsw-alias-label-secondary,#9aa0aa);border-color:var(--dsw-alias-border-l2,#30343b);background:var(--dsw-alias-bg-layer-1,#1d2026);}',
   '.rt-badge.danger{color:var(--dsw-alias-label-primary,#e6e6e6);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 55%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 15%,var(--dsw-alias-bg-layer-1,#1d2026));}',
   '.rt-badge.danger::before{content:"";width:6px;height:6px;border-radius:999px;flex:none;background:var(--dsw-alias-state-error-primary,#e5484d);}',
-  '.rt-btn{appearance:none;border:1px solid var(--dsw-alias-border-l2,#30343b);background:var(--dsw-alias-bg-layer-1,#1d2026);color:inherit;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:550;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .12s ease,border-color .12s ease;}',
+  '.rt-btn{appearance:none;border:1px solid var(--dsw-alias-border-l2,#30343b);background:var(--dsw-alias-bg-layer-1,#1d2026);color:inherit;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:550;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background 120ms ease,border-color 120ms ease,color 120ms ease;}',
   '.rt-btn:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2,#252932);border-color:var(--dsw-alias-border-l2,#464b55);}',
-  '.rt-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f8cff);outline-offset:1px;}',
+  '.rt-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f8cff);outline-offset:2px;}',
   '.rt-btn:disabled{opacity:.45;cursor:default;}',
   '.rt-btn.primary{background:var(--dsw-alias-label-primary,#111);border-color:transparent;color:var(--dsw-alias-bg-base,#fff);}',
   '.rt-btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 88%,var(--dsw-alias-bg-base,#fff));}',
   '.rt-btn.danger{color:var(--rt-err-text);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 45%,transparent);}',
   '.rt-btn.ghost{border-color:transparent;background:transparent;}',
-  '.rt-btn.sm{padding:2px 7px;font-size:11px;border-radius:6px;}',
+  '.rt-btn.sm{padding:3px 8px;font-size:11.5px;border-radius:6px;}',
   '.rt-btn.icon{padding:4px;width:26px;height:26px;justify-content:center;}',
-  '.rt-progress{height:5px;border-radius:999px;background:var(--dsw-alias-bg-layer-2,#252932);overflow:hidden;flex:1 1 auto;min-width:60px;}',
-  '.rt-progress>span{display:block;height:100%;border-radius:999px;background:var(--rt-accent);transition:width .35s ease;}',
-  '.rt-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}',
-  '.rt-banner{font-size:11.5px;padding:5px 10px;border-radius:6px;border:1px solid transparent;display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex:none;min-width:0;overflow-wrap:anywhere;}',
+  '.rt-progress{height:6px;border-radius:999px;background:var(--dsw-alias-bg-layer-2,#252932);overflow:hidden;flex:1 1 auto;min-width:60px;}',
+  '.rt-progress>span{display:block;height:100%;border-radius:999px;background:var(--rt-accent);transition:width 200ms ease;}',
+  '.rt-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;max-width:100%;}',
+  '.rt-toolbar-secondary,.rt-toolbar-action{flex:0 0 auto;}',
+  '.rt-toolbar .rt-btn-label{overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-label-compact{display:none;}',
+  '.rt-more{position:relative;display:none;flex:0 0 auto;}',
+  '.rt-more>summary{list-style:none;cursor:pointer;}',
+  '.rt-more>summary::-webkit-details-marker{display:none;}',
+  '.rt-more-trigger{min-width:32px;justify-content:center;font-size:16px;line-height:1;}',
+  '.rt-more-dots{font-weight:800;letter-spacing:1px;}',
+  '.rt-more-menu{position:absolute;right:0;top:calc(100% + 5px);z-index:60;width:236px;max-width:calc(100vw - 24px);max-height:min(60vh,420px);overflow:auto;padding:5px;border:1px solid var(--dsw-alias-border-l2,#464b55);border-radius:10px;background:var(--dsw-alias-bg-layer-2,#252932);box-shadow:0 14px 36px color-mix(in srgb,var(--dsw-alias-label-primary,#111) 32%,transparent);display:flex;flex-direction:column;gap:2px;animation:rt-fade-in 120ms ease-out;}',
+  '.rt-more-item{appearance:none;border:0;background:transparent;color:inherit;display:flex;align-items:center;gap:9px;min-height:36px;padding:7px 9px;border-radius:7px;font:inherit;font-size:12.5px;text-align:left;cursor:pointer;}',
+  '.rt-more-item:hover,.rt-more-item:focus-visible{background:var(--dsw-alias-bg-layer-1,#1d2026);}',
+  '.rt-more-item:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:-2px;}',
+  '.rt-banner{font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid transparent;display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex:none;min-width:0;overflow-wrap:anywhere;}',
   '.rt-banner.default{color:var(--dsw-alias-label-primary,#e6e6e6);background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 12%,var(--dsw-alias-bg-layer-1,#1d2026));border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 38%,transparent);}',
   '.rt-banner.default svg{color:var(--dsw-alias-state-success-primary,#2f9e6b);}',
   '.rt-banner.safe{color:var(--dsw-alias-label-primary,#e6e6e6);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 11%,var(--dsw-alias-bg-layer-1,#1d2026));border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 38%,transparent);}',
   '.rt-banner.safe svg{color:var(--dsw-alias-state-warn-primary,#e0a030);}',
   '.rt-banner.error{color:var(--dsw-alias-state-error-primary,#e5484d);background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 9%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 30%,transparent);}',
-  '.rt-main{display:flex;min-height:0;flex:1 1 auto;container-type:inline-size;}',
-  '@container (max-width: 520px){.rt-phasebar{display:none!important}.rt-narrow-phases{display:flex!important}.rt-content{width:100%}}',
+  '.rt-main{display:flex;min-height:0;flex:1 1 auto;container:rt-main / inline-size;min-width:0;}',
   '.rt-phasebar{width:176px;flex:none;border-right:1px solid var(--dsw-alias-border-l2,#30343b);display:flex;flex-direction:column;min-height:0;background:color-mix(in srgb,var(--dsw-alias-bg-base,#16181d) 55%,transparent);}',
-  '.rt-phasebar-head{padding:8px 10px 6px;font-size:10.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,#9aa0aa);display:flex;align-items:center;gap:6px;}',
+  '.rt-phasebar-head{padding:9px 10px 6px;font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,#9aa0aa);display:flex;align-items:center;gap:6px;}',
   '.rt-phases{overflow:auto;padding:0 6px 8px;}',
-  '.rt-phase{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:inherit;border-radius:7px;padding:6px 7px;display:flex;gap:7px;align-items:flex-start;cursor:pointer;font-size:12px;}',
+  '.rt-phase{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:inherit;border-radius:8px;padding:7px 7px;display:flex;gap:7px;align-items:flex-start;cursor:pointer;font-size:12px;transition:background 120ms ease,border-color 120ms ease;}',
   '.rt-phase:hover{background:var(--dsw-alias-bg-layer-1,#1d2026);}',
+  '.rt-phase:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:-2px;}',
   '.rt-phase[data-status="running"]{background:color-mix(in srgb,var(--rt-accent) 7%,transparent);}',
   '.rt-phase[aria-pressed="true"]{background:var(--dsw-alias-bg-layer-2,#252932);border-color:var(--dsw-alias-border-l2,#464b55);}',
   '.rt-phase-dot{width:8px;height:8px;border-radius:999px;margin-top:5px;flex:none;background:var(--dsw-alias-state-idle-primary,#6b7280);}',
@@ -1338,29 +1436,43 @@ RT.css = [
   '.rt-phase-dot.blocked{background:var(--dsw-alias-state-error-primary,#e5484d);}',
   '.rt-phase-dot.skipped{background:var(--dsw-alias-state-warn-primary,#e0a030);}',
   '.rt-phase-body{min-width:0;flex:1;}',
-  '.rt-phase-name{font-size:12px;line-height:1.25;}',
-  '.rt-phase-meta{font-size:11px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-phase-name{font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-phase-meta{font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-phase-chip{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;padding:2px 8px;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:999px;background:var(--dsw-alias-bg-layer-1,#1d2026);font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
   '.rt-content{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;}',
-  '.rt-tabs{display:flex;gap:2px;padding:6px 10px 0;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);flex:none;overflow-x:auto;}',
-  '.rt-tab{border:0;background:transparent;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:6px 9px;border-bottom:2px solid transparent;cursor:pointer;font-size:12px;font-weight:550;white-space:nowrap;}',
-  '.rt-tab[aria-selected="true"]{color:var(--dsw-alias-label-primary,#e6e6e6);border-bottom-color:var(--rt-accent);}',
-  '.rt-tab:hover{color:var(--dsw-alias-label-primary,#e6e6e6);}',
-  '.rt-pane{flex:1 1 auto;min-height:0;overflow:auto;position:relative;}',
-  '.rt-empty{padding:28px 20px;text-align:center;color:var(--dsw-alias-label-secondary,#9aa0aa);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;}',
-  '.rt-empty strong{color:var(--dsw-alias-label-primary,#e6e6e6);font-size:13px;font-weight:600;}',
+  '.rt-tabs{display:flex;gap:2px;padding:6px 10px 0;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);flex:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;position:sticky;top:0;z-index:10;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));}',
+  '.rt-tabs::-webkit-scrollbar{display:none}',
+  '.rt-tab{border:0;background:transparent;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:7px 9px;border-bottom:2px solid transparent;cursor:pointer;font-size:12px;font-weight:550;white-space:nowrap;scroll-snap-align:start;transition:color 140ms ease,border-color 140ms ease,background-color 140ms ease;}',
+  '.rt-tab[aria-selected="true"]{color:var(--dsw-alias-label-primary,#e6e6e6);border-bottom-color:var(--rt-accent);font-weight:650;background:color-mix(in srgb,var(--rt-accent) 8%,transparent);}',
+  '.rt-tab:hover{color:var(--dsw-alias-label-primary,#e6e6e6);background:color-mix(in srgb,var(--dsw-alias-label-secondary,#9aa0aa) 8%,transparent);}',
+  '.rt-tab:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:-2px;}',
+  '.rt-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;margin-left:5px;padding:0 5px;border-radius:999px;background:var(--dsw-alias-bg-layer-2,#252932);color:var(--dsw-alias-label-secondary,#9aa0aa);font-size:11.5px;font-weight:600;}',
+  '.rt-tab[aria-selected="true"] .rt-tab-count{color:var(--dsw-alias-label-primary,#e6e6e6);background:color-mix(in srgb,var(--rt-accent) 18%,var(--dsw-alias-bg-layer-2,#252932));}',
+  '.rt-pane{flex:1 1 auto;min-height:0;overflow:auto;position:relative;animation:rt-fade-in 120ms ease-out;}',
+  /* The flow graph is a canvas, not a document: it must fill the pane instead of
+     collapsing to its intrinsic 320px and leaving an empty column below it. */
+  '#rt-tabpanel-flow{display:flex;flex-direction:column;overflow:hidden;}',
+  '#rt-tabpanel-flow>div{display:flex;flex-direction:column;flex:1 1 auto;min-height:0!important;height:auto;}',
+  '#rt-tabpanel-flow .rt-flow-root{flex:1 1 auto;min-height:0;}',
+  '.rt-status-strip{display:flex;align-items:center;gap:8px;min-height:32px;max-height:32px;padding:0 10px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);background:color-mix(in srgb,var(--dsw-alias-bg-base,#16181d) 88%,var(--dsw-alias-bg-layer-1,#1d2026));font-size:11.5px;flex:none;overflow:hidden;}',
+  '.rt-status-strip .rt-progress{height:4px;min-width:44px;max-width:140px;}',
+  '.rt-status-strip .rt-btn.sm{padding:2px 6px;font-size:11.5px;}',
+  '.rt-empty{padding:26px 18px;text-align:center;color:var(--dsw-alias-label-secondary,#9aa0aa);font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:7px;}',
+  '.rt-empty strong{color:var(--dsw-alias-label-primary,#e6e6e6);font-size:13.5px;font-weight:600;}',
+  '.rt-empty .rt-btn{margin-top:3px;}',
   '.rt-kv{display:grid;grid-template-columns:minmax(80px,110px) minmax(0,1fr);gap:4px 10px;font-size:12px;}',
   '.rt-kv dt{color:var(--dsw-alias-label-secondary,#9aa0aa);}',
   '.rt-kv dd{margin:0;min-width:0;word-break:break-word;}',
   '.rt-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;}',
-  '.rt-code{background:var(--dsw-alias-markdown-code-block,var(--dsw-alias-bg-layer-2,#252932));border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:6px;padding:7px 8px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.4;}',
+  '.rt-code{background:var(--dsw-alias-markdown-code-block,var(--dsw-alias-bg-layer-2,#252932));border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:6px;padding:7px 8px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45;}',
   '.rt-table{width:100%;border-collapse:collapse;font-size:12px;}',
-  '.rt-table th{position:sticky;top:0;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l1,#30343b);white-space:nowrap;z-index:1;}',
+  '.rt-table th{position:sticky;top:0;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1,#30343b);white-space:nowrap;z-index:1;}',
   '.rt-table td{padding:6px 8px;border-bottom:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#30343b) 60%,transparent);vertical-align:top;}',
   '.rt-table tr.click{cursor:pointer;}',
   '.rt-table tr.click:hover td{background:var(--dsw-alias-bg-layer-1,#1d2026);}',
-  '.rt-chip{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border-radius:6px;font-size:11px;border:1px solid var(--dsw-alias-border-l2,#30343b);background:var(--dsw-alias-bg-layer-1,#1d2026);white-space:nowrap;}',
+  '.rt-chip{display:inline-flex;align-items:center;gap:4px;padding:0 7px;border-radius:6px;font-size:11.5px;border:1px solid var(--dsw-alias-border-l2,#30343b);background:var(--dsw-alias-bg-layer-1,#1d2026);white-space:nowrap;}',
   '.rt-dot{width:7px;height:7px;border-radius:999px;display:inline-block;flex:none;}',
-  '.rt-sev{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:11px;text-transform:capitalize;}',
+  '.rt-sev{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:11.5px;text-transform:capitalize;}',
   '.rt-row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;}',
   '.rt-col{display:flex;flex-direction:column;gap:2px;min-width:0;}',
   '.rt-section{padding:10px 12px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);}',
@@ -1368,22 +1480,23 @@ RT.css = [
   '.rt-section-title{font-size:11.5px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,#9aa0aa);margin-bottom:7px;display:flex;align-items:center;gap:6px;}',
   '.rt-input,.rt-select,.rt-textarea{width:100%;background:var(--dsw-alias-bg-layer-1,#1d2026);border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:8px;color:inherit;padding:5px 7px;font-size:12px;font-family:inherit;}',
   '.rt-input:focus,.rt-select:focus,.rt-textarea:focus{outline:2px solid var(--dsw-alias-brand-primary,#4f8cff);outline-offset:-1px;border-color:transparent;}',
-  '.rt-textarea{resize:vertical;min-height:64px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;}',
-  '.rt-field{display:flex;flex-direction:column;gap:3px;font-size:11.5px;}',
+  '.rt-textarea{resize:vertical;min-height:64px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;}',
+  '.rt-field{display:flex;flex-direction:column;gap:3px;font-size:12px;}',
   '.rt-field>span{color:var(--dsw-alias-label-secondary,#9aa0aa);}',
   '.rt-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}',
   '.rt-toast{position:absolute;left:12px;right:12px;bottom:12px;padding:7px 10px;border-radius:7px;font-size:12px;display:flex;gap:8px;align-items:center;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.28);}',
   '.rt-toast.error{background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 20%,var(--dsw-alias-bg-layer-2,#252932));border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 50%,transparent);}',
   '.rt-toast.ok{background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 18%,var(--dsw-alias-bg-layer-2,#252932));border:1px solid color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 45%,transparent);}',
   '.rt-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:stretch;justify-content:flex-end;z-index:40;}',
-  '.rt-drawer{width:min(420px,100%);height:100%;background:var(--dsw-alias-bg-layer-1,#20242b);border-left:1px solid var(--dsw-alias-border-l2,#464b55);display:flex;flex-direction:column;box-shadow:-8px 0 28px rgba(0,0,0,.35);}',
-  '.rt-drawer-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);flex:none;}',
-  '.rt-drawer-body{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:9px;}',
+  '.rt-drawer{width:min(440px,100%);height:100%;background:var(--dsw-alias-bg-layer-1,#20242b);border-left:1px solid var(--dsw-alias-border-l2,#464b55);display:flex;flex-direction:column;box-shadow:-8px 0 28px color-mix(in srgb,var(--dsw-alias-label-primary,#111) 28%,transparent);animation:rt-slide-in 200ms cubic-bezier(.2,0,0,1);}',
+  '.rt-drawer-head{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);flex:none;position:sticky;top:0;z-index:3;background:var(--dsw-alias-bg-layer-1,#20242b);min-width:0;}',
+  '.rt-drawer-head strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+  '.rt-drawer-body{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:9px;scroll-padding-top:10px;}',
   '.rt-modal-wrap{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:12px;}',
   '.rt-modal{width:min(420px,100%);max-height:86vh;overflow:auto;background:var(--dsw-alias-bg-layer-1,#20242b);border:1px solid var(--dsw-alias-border-l2,#464b55);border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;}',
-  '.rt-modal-head{padding:12px 14px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);display:flex;align-items:center;gap:8px;font-weight:650;}',
+  '.rt-modal-head{padding:12px 14px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);display:flex;align-items:center;gap:8px;font-weight:650;position:sticky;top:0;z-index:2;background:var(--dsw-alias-bg-layer-1,#20242b);}',
   '.rt-modal-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:12px;overflow:auto;}',
-  '.rt-modal-foot{padding:10px 14px;border-top:1px solid var(--dsw-alias-border-l2,#30343b);display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;}',
+  '.rt-modal-foot{min-height:48px;padding:8px 14px;border-top:1px solid var(--dsw-alias-border-l2,#30343b);display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;align-items:center;position:sticky;bottom:0;z-index:2;background:var(--dsw-alias-bg-layer-1,#20242b);}',
   '.rt-approval{border:1px solid color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 45%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 7%,transparent);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:7px;}',
   '.rt-approval.denied{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 40%,transparent);background:transparent;}',
   '.rt-list{display:flex;flex-direction:column;gap:6px;}',
@@ -1392,7 +1505,7 @@ RT.css = [
   '.rt-item.click:hover{border-color:var(--dsw-alias-border-l2,#464b55);}',
   '.rt-divider{height:1px;background:var(--dsw-alias-border-l1,#30343b);margin:2px 0;}',
   '.rt-toggle{display:inline-flex;border:1px solid var(--dsw-alias-border-l1,#30343b);border-radius:7px;overflow:hidden;}',
-  '.rt-toggle button{border:0;background:transparent;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:3px 8px;font-size:11px;cursor:pointer;}',
+  '.rt-toggle button{border:0;background:transparent;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:4px 8px;font-size:11.5px;cursor:pointer;}',
   '.rt-toggle button[aria-pressed="true"]{background:var(--dsw-alias-bg-layer-2,#252932);color:var(--dsw-alias-label-primary,#e6e6e6);}',
   '.rt-dropzone{border:1px dashed var(--dsw-alias-border-l2,#464b55);border-radius:7px;padding:10px;text-align:center;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
   '.rt-link{color:var(--dsw-alias-link,var(--rt-accent));text-decoration:none;}',
@@ -1401,11 +1514,49 @@ RT.css = [
   '.rt-warn{color:var(--rt-warn-text);}',
   '.rt-err{color:var(--rt-err-text);}',
   '.rt-ok{color:var(--rt-ok-text);}',
-  '.rt-scope-line{font-size:11px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-scope-line{font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-narrow-phases{display:none;align-items:center;gap:6px;min-width:0;padding:6px 10px 0;}',
+  '.rt-narrow-phases .rt-select{flex:1 1 auto;width:auto;min-width:0;}',
+  '.rt-stats{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;}',
+  '.rt-progress-row{display:flex;align-items:center;gap:8px;min-width:0;}',
+  '.rt-progress-label{font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;}',
+  '.rt-progress-value{font-size:11.5px;font-variant-numeric:tabular-nums;min-width:34px;text-align:right;}',
   '.rt-root ::-webkit-scrollbar{width:8px;height:8px;}',
   '.rt-root ::-webkit-scrollbar-thumb{background:var(--dsw-alias-border-l2,#464b55);border-radius:8px;}',
-  '@media (max-width: 720px){.rt-phasebar{width:150px}.rt-title{font-size:13px}}',
-  '@media (prefers-reduced-motion: reduce){.rt-root *{transition:none!important;animation:none!important}}',
+  '@media (prefers-reduced-motion: reduce){.rt-root *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}',
+  '@keyframes rt-slide-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}',
+  '@keyframes rt-fade-in{from{opacity:0}to{opacity:1}}',
+  '@keyframes rt-pop-in{from{opacity:0;transform:translateY(4px) scale(.99)}to{opacity:1;transform:none}}',
+  '@keyframes rt-pulse{0%,100%{opacity:1}50%{opacity:.45}}',
+  '.rt-overlay{animation:rt-fade-in 160ms ease-out;}',
+  '.rt-modal-wrap{animation:rt-fade-in 160ms ease-out;}',
+  '.rt-modal{animation:rt-pop-in 160ms cubic-bezier(.2,0,0,1);}',
+  '.rt-toolbar{flex-wrap:wrap!important;overflow:visible;padding-bottom:0;}',
+  '.rt-toolbar>*{flex:0 0 auto;max-width:100%;}',
+  '.rt-tabs{scrollbar-width:none;mask-image:linear-gradient(90deg,var(--dsw-alias-label-primary,#000) calc(100% - 14px),transparent);padding-right:14px;}',
+  '.rt-item,.rt-card{transition:border-color 140ms ease,background-color 140ms ease,box-shadow 160ms ease;}',
+  '.rt-item:hover,.rt-card:hover{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary,#7aa2ff) 28%,var(--dsw-alias-border-l2,#30343b));}',
+  '.rt-root button:focus-visible,.rt-root a:focus-visible,.rt-root summary:focus-visible,.rt-root [role="tab"]:focus-visible,.rt-root .rt-tab:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:2px;}',
+  '.rt-dim{font-size:max(11.5px,.72rem);}',
+  /* Legacy inline metadata used 10-11px in older drawers; raise it without editing each module. */
+  '.rt-root [style*="font-size:10.5px"],.rt-root [style*="font-size: 10.5px"],.rt-root [style*="font-size:10px"],.rt-root [style*="font-size: 10px"],.rt-root [style*="font-size:11px"],.rt-root [style*="font-size: 11px"]{font-size:11.5px!important;}',
+  '.rt-sev{font-weight:700;letter-spacing:.02em;}',
+  '.rt-running-dot{animation:rt-pulse 1.2s ease-in-out 2;}',
+  '.rt-mono,.rt-code,code{overflow-wrap:anywhere;word-break:break-word;min-width:0}',
+  /* 820 px and below: primary keeps its label, secondary actions move into the
+     overflow menu and the phase rail narrows to a single line. */
+  '@container rt-root (max-width: 820px){.rt-toolbar-secondary{display:none!important}.rt-more{display:block}.rt-toolbar .rt-toolbar-action{min-width:32px;min-height:32px;justify-content:center}.rt-toolbar .rt-toolbar-action .rt-btn-label{display:none}.rt-toolbar .rt-more-trigger .rt-btn-label{display:inline;font-size:11px}.rt-toolbar .rt-toolbar-mode .rt-btn-label{display:inline;font-size:11px;font-weight:700}}',
+  '@container rt-main (max-width: 819px){.rt-phasebar{width:150px}}',
+  '@container rt-main (min-width: 681px) and (max-width: 819px){.rt-phasebar{width:160px}.rt-phase-meta{font-size:11.5px}}',
+  '@container rt-main (max-width: 680px){.rt-phase-meta{display:none}}',
+  '@container rt-main (max-width: 520px){.rt-phasebar{display:none!important}.rt-narrow-phases{display:flex!important}.rt-content{width:100%}}',
+  /* 600 px and below: primary uses its short label, the mode stays readable and
+     the overflow trigger keeps a visible "···" glyph. */
+  '@container rt-root (max-width: 599px){.rt-toolbar .rt-toolbar-primary .rt-label-full{display:none}.rt-toolbar .rt-toolbar-primary .rt-label-compact{display:inline}.rt-toolbar .rt-btn.sm,.rt-more-trigger{min-width:36px;min-height:36px;justify-content:center}.rt-tabs{padding:5px 8px 0}.rt-tab{padding:7px 8px}.rt-header{padding:9px 10px;gap:6px}.rt-title{font-size:14px}.rt-progress-label{display:none}}',
+  '@container rt-root (max-width: 560px){.rt-drawer{width:100%;max-width:100%;border-left:0}.rt-drawer-head{padding:7px 10px}.rt-drawer-body{padding:9px 10px}.rt-overlay .rt-modal{width:100%}}',
+  '@container rt-root (max-width: 420px){.rt-header{padding:8px 9px}.rt-grid2{grid-template-columns:1fr}.rt-kv{grid-template-columns:minmax(66px,88px) minmax(0,1fr)}.rt-status-strip{padding:0 7px;gap:5px}.rt-status-strip .rt-phase-chip,.rt-strip-note{display:none}.rt-progress-value{min-width:28px}.rt-banner{font-size:11.5px;padding:4px 8px}.rt-tab{padding:7px 7px}}',
+  '@media (max-width:560px){.rt-drawer{width:100vw;max-width:100vw;border-left:0}.rt-drawer-body{padding:8px 10px}}',
+
 ].join('\n')
 
 /* -------------------------------- primitives ------------------------------ */
@@ -1415,7 +1566,7 @@ RT.StyleTag = function () {
 }
 
 RT.Btn = function (props) {
-  var cls = 'rt-btn' + (props.variant ? ' ' + props.variant : '') + (props.size === 'sm' ? ' sm' : '') + (props.icon ? ' icon' : '')
+  var cls = 'rt-btn' + (props.variant ? ' ' + props.variant : '') + (props.size === 'sm' ? ' sm' : '') + (props.icon ? ' icon' : '') + (props.className ? ' ' + props.className : '')
   return React.createElement(
     'button',
     {
@@ -1425,6 +1576,8 @@ RT.Btn = function (props) {
       disabled: props.disabled,
       title: props.title,
       'aria-label': props.ariaLabel || props.title,
+      'aria-expanded': props.ariaExpanded,
+      'aria-haspopup': props.ariaHasPopup,
       style: props.style,
     },
     props.children,
@@ -1466,6 +1619,11 @@ RT.icons = {
   copy: [{ attrs: { d: 'M5.5 5.5h7v7h-7z', stroke: 'currentColor', strokeWidth: '1.2' } }, { attrs: { d: 'M3.5 10.5v-7h7', stroke: 'currentColor', strokeWidth: '1.2' } }],
   upload: [{ attrs: { d: 'M8 13V5m0 0L5 8m3-3l3 3M3 2.5h10', stroke: 'currentColor', strokeWidth: '1.3', strokeLinecap: 'round' } }],
   stop: [{ attrs: { d: 'M4.5 4.5h7v7h-7z', fill: 'currentColor' } }],
+  more: [
+    { tag: 'circle', attrs: { cx: '3', cy: '8', r: '1.25', fill: 'currentColor', stroke: 'none' } },
+    { tag: 'circle', attrs: { cx: '8', cy: '8', r: '1.25', fill: 'currentColor', stroke: 'none' } },
+    { tag: 'circle', attrs: { cx: '13', cy: '8', r: '1.25', fill: 'currentColor', stroke: 'none' } },
+  ],
 }
 
 RT.Badge = function (props) {
@@ -1485,10 +1643,19 @@ RT.Progress = function (props) {
 }
 
 RT.Empty = function (props) {
+  var action = props.action
   return React.createElement('div', { className: 'rt-empty' },
     props.icon ? React.createElement(RT.Icon, { name: props.icon, size: 22 }) : null,
     React.createElement('strong', null, props.title || ''),
     props.hint ? React.createElement('span', null, props.hint) : null,
+    action && action.label
+      ? React.createElement(RT.Btn, {
+        size: 'sm',
+        variant: action.variant || 'default',
+        onClick: action.onClick,
+        title: action.label,
+      }, action.label)
+      : null,
     props.children || null,
   )
 }
@@ -1587,6 +1754,17 @@ RT.Modal = function (props) {
 }
 
 RT.Drawer = function (props) {
+  var React = RT.React
+  var closeRef = React.useRef(props.onClose)
+  closeRef.current = props.onClose
+  React.useEffect(function () {
+    if (typeof document === 'undefined') return undefined
+    function onKey(event) {
+      if (event.key === 'Escape' && closeRef.current) closeRef.current()
+    }
+    document.addEventListener('keydown', onKey)
+    return function () { document.removeEventListener('keydown', onKey) }
+  }, [])
   return React.createElement('div', { className: 'rt-overlay', onMouseDown: function (event) { if (event.target === event.currentTarget && props.onClose) props.onClose() } },
     React.createElement('div', { className: 'rt-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': props.title },
       React.createElement('div', { className: 'rt-drawer-head' },
@@ -1674,18 +1852,25 @@ var FLOW_NODE_TYPES = ['goal', 'intent', 'fact', 'finding', 'asset'];
 var FLOW_EDGE_KINDS = ['spawns', 'yields', 'derived_from', 'proves', 'parent'];
 var FLOW_MAX_NODES = 120;
 var FLOW_MAX_EDGES = 500;
-var FLOW_MAX_LABELS = 260;
-var FLOW_NODE_H = 96;
-var FLOW_GAP_X = 28;
-var FLOW_GAP_Y = 28;
+var FLOW_NODE_W = 236;
+var FLOW_NODE_H = 92;
+var FLOW_GAP_X = 52;
+var FLOW_GAP_Y = 24;
 var FLOW_DENSE_GAP = 24;
-var FLOW_PAD = 26;
-var FLOW_HEADER_H = 34;
-var FLOW_MIN_W = 210;
-var FLOW_MAX_W = 240;
-var FLOW_LABEL_ZOOM = 0.8;
-var FLOW_MIN_K = 0.16;
-var FLOW_MAX_K = 3.2;
+var FLOW_PAD = 32;
+var FLOW_START_PAD = 14;
+var FLOW_HEADER_H = 46;
+var FLOW_COL_MAX = 8;
+var FLOW_GRID = 8;
+var FLOW_RAIL_PAD = 26;
+var FLOW_MIN_K = 0.25;
+var FLOW_MAX_K = 2;
+var FLOW_DEFAULT_K = 0.8;
+/* A fit below 0.7 is an overview, not a reading view: "Fit" may go down to the
+   absolute floor so the whole five-column graph is reachable, while the default
+   camera never drops below FLOW_READABLE_K. */
+var FLOW_FIT_MIN_K = 0.25;
+var FLOW_READABLE_K = 0.7;
 var FLOW_SEQ = 0;
 
 var FLOW_TYPE_LABEL = {
@@ -1750,11 +1935,41 @@ var FLOW_SEV_BANDS = [
 /* Edge visual language. The stroke pattern is distinct for every kind so meaning is not
    carried by colour alone. */
 var FLOW_EDGE_STYLES = {
-  spawns: { color: FLOW_FAINT, sw: 1.5, dash: '6 5', arrow: false },
-  yields: { color: FLOW_MUTED, sw: 1.7, dash: null, arrow: true },
-  derived_from: { color: FLOW_FAINT, sw: 1.5, dash: '1.6 4.2', arrow: true },
-  proves: { color: FLOW_ACCENT, sw: 2.8, dash: null, arrow: true },
-  parent: { color: 'var(--dsw-alias-border-l3, rgba(127,127,127,.45))', sw: 1, dash: null, arrow: false }
+  spawns: { color: FLOW_FAINT, sw: 1.5, dash: null, arrow: false },
+  yields: { color: FLOW_MUTED, sw: 1.5, dash: null, arrow: true },
+  derived_from: { color: FLOW_FAINT, sw: 1.5, dash: '4 4', arrow: true },
+  proves: { color: FLOW_ACCENT, sw: 1.5, dash: null, arrow: true },
+  parent: { color: 'var(--dsw-alias-border-l3, rgba(127,127,127,.45))', sw: 1.5, dash: '2 4', arrow: false }
+};
+
+/* Status is a second, colour-independent signal: the dot is backed by the text
+   label in every card footer, so colour-blind operators keep the state. */
+var FLOW_STATUS_COLOR = {
+  verified: 'var(--dsw-alias-state-success-primary, #2f9e6b)',
+  exploited: 'var(--dsw-alias-state-success-primary, #2f9e6b)',
+  reported: 'var(--dsw-alias-state-business-primary, #3b82f6)',
+  promoted: 'var(--dsw-alias-state-business-primary, #3b82f6)',
+  open: 'var(--dsw-alias-label-secondary, #8a8f98)',
+  discovered: 'var(--dsw-alias-label-secondary, #8a8f98)',
+  observed: 'var(--dsw-alias-label-secondary, #8a8f98)',
+  pending: 'var(--dsw-alias-state-warn-primary, #e07a36)',
+  running: 'var(--dsw-alias-state-warn-primary, #e07a36)',
+  failed: 'var(--dsw-alias-state-error-primary, #e5484d)',
+  denied: 'var(--dsw-alias-state-error-primary, #e5484d)'
+};
+
+/* Phase tint bands stay subtle; the exact hue is theme-driven and never the only
+   cue because the phase name is also printed on every card. */
+var FLOW_PHASE_TINT = {
+  'pre-engagement': 'var(--dsw-alias-label-tertiary, #8a8f98)',
+  recon: 'var(--dsw-alias-state-business-primary, #3b82f6)',
+  enumeration: 'var(--rt-intent, #8b5cf6)',
+  'vulnerability-analysis': 'var(--dsw-alias-state-warn-secondary, #d4a017)',
+  exploitation: 'var(--rt-critical, #e5484d)',
+  'privilege-escalation': 'var(--dsw-alias-state-warn-primary, #e07a36)',
+  'lateral-movement': 'var(--dsw-alias-state-warn-primary, #e07a36)',
+  'post-exploitation': 'var(--dsw-alias-state-error-primary, #e5484d)',
+  reporting: 'var(--dsw-alias-state-success-primary, #2f9e6b)'
 };
 
 /* ------------------------------------------------------------------ text helpers */
@@ -1763,6 +1978,82 @@ function flowClamp(value, min, max) {
   var n = Number(value);
   if (isNaN(n)) return min;
   return n < min ? min : (n > max ? max : n);
+}
+
+function flowSnap(value, grid) {
+  var step = grid || FLOW_GRID;
+  return Math.round(Number(value) / step) * step;
+}
+
+function flowStatusColor(status) {
+  return FLOW_STATUS_COLOR[String(status || '').toLowerCase()] || 'var(--dsw-alias-label-tertiary, #8a8f98)';
+}
+
+function flowPhaseTint(phase) {
+  return FLOW_PHASE_TINT[String(phase || '')] || 'var(--dsw-alias-label-tertiary, #8a8f98)';
+}
+
+/* Orthogonal routing with 6px rounded corners: text lanes stay free of the
+   diagonal crossings a bezier produces in a five-column DAG. */
+var FLOW_CORNER_R = 6;
+
+function flowRoundedPath(points, radius) {
+  var pts = points || [];
+  if (!pts.length) return '';
+  var r = radius === undefined ? FLOW_CORNER_R : radius;
+  var d = 'M ' + flowRound(pts[0][0]) + ' ' + flowRound(pts[0][1]);
+  for (var i = 1; i < pts.length - 1; i += 1) {
+    var prev = pts[i - 1];
+    var cur = pts[i];
+    var next = pts[i + 1];
+    var d1 = Math.hypot(cur[0] - prev[0], cur[1] - prev[1]);
+    var d2 = Math.hypot(next[0] - cur[0], next[1] - cur[1]);
+    var rr = Math.min(r, d1 / 2, d2 / 2);
+    if (rr < 0.5) {
+      d += ' L ' + flowRound(cur[0]) + ' ' + flowRound(cur[1]);
+      continue;
+    }
+    var ax = cur[0] + ((prev[0] - cur[0]) / (d1 || 1)) * rr;
+    var ay = cur[1] + ((prev[1] - cur[1]) / (d1 || 1)) * rr;
+    var bx = cur[0] + ((next[0] - cur[0]) / (d2 || 1)) * rr;
+    var by = cur[1] + ((next[1] - cur[1]) / (d2 || 1)) * rr;
+    d += ' L ' + flowRound(ax) + ' ' + flowRound(ay) +
+      ' Q ' + flowRound(cur[0]) + ' ' + flowRound(cur[1]) + ' ' + flowRound(bx) + ' ' + flowRound(by);
+  }
+  var last = pts[pts.length - 1];
+  d += ' L ' + flowRound(last[0]) + ' ' + flowRound(last[1]);
+  return d;
+}
+
+function flowOrthogonalGeometry(from, to, laneX, railY) {
+  var fcx = from.x + from.w / 2;
+  var fcy = from.y + from.h / 2;
+  var tcx = to.x + to.w / 2;
+  var tcy = to.y + to.h / 2;
+  var forward = to.x >= from.x + from.w - 1;
+  if (forward) {
+    var fx = from.x + from.w;
+    var tx = to.x;
+    var lane = typeof laneX === 'number' && isFinite(laneX) ? laneX : (fx + tx) / 2;
+    if (Math.abs(fcy - tcy) < 1) {
+      return { d: flowRoundedPath([[fx, fcy], [tx, tcy]]), mx: (fx + tx) / 2, my: fcy };
+    }
+    return {
+      d: flowRoundedPath([[fx, fcy], [lane, fcy], [lane, tcy], [tx, tcy]]),
+      mx: lane,
+      my: (fcy + tcy) / 2
+    };
+  }
+  // Backward and same-column edges use the bottom rail so they never cut
+  // through card bodies.
+  var rail = typeof railY === 'number' && isFinite(railY) ? railY : Math.max(from.y + from.h, to.y + to.h) + FLOW_RAIL_PAD;
+  var sy = from.y + from.h;
+  var ey = to.y + to.h;
+  return {
+    d: flowRoundedPath([[fcx, sy], [fcx, rail], [tcx, rail], [tcx, ey]]),
+    mx: (fcx + tcx) / 2,
+    my: rail
+  };
 }
 
 function flowFill(text, vars) {
@@ -2023,73 +2314,60 @@ function flowSignature(nodes, edges) {
   return out + edgeParts.join('|');
 }
 
-function flowCubicMid(p0, p1, p2, p3) {
-  return (p0 + 3 * p1 + 3 * p2 + p3) / 8;
-}
-
 function flowRound(value) {
   return Math.round(value * 10) / 10;
 }
 
-/* Edges leave the right edge of a node and enter the left edge of the next column.
-   Backwards or same-column edges bulge to the right of both nodes instead of cutting
-   through the node bodies. */
-function flowEdgeGeometry(from, to) {
-  var fx = from.x + from.w;
-  var fy = from.y + from.h / 2;
-  var tx = to.x;
-  var ty = to.y + to.h / 2;
-  if (to.x + to.w <= from.x + from.w + 4) {
-    var bulge = Math.max(from.x + from.w, to.x + to.w) + 30;
-    return {
-      d: 'M ' + flowRound(fx) + ' ' + flowRound(fy) +
-        ' C ' + flowRound(bulge) + ' ' + flowRound(fy) +
-        ', ' + flowRound(bulge) + ' ' + flowRound(ty) +
-        ', ' + flowRound(to.x + to.w) + ' ' + flowRound(ty),
-      mx: flowRound(bulge - 8),
-      my: flowRound((fy + ty) / 2)
-    };
-  }
-  var dx = Math.max(26, Math.min(150, Math.abs(tx - fx) * 0.42));
-  return {
-    d: 'M ' + flowRound(fx) + ' ' + flowRound(fy) +
-      ' C ' + flowRound(fx + dx) + ' ' + flowRound(fy) +
-      ', ' + flowRound(tx - dx) + ' ' + flowRound(ty) +
-      ', ' + flowRound(tx) + ' ' + flowRound(ty),
-    mx: flowRound(flowCubicMid(fx, fx + dx, tx - dx, tx)),
-    my: flowRound(flowCubicMid(fy, fy, ty, ty))
-  };
+/* Edges are orthogonal: right border of the source, a vertical lane in the
+   column gap, then the left border of the target. Back edges use a rail below
+   the node area. */
+function flowEdgeGeometry(from, to, laneX, railY) {
+  return flowOrthogonalGeometry(from, to, laneX, railY);
 }
 
-/* Simple layered layout: five type columns, stable createdAt/id ordering inside a column
-   and vertical centring against the tallest column. No crossing minimisation is needed
-   because ordering is deterministic. */
-function flowLayout(allNodes, allEdges, dense) {
-  var nodes = allNodes || [];
+/* Five fixed-width type columns, deterministic createdAt/id ordering, 8px grid
+   snapping, a bottom rail for back edges and a per-column collapse above eight
+   cards. Layout is pure: the same snapshot and options always produce the same
+   coordinates. */
+function flowLayout(allNodes, allEdges, dense, options) {
+  var source = allNodes || [];
   var edges = allEdges || [];
-  var gapX = dense ? FLOW_DENSE_GAP : FLOW_GAP_X;
+  var opts = options || {};
+  var maxPerColumn = opts.maxPerColumn === 0 ? 0 : (opts.maxPerColumn || FLOW_COL_MAX);
+  var gapX = FLOW_GAP_X;
   var gapY = dense ? FLOW_DENSE_GAP : FLOW_GAP_Y;
+  var nodeW = FLOW_NODE_W;
   var nodeH = FLOW_NODE_H;
-  var byType = { goal: [], intent: [], fact: [], finding: [], asset: [] };
 
+  var nodes = source.filter(Boolean);
+  var globalHidden = 0;
+  if (nodes.length > FLOW_MAX_NODES) {
+    var kept = nodes.slice().sort(flowNewestFirst).slice(0, FLOW_MAX_NODES);
+    globalHidden = nodes.length - kept.length;
+    nodes = kept;
+  }
+
+  var byType = { goal: [], intent: [], fact: [], finding: [], asset: [] };
+  var totalsByType = { goal: 0, intent: 0, fact: 0, finding: 0, asset: 0 };
   for (var i = 0; i < nodes.length; i++) {
     var node = nodes[i];
-    if (!node) continue;
     var type = FLOW_NODE_TYPES.indexOf(node.type) >= 0 ? node.type : 'fact';
     byType[type].push(node);
+    totalsByType[type] += 1;
   }
   FLOW_NODE_TYPES.forEach(function (type) {
     byType[type].sort(flowCompareNodes);
   });
 
-  var maxChars = 0;
-  for (var m = 0; m < nodes.length; m++) {
-    if (!nodes[m]) continue;
-    var length = String(nodes[m].title || '').length;
-    if (nodes[m].asset) length += 6;
-    if (length > maxChars) maxChars = length;
+  var columnHidden = 0;
+  if (maxPerColumn) {
+    FLOW_NODE_TYPES.forEach(function (type) {
+      if (byType[type].length > maxPerColumn) {
+        columnHidden += byType[type].length - maxPerColumn;
+        byType[type] = byType[type].slice(byType[type].length - maxPerColumn);
+      }
+    });
   }
-  var nodeW = Math.round(flowClamp(116 + maxChars * 6.1, FLOW_MIN_W, FLOW_MAX_W));
 
   var heights = {};
   var maxH = 0;
@@ -2106,47 +2384,84 @@ function flowLayout(allNodes, allEdges, dense) {
   FLOW_NODE_TYPES.forEach(function (type, index) {
     var columnNodes = byType[type];
     var columnHeight = heights[type];
-    var startY = FLOW_PAD + FLOW_HEADER_H + (maxH - columnHeight) / 2;
-    var x = FLOW_PAD + index * (nodeW + gapX);
+    var startY = flowSnap(FLOW_PAD + FLOW_HEADER_H);
+    var x = flowSnap(FLOW_PAD + index * (nodeW + gapX));
+    var phaseCount = {};
+    var phase = '';
+    var phaseBest = 0;
+    for (var p = 0; p < columnNodes.length; p += 1) {
+      var key = String(columnNodes[p].phase || '');
+      if (!key) continue;
+      phaseCount[key] = (phaseCount[key] || 0) + 1;
+      if (phaseCount[key] > phaseBest) {
+        phaseBest = phaseCount[key];
+        phase = key;
+      }
+    }
     columns.push({
       type: type,
       x: x,
       w: nodeW,
       count: columnNodes.length,
+      total: totalsByType[type],
+      hidden: Math.max(0, totalsByType[type] - columnNodes.length),
       height: columnHeight,
-      headerY: FLOW_PAD
+      bodyY: startY,
+      bodyH: columnHeight,
+      headerY: FLOW_PAD,
+      phase: phase,
+      phaseCount: phaseBest,
+      tint: flowPhaseTint(phase)
     });
     for (var n = 0; n < columnNodes.length; n++) {
+      var nodeY = flowSnap(startY + n * (nodeH + gapY));
       outNodes.push({
         node: columnNodes[n],
         type: type,
         x: x,
-        y: startY + n * (nodeH + gapY),
+        y: nodeY,
         w: nodeW,
         h: nodeH,
-        col: index
+        col: index,
+        phase: columnNodes[n].phase || '',
+        tint: flowPhaseTint(columnNodes[n].phase)
       });
       order.push(columnNodes[n].id);
     }
   });
 
   var byId = {};
-  for (var o = 0; o < outNodes.length; o++) byId[outNodes[o].node.id] = outNodes[o];
+  var maxBottom = 0;
+  for (var o = 0; o < outNodes.length; o++) {
+    byId[outNodes[o].node.id] = outNodes[o];
+    if (outNodes[o].y + outNodes[o].h > maxBottom) maxBottom = outNodes[o].y + outNodes[o].h;
+  }
+  var railY = flowSnap((maxBottom || FLOW_PAD + FLOW_HEADER_H + nodeH) + FLOW_RAIL_PAD);
 
   var outEdges = [];
+  var railUsed = false;
   for (var e = 0; e < edges.length && outEdges.length < FLOW_MAX_EDGES; e++) {
     var edge = edges[e];
+    if (!edge) continue;
     var from = byId[edge.from];
     var to = byId[edge.to];
     if (!from || !to || edge.from === edge.to) continue;
-    var geometry = flowEdgeGeometry(from, to);
+    var laneX = null;
+    if (to.x >= from.x + from.w) laneX = (from.x + from.w + to.x) / 2;
+    else railUsed = true;
+    var geometry = flowEdgeGeometry(from, to, laneX, railY);
+    var kind = FLOW_EDGE_KINDS.indexOf(edge.kind) >= 0 ? edge.kind : 'parent';
     outEdges.push({
       id: String(edge.id || (edge.from + '>' + edge.to)),
-      kind: FLOW_EDGE_KINDS.indexOf(edge.kind) >= 0 ? edge.kind : 'parent',
+      kind: kind,
       label: edge.label || '',
       d: geometry.d,
-      mx: geometry.mx,
-      my: geometry.my,
+      mx: flowRound(geometry.mx),
+      my: flowRound(geometry.my),
+      from: String(edge.from),
+      to: String(edge.to),
+      fromCol: from.col,
+      toCol: to.col,
       fromPhase: from.node.phase,
       toPhase: to.node.phase,
       fromTitle: from.node.title,
@@ -2154,8 +2469,18 @@ function flowLayout(allNodes, allEdges, dense) {
     });
   }
 
-  var contentW = FLOW_PAD * 2 + FLOW_NODE_TYPES.length * nodeW + (FLOW_NODE_TYPES.length - 1) * gapX;
-  var contentH = Math.max(FLOW_PAD * 2 + FLOW_HEADER_H + maxH + 8, 160);
+  var lastColumn = columns[columns.length - 1];
+  var maxRight = Math.max(FLOW_PAD + FLOW_NODE_W, lastColumn ? lastColumn.x + nodeW : FLOW_NODE_W);
+  for (var r = 0; r < outNodes.length; r += 1) {
+    if (outNodes[r].x + outNodes[r].w > maxRight) maxRight = outNodes[r].x + outNodes[r].w;
+  }
+  var contentW = flowSnap(maxRight + FLOW_PAD);
+  var contentH = flowSnap(Math.max(
+    maxBottom + FLOW_PAD,
+    railUsed ? railY + FLOW_PAD : 0,
+    FLOW_PAD * 2 + FLOW_HEADER_H + nodeH,
+    180
+  ));
 
   return {
     nodes: outNodes,
@@ -2165,38 +2490,73 @@ function flowLayout(allNodes, allEdges, dense) {
     bounds: { minX: 0, minY: 0, width: contentW, height: contentH },
     nodeW: nodeW,
     nodeH: nodeH,
-    key: flowSignature(nodes, edges) + '@' + nodeW + '@' + (dense ? 'dense' : 'normal')
+    gapX: gapX,
+    gapY: gapY,
+    railY: railY,
+    hiddenNodes: globalHidden + columnHidden,
+    hiddenColumns: columnHidden,
+    globalHidden: globalHidden,
+    key: flowSignature(source, edges) + '@' + nodeW + '@' + (dense ? 'dense' : 'normal') + '@' + String(maxPerColumn || 'all')
   };
 }
 
-function flowFitView(size, bounds, minScale) {
+function flowViewAt(size, bounds, k, anchor) {
   var width = Math.max(1, size && size.w || 0);
   var height = Math.max(1, size && size.h || 0);
   var boxW = Math.max(120, bounds ? bounds.width : 120);
   var boxH = Math.max(120, bounds ? bounds.height : 120);
-  var scale = Math.min((width - 24) / boxW, (height - 24) / boxH, 1.25);
-  // A five-column DAG in a narrow sidebar shrinks past readability at a pure
-  // fit. Keep the overview legible and let the operator pan/zoom from there.
-  scale = flowClamp(scale, minScale || FLOW_MIN_K, 1.25);
   var minX = bounds ? bounds.minX : 0;
   var minY = bounds ? bounds.minY : 0;
-  // When the DAG is wider than the pane, left-align instead of centring the
-  // overflow: the Goal column must stay readable and the rest pans into view.
-  var x = (width - boxW * scale) / 2 - minX * scale;
-  var y = (height - boxH * scale) / 2 - minY * scale;
-  if (boxW * scale > width - 24) x = 12 - minX * scale;
-  if (boxH * scale > height - 24) y = 12 - minY * scale;
-  return { k: scale, x: x, y: y };
+  var x = (width - boxW * k) / 2 - minX * k;
+  /* 'start' keeps the first columns fully inside the viewport instead of
+     centring a graph that is wider than the pane and cutting both edges. */
+  var y = (height - boxH * k) / 2 - minY * k;
+  if (anchor === 'start') {
+    x = FLOW_START_PAD - minX * k;
+    y = FLOW_START_PAD - minY * k;
+  }
+  return {
+    k: k,
+    x: x,
+    y: y
+  };
+}
+
+/* Natural scale at which the whole graph would fit the pane. */
+function flowNaturalScale(size, bounds) {
+  var width = Math.max(1, size && size.w || 0);
+  var height = Math.max(1, size && size.h || 0);
+  var boxW = Math.max(120, bounds ? bounds.width : 120);
+  var boxH = Math.max(120, bounds ? bounds.height : 120);
+  return Math.min((width - 24) / boxW, (height - 24) / boxH, 1.25);
+}
+
+/* A five-column DAG in a narrow sidebar shrinks past readability at a pure fit.
+   Fit may go down to the absolute floor so the whole graph is visible; the
+   default camera keeps a readable scale and starts at the first column. */
+function flowFitView(size, bounds, minScale, anchor) {
+  var scale = flowNaturalScale(size, bounds);
+  scale = flowClamp(scale, minScale || FLOW_MIN_K, FLOW_MAX_K);
+  return flowViewAt(size, bounds, scale, anchor);
+}
+
+/* Default view: the natural fit when it is readable, otherwise the 0.7 reading
+   view anchored to the start so Goal/Intent/Fact cards are never half-cut. */
+function flowDefaultView(size, bounds) {
+  var natural = flowNaturalScale(size, bounds);
+  if (natural >= FLOW_DEFAULT_K) return flowViewAt(size, bounds, FLOW_DEFAULT_K);
+  if (natural >= FLOW_READABLE_K) return flowViewAt(size, bounds, natural);
+  return flowViewAt(size, bounds, FLOW_READABLE_K, 'start');
 }
 
 /* ------------------------------------------------------------------ styles */
 
 var FLOW_CSS = [
-  '.rt-flow-root{position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:400px;min-width:0;box-sizing:border-box;color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px;background:transparent}',
-  '.rt-flow-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
+  '.rt-flow-root{position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:320px;min-width:0;box-sizing:border-box;overflow:hidden;color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px;background:transparent}',
+  '.rt-flow-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));min-width:0}',
   '.rt-flow-title{display:flex;align-items:baseline;gap:7px;margin-right:auto;min-width:0;font-weight:600;font-size:12.5px;letter-spacing:.01em}',
-  '.rt-flow-count{font-weight:500;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums}',
-  '.rt-flow-controls{display:flex;align-items:center;gap:4px}',
+  '.rt-flow-count{font-weight:500;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums;white-space:nowrap}',
+  '.rt-flow-controls{display:flex;align-items:center;gap:4px;flex-wrap:wrap}',
   '.rt-flow-btn{appearance:none;-webkit-appearance:none;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));background:var(--dsw-alias-button-tool-bar-fill,rgba(127,127,127,.08));color:inherit;border-radius:7px;height:26px;min-width:26px;padding:0 8px;font:inherit;font-size:11.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:background .14s ease,border-color .14s ease}',
   '.rt-flow-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.16));border-color:var(--dsw-alias-border-l3,rgba(127,127,127,.4))}',
   '.rt-flow-btn:active:not(:disabled){background:var(--dsw-alias-interactive-bg-active,rgba(127,127,127,.24))}',
@@ -2204,20 +2564,25 @@ var FLOW_CSS = [
   '.rt-flow-btn:focus-visible{outline:2px solid var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff));outline-offset:2px}',
   '.rt-flow-zoom{min-width:44px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,currentColor)}',
   '.rt-flow-filter-chip{display:inline-flex;align-items:center;gap:4px;max-width:190px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-state-warn-primary,rgba(224,160,48,.55));background:var(--dsw-alias-state-warn-tertiary,rgba(224,160,48,.14));color:var(--dsw-alias-label-primary,currentColor);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-  '.rt-flow-stage{position:relative;flex:1 1 auto;min-height:300px;overflow:hidden;background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 4%,var(--dsw-alias-bg-layer-2,#fff));background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--dsw-alias-label-secondary,#888) 18%,transparent) 1px,transparent 0),radial-gradient(120% 90% at 18% 0%,color-mix(in srgb,var(--rt-accent,#3b82f6) 6%,transparent),transparent 62%);background-size:18px 18px,100% 100%}',
+  '.rt-flow-stage{position:relative;flex:1 1 auto;min-height:220px;overflow:hidden;contain:layout paint;background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 4%,var(--dsw-alias-bg-layer-2,#fff));background-image:radial-gradient(120% 90% at 18% 0%,color-mix(in srgb,var(--rt-accent,#3b82f6) 6%,transparent),transparent 62%)}',
   '.rt-flow-svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}',
   '.rt-flow-svg text{font-family:inherit}',
   '.rt-flow-svg.rt-flow-panning{cursor:grabbing}',
-  '.rt-flow-node{cursor:pointer;outline:none;filter:drop-shadow(0 1.5px 2.5px rgba(0,0,0,.16))}',
-  '.rt-flow-node .rt-flow-focus-ring{opacity:0}',
+  '.rt-flow-colchips{position:absolute;top:8px;left:8px;right:8px;z-index:4;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}',
+  '.rt-flow-colchip{display:inline-flex;align-items:center;gap:5px;max-width:180px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.28));background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#16181d) 84%,transparent);color:var(--dsw-alias-label-secondary,currentColor);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.14)}',
+  '.rt-flow-colchip b{font-weight:650;color:var(--dsw-alias-label-primary,currentColor);font-variant-numeric:tabular-nums}',
+  '.rt-flow-node{cursor:pointer;outline:none;filter:drop-shadow(0 1.5px 2.5px rgba(0,0,0,.16));transition:opacity .14s ease}',
+  '.rt-flow-node .rt-flow-focus-ring{opacity:0;transition:opacity .14s ease}',
   '.rt-flow-node:focus-visible .rt-flow-focus-ring{opacity:1}',
-  '.rt-flow-node:hover .rt-flow-node-bg{stroke-width:1.2;fill:var(--dsw-alias-card-fill-hover,var(--dsw-alias-bg-layer-2,rgba(127,127,127,.16)))}',
-  '.rt-flow-node:focus-visible .rt-flow-node-bg{stroke-width:1.2;stroke:var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff))}',
+  '.rt-flow-node:hover .rt-flow-node-bg{stroke-width:1.4;fill:var(--dsw-alias-card-fill-hover,var(--dsw-alias-bg-layer-2,rgba(127,127,127,.16)))}',
+  '.rt-flow-node:focus-visible .rt-flow-node-bg{stroke-width:1.4;stroke:var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff))}',
+  '.rt-flow-node.rt-flow-node-linked .rt-flow-node-bg{stroke:var(--rt-accent,var(--dsw-alias-state-business-primary,#3b82f6));stroke-width:1.5}',
   '@supports not selector(:focus-visible){.rt-flow-node:focus .rt-flow-focus-ring{opacity:1}}',
-  '.rt-flow-selected-ring{animation:rt-flow-dash 2.4s linear infinite}',
-  '.rt-flow-no-motion .rt-flow-selected-ring,.rt-flow-no-motion .rt-flow-edge{animation:none!important}',
-  '.rt-flow-edge{transition:opacity .12s ease}',
-  '.rt-flow-edge-hit{stroke:transparent;stroke-width:14;fill:none}',
+  '.rt-flow-node-bg,.rt-flow-focus-ring{transition:stroke .14s ease,fill .14s ease,opacity .14s ease}',
+  '.rt-flow-selected-ring{opacity:.9}',
+  '.rt-flow-edge{transition:opacity .14s ease}',
+  '.rt-flow-edge-label{transition:opacity .14s ease}',
+  '.rt-flow-edge-hit{stroke:transparent;stroke-width:16;fill:none;pointer-events:stroke}',
   '.rt-flow-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}',
   '.rt-flow-empty-title{font-size:13px;font-weight:600}',
   '.rt-flow-empty-hint{margin:0;max-width:380px;font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,currentColor)}',
@@ -2232,7 +2597,8 @@ var FLOW_CSS = [
   '.rt-flow-swatch{display:inline-block;width:8px;height:8px;border-radius:2px;flex:0 0 auto}',
   '.rt-flow-more{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}',
   '.rt-flow-more span{padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.26));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.10));color:var(--dsw-alias-label-secondary,currentColor);font-size:10.5px;white-space:nowrap}',
-  '@keyframes rt-flow-dash{to{stroke-dashoffset:-18}}',
+  '.rt-flow-offscreen{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;height:28px;padding:0 10px;font-size:11px;background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.18));border-color:var(--dsw-alias-border-l3,rgba(127,127,127,.5));box-shadow:0 6px 18px rgba(0,0,0,.18)}',
+  '.rt-flow-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;padding:2px 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#16181d) 82%,transparent);color:var(--dsw-alias-label-tertiary,currentColor);font-size:10px;white-space:nowrap;pointer-events:none}',
   '.rt-inspector{position:absolute;top:0;right:0;bottom:0;width:344px;max-width:calc(100% - 12px);display:flex;flex-direction:column;z-index:8;overflow:hidden;background:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-base,#16181d));border-left:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));box-shadow:-14px 0 32px rgba(0,0,0,.22);color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px}',
   '.rt-inspector-head{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
   '.rt-inspector-type{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}',
@@ -2323,19 +2689,26 @@ function flowNodeElement(item, ctx) {
   var type = item.type;
   var color = flowTypeColor(type);
   var selected = ctx.selectedId === node.id;
-  var dim = ctx.phaseFilter && node.phase !== ctx.phaseFilter;
+  var phaseDim = ctx.phaseFilter && node.phase !== ctx.phaseFilter;
+  var linked = Boolean(ctx.endpointIds && ctx.endpointIds[node.id]);
+  var edgeDim = Boolean(ctx.hoveredEdgeId) && !linked && !selected;
+  var dim = phaseDim && !selected;
   var severity = (type === 'finding' || node.cvss !== null && node.cvss !== undefined && node.cvss !== '') ? flowSeverity(node) : null;
   var phaseName = flowPhaseName(ctx.snapshot, node, ctx.lang);
   var phaseText = phaseName || flowHumanize(node.phase);
   var statusKey = 'nodeStatus.' + String(node.status || '').toLowerCase();
   var statusText = flowT(ctx.lang, statusKey, '') || flowHumanize(node.status);
-  var titleChars = Math.max(14, Math.floor((item.w - 30) / 6.1));
+  var titleChars = Math.max(14, Math.floor((item.w - 28) / 6.1));
   var titleLines = flowWrapText(node.title || '', titleChars, 2);
   var confidenceText = flowConfidenceText(node);
-  var phaseChars = Math.max(8, Math.floor((item.w - 96) / 5.4));
-  var statusChars = Math.max(6, Math.floor((item.w - 120) / 5.4));
+  var statusChars = Math.max(6, Math.floor((item.w - 108) / 5.2));
+  var statusSafe = flowTruncateText(statusText, statusChars);
+  var statusW = statusSafe.length * 5.2;
+  var phaseChars = Math.max(6, Math.floor((item.w - 42 - statusW) / 5.2));
   var badges = [];
-  var opacity = dim && !selected ? 0.26 : 1;
+  var opacity = 1;
+  if (dim) opacity = 0.26;
+  else if (edgeDim) opacity = 0.58;
 
   if (severity) {
     var sevText = flowT(ctx.lang, 'severity.' + (severity.id === 'none' ? 'info' : severity.id), severity.text);
@@ -2343,43 +2716,45 @@ function flowNodeElement(item, ctx) {
     badges.push(FlowH('g', { key: 'sev' },
       FlowH('rect', {
         x: 13,
-        y: 51,
+        y: 54,
         width: sevWidth,
-        height: 17,
-        rx: 8.5,
+        height: 18,
+        rx: 9,
         fill: severity.fill,
         stroke: severity.color,
         strokeWidth: 1
       }),
-      FlowH('text', { x: 13 + 6, y: 63, fill: FLOW_TEXT, fontSize: 9.5, fontWeight: 600 }, sevText)
+      FlowH('text', { x: 13 + 7, y: 66.5, fill: FLOW_TEXT, fontSize: 9.5, fontWeight: 600 }, sevText)
     ));
   } else if (confidenceText) {
-    var confWidth = Math.min(74, Math.max(32, 16 + confidenceText.length * 5.2));
+    var confWidth = Math.min(84, Math.max(34, 16 + confidenceText.length * 5.2));
     badges.push(FlowH('g', { key: 'conf' },
       FlowH('rect', {
         x: 13,
-        y: 51,
+        y: 54,
         width: confWidth,
-        height: 17,
-        rx: 8.5,
+        height: 18,
+        rx: 9,
         fill: 'var(--dsw-alias-bg-layer-2, rgba(127,127,127,.08))',
         stroke: FLOW_NODE_BORDER,
         strokeWidth: 1
       }),
-      FlowH('text', { x: 13 + 6, y: 63, fill: FLOW_MUTED, fontSize: 9.5, fontWeight: 600 }, confidenceText)
+      FlowH('text', { x: 13 + 7, y: 66.5, fill: FLOW_MUTED, fontSize: 9.5, fontWeight: 600 }, confidenceText)
     ));
   }
 
   return FlowH('g', {
     key: 'node-' + node.id,
-    className: 'rt-flow-node',
+    className: 'rt-flow-node' + (linked ? ' rt-flow-node-linked' : ''),
     'data-flow-node': node.id,
+    'data-flow-type': type,
+    'data-flow-status': String(node.status || ''),
     transform: 'translate(' + flowRound(item.x) + ' ' + flowRound(item.y) + ')',
     role: 'button',
     tabIndex: 0,
     'aria-pressed': selected ? 'true' : 'false',
     'aria-label': flowNodeAriaLabel(ctx.lang, item, severity, phaseName),
-    style: { opacity: opacity },
+    style: { opacity: opacity, transition: 'opacity .14s ease' },
     ref: function (element) {
       if (element) ctx.refs.current[node.id] = element;
       else delete ctx.refs.current[node.id];
@@ -2410,14 +2785,22 @@ function flowNodeElement(item, ctx) {
     FlowH('rect', { x: 1.5, y: 10, width: 3, height: item.h - 20, rx: 1.5, fill: color, 'aria-hidden': 'true' }),
     FlowH('text', {
       x: 14,
-      y: 26,
+      y: 15,
+      fill: color,
+      fontSize: 8.5,
+      fontWeight: 700,
+      letterSpacing: '.08em'
+    }, flowTypeLabel(ctx.lang, type).toUpperCase()),
+    FlowH('text', {
+      x: 14,
+      y: 34,
       fill: FLOW_TEXT,
       fontSize: 12.5,
       fontWeight: 600
     }, titleLines[0] || ''),
     titleLines[1] ? FlowH('text', {
       x: 14,
-      y: 41,
+      y: 49,
       fill: FLOW_TEXT,
       fontSize: 12.5,
       fontWeight: 600
@@ -2425,17 +2808,25 @@ function flowNodeElement(item, ctx) {
     badges,
     FlowH('text', {
       x: 14,
-      y: item.h - 11,
+      y: item.h - 9,
       fill: FLOW_MUTED,
       fontSize: 9.5
     }, flowTruncateText(phaseText, phaseChars)),
+    FlowH('circle', {
+      cx: item.w - 16 - statusW,
+      cy: item.h - 13,
+      r: 3,
+      fill: flowStatusColor(node.status),
+      'aria-hidden': 'true'
+    }),
     FlowH('text', {
       x: item.w - 12,
-      y: item.h - 11,
+      y: item.h - 9,
       fill: FLOW_MUTED,
       fontSize: 9.5,
+      fontWeight: 600,
       textAnchor: 'end'
-    }, flowTruncateText(statusText, statusChars)),
+    }, statusSafe),
     FlowH('rect', {
       className: 'rt-flow-focus-ring',
       x: -3.5,
@@ -2457,8 +2848,7 @@ function flowNodeElement(item, ctx) {
       fill: 'none',
       stroke: FLOW_ACCENT,
       strokeWidth: 2,
-      strokeDasharray: ctx.reduced ? undefined : '5 4',
-      style: ctx.reduced ? null : { animation: 'rt-flow-dash 2.4s linear infinite' }
+      strokeDasharray: '5 4'
     }) : null
   );
 }
@@ -2467,15 +2857,18 @@ function flowEdgeElement(edge, ctx, showLabel) {
   var style = FLOW_EDGE_STYLES[edge.kind] || FLOW_EDGE_STYLES.parent;
   var dim = ctx.phaseFilter && (edge.fromPhase !== ctx.phaseFilter || edge.toPhase !== ctx.phaseFilter);
   var hovered = ctx.hoveredEdgeId === edge.id;
+  var selectedEdge = Boolean(ctx.selectedId) && (edge.from === ctx.selectedId || edge.to === ctx.selectedId);
   var labelText = edge.label ? flowTruncateText(edge.label, 26) : flowEdgeLabel(ctx.lang, edge.kind);
-  var labelWidth = Math.min(190, Math.max(34, labelText.length * 5.4 + 12));
+  var labelWidth = Math.min(172, Math.max(38, labelText.length * 5.6 + 14));
+  var show = Boolean(showLabel);
   return FlowH('g', {
     key: 'edge-' + edge.id,
     className: 'rt-flow-edge',
     'data-flow-edge': edge.id,
+    'data-flow-edge-kind': edge.kind,
     style: {
-      opacity: dim ? 0.16 : (hovered ? 1 : 0.82),
-      transition: 'opacity .12s ease'
+      opacity: dim ? 0.16 : (hovered || selectedEdge ? 1 : 0.74),
+      transition: 'opacity .14s ease'
     },
     onPointerEnter: function () { ctx.onHoverEdge(edge.id); },
     onPointerLeave: function () { ctx.onHoverEdge(null, edge.id); }
@@ -2485,20 +2878,22 @@ function flowEdgeElement(edge, ctx, showLabel) {
     FlowH('path', {
       d: edge.d,
       fill: 'none',
-      stroke: style.color,
-      strokeWidth: hovered ? style.sw + 0.6 : style.sw,
+      stroke: hovered || selectedEdge ? FLOW_ACCENT : style.color,
+      strokeWidth: hovered ? 2.2 : (selectedEdge ? 1.9 : style.sw),
       strokeDasharray: style.dash || undefined,
       strokeLinecap: 'round',
+      strokeLinejoin: 'round',
       markerEnd: style.arrow ? 'url(#' + ctx.uid + '-arrow-' + edge.kind + ')' : undefined,
-      'aria-hidden': 'true'
+      'aria-hidden': 'true',
+      style: { transition: 'stroke .14s ease,stroke-width .14s ease,opacity .14s ease' }
     }),
-    showLabel ? FlowH('g', { key: 'label', 'aria-hidden': 'true' },
+    show ? FlowH('g', { key: 'label', className: 'rt-flow-edge-label', 'aria-hidden': 'true' },
       FlowH('rect', {
         x: edge.mx - labelWidth / 2,
-        y: edge.my - 8.5,
+        y: edge.my - 9,
         width: labelWidth,
-        height: 17,
-        rx: 5,
+        height: 18,
+        rx: 6,
         fill: FLOW_LABEL_BG,
         stroke: FLOW_NODE_BORDER,
         strokeWidth: 0.8
@@ -2507,8 +2902,9 @@ function flowEdgeElement(edge, ctx, showLabel) {
         x: edge.mx,
         y: edge.my + 3.5,
         textAnchor: 'middle',
-        fontSize: 9.5,
-        fill: FLOW_MUTED
+        fontSize: 10,
+        fontWeight: 550,
+        fill: FLOW_TEXT
       }, labelText)
     ) : null
   );
@@ -2552,6 +2948,9 @@ function FlowGraph(props) {
   var dragState = FlowReact.useState(false);
   var dragging = dragState[0];
   var setDragging = dragState[1];
+  var expandedState = FlowReact.useState(false);
+  var expanded = expandedState[0];
+  var setExpanded = expandedState[1];
 
   sizeRef.current = size;
   viewRef.current = view;
@@ -2565,21 +2964,18 @@ function FlowGraph(props) {
   var nodesSig = flowSignature(snapshot.nodes || [], snapshot.edges || []);
 
   /* Layout is memoised on the node/edge signature so a polling snapshot that did not change
-     never recomputes coordinates. */
+     never recomputes coordinates. The collapse state is part of the key so expanding a
+     column re-lays out once, deliberately. */
   var layout = FlowReact.useMemo(function () {
     var all = (snapshot.nodes || []).filter(Boolean);
-    var chosen = all;
-    var hiddenNodes = 0;
-    if (all.length > FLOW_MAX_NODES) {
-      chosen = all.slice().sort(flowNewestFirst).slice(0, FLOW_MAX_NODES);
-      hiddenNodes = all.length - chosen.length;
-    }
     var byId = {};
-    chosen.forEach(function (node) { byId[node.id] = true; });
+    all.forEach(function (node) { byId[node.id] = true; });
     var edges = (snapshot.edges || []).filter(function (edge) {
       return edge && byId[edge.from] && byId[edge.to];
     });
-    var base = flowLayout(chosen, edges, chosen.length >= 60);
+    var base = flowLayout(all, edges, all.length >= 60, {
+      maxPerColumn: expanded ? 0 : FLOW_COL_MAX
+    });
     return {
       nodes: base.nodes,
       edges: base.edges,
@@ -2589,9 +2985,11 @@ function FlowGraph(props) {
       nodeW: base.nodeW,
       nodeH: base.nodeH,
       key: base.key,
-      hiddenNodes: hiddenNodes
+      hiddenNodes: base.hiddenNodes,
+      hiddenColumns: base.hiddenColumns,
+      globalHidden: base.globalHidden
     };
-  }, [nodesSig]);
+  }, [nodesSig, expanded]);
 
   var selectedNodeId = selectedId || null;
 
@@ -2634,7 +3032,7 @@ function FlowGraph(props) {
   function fitNow() {
     if (!layout.nodes.length) return;
     interactedRef.current = false;
-    setView(flowFitView(sizeRef.current, layout.bounds));
+    setView(flowFitView(sizeRef.current, layout.bounds, FLOW_MIN_K));
   }
 
   function selectNode(id) {
@@ -2682,6 +3080,21 @@ function FlowGraph(props) {
     if (event.key === 'Escape') {
       event.preventDefault();
       selectNode(null);
+      return;
+    }
+    if (event.key === '+' || event.key === '=') {
+      event.preventDefault();
+      zoomFromCenter(1.18);
+      return;
+    }
+    if (event.key === '-' || event.key === '_') {
+      event.preventDefault();
+      zoomFromCenter(1 / 1.18);
+      return;
+    }
+    if (event.key === '0') {
+      event.preventDefault();
+      fitNow();
       return;
     }
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'Home') {
@@ -2769,18 +3182,18 @@ function FlowGraph(props) {
     };
   }, []);
 
-  /* Auto-fit when the graph footprint changes (first paint, nodes added or removed);
-     status-only snapshot updates keep the operator's current zoom and pan. */
+  /* Fit on mount and when the node/edge set changes, never on a status-only
+     poll. Resizes keep the operator's view unless they never interacted. */
   FlowReact.useEffect(function () {
     if (!layout.nodes.length) return;
-    setView(flowFitView(sizeRef.current, layout.bounds, 0.55));
     interactedRef.current = false;
-  }, [layout.bounds.width, layout.bounds.height, layout.nodes.length]);
+    setView(flowDefaultView(sizeRef.current, layout.bounds));
+  }, [layout.key]);
 
   FlowReact.useEffect(function () {
     if (interactedRef.current) return;
     if (!size.w || !size.h || !layout.nodes.length) return;
-    setView(flowFitView(sizeRef.current, layout.bounds, 0.55));
+    setView(flowDefaultView(sizeRef.current, layout.bounds));
   }, [size.w, size.h]);
 
   FlowReact.useEffect(function () {
@@ -2839,53 +3252,142 @@ function FlowGraph(props) {
     }
   }
 
-  var defs = FlowH('defs', { key: 'defs' }, FLOW_EDGE_KINDS.map(function (kind) {
-    var style = FLOW_EDGE_STYLES[kind];
-    return FlowH('marker', {
-      key: kind,
-      id: uid + '-arrow-' + kind,
-      viewBox: '0 0 10 10',
-      refX: 8.6,
-      refY: 5,
-      markerWidth: 6.5,
-      markerHeight: 6.5,
-      orient: 'auto',
-      markerUnits: 'strokeWidth'
-    },
-      FlowH('path', {
-        d: 'M 1 1.6 L 8.4 5 L 1 8.4',
-        fill: 'none',
-        stroke: style.color,
-        strokeWidth: 1.4,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round'
-      })
-    );
+  var gridPattern = FlowH('pattern', {
+    key: 'grid',
+    id: uid + '-grid',
+    width: 24,
+    height: 24,
+    patternUnits: 'userSpaceOnUse'
+  }, FlowH('circle', {
+    cx: 1,
+    cy: 1,
+    r: 1,
+    fill: 'var(--dsw-alias-label-tertiary, rgba(127,127,127,.45))',
+    fillOpacity: 0.55
   }));
+
+  var defs = FlowH('defs', { key: 'defs' },
+    [gridPattern].concat(FLOW_EDGE_KINDS.map(function (kind) {
+      var style = FLOW_EDGE_STYLES[kind];
+      return FlowH('marker', {
+        key: kind,
+        id: uid + '-arrow-' + kind,
+        viewBox: '0 0 10 10',
+        refX: 8.6,
+        refY: 5,
+        markerWidth: 6.5,
+        markerHeight: 6.5,
+        orient: 'auto',
+        markerUnits: 'strokeWidth'
+      },
+        FlowH('path', {
+          d: 'M 1 1.6 L 8.4 5 L 1 8.4',
+          fill: 'none',
+          stroke: style.color,
+          strokeWidth: 1.4,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round'
+        })
+      );
+    }))
+  );
 
   var columnHeads = layout.columns.map(function (column) {
     var color = flowTypeColor(column.type);
-    return FlowH('g', { key: 'col-' + column.type, className: 'rt-flow-column-head', 'aria-hidden': 'true' },
+    var countText = String(column.count) + (column.hidden ? '+' + String(column.hidden) : '');
+    var pillW = Math.max(22, countText.length * 6 + 12);
+    var label = flowTypeLabel(lang, column.type);
+    return FlowH('g', {
+      key: 'col-' + column.type,
+      className: 'rt-flow-column-head',
+      'data-flow-column': column.type,
+      role: 'group',
+      'aria-label': label + ': ' + String(column.count) + (column.hidden ? ' (' + String(column.hidden) + ' hidden)' : '')
+    },
+      column.count ? FlowH('rect', {
+        key: 'band',
+        className: 'rt-flow-col-band',
+        x: column.x - 6,
+        y: column.bodyY - 8,
+        width: column.w + 12,
+        height: column.bodyH + 16,
+        rx: 14,
+        fill: column.tint,
+        fillOpacity: 0.045
+      }) : null,
+      FlowH('rect', {
+        key: 'head-bg',
+        className: 'rt-flow-col-head-bg',
+        x: column.x - 6,
+        y: FLOW_PAD - 4,
+        width: column.w + 12,
+        height: FLOW_HEADER_H - 8,
+        rx: 10,
+        fill: color,
+        fillOpacity: 0.07,
+        stroke: color,
+        strokeOpacity: 0.18
+      }),
+      FlowH('circle', { key: 'dot', cx: column.x + 5, cy: FLOW_PAD + 12, r: 3.5, fill: color, 'aria-hidden': 'true' }),
       FlowH('text', {
-        x: column.x,
-        y: FLOW_PAD + 13,
-        fill: FLOW_MUTED,
-        fontSize: 11,
-        fontWeight: 600,
-        letterSpacing: '.02em'
-      }, flowTypeLabel(lang, column.type) + ' \u00b7 ' + column.count),
-      FlowH('rect', { x: column.x, y: FLOW_PAD + 18, width: 26, height: 2.5, rx: 1.25, fill: color })
+        key: 'label',
+        x: column.x + 15,
+        y: FLOW_PAD + 16,
+        fill: FLOW_TEXT,
+        fontSize: 11.5,
+        fontWeight: 650,
+        letterSpacing: '.01em'
+      }, label),
+      FlowH('rect', {
+        key: 'count-bg',
+        x: column.x + column.w + 6 - pillW,
+        y: FLOW_PAD + 3,
+        width: pillW,
+        height: 18,
+        rx: 9,
+        fill: color,
+        fillOpacity: 0.16,
+        stroke: color,
+        strokeOpacity: 0.4
+      }),
+      FlowH('text', {
+        key: 'count',
+        x: column.x + column.w + 6 - pillW / 2,
+        y: FLOW_PAD + 15.5,
+        fill: color,
+        fontSize: 9.5,
+        fontWeight: 700,
+        textAnchor: 'middle',
+        style: { fontVariantNumeric: 'tabular-nums' }
+      }, countText),
+      column.phase ? FlowH('text', {
+        key: 'phase',
+        x: column.x + 15,
+        y: FLOW_PAD + 31,
+        fill: FLOW_FAINT,
+        fontSize: 8.5
+      }, flowTruncateText(flowPhaseName(snapshot, { phase: column.phase }, lang) || flowHumanize(column.phase), 26)) : null
     );
   });
 
-  var labelBudget = 0;
+  var hoveredEdge = null;
+  for (var he = 0; he < layout.edges.length; he += 1) {
+    if (layout.edges[he].id === hoverEdgeId) { hoveredEdge = layout.edges[he]; break; }
+  }
+  var endpointIds = {};
+  if (hoveredEdge) {
+    endpointIds[hoveredEdge.from] = true;
+    endpointIds[hoveredEdge.to] = true;
+  }
+
   var edgeEls = layout.edges.map(function (edge) {
-    var visible = hoverEdgeId === edge.id || (view.k >= FLOW_LABEL_ZOOM && labelBudget < FLOW_MAX_LABELS);
-    if (visible) labelBudget += 1;
+    var incident = Boolean(selectedNodeId) && (edge.from === selectedNodeId || edge.to === selectedNodeId);
+    var visible = hoverEdgeId === edge.id || incident;
     return flowEdgeElement(edge, {
       lang: lang,
       phaseFilter: phaseFilter,
       hoveredEdgeId: hoverEdgeId,
+      selectedId: selectedNodeId,
       uid: uid,
       onHoverEdge: function (id, onlyIfCurrent) {
         setHoverEdgeId(function (current) {
@@ -2902,6 +3404,8 @@ function FlowGraph(props) {
       snapshot: snapshot,
       phaseFilter: phaseFilter,
       selectedId: selectedNodeId,
+      hoveredEdgeId: hoverEdgeId,
+      endpointIds: endpointIds,
       reduced: reduced,
       refs: nodeElsRef,
       onSelect: selectNode,
@@ -2909,9 +3413,21 @@ function FlowGraph(props) {
     });
   });
 
+  var columnChips = layout.columns.map(function (column) {
+    return FlowH('span', { key: 'chip-' + column.type, className: 'rt-flow-colchip' },
+      FlowH('i', { className: 'rt-flow-dot', style: { background: flowTypeColor(column.type) }, 'aria-hidden': 'true' }),
+      flowTypeLabel(lang, column.type),
+      FlowH('b', null, String(column.count) + (column.hidden ? '+' + String(column.hidden) : ''))
+    );
+  });
+
   var zoomPercent = Math.round(view.k * 100);
   var hasNodes = layout.nodes.length > 0;
+  var offscreenColumns = layout.columns.filter(function (column) {
+    return column.count > 0 && (column.x + column.w) * view.k + view.x > size.w + 1;
+  }).length;
   var hiddenNodes = layout.hiddenNodes || 0;
+  var graphWider = layout.bounds.width * view.k > Math.max(1, size.w - 16);
 
   var stage;
   if (!hasNodes) {
@@ -2943,14 +3459,16 @@ function FlowGraph(props) {
     );
   } else {
     stage = [
+      FlowH('div', { key: 'colchips', className: 'rt-flow-colchips', 'aria-hidden': 'true' }, columnChips),
       FlowH('svg', {
         key: 'svg',
         ref: svgRef,
         className: 'rt-flow-svg' + (dragging ? ' rt-flow-panning' : ''),
         viewBox: '0 0 ' + Math.max(1, Math.round(size.w)) + ' ' + Math.max(1, Math.round(size.h)),
         preserveAspectRatio: 'xMidYMid meet',
-        role: 'group',
+        role: 'application',
         'aria-label': flowT(lang, 'flow.title', 'Flow graph'),
+        'aria-keyshortcuts': '+ - 0',
         tabIndex: 0,
         onPointerDown: handlePointerDown,
         onPointerMove: handlePointerMove,
@@ -2963,19 +3481,39 @@ function FlowGraph(props) {
           key: 'world',
           transform: 'translate(' + flowRound(view.x) + ' ' + flowRound(view.y) + ') scale(' + view.k.toFixed(4) + ')'
         },
+          FlowH('rect', {
+            key: 'grid-fill',
+            x: 0,
+            y: 0,
+            width: layout.bounds.width,
+            height: layout.bounds.height,
+            fill: 'url(#' + uid + '-grid)',
+            'aria-hidden': 'true'
+          }),
           columnHeads,
           edgeEls,
           nodeEls
         )
       ),
+      graphWider ? FlowH('div', { key: 'panhint', className: 'rt-flow-hint', 'aria-hidden': 'true' },
+        flowT(lang, 'flow.panHint', 'Drag to pan · scroll to zoom')) : null,
+      offscreenColumns > 0 && view.k >= FLOW_READABLE_K - 0.001 ? FlowH('button', {
+        key: 'offscreen',
+        type: 'button',
+        className: 'rt-flow-btn rt-flow-offscreen',
+        onClick: fitNow,
+        title: flowT(lang, 'flow.offscreenHint', 'Fit all columns to reveal the rest of the graph'),
+        'aria-label': flowT(lang, 'flow.offscreenHint', 'Fit all columns to reveal the rest of the graph')
+      }, flowT(lang, offscreenColumns === 1 ? 'flow.offscreenOne' : 'flow.offscreen', '→ {n} more columns', { n: offscreenColumns, count: offscreenColumns })) : null,
       legendOpen ? FlowH(FlowLegend, { key: 'legend', lang: lang, id: legendId }) : null
     ];
   }
 
+  var globalHidden = layout.globalHidden || 0;
   var moreNote = null;
-  if (hiddenNodes > 0) {
+  if (globalHidden > 0) {
     moreNote = FlowH('div', { className: 'rt-flow-more', key: 'more', role: 'status' },
-      FlowH('span', { key: 'n' }, flowT(lang, 'flow.more', '+{n} more', { n: hiddenNodes, count: hiddenNodes }))
+      FlowH('span', { key: 'n' }, flowT(lang, 'flow.more', '+{n} more', { n: globalHidden, count: globalHidden }))
     );
   }
 
@@ -2989,8 +3527,10 @@ function FlowGraph(props) {
     FlowH('div', { className: 'rt-flow-toolbar', key: 'toolbar' },
       FlowH('div', { className: 'rt-flow-title' },
         FlowH('span', null, flowT(lang, 'flow.title', 'Flow graph')),
-        FlowH('span', { className: 'rt-flow-count', 'aria-hidden': 'true' },
-          String(layout.nodes.length) + ' \u00b7 ' + String(layout.edges.length))
+        FlowH('span', {
+          className: 'rt-flow-count',
+          'aria-label': String(layout.nodes.length) + ' nodes, ' + String(layout.edges.length) + ' edges'
+        }, String(layout.nodes.length) + ' \u00b7 ' + String(layout.edges.length))
       ),
       phaseFilter ? FlowH('span', {
         className: 'rt-flow-filter-chip',
@@ -3021,9 +3561,32 @@ function FlowGraph(props) {
           onClick: fitNow,
           disabled: !hasNodes,
           'aria-label': flowT(lang, 'flow.fit', 'Fit'),
-          title: flowT(lang, 'flow.fit', 'Fit')
-        }, flowT(lang, 'flow.fit', 'Fit'))
+          title: flowT(lang, 'flow.fitHint', 'Fit the whole graph, including every column')
+        }, flowT(lang, 'flow.fit', 'Fit')),
+        graphWider && view.k > FLOW_FIT_MIN_K + 0.01 ? FlowH('button', {
+          type: 'button',
+          className: 'rt-flow-btn rt-flow-fitall',
+          onClick: fitNow,
+          disabled: !hasNodes,
+          'aria-label': flowT(lang, 'flow.fitAll', 'Fit all'),
+          title: flowT(lang, 'flow.fitAllHint', 'Zoom out so every column is visible at once')
+        }, flowT(lang, 'flow.fitAll', 'Fit all')) : null
       ),
+      layout.hiddenColumns ? FlowH('button', {
+        key: 'expand',
+        type: 'button',
+        className: 'rt-flow-btn',
+        onClick: function () { setExpanded(function (value) { return !value; }); },
+        'aria-pressed': expanded ? 'true' : 'false',
+        'aria-label': expanded
+          ? flowT(lang, 'flow.compact', 'Compact columns')
+          : flowT(lang, 'flow.expand', 'Show all nodes'),
+        title: expanded
+          ? flowT(lang, 'flow.compact', 'Compact columns')
+          : flowT(lang, 'flow.expand', 'Show all nodes')
+      }, expanded
+        ? flowT(lang, 'flow.compact', 'Compact')
+        : flowT(lang, 'flow.expand', 'Show all')) : null,
       FlowH('button', {
         type: 'button',
         className: 'rt-flow-btn',
@@ -3293,6 +3856,32 @@ function NodeInspector(props) {
   );
 }
 
+RT.flowModel = {
+  layout: flowLayout,
+  fitView: flowFitView,
+  defaultView: flowDefaultView,
+  viewAt: flowViewAt,
+  severity: flowSeverity,
+  statusColor: flowStatusColor,
+  phaseTint: flowPhaseTint,
+  wrapText: flowWrapText,
+  edgeKinds: FLOW_EDGE_KINDS,
+  constants: {
+    maxNodes: FLOW_MAX_NODES,
+    maxEdges: FLOW_MAX_EDGES,
+    columnMax: FLOW_COL_MAX,
+    nodeWidth: FLOW_NODE_W,
+    nodeHeight: FLOW_NODE_H,
+    gapX: FLOW_GAP_X,
+    gapY: FLOW_GAP_Y,
+    grid: FLOW_GRID,
+    minZoom: FLOW_MIN_K,
+    maxZoom: FLOW_MAX_K,
+    defaultZoom: FLOW_DEFAULT_K,
+    fitMinZoom: FLOW_FIT_MIN_K
+  }
+};
+
 RT.components = RT.components || {};
 RT.components.FlowGraph = FlowGraph;
 RT.components.NodeInspector = NodeInspector;
@@ -3305,31 +3894,144 @@ var t20 = RT.t
 
 /* --------------------------------- status --------------------------------- */
 
+/**
+ * Header overflow menu. Native <details> keeps the disclosure keyboard
+ * accessible; Escape and an outside pointer close it again.
+ */
+RT.components.HeaderMore = function (props) {
+  var React = RT.React
+  var ref = React.useRef(null)
+  var actions = props.actions || []
+  React.useEffect(function () {
+    if (typeof document === 'undefined') return undefined
+    function close() {
+      var node = ref.current
+      if (node && node.open) node.open = false
+    }
+    function onPointer(event) {
+      var node = ref.current
+      if (node && node.open && !node.contains(event.target)) close()
+    }
+    function onKey(event) {
+      var node = ref.current
+      if (!node || !node.open || event.key !== 'Escape') return
+      close()
+      var trigger = node.querySelector ? node.querySelector('summary') : null
+      if (trigger && typeof trigger.focus === 'function') trigger.focus()
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return function () {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [])
+  function choose(action) {
+    return function () {
+      if (ref.current) ref.current.open = false
+      if (action && typeof action.onClick === 'function') action.onClick()
+    }
+  }
+  function focusFirst(event) {
+    if (!event.currentTarget.open) return
+    var first = event.currentTarget.querySelector('[role="menuitem"]')
+    if (first && typeof first.focus === 'function') first.focus()
+  }
+  function onMenuKey(event) {
+    var items = Array.prototype.slice.call(event.currentTarget.querySelectorAll('[role="menuitem"]'))
+    if (items.length === 0) return
+    var active = event.currentTarget.ownerDocument ? event.currentTarget.ownerDocument.activeElement : null
+    var index = items.indexOf(active)
+    var next = null
+    if (event.key === 'ArrowDown') next = index < items.length - 1 ? index + 1 : 0
+    else if (event.key === 'ArrowUp') next = index > 0 ? index - 1 : items.length - 1
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = items.length - 1
+    if (next === null) return
+    event.preventDefault()
+    items[next].focus()
+  }
+  return h20('details', { className: 'rt-more', ref: ref, onToggle: focusFirst },
+    h20('summary', {
+      className: 'rt-btn sm rt-toolbar-action rt-more-trigger',
+      title: t20(props.lang, 'toolbar.more'),
+      'aria-label': t20(props.lang, 'toolbar.more'),
+      'aria-haspopup': 'menu',
+    },
+      h20('span', { className: 'rt-more-dots', 'aria-hidden': 'true' }, '···'),
+      h20('span', { className: 'rt-btn-label' }, t20(props.lang, 'toolbar.moreShort')),
+    ),
+    h20('div', { className: 'rt-more-menu', role: 'menu', 'aria-label': t20(props.lang, 'toolbar.more'), onKeyDown: onMenuKey },
+      actions.map(function (action) {
+        return h20('button', {
+          key: action.id,
+          type: 'button',
+          role: 'menuitem',
+          className: 'rt-more-item',
+          title: action.label,
+          onClick: choose(action),
+        },
+          h20(RT.Icon, { name: action.icon, size: 14 }),
+          h20('span', null, action.label),
+        )
+      }),
+    ),
+  )
+}
+
 RT.components.StatusBar = function (props) {
   var s = props.snapshot || {}
   var engagement = s.engagement || {}
   var scope = engagement.scope || {}
   var mode = engagement.mode === 'default' ? 'default' : 'safe'
   var roe = engagement.roe || {}
-  var phase = (s.phases || []).filter(function (p) { return p.status === 'running' })[0]
+  var started = Boolean(engagement.startedAt)
   var pending = (s.approvals || []).filter(function (item) { return item.status === 'pending' }).length
+  var findings = (s.findings || []).length
+  var evidence = Number(s.evidence && s.evidence.count) || 0
   var scopeBits = [
     scope.targets && scope.targets.length ? scope.targets.length + ' ' + RT.plural(props.lang, scope.targets.length, ['target', 'targets'], ['цель', 'цели', 'целей']) : '',
     scope.cidrs && scope.cidrs.length ? scope.cidrs.length + ' ' + RT.plural(props.lang, scope.cidrs.length, ['CIDR', 'CIDRs'], ['CIDR', 'CIDR', 'CIDR']) : '',
     scope.domains && scope.domains.length ? scope.domains.length + ' ' + RT.plural(props.lang, scope.domains.length, ['domain', 'domains'], ['домен', 'домена', 'доменов']) : '',
   ].filter(Boolean).join(' · ')
 
+  var secondary = [
+    { id: 'tools', label: t20(props.lang, 'status.tools'), icon: 'bolt', onClick: props.onTools },
+    { id: 'wordlists', label: t20(props.lang, 'status.wordlists'), icon: 'folder', onClick: props.onWordlists },
+    { id: 'osint', label: t20(props.lang, 'status.osint'), icon: 'globe', onClick: props.onOsint },
+    { id: 'browser', label: t20(props.lang, 'status.browser'), icon: 'graph', onClick: props.onBrowser },
+    { id: 'api', label: t20(props.lang, 'api.title'), icon: 'list', onClick: props.onApi },
+    { id: 'evidence', label: t20(props.lang, 'evidence.title'), icon: 'shield', onClick: props.onEvidence },
+  ]
+
+  function actionButton(action, extraClass) {
+    return h20(RT.Btn, {
+      size: 'sm',
+      className: extraClass,
+      title: action.label,
+      ariaLabel: action.label,
+      onClick: action.onClick,
+    },
+      h20(RT.Icon, { name: action.icon, size: 16 }),
+      h20('span', { className: 'rt-btn-label' + (action.compactLabel ? ' rt-label-full' : '') }, action.label),
+      action.compactLabel ? h20('span', { className: 'rt-btn-label rt-label-compact' }, action.compactLabel) : null,
+    )
+  }
+
+  var modeLabel = mode === 'default' ? 'SAFE' : 'DEFAULT'
+
   return h20('div', { className: 'rt-header' },
     h20('div', { className: 'rt-title-row' },
       h20('span', { className: 'rt-title' }, t20(props.lang, 'app.title')),
       h20(RT.Badge, { tone: mode === 'default' ? 'default' : 'safe', title: t20(props.lang, mode === 'default' ? 'mode.defaultDesc' : 'mode.safeDesc') }, t20(props.lang, mode === 'default' ? 'status.mode.default' : 'status.mode.safe')),
-      engagement.startedAt ? h20(RT.Badge, { tone: 'neutral' }, engagement.id) : null,
+      started ? h20(RT.Badge, { tone: 'neutral', title: t20(props.lang, 'status.engagement') }, engagement.id) : null,
       pending ? h20('button', {
         type: 'button',
         className: 'rt-badge danger',
         style: { cursor: 'pointer' },
         onClick: props.onApprovals,
         title: t20(props.lang, 'approval.title'),
+        'aria-label': t20(props.lang, 'approval.title') + ': ' + t20(props.lang, 'status.approvals', { n: pending }),
       }, t20(props.lang, 'status.approvals', { n: pending })) : null,
       h20('span', { className: 'rt-spacer' }),
       h20(RT.Toggle, {
@@ -3341,7 +4043,7 @@ RT.components.StatusBar = function (props) {
     ),
     h20('div', { className: 'rt-title-row' },
       h20('div', { className: 'rt-col', style: { minWidth: 0, flex: '1 1 auto' } },
-        h20('div', { className: 'rt-sub' },
+        h20('div', { className: 'rt-sub', title: engagement.name || '' },
           engagement.name || t20(props.lang, 'status.noEngagement'),
           scopeBits ? ' · ' + scopeBits : '',
         ),
@@ -3349,32 +4051,33 @@ RT.components.StatusBar = function (props) {
           roe.accepted ? t20(props.lang, 'status.roeOk') : t20(props.lang, 'status.roeMissing'),
           ' · ',
           t20(props.lang, 'status.session') + ' ' + RT.fmt.shortId(s.sessionId || ''),
-          phase ? ' · ' + t20(props.lang, 'phase.' + phase.id) : '',
         ),
       ),
-      h20('span', { className: 'rt-badge neutral', title: t20(props.lang, 'status.runtime') },
-        s.toolState && s.toolState.runtime ? String(s.toolState.runtime).toUpperCase() : t20(props.lang, 'common.unknown'),
+      h20('div', { className: 'rt-stats' },
+        started ? h20('span', { className: 'rt-chip', title: t20(props.lang, 'findings.title') }, findings + ' ' + t20(props.lang, 'findings.title')) : null,
+        started ? h20('span', { className: 'rt-chip', title: t20(props.lang, 'evidence.title') }, evidence + ' ' + t20(props.lang, 'evidence.title')) : null,
+        h20('span', { className: 'rt-badge neutral', title: t20(props.lang, 'status.runtime') },
+          s.toolState && s.toolState.runtime ? String(s.toolState.runtime).toUpperCase() : t20(props.lang, 'common.unknown'),
+        ),
       ),
     ),
-    h20('div', { className: 'rt-row' },
-      h20(RT.Progress, { value: s.progress || 0, title: t20(props.lang, 'status.progress') + ' ' + (s.progress || 0) + '%' }),
-      h20('span', { className: 'rt-dim', style: { fontSize: 11, minWidth: 30, textAlign: 'right' } }, (s.progress || 0) + '%'),
-    ),
-    h20('div', { className: 'rt-toolbar' },
-      h20(RT.Btn, { size: 'sm', onClick: props.onScope, title: t20(props.lang, 'status.settings') }, h20(RT.Icon, { name: 'shield' }), t20(props.lang, 'status.settings')),
-      h20(RT.Btn, { size: 'sm', onClick: props.onTools, title: t20(props.lang, 'tools.title') }, h20(RT.Icon, { name: 'bolt' }), t20(props.lang, 'status.tools')),
-      h20(RT.Btn, { size: 'sm', onClick: props.onWordlists, title: t20(props.lang, 'wordlists.title') }, h20(RT.Icon, { name: 'folder' }), t20(props.lang, 'status.wordlists')),
-      h20(RT.Btn, { size: 'sm', onClick: props.onOsint, title: t20(props.lang, 'osint.title') }, h20(RT.Icon, { name: 'globe' }), t20(props.lang, 'status.osint')),
-      h20(RT.Btn, { size: 'sm', onClick: props.onBrowser, title: t20(props.lang, 'browser.title') }, h20(RT.Icon, { name: 'graph' }), t20(props.lang, 'status.browser')),
-      h20(RT.Btn, { size: 'sm', onClick: props.onApi, title: t20(props.lang, 'api.title') }, h20(RT.Icon, { name: 'list' }), t20(props.lang, 'api.title')),
-      h20(RT.Btn, { size: 'sm', onClick: props.onEvidence, title: t20(props.lang, 'evidence.title') }, h20(RT.Icon, { name: 'shield' }), t20(props.lang, 'evidence.title')),
-      h20(RT.Btn, { size: 'sm', onClick: props.onApprovals, title: t20(props.lang, 'approval.title') }, h20(RT.Icon, { name: 'check' }), t20(props.lang, 'status.approvalsShort')),
+    h20('div', { className: 'rt-toolbar', role: 'toolbar', 'aria-label': t20(props.lang, 'toolbar.label') },
+      actionButton({
+        id: 'scope',
+        label: started ? t20(props.lang, 'status.settings') : t20(props.lang, 'status.start'),
+        compactLabel: t20(props.lang, 'status.scope'),
+        icon: 'shield',
+        onClick: props.onScope,
+      }, 'rt-toolbar-primary' + (started ? '' : ' primary')),
+      secondary.map(function (action) {
+        return h20(RT.React.Fragment, { key: action.id }, actionButton(action, 'rt-toolbar-secondary rt-toolbar-action'))
+      }),
       h20('span', { className: 'rt-spacer' }),
-      h20(RT.Btn, {
-        size: 'sm',
-        onClick: props.onMode,
-        title: t20(props.lang, mode === 'default' ? 'mode.switchToSafe' : 'mode.switchToDefault'),
-      }, mode === 'default' ? t20(props.lang, 'mode.switchToSafe') : t20(props.lang, 'mode.switchToDefault')),
+      actionButton({ id: 'mode', label: modeLabel, icon: mode === 'default' ? 'shield' : 'bolt', onClick: props.onMode }, 'rt-toolbar-action rt-toolbar-mode'),
+      h20(RT.components.HeaderMore, {
+        lang: props.lang,
+        actions: secondary,
+      }),
     ),
     h20('div', { className: 'rt-banner ' + (mode === 'default' ? 'default' : 'safe') },
       h20(RT.Icon, { name: mode === 'default' ? 'bolt' : 'shield' }),
@@ -3467,8 +4170,10 @@ RT.components.PhaseStepper = function (props) {
             className: 'rt-phase',
             'data-status': phase.status,
             'aria-pressed': props.filter === phase.id,
+            'aria-current': phase.status === 'running' ? 'step' : undefined,
+            'aria-label': t20(props.lang, 'phase.' + phase.id) + ' — ' + t20(props.lang, 'phase.status.' + phase.status),
             onClick: function () { props.onFilter(props.filter === phase.id ? null : phase.id) },
-            title: t20(props.lang, 'phase.' + phase.id),
+            title: t20(props.lang, 'phase.' + phase.id) + ' — ' + t20(props.lang, 'phase.status.' + phase.status),
           },
             h20('span', { className: 'rt-phase-dot ' + phase.status }),
             h20('span', { className: 'rt-phase-body' },
@@ -3542,7 +4247,7 @@ RT.components.Activity = function (props) {
       h20(RT.Select, {
         value: phaseFilter || '',
         onChange: function (event) { props.onPhaseFilter(event.target.value || null) },
-        style: { width: 'auto', fontSize: 11 },
+        style: { width: 'auto', fontSize: 11.5 },
         'aria-label': t20(props.lang, 'activity.filter.phase'),
       }, h20('option', { value: '' }, t20(props.lang, 'activity.filter.phase') + ': ' + t20(props.lang, 'common.all')), (s.phases || []).map(function (phase) {
         return h20('option', { key: phase.id, value: phase.id }, t20(props.lang, 'phase.' + phase.id))
@@ -3550,7 +4255,7 @@ RT.components.Activity = function (props) {
       h20(RT.Select, {
         value: toolFilter,
         onChange: function (event) { props.onToolFilter(event.target.value) },
-        style: { width: 'auto', fontSize: 11 },
+        style: { width: 'auto', fontSize: 11.5 },
         'aria-label': t20(props.lang, 'activity.filter.tool'),
       }, h20('option', { value: '' }, t20(props.lang, 'activity.filter.tool') + ': ' + t20(props.lang, 'common.all')), tools.map(function (tool) {
         return h20('option', { key: tool, value: tool }, tool)
@@ -3558,14 +4263,21 @@ RT.components.Activity = function (props) {
       h20(RT.Select, {
         value: workerFilter,
         onChange: function (event) { props.onWorkerFilter(event.target.value) },
-        style: { width: 'auto', fontSize: 11 },
+        style: { width: 'auto', fontSize: 11.5 },
         'aria-label': t20(props.lang, 'activity.filter.worker'),
       }, h20('option', { value: '' }, t20(props.lang, 'activity.filter.worker') + ': ' + t20(props.lang, 'common.all')), workers.map(function (worker) {
         return h20('option', { key: worker, value: worker }, worker)
       })),
     ),
     visible.length === 0
-      ? h20(RT.Empty, { title: t20(props.lang, 'activity.empty'), icon: 'list', hint: t20(props.lang, 'activity.empty') })
+      ? h20(RT.Empty, {
+        title: t20(props.lang, 'activity.empty'),
+        icon: 'list',
+        hint: t20(props.lang, 'activity.emptyHint'),
+        action: (phaseFilter || toolFilter || workerFilter)
+          ? { label: t20(props.lang, 'activity.clearFilters'), onClick: function () { props.onPhaseFilter(null); props.onToolFilter(''); props.onWorkerFilter('') } }
+          : null,
+      })
       : h20('div', null, visible.map(function (run) {
         return h20(RT.components.ActivityRow, { key: run.id, run: run, s: s, lang: props.lang, onKill: props.onKill, onSelectNode: props.onSelectNode })
       })),
@@ -3582,18 +4294,18 @@ RT.components.ActivityRow = function (props) {
     h20('div', { className: 'rt-row', style: { alignItems: 'baseline' } },
       h20('span', { className: 'rt-mono', style: { fontWeight: 600 } }, run.tool),
       h20('span', { className: 'rt-chip' }, t20(props.lang, 'phase.' + run.phase)),
-      h20('span', { className: 'rt-dim', style: { fontSize: 11 } }, run.workerId && run.workerId !== 'root' ? RT.fmt.shortId(run.workerId) : ''),
+      h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, run.workerId && run.workerId !== 'root' ? RT.fmt.shortId(run.workerId) : ''),
       h20('span', { className: 'rt-spacer' }),
       run.status === 'running' ? h20(RT.Btn, { size: 'sm', variant: 'danger', onClick: function () { props.onKill(run) }, title: t20(props.lang, 'activity.kill') }, h20(RT.Icon, { name: 'stop' })) : null,
-      h20('span', { className: statusTone, style: { fontSize: 11 } }, t20(props.lang, 'activity.status.' + run.status)),
-      run.exitCode !== null && run.exitCode !== undefined ? h20('span', { className: 'rt-dim', style: { fontSize: 11 } }, t20(props.lang, 'activity.exit') + ' ' + run.exitCode) : null,
-      run.durationMs ? h20('span', { className: 'rt-dim', style: { fontSize: 11 } }, RT.fmt.duration(run.durationMs)) : null,
+      h20('span', { className: statusTone, style: { fontSize: 11.5 } }, t20(props.lang, 'activity.status.' + run.status)),
+      run.exitCode !== null && run.exitCode !== undefined ? h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'activity.exit') + ' ' + run.exitCode) : null,
+      run.durationMs ? h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.duration(run.durationMs)) : null,
     ),
     h20('div', { className: 'rt-mono', style: { marginTop: 3, wordBreak: 'break-word' } },
       run.command,
       run.target ? h20('span', { className: 'rt-dim' }, '  → ' + run.target) : null,
     ),
-    run.runtime || run.truncated ? h20('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } },
+    run.runtime || run.truncated ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } },
       run.runtime ? t20(props.lang, 'activity.runtime') + ': ' + run.runtime : '',
       run.truncated ? (run.runtime ? ' · ' : '') + t20(props.lang, 'activity.truncated') : '',
     ) : null,
@@ -3603,10 +4315,10 @@ RT.components.ActivityRow = function (props) {
       ),
     ),
     open ? h20('div', { style: { marginTop: 5, display: 'flex', flexDirection: 'column', gap: 4 } },
-      h20('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, t20(props.lang, 'activity.stdout')),
+      h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'activity.stdout')),
       h20('pre', { className: 'rt-code' }, run.stdout || '—'),
       run.stderr ? h20('div', null,
-        h20('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, t20(props.lang, 'activity.stderr')),
+        h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'activity.stderr')),
         h20('pre', { className: 'rt-code', style: { color: 'var(--dsw-alias-state-error-primary,#e5484d)' } }, run.stderr),
       ) : null,
     ) : null,
@@ -3624,14 +4336,32 @@ RT.components.Findings = function (props) {
   var order = { critical: 5, high: 4, medium: 3, low: 2, info: 1 }
   findings.sort(function (a, b) { return (order[b.severity] || 0) - (order[a.severity] || 0) })
   var visible = filter === 'all' ? findings : findings.filter(function (node) { return RT.fmt.severity(node) === filter })
+  var counts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 }
+  findings.forEach(function (node) {
+    var severity = RT.fmt.severity(node)
+    counts[severity] = (counts[severity] || 0) + 1
+  })
+  var summary = ['critical', 'high', 'medium', 'low', 'info'].filter(function (severity) {
+    return counts[severity] > 0
+  }).map(function (severity) {
+    return h20('span', {
+      key: severity,
+      className: 'rt-chip rt-sev-count',
+      title: t20(props.lang, 'severity.' + severity) + ': ' + counts[severity],
+    },
+      h20('span', { className: 'rt-dot', style: { background: RT.severityVar(severity) } }),
+      String(counts[severity]),
+      h20('span', { className: 'rt-dim' }, t20(props.lang, 'severity.' + severity)),
+    )
+  })
   var head = h20('div', { className: 'rt-section', style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' } },
-    h20('span', { className: 'rt-section-title', style: { margin: 0 } }, t20(props.lang, 'findings.title')),
-    h20('span', { className: 'rt-dim', style: { fontSize: 11 } }, t20(props.lang, 'findings.count', { n: findings.length })),
+    h20('h2', { className: 'rt-section-title', style: { margin: 0 } }, t20(props.lang, 'findings.title')),
+    h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'findings.count', { n: findings.length })),
     h20('span', { className: 'rt-spacer' }),
     h20(RT.Select, {
       value: filter,
       onChange: function (event) { setFilter(event.target.value) },
-      style: { width: 'auto', fontSize: 11 },
+      style: { width: 'auto', fontSize: 11.5 },
       'aria-label': t20(props.lang, 'findings.filter'),
     },
       h20('option', { value: 'all' }, t20(props.lang, 'common.all')),
@@ -3639,9 +4369,24 @@ RT.components.Findings = function (props) {
         return h20('option', { key: sev, value: sev }, t20(props.lang, 'severity.' + sev))
       }),
     ),
+    summary.length > 0 ? h20('div', { className: 'rt-row rt-sev-summary', style: { flexBasis: '100%', gap: 5 } }, summary) : null,
   )
-  if (findings.length === 0) return h20('div', null, head, h20(RT.Empty, { title: t20(props.lang, 'findings.empty'), icon: 'list' }))
-  if (visible.length === 0) return h20('div', null, head, h20(RT.Empty, { title: t20(props.lang, 'findings.empty'), icon: 'list' }))
+  if (findings.length === 0) {
+    return h20('div', null, head, h20(RT.Empty, {
+      title: t20(props.lang, 'findings.empty'),
+      icon: 'list',
+      hint: t20(props.lang, 'findings.emptyHint'),
+      action: props.onScope ? { label: t20(props.lang, 'status.settings'), onClick: props.onScope } : null,
+    }))
+  }
+  if (visible.length === 0) {
+    return h20('div', null, head, h20(RT.Empty, {
+      title: t20(props.lang, 'findings.empty'),
+      icon: 'list',
+      hint: t20(props.lang, 'findings.filterEmpty'),
+      action: { label: t20(props.lang, 'findings.showAll'), onClick: function () { setFilter('all') } },
+    }))
+  }
   return h20('div', null, head, h20('div', { className: 'rt-list', style: { padding: 10 } }, visible.map(function (node) {
     var severity = RT.fmt.severity(node)
     var meta = [
@@ -3649,12 +4394,23 @@ RT.components.Findings = function (props) {
       t20(props.lang, 'phase.' + node.phase),
       t20(props.lang, 'findings.status.' + node.status) || node.status,
     ].join(' · ')
-    return h20('div', { key: node.id, className: 'rt-item click', onClick: function () { props.onOpen(node) } },
+    function open() { props.onOpen(node) }
+    return h20('div', {
+      key: node.id,
+      className: 'rt-item click',
+      role: 'button',
+      tabIndex: 0,
+      'aria-label': node.title,
+      onClick: open,
+      onKeyDown: function (event) {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open() }
+      },
+    },
       h20('div', { className: 'rt-row', style: { alignItems: 'baseline' } },
         h20(RT.Sev, { severity: severity, score: node.cvss }),
         h20('strong', { style: { fontSize: 12.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: '1 1 auto' } }, node.title),
       ),
-      h20('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 3, wordBreak: 'break-word' } }, meta),
+      h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-word' } }, meta),
       h20('div', { className: 'rt-row', style: { marginTop: 5, gap: 4, flexWrap: 'wrap' } },
         node.cwe ? h20('span', { className: 'rt-chip' }, node.cwe) : null,
         node.owasp ? h20('span', { className: 'rt-chip' }, node.owasp) : null,
@@ -3662,7 +4418,7 @@ RT.components.Findings = function (props) {
         h20('span', { className: 'rt-spacer' }),
         h20(RT.Btn, {
           size: 'sm',
-          variant: node.status === 'reported' ? 'ghost' : 'primary',
+          variant: node.status === 'reported' ? 'ghost' : 'default',
           disabled: node.status === 'reported',
           onClick: function (event) { event.stopPropagation(); props.onPromote(node) },
         }, node.status === 'reported' ? t20(props.lang, 'findings.promoted') : t20(props.lang, 'findings.promote')),
@@ -3675,7 +4431,7 @@ RT.components.FindingModal = function (props) {
   var node = props.node
   var severity = RT.fmt.severity(node)
   return h20(RT.Modal, {
-    title: t20(props.lang, 'findings.detail'),
+    title: t20(props.lang, 'findings.title'),
     onClose: props.onClose,
     footer: [
       h20(RT.Btn, { key: 'verify', size: 'sm', onClick: function () { props.onVerify(node) } }, t20(props.lang, 'findings.verify')),
@@ -3687,7 +4443,7 @@ RT.components.FindingModal = function (props) {
     h20(RT.KV, { rows: [
       [t20(props.lang, 'findings.asset'), node.asset],
       [t20(props.lang, 'findings.phase'), t20(props.lang, 'phase.' + node.phase)],
-      [t20(props.lang, 'findings.status'), node.status],
+      [t20(props.lang, 'findings.status'), t20(props.lang, 'findings.status.' + node.status)],
       [t20(props.lang, 'findings.cvss'), node.cvss !== undefined ? String(node.cvss) : undefined],
       [t20(props.lang, 'findings.vector'), node.cvssVector],
       [t20(props.lang, 'findings.cwe'), node.cwe],
@@ -3695,9 +4451,9 @@ RT.components.FindingModal = function (props) {
       ['WSTG', node.wstg && node.wstg.length ? node.wstg.join(', ') : undefined],
       [t20(props.lang, 'inspector.created'), RT.fmt.time(node.createdAt)],
     ] }),
-    node.detail ? h20('div', null, h20('div', { className: 'rt-section-title' }, t20(props.lang, 'findings.detail')), h20('div', null, node.detail)) : null,
-    node.evidence ? h20('div', null, h20('div', { className: 'rt-section-title' }, t20(props.lang, 'findings.evidence')), h20('pre', { className: 'rt-code' }, node.evidence)) : null,
-    node.remediation ? h20('div', null, h20('div', { className: 'rt-section-title' }, t20(props.lang, 'findings.remediation')), h20('div', null, node.remediation)) : null,
+    node.detail ? h20('div', null, h20('h3', { className: 'rt-section-title' }, t20(props.lang, 'findings.detail')), h20('div', null, node.detail)) : null,
+    node.evidence ? h20('div', null, h20('h3', { className: 'rt-section-title' }, t20(props.lang, 'findings.evidence')), h20('pre', { className: 'rt-code' }, node.evidence)) : null,
+    node.remediation ? h20('div', null, h20('h3', { className: 'rt-section-title' }, t20(props.lang, 'findings.remediation')), h20('div', null, node.remediation)) : null,
   )
 }
 
@@ -3706,8 +4462,25 @@ RT.components.FindingModal = function (props) {
 RT.components.Assets = function (props) {
   var s = props.snapshot || {}
   var assets = s.assets || []
-  if (assets.length === 0) return h20(RT.Empty, { title: t20(props.lang, 'assets.empty'), icon: 'globe' })
-  return h20('div', { className: 'rt-list', style: { padding: 10 } }, assets.map(function (node) {
+  var topology = RT.components.Topology
+    ? h20(RT.components.Topology, {
+        snapshot: s,
+        lang: props.lang,
+        t: function (key, vars) { return t20(props.lang, key, vars) },
+        onSelect: props.onSelect,
+      })
+    : null
+  if (assets.length === 0) {
+    return h20('div', { className: 'rt-list', style: { padding: 10 } },
+      topology || h20(RT.Empty, {
+        title: t20(props.lang, 'assets.empty'),
+        icon: 'globe',
+        hint: t20(props.lang, 'assets.emptyHint'),
+        action: props.onScope ? { label: t20(props.lang, 'status.settings'), onClick: props.onScope } : null,
+      }),
+    )
+  }
+  return h20('div', { className: 'rt-list', style: { padding: 10 } }, topology, assets.map(function (node) {
     var meta = node.meta || {}
     return h20('div', { key: node.id, className: 'rt-item' },
       h20('div', { className: 'rt-row' },
@@ -3716,8 +4489,8 @@ RT.components.Assets = function (props) {
         h20('span', { className: 'rt-spacer' }),
         h20('span', { className: 'rt-chip' }, meta.kind || meta.type || 'asset'),
       ),
-      h20('div', { className: 'rt-mono rt-dim', style: { fontSize: 10.5, marginTop: 3, wordBreak: 'break-all' } }, node.asset || ''),
-      h20('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } },
+      h20('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-all' } }, node.asset || ''),
+      h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } },
         t20(props.lang, 'phase.' + node.phase),
         meta.service ? ' · ' + meta.service + (meta.port ? ':' + meta.port : '') : '',
         meta.technology ? ' · ' + meta.technology : '',
@@ -3765,7 +4538,7 @@ RT.components.ApprovalPrompt = function (props) {
       h20(RT.Btn, { key: 'once', size: 'sm', variant: 'primary', disabled: props.busy, onClick: function () { props.onResolve(approval.id, 'once') } }, t20(props.lang, 'approval.approveOnce')),
     ],
   },
-    h20('div', { className: 'rt-dim', style: { fontSize: 11 } }, t20(props.lang, 'approval.queue', { index: 1, total: pending.length })),
+    h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'approval.queue', { index: 1, total: pending.length })),
     h20('div', { className: 'rt-approval' },
       h20('div', { className: 'rt-row' },
         h20('strong', null, approval.tool),
@@ -3801,8 +4574,8 @@ RT.components.ApprovalsDrawer = function (props) {
           h20('span', { className: 'rt-spacer' }),
           h20(RT.Badge, { tone: approval.status === 'pending' ? 'danger' : 'neutral' }, t20(props.lang, 'approval.status.' + approval.status)),
         ),
-        h20('div', { className: 'rt-mono rt-dim', style: { fontSize: 11, marginTop: 3, wordBreak: 'break-all' } }, approval.command),
-        h20('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } }, RT.fmt.time(approval.createdAt), approval.target ? ' · ' + approval.target : ''),
+        h20('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-all' } }, approval.command),
+        h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } }, RT.fmt.time(approval.createdAt), approval.target ? ' · ' + approval.target : ''),
         approval.status === 'pending' ? h20('div', { className: 'rt-row', style: { marginTop: 5 } },
           h20(RT.Btn, { size: 'sm', variant: 'danger', onClick: function () { props.onResolve(approval.id, 'deny') } }, t20(props.lang, 'approval.deny')),
           h20(RT.Btn, { size: 'sm', onClick: function () { props.onResolve(approval.id, 'phase') } }, t20(props.lang, 'approval.approvePhase')),
@@ -3900,9 +4673,9 @@ RT.components.ToolManager = function (props) {
   },
     h30('div', { className: 'rt-row' },
       h30(RT.Badge, { tone: runtime === 'docker' ? 'default' : runtime === 'host' ? 'safe' : 'danger' }, String(runtime).toUpperCase()),
-      h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, installedCount + ' / ' + packages.length + ' ' + props.t('tools.curatedCount')),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, installedCount + ' / ' + packages.length + ' ' + props.t('tools.curatedCount')),
       h30('span', { className: 'rt-spacer' }),
-      h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, state.container && state.container.name ? state.container.name : ''),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, state.container && state.container.name ? state.container.name : ''),
     ),
     docker.available && state.container && state.container.state !== 'running'
       ? h30('div', { className: 'rt-banner safe' },
@@ -3928,7 +4701,7 @@ RT.components.ToolManager = function (props) {
       : null,
     runtime !== 'docker' ? h30('div', { className: 'rt-banner ' + (runtime === 'host' ? 'safe' : 'error') },
       props.t('tools.dockerHelp'),
-      docker.error ? h30('details', { className: 'rt-dim', style: { fontSize: 10.5, flexBasis: '100%', wordBreak: 'break-word' } },
+      docker.error ? h30('details', { className: 'rt-dim', style: { fontSize: 11.5, flexBasis: '100%', wordBreak: 'break-word' } },
         h30('summary', null, props.t('tools.dockerError')),
         h30('div', { className: 'rt-mono', style: { marginTop: 3 } }, String(docker.error).slice(0, 240)),
       ) : null,
@@ -3948,8 +4721,8 @@ RT.components.ToolManager = function (props) {
       h30('div', { className: 'rt-section-title' }, props.t('tools.searchResults')),
       results.length === 0 ? h30('div', { className: 'rt-dim' }, props.t('tools.noResults')) : results.slice(0, 40).map(function (pkg) {
         return h30('div', { key: pkg.name, className: 'rt-item' },
-          h30('div', { className: 'rt-row' }, h30('strong', { className: 'rt-mono' }, pkg.name), h30('span', { className: 'rt-spacer' }), h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, pkg.version || '')),
-          h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, pkg.description || ''),
+          h30('div', { className: 'rt-row' }, h30('strong', { className: 'rt-mono' }, pkg.name), h30('span', { className: 'rt-spacer' }), h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, pkg.version || '')),
+          h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, pkg.description || ''),
           h30('div', { className: 'rt-row', style: { marginTop: 4 } },
             h30(RT.Btn, {
               size: 'sm', variant: 'primary', disabled: busy === 'installTool' || runtime !== 'docker',
@@ -3967,10 +4740,10 @@ RT.components.ToolManager = function (props) {
           h30('strong', { className: 'rt-mono' }, pkg.name),
           h30('span', { className: 'rt-chip' }, pkg.category || 'utility'),
           h30('span', { className: 'rt-spacer' }),
-          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, pkg.installed ? (pkg.version || props.t('tools.installed')) : props.t('tools.notInstalled')),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, pkg.installed ? (pkg.version || props.t('tools.installed')) : props.t('tools.notInstalled')),
         ),
         h30('div', { className: 'rt-row', style: { marginTop: 4 } },
-          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, pkg.size ? props.t('tools.size') + ': ' + pkg.size : '', pkg.lastUpdated ? ' · ' + pkg.lastUpdated : ''),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, pkg.size ? props.t('tools.size') + ': ' + pkg.size : '', pkg.lastUpdated ? ' · ' + pkg.lastUpdated : ''),
           h30('span', { className: 'rt-spacer' }),
           pkg.installed
             ? h30(RT.Btn, { size: 'sm', variant: 'danger', disabled: busy === 'removeTool' || runtime !== 'docker', title: props.t('tools.containerRequired'), onClick: function () { setConfirm(pkg) } }, props.t('tools.remove'))
@@ -4384,10 +5157,10 @@ RT.components.Wordlists = function (props) {
         h30('span', { className: 'rt-spacer' }),
       ),
       h30('div', { className: 'rt-row', style: { marginTop: 3 } },
-        h30('span', { className: aiReady ? 'rt-ok' : 'rt-dim', style: { fontSize: 11, minWidth: 0, wordBreak: 'break-word' } }, aiStatusText),
+        h30('span', { className: aiReady ? 'rt-ok' : 'rt-dim', style: { fontSize: 11.5, minWidth: 0, wordBreak: 'break-word' } }, aiStatusText),
       ),
       aiOpen ? h30('div', { id: 'rt-wordlist-ai-panel', className: 'rt-col', style: { gap: 8, marginTop: 8, minWidth: 0 } },
-        h30('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.subtitle')),
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.subtitle')),
         h30('div', { className: 'rt-col', style: { gap: 6 } },
           h30(RT.Field, { label: props.t('wordlists.ai.base') },
             h30(RT.Select, {
@@ -4461,7 +5234,7 @@ RT.components.Wordlists = function (props) {
             }),
             h30('span', null, props.t('wordlists.ai.includeContext')),
           ),
-          h30('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.includeContextHint')),
+          h30('div', { className: 'rt-dim', style: { fontSize: 11.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.includeContextHint')),
           aiConsent ? h30('div', { className: 'rt-row', style: { gap: 4, marginTop: 2, minWidth: 0 } },
             context.target ? h30('span', { className: 'rt-chip rt-mono', title: context.target, style: { maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', display: 'inline-block' } }, context.target) : null,
             context.technologies.slice(0, 6).map(function (technology) {
@@ -4470,7 +5243,7 @@ RT.components.Wordlists = function (props) {
             context.observedPaths.slice(0, 3).map(function (path) {
               return h30('span', { key: path, className: 'rt-chip rt-mono', title: path, style: { maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', display: 'inline-block' } }, path)
             }),
-            context.observedPaths.length > 3 ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, '+' + (context.observedPaths.length - 3)) : null,
+            context.observedPaths.length > 3 ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, '+' + (context.observedPaths.length - 3)) : null,
           ) : null,
         ),
         h30('div', { 'aria-live': 'polite', 'aria-atomic': 'true', className: 'rt-col', style: { gap: 6, minWidth: 0 } },
@@ -4487,14 +5260,14 @@ RT.components.Wordlists = function (props) {
               h30('strong', null, props.t('wordlists.ai.result')),
               h30('span', { className: 'rt-spacer' }),
               aiResult.provider || aiResult.model
-                ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.provider', { provider: aiResult.provider || '—', model: aiResult.model || '—' }))
+                ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.provider', { provider: aiResult.provider || '—', model: aiResult.model || '—' }))
                 : null,
             ),
             h30('div', { className: 'rt-row' },
               h30(RT.Badge, { tone: 'default' }, props.t('wordlists.ai.added', { n: Number(aiResult.added) || 0 })),
               h30(RT.Badge, { tone: 'neutral' }, props.t('wordlists.ai.overlap', { n: Number(aiResult.overlap) || 0 })),
             ),
-            aiResult.list ? h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 10.5, wordBreak: 'break-all' } },
+            aiResult.list ? h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 11.5, wordBreak: 'break-all' } },
               props.t('wordlists.ai.savedAs', { name: aiResult.list.name || aiResult.list.id || '' }),
               aiResult.list.containerPath ? h30('div', { style: { wordBreak: 'break-all' } }, aiResult.list.containerPath) : null,
             ) : null,
@@ -4511,7 +5284,7 @@ RT.components.Wordlists = function (props) {
             ) : null,
           ) : null,
         ),
-        h30('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } },
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5, wordBreak: 'break-word' } },
           props.t('wordlists.ai.adapt') + ' · ',
           h30('code', { className: 'rt-mono' }, 'pentest_wordlist_adapt'),
           ' — ',
@@ -4519,7 +5292,7 @@ RT.components.Wordlists = function (props) {
         ),
       ) : null,
     ),
-    h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, props.t('wordlists.legal')),
+    h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('wordlists.legal')),
     note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe') }, note.text) : null,
     h30('div', { className: 'rt-row' },
       h30('select', {
@@ -4558,14 +5331,14 @@ RT.components.Wordlists = function (props) {
           h30('span', { className: 'rt-chip' }, item.category || 'custom'),
           isAi ? h30(RT.Badge, { tone: 'default' }, props.t('wordlists.ai.source')) : null,
           h30('span', { className: 'rt-spacer' }),
-          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, item.lines ? item.lines + ' ' + props.t('wordlists.lines') : '', item.size ? ' · ' + RT.fmt.bytes(item.size) : ''),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, item.lines ? item.lines + ' ' + props.t('wordlists.lines') : '', item.size ? ' · ' + RT.fmt.bytes(item.size) : ''),
         ),
-        h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 10.5, marginTop: 2, wordBreak: 'break-all' } }, item.containerPath || item.hostPath || ''),
+        h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 11.5, marginTop: 2, wordBreak: 'break-all' } }, item.containerPath || item.hostPath || ''),
         isAi ? h30('div', { className: 'rt-row', style: { marginTop: 2, gap: 6 } },
-          info.model ? h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 10.5, wordBreak: 'break-all' } }, info.model) : null,
-          info.generatedAt ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, RT.fmt.time(info.generatedAt)) : null,
+          info.model ? h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 11.5, wordBreak: 'break-all' } }, info.model) : null,
+          info.generatedAt ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.time(info.generatedAt)) : null,
           info.hits !== null || info.misses !== null
-            ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } },
+            ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } },
               props.t('wordlists.ai.hits') + ': ' + String(info.hits === null ? 0 : info.hits) + ' · ' + props.t('wordlists.ai.misses') + ': ' + String(info.misses === null ? 0 : info.misses))
             : null,
         ) : null,
@@ -4582,7 +5355,7 @@ RT.components.Wordlists = function (props) {
       width: 620,
       footer: h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setPreview(null) } }, props.t('common.close')),
     },
-      h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, (preview.lines || []).length + ' ' + props.t('wordlists.linesShown')),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, (preview.lines || []).length + ' ' + props.t('wordlists.linesShown')),
       h30('pre', { className: 'rt-code', style: { maxHeight: 420 } }, (preview.lines || []).join('\n')),
     ) : null,
     feedbackList ? h30(RT.Modal, {
@@ -4593,7 +5366,7 @@ RT.components.Wordlists = function (props) {
         h30(RT.Btn, { key: 'save', size: 'sm', variant: 'primary', disabled: feedbackBusy, onClick: saveFeedback }, props.t('common.save')),
       ],
     },
-      h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, (feedbackList.name || feedbackList.id) + ' · ' + (feedbackList.category || 'custom')),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, (feedbackList.name || feedbackList.id) + ' · ' + (feedbackList.category || 'custom')),
       h30(RT.Field, { label: props.t('wordlists.ai.hits') },
         h30(RT.Textarea, {
           value: feedbackHits,
@@ -4621,6 +5394,12 @@ RT.components.Wordlists = function (props) {
 RT.components.Osint = function (props) {
   var s = props.snapshot || {}
   var services = (s.osint && s.osint.services) || []
+  var filterHook = RT.React.useState('all')
+  var filter = filterHook[0]
+  var setFilter = filterHook[1]
+  var categories = ['all']
+  services.forEach(function (service) { if (service.category && categories.indexOf(service.category) < 0) categories.push(service.category) })
+  var visible = filter === 'all' ? services : services.filter(function (service) { return service.category === filter })
   var keyHook = RT.React.useState({})
   var keyDraft = keyHook[0]
   var setKeyDraft = keyHook[1]
@@ -4673,19 +5452,23 @@ RT.components.Osint = function (props) {
   }
 
   return h30(RT.Drawer, { title: props.t('osint.title'), icon: 'globe', onClose: props.onClose },
-    h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, props.t('osint.keyHelp')),
+    h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('osint.keyHelp')),
     note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe') }, note.text) : null,
-    services.length === 0 ? h30(RT.Empty, { title: props.t('osint.empty'), icon: 'globe' }) : services.map(function (service) {
+    services.length ? h30('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 5, margin: '6px 0 2px' } }, categories.map(function (category) { return h30('button', { key: category, type: 'button', className: 'rt-chip', 'aria-pressed': filter === category, onClick: function () { setFilter(category) }, style: { cursor: 'pointer' } }, category === 'all' ? props.t('osint.all') : category + ' · ' + services.filter(function (service) { return service.category === category }).length) })) : null,
+    filter === 'darkweb' || filter === 'breach' ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, margin: '4px 0' } }, props.t('osint.legalWarning')) : null,
+    services.length === 0 ? h30(RT.Empty, { title: props.t('osint.empty'), icon: 'globe' }) : visible.map(function (service) {
       return h30('div', { key: service.id, className: 'rt-item' },
         h30('div', { className: 'rt-row' },
           h30('strong', null, service.name || service.id),
           h30('span', { className: 'rt-chip' }, service.category || 'osint'),
+          service.darkweb ? h30(RT.Badge, { tone: 'safe' }, props.t('osint.darkweb')) : null,
+          service.leak ? h30(RT.Badge, { tone: 'danger' }, props.t('osint.leak')) : null,
           h30('span', { className: 'rt-spacer' }),
           h30(RT.Badge, { tone: service.configured ? 'default' : 'neutral' }, service.configured ? props.t('osint.configured') : props.t('osint.notConfigured')),
           service.paid ? h30(RT.Badge, { tone: 'safe' }, props.t('osint.paid')) : null,
         ),
-        service.quota !== undefined && service.quota !== null ? h30('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('osint.quota') + ': ' + String(service.quota), service.usage !== undefined ? ' · ' + String(service.usage) : '') : null,
-        service.lastError ? h30('div', { className: 'rt-err', style: { fontSize: 10.5 } }, String(service.lastError).slice(0, 200)) : null,
+        service.quota !== undefined && service.quota !== null ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('osint.quota') + ': ' + String(service.quota), service.usage !== undefined ? ' · ' + String(service.usage) : '') : null,
+        service.lastError ? h30('div', { className: 'rt-err', style: { fontSize: 11.5 } }, String(service.lastError).slice(0, 200)) : null,
         h30('div', { className: 'rt-row', style: { marginTop: 5 } },
           h30(RT.Input, {
             type: 'password', placeholder: props.t('osint.keyPlaceholder'),
@@ -4750,7 +5533,7 @@ RT.components.CompletionCard = function (props) {
     if (busy || complete || !canComplete) return
     setBusy(true)
     setNote(null)
-    Promise.resolve(props.act('completeEngagement', { formats: ['md', 'pdf', 'json'] })).then(function (response) {
+    Promise.resolve(props.act('completeEngagement', { formats: ['md', 'html', 'pdf', 'docx', 'json'] })).then(function (response) {
       var value = response && response.result ? response.result : null
       setBusy(false)
       setNote({ kind: 'ok', text: value && value.message ? String(value.message) : props.t('completion.success') })
@@ -4774,26 +5557,26 @@ RT.components.CompletionCard = function (props) {
       h30('span', { className: 'rt-chip' }, props.t('completion.findings') + ': ' + findings),
       h30('span', { className: 'rt-chip' }, props.t('completion.verifiedFindings') + ': ' + verified),
       h30('span', { className: 'rt-chip' }, props.t('completion.evidence') + ': ' + evidenceCount),
-      evidenceBytes ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, RT.fmt.bytes(evidenceBytes)) : null,
+      evidenceBytes ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.bytes(evidenceBytes)) : null,
     ),
     h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } },
       openPhases.length
         ? props.t('completion.openPhases') + ': ' + openPhases.map(function (id) { return props.t('phase.' + id) }).join(', ')
         : props.t('completion.allClosed'),
     ),
-    openPhases.length ? h30('div', { className: 'rt-dim', style: { fontSize: 11, lineHeight: 1.4 } }, props.t('completion.closeHint')) : null,
+    openPhases.length ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, lineHeight: 1.4 } }, props.t('completion.closeHint')) : null,
     h30('div', { className: 'rt-row' },
       h30(RT.Btn, {
         size: 'sm',
-        variant: 'primary',
+        variant: complete ? 'default' : 'primary',
         disabled: busy || complete || !canComplete,
         onClick: finish,
         title: props.t('completion.finish'),
       }, busy ? props.t('completion.finishing') : props.t('completion.finish')),
-      complete ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('completion.alreadyComplete')) : null,
-      !complete && !canComplete ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('completion.finishBlocked')) : null,
+      complete ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.alreadyComplete')) : null,
+      !complete && !canComplete ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishBlocked')) : null,
     ),
-    h30('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('completion.finishHint')),
+    h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishHint')),
     note ? h30('div', {
       className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'),
       role: note.kind === 'error' ? 'alert' : 'status',
@@ -4838,7 +5621,20 @@ RT.components.ReportPanel = function (props) {
     }).catch(function (error) { setBusy(false); setNote({ kind: 'error', text: String(error.message || error) }) })
   }
 
-  var formats = ['md', 'html', 'pdf', 'json', 'slides']
+  function exportBundle() {
+    if (busy) return
+    setBusy(true)
+    setNote(null)
+    props.act('exportBundle', {}).then(function (response) {
+      setBusy(false)
+      var value = response ? response.result : null
+      var text = value && value.file ? props.t('toast.bundleReady') + ': ' + value.file : props.t('toast.bundleReady')
+      if (value && value.entries) text += ' · ' + value.entries + ' files · ' + RT.fmt.bytes(value.bytes)
+      setNote({ kind: 'ok', text: text })
+    }).catch(function (error) { setBusy(false); setNote({ kind: 'error', text: String(error.message || error) }) })
+  }
+
+  var formats = ['md', 'html', 'pdf', 'docx', 'json', 'slides']
   return h30('div', { className: 'rt-pane' },
     h30('div', { className: 'rt-section' },
       h30(RT.components.CompletionCard, {
@@ -4850,7 +5646,7 @@ RT.components.ReportPanel = function (props) {
       }),
     ),
     h30('div', { className: 'rt-section' },
-      h30('div', { className: 'rt-section-title' },
+      h30('h2', { className: 'rt-section-title' },
         props.t('report.title'),
         reportFinal || reportDraft
           ? h30(RT.Badge, { tone: reportTone, title: props.t('completion.status') }, props.t(reportFinal ? 'completion.final' : 'completion.draft'))
@@ -4865,16 +5661,23 @@ RT.components.ReportPanel = function (props) {
           onChange: setFormat,
         }),
         h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy, onClick: generate }, busy ? props.t('report.generating') : props.t('report.generate')),
+        h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy, title: props.t('report.bundleHint'), onClick: exportBundle }, busy ? props.t('report.bundling') : props.t('report.bundle')),
       ),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('report.bundleHint')),
       note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'), style: { marginTop: 8 } }, note.text) : null,
-      report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
+      report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
       reportFinal && Array.isArray(report.formats) && report.formats.length
-        ? h30('div', { className: 'rt-dim', style: { fontSize: 11, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
+        ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
         : null,
     ),
     h30('div', { className: 'rt-section' },
-      h30('div', { className: 'rt-section-title' }, props.t('report.history')),
-      list.length === 0 ? h30(RT.Empty, { title: props.t('report.empty'), icon: 'file' }) : h30('div', { className: 'rt-list' }, list.map(function (item) {
+      h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
+      list.length === 0 ? h30(RT.Empty, {
+        title: props.t('report.empty'),
+        icon: 'file',
+        hint: props.t('report.emptyHint'),
+        action: { label: props.t('report.generate'), onClick: generate, variant: 'default' },
+      }) : h30('div', { className: 'rt-list' }, list.map(function (item) {
         var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
         var current = report.lastId === item.id
         var badgeKey = current ? (reportFinal ? 'completion.final' : (reportDraft ? 'completion.draft' : null)) : null
@@ -4882,13 +5685,13 @@ RT.components.ReportPanel = function (props) {
           h30('div', { className: 'rt-row' },
             h30('strong', { className: 'rt-mono' }, item.format ? item.format.toUpperCase() : 'FILE'),
             badgeKey ? h30(RT.Badge, { tone: reportFinal ? 'default' : 'neutral' }, props.t(badgeKey)) : null,
-            h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, (item.file || '').split('/').pop()),
+            h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, (item.file || '').split('/').pop()),
             h30('span', { className: 'rt-spacer' }),
-            h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, RT.fmt.bytes(item.bytes || 0)),
+            h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.bytes(item.bytes || 0)),
             h30('a', { className: 'rt-btn sm', href: href, download: true }, h30(RT.Icon, { name: 'download' }), props.t('report.download')),
           ),
-          h30('div', { className: 'rt-mono rt-dim', style: { fontSize: 10, marginTop: 2, wordBreak: 'break-all' } }, item.file || item.id),
-          h30('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } }, RT.fmt.time(item.generatedAt)),
+          h30('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 2, wordBreak: 'break-all' } }, item.file || item.id),
+          h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } }, RT.fmt.time(item.generatedAt)),
         )
       })),
     ),
@@ -4912,16 +5715,16 @@ RT.components.Audit = function (props) {
   return h30('div', null,
     h30('div', { className: 'rt-section', style: { display: 'flex', alignItems: 'center', gap: 8, paddingBottom: 4 } },
       h30('span', { className: 'rt-section-title', style: { margin: 0 } }, t30(props.lang, 'audit.title')),
-      h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, t30(props.lang, 'audit.rows', { n: records.length })),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t30(props.lang, 'audit.rows', { n: records.length })),
     ),
     h30('div', { className: 'rt-list', style: { padding: '0 10px 10px' } }, records.map(function (record, index) {
       var item = record && typeof record === 'object' ? record : { detail: record }
       return h30('div', { key: index, className: 'rt-item' },
         h30('div', { className: 'rt-row' },
           h30('span', { className: 'rt-chip' }, String(item.type || 'event')),
-          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, String(item.actor || 'system')),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, String(item.actor || 'system')),
           h30('span', { className: 'rt-spacer' }),
-          h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 10.5 } }, RT.fmt.clock(item.ts)),
+          h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 11.5 } }, RT.fmt.clock(item.ts)),
         ),
         h30('div', { style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-word' } }, wordlistAuditText(item.detail)),
       )
@@ -4968,6 +5771,40 @@ RT.components.ScopeDrawer = function (props) {
   var error = errorHook[0]
   var setError = errorHook[1]
   var busy = Boolean(props.busy)
+  var aiPromptHook = RT.React.useState('')
+  var aiPrompt = aiPromptHook[0]
+  var setAiPrompt = aiPromptHook[1]
+  var aiBusyHook = RT.React.useState(false)
+  var aiBusy = aiBusyHook[0]
+  var setAiBusy = aiBusyHook[1]
+  var aiInfoHook = RT.React.useState(null)
+  var aiInfo = aiInfoHook[0]
+  var setAiInfo = aiInfoHook[1]
+
+  function buildWithAI() {
+    if (!aiPrompt.trim() || aiBusy) return
+    setAiBusy(true)
+    setError('')
+    setAiInfo(null)
+    props.act('scopeAiDraft', { prompt: aiPrompt.trim(), lang: props.lang }).then(function (response) {
+      setAiBusy(false)
+      var value = response ? response.result : null
+      if (!value || value.ok === false) {
+        setError((value && (value.detail || value.error)) || props.t('common.error'))
+        return
+      }
+      if (value.name && !name.trim()) setName(value.name)
+      if (value.client && !client.trim()) setClient(value.client)
+      setTargets((value.scope.targets || []).join('\n'))
+      setCidrs((value.scope.cidrs || []).join('\n'))
+      setDomains((value.scope.domains || []).join('\n'))
+      setExclusions((value.scope.exclusions || []).join('\n'))
+      setAiInfo(value)
+    }).catch(function (err) {
+      setAiBusy(false)
+      setError(String(err && err.message || err))
+    })
+  }
 
   function scopePayload() {
     return {
@@ -5007,13 +5844,40 @@ RT.components.ScopeDrawer = function (props) {
     error ? h30('div', { className: 'rt-banner error' }, error) : null,
     h30(RT.Field, { label: props.t('start.name') }, h30(RT.Input, { value: name, onChange: function (event) { setName(event.target.value) } })),
     h30(RT.Field, { label: props.t('start.client') }, h30(RT.Input, { value: client, onChange: function (event) { setClient(event.target.value) } })),
+    h30('div', { className: 'rt-ai-scope' },
+      h30('div', { className: 'rt-section-title', style: { marginBottom: 4 } }, props.t('scope.ai.title')),
+      h30(RT.Field, { label: props.t('scope.ai.prompt') },
+        h30(RT.Textarea, {
+          value: aiPrompt,
+          placeholder: props.t('scope.ai.placeholder'),
+          onChange: function (event) { setAiPrompt(event.target.value) },
+          style: { minHeight: 64 },
+        }),
+      ),
+      h30('div', { className: 'rt-row', style: { gap: 8, alignItems: 'center', flexWrap: 'wrap' } },
+        h30(RT.Btn, { size: 'sm', onClick: buildWithAI, disabled: aiBusy || !aiPrompt.trim(), 'aria-busy': aiBusy ? 'true' : 'false' }, aiBusy ? props.t('scope.ai.busy') : props.t('scope.ai.build')),
+        h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('scope.ai.hint')),
+      ),
+      aiInfo ? h30('div', { className: 'rt-item', style: { marginTop: 6 } },
+        h30('div', { className: 'rt-row' },
+          h30('span', { className: 'rt-chip' }, props.t('scope.ai.confidence') + ': ' + Math.round(Number(aiInfo.confidence || 0) * 100) + '%'),
+          aiInfo.provider ? h30('span', { className: 'rt-dim' }, String(aiInfo.provider) + (aiInfo.model ? ' / ' + aiInfo.model : '')) : null,
+        ),
+        aiInfo.summary ? h30('div', { style: { fontSize: 11.5, marginTop: 4 } }, String(aiInfo.summary)) : null,
+        (aiInfo.assumptions || []).length ? h30('div', { style: { fontSize: 11.5, marginTop: 4 } },
+          h30('strong', null, props.t('scope.ai.assumptions') + ': '),
+          (aiInfo.assumptions || []).slice(0, 6).join(' · '),
+        ) : null,
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('scope.ai.applied')),
+      ) : null,
+    ),
     h30('div', { className: 'rt-grid2' },
       h30(RT.Field, { label: props.t('scope.targets') }, h30(RT.Textarea, { value: targets, placeholder: props.t('scope.placeholder'), onChange: function (event) { setTargets(event.target.value) } })),
       h30(RT.Field, { label: props.t('scope.exclusions') }, h30(RT.Textarea, { value: exclusions, placeholder: props.t('scope.placeholder'), onChange: function (event) { setExclusions(event.target.value) } })),
       h30(RT.Field, { label: props.t('scope.cidrs') }, h30(RT.Textarea, { value: cidrs, placeholder: '10.0.0.0/24', onChange: function (event) { setCidrs(event.target.value) }, style: { minHeight: 48 } })),
       h30(RT.Field, { label: props.t('scope.domains') }, h30(RT.Textarea, { value: domains, placeholder: 'example.com', onChange: function (event) { setDomains(event.target.value) }, style: { minHeight: 48 } })),
     ),
-    h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy, onClick: saveScope }, started ? props.t('scope.save') : props.t('start.button')),
+    h30(RT.Btn, { size: 'sm', variant: roe.accepted ? 'primary' : 'default', disabled: busy, onClick: saveScope }, started ? props.t('scope.save') : props.t('start.button')),
     h30('div', { className: 'rt-divider' }),
     h30('div', { className: 'rt-section-title' }, props.t('roe.title')),
     roe.accepted
@@ -5030,7 +5894,7 @@ RT.components.ScopeDrawer = function (props) {
           h30('input', { type: 'checkbox', checked: confirmed, onChange: function (event) { setConfirmed(event.target.checked) }, style: { marginTop: 2 } }),
           h30('span', null, props.t('roe.confirm')),
         ),
-        h30('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('roe.disclaimer')),
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('roe.disclaimer')),
         h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy || !confirmed, onClick: accept }, props.t('roe.accept')),
       ),
   )
@@ -6490,6 +7354,2239 @@ RT.components.EvidenceDrawer = function EvidenceDrawer(props) {
   )
 }
 
+/* ===== 70-topology.js ===== */
+/* Target topology */
+/* Engagement-scoped target topology for the Assets tab. The model builder and layered
+   layout are pure functions exposed on RT.topologyModel so the host can test them without
+   a DOM. The component renders a plain SVG with no external dependencies, keeps the
+   height bounded, and never edits global CSS. */
+
+var TOPO_MAX_NODES = 120;
+var TOPO_MAX_EDGES = 200;
+var TOPO_MAX_CHILDREN = 40;
+var TOPO_NODE_W = 216;
+var TOPO_NODE_H = 96;
+var TOPO_NODE_GAP = 24;
+var TOPO_CLUSTER_GAP = 30;
+var TOPO_PAD = 28;
+var TOPO_GRID = 8;
+var TOPO_CORNER_R = 6;
+var TOPO_CLUSTER_HEAD = 24;
+var TOPO_MIN_K = 0.16;
+var TOPO_MAX_K = 3.2;
+var TOPO_FIT_MIN_K = 0.5;
+var TOPO_MINIMAP_W = 140;
+var TOPO_MINIMAP_H = 84;
+var TOPO_MINIMAP_NODES = 14;
+
+var TOPO_EDGE_KINDS = [
+  'spawns',
+  'yields',
+  'derived_from',
+  'proves',
+  'parent',
+  'hosts',
+  'runs_on',
+  'identifies'
+];
+
+var TOPO_TYPE_ORDER = ['engagement', 'target', 'goal', 'intent', 'fact', 'asset', 'service', 'finding'];
+
+var TOPO_TYPE_PRIORITY = {
+  engagement: 0,
+  asset: 1,
+  finding: 2,
+  goal: 3,
+  intent: 4,
+  fact: 5,
+  target: 6,
+  service: 7
+};
+
+var TOPO_TYPE_LABEL = {
+  engagement: 'Engagement',
+  target: 'Target',
+  goal: 'Goal',
+  intent: 'Intent',
+  fact: 'Fact',
+  asset: 'Asset',
+  service: 'Service',
+  finding: 'Finding'
+};
+
+var TOPO_EDGE_LABEL = {
+  spawns: 'spawns',
+  yields: 'yields',
+  derived_from: 'derived from',
+  proves: 'proves',
+  parent: 'parent',
+  hosts: 'hosts',
+  runs_on: 'runs on',
+  identifies: 'identifies'
+};
+
+var TOPO_SEV_ORDER = ['critical', 'high', 'medium', 'low', 'info'];
+
+var TOPO_SEV_LABEL = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low', info: 'Info' };
+
+var TOPO_SEV_TOKEN = {
+  critical: 'var(--dsw-alias-state-error-primary, var(--rt-critical, currentColor))',
+  high: 'var(--dsw-alias-state-warn-primary, var(--rt-high, currentColor))',
+  medium: 'var(--dsw-alias-state-warn-secondary, var(--rt-medium, currentColor))',
+  low: 'var(--dsw-alias-link, var(--rt-low, currentColor))',
+  info: 'var(--dsw-alias-label-tertiary, currentColor)'
+};
+
+var TOPO_SEV_WEIGHT = { critical: 5, high: 4, medium: 3, low: 2, info: 1 };
+
+var TOPO_TYPE_COLOR = {
+  engagement: 'var(--rt-accent, var(--dsw-alias-state-business-primary, currentColor))',
+  target: 'var(--rt-accent, var(--dsw-alias-state-business-primary, currentColor))',
+  goal: 'var(--rt-goal, var(--dsw-alias-state-business-primary, currentColor))',
+  intent: 'var(--rt-intent, var(--dsw-alias-state-business-primary, currentColor))',
+  fact: 'var(--rt-fact, var(--dsw-alias-state-success-primary, currentColor))',
+  asset: 'var(--rt-asset, var(--dsw-alias-state-warn-primary, currentColor))',
+  service: 'var(--dsw-alias-state-success-primary, var(--rt-fact, currentColor))',
+  finding: 'var(--dsw-alias-state-error-primary, var(--rt-finding, currentColor))'
+};
+
+var TOPO_STATUS_COLOR = {
+  verified: 'var(--dsw-alias-state-success-primary, currentColor)',
+  exploited: 'var(--dsw-alias-state-success-primary, currentColor)',
+  reported: 'var(--dsw-alias-state-business-primary, currentColor)',
+  discovered: 'var(--dsw-alias-label-tertiary, currentColor)',
+  observed: 'var(--dsw-alias-label-tertiary, currentColor)',
+  open: 'var(--dsw-alias-label-tertiary, currentColor)',
+  running: 'var(--dsw-alias-state-warn-primary, currentColor)',
+  pending: 'var(--dsw-alias-state-warn-primary, currentColor)',
+  failed: 'var(--dsw-alias-state-error-primary, currentColor)',
+  denied: 'var(--dsw-alias-state-error-primary, currentColor)'
+};
+
+var TOPO_EDGE_STYLE = {
+  spawns: { color: 'var(--dsw-alias-label-tertiary, currentColor)', width: 1.4, dash: '6 5', arrow: false },
+  yields: { color: 'var(--dsw-alias-label-secondary, currentColor)', width: 1.7, dash: '', arrow: true },
+  derived_from: { color: 'var(--dsw-alias-label-tertiary, currentColor)', width: 1.4, dash: '2 4', arrow: true },
+  proves: { color: 'var(--rt-accent, var(--dsw-alias-state-business-primary, currentColor))', width: 2.4, dash: '', arrow: true },
+  parent: { color: 'var(--dsw-alias-border-l3, currentColor)', width: 1, dash: '', arrow: false },
+  hosts: { color: 'var(--dsw-alias-state-success-primary, currentColor)', width: 1.5, dash: '5 4', arrow: true },
+  runs_on: { color: 'var(--dsw-alias-state-warn-primary, currentColor)', width: 1.7, dash: '3 3', arrow: true },
+  identifies: { color: 'var(--dsw-alias-link, currentColor)', width: 1.4, dash: '1 4', arrow: true }
+};
+
+var TOPO_TEXT = 'var(--dsw-alias-label-primary, currentColor)';
+var TOPO_MUTED = 'var(--dsw-alias-label-secondary, currentColor)';
+var TOPO_FAINT = 'var(--dsw-alias-label-tertiary, currentColor)';
+var TOPO_NODE_BG = 'var(--dsw-alias-card-fill, var(--dsw-alias-bg-layer-1, transparent))';
+var TOPO_NODE_BORDER = 'var(--dsw-alias-border-l3, currentColor)';
+var TOPO_ACCENT = 'var(--rt-accent, var(--dsw-alias-state-business-primary, currentColor))';
+
+/* ------------------------------------------------------------------ helpers */
+
+function topoArr(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+function topoIsObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function topoText(value, fallback) {
+  if (value === null || value === undefined) return fallback === undefined ? '' : fallback;
+  var text = String(value);
+  return text ? text : (fallback === undefined ? '' : fallback);
+}
+
+function topoNum(value) {
+  var num = Number(value);
+  return isFinite(num) ? num : null;
+}
+
+function topoClamp(value, min, max) {
+  var num = topoNum(value);
+  if (num === null) return min;
+  if (num < min) return min;
+  if (num > max) return max;
+  return num;
+}
+
+function topoRound(value) {
+  return Math.round(Number(value) * 10) / 10;
+}
+
+function topoSnap(value, grid) {
+  var step = grid || TOPO_GRID;
+  var num = Number(value);
+  if (!isFinite(num)) return 0;
+  return Math.round(num / step) * step;
+}
+
+function topoSnapUp(value, grid) {
+  var step = grid || TOPO_GRID;
+  var num = Number(value);
+  if (!isFinite(num)) return 0;
+  return Math.ceil(num / step) * step;
+}
+
+/* Orthogonal routing with 6px rounded corners: no beziers cutting across node
+   bodies, and every segment is axis-aligned. */
+function topoRoundedPath(points, radius) {
+  var pts = points || [];
+  if (!pts.length) return '';
+  var r = radius === undefined ? TOPO_CORNER_R : radius;
+  var d = 'M ' + topoRound(pts[0][0]) + ' ' + topoRound(pts[0][1]);
+  for (var i = 1; i < pts.length - 1; i += 1) {
+    var prev = pts[i - 1];
+    var cur = pts[i];
+    var next = pts[i + 1];
+    var d1 = Math.hypot(cur[0] - prev[0], cur[1] - prev[1]);
+    var d2 = Math.hypot(next[0] - cur[0], next[1] - cur[1]);
+    var rr = Math.min(r, d1 / 2, d2 / 2);
+    if (rr < 0.5) {
+      d += ' L ' + topoRound(cur[0]) + ' ' + topoRound(cur[1]);
+      continue;
+    }
+    var ax = cur[0] + ((prev[0] - cur[0]) / (d1 || 1)) * rr;
+    var ay = cur[1] + ((prev[1] - cur[1]) / (d1 || 1)) * rr;
+    var bx = cur[0] + ((next[0] - cur[0]) / (d2 || 1)) * rr;
+    var by = cur[1] + ((next[1] - cur[1]) / (d2 || 1)) * rr;
+    d += ' L ' + topoRound(ax) + ' ' + topoRound(ay) +
+      ' Q ' + topoRound(cur[0]) + ' ' + topoRound(cur[1]) + ' ' + topoRound(bx) + ' ' + topoRound(by);
+  }
+  var last = pts[pts.length - 1];
+  d += ' L ' + topoRound(last[0]) + ' ' + topoRound(last[1]);
+  return d;
+}
+
+function topoNorm(value) {
+  return topoText(value).trim().toLowerCase();
+}
+
+function topoTargetKey(value) {
+  var text = topoNorm(value);
+  text = text.replace(/^[a-z]+:\/\//, '').replace(/\/+$/, '');
+  return text;
+}
+
+function topoHostOnly(value) {
+  var text = topoTargetKey(value);
+  var slash = text.indexOf('/');
+  if (slash >= 0) text = text.slice(0, slash);
+  var colon = text.indexOf(':');
+  if (colon >= 0) text = text.slice(0, colon);
+  return text;
+}
+
+function topoSlug(value) {
+  var text = topoNorm(value).replace(/[^a-z0-9._:-]+/g, '-').replace(/^-+|-+$/g, '');
+  return text.slice(0, 72);
+}
+
+function topoMakeId(prefix, value, index) {
+  var slug = topoSlug(value) || 'node';
+  return prefix + ':' + slug + ':' + String(index);
+}
+
+function topoTruncate(value, limit) {
+  var text = topoText(value);
+  if (text.length <= limit) return text;
+  return text.slice(0, Math.max(1, limit - 1)) + '\u2026';
+}
+
+function topoWrapLines(value, maxChars, maxLines) {
+  var text = topoText(value).replace(/\s+/g, ' ').trim();
+  var limit = Math.max(6, Math.floor(maxChars) || 6);
+  var lines = [];
+  var rest = text;
+  while (rest && lines.length < maxLines) {
+    if (rest.length <= limit) {
+      lines.push(rest);
+      rest = '';
+      break;
+    }
+    var cut = rest.lastIndexOf(' ', limit);
+    if (cut < Math.floor(limit * 0.55)) cut = limit;
+    lines.push(rest.slice(0, cut).replace(/\s+$/, ''));
+    rest = rest.slice(cut).replace(/^\s+/, '');
+  }
+  if (!lines.length) lines.push('');
+  if (rest && lines.length) {
+    /* Content was dropped: make the truncation visible instead of ending on a
+       half word that looks like a rendering bug. */
+    var last = lines[lines.length - 1].replace(/\s+$/, '');
+    if (last.length >= limit - 1) last = last.slice(0, Math.max(1, limit - 1)).replace(/\s+$/, '');
+    lines[lines.length - 1] = last + '\u2026';
+  }
+  return lines.slice(0, maxLines);
+}
+
+function topoFill(text, vars) {
+  if (!vars) return text;
+  return String(text).replace(/\{(\w+)\}/g, function (match, key) {
+    var value = vars[key];
+    return value === null || value === undefined ? match : String(value);
+  });
+}
+
+function topoT(lang, key, fallback, vars, translate) {
+  var value = null;
+  try {
+    if (typeof translate === 'function') value = translate(key, vars);
+    else if (RT && typeof RT.t === 'function') value = RT.t(lang, key, vars);
+  } catch (error) {
+    value = null;
+  }
+  if (value === null || value === undefined || value === '' || value === key) value = fallback;
+  return topoFill(topoText(value, fallback), vars);
+}
+
+function topoTypeLabel(lang, type, translate) {
+  if (TOPO_TYPE_ORDER.indexOf(type) < 0) return topoT(lang, 'topology.type.fact', TOPO_TYPE_LABEL.fact, null, translate);
+  return topoT(lang, 'topology.type.' + type, TOPO_TYPE_LABEL[type], null, translate);
+}
+
+function topoEdgeLabel(lang, kind, translate) {
+  var known = TOPO_EDGE_KINDS.indexOf(kind) >= 0 ? kind : 'parent';
+  return topoT(lang, 'topology.edge.' + known, TOPO_EDGE_LABEL[known], null, translate);
+}
+
+function topoSevLabel(lang, id, translate) {
+  var known = TOPO_SEV_ORDER.indexOf(id) >= 0 ? id : 'info';
+  return topoT(lang, 'topology.severity.' + known, TOPO_SEV_LABEL[known] || known, null, translate);
+}
+
+function topoSeverity(input) {
+  var node = topoIsObject(input) ? input : { severity: input };
+  var raw = topoNorm(node.severity);
+  var id = '';
+  if (raw === 'info' || raw === 'informational' || raw === 'none') id = 'info';
+  else if (raw === 'critical' || raw === 'crit') id = 'critical';
+  else if (raw === 'high') id = 'high';
+  else if (raw === 'medium' || raw === 'moderate') id = 'medium';
+  else if (raw === 'low') id = 'low';
+  else if (raw) {
+    for (var i = 0; i < TOPO_SEV_ORDER.length; i += 1) {
+      if (raw.indexOf(TOPO_SEV_ORDER[i]) >= 0) {
+        id = TOPO_SEV_ORDER[i];
+        break;
+      }
+    }
+  }
+  var score = topoNum(node.cvss);
+  if (!id && score !== null) {
+    if (score >= 9) id = 'critical';
+    else if (score >= 7) id = 'high';
+    else if (score >= 4) id = 'medium';
+    else if (score > 0) id = 'low';
+    else id = 'info';
+  }
+  if (!id) id = 'info';
+  return { id: id, color: TOPO_SEV_TOKEN[id], score: score, weight: TOPO_SEV_WEIGHT[id] };
+}
+
+function topoStatusColor(status) {
+  return TOPO_STATUS_COLOR[topoNorm(status)] || 'var(--dsw-alias-label-tertiary, currentColor)';
+}
+
+function topoTypeColor(type, severity) {
+  if (type === 'finding') {
+    var sev = severity && severity.color ? severity : topoSeverity(type === 'finding' ? 'high' : 'info');
+    return sev.color || TOPO_TYPE_COLOR.finding;
+  }
+  return TOPO_TYPE_COLOR[type] || TOPO_TYPE_COLOR.fact;
+}
+
+/* -------------------------------------------------------------------- model */
+
+function topoAssetMatchValues(node, candidate) {
+  var meta = topoIsObject(node.meta) ? node.meta : {};
+  var values = [
+    node.asset,
+    node.title,
+    meta.host,
+    meta.value,
+    meta.endpointKey,
+    meta.service,
+    candidate && candidate.asset,
+    candidate && candidate.title
+  ];
+  var out = [];
+  var seen = {};
+  values.forEach(function (value) {
+    var key = topoTargetKey(value);
+    if (!key || seen[key]) return;
+    seen[key] = true;
+    out.push(key);
+  });
+  return out;
+}
+
+function topoMatchAsset(assetValues, raw) {
+  var target = topoTargetKey(raw);
+  if (!target) return '';
+  var targetHost = topoHostOnly(target);
+  for (var i = 0; i < assetValues.length; i += 1) {
+    var entry = assetValues[i];
+    for (var j = 0; j < entry.values.length; j += 1) {
+      var value = entry.values[j];
+      var host = topoHostOnly(value);
+      if (value === target || (targetHost && host === targetHost)) return entry.id;
+      if (targetHost && host) {
+        if (host.slice(-(targetHost.length + 1)) === '.' + targetHost) return entry.id;
+        if (targetHost.slice(-(host.length + 1)) === '.' + host) return entry.id;
+      }
+      if (value.indexOf(target + '/') === 0 || target.indexOf(value + '/') === 0) return entry.id;
+    }
+  }
+  return '';
+}
+
+function topoAssetSubtitle(node) {
+  var meta = topoIsObject(node.meta) ? node.meta : {};
+  var parts = [];
+  if (node.asset && topoNorm(node.asset) !== topoNorm(node.title)) parts.push(node.asset);
+  else if (meta.host) parts.push(meta.host);
+  if (meta.service) parts.push(meta.service + (meta.port !== undefined && meta.port !== null && meta.port !== '' ? ':' + meta.port : ''));
+  else if (meta.port !== undefined && meta.port !== null && meta.port !== '') parts.push(':' + meta.port);
+  if (meta.technology) parts.push(meta.technology);
+  if (!parts.length) parts.push(meta.kind || 'asset');
+  return topoTruncate(parts.join(' \u00b7 '), 42);
+}
+
+function topoIsServiceBearing(node) {
+  var meta = topoIsObject(node.meta) ? node.meta : {};
+  var kind = topoNorm(meta.kind);
+  if (kind === 'api-endpoint' || kind === 'endpoint' || kind === 'service') return true;
+  if (topoText(meta.service)) return true;
+  if (meta.port !== undefined && meta.port !== null && meta.port !== '') return true;
+  return false;
+}
+
+function topoServiceTitle(node, meta) {
+  var kind = topoNorm(meta.kind);
+  if (kind === 'api-endpoint' || kind === 'endpoint' || topoText(meta.method)) {
+    var method = topoText(meta.method, 'GET').toUpperCase();
+    var path = topoText(meta.path, topoText(node.asset, topoText(node.title, '/')));
+    return method + ' ' + path;
+  }
+  var service = topoText(meta.service, topoText(meta.technology, topoText(node.title, 'service')));
+  var port = meta.port;
+  if (port !== undefined && port !== null && port !== '') service += ':' + port;
+  return service;
+}
+
+function topoSnapshotSignature(snapshot) {
+  var source = topoIsObject(snapshot) ? snapshot : {};
+  var engagement = topoIsObject(source.engagement) ? source.engagement : {};
+  var scope = topoIsObject(engagement.scope) ? engagement.scope : {};
+  var parts = [topoText(engagement.name), topoText(engagement.status), topoText(engagement.mode)];
+  ['targets', 'domains', 'cidrs'].forEach(function (kind) {
+    topoArr(scope[kind]).forEach(function (value) { parts.push(kind + ':' + value); });
+  });
+  function nodePart(node) {
+    if (!topoIsObject(node)) return;
+    var meta = topoIsObject(node.meta) ? node.meta : {};
+    parts.push(
+      node.id, node.type, node.title, node.asset, node.severity, node.cvss, node.status,
+      node.parentId, meta.kind, meta.service, meta.port, meta.host, meta.method, meta.path
+    );
+  }
+  topoArr(source.nodes).forEach(nodePart);
+  topoArr(source.assets).forEach(nodePart);
+  topoArr(source.edges).forEach(function (edge) {
+    if (!topoIsObject(edge)) return;
+    parts.push(edge.from, edge.to, edge.kind, edge.label);
+  });
+  return parts.join('|');
+}
+
+function buildTopology(snapshot) {
+  var source = topoIsObject(snapshot) ? snapshot : {};
+  var engagement = topoIsObject(source.engagement) ? source.engagement : {};
+  var scope = topoIsObject(engagement.scope) ? engagement.scope : {};
+  var rawNodes = topoArr(source.nodes).filter(topoIsObject);
+  var rawAssets = topoArr(source.assets).filter(topoIsObject);
+  var explicit = topoArr(source.edges).filter(topoIsObject);
+
+  var pool = [];
+  var poolIds = {};
+  function addPool(node) {
+    if (!topoIsObject(node) || node.id === undefined || node.id === null) return;
+    var id = String(node.id);
+    if (poolIds[id]) return;
+    poolIds[id] = true;
+    pool.push(node);
+  }
+  rawNodes.forEach(addPool);
+  rawAssets.forEach(addPool);
+
+  var candidates = [];
+  var candidateById = {};
+  var sequence = 0;
+  var rootId = 'topo:engagement';
+
+  function pushCandidate(candidate) {
+    if (!candidate || candidate.id === undefined || candidate.id === null) return null;
+    var id = String(candidate.id);
+    if (candidateById[id]) return candidateById[id];
+    candidate.id = id;
+    candidate.seq = sequence;
+    sequence += 1;
+    candidates.push(candidate);
+    candidateById[id] = candidate;
+    return candidate;
+  }
+
+  pushCandidate({
+    id: rootId,
+    type: 'engagement',
+    title: topoText(engagement.name, topoText(engagement.id, 'Engagement')),
+    subtitle: topoText(engagement.client, 'PTES engagement'),
+    asset: '',
+    status: topoText(engagement.status),
+    severity: 'info',
+    meta: { kind: 'engagement' },
+    parentId: null
+  });
+
+  var inferred = [];
+  var assetIds = {};
+  var assetValues = [];
+
+  pool.forEach(function (node, index) {
+    if (topoNorm(node.type) !== 'asset') return;
+    var meta = topoIsObject(node.meta) ? node.meta : {};
+    var id = node.id !== undefined && node.id !== null ? String(node.id) : topoMakeId('asset', node.title, index);
+    if (assetIds[id]) return;
+    var title = topoText(node.title, topoText(node.asset, topoText(meta.host, 'Asset')));
+    var severity = topoSeverity(node);
+    var candidate = pushCandidate({
+      id: id,
+      type: 'asset',
+      title: title,
+      subtitle: topoAssetSubtitle(node),
+      asset: topoText(node.asset, topoText(meta.host, title)),
+      status: topoText(node.status, 'discovered'),
+      severity: severity.id,
+      meta: {
+        kind: topoText(meta.kind, 'host'),
+        host: topoText(meta.host),
+        port: meta.port,
+        service: topoText(meta.service),
+        technology: topoText(meta.technology)
+      },
+      parentId: rootId,
+      isTarget: false
+    });
+    if (!candidate) return;
+    assetIds[id] = true;
+    assetValues.push({ id: id, values: topoAssetMatchValues(node, candidate) });
+
+    if (topoIsServiceBearing(node)) {
+      var serviceTitle = topoServiceTitle(node, meta);
+      var serviceId = 'service:' + id + ':' + String(index);
+      var serviceKind = topoNorm(meta.kind) === 'api-endpoint' || topoNorm(meta.kind) === 'endpoint' || topoText(meta.method)
+        ? 'endpoint'
+        : 'service';
+      var serviceNode = pushCandidate({
+        id: serviceId,
+        type: 'service',
+        title: serviceTitle,
+        subtitle: topoTruncate([
+          serviceKind === 'endpoint' ? topoText(meta.status ? 'HTTP ' + meta.status : '') : topoText(meta.technology),
+          topoText(meta.technology)
+        ].filter(Boolean).join(' \u00b7 '), 42) || (serviceKind === 'endpoint' ? 'endpoint' : 'service'),
+        asset: candidate.asset,
+        status: topoText(node.status, 'discovered'),
+        severity: severity.id,
+        meta: { kind: serviceKind, method: topoText(meta.method), path: topoText(meta.path), port: meta.port, service: topoText(meta.service) },
+        parentId: id
+      });
+      if (serviceNode) inferred.push({ from: serviceId, to: id, kind: 'runs_on' });
+    }
+  });
+
+  function resolveAssetId(node) {
+    if (!topoIsObject(node)) return '';
+    if (node.parentId !== undefined && node.parentId !== null && assetIds[String(node.parentId)]) return String(node.parentId);
+    var direct = explicit.filter(function (edge) {
+      return String(edge.from) === String(node.id) && assetIds[String(edge.to)];
+    });
+    if (direct.length) return String(direct[0].to);
+    var matched = topoMatchAsset(assetValues, node.asset);
+    if (matched) return matched;
+    var meta = topoIsObject(node.meta) ? node.meta : {};
+    if (meta.assetId && assetIds[String(meta.assetId)]) return String(meta.assetId);
+    var queue = [{ id: String(node.id), depth: 0 }];
+    var seen = {};
+    seen[String(node.id)] = true;
+    while (queue.length) {
+      var current = queue.shift();
+      if (current.depth >= 4) continue;
+      for (var i = 0; i < explicit.length; i += 1) {
+        var edge = explicit[i];
+        if (String(edge.from) !== current.id) continue;
+        var next = String(edge.to);
+        if (seen[next]) continue;
+        if (assetIds[next]) return next;
+        seen[next] = true;
+        queue.push({ id: next, depth: current.depth + 1 });
+      }
+    }
+    return '';
+  }
+
+  pool.forEach(function (node, index) {
+    if (topoNorm(node.type) !== 'finding') return;
+    var id = node.id !== undefined && node.id !== null ? String(node.id) : topoMakeId('finding', node.title, index);
+    if (candidateById[id]) return;
+    var severity = topoSeverity(node);
+    var assetId = resolveAssetId(node);
+    var meta = topoIsObject(node.meta) ? node.meta : {};
+    var candidate = pushCandidate({
+      id: id,
+      type: 'finding',
+      title: topoText(node.title, 'Finding'),
+      subtitle: topoTruncate([
+        topoText(node.asset, topoText(meta.asset)),
+        topoText(node.status),
+        severity.id
+      ].filter(Boolean).join(' \u00b7 '), 42),
+      asset: topoText(node.asset, topoText(meta.asset)),
+      status: topoText(node.status, 'unverified'),
+      severity: severity.id,
+      meta: { kind: 'finding', cwe: topoText(node.cwe), owasp: topoText(node.owasp) },
+      parentId: assetId || rootId,
+      linkedAsset: assetId
+    });
+    if (!candidate) return;
+    if (assetId) inferred.push({ from: id, to: assetId, kind: 'proves' });
+    else inferred.push({ from: id, to: rootId, kind: 'derived_from' });
+  });
+
+  ['goal', 'intent', 'fact'].forEach(function (type) {
+    pool.forEach(function (node, index) {
+      if (topoNorm(node.type) !== type) return;
+      var id = node.id !== undefined && node.id !== null ? String(node.id) : topoMakeId(type, node.title, index);
+      if (candidateById[id]) return;
+      var severity = topoSeverity(node);
+      var meta = topoIsObject(node.meta) ? node.meta : {};
+      var linkedAsset = type === 'fact' ? resolveAssetId(node) : '';
+      var parentId = '';
+      if (linkedAsset) parentId = linkedAsset;
+      else if (node.parentId !== undefined && node.parentId !== null) parentId = String(node.parentId);
+      if (!parentId) parentId = rootId;
+      var candidate = pushCandidate({
+        id: id,
+        type: type,
+        title: topoText(node.title, TOPO_TYPE_LABEL[type] || 'Node'),
+        subtitle: topoTruncate([
+          topoText(node.asset, topoText(meta.asset)),
+          topoText(node.phase),
+          topoText(node.status)
+        ].filter(Boolean).join(' \u00b7 '), 42),
+        asset: topoText(node.asset, topoText(meta.asset)),
+        status: topoText(node.status),
+        severity: severity.id,
+        meta: { kind: type },
+        parentId: parentId || rootId,
+        linkedAsset: linkedAsset
+      });
+      if (!candidate) return;
+      if (linkedAsset) inferred.push({ from: id, to: linkedAsset, kind: 'derived_from' });
+      else if (parentId) inferred.push({ from: parentId, to: id, kind: 'parent' });
+    });
+  });
+
+  var scopeEntries = [];
+  var scopeSeen = {};
+  ['targets', 'domains', 'cidrs'].forEach(function (kind) {
+    topoArr(scope[kind]).forEach(function (raw) {
+      var value = topoText(raw).trim();
+      if (!value) return;
+      var key = kind + ':' + topoTargetKey(value);
+      if (scopeSeen[key]) return;
+      scopeSeen[key] = true;
+      scopeEntries.push({ kind: kind === 'cidrs' ? 'cidr' : kind === 'domains' ? 'domain' : 'target', value: value });
+    });
+  });
+  scopeEntries.forEach(function (entry, index) {
+    var matched = topoMatchAsset(assetValues, entry.value);
+    if (matched) {
+      var asset = candidateById[matched];
+      if (asset) {
+        asset.isTarget = true;
+        asset.scope = asset.scope || [];
+        if (asset.scope.indexOf(entry.value) < 0) asset.scope.push(entry.value);
+      }
+    }
+    var targetId = topoMakeId('target', entry.value, index);
+    var target = pushCandidate({
+      id: targetId,
+      type: 'target',
+      title: entry.value,
+      subtitle: entry.kind,
+      asset: entry.value,
+      status: '',
+      severity: 'info',
+      meta: { kind: entry.kind },
+      parentId: rootId
+    });
+    if (!target) return;
+    inferred.push({ from: rootId, to: targetId, kind: 'parent' });
+    if (matched) inferred.push({ from: targetId, to: matched, kind: 'identifies' });
+  });
+
+  candidates.forEach(function (node) {
+    if (node.type === 'asset') inferred.push({ from: rootId, to: node.id, kind: 'parent' });
+  });
+
+  candidates.sort(function (a, b) {
+    var pa = TOPO_TYPE_PRIORITY[a.type];
+    var pb = TOPO_TYPE_PRIORITY[b.type];
+    if (pa === undefined) pa = 9;
+    if (pb === undefined) pb = 9;
+    if (pa !== pb) return pa - pb;
+    return a.seq - b.seq;
+  });
+
+  var hiddenNodes = Math.max(0, candidates.length - TOPO_MAX_NODES);
+  var kept = candidates.slice(0, TOPO_MAX_NODES);
+  var keptById = {};
+  kept.forEach(function (node) { keptById[node.id] = node; });
+
+  var edges = [];
+  var edgeKeys = {};
+  var pairKeys = {};
+  function addEdge(from, to, kind, label, inferredEdge) {
+    var a = topoText(from);
+    var b = topoText(to);
+    if (!a || !b || a === b) return;
+    if (!keptById[a] || !keptById[b]) return;
+    var normalized = TOPO_EDGE_KINDS.indexOf(kind) >= 0 ? kind : 'parent';
+    var pair = a + '|' + b;
+    if (inferredEdge && pairKeys[pair]) return;
+    var key = pair + '|' + normalized;
+    if (edgeKeys[key]) return;
+    edgeKeys[key] = true;
+    pairKeys[pair] = true;
+    edges.push({ id: key, from: a, to: b, kind: normalized, label: topoText(label) });
+  }
+
+  explicit.forEach(function (edge) {
+    addEdge(edge.from, edge.to, topoNorm(edge.kind), edge.label, false);
+  });
+  inferred.forEach(function (edge) {
+    addEdge(edge.from, edge.to, topoNorm(edge.kind), '', true);
+  });
+
+  var hiddenEdges = Math.max(0, edges.length - TOPO_MAX_EDGES);
+  edges = edges.slice(0, TOPO_MAX_EDGES);
+
+  var byType = {};
+  var severityCounts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
+  TOPO_TYPE_ORDER.forEach(function (type) { byType[type] = 0; });
+  kept.forEach(function (node) {
+    byType[node.type] = (byType[node.type] || 0) + 1;
+    var sev = topoSeverity(node);
+    severityCounts[sev.id] = (severityCounts[sev.id] || 0) + 1;
+  });
+
+  var signature = kept.map(function (node) {
+    return [node.id, node.type, node.title, node.severity, node.status, node.parentId, node.linkedAsset].join('~');
+  }).join('|') + '#' + edges.map(function (edge) {
+    return [edge.from, edge.to, edge.kind].join('~');
+  }).join('|');
+
+  return {
+    nodes: kept,
+    edges: edges,
+    hiddenNodes: hiddenNodes,
+    hiddenEdges: hiddenEdges,
+    byType: byType,
+    severityCounts: severityCounts,
+    scopeEntries: scopeEntries.length,
+    signature: signature
+  };
+}
+
+/* ------------------------------------------------------------------- layout */
+
+function topoChildSort(a, b) {
+  var order = { service: 0, finding: 1, fact: 2, target: 3, goal: 4, intent: 5 };
+  var oa = order[a.type];
+  var ob = order[b.type];
+  if (oa === undefined) oa = 8;
+  if (ob === undefined) ob = 8;
+  if (oa !== ob) return oa - ob;
+  var wa = topoSeverity(a).weight || 0;
+  var wb = topoSeverity(b).weight || 0;
+  if (wa !== wb) return wb - wa;
+  return topoText(a.title).localeCompare(topoText(b.title));
+}
+
+function topoEdgeGeometry(from, to) {
+  var fcx = from.x + from.w / 2;
+  var fcy = from.y + from.h / 2;
+  var tcx = to.x + to.w / 2;
+  var tcy = to.y + to.h / 2;
+  var sameBand = Math.abs(fcy - tcy) < Math.min(from.h, to.h) * 0.75;
+  if (sameBand) {
+    var dir = tcx >= fcx ? 1 : -1;
+    var sx = dir > 0 ? from.x + from.w : from.x;
+    var ex = dir > 0 ? to.x : to.x + to.w;
+    var midX = (sx + ex) / 2;
+    if (Math.abs(fcy - tcy) < 1) {
+      return { d: topoRoundedPath([[sx, fcy], [ex, tcy]]), mx: topoRound(midX), my: topoRound(fcy) };
+    }
+    return {
+      d: topoRoundedPath([[sx, fcy], [midX, fcy], [midX, tcy], [ex, tcy]]),
+      mx: topoRound(midX),
+      my: topoRound((fcy + tcy) / 2)
+    };
+  }
+  var down = tcy > fcy;
+  var sy = down ? from.y + from.h : from.y;
+  var ey = down ? to.y : to.y + to.h;
+  var midY = (sy + ey) / 2;
+  return {
+    d: topoRoundedPath([[fcx, sy], [fcx, midY], [tcx, midY], [tcx, ey]]),
+    mx: topoRound((fcx + tcx) / 2),
+    my: topoRound(midY)
+  };
+}
+
+function layoutTopology(model, options) {
+  var source = topoIsObject(model) ? model : {};
+  var nodes = topoArr(source.nodes);
+  var edges = topoArr(source.edges);
+  var opts = topoIsObject(options) ? options : {};
+  var gap = topoClamp(opts.gap === undefined ? TOPO_NODE_GAP : opts.gap, 12, 40);
+  var pad = TOPO_PAD;
+  var collapsed = opts.collapsed || {};
+  function isCollapsed(id) {
+    if (Array.isArray(collapsed)) return collapsed.indexOf(id) >= 0;
+    return Boolean(collapsed[id]);
+  }
+  var nodeById = {};
+  nodes.forEach(function (node) { if (node && node.id !== undefined) nodeById[String(node.id)] = node; });
+
+  var assets = nodes.filter(function (node) { return node.type === 'asset'; });
+  var assetsById = {};
+  assets.forEach(function (node) { assetsById[node.id] = true; });
+  var childrenByAsset = {};
+  assets.forEach(function (node) { childrenByAsset[node.id] = []; });
+
+  nodes.forEach(function (node) {
+    if (!node || node.type === 'asset' || node.type === 'engagement') return;
+    var parentId = node.parentId === undefined || node.parentId === null ? '' : String(node.parentId);
+    if (parentId && childrenByAsset[parentId]) childrenByAsset[parentId].push(node);
+  });
+
+  var clustered = {};
+  var clusters = assets.map(function (asset, index) {
+    var allChildren = childrenByAsset[asset.id].slice().sort(topoChildSort);
+    var folded = isCollapsed(asset.id);
+    var shown = folded ? [] : allChildren.slice(0, TOPO_MAX_CHILDREN);
+    var overflow = Math.max(0, allChildren.length - shown.length);
+    allChildren.forEach(function (child) { clustered[child.id] = true; });
+    var childCols = shown.length ? Math.max(1, Math.min(3, Math.ceil(Math.sqrt(shown.length)))) : 0;
+    var childRows = shown.length ? Math.ceil(shown.length / childCols) : 0;
+    var width = Math.max(TOPO_NODE_W, childCols * TOPO_NODE_W + Math.max(0, childCols - 1) * gap);
+    var height = folded
+      ? TOPO_CLUSTER_HEAD + TOPO_NODE_H + 14
+      : TOPO_CLUSTER_HEAD + TOPO_NODE_H + (shown.length ? 24 + childRows * TOPO_NODE_H + (childRows - 1) * gap : 0) + 14;
+    return {
+      asset: asset,
+      index: index,
+      children: shown,
+      total: allChildren.length,
+      hidden: overflow,
+      folded: folded,
+      childCols: childCols,
+      childRows: childRows,
+      width: topoSnapUp(width),
+      height: topoSnapUp(height),
+      x: 0,
+      y: 0
+    };
+  });
+
+  /* Context nodes are scope targets and findings that are not already inside an
+     asset cluster. The topology stays an attack-path view; facts/intents stay in
+     the Flow graph. */
+  var context = nodes.filter(function (node) {
+    if (!node || node.type === 'asset' || node.type === 'engagement') return false;
+    if (node.type !== 'finding' && node.type !== 'target') return false;
+    return !clustered[node.id];
+  }).sort(function (a, b) {
+    var oa = TOPO_TYPE_ORDER.indexOf(a.type);
+    var ob = TOPO_TYPE_ORDER.indexOf(b.type);
+    if (oa !== ob) return oa - ob;
+    return topoText(a.title).localeCompare(topoText(b.title));
+  });
+
+  var clusterCols = Math.max(1, Math.min(4, Math.ceil(Math.sqrt(Math.max(1, clusters.length)))));
+  var colWidths = [];
+  var rowHeights = [];
+  clusters.forEach(function (cluster) {
+    var col = cluster.index % clusterCols;
+    var row = Math.floor(cluster.index / clusterCols);
+    cluster.col = col;
+    cluster.row = row;
+    if (colWidths[col] === undefined || cluster.width > colWidths[col]) colWidths[col] = cluster.width;
+    if (rowHeights[row] === undefined || cluster.height > rowHeights[row]) rowHeights[row] = cluster.height;
+  });
+  var gridWidth = 0;
+  for (var c = 0; c < colWidths.length; c += 1) gridWidth += colWidths[c] || 0;
+  if (colWidths.length > 1) gridWidth += (colWidths.length - 1) * TOPO_CLUSTER_GAP;
+  var gridHeight = 0;
+  for (var r = 0; r < rowHeights.length; r += 1) gridHeight += rowHeights[r] || 0;
+  if (rowHeights.length > 1) gridHeight += (rowHeights.length - 1) * TOPO_CLUSTER_GAP;
+
+  var contentW = Math.max(TOPO_NODE_W + pad * 2, gridWidth + pad * 2);
+  if (!clusters.length && context.length) {
+    var preferredCols = Math.max(1, Math.min(3, context.length));
+    contentW = Math.max(contentW, preferredCols * TOPO_NODE_W + Math.max(0, preferredCols - 1) * gap + pad * 2);
+  }
+  var items = [];
+  var itemById = {};
+  var maxBottom = pad + TOPO_NODE_H;
+  var maxRight = 0;
+
+  function addItem(node, x, y, clusterId) {
+    var sx = topoSnap(x);
+    var sy = topoSnap(y);
+    var item = Object.assign({}, node, {
+      x: sx,
+      y: sy,
+      w: TOPO_NODE_W,
+      h: TOPO_NODE_H,
+      clusterId: clusterId || ''
+    });
+    items.push(item);
+    itemById[item.id] = item;
+    if (item.y + item.h > maxBottom) maxBottom = item.y + item.h;
+    if (item.x + item.w > maxRight) maxRight = item.x + item.w;
+    return item;
+  }
+
+  var root = nodeById['topo:engagement'];
+  if (root) addItem(root, (contentW - TOPO_NODE_W) / 2, pad, '');
+
+  var capacity = Math.max(1, Math.floor((contentW - pad * 2 + gap) / (TOPO_NODE_W + gap)));
+  var contextRows = context.length ? Math.ceil(context.length / capacity) : 0;
+  var contextStartY = pad + TOPO_NODE_H + 36;
+  for (var rowIndex = 0; rowIndex < contextRows; rowIndex += 1) {
+    var rowItems = context.slice(rowIndex * capacity, rowIndex * capacity + capacity);
+    var rowWidth = rowItems.length * TOPO_NODE_W + Math.max(0, rowItems.length - 1) * gap;
+    var startX = (contentW - rowWidth) / 2;
+    rowItems.forEach(function (node, index) {
+      addItem(node, startX + index * (TOPO_NODE_W + gap), contextStartY + rowIndex * (TOPO_NODE_H + gap), '');
+    });
+  }
+  var contextBottom = contextRows ? contextStartY + contextRows * (TOPO_NODE_H + gap) - gap : 0;
+  var clusterStartY = (contextRows ? contextBottom + 40 : pad + TOPO_NODE_H + 36);
+
+  var rowOffset = [];
+  var running = 0;
+  for (var rh = 0; rh < rowHeights.length; rh += 1) {
+    rowOffset[rh] = running;
+    running += (rowHeights[rh] || 0) + TOPO_CLUSTER_GAP;
+  }
+  var colOffset = [];
+  running = 0;
+  for (var cw = 0; cw < colWidths.length; cw += 1) {
+    colOffset[cw] = running;
+    running += (colWidths[cw] || 0) + TOPO_CLUSTER_GAP;
+  }
+  var gridStartX = (contentW - gridWidth) / 2;
+
+  clusters.forEach(function (cluster) {
+    var colX = gridStartX + (colOffset[cluster.col] || 0);
+    var rowY = clusterStartY + (rowOffset[cluster.row] || 0);
+    cluster.x = topoSnap(colX + ((colWidths[cluster.col] || cluster.width) - cluster.width) / 2);
+    cluster.y = topoSnap(rowY);
+    if (cluster.y + cluster.height > maxBottom) maxBottom = cluster.y + cluster.height;
+    if (cluster.x + cluster.width > maxRight) maxRight = cluster.x + cluster.width;
+
+    addItem(cluster.asset, cluster.x + (cluster.width - TOPO_NODE_W) / 2, cluster.y + TOPO_CLUSTER_HEAD, cluster.asset.id);
+    var children = cluster.children;
+    if (!children.length) return;
+    var childArea = cluster.childCols * TOPO_NODE_W + Math.max(0, cluster.childCols - 1) * gap;
+    var childStartX = cluster.x + (cluster.width - childArea) / 2;
+    children.forEach(function (child, index) {
+      var col = index % cluster.childCols;
+      var row = Math.floor(index / cluster.childCols);
+      addItem(
+        child,
+        childStartX + col * (TOPO_NODE_W + gap),
+        cluster.y + TOPO_CLUSTER_HEAD + TOPO_NODE_H + 24 + row * (TOPO_NODE_H + gap),
+        cluster.asset.id
+      );
+    });
+  });
+
+  var layoutEdges = [];
+  edges.forEach(function (edge) {
+    if (!edge) return;
+    var from = itemById[String(edge.from)];
+    var to = itemById[String(edge.to)];
+    if (!from || !to) return;
+    var geometry = topoEdgeGeometry(from, to);
+    var style = TOPO_EDGE_STYLE[edge.kind] || TOPO_EDGE_STYLE.parent;
+    layoutEdges.push({
+      id: edge.id,
+      from: edge.from,
+      to: edge.to,
+      kind: TOPO_EDGE_KINDS.indexOf(edge.kind) >= 0 ? edge.kind : 'parent',
+      label: topoText(edge.label),
+      d: geometry.d,
+      mx: geometry.mx,
+      my: geometry.my,
+      style: style,
+      fromTitle: from.title,
+      toTitle: to.title
+    });
+  });
+
+  var order = items.slice().sort(function (a, b) {
+    if (a.id === 'topo:engagement') return -1;
+    if (b.id === 'topo:engagement') return 1;
+    if (a.y !== b.y) return a.y - b.y;
+    if (a.x !== b.x) return a.x - b.x;
+    return topoText(a.id).localeCompare(topoText(b.id));
+  }).map(function (item) { return item.id; });
+
+  var clustersOut = clusters.map(function (cluster) {
+    return {
+      id: cluster.asset.id,
+      title: cluster.asset.title,
+      x: topoRound(cluster.x),
+      y: topoRound(cluster.y),
+      w: topoRound(cluster.width),
+      h: topoRound(cluster.height),
+      count: cluster.children.length,
+      total: cluster.total,
+      hidden: cluster.hidden,
+      folded: cluster.folded
+    };
+  });
+
+  var boundsW = topoSnapUp(Math.max(contentW, maxRight + pad));
+  var boundsH = topoSnapUp(Math.max(maxBottom + pad, TOPO_NODE_H + pad * 2));
+
+  return {
+    nodes: items,
+    edges: layoutEdges.slice(0, TOPO_MAX_EDGES),
+    clusters: clustersOut,
+    order: order,
+    bounds: {
+      minX: 0,
+      minY: 0,
+      width: boundsW,
+      height: boundsH
+    },
+    nodeW: TOPO_NODE_W,
+    nodeH: TOPO_NODE_H,
+    hiddenNodes: source.hiddenNodes || 0,
+    hiddenEdges: source.hiddenEdges || 0,
+    key: topoText(source.signature) + '@' + gap + '@' + JSON.stringify(
+      Object.keys(collapsed && !Array.isArray(collapsed) ? collapsed : {}).sort().filter(function (id) {
+        return Boolean(collapsed[id]);
+      })
+    ) + '@' + topoSnapUp(maxBottom + pad + maxRight + pad),
+    byType: source.byType || {},
+    severityCounts: source.severityCounts || {}
+  };
+}
+
+/* Fit is computed from the explicit node rectangles that are actually drawn,
+   not from the padded cluster canvas: collapsed clusters and empty padding must
+   not shrink the diagram into unreadability. */
+function topoExplicitBounds(layout) {
+  var nodes = topoArr(layout && layout.nodes);
+  var fallback = layout && topoIsObject(layout.bounds) ? layout.bounds : { minX: 0, minY: 0, width: TOPO_NODE_W, height: TOPO_NODE_H };
+  if (!nodes.length) return fallback;
+  var minX = Infinity;
+  var minY = Infinity;
+  var maxX = -Infinity;
+  var maxY = -Infinity;
+  nodes.forEach(function (item) {
+    if (!topoIsObject(item)) return;
+    var x = topoNum(item.x);
+    var y = topoNum(item.y);
+    var w = topoNum(item.w);
+    var hh = topoNum(item.h);
+    if (!isFinite(x) || !isFinite(y) || !isFinite(w) || !isFinite(hh)) return;
+    if (x < minX) minX = x;
+    if (y < minY) minY = y;
+    if (x + w > maxX) maxX = x + w;
+    if (y + hh > maxY) maxY = y + hh;
+  });
+  if (!isFinite(minX) || maxX <= minX || maxY <= minY) return fallback;
+  var pad = 12;
+  return {
+    minX: minX - pad,
+    minY: minY - pad,
+    width: maxX - minX + pad * 2,
+    height: maxY - minY + pad * 2
+  };
+}
+
+function fitTopologyView(size, bounds, minScale, anchor) {
+  var width = Math.max(1, (topoIsObject(size) && topoNum(size.w)) || 0);
+  var height = Math.max(1, (topoIsObject(size) && topoNum(size.h)) || 0);
+  var boxW = Math.max(120, (topoIsObject(bounds) && topoNum(bounds.width)) || 120);
+  var boxH = Math.max(120, (topoIsObject(bounds) && topoNum(bounds.height)) || 120);
+  var scale = Math.min((width - 28) / boxW, (height - 28) / boxH, 1);
+  scale = topoClamp(scale, minScale === undefined ? TOPO_MIN_K : minScale, TOPO_MAX_K);
+  var minX = (topoIsObject(bounds) && topoNum(bounds.minX)) || 0;
+  var minY = (topoIsObject(bounds) && topoNum(bounds.minY)) || 0;
+  /* 'start' anchors the first explicit node at the top-left margin, so a
+     readable floor never cuts both edges of the diagram. */
+  if (anchor === 'start') {
+    return { k: scale, x: 14 - minX * scale, y: 14 - minY * scale };
+  }
+  return {
+    k: scale,
+    x: (width - boxW * scale) / 2 - minX * scale,
+    y: (height - boxH * scale) / 2 - minY * scale
+  };
+}
+
+/* Readable default: use the natural fit when it is at least 0.55, otherwise
+   anchor at 0.55 and let the minimap/pan cover the overflow. */
+function defaultTopologyView(size, bounds) {
+  var fit = fitTopologyView(size, bounds, TOPO_MIN_K);
+  if (fit.k >= TOPO_FIT_MIN_K) return fit;
+  return fitTopologyView(size, bounds, TOPO_FIT_MIN_K, 'start');
+}
+
+function centerTopologyView(size, bounds, k) {
+  var width = Math.max(1, (topoIsObject(size) && topoNum(size.w)) || 0);
+  var height = Math.max(1, (topoIsObject(size) && topoNum(size.h)) || 0);
+  var boxW = Math.max(120, (topoIsObject(bounds) && topoNum(bounds.width)) || 120);
+  var boxH = Math.max(120, (topoIsObject(bounds) && topoNum(bounds.height)) || 120);
+  var scale = topoClamp(k === undefined ? 1 : k, TOPO_MIN_K, TOPO_MAX_K);
+  var minX = (topoIsObject(bounds) && topoNum(bounds.minX)) || 0;
+  var minY = (topoIsObject(bounds) && topoNum(bounds.minY)) || 0;
+  return {
+    k: scale,
+    x: (width - boxW * scale) / 2 - minX * scale,
+    y: (height - boxH * scale) / 2 - minY * scale
+  };
+}
+
+function topoNeighborNode(layout, currentId, direction) {
+  if (!topoIsObject(layout) || !topoArr(layout.nodes).length) return '';
+  var current = null;
+  for (var i = 0; i < layout.nodes.length; i += 1) {
+    if (layout.nodes[i].id === currentId) {
+      current = layout.nodes[i];
+      break;
+    }
+  }
+  if (!current) return '';
+  var cx = current.x + current.w / 2;
+  var cy = current.y + current.h / 2;
+  var best = null;
+  var bestScore = Infinity;
+  layout.nodes.forEach(function (candidate) {
+    if (candidate.id === current.id) return;
+    var dx = candidate.x + candidate.w / 2 - cx;
+    var dy = candidate.y + candidate.h / 2 - cy;
+    var forward = 0;
+    var sideways = 0;
+    if (direction === 'right') { forward = dx; sideways = Math.abs(dy); }
+    else if (direction === 'left') { forward = -dx; sideways = Math.abs(dy); }
+    else if (direction === 'down') { forward = dy; sideways = Math.abs(dx); }
+    else if (direction === 'up') { forward = -dy; sideways = Math.abs(dx); }
+    else return;
+    if (forward < 8) return;
+    var score = forward + sideways * 1.7;
+    if (score < bestScore) {
+      bestScore = score;
+      best = candidate.id;
+    }
+  });
+  return best || '';
+}
+
+function topoNeighborIds(edges, id) {
+  var set = {};
+  if (!id) return set;
+  topoArr(edges).forEach(function (edge) {
+    if (String(edge.from) === String(id)) set[String(edge.to)] = true;
+    else if (String(edge.to) === String(id)) set[String(edge.from)] = true;
+  });
+  return set;
+}
+
+/* -------------------------------------------------------------------- styles */
+
+var TOPO_CSS = [
+  '.rt-topo-root{position:relative;display:flex;flex-direction:column;width:100%;max-width:100%;min-width:0;min-height:320px;box-sizing:border-box;overflow:hidden;font:inherit;font-size:12px;color:' + TOPO_TEXT + '}',
+  '.rt-topo-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,currentColor);min-width:0}',
+  '.rt-topo-title{display:flex;align-items:baseline;gap:8px;margin-right:auto;min-width:0;font-weight:650;font-size:12.5px;letter-spacing:.01em}',
+  '.rt-topo-count{font-weight:500;font-size:11px;color:' + TOPO_MUTED + ';font-variant-numeric:tabular-nums;white-space:nowrap}',
+  '.rt-topo-bars{display:flex;align-items:center;gap:2px;height:8px;min-width:72px;max-width:180px;flex:1 1 96px;border-radius:999px;overflow:hidden;background:var(--dsw-alias-bg-layer-2,transparent)}',
+  '.rt-topo-bar{display:block;height:100%;min-width:2px}',
+  '.rt-topo-bar-legend{display:flex;flex-wrap:wrap;gap:2px 10px;grid-column:1/-1;font-size:10px;color:' + TOPO_MUTED + '}',
+  '.rt-topo-bar-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}',
+  '.rt-topo-selected{max-width:180px;font-size:11px;color:' + TOPO_MUTED + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '.rt-topo-controls{display:flex;align-items:center;gap:4px;flex-wrap:wrap}',
+  '.rt-topo-btn{appearance:none;-webkit-appearance:none;border:1px solid var(--dsw-alias-border-l2,currentColor);background:var(--dsw-alias-button-tool-bar-fill,transparent);color:inherit;border-radius:7px;height:26px;min-width:26px;padding:0 8px;font:inherit;font-size:11.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .14s ease,border-color .14s ease}',
+  '.rt-topo-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover,transparent);border-color:var(--dsw-alias-border-l3,currentColor)}',
+  '.rt-topo-btn:active:not(:disabled){background:var(--dsw-alias-interactive-bg-active,transparent)}',
+  '.rt-topo-btn:disabled{opacity:.4;cursor:default}',
+  '.rt-topo-btn:focus-visible{outline:2px solid ' + TOPO_ACCENT + ';outline-offset:2px}',
+  '.rt-topo-zoom{min-width:44px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;color:' + TOPO_MUTED + '}',
+  '.rt-topo-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;contain:layout paint;background-color:color-mix(in srgb,' + TOPO_MUTED + ' 5%,transparent)}',
+  '.rt-topo-svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}',
+  '.rt-topo-svg:focus-visible{outline:2px solid ' + TOPO_ACCENT + ';outline-offset:-2px}',
+  '.rt-topo-svg.rt-topo-panning{cursor:grabbing}',
+  '.rt-topo-svg text{font-family:inherit}',
+  '.rt-topo-cluster{transition:opacity .14s ease}',
+  '.rt-topo-cluster-toggle{cursor:pointer;outline:none}',
+  '.rt-topo-cluster-toggle:focus-visible{outline:2px solid ' + TOPO_ACCENT + ';outline-offset:1px}',
+  '.rt-topo-node{cursor:pointer;outline:none;transition:opacity .14s ease}',
+  '.rt-topo-node .rt-topo-bg{transition:stroke .14s ease,fill .14s ease,stroke-width .14s ease}',
+  '.rt-topo-node:hover .rt-topo-bg{stroke:' + TOPO_ACCENT + ';fill:var(--dsw-alias-card-fill-hover,' + TOPO_NODE_BG + ')}',
+  '.rt-topo-node .rt-topo-focus-ring{opacity:0;transition:opacity .14s ease}',
+  '.rt-topo-node:focus-visible .rt-topo-focus-ring{opacity:1}',
+  '.rt-topo-node.rt-topo-dim{opacity:.2}',
+  '.rt-topo-node.rt-topo-neighbor .rt-topo-bg{stroke:' + TOPO_ACCENT + ';stroke-width:1.8}',
+  '.rt-topo-node.rt-topo-selected-node .rt-topo-bg{stroke-width:2.2}',
+  '.rt-topo-edge{transition:opacity .14s ease,stroke-width .14s ease}',
+  '.rt-topo-edge.rt-topo-dim{opacity:.16}',
+  '.rt-topo-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}',
+  '.rt-topo-empty-title{font-size:13px;font-weight:650}',
+  '.rt-topo-empty-hint{margin:0;max-width:360px;font-size:11.5px;line-height:1.5;color:' + TOPO_MUTED + '}',
+  '.rt-topo-legend{position:absolute;left:10px;bottom:10px;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;padding:8px 10px;border:1px solid var(--dsw-alias-border-l2,currentColor);border-radius:9px;background:var(--dsw-alias-bg-layer-1,transparent);box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:10.5px;color:' + TOPO_MUTED + ';max-width:min(380px,calc(100% - 20px))}',
+  '.rt-topo-legend-row{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}',
+  '.rt-topo-legend-line{display:inline-block;width:18px;height:0;border-top-width:2px;border-top-style:solid}',
+  '.rt-topo-legend-title{grid-column:1/-1;font-size:10px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:' + TOPO_FAINT + '}',
+  '.rt-topo-minimap{opacity:.8;cursor:grab;touch-action:none;transition:opacity .14s ease}',
+  '.rt-topo-minimap:hover{opacity:1}',
+  '.rt-topo-minimap.rt-topo-minimap-drag{cursor:grabbing}',
+  '.rt-topo-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
+  '.rt-topo-no-motion .rt-topo-node,.rt-topo-no-motion .rt-topo-edge,.rt-topo-no-motion .rt-topo-cluster,.rt-topo-no-motion .rt-topo-bg,.rt-topo-no-motion .rt-topo-minimap{transition:none!important;animation:none!important}',
+  '@media (prefers-reduced-motion: reduce){.rt-topo-root *{transition:none!important;animation:none!important}}',
+  '@media (max-width:520px){.rt-topo-selected{display:none}.rt-topo-bars{display:none}.rt-topo-toolbar{gap:5px;padding:6px 8px}}'
+].join('\n');
+
+function TopologyStyles() {
+  return RT.h('style', { 'data-redteam-topology': 'true' }, TOPO_CSS);
+}
+
+/* ------------------------------------------------------------------ renderer */
+
+function topoNodeElement(item, ctx) {
+  var h = ctx.h;
+  var lang = ctx.lang;
+  var translate = ctx.translate;
+  var severity = topoSeverity(item);
+  var typeColor = item.type === 'finding' ? severity.color : (TOPO_TYPE_COLOR[item.type] || TOPO_TYPE_COLOR.fact);
+  var typeLabel = topoTypeLabel(lang, item.type, translate);
+  var sevLabel = topoSevLabel(lang, severity.id, translate);
+  var statusLabel = item.status ? topoText(item.status) : '';
+  var selected = ctx.selectedId === item.id;
+  var neighbor = Boolean(ctx.neighbors[item.id]);
+  var dim = Boolean(ctx.activeId) && !selected && !neighbor;
+  var titleLines = topoWrapLines(item.title, 24, 2);
+  var chipW = Math.max(46, sevLabel.length * 5.4 + 12);
+  /* Keep the subtitle inside the space left of the severity chip. */
+  var subtitleMax = Math.max(8, Math.floor((item.w - chipW - 34) / 5.4));
+  var subtitle = topoTruncate(item.subtitle, subtitleMax);
+  var aria = typeLabel + ': ' + topoText(item.title) + ', ' + sevLabel + (statusLabel ? ', ' + statusLabel : '');
+  var tooltip = [
+    typeLabel + ': ' + topoText(item.title),
+    item.subtitle ? item.subtitle : '',
+    'Severity: ' + sevLabel,
+    statusLabel ? 'Status: ' + statusLabel : '',
+    item.isTarget ? 'Scope target' : ''
+  ].filter(Boolean).join(' \u00b7 ');
+
+  var children = [];
+  children.push(h('title', { key: 't' }, tooltip));
+  children.push(h('rect', {
+    key: 'bg',
+    className: 'rt-topo-bg',
+    x: 0,
+    y: 0,
+    width: item.w,
+    height: item.h,
+    rx: 11,
+    fill: TOPO_NODE_BG,
+    stroke: selected ? TOPO_ACCENT : TOPO_NODE_BORDER,
+    strokeWidth: selected ? 2 : 1
+  }));
+  children.push(h('rect', {
+    key: 'focus',
+    className: 'rt-topo-focus-ring',
+    x: 2,
+    y: 2,
+    width: item.w - 4,
+    height: item.h - 4,
+    rx: 9,
+    fill: 'none',
+    stroke: TOPO_ACCENT,
+    strokeWidth: 2
+  }));
+  if (selected) {
+    children.push(h('rect', {
+      key: 'sel',
+      x: 4,
+      y: 4,
+      width: item.w - 8,
+      height: item.h - 8,
+      rx: 8,
+      fill: 'none',
+      stroke: TOPO_ACCENT,
+      strokeWidth: 1,
+      strokeDasharray: '4 4'
+    }));
+  }
+  children.push(h('rect', {
+    key: 'stripe',
+    x: 4,
+    y: 12,
+    width: 4,
+    height: item.h - 24,
+    rx: 2,
+    fill: severity.color
+  }));
+  children.push(h('text', {
+    key: 'type',
+    x: 16,
+    y: 19,
+    fill: typeColor,
+    fontSize: 9,
+    fontWeight: 700,
+    letterSpacing: '.08em'
+  }, (typeLabel + (item.isTarget ? ' \u00b7 TARGET' : '')).toUpperCase()));
+  children.push(h('circle', {
+    key: 'status',
+    cx: item.w - 18,
+    cy: 18,
+    r: 4,
+    fill: topoStatusColor(item.status),
+    stroke: TOPO_NODE_BG,
+    strokeWidth: 1.5
+  }));
+  titleLines.forEach(function (line, index) {
+    children.push(h('text', {
+      key: 'title-' + index,
+      x: 16,
+      y: 40 + index * 15,
+      fill: TOPO_TEXT,
+      fontSize: 12.5,
+      fontWeight: 650
+    }, line));
+  });
+  children.push(h('text', {
+    key: 'sub',
+    x: 16,
+    y: 79,
+    fill: TOPO_MUTED,
+    fontSize: 10
+  }, subtitle));
+  children.push(h('rect', {
+    key: 'chip-bg',
+    x: item.w - chipW - 12,
+    y: 65,
+    width: chipW,
+    height: 16,
+    rx: 8,
+    fill: severity.color,
+    fillOpacity: 0.16,
+    stroke: severity.color,
+    strokeOpacity: 0.55
+  }));
+  children.push(h('text', {
+    key: 'chip-text',
+    x: item.w - chipW / 2 - 12,
+    y: 76.5,
+    fill: severity.color,
+    fontSize: 9,
+    fontWeight: 700,
+    textAnchor: 'middle',
+    letterSpacing: '.04em'
+  }, sevLabel.toUpperCase()));
+
+  return h('g', {
+    key: item.id,
+    transform: 'translate(' + topoRound(item.x) + ' ' + topoRound(item.y) + ')',
+    'data-topo-node': item.type,
+    'data-topo-type': item.type,
+    'data-node-id': item.id,
+    className: 'rt-topo-node' + (dim ? ' rt-topo-dim' : '')
+      + (selected ? ' rt-topo-selected-node' : '')
+      + (neighbor && !selected ? ' rt-topo-neighbor' : ''),
+    role: 'button',
+    tabIndex: 0,
+    'aria-label': aria,
+    'aria-pressed': selected ? 'true' : 'false',
+    ref: function (element) { ctx.nodeRefs.current[item.id] = element; },
+    onClick: function (event) {
+      if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+      ctx.onSelect(item);
+    },
+    onKeyDown: function (event) { ctx.onNodeKeyDown(event, item); },
+    onMouseEnter: function () { ctx.onHover(item.id); },
+    onMouseLeave: function () { ctx.onHover(''); },
+    onFocus: function () { ctx.onHover(item.id); },
+    onBlur: function () { ctx.onHover(''); }
+  }, children);
+}
+
+function topoEdgeElement(edge, ctx) {
+  var h = ctx.h;
+  var style = edge.style || TOPO_EDGE_STYLE.parent;
+  var connected = ctx.activeId && (String(edge.from) === ctx.activeId || String(edge.to) === ctx.activeId);
+  var dim = Boolean(ctx.activeId) && !connected;
+  var props = {
+    key: edge.id,
+    className: 'rt-topo-edge' + (dim ? ' rt-topo-dim' : ''),
+    d: edge.d,
+    fill: 'none',
+    stroke: style.color,
+    strokeWidth: connected ? Math.max(style.width, 2.5) : style.width,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    opacity: connected ? 1 : 0.82
+  };
+  if (style.dash) props.strokeDasharray = style.dash;
+  if (style.arrow) props.markerEnd = 'url(#' + ctx.uid + '-arrow-' + edge.kind + ')';
+  return h('path', props, h('title', { key: 'title' },
+    topoText(edge.fromTitle) + ' \u2192 ' + topoText(edge.toTitle) + ' \u00b7 ' + topoEdgeLabel(ctx.lang, edge.kind, ctx.translate)));
+}
+
+function Topology(props) {
+  var React = RT.React;
+  var h = RT.h || (React && React.createElement);
+  var snapshot = (props && props.snapshot) || {};
+  var lang = (props && props.lang) || snapshot.lang || 'en';
+  var translate = props && props.t;
+  var onSelect = props && props.onSelect;
+
+  var stageRef = React.useRef(null);
+  var viewRef = React.useRef({ k: 1, x: 0, y: 0 });
+  var sizeRef = React.useRef({ w: 820, h: 300 });
+  var dragRef = React.useRef(null);
+  var rafRef = React.useRef(0);
+  var pendingRef = React.useRef(null);
+  var interactedRef = React.useRef(false);
+  var fittedRef = React.useRef('');
+  var nodeRefs = React.useRef({});
+  var uidRef = React.useRef('rttopo' + String(Math.floor(Math.random() * 1e6)));
+
+  var sizeState = React.useState({ w: 820, h: 300 });
+  var size = sizeState[0];
+  var setSize = sizeState[1];
+  var viewState = React.useState({ k: 1, x: 0, y: 0 });
+  var view = viewState[0];
+  var setView = viewState[1];
+  var selectedState = React.useState('');
+  var selectedId = selectedState[0];
+  var setSelectedId = selectedState[1];
+  var hoverState = React.useState('');
+  var hoverId = hoverState[0];
+  var setHoverId = hoverState[1];
+  var legendState = React.useState(false);
+  var legendOpen = legendState[0];
+  var setLegendOpen = legendState[1];
+  var reducedState = React.useState(false);
+  var reduced = reducedState[0];
+  var setReduced = reducedState[1];
+  var dragState = React.useState(false);
+  var dragging = dragState[0];
+  var setDragging = dragState[1];
+  var collapseState = React.useState({});
+  var collapsed = collapseState[0];
+  var setCollapsed = collapseState[1];
+  var miniDragRef = React.useRef(null);
+  var miniDraggingState = React.useState(false);
+  var miniDragging = miniDraggingState[0];
+  var setMiniDragging = miniDraggingState[1];
+
+  sizeRef.current = size;
+  viewRef.current = view;
+
+  var snapshotSig = React.useMemo(function () { return topoSnapshotSignature(snapshot); }, [snapshot]);
+  var model = React.useMemo(function () { return buildTopology(snapshot); }, [snapshotSig]);
+  var collapsedKey = Object.keys(collapsed || {}).sort().filter(function (id) {
+    return Boolean(collapsed[id]);
+  }).join(',');
+  var layout = React.useMemo(function () {
+    return layoutTopology(model, { collapsed: collapsed });
+  }, [model.signature, collapsedKey]);
+
+  var selectedItem = null;
+  if (selectedId) {
+    for (var si = 0; si < layout.nodes.length; si += 1) {
+      if (layout.nodes[si].id === selectedId) {
+        selectedItem = layout.nodes[si];
+        break;
+      }
+    }
+  }
+  var activeId = hoverId || selectedId || '';
+  var neighbors = hoverId ? topoNeighborIds(layout.edges, hoverId) : (selectedId ? topoNeighborIds(layout.edges, selectedId) : {});
+
+  function scheduleView(next) {
+    pendingRef.current = next;
+    if (rafRef.current) return;
+    var run = function () {
+      rafRef.current = 0;
+      var value = pendingRef.current;
+      pendingRef.current = null;
+      if (value) setView(value);
+    };
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      rafRef.current = window.requestAnimationFrame(run);
+    } else {
+      run();
+    }
+  }
+
+  function zoomAt(factor, centerX, centerY) {
+    var current = viewRef.current;
+    var nextK = topoClamp(current.k * factor, TOPO_MIN_K, TOPO_MAX_K);
+    if (Math.abs(nextK - current.k) < 0.0005) return;
+    var ratio = nextK / current.k;
+    interactedRef.current = true;
+    scheduleView({
+      k: nextK,
+      x: centerX - (centerX - current.x) * ratio,
+      y: centerY - (centerY - current.y) * ratio
+    });
+  }
+
+  function zoomFromCenter(factor) {
+    var box = sizeRef.current || { w: 820, h: 300 };
+    zoomAt(factor, (box.w || 820) / 2, (box.h || 300) / 2);
+  }
+
+  function fitNow() {
+    if (!layout.nodes.length) return;
+    interactedRef.current = false;
+    setView(fitTopologyView(sizeRef.current, topoExplicitBounds(layout), TOPO_MIN_K));
+  }
+
+  function resetNow() {
+    if (!layout.nodes.length) return;
+    interactedRef.current = true;
+    setView(centerTopologyView(sizeRef.current, topoExplicitBounds(layout), 1));
+  }
+
+  function centerNow() {
+    if (!layout.nodes.length) return;
+    interactedRef.current = true;
+    setView(centerTopologyView(sizeRef.current, topoExplicitBounds(layout), viewRef.current.k));
+  }
+
+  function toggleCluster(id) {
+    if (!id) return;
+    setCollapsed(function (previous) {
+      var next = Object.assign({}, previous || {});
+      if (next[id]) delete next[id];
+      else next[id] = true;
+      return next;
+    });
+  }
+
+  function selectNode(item) {
+    var id = item ? item.id : '';
+    setSelectedId(id);
+    if (typeof onSelect === 'function') {
+      try { onSelect(id, item || null); } catch (error) { /* host handler is best effort */ }
+    }
+  }
+
+  function handleNodeKeyDown(event, item) {
+    if (!event) return;
+    var key = event.key;
+    if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+      event.preventDefault();
+      event.stopPropagation();
+      selectNode(item);
+      return;
+    }
+    if (key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      selectNode(null);
+      return;
+    }
+    var direction = key === 'ArrowRight' ? 'right'
+      : key === 'ArrowLeft' ? 'left'
+        : key === 'ArrowDown' ? 'down'
+          : key === 'ArrowUp' ? 'up' : '';
+    if (direction) {
+      event.preventDefault();
+      event.stopPropagation();
+      var next = topoNeighborNode(layout, item.id, direction);
+      if (!next) return;
+      var element = nodeRefs.current[next];
+      if (element && typeof element.focus === 'function') {
+        try { element.focus(); } catch (error) { /* focus is best effort */ }
+      }
+      return;
+    }
+    if (key === 'Home' || key === 'End') {
+      event.preventDefault();
+      event.stopPropagation();
+      var targetId = key === 'Home' ? layout.order[0] : layout.order[layout.order.length - 1];
+      var target = nodeRefs.current[targetId];
+      if (target && typeof target.focus === 'function') {
+        try { target.focus(); } catch (error) { /* focus is best effort */ }
+      }
+    }
+  }
+
+  function handleSvgKeyDown(event) {
+    if (!event) return;
+    var key = event.key;
+    if (key === '+' || key === '=') {
+      event.preventDefault();
+      zoomFromCenter(1.18);
+    } else if (key === '-' || key === '_') {
+      event.preventDefault();
+      zoomFromCenter(1 / 1.18);
+    } else if (key === '0' || key === 'f' || key === 'F') {
+      event.preventDefault();
+      fitNow();
+    } else if (key === 'c' || key === 'C') {
+      event.preventDefault();
+      centerNow();
+    } else if (key === 'Escape') {
+      event.preventDefault();
+      selectNode(null);
+    } else if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'Home') {
+      var first = layout.order[0];
+      if (!first) return;
+      event.preventDefault();
+      var element = nodeRefs.current[first];
+      if (element && typeof element.focus === 'function') {
+        try { element.focus(); } catch (error) { /* focus is best effort */ }
+      }
+    }
+  }
+
+  function handlePointerDown(event) {
+    if (!event) return;
+    if (event.pointerType === 'touch') return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    var target = event.target;
+    if (target && typeof target.closest === 'function' && target.closest('[data-topo-node]')) return;
+    dragRef.current = { x: event.clientX, y: event.clientY, vx: viewRef.current.x, vy: viewRef.current.y };
+    setDragging(true);
+    if (event.currentTarget && event.currentTarget.setPointerCapture && event.pointerId !== undefined) {
+      try { event.currentTarget.setPointerCapture(event.pointerId); } catch (error) { /* capture optional */ }
+    }
+  }
+
+  function handlePointerMove(event) {
+    var drag = dragRef.current;
+    if (!drag || !event) return;
+    interactedRef.current = true;
+    scheduleView({
+      k: viewRef.current.k,
+      x: drag.vx + (event.clientX - drag.x),
+      y: drag.vy + (event.clientY - drag.y)
+    });
+  }
+
+  function handlePointerUp(event) {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setDragging(false);
+    if (event && event.currentTarget && event.currentTarget.releasePointerCapture && event.pointerId !== undefined) {
+      try { event.currentTarget.releasePointerCapture(event.pointerId); } catch (error) { /* capture optional */ }
+    }
+  }
+
+  /* Minimap navigation: click or drag the viewport to re-centre the world view. */
+  function miniCenterAt(event) {
+    if (!event) return;
+    var element = event.currentTarget;
+    var rect = element && typeof element.getBoundingClientRect === 'function'
+      ? element.getBoundingClientRect()
+      : { left: 0, top: 0, width: TOPO_MINIMAP_W, height: TOPO_MINIMAP_H };
+    var px = ((event.clientX || 0) - (rect.left || 0)) / Math.max(1, rect.width || TOPO_MINIMAP_W);
+    var py = ((event.clientY || 0) - (rect.top || 0)) / Math.max(1, rect.height || TOPO_MINIMAP_H);
+    var clampX = topoClamp(px, 0, 1);
+    var clampY = topoClamp(py, 0, 1);
+    var worldX = layout.bounds.minX + clampX * layout.bounds.width;
+    var worldY = layout.bounds.minY + clampY * layout.bounds.height;
+    var box = sizeRef.current || { w: 820, h: 300 };
+    var k = viewRef.current.k;
+    interactedRef.current = true;
+    scheduleView({
+      k: k,
+      x: (box.w || 820) / 2 - worldX * k,
+      y: (box.h || 300) / 2 - worldY * k
+    });
+  }
+
+  function handleMiniDown(event) {
+    if (!event) return;
+    if (typeof event.stopPropagation === 'function') event.stopPropagation();
+    if (typeof event.preventDefault === 'function') event.preventDefault();
+    miniDragRef.current = true;
+    setMiniDragging(true);
+    if (event.currentTarget && event.currentTarget.setPointerCapture && event.pointerId !== undefined) {
+      try { event.currentTarget.setPointerCapture(event.pointerId); } catch (error) { /* capture optional */ }
+    }
+    miniCenterAt(event);
+  }
+
+  function handleMiniMove(event) {
+    if (!miniDragRef.current || !event) return;
+    if (typeof event.preventDefault === 'function') event.preventDefault();
+    miniCenterAt(event);
+  }
+
+  function handleMiniUp(event) {
+    if (!miniDragRef.current) return;
+    miniDragRef.current = null;
+    setMiniDragging(false);
+    if (event && event.currentTarget && event.currentTarget.releasePointerCapture && event.pointerId !== undefined) {
+      try { event.currentTarget.releasePointerCapture(event.pointerId); } catch (error) { /* capture optional */ }
+    }
+  }
+
+  React.useEffect(function () {
+    var element = stageRef.current;
+    if (!element || typeof element.getBoundingClientRect !== 'function') return undefined;
+    function measure() {
+      if (!element || typeof element.getBoundingClientRect !== 'function') return;
+      var rect = element.getBoundingClientRect();
+      var w = Math.max(280, Math.round(rect.width));
+      var h = Math.max(230, Math.round(rect.height));
+      setSize(function (previous) {
+        return previous.w === w && previous.h === h ? previous : { w: w, h: h };
+      });
+    }
+    measure();
+    var observer = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(element);
+    } else if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', measure);
+    }
+    return function () {
+      if (observer) observer.disconnect();
+      else if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
+        window.removeEventListener('resize', measure);
+      }
+    };
+  }, []);
+
+  React.useEffect(function () {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    var query = null;
+    try { query = window.matchMedia('(prefers-reduced-motion: reduce)'); } catch (error) { return undefined; }
+    if (!query) return undefined;
+    function update() { setReduced(Boolean(query.matches)); }
+    update();
+    if (typeof query.addEventListener === 'function') {
+      query.addEventListener('change', update);
+      return function () { query.removeEventListener('change', update); };
+    }
+    if (typeof query.addListener === 'function') {
+      query.addListener(update);
+      return function () { query.removeListener(update); };
+    }
+    return undefined;
+  }, []);
+
+  /* Fit once on mount and after a deliberate node-set change, never after the
+     operator has panned or zoomed. */
+  React.useEffect(function () {
+    if (!layout.nodes.length) return;
+    if (interactedRef.current) return;
+    var key = layout.key + '@' + size.w + 'x' + size.h;
+    if (fittedRef.current === key) return;
+    fittedRef.current = key;
+    setView(defaultTopologyView(sizeRef.current, topoExplicitBounds(layout)));
+  }, [layout.key, size.w, size.h]);
+
+  React.useEffect(function () {
+    return function () {
+      if (rafRef.current && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
+    };
+  }, []);
+
+  var uid = uidRef.current;
+  var title = topoT(lang, 'topology.title', 'Target topology', null, translate);
+  var hasNodes = model.nodes.length > 1;
+  var zoomPercent = Math.round(view.k * 100) + '%';
+
+  var severityCounts = model.severityCounts || {};
+  var severityTotal = 0;
+  TOPO_SEV_ORDER.forEach(function (id) { severityTotal += Number(severityCounts[id] || 0); });
+  var barSegments = TOPO_SEV_ORDER.map(function (id) {
+    var count = Number(severityCounts[id] || 0);
+    if (!count) return null;
+    return h('span', {
+      key: 'bar-' + id,
+      className: 'rt-topo-bar',
+      'data-topo-bar': id,
+      style: {
+        flexGrow: count,
+        background: TOPO_SEV_TOKEN[id]
+      },
+      title: topoSevLabel(lang, id, translate) + ': ' + String(count)
+    });
+  });
+  var barLabel = TOPO_SEV_ORDER.map(function (id) {
+    return topoSevLabel(lang, id, translate) + ' ' + String(severityCounts[id] || 0);
+  }).join(', ');
+
+  var toolbar = h('div', {
+    className: 'rt-topo-toolbar',
+    key: 'toolbar',
+    role: 'toolbar',
+    'aria-label': title
+  },
+    h('div', { className: 'rt-topo-title' },
+      h('span', { key: 'label' }, title),
+      h('span', { className: 'rt-topo-count', key: 'count' },
+        String(layout.nodes.length) + ' \u00b7 ' + String(layout.edges.length))
+    ),
+    hasNodes && severityTotal ? h('div', {
+      key: 'bars',
+      className: 'rt-topo-bars',
+      role: 'img',
+      'aria-label': barLabel
+    }, barSegments) : null,
+    selectedItem ? h('span', {
+      className: 'rt-topo-selected',
+      key: 'selected',
+      title: topoText(selectedItem.title)
+    }, topoTypeLabel(lang, selectedItem.type, translate) + ': ' + topoTruncate(selectedItem.title, 28)) : null,
+    h('div', { className: 'rt-topo-controls', key: 'controls' },
+      h('button', {
+        type: 'button',
+        className: 'rt-topo-btn',
+        key: 'out',
+        disabled: !hasNodes,
+        'aria-label': topoT(lang, 'topology.zoomOut', 'Zoom out', null, translate),
+        title: topoT(lang, 'topology.zoomOut', 'Zoom out', null, translate),
+        onClick: function () { zoomFromCenter(1 / 1.2); }
+      }, '\u2212'),
+      h('span', { className: 'rt-topo-zoom', key: 'zoom', 'aria-label': zoomPercent }, zoomPercent),
+      h('button', {
+        type: 'button',
+        className: 'rt-topo-btn',
+        key: 'in',
+        disabled: !hasNodes,
+        'aria-label': topoT(lang, 'topology.zoomIn', 'Zoom in', null, translate),
+        title: topoT(lang, 'topology.zoomIn', 'Zoom in', null, translate),
+        onClick: function () { zoomFromCenter(1.2); }
+      }, '+'),
+      h('button', {
+        type: 'button',
+        className: 'rt-topo-btn',
+        key: 'fit',
+        disabled: !hasNodes,
+        'aria-label': topoT(lang, 'topology.fit', 'Fit', null, translate),
+        title: topoT(lang, 'topology.fit', 'Fit', null, translate),
+        onClick: fitNow
+      }, topoT(lang, 'topology.fit', 'Fit', null, translate)),
+      h('button', {
+        type: 'button',
+        className: 'rt-topo-btn',
+        key: 'center',
+        disabled: !hasNodes,
+        'aria-label': topoT(lang, 'topology.center', 'Center', null, translate),
+        title: topoT(lang, 'topology.center', 'Center', null, translate),
+        onClick: centerNow
+      }, topoT(lang, 'topology.center', 'Center', null, translate)),
+      h('button', {
+        type: 'button',
+        className: 'rt-topo-btn',
+        key: 'reset',
+        disabled: !hasNodes,
+        'aria-label': topoT(lang, 'topology.reset', 'Reset zoom', null, translate),
+        title: topoT(lang, 'topology.reset', 'Reset zoom', null, translate),
+        onClick: resetNow
+      }, topoT(lang, 'topology.reset', 'Reset', null, translate)),
+      h('button', {
+        type: 'button',
+        className: 'rt-topo-btn',
+        key: 'legend',
+        disabled: !hasNodes,
+        'aria-expanded': legendOpen ? 'true' : 'false',
+        'aria-controls': uid + '-legend',
+        'aria-label': topoT(lang, 'topology.legend', 'Legend', null, translate),
+        title: topoT(lang, 'topology.legend', 'Legend', null, translate),
+        onClick: function () { setLegendOpen(function (value) { return !value; }); }
+      }, topoT(lang, 'topology.legend', 'Legend', null, translate))
+    )
+  );
+
+  var stageChildren = [];
+  if (!hasNodes) {
+    stageChildren.push(h('div', { className: 'rt-topo-empty', key: 'empty', role: 'status' },
+      h('svg', { width: 54, height: 54, viewBox: '0 0 54 54', 'aria-hidden': 'true', key: 'art' },
+        h('circle', { cx: 27, cy: 27, r: 19, fill: 'none', stroke: TOPO_NODE_BORDER, strokeWidth: 1.5, strokeDasharray: '3 5' }),
+        h('circle', { cx: 16, cy: 27, r: 3.5, fill: TOPO_TYPE_COLOR.asset }),
+        h('circle', { cx: 38, cy: 18, r: 3.5, fill: TOPO_TYPE_COLOR.service }),
+        h('circle', { cx: 38, cy: 36, r: 3.5, fill: TOPO_SEV_TOKEN.high })
+      ),
+      h('strong', { className: 'rt-topo-empty-title', key: 'title' },
+        topoT(lang, 'topology.empty', 'No topology yet', null, translate)),
+      h('p', { className: 'rt-topo-empty-hint', key: 'hint' },
+        topoT(lang, 'topology.emptyHint', 'Add scope targets or run recon to map hosts, services and findings here.', null, translate))
+    ));
+  } else {
+    var defs = h('defs', { key: 'defs' },
+      TOPO_EDGE_KINDS.map(function (kind) {
+        var style = TOPO_EDGE_STYLE[kind];
+        if (!style.arrow) return null;
+        return h('marker', {
+          key: kind,
+          id: uid + '-arrow-' + kind,
+          viewBox: '0 0 10 10',
+          refX: 9,
+          refY: 5,
+          markerWidth: 6,
+          markerHeight: 6,
+          orient: 'auto'
+        }, h('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: style.color }));
+      })
+    );
+
+    var clusterEls = layout.clusters.map(function (cluster) {
+      var folded = Boolean(cluster.folded);
+      var buttonLabel = folded
+        ? topoT(lang, 'topology.expandCluster', 'Expand cluster', null, translate)
+        : topoT(lang, 'topology.collapseCluster', 'Collapse cluster', null, translate);
+      var buttonX = cluster.x + cluster.w - 28;
+      var buttonY = cluster.y + 4;
+      return h('g', {
+        key: 'cluster-' + cluster.id,
+        className: 'rt-topo-cluster',
+        'data-topo-cluster': cluster.id,
+        'data-topo-cluster-folded': folded ? 'true' : 'false'
+      },
+        h('rect', {
+          x: cluster.x,
+          y: cluster.y,
+          width: cluster.w,
+          height: cluster.h,
+          rx: 16,
+          fill: 'var(--dsw-alias-bg-layer-1, transparent)',
+          fillOpacity: 0.36,
+          stroke: 'var(--dsw-alias-border-l1, currentColor)',
+          strokeDasharray: '4 6'
+        }),
+        h('text', {
+          x: cluster.x + 12,
+          y: cluster.y + cluster.h - 9,
+          fill: TOPO_FAINT,
+          fontSize: 9,
+          'aria-hidden': 'true'
+        }, String(cluster.total) + ' ' + topoT(lang, 'topology.nodesShort', 'nodes', null, translate)
+          + (cluster.hidden ? ' \u00b7 +' + String(cluster.hidden) : '')),
+        folded ? h('text', {
+          x: cluster.x + cluster.w / 2,
+          y: cluster.y + cluster.h - 9,
+          fill: TOPO_MUTED,
+          fontSize: 9,
+          textAnchor: 'middle',
+          'aria-hidden': 'true'
+        }, topoT(lang, 'topology.collapsed', 'collapsed', null, translate)) : null,
+        h('g', {
+          key: 'toggle',
+          className: 'rt-topo-cluster-toggle',
+          role: 'button',
+          tabIndex: 0,
+          'aria-label': buttonLabel + ': ' + topoText(cluster.title),
+          'aria-expanded': folded ? 'false' : 'true',
+          onClick: function (event) {
+            if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+            toggleCluster(cluster.id);
+          },
+          onKeyDown: function (event) {
+            if (!event) return;
+            if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+              if (typeof event.preventDefault === 'function') event.preventDefault();
+              if (typeof event.stopPropagation === 'function') event.stopPropagation();
+              toggleCluster(cluster.id);
+            }
+          }
+        },
+          h('rect', {
+            x: buttonX,
+            y: buttonY,
+            width: 20,
+            height: 20,
+            rx: 6,
+            fill: 'var(--dsw-alias-bg-layer-1, transparent)',
+            stroke: 'var(--dsw-alias-border-l2, currentColor)'
+          }),
+          h('text', {
+            x: buttonX + 10,
+            y: buttonY + 14,
+            textAnchor: 'middle',
+            fill: TOPO_MUTED,
+            fontSize: 12,
+            fontWeight: 700
+          }, folded ? '+' : '\u2212')
+        )
+      );
+    });
+
+    var edgeEls = layout.edges.map(function (edge) {
+      return topoEdgeElement(edge, {
+        h: h,
+        lang: lang,
+        translate: translate,
+        uid: uid,
+        activeId: activeId
+      });
+    });
+
+    var nodeEls = layout.nodes.map(function (item) {
+      return topoNodeElement(item, {
+        h: h,
+        lang: lang,
+        translate: translate,
+        selectedId: selectedId,
+        activeId: activeId,
+        neighbors: neighbors,
+        nodeRefs: nodeRefs,
+        onSelect: selectNode,
+        onHover: setHoverId,
+        onNodeKeyDown: handleNodeKeyDown
+      });
+    });
+
+    var instructionsId = uid + '-instructions';
+    var instructions = topoT(
+      lang,
+      'topology.instructions',
+      'Use arrow keys to move between nodes, Enter to select, plus and minus to zoom, zero to fit, C to center.',
+      null,
+      translate
+    );
+    stageChildren.push(h('span', { key: 'instructions', id: instructionsId, className: 'rt-topo-sr-only' }, instructions));
+    stageChildren.push(h('svg', {
+      key: 'svg',
+      ref: function (element) { /* the stage div is measured; keep the ref contract simple */ },
+      className: 'rt-topo-svg' + (dragging ? ' rt-topo-panning' : ''),
+      viewBox: '0 0 ' + String(Math.max(1, Math.round(size.w))) + ' ' + String(Math.max(1, Math.round(size.h))),
+      preserveAspectRatio: 'xMidYMid meet',
+      role: 'application',
+      'aria-label': title,
+      'aria-describedby': instructionsId,
+      'aria-keyshortcuts': 'ArrowUp ArrowDown ArrowLeft ArrowRight Enter Escape + - 0 C',
+      tabIndex: 0,
+      onPointerDown: handlePointerDown,
+      onPointerMove: handlePointerMove,
+      onPointerUp: handlePointerUp,
+      onPointerCancel: handlePointerUp,
+      onKeyDown: handleSvgKeyDown
+    },
+      defs,
+      h('g', {
+        key: 'world',
+        transform: 'translate(' + topoRound(view.x) + ' ' + topoRound(view.y) + ') scale(' + view.k.toFixed(4) + ')'
+      },
+        clusterEls,
+        edgeEls,
+        nodeEls
+      )
+    ));
+
+    if (legendOpen) {
+      var legendRows = [];
+      legendRows.push(h('span', { className: 'rt-topo-legend-title', key: 'types-title' },
+        topoT(lang, 'topology.types', 'Node types', null, translate)));
+      ['target', 'asset', 'service', 'finding'].forEach(function (type) {
+        var count = Number((model.byType && model.byType[type]) || 0);
+        legendRows.push(h('span', { className: 'rt-topo-legend-row', key: 'type-' + type },
+          h('i', {
+            style: {
+              width: 8,
+              height: 8,
+              borderRadius: 2,
+              background: type === 'finding' ? TOPO_SEV_TOKEN.high : TOPO_TYPE_COLOR[type],
+              display: 'inline-block'
+            }
+          }),
+          topoTypeLabel(lang, type, translate) + (count ? ' ' + String(count) : '')
+        ));
+      });
+      legendRows.push(h('span', { className: 'rt-topo-legend-title', key: 'sev-title' },
+        topoT(lang, 'topology.severityLabel', 'Severity', null, translate)));
+      TOPO_SEV_ORDER.forEach(function (id) {
+        var count = Number(severityCounts[id] || 0);
+        legendRows.push(h('span', { className: 'rt-topo-legend-row', key: 'sev-' + id },
+          h('i', { style: { width: 8, height: 8, borderRadius: 999, background: TOPO_SEV_TOKEN[id], display: 'inline-block' } }),
+          topoSevLabel(lang, id, translate) + (count ? ' ' + String(count) : '')
+        ));
+      });
+      legendRows.push(h('span', { className: 'rt-topo-legend-title', key: 'edge-title' },
+        topoT(lang, 'topology.edgeLabel', 'Relations', null, translate)));
+      TOPO_EDGE_KINDS.forEach(function (kind) {
+        var style = TOPO_EDGE_STYLE[kind];
+        legendRows.push(h('span', { className: 'rt-topo-legend-row', key: 'edge-' + kind },
+          h('i', {
+            className: 'rt-topo-legend-line',
+            style: { borderTopColor: style.color, borderTopStyle: style.dash ? 'dashed' : 'solid' }
+          }),
+          topoEdgeLabel(lang, kind, translate)
+        ));
+      });
+      stageChildren.push(h('div', {
+        className: 'rt-topo-legend',
+        key: 'legend',
+        id: uid + '-legend',
+        role: 'group',
+        'aria-label': topoT(lang, 'topology.legend', 'Legend', null, translate)
+      }, legendRows));
+    }
+
+    if (layout.nodes.length >= TOPO_MINIMAP_NODES) {
+      var mmW = TOPO_MINIMAP_W;
+      var mmH = TOPO_MINIMAP_H;
+      var mmX = Math.max(8, size.w - mmW - 10);
+      var mmY = Math.max(8, size.h - mmH - 10);
+      var mmScale = Math.min(mmW / Math.max(1, layout.bounds.width), mmH / Math.max(1, layout.bounds.height));
+      var mmOX = mmX + (mmW - layout.bounds.width * mmScale) / 2;
+      var mmOY = mmY + (mmH - layout.bounds.height * mmScale) / 2;
+      var miniClipId = uid + '-mmclip';
+      var miniNodes = layout.nodes.map(function (item) {
+        return h('rect', {
+          key: 'mm-' + item.id,
+          x: topoRound(mmOX + (item.x - layout.bounds.minX) * mmScale),
+          y: topoRound(mmOY + (item.y - layout.bounds.minY) * mmScale),
+          width: Math.max(1, topoRound(item.w * mmScale)),
+          height: Math.max(1, topoRound(item.h * mmScale)),
+          rx: 1,
+          fill: topoSeverity(item).color,
+          opacity: 0.75
+        });
+      });
+      var viewWorldX = (-view.x) / view.k;
+      var viewWorldY = (-view.y) / view.k;
+      var viewWorldW = size.w / view.k;
+      var viewWorldH = size.h / view.k;
+      var vx0 = Math.max(layout.bounds.minX, viewWorldX);
+      var vy0 = Math.max(layout.bounds.minY, viewWorldY);
+      var vx1 = Math.min(layout.bounds.minX + layout.bounds.width, viewWorldX + viewWorldW);
+      var vy1 = Math.min(layout.bounds.minY + layout.bounds.height, viewWorldY + viewWorldH);
+      var viewRect = vx1 > vx0 && vy1 > vy0 ? h('rect', {
+        key: 'viewport',
+        x: topoRound(mmOX + (vx0 - layout.bounds.minX) * mmScale),
+        y: topoRound(mmOY + (vy0 - layout.bounds.minY) * mmScale),
+        width: Math.max(2, topoRound((vx1 - vx0) * mmScale)),
+        height: Math.max(2, topoRound((vy1 - vy0) * mmScale)),
+        rx: 2,
+        fill: 'none',
+        stroke: TOPO_ACCENT,
+        strokeWidth: 1.2
+      }) : null;
+      stageChildren.push(h('svg', {
+        key: 'minimap',
+        className: 'rt-topo-minimap' + (miniDragging ? ' rt-topo-minimap-drag' : ''),
+        role: 'button',
+        tabIndex: 0,
+        'aria-label': topoT(lang, 'topology.minimap', 'Minimap: click or drag to navigate', null, translate),
+        width: mmW,
+        height: mmH,
+        viewBox: '0 0 ' + mmW + ' ' + mmH,
+        style: { position: 'absolute', right: 8, bottom: 8 },
+        onPointerDown: handleMiniDown,
+        onPointerMove: handleMiniMove,
+        onPointerUp: handleMiniUp,
+        onPointerCancel: handleMiniUp,
+        onKeyDown: function (event) {
+          if (!event) return;
+          if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+            if (typeof event.preventDefault === 'function') event.preventDefault();
+            centerNow();
+          }
+        }
+      },
+        h('defs', { key: 'defs' },
+          h('clipPath', { id: miniClipId, key: 'clip' },
+            h('rect', { x: 0, y: 0, width: mmW, height: mmH, rx: 6 }))
+        ),
+        h('rect', { x: 0, y: 0, width: mmW, height: mmH, rx: 6, fill: 'var(--dsw-alias-bg-layer-1, transparent)', stroke: 'var(--dsw-alias-border-l2, currentColor)', opacity: 0.9 }),
+        h('g', { key: 'nodes', clipPath: 'url(#' + miniClipId + ')' }, miniNodes),
+        viewRect
+      ));
+    }
+  }
+
+  return h('div', {
+    className: 'rt-topo-root' + (reduced ? ' rt-topo-no-motion' : ''),
+    'data-rt-topology': 'target',
+    style: {
+      width: '100%',
+      maxWidth: '100%',
+      minWidth: 0,
+      height: 'clamp(320px, calc(100vh - 360px), 560px)',
+      minHeight: 320,
+      maxHeight: 560,
+      boxSizing: 'border-box',
+      overflow: 'hidden'
+    }
+  },
+    h(TopologyStyles, { key: 'styles' }),
+    toolbar,
+    h('div', {
+      className: 'rt-topo-stage',
+      key: 'stage',
+      ref: stageRef,
+      style: { position: 'relative', flex: '1 1 auto', minHeight: 0, overflow: 'hidden' }
+    }, stageChildren)
+  );
+}
+
+RT.components = RT.components || {};
+RT.topologyModel = {
+  build: buildTopology,
+  layout: layoutTopology,
+  severity: topoSeverity,
+  fitView: fitTopologyView,
+  defaultView: defaultTopologyView,
+  centerView: centerTopologyView,
+  fitBounds: topoExplicitBounds,
+  neighborNode: topoNeighborNode,
+  neighborIds: topoNeighborIds,
+  truncate: topoTruncate,
+  wrapLines: topoWrapLines,
+  snapshotSignature: topoSnapshotSignature,
+  edgeKinds: TOPO_EDGE_KINDS,
+  constants: {
+    maxNodes: TOPO_MAX_NODES,
+    maxEdges: TOPO_MAX_EDGES,
+    maxChildren: TOPO_MAX_CHILDREN,
+    nodeWidth: TOPO_NODE_W,
+    nodeHeight: TOPO_NODE_H,
+    grid: TOPO_GRID,
+    minZoom: TOPO_MIN_K,
+    maxZoom: TOPO_MAX_K,
+    fitMinZoom: TOPO_FIT_MIN_K,
+    minimapWidth: TOPO_MINIMAP_W,
+    minimapHeight: TOPO_MINIMAP_H,
+    minimapNodes: TOPO_MINIMAP_NODES
+  }
+};
+RT.components.Topology = Topology;
+
 /* ===== 90-app.js ===== */
 /* Red Team sidebar — application shell: layout, tabs, drawers and modals. */
 
@@ -6535,6 +9632,7 @@ RT.TabBody = function (props) {
   var workerFilterHook = React.useState('')
   var workerFilter = workerFilterHook[0]
   var setWorkerFilter = workerFilterHook[1]
+  var tabRefs = React.useRef({})
   var toast = RT.useToast()
 
   var live = RT.useSnapshot(sessionId, lang)
@@ -6598,6 +9696,21 @@ RT.TabBody = function (props) {
 
   var nextPhase = snapshot.nextPhase && snapshot.nextPhase.id ? snapshot.nextPhase.id : null
   var canAdvance = Boolean(engagement.startedAt && nextPhase && nextPhase !== 'pre-engagement')
+  var runningPhase = phases.filter(function (phase) { return phase.status === 'running' })[0] || null
+
+  function onTabKeyDown(event) {
+    var index = -1
+    for (var cursor = 0; cursor < tabs.length; cursor += 1) {
+      if (tabs[cursor].id === tab) { index = cursor; break }
+    }
+    var next = RT.nextTabIndex(tabs.length, index, event.key)
+    if (next === null) return
+    event.preventDefault()
+    var nextId = tabs[next].id
+    setTab(nextId)
+    var node = tabRefs.current[nextId]
+    if (node && typeof node.focus === 'function') node.focus()
+  }
 
   function pane() {
     if (live.loading && !live.snapshot) {
@@ -6624,6 +9737,7 @@ RT.TabBody = function (props) {
       return h90('div', null,
         h90(RT.components.Findings, {
           snapshot: snapshot, lang: lang,
+          onScope: function () { setDrawer('scope') },
           onOpen: function (node) { setFinding(node) },
           onPromote: function (node) {
             actWithToast('promoteFinding', { id: node.id }, t('findings.promoted')).catch(function () {})
@@ -6632,7 +9746,7 @@ RT.TabBody = function (props) {
       )
     }
     if (tab === 'assets') {
-      return h90(RT.components.Assets, { snapshot: snapshot, lang: lang })
+      return h90(RT.components.Assets, { snapshot: snapshot, lang: lang, onScope: function () { setDrawer('scope') } })
     }
     if (tab === 'report') {
       return h90(RT.components.ReportPanel, {
@@ -6696,11 +9810,15 @@ RT.TabBody = function (props) {
         },
       }),
       h90('div', { className: 'rt-content' },
-        h90('div', { className: 'rt-narrow-phases', style: { display: 'none', padding: '6px 10px 0' } },
+        h90('div', { className: 'rt-narrow-phases' },
+          h90('span', { className: 'rt-phase-chip', title: t('phase.title') },
+            h90('span', { className: 'rt-dot', style: { background: runningPhase ? 'var(--dsw-alias-brand-primary,#4f8cff)' : 'var(--dsw-alias-state-idle-primary,#6b7280)' } }),
+            runningPhase ? t('phase.' + runningPhase.id) : t('phase.title'),
+          ),
           h90(RT.Select, {
             value: phaseFilter || '',
             onChange: function (event) { setPhaseFilter(event.target.value || null) },
-            style: { width: '100%' },
+            style: { width: 'auto' },
             'aria-label': t('phase.title'),
           },
             h90('option', { value: '' }, t('phase.clearFilter')),
@@ -6709,34 +9827,60 @@ RT.TabBody = function (props) {
             }),
           ),
         ),
-        h90('div', { className: 'rt-tabs', role: 'tablist' },
+        h90('div', {
+          className: 'rt-tabs',
+          role: 'tablist',
+          'aria-label': t('tabs.label'),
+          onKeyDown: onTabKeyDown,
+        },
           tabs.map(function (item) {
             return h90('button', {
-              key: item.id, type: 'button', role: 'tab', className: 'rt-tab',
+              key: item.id,
+              type: 'button',
+              role: 'tab',
+              className: 'rt-tab',
+              id: 'rt-tab-' + item.id,
               'aria-selected': tab === item.id,
+              'aria-controls': 'rt-tabpanel-' + item.id,
+              'aria-label': item.count ? item.label + ' (' + item.count + ')' : item.label,
+              tabIndex: tab === item.id ? 0 : -1,
+              ref: function (node) { tabRefs.current[item.id] = node },
               onClick: function () { setTab(item.id) },
-            }, item.label, item.count ? ' ' + item.count : '')
+            }, item.label, item.count
+              ? h90('span', { className: 'rt-tab-count', 'aria-hidden': 'true' }, String(item.count))
+              : null)
           }),
         ),
-        engagement.startedAt && !engagement.roe.accepted
-          ? h90('div', { className: 'rt-banner safe', style: { margin: '8px 10px 0' } },
-            t('roe.required'),
-            h90('span', { className: 'rt-spacer' }),
-            h90(RT.Btn, { size: 'sm', onClick: function () { setDrawer('scope') } }, t('roe.accept')),
-          )
-          : null,
-        canAdvance && engagement.roe.accepted && tab !== 'report' && tab !== 'audit'
-          ? h90('div', { className: 'rt-row', style: { padding: '6px 10px 0', fontSize: 11.5 } },
-            h90('span', { className: 'rt-dim' }, t('status.progress') + ': ' + (snapshot.progress || 0) + '%'),
-            h90('span', { className: 'rt-spacer' }),
-            h90(RT.Btn, {
-              size: 'sm', onClick: function () {
-                actWithToast('setPhase', { phase: nextPhase, status: 'running' }, t('phase.setRunning')).catch(function () {})
-              },
-            }, t('phase.advance') + ' → ' + t('phase.' + nextPhase)),
-          )
-          : null,
-        h90('div', { className: 'rt-pane', role: 'tabpanel' },
+        h90('div', { className: 'rt-status-strip', role: 'group', 'aria-label': t('status.engagement') },
+          h90(RT.Progress, { value: snapshot.progress || 0, title: t('status.progress') + ' ' + (snapshot.progress || 0) + '%' }),
+          h90('span', { className: 'rt-progress-value' }, (snapshot.progress || 0) + '%'),
+          runningPhase
+            ? h90('span', { className: 'rt-phase-chip', title: t('phase.' + runningPhase.id) },
+              h90('span', { className: 'rt-dot', style: { background: 'var(--dsw-alias-brand-primary,#4f8cff)' } }),
+              t('phase.' + runningPhase.id))
+            : null,
+          h90('span', { className: 'rt-spacer' }),
+          engagement.startedAt && !engagement.roe.accepted
+            ? h90(React.Fragment, null,
+              h90('span', { className: 'rt-warn rt-strip-note', title: t('roe.required') }, t('status.roeMissing')),
+              h90(RT.Btn, { size: 'sm', onClick: function () { setDrawer('scope') } }, t('roe.accept')),
+            )
+            : canAdvance && engagement.roe.accepted && tab !== 'report' && tab !== 'audit'
+              ? h90(RT.Btn, {
+                size: 'sm',
+                onClick: function () {
+                  actWithToast('setPhase', { phase: nextPhase, status: 'running' }, t('phase.setRunning')).catch(function () {})
+                },
+              }, t('phase.advance') + ' → ' + t('phase.' + nextPhase))
+              : null,
+        ),
+        h90('div', {
+          className: 'rt-pane',
+          role: 'tabpanel',
+          id: 'rt-tabpanel-' + tab,
+          'aria-labelledby': 'rt-tab-' + tab,
+          tabIndex: 0,
+        },
           h90(RT.ErrorBoundary, { key: tab, lang: lang }, pane()),
         ),
       ),

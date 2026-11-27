@@ -1,6 +1,6 @@
 # Configuration
 
-`dsh-redteam` reads one loader row configuration. Defaults are safe, dangerous values are validated
+`dsh-redteam` reads one loader row configuration. Defaults are conservative, dangerous values are validated
 before they reach Docker or a process, and container settings apply only at creation. Full rationale:
 [docs/CONFIGURATION.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/CONFIGURATION.md).
 
@@ -14,14 +14,14 @@ before they reach Docker or a process, and container settings apply only at crea
     - id: dsh-redteam
       name: dsh-redteam
       config:
-        defaultMode: safe
+        defaultMode: default
 ```
 
 ## Engagement behaviour
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `defaultMode` | `safe` \| `default` | `safe` | Seeds the mode of a new engagement. A stored engagement keeps its own mode. Any other value falls back to `safe`. |
+| `defaultMode` | `safe` \| `default` | `default` | Seeds the mode of a new engagement. `default` runs the full PTES chain inside the accepted RoE; `safe` gates exploitation-class actions on approval. A stored engagement keeps its own mode. Any other value falls back to `default`. |
 
 ## Kali container
 
@@ -68,8 +68,9 @@ Consumed only at creation; recreating requires `recreate`, which refuses anythin
 | `browser.headless` | boolean | `true` | Headless mode; set `false` only on a watched machine. |
 | `browser.noSandbox` | boolean | `false` | Adds `--no-sandbox`; weakens Chromium's own sandbox. |
 | `browser.width` / `height` | integer | `1440` / `900` | Viewport, clamped to `800..3840` and `600..2160`. |
+| `browser.autoDismissDialogs` | boolean | `true` | Dismiss blocking JS dialogs so snapshot/eval cannot wedge; set `false` to inspect them manually. |
 
-## AI wordlists
+## AI wordlists and scope drafts
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
@@ -78,6 +79,17 @@ Consumed only at creation; recreating requires `recreate`, which refuses anythin
 | `aiEnhancement.model` | string | `""` | Model override; empty uses the Host default route. |
 | `aiEnhancement.maxCandidates` | integer | `300` | Hard cap per generation, clamped to `20..1000`. |
 | `aiEnhancement.allowRemoteContext` | boolean | `false` | When false, context needs `consent:true` or the drawer tick. |
+| `scopeAI.enabled` / `provider` / `model` | — | inherits | Per-feature override for the scope draft; unset keys inherit `aiEnhancement`. |
+
+## OSINT safety gates
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `osint.osintAllowlist` | string[] | `[]` | Restrict queries to approved domains, IPs and e-mail domains (max 200 entries). |
+| `osint.approveLeakLookups` | boolean | `false` | Enable breach/leak connectors after written authorization. |
+| `osint.enableOnionFetch` | boolean | `false` | Allow one explicit `.onion` fetch through a loopback Tor proxy. |
+| `osint.leakBudgetPerHour` | integer | `20` | Hourly leak-lookup budget, clamped `0..500`. |
+| `osint.darkwebBudgetPerHour` | integer | `10` | Hourly dark-web lookup budget, clamped `0..200`. |
 
 ## Evidence and reports
 
@@ -100,12 +112,14 @@ reach the page, tool output, the audit trail or a report; set them from the OSIN
 | `DSH_HOME` | Root of DSH state; the plugin writes under `$DSH_HOME/redteam/`. |
 | `DSH_REDTEAM_CHROMIUM` | Chromium binary, checked before the Playwright cache and `PATH`. |
 | `REDTEAM_DOCKER_TEST` | `1` enables the opt-in live Docker test. |
-| `SHODAN_API_KEY`, `VT_API_KEY`, `IPINFO_TOKEN`, `NVD_API_KEY`, `HUNTER_API_KEY`, `HIBP_API_KEY`, `ABUSEIPDB_API_KEY`, `OTX_API_KEY`, `SECURITYTRAILS_API_KEY`, `CENSYS_API_ID`, `FOFA_API_KEY`, `ZOOMEYE_API_KEY`, `GREYNOISE_API_KEY`, `EMAILREP_API_KEY`, `DEHASHED_API_KEY`, `LEAKCHECK_API_KEY`, `GITHUB_TOKEN` | OSINT credentials when the credential service is not used. |
+| `OSINT_HASH_SALT` | Salt for subject hashes in OSINT audit records. |
+| `TOR_SOCKS` | Loopback SOCKS endpoint for explicit onion fetches. |
+| `SHODAN_API_KEY`, `VT_API_KEY`, `IPINFO_TOKEN`, `NVD_API_KEY`, `HUNTER_API_KEY`, `HIBP_API_KEY`, `ABUSEIPDB_API_KEY`, `OTX_API_KEY`, `SECURITYTRAILS_API_KEY`, `CENSYS_API_ID`, `CENSYS_API_SECRET`, `FOFA_EMAIL`, `FOFA_API_KEY`, `ZOOMEYE_API_KEY`, `GREYNOISE_API_KEY`, `EMAILREP_API_KEY`, `DEHASHED_EMAIL`, `DEHASHED_API_KEY`, `LEAKCHECK_API_KEY`, `INTELX_API_KEY`, `SNUSBASE_API_KEY`, `LEAKIX_API_KEY`, `BREACHDIRECTORY_API_KEY`, `URLSCAN_API_KEY`, `GITHUB_TOKEN` | OSINT credentials when the credential service is not used. |
 
 ## Three example profiles
 
 ```yaml
-# strict: no host fallback, long approval window, no model context
+# strict: keep SAFE, no host fallback, long approval window, no model context
 defaultMode: safe
 allowHostFallback: false
 approvalTimeoutMs: 600000

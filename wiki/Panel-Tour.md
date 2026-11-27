@@ -9,8 +9,8 @@ audit tail. Open it from **+**, or let the agent start an engagement and it open
   the **EN / RU** toggle.
 - **Status line** — client and scope summary, RoE state, shortened session id, current phase and the
   progress percentage over a thin bar.
-- **Action row** — the drawer buttons and **Switch to DEFAULT**, disabled until the RoE is accepted.
-- **Banner** — the current constraint: Safe mode active, acceptance required, or a degraded runtime.
+- **Action row** — the drawer buttons and the mode switch (**Switch to SAFE** / **Switch to DEFAULT**), disabled until the RoE is accepted.
+- **Banner** — the current constraint: SAFE mode active, acceptance required, or a degraded runtime.
 - **Phase rail** — the nine PTES phases with status and timer, **Set done** for the running phase, and
   **Show all phases** below 820 px.
 - **Tab strip and body** — six tabs with counts, each body inside an error boundary. Light and dark
@@ -38,12 +38,16 @@ A sortable table: title, severity, CVSS, CWE, OWASP, WSTG, asset and status (`un
 
 ### Assets
 
-Hosts, URLs, services, accounts, cloud resources, data stores and LLM endpoints, with metadata.
+A target-topology map of targets, assets, services, findings and their edges (pan, zoom, fit,
+keyboard focus), followed by the asset list: hosts, URLs, services, accounts, cloud resources, data
+stores and LLM endpoints, with metadata.
 
 ### Report
 
-Markdown, self-contained HTML, JSON, PDF and a slide outline, in English or Russian. A report generated
-before closure is a draft; the final set comes from `pentest_complete_engagement`.
+Markdown, self-contained HTML (embedded screenshots), JSON, PDF, DOCX (Word TOC, headers/footers,
+evidence images) and a slide outline, in English or Russian. A report generated before closure is a
+draft; the final set comes from `pentest_complete_engagement`, and **Export bundle (ZIP)** packs the
+reports, evidence, findings and state with a manifest and SHA-256 sums.
 
 ![Report tab: format, language and generated artifacts](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/report-light.png)
 
@@ -57,6 +61,8 @@ The bounded tail of the trail, newest last; the full trail stays in `$DSH_HOME/r
 
 Targets, CIDRs, domains and exclusions, plus the RoE form: client/owner, emergency contact, rules and
 constraints and the confirmation box. **Accept and start** records acceptance and unlocks gated phases.
+**Build scope with AI** (optional) drafts names, targets, CIDRs, domains and exclusions from one
+description; review the fields, then save — nothing is applied automatically.
 
 ![Scope & RoE drawer: scope fields and the Rules of Engagement form](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/scope-light.png)
 
@@ -76,7 +82,7 @@ category, candidate count, instruction and a consent tick. Hit and miss feedback
 
 ### OSINT
 
-Nineteen services with configured state, key source, quota where reported and last error. A key set
+36 services with configured state, key source, quota where reported and last error. A key set
 here goes through the credential service when available and is never displayed again.
 
 ![OSINT drawer: connector state, key source and quota](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/osint-light.png)

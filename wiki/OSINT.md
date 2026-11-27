@@ -1,13 +1,13 @@
 # OSINT
 
-Nineteen connectors turn a domain, IP, CVE, email or organisation into normalised facts in the
-engagement graph. Free services work without a key, keyed services fail with an explicit
+36 connectors turn a domain, IP, CVE, email, username or organisation into normalised facts in
+the engagement graph. Free services work without a key, keyed services fail with an explicit
 "not configured" result instead of guessing, and credential values never reach the page, a tool
 result, the audit trail or a report.
 
 ![OSINT drawer with configured services, key source and last error](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/osint-light.png)
 
-## The nineteen connectors
+## Core connectors
 
 "Required" means the connector refuses without a key; "optional" works keyless, usually with a
 lower rate limit, and uses the key when present.
@@ -33,6 +33,46 @@ lower rate limit, and uses the key when present.
 | `leakcheck` | Breach exposure for an email, domain or username | `LEAKCHECK_API_KEY` | required |
 | `github-advisories` | GHSA and CVE advisories for a package, CVE or keyword | `GITHUB_TOKEN` | optional |
 | `exploitdb` | Local exploit records for a product or CVE | — | keyless |
+
+## Added in 1.1
+
+The 1.1 cycle widened the layer from 19 to 36 services and split them into explicit groups:
+recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web.
+
+| Id | Answers | Key | Group |
+|---|---|---|---|
+| `pwnedpasswords` | Whether a password appears in HIBP's Pwned Passwords corpus | — (k-anonymity range) | breach/leak |
+| `hibp-domain` | Which accounts/breaches are associated with a domain | `HIBP_API_KEY` | breach/leak |
+| `intelx` | Leak and document search across Intelligence X collections | `INTELX_API_KEY` | breach/leak |
+| `snusbase` | Breach database search for an identifier | `SNUSBASE_API_KEY` | breach/leak |
+| `leakix` | Exposed services and leak indexes | `LEAKIX_API_KEY` | breach/leak |
+| `breachdirectory` | Breach metadata for an email/username | `BREACHDIRECTORY_API_KEY` | breach/leak |
+| `ahmia` | Clearnet index of `.onion` addresses (never fetches them) | — | dark-web |
+| `tor` | Local Tor SOCKS proxy availability (loopback only) | — | dark-web |
+| `onion` | One explicit `.onion` fetch through the local Tor proxy | — (opt-in) | dark-web |
+| `urlscan` | Public URL scans, DOM and request metadata | `URLSCAN_API_KEY` | exposure |
+| `wayback` | Historical URLs from the Wayback CDX index | — | recon |
+| `gravatar` | Public profile presence for an email hash | — | identity |
+| `osint-framework` | Offline reference to the OSINT Framework catalogue | — | recon |
+| `github-code` | Public GitHub code search for an organisation/keyword | `GITHUB_TOKEN` | recon |
+| `rdap` | Registration data for a domain, IP or ASN | — | recon |
+| `shodan-internetdb` | Keyless Shodan host summary | — | exposure |
+| `sherlock` | Username presence across public sites | — | identity |
+
+Breach/leak connectors are blocked until `osint.approveLeakLookups: true`, keep metadata only
+(counts, source/database names, non-credential field names) and are bounded by
+`leakBudgetPerHour` (default 20). Dark-web lookups use `darkwebBudgetPerHour` (default 10);
+`ahmia` only returns links, and an actual onion fetch needs `osint.enableOnionFetch: true`, a
+loopback Tor proxy (`TOR_SOCKS`, default `127.0.0.1:9050` then `9055`) and one explicit URL per
+lookup. Illegal query categories are refused locally with `policy-blocked` before any request.
+Audit records use a salted subject hash (`OSINT_HASH_SALT`), not the raw query.
+
+## Leak approval and budgets
+
+- `osint.osintAllowlist` — when non-empty, only matching domains, IPs/e-mail domains can be queried.
+- `osint.approveLeakLookups` — explicit approval for breach/leak connectors.
+- `osint.leakBudgetPerHour` / `osint.darkwebBudgetPerHour` — local hourly caps.
+- `osint.enableOnionFetch` — explicit onion fetch; off by default and loopback-only.
 
 Two-credential connectors (Censys, FOFA, DeHashed) accept `first:second` in the drawer's single
 field, for example `id:secret`. ExploitDB shells out to `searchsploit` inside the Kali container

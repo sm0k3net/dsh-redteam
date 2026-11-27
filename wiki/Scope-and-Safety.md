@@ -12,7 +12,7 @@ what the operator owns and where the line sits; the authoritative text is
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (38 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch mode, resolve its own approvals, change scope |
+| **Agent** (41 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch mode, resolve its own approvals, change scope |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -21,15 +21,16 @@ exist only as operator actions in the HTTP bridge, and the engine rejects every 
 
 ## Safe mode versus DEFAULT
 
-| | **Safe** (default) | **DEFAULT** |
+| | **Safe** (opt-in) | **DEFAULT** (default) |
 |---|---|---|
 | Recon, enumeration, vulnerability analysis | runs directly | runs directly |
 | Exploitation, privesc, lateral, exfiltration, credential | **blocked pending an operator decision** | runs directly |
 | Scope checks, audit, evidence, reporting | always on | always on |
 | Who can switch | operator only | operator only |
 
-`defaultMode` seeds a new engagement; a stored engagement keeps its own mode, and every change is
-audited. Switching to DEFAULT does not disable scope enforcement, audit or the report disclaimer.
+`defaultMode` seeds a new engagement and defaults to `default`; set `defaultMode: safe` to keep the
+1.0 approval gate. A stored engagement keeps its own mode, and every change is audited. Switching
+to DEFAULT does not disable scope enforcement, audit or the report disclaimer.
 
 ## Approvals
 

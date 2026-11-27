@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const code = readFileSync(join(root, 'client.js'), 'utf8')
+const sourceDir = join(root, 'src-client')
 
 function loadClient() {
   let loaded
@@ -70,4 +71,23 @@ test('both panel dictionaries exist and stay in parity', () => {
   assert.ok(en.size > 150, `only ${en.size} English keys`)
   const missing = [...en].filter(key => !ru.has(key))
   assert.deepEqual(missing, [])
+})
+
+test('client build order keeps core primitives before the shell that consumes them', () => {
+  const files = readdirSync(sourceDir).filter(name => name.endsWith('.js')).sort()
+  assert.deepEqual(files, [
+    '00-core.js', '10-flow.js', '20-ui.js', '30-drawers.js', '40-browser.js',
+    '50-api.js', '60-evidence.js', '70-topology.js', '90-app.js', '99-register.js',
+  ])
+  const build = readFileSync(join(root, 'scripts', 'build-client.mjs'), 'utf8')
+  assert.match(build, /readdirSync\(sourceDir\)[\s\S]{0,120}\.sort\(\)/, 'build must concatenate sorted fragments')
+  for (const name of ['00-core.js', '20-ui.js', '30-drawers.js', '90-app.js', '99-register.js']) {
+    assert.ok(build.includes(`'${name}'`), `build must require ${name}`)
+  }
+  const positions = files.map(name => code.indexOf(`/* ===== ${name} ===== */`))
+  assert.ok(positions.every(position => position >= 0), 'the artifact must carry every source marker')
+  for (let index = 1; index < positions.length; index += 1) {
+    assert.ok(positions[index - 1] < positions[index], `${files[index - 1]} must precede ${files[index]}`)
+  }
+  assert.ok(positions[0] < positions[2], 'core primitives are defined before the status UI')
 })

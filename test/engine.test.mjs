@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
@@ -10,13 +10,50 @@ let root
 let store
 let engine
 let execCalls = 0
+let reportCalls = 0
+let lastExecOptions
+const originalDshHome = process.env.DSH_HOME
+
+/** Build one JSONL row large enough that several rows exceed the 8 KB public cap. */
+function nucleiRow(id, extra = '') {
+  return JSON.stringify({
+    'template-id': id,
+    info: { name: `${id} match ${extra}`, severity: 'info' },
+    'matched-at': 'http://127.0.0.1:8081/',
+    'matcher-name': extra,
+    padding: 'x'.repeat(2200),
+  })
+}
 
 before(() => {
   root = mkdtempSync(join(tmpdir(), 'redteam-engine-'))
+  process.env.DSH_HOME = root
   store = new Store({ root, maxAuditTail: 100 })
   const kali = {
-    exec: async argv => {
+    exec: async (argv, options) => {
       execCalls += 1
+      lastExecOptions = options
+      if (argv[0] === 'nuclei') {
+        if (argv.includes('waf-detect.yaml')) {
+          return {
+            exitCode: 0,
+            stdout: `${nucleiRow('waf-detect', 'apachegeneric')}\n`,
+            stderr: '',
+            durationMs: 12,
+            runtime: 'host',
+          }
+        }
+        // >8 KB of JSONL with multiple matches: the pre-fix parser only saw the
+        // first 8000 chars of this stream.
+        const rows = [
+          nucleiRow('tech-detect'),
+          nucleiRow('microsoft-iis-version'),
+          nucleiRow('waf-detect', 'microsoftgeneric'),
+          nucleiRow('exposed-panel'),
+          nucleiRow('ssl-dns-names'),
+        ]
+        return { exitCode: 0, stdout: `${rows.join('\n')}\n`, stderr: '', durationMs: 12, runtime: 'host' }
+      }
       return { exitCode: 0, stdout: `ran ${argv.join(' ')}`, stderr: '', durationMs: 12, runtime: 'host' }
     },
     inventory: async () => ({
@@ -57,7 +94,14 @@ before(() => {
     nextPhase: state => ({ id: state.phases.find(p => p.status === 'pending')?.id ?? 'reporting', reason: '' }),
   }
   const reports = {
-    generate: async () => ({ id: 'r1', format: 'md', file: join(root, 'r1.md'), bytes: 10, generatedAt: new Date().toISOString(), content: '# Report' }),
+    generate: async (_sessionId, options = {}) => {
+      reportCalls += 1
+      const format = options.format ?? 'md'
+      const id = `report-${reportCalls}-${format}`
+      const file = join(root, `${id}.${format}`)
+      writeFileSync(file, `# ${format} report\n`)
+      return { id, format, file, bytes: 12, generatedAt: new Date().toISOString(), content: '# Report' }
+    },
     list: () => [],
     read: () => ({ meta: { format: 'md' }, content: 'x' }),
   }
@@ -79,7 +123,14 @@ before(() => {
     closeAll: async () => {},
   }
   const apiPentest = {
-    discover: async () => ({ ok: true, baseUrl: 'http://127.0.0.1:8899', endpoints: [{ method: 'GET', url: 'http://127.0.0.1:8899/api/users', path: '/api/users', source: 'openapi' }], spec: { found: true, title: 'Lab API' }, graphql: { found: false }, stats: { requests: 1 } }),
+    discover: async payload => ({
+      ok: true,
+      baseUrl: 'http://127.0.0.1:8899',
+      endpoints: [{ method: 'GET', url: 'http://127.0.0.1:8899/api/users', path: '/api/users', source: 'openapi' }],
+      spec: { found: true, title: 'Lab API' },
+      graphql: { found: false },
+      stats: { requests: 1, truncated: payload?.maxRequests === 7 },
+    }),
     request: async () => ({ ok: true, status: 200, body: '{"ok":true}', bodyBytes: 11, durationMs: 4, headers: {} }),
   }
   const apiFuzz = {
@@ -87,7 +138,21 @@ before(() => {
     catalog: () => ({ categories: {} }),
   }
   const webAudit = {
-    assess: async () => ({ ok: true, finalUrl: 'http://127.0.0.1', status: 200, findings: [{ title: 'Missing CSP', severity: 'medium' }], checks: [], forms: [], cookies: [], endpoints: [], technology: {}, factId: undefined }),
+    assess: async () => ({
+      ok: true,
+      finalUrl: 'http://127.0.0.1',
+      status: 200,
+      findings: [
+        { title: 'Missing CSP', severity: 'medium' },
+        { title: 'WAF detected: generic edge appliance', severity: 'medium' },
+      ],
+      checks: [],
+      forms: [],
+      cookies: [],
+      endpoints: [],
+      technology: {},
+      factId: undefined,
+    }),
   }
   const wordlistAI = {
     status: () => ({ enabled: true, available: true, provider: 'test-provider', model: 'test-model', reason: 'ready', allowRemoteContext: false, maxCandidates: 300 }),
@@ -113,6 +178,8 @@ before(() => {
 })
 
 after(() => {
+  if (originalDshHome === undefined) delete process.env.DSH_HOME
+  else process.env.DSH_HOME = originalDshHome
   rmSync(root, { recursive: true, force: true })
 })
 
@@ -236,6 +303,13 @@ test('browser actions and web assessment are audited and recorded', async () => 
   const assessed = await engine.webAssess(session, 'http://127.0.0.1', {}, 'agent')
   assert.equal(assessed.ok, true)
   assert.ok(assessed.factId)
+  const wafFinding = assessed.findings.find(item => /waf/i.test(item.title))
+  assert.equal(wafFinding.candidate, true)
+  assert.equal(wafFinding.needsValidation, true)
+  assert.match(wafFinding.title, /candidate.*needs validation/i)
+  const assessmentFact = engine.stateOf(session).nodes.find(node => node.id === assessed.factId)
+  assert.match(assessmentFact.detail, /WAF candidate/)
+  assert.doesNotMatch(assessmentFact.detail, /WAF detected:/)
   const state = engine.stateOf(session)
   assert.ok(state.audit.some(item => item.type === 'browser_action'))
   assert.ok(state.audit.some(item => item.type === 'web_assessment'))
@@ -300,4 +374,111 @@ test('snapshot exposes derived progress, counts and runtime', async () => {
   assert.equal(snapshot.toolState.runtime, 'host')
   assert.ok(snapshot.audit.length > 0)
   assert.ok(!JSON.stringify(snapshot).includes('API_KEY'))
+})
+
+test('addFinding requires an active engagement and accepted RoE, and persists impact', () => {
+  const gateSession = 'gate-session'
+  assert.throws(() => engine.addFinding(gateSession, { title: 'Too early' }, 'agent'), /active session/i)
+  engine.startEngagement(gateSession, { name: 'Gate lab', targets: ['127.0.0.1'] }, 'agent')
+  assert.throws(() => engine.addFinding(gateSession, { title: 'Before RoE' }, 'agent'), /RoE|Rules of Engagement/i)
+  engine.acceptRoe(gateSession, { confirmed: true, client: 'Acme' }, 'operator')
+  const result = engine.addFinding(
+    gateSession,
+    { title: 'Business-impact finding', impact: 'Revenue and customer data at risk.', evidence: 'curl -s http://127.0.0.1/' },
+    'agent',
+  )
+  assert.equal(result.node.impact, 'Revenue and customer data at risk.')
+  const stored = engine.stateOf(gateSession).nodes.find(node => node.id === result.node.id)
+  assert.equal(stored.impact, 'Revenue and customer data at risk.')
+})
+
+test('pendingApprovals is always an array', async () => {
+  assert.deepEqual(engine.pendingApprovals('approvals-empty-session'), [])
+  const snapshot = await engine.snapshot('approvals-empty-session')
+  assert.ok(Array.isArray(snapshot.pendingApprovals))
+  assert.deepEqual(snapshot.pendingApprovals, [])
+})
+
+test('nuclei keeps JSONL matches beyond 8 KB, bounds time, and labels weak WAF as candidate', async () => {
+  const id = 'nuclei-session'
+  engine.startEngagement(id, { name: 'Nuclei lab', targets: ['http://127.0.0.1:8081'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true, client: 'Acme' }, 'operator')
+
+  const scan = await engine.nucleiScan(id, { url: 'http://127.0.0.1:8081/', tags: 'exposure,tech' }, {}, 'agent')
+  assert.equal(scan.ok, true)
+  assert.equal(scan.count, 5, 'all matches after the first 8 KB must be parsed')
+  assert.ok(scan.runId)
+  assert.equal(scan.timeoutMs, 120000)
+  assert.equal(lastExecOptions.timeoutMs, 120000)
+  assert.ok(scan.findings.some(item => item.candidate === true), 'waf-detect is a candidate')
+  assert.ok(scan.findings.some(item => item.candidate === true && item.needsValidation === true))
+
+  const weak = await engine.nucleiScan(
+    id,
+    { url: 'http://127.0.0.1:8081/', templates: 'waf-detect.yaml', timeoutMs: 999999 },
+    {},
+    'agent',
+  )
+  assert.equal(weak.count, 1)
+  assert.equal(weak.timeoutMs, 300000, 'timeout is capped at 300 s')
+  assert.equal(lastExecOptions.timeoutMs, 300000)
+  assert.equal(weak.wafCandidate, true)
+  assert.equal(weak.needsValidation, true)
+  const weakFact = engine.stateOf(id).nodes.find(node => node.id === weak.factId)
+  assert.match(weakFact.title, /WAF candidate .* needs validation/i)
+  assert.doesNotMatch(weakFact.title, /^Nuclei: WAF detected/i)
+  assert.equal(weakFact.meta.wafValidated, false)
+})
+
+test('apiDiscover reports why its inventory is truncated', async () => {
+  const result = await engine.apiDiscover(
+    session,
+    { baseUrl: 'http://127.0.0.1:8899', maxRequests: 7 },
+    {},
+    'agent',
+  )
+  assert.equal(result.ok, true)
+  assert.equal(result.truncated, true)
+  assert.match(result.truncation.reason, /bounded subset/i)
+  assert.equal(result.truncation.limits.maxRequests, 7)
+})
+
+test('bundle export reuses the final report set, generates only missing formats, and clears nextPhase', async () => {
+  const id = 'bundle-session'
+  engine.startEngagement(id, { name: 'Bundle lab', targets: ['127.0.0.1'] }, 'agent')
+  engine.acceptRoe(id, { confirmed: true, client: 'Acme' }, 'operator')
+  for (const phase of [
+    'recon',
+    'enumeration',
+    'vulnerability-analysis',
+    'exploitation',
+    'privilege-escalation',
+    'lateral-movement',
+    'post-exploitation',
+    'reporting',
+  ]) {
+    engine.setPhase(id, phase, { status: 'done' }, 'operator')
+  }
+
+  const completed = await engine.completeEngagement(id, { formats: ['md', 'html', 'json'] }, 'operator')
+  assert.equal(completed.reports.length, 3)
+  const stateAfterCompletion = engine.stateOf(id)
+  const finalIds = stateAfterCompletion.report.files.map(entry => entry.id)
+  assert.equal(stateAfterCompletion.report.final, true)
+  assert.equal(engine.nextPhaseOf(stateAfterCompletion), null, 'completed engagement has no next phase')
+  assert.equal((await engine.snapshot(id)).nextPhase, null)
+
+  const callsAfterCompletion = reportCalls
+  const first = await engine.exportBundle(id, { formats: ['md', 'html', 'json'] }, 'agent')
+  assert.equal(first.ok, true)
+  assert.equal(reportCalls, callsAfterCompletion, 'no final format is regenerated')
+  assert.deepEqual(first.reports, finalIds)
+  assert.deepEqual(first.generatedFormats, [])
+  assert.deepEqual([...first.reusedFormats].sort(), ['html', 'json', 'md'])
+  assert.deepEqual(engine.stateOf(id).report.files.map(entry => entry.id), finalIds)
+
+  const second = await engine.exportBundle(id, { formats: ['md', 'html', 'json'] }, 'agent')
+  assert.deepEqual(second.reports, first.reports, 'bundle report names stay deterministic')
+  assert.deepEqual(second.generatedFormats, [])
+  assert.deepEqual(engine.stateOf(id).report.files.map(entry => entry.id), finalIds)
 })

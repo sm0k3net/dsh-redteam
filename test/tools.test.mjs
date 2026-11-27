@@ -4,6 +4,7 @@ import { registerTools } from '../lib/host/tools.js'
 
 function harness() {
   const definitions = new Map()
+  const calls = { addFinding: [] }
   const ctx = {
     tools: {
       register(definition) {
@@ -32,7 +33,10 @@ function harness() {
     addIntent: () => ({ node: { id: 'i1' }, message: 'intent' }),
     addFact: () => ({ node: { id: 'f1' }, message: 'fact' }),
     addAsset: () => ({ node: { id: 'a1' }, message: 'asset' }),
-    addFinding: () => ({ node: { id: 'fd1' }, message: 'finding' }),
+    addFinding: (...args) => {
+      calls.addFinding.push(args)
+      return { node: { id: 'fd1' }, message: 'finding' }
+    },
     setPhase: () => ({ state: { phases: [] }, message: 'phase' }),
     execute: async () => ({ status: 'ok', run: { id: 'r1' }, factId: 'f1', message: 'ran' }),
     refreshToolState: async () => ({ runtime: 'host', packages: [] }),
@@ -49,9 +53,13 @@ function harness() {
     wordlistAdapt: async () => ({ ok: true, added: 1, list: { id: 'ai-dir-2' }, meta: { mode: 'local' }, candidates: ['admin/'] }),
     browserAction: async (_sid, action) => ({ ok: true, id: 'b1', session: { id: 'b1', url: 'http://127.0.0.1' }, url: 'http://127.0.0.1', file: '/tmp/x.png', action }),
     webAssess: async () => ({ ok: true, finalUrl: 'http://127.0.0.1', findings: [], checks: [], forms: [], cookies: [], endpoints: [], factId: 'f1' }),
-    apiDiscover: async () => ({ ok: true, baseUrl: 'http://127.0.0.1', endpoints: [{ method: 'GET', url: 'http://127.0.0.1/api/users' }], spec: { found: false }, graphql: { found: false }, stats: { requests: 1 }, factId: 'f1' }),
+    apiDiscover: async () => ({ ok: true, baseUrl: 'http://127.0.0.1', endpoints: [{ method: 'GET', url: 'http://127.0.0.1/api/users' }], spec: { found: false }, graphql: { found: false }, stats: { requests: 1, truncated: true }, truncation: { truncated: true, reason: 'test limit', limits: { maxRequests: 1 } }, factId: 'f1' }),
     apiRequest: async () => ({ ok: true, status: 200, body: '{}', bodyBytes: 2, durationMs: 5, headers: {} }),
     apiFuzz: async () => ({ ok: true, summary: { requests: 1, anomalies: 1 }, anomalies: [{ parameter: 'q', payload: "'", status: 500, reason: 'status-changed' }], results: [] }),
+    nucleiScan: async () => ({ ok: true, runId: 'run1', factId: 'f1', count: 1, timeoutMs: 120000, timedOut: false, wafCandidate: false, needsValidation: false, safety: { timeoutMs: 120000, rateLimit: 50 }, findings: [{ templateId: 'x', severity: 'high' }] }),
+    skillsList: () => [{ id: 'web-recon', title: 'Web recon' }],
+    skillsGet: () => ({ id: 'web-recon', title: 'Web recon' }),
+    skillsRecommend: () => [{ id: 'web-recon', title: 'Web recon' }],
     evidenceList: () => ({ ok: true, count: 1, bytes: 10, items: [{ id: 'ev1', kind: 'note', title: 'n' }] }),
     evidenceAdd: () => ({ ok: true, record: { id: 'ev1', kind: 'note', bytes: 10, sha256: 'a'.repeat(64), file: '/tmp/ev', links: [] } }),
     evidenceGet: () => ({ ok: true, record: { id: 'ev1', kind: 'note', title: 'n' }, text: 'x' }),
@@ -63,7 +71,7 @@ function harness() {
     store: { readAudit: () => [] },
   }
   registerTools(ctx, engine)
-  return { definitions, engine }
+  return { definitions, engine, calls }
 }
 
 test('registers the documented pentest tool surface', () => {
@@ -73,7 +81,7 @@ test('registers the documented pentest tool surface', () => {
     'pentest_add_goal', 'pentest_add_intent', 'pentest_add_fact', 'pentest_add_asset',
     'pentest_add_finding', 'pentest_set_phase', 'pentest_exec', 'pentest_setup_toolbox', 'pentest_tool_inventory',
     'pentest_install_tool', 'pentest_remove_tool', 'pentest_tool_search', 'pentest_wordlists',
-    'pentest_resolve_wordlist', 'pentest_enhance_wordlist', 'pentest_wordlist_feedback', 'pentest_wordlist_adapt', 'pentest_browser', 'pentest_web_assess', 'pentest_api_discover', 'pentest_api_request', 'pentest_api_fuzz', 'pentest_evidence_list', 'pentest_evidence_add', 'pentest_evidence_get', 'pentest_evidence_package', 'pentest_attach_evidence', 'pentest_update_engagement', 'pentest_complete_engagement', 'pentest_osint', 'pentest_methodology', 'pentest_report',
+    'pentest_resolve_wordlist', 'pentest_enhance_wordlist', 'pentest_wordlist_feedback', 'pentest_wordlist_adapt', 'pentest_browser', 'pentest_web_assess', 'pentest_api_discover', 'pentest_api_request', 'pentest_api_fuzz', 'pentest_nuclei', 'pentest_skills', 'pentest_evidence_list', 'pentest_evidence_add', 'pentest_evidence_get', 'pentest_evidence_package', 'pentest_export_bundle', 'pentest_attach_evidence', 'pentest_update_engagement', 'pentest_complete_engagement', 'pentest_osint', 'pentest_methodology', 'pentest_report',
     'pentest_approvals', 'pentest_audit',
   ]
   for (const name of expected) assert.ok(definitions.has(name), `missing ${name}`)
@@ -124,4 +132,34 @@ test('tool results survive a lossless JSON round-trip', async () => {
     const result = await definitions.get(name).execute(args, { agent: { session: { id: 's1' } }, signal: new AbortController().signal })
     assert.deepEqual(JSON.parse(JSON.stringify(result)), result, name)
   }
+})
+
+test('pentest_add_finding exposes business impact and forwards it to the engine', async () => {
+  const { definitions, calls } = harness()
+  const definition = definitions.get('pentest_add_finding')
+  assert.ok(definition.parameters.properties.impact, 'impact must be part of the public schema')
+  const result = await definition.execute(
+    { title: 'SQL injection', impact: 'Customer records can be read without authentication.' },
+    { agent: { session: { id: 's1' } } },
+  )
+  assert.equal(result.ok, true)
+  assert.equal(calls.addFinding.at(-1)[1].impact, 'Customer records can be read without authentication.')
+})
+
+test('pentest_nuclei exposes a bounded timeout and safety metadata', async () => {
+  const { definitions } = harness()
+  const definition = definitions.get('pentest_nuclei')
+  assert.ok(definition.parameters.properties.timeoutMs, 'timeoutMs must be callable')
+  const result = await definition.execute({ url: 'http://127.0.0.1', timeoutMs: 90000 }, { agent: { session: { id: 's1' } } })
+  assert.equal(result.ok, true)
+  assert.equal(result.data.timeoutMs, 120000)
+  assert.equal(result.data.safety.timeoutMs, 120000)
+})
+
+test('pentest_api_discover surfaces a truncation reason', async () => {
+  const { definitions } = harness()
+  const result = await definitions.get('pentest_api_discover').execute({ baseUrl: 'http://127.0.0.1' }, { agent: { session: { id: 's1' } } })
+  assert.equal(result.ok, true)
+  assert.equal(result.data.truncation.truncated, true)
+  assert.equal(result.data.truncation.reason, 'test limit')
 })

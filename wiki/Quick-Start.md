@@ -26,7 +26,7 @@ with `--bind 0.0.0.0` on a trusted machine and scope the bridge address (`172.17
 Give the agent this prompt:
 
 ```text
-Start a Safe-mode engagement named "Local lab" for 127.0.0.1:8899 and scope it to that host and
+Start a DEFAULT-mode engagement named "Local lab" for 127.0.0.1:8899 and scope it to that host and
 port only. Run pre-engagement and recon, record every real observation as a fact and every host,
 service and endpoint as an asset, then stop before exploitation and generate a Markdown draft report.
 ```

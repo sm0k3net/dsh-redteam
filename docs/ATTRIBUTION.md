@@ -98,21 +98,27 @@ with this plugin: they are installed from the Kali Linux repositories into a plu
 container when the operator asks for them, and each remains under its own upstream license.
 
 ```text
-nmap, masscan, amass, subfinder, httpx, dnsx, whatweb, zaproxy, sqlmap, nikto,
-gobuster, ffuf, wfuzz, feroxbuster, metasploit-framework, searchsploit,
-crackmapexec (netexec), hydra, john, hashcat, impacket, responder, chisel,
-ligolo-ng, netcat-openbsd, socat, curl, wget, jq, arjun, nuclei
+nmap, masscan, amass, subfinder, httpx, dnsx, katana, gau (getallurls), gospider,
+hakrawler, naabu, whatweb, zaproxy, nikto, wpscan, sqlmap, gobuster, ffuf, wfuzz,
+feroxbuster, metasploit-framework, searchsploit, crackmapexec (netexec), hydra, john,
+hashcat, impacket, responder, chisel, ligolo-ng, netcat-openbsd, socat, curl, wget,
+jq, arjun, paramspider, nuclei
 ```
+
+Nuclei templates are downloaded by the operator with `nuclei -update-templates` and are not
+bundled; they remain under the nuclei-templates project's own terms.
 
 Kali Linux — <https://www.kali.org/>. The apt package metadata, version and license belong
 to each upstream project; consult the package page in Kali or the project repository.
 
 ## External OSINT services
 
-The OSINT connectors call public or commercial APIs operated by third parties (Shodan,
-VirusTotal, crt.sh, ipinfo, NIST NVD, Hunter, HIBP, AbuseIPDB, OTX, SecurityTrails, Censys,
-FOFA, ZoomEye, GreyNoise, EmailRep, DeHashed, LeakCheck, GitHub Advisories and Exploit-DB).
-Their terms of service, quotas and data-handling rules apply to every lookup. API keys are
+The 36 OSINT connectors call public or commercial APIs operated by third parties (Shodan,
+VirusTotal, crt.sh, ipinfo, NIST NVD, Hunter, HIBP/Pwned Passwords, AbuseIPDB, OTX,
+SecurityTrails, Censys, FOFA, ZoomEye, GreyNoise, EmailRep, DeHashed, LeakCheck, Intelligence X,
+Snusbase, LeakIX, BreachDirectory, GitHub Advisories, Exploit-DB, Ahmia and others, plus
+keyless RDAP, Wayback, urlscan and Gravatar lookups). Their terms of service, quotas and
+data-handling rules apply to every lookup. API keys are
 supplied by the operator and are never bundled.
 
 ## Changes and corrections

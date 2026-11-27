@@ -15,6 +15,11 @@ import {
   DEFAULT_CAP_ADD,
   resolveHardening,
   buildCreateArgs,
+  catalogEntryFor,
+  resolveCatalogBin,
+  NUCLEI_TEMPLATES_PATH,
+  NUCLEI_TEMPLATE_UPDATE_ARGS,
+  NUCLEI_TEMPLATE_LIST_ARGS,
 } from '../lib/host/kali.js';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-redteam-kali-'));
@@ -142,6 +147,10 @@ test('isSafeBin and parseVersion helpers', () => {
   assert.equal(isSafeBin(''), false);
   assert.equal(parseVersion('Nmap version 7.95 ( https://nmap.org )'), '7.95');
   assert.equal(parseVersion('ffuf version: 2.1.0-dev'), '2.1.0-dev');
+  // Go/ProjectDiscovery tools print a "v" prefix; it must not truncate the version.
+  assert.equal(parseVersion('[INF] Current version: v1.8.0'), '1.8.0');
+  assert.equal(parseVersion('Version: v1.1.6'), '1.1.6');
+  assert.equal(parseVersion('gau version: 1.0.7'), '1.0.7');
   assert.equal(parseVersion(''), null);
 });
 
@@ -356,6 +365,15 @@ test('fake docker runtime: probe, inventory, exec command assembly', async (t) =
   assert.equal(tool.available, true);
   assert.equal(tool.version, '7.95-1');
 
+  // Aliases resolve to the catalogue entry and its real binary, not the alias.
+  const bloodhound = await kali.resolveTool('bloodhound');
+  assert.equal(bloodhound.name, 'bloodhound-python');
+  assert.equal(bloodhound.bin, 'bloodhound-python');
+  assert.equal(bloodhound.category, 'ad');
+  const netexec = await kali.resolveTool('netexec');
+  assert.equal(netexec.name, 'crackmapexec');
+  assert.equal(netexec.bin, 'nxc');
+
   const search = await kali.search('nmap');
   assert.equal(search.runtime, 'docker');
   assert.equal(search.packages[0].name, 'nmap');
@@ -433,7 +451,7 @@ test('docker exec failure modes stay readable and bounded', async (t) => {
 
 test('catalog entries match the verified Kali package and safe version flags', () => {
   const byName = new Map(KALI_CATALOG.map((entry) => [entry.name, entry]));
-  assert.equal(KALI_CATALOG.length, 31);
+  assert.equal(KALI_CATALOG.length, 47);
   assert.equal(byName.get('httpx').apt, 'httpx-toolkit');
   assert.equal(byName.get('httpx').bin, 'httpx-toolkit');
   assert.deepEqual(byName.get('httpx').versionArgs, ['--help']);
@@ -452,6 +470,88 @@ test('catalog entries match the verified Kali package and safe version flags', (
   assert.deepEqual(byName.get('arjun').versionArgs, ['--version']);
   assert.equal(byName.get('dnsx').apt, 'dnsx');
   assert.equal(byName.get('dnsx').bin, 'dnsx');
+
+  // Crawl/URL-discovery and scan additions verified against Kali 2026.3.
+  assert.equal(byName.get('katana').apt, 'katana');
+  assert.equal(byName.get('katana').bin, 'katana');
+  assert.equal(byName.get('katana').category, 'recon');
+  assert.deepEqual(byName.get('katana').versionArgs, ['-version']);
+  assert.equal(byName.get('gospider').bin, 'gospider');
+  assert.deepEqual(byName.get('gospider').versionArgs, ['--version']);
+  assert.equal(byName.get('hakrawler').bin, 'hakrawler');
+  assert.deepEqual(byName.get('hakrawler').versionArgs, []);
+  assert.equal(byName.get('naabu').bin, 'naabu');
+  assert.deepEqual(byName.get('naabu').versionArgs, ['-version']);
+  assert.equal(byName.get('paramspider').bin, 'paramspider');
+  assert.deepEqual(byName.get('paramspider').versionArgs, ['-h']);
+  assert.equal(byName.get('wpscan').bin, 'wpscan');
+  assert.deepEqual(byName.get('wpscan').versionArgs, ['--version']);
+  // The Debian package is getallurls; `gau` is only the historical CLI name.
+  assert.equal(byName.get('gau').apt, 'getallurls');
+  assert.equal(byName.get('gau').bin, 'getallurls');
+  assert.deepEqual(byName.get('gau').versionArgs, ['--version']);
+  assert.equal(catalogEntryFor('gau').name, 'gau');
+  assert.equal(catalogEntryFor('getallurls').name, 'gau');
+  assert.equal(resolveCatalogBin('gau'), 'getallurls');
+  assert.equal(resolveCatalogBin('getallurls'), 'getallurls');
+  assert.equal(catalogEntryFor('katana').bin, 'katana');
+
+  // Nuclei ships without templates; the catalogue records where they land.
+  assert.equal(byName.get('nuclei').templatesPath, NUCLEI_TEMPLATES_PATH);
+  assert.deepEqual(byName.get('nuclei').templatesUpdateArgs, [...NUCLEI_TEMPLATE_UPDATE_ARGS]);
+  assert.deepEqual(byName.get('nuclei').templatesListArgs, [...NUCLEI_TEMPLATE_LIST_ARGS]);
+  assert.deepEqual([...NUCLEI_TEMPLATE_UPDATE_ARGS], ['-update-templates']);
+  assert.deepEqual([...NUCLEI_TEMPLATE_LIST_ARGS], ['-tl']);
+
+  // AD/SMB/LDAP/MITM additions verified in dsh-redteam-kali (Kali 2026.3 arm64).
+  assert.equal(byName.get('certipy').apt, 'certipy-ad');
+  assert.equal(byName.get('certipy').bin, 'certipy-ad');
+  assert.equal(byName.get('certipy').category, 'ad');
+  assert.deepEqual(byName.get('certipy').versionArgs, ['--version']);
+  // bloodhound.py ships the `bloodhound-python` collector; Neo4j is a server.
+  assert.equal(byName.get('bloodhound-python').apt, 'bloodhound.py');
+  assert.equal(byName.get('bloodhound-python').bin, 'bloodhound-python');
+  assert.equal(byName.get('bloodhound-python').category, 'ad');
+  assert.deepEqual(byName.get('bloodhound-python').versionArgs, ['--help']);
+  assert.equal(catalogEntryFor('bloodhound').name, 'bloodhound-python');
+  assert.equal(catalogEntryFor('bloodhound.py').name, 'bloodhound-python');
+  assert.equal(resolveCatalogBin('bloodhound'), 'bloodhound-python');
+  assert.equal(byName.get('enum4linux-ng').apt, 'enum4linux-ng');
+  assert.equal(byName.get('enum4linux-ng').bin, 'enum4linux-ng');
+  assert.deepEqual(byName.get('enum4linux-ng').versionArgs, ['-h']);
+  assert.equal(byName.get('evil-winrm').apt, 'evil-winrm');
+  assert.equal(byName.get('evil-winrm').bin, 'evil-winrm');
+  assert.deepEqual(byName.get('evil-winrm').versionArgs, ['--version']);
+  assert.equal(byName.get('ldapsearch').apt, 'ldap-utils');
+  assert.equal(byName.get('ldapsearch').bin, 'ldapsearch');
+  assert.deepEqual(byName.get('ldapsearch').versionArgs, ['-VV']);
+  assert.equal(byName.get('smbclient').apt, 'smbclient');
+  assert.equal(byName.get('smbclient').bin, 'smbclient');
+  assert.deepEqual(byName.get('smbclient').versionArgs, ['--version']);
+  // rpcclient is shipped by the smbclient package, not a package of its own.
+  assert.equal(byName.get('rpcclient').apt, 'smbclient');
+  assert.equal(byName.get('rpcclient').bin, 'rpcclient');
+  assert.equal(byName.get('rpcclient').category, 'ad');
+  assert.equal(byName.get('mitmproxy').bin, 'mitmproxy');
+  assert.equal(byName.get('mitmproxy').category, 'web');
+  assert.deepEqual(byName.get('mitmproxy').versionArgs, ['--version']);
+  assert.equal(byName.get('bettercap').bin, 'bettercap');
+  assert.equal(byName.get('bettercap').category, 'network');
+  assert.deepEqual(byName.get('bettercap').versionArgs, ['-version']);
+  assert.equal(catalogEntryFor('ldap-utils').name, 'ldapsearch');
+  assert.equal(resolveCatalogBin('ldapsearch'), 'ldapsearch');
+  assert.equal(resolveCatalogBin('rpcclient'), 'rpcclient');
+  assert.equal(catalogEntryFor('certipy-ad').name, 'certipy');
+
+  // Every entry must be installable by apt and probe with an argv (never a shell).
+  for (const entry of KALI_CATALOG) {
+    assert.match(entry.name, /^[a-z0-9][a-z0-9._+-]*$/, `bad name: ${entry.name}`);
+    assert.match(entry.apt, /^[a-z0-9][a-z0-9+.-]+$/, `bad apt: ${entry.apt}`);
+    assert.ok(isSafeBin(entry.bin), `unsafe bin: ${entry.bin}`);
+    assert.ok(Array.isArray(entry.versionArgs), `missing versionArgs: ${entry.name}`);
+    assert.ok(entry.versionArgs.every((arg) => typeof arg === 'string' && !arg.includes('\0')));
+    assert.ok(['scanning', 'recon', 'web', 'exploitation', 'fuzzing', 'ad', 'passwords', 'tunneling', 'utilities', 'api', 'network'].includes(entry.category), `bad category: ${entry.name}`);
+  }
 });
 
 test('resolveHardening defaults keep raw-socket tools and apt working', () => {

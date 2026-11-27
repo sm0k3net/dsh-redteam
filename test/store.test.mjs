@@ -17,9 +17,9 @@ after(() => {
   rmSync(root, { recursive: true, force: true })
 })
 
-test('a new session starts as a safe draft with nine phases', () => {
+test('a new session starts as a DEFAULT-mode draft with nine phases', () => {
   const state = store.get('s1')
-  assert.equal(state.engagement.mode, 'safe')
+  assert.equal(state.engagement.mode, 'default')
   assert.equal(state.engagement.status, 'draft')
   assert.equal(state.phases.length, 9)
   assert.equal(state.rev, 0)

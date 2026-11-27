@@ -11,18 +11,25 @@ var FLOW_NODE_TYPES = ['goal', 'intent', 'fact', 'finding', 'asset'];
 var FLOW_EDGE_KINDS = ['spawns', 'yields', 'derived_from', 'proves', 'parent'];
 var FLOW_MAX_NODES = 120;
 var FLOW_MAX_EDGES = 500;
-var FLOW_MAX_LABELS = 260;
-var FLOW_NODE_H = 96;
-var FLOW_GAP_X = 28;
-var FLOW_GAP_Y = 28;
+var FLOW_NODE_W = 236;
+var FLOW_NODE_H = 92;
+var FLOW_GAP_X = 52;
+var FLOW_GAP_Y = 24;
 var FLOW_DENSE_GAP = 24;
-var FLOW_PAD = 26;
-var FLOW_HEADER_H = 34;
-var FLOW_MIN_W = 210;
-var FLOW_MAX_W = 240;
-var FLOW_LABEL_ZOOM = 0.8;
-var FLOW_MIN_K = 0.16;
-var FLOW_MAX_K = 3.2;
+var FLOW_PAD = 32;
+var FLOW_START_PAD = 14;
+var FLOW_HEADER_H = 46;
+var FLOW_COL_MAX = 8;
+var FLOW_GRID = 8;
+var FLOW_RAIL_PAD = 26;
+var FLOW_MIN_K = 0.25;
+var FLOW_MAX_K = 2;
+var FLOW_DEFAULT_K = 0.8;
+/* A fit below 0.7 is an overview, not a reading view: "Fit" may go down to the
+   absolute floor so the whole five-column graph is reachable, while the default
+   camera never drops below FLOW_READABLE_K. */
+var FLOW_FIT_MIN_K = 0.25;
+var FLOW_READABLE_K = 0.7;
 var FLOW_SEQ = 0;
 
 var FLOW_TYPE_LABEL = {
@@ -87,11 +94,41 @@ var FLOW_SEV_BANDS = [
 /* Edge visual language. The stroke pattern is distinct for every kind so meaning is not
    carried by colour alone. */
 var FLOW_EDGE_STYLES = {
-  spawns: { color: FLOW_FAINT, sw: 1.5, dash: '6 5', arrow: false },
-  yields: { color: FLOW_MUTED, sw: 1.7, dash: null, arrow: true },
-  derived_from: { color: FLOW_FAINT, sw: 1.5, dash: '1.6 4.2', arrow: true },
-  proves: { color: FLOW_ACCENT, sw: 2.8, dash: null, arrow: true },
-  parent: { color: 'var(--dsw-alias-border-l3, rgba(127,127,127,.45))', sw: 1, dash: null, arrow: false }
+  spawns: { color: FLOW_FAINT, sw: 1.5, dash: null, arrow: false },
+  yields: { color: FLOW_MUTED, sw: 1.5, dash: null, arrow: true },
+  derived_from: { color: FLOW_FAINT, sw: 1.5, dash: '4 4', arrow: true },
+  proves: { color: FLOW_ACCENT, sw: 1.5, dash: null, arrow: true },
+  parent: { color: 'var(--dsw-alias-border-l3, rgba(127,127,127,.45))', sw: 1.5, dash: '2 4', arrow: false }
+};
+
+/* Status is a second, colour-independent signal: the dot is backed by the text
+   label in every card footer, so colour-blind operators keep the state. */
+var FLOW_STATUS_COLOR = {
+  verified: 'var(--dsw-alias-state-success-primary, #2f9e6b)',
+  exploited: 'var(--dsw-alias-state-success-primary, #2f9e6b)',
+  reported: 'var(--dsw-alias-state-business-primary, #3b82f6)',
+  promoted: 'var(--dsw-alias-state-business-primary, #3b82f6)',
+  open: 'var(--dsw-alias-label-secondary, #8a8f98)',
+  discovered: 'var(--dsw-alias-label-secondary, #8a8f98)',
+  observed: 'var(--dsw-alias-label-secondary, #8a8f98)',
+  pending: 'var(--dsw-alias-state-warn-primary, #e07a36)',
+  running: 'var(--dsw-alias-state-warn-primary, #e07a36)',
+  failed: 'var(--dsw-alias-state-error-primary, #e5484d)',
+  denied: 'var(--dsw-alias-state-error-primary, #e5484d)'
+};
+
+/* Phase tint bands stay subtle; the exact hue is theme-driven and never the only
+   cue because the phase name is also printed on every card. */
+var FLOW_PHASE_TINT = {
+  'pre-engagement': 'var(--dsw-alias-label-tertiary, #8a8f98)',
+  recon: 'var(--dsw-alias-state-business-primary, #3b82f6)',
+  enumeration: 'var(--rt-intent, #8b5cf6)',
+  'vulnerability-analysis': 'var(--dsw-alias-state-warn-secondary, #d4a017)',
+  exploitation: 'var(--rt-critical, #e5484d)',
+  'privilege-escalation': 'var(--dsw-alias-state-warn-primary, #e07a36)',
+  'lateral-movement': 'var(--dsw-alias-state-warn-primary, #e07a36)',
+  'post-exploitation': 'var(--dsw-alias-state-error-primary, #e5484d)',
+  reporting: 'var(--dsw-alias-state-success-primary, #2f9e6b)'
 };
 
 /* ------------------------------------------------------------------ text helpers */
@@ -100,6 +137,82 @@ function flowClamp(value, min, max) {
   var n = Number(value);
   if (isNaN(n)) return min;
   return n < min ? min : (n > max ? max : n);
+}
+
+function flowSnap(value, grid) {
+  var step = grid || FLOW_GRID;
+  return Math.round(Number(value) / step) * step;
+}
+
+function flowStatusColor(status) {
+  return FLOW_STATUS_COLOR[String(status || '').toLowerCase()] || 'var(--dsw-alias-label-tertiary, #8a8f98)';
+}
+
+function flowPhaseTint(phase) {
+  return FLOW_PHASE_TINT[String(phase || '')] || 'var(--dsw-alias-label-tertiary, #8a8f98)';
+}
+
+/* Orthogonal routing with 6px rounded corners: text lanes stay free of the
+   diagonal crossings a bezier produces in a five-column DAG. */
+var FLOW_CORNER_R = 6;
+
+function flowRoundedPath(points, radius) {
+  var pts = points || [];
+  if (!pts.length) return '';
+  var r = radius === undefined ? FLOW_CORNER_R : radius;
+  var d = 'M ' + flowRound(pts[0][0]) + ' ' + flowRound(pts[0][1]);
+  for (var i = 1; i < pts.length - 1; i += 1) {
+    var prev = pts[i - 1];
+    var cur = pts[i];
+    var next = pts[i + 1];
+    var d1 = Math.hypot(cur[0] - prev[0], cur[1] - prev[1]);
+    var d2 = Math.hypot(next[0] - cur[0], next[1] - cur[1]);
+    var rr = Math.min(r, d1 / 2, d2 / 2);
+    if (rr < 0.5) {
+      d += ' L ' + flowRound(cur[0]) + ' ' + flowRound(cur[1]);
+      continue;
+    }
+    var ax = cur[0] + ((prev[0] - cur[0]) / (d1 || 1)) * rr;
+    var ay = cur[1] + ((prev[1] - cur[1]) / (d1 || 1)) * rr;
+    var bx = cur[0] + ((next[0] - cur[0]) / (d2 || 1)) * rr;
+    var by = cur[1] + ((next[1] - cur[1]) / (d2 || 1)) * rr;
+    d += ' L ' + flowRound(ax) + ' ' + flowRound(ay) +
+      ' Q ' + flowRound(cur[0]) + ' ' + flowRound(cur[1]) + ' ' + flowRound(bx) + ' ' + flowRound(by);
+  }
+  var last = pts[pts.length - 1];
+  d += ' L ' + flowRound(last[0]) + ' ' + flowRound(last[1]);
+  return d;
+}
+
+function flowOrthogonalGeometry(from, to, laneX, railY) {
+  var fcx = from.x + from.w / 2;
+  var fcy = from.y + from.h / 2;
+  var tcx = to.x + to.w / 2;
+  var tcy = to.y + to.h / 2;
+  var forward = to.x >= from.x + from.w - 1;
+  if (forward) {
+    var fx = from.x + from.w;
+    var tx = to.x;
+    var lane = typeof laneX === 'number' && isFinite(laneX) ? laneX : (fx + tx) / 2;
+    if (Math.abs(fcy - tcy) < 1) {
+      return { d: flowRoundedPath([[fx, fcy], [tx, tcy]]), mx: (fx + tx) / 2, my: fcy };
+    }
+    return {
+      d: flowRoundedPath([[fx, fcy], [lane, fcy], [lane, tcy], [tx, tcy]]),
+      mx: lane,
+      my: (fcy + tcy) / 2
+    };
+  }
+  // Backward and same-column edges use the bottom rail so they never cut
+  // through card bodies.
+  var rail = typeof railY === 'number' && isFinite(railY) ? railY : Math.max(from.y + from.h, to.y + to.h) + FLOW_RAIL_PAD;
+  var sy = from.y + from.h;
+  var ey = to.y + to.h;
+  return {
+    d: flowRoundedPath([[fcx, sy], [fcx, rail], [tcx, rail], [tcx, ey]]),
+    mx: (fcx + tcx) / 2,
+    my: rail
+  };
 }
 
 function flowFill(text, vars) {
@@ -360,73 +473,60 @@ function flowSignature(nodes, edges) {
   return out + edgeParts.join('|');
 }
 
-function flowCubicMid(p0, p1, p2, p3) {
-  return (p0 + 3 * p1 + 3 * p2 + p3) / 8;
-}
-
 function flowRound(value) {
   return Math.round(value * 10) / 10;
 }
 
-/* Edges leave the right edge of a node and enter the left edge of the next column.
-   Backwards or same-column edges bulge to the right of both nodes instead of cutting
-   through the node bodies. */
-function flowEdgeGeometry(from, to) {
-  var fx = from.x + from.w;
-  var fy = from.y + from.h / 2;
-  var tx = to.x;
-  var ty = to.y + to.h / 2;
-  if (to.x + to.w <= from.x + from.w + 4) {
-    var bulge = Math.max(from.x + from.w, to.x + to.w) + 30;
-    return {
-      d: 'M ' + flowRound(fx) + ' ' + flowRound(fy) +
-        ' C ' + flowRound(bulge) + ' ' + flowRound(fy) +
-        ', ' + flowRound(bulge) + ' ' + flowRound(ty) +
-        ', ' + flowRound(to.x + to.w) + ' ' + flowRound(ty),
-      mx: flowRound(bulge - 8),
-      my: flowRound((fy + ty) / 2)
-    };
-  }
-  var dx = Math.max(26, Math.min(150, Math.abs(tx - fx) * 0.42));
-  return {
-    d: 'M ' + flowRound(fx) + ' ' + flowRound(fy) +
-      ' C ' + flowRound(fx + dx) + ' ' + flowRound(fy) +
-      ', ' + flowRound(tx - dx) + ' ' + flowRound(ty) +
-      ', ' + flowRound(tx) + ' ' + flowRound(ty),
-    mx: flowRound(flowCubicMid(fx, fx + dx, tx - dx, tx)),
-    my: flowRound(flowCubicMid(fy, fy, ty, ty))
-  };
+/* Edges are orthogonal: right border of the source, a vertical lane in the
+   column gap, then the left border of the target. Back edges use a rail below
+   the node area. */
+function flowEdgeGeometry(from, to, laneX, railY) {
+  return flowOrthogonalGeometry(from, to, laneX, railY);
 }
 
-/* Simple layered layout: five type columns, stable createdAt/id ordering inside a column
-   and vertical centring against the tallest column. No crossing minimisation is needed
-   because ordering is deterministic. */
-function flowLayout(allNodes, allEdges, dense) {
-  var nodes = allNodes || [];
+/* Five fixed-width type columns, deterministic createdAt/id ordering, 8px grid
+   snapping, a bottom rail for back edges and a per-column collapse above eight
+   cards. Layout is pure: the same snapshot and options always produce the same
+   coordinates. */
+function flowLayout(allNodes, allEdges, dense, options) {
+  var source = allNodes || [];
   var edges = allEdges || [];
-  var gapX = dense ? FLOW_DENSE_GAP : FLOW_GAP_X;
+  var opts = options || {};
+  var maxPerColumn = opts.maxPerColumn === 0 ? 0 : (opts.maxPerColumn || FLOW_COL_MAX);
+  var gapX = FLOW_GAP_X;
   var gapY = dense ? FLOW_DENSE_GAP : FLOW_GAP_Y;
+  var nodeW = FLOW_NODE_W;
   var nodeH = FLOW_NODE_H;
-  var byType = { goal: [], intent: [], fact: [], finding: [], asset: [] };
 
+  var nodes = source.filter(Boolean);
+  var globalHidden = 0;
+  if (nodes.length > FLOW_MAX_NODES) {
+    var kept = nodes.slice().sort(flowNewestFirst).slice(0, FLOW_MAX_NODES);
+    globalHidden = nodes.length - kept.length;
+    nodes = kept;
+  }
+
+  var byType = { goal: [], intent: [], fact: [], finding: [], asset: [] };
+  var totalsByType = { goal: 0, intent: 0, fact: 0, finding: 0, asset: 0 };
   for (var i = 0; i < nodes.length; i++) {
     var node = nodes[i];
-    if (!node) continue;
     var type = FLOW_NODE_TYPES.indexOf(node.type) >= 0 ? node.type : 'fact';
     byType[type].push(node);
+    totalsByType[type] += 1;
   }
   FLOW_NODE_TYPES.forEach(function (type) {
     byType[type].sort(flowCompareNodes);
   });
 
-  var maxChars = 0;
-  for (var m = 0; m < nodes.length; m++) {
-    if (!nodes[m]) continue;
-    var length = String(nodes[m].title || '').length;
-    if (nodes[m].asset) length += 6;
-    if (length > maxChars) maxChars = length;
+  var columnHidden = 0;
+  if (maxPerColumn) {
+    FLOW_NODE_TYPES.forEach(function (type) {
+      if (byType[type].length > maxPerColumn) {
+        columnHidden += byType[type].length - maxPerColumn;
+        byType[type] = byType[type].slice(byType[type].length - maxPerColumn);
+      }
+    });
   }
-  var nodeW = Math.round(flowClamp(116 + maxChars * 6.1, FLOW_MIN_W, FLOW_MAX_W));
 
   var heights = {};
   var maxH = 0;
@@ -443,47 +543,84 @@ function flowLayout(allNodes, allEdges, dense) {
   FLOW_NODE_TYPES.forEach(function (type, index) {
     var columnNodes = byType[type];
     var columnHeight = heights[type];
-    var startY = FLOW_PAD + FLOW_HEADER_H + (maxH - columnHeight) / 2;
-    var x = FLOW_PAD + index * (nodeW + gapX);
+    var startY = flowSnap(FLOW_PAD + FLOW_HEADER_H);
+    var x = flowSnap(FLOW_PAD + index * (nodeW + gapX));
+    var phaseCount = {};
+    var phase = '';
+    var phaseBest = 0;
+    for (var p = 0; p < columnNodes.length; p += 1) {
+      var key = String(columnNodes[p].phase || '');
+      if (!key) continue;
+      phaseCount[key] = (phaseCount[key] || 0) + 1;
+      if (phaseCount[key] > phaseBest) {
+        phaseBest = phaseCount[key];
+        phase = key;
+      }
+    }
     columns.push({
       type: type,
       x: x,
       w: nodeW,
       count: columnNodes.length,
+      total: totalsByType[type],
+      hidden: Math.max(0, totalsByType[type] - columnNodes.length),
       height: columnHeight,
-      headerY: FLOW_PAD
+      bodyY: startY,
+      bodyH: columnHeight,
+      headerY: FLOW_PAD,
+      phase: phase,
+      phaseCount: phaseBest,
+      tint: flowPhaseTint(phase)
     });
     for (var n = 0; n < columnNodes.length; n++) {
+      var nodeY = flowSnap(startY + n * (nodeH + gapY));
       outNodes.push({
         node: columnNodes[n],
         type: type,
         x: x,
-        y: startY + n * (nodeH + gapY),
+        y: nodeY,
         w: nodeW,
         h: nodeH,
-        col: index
+        col: index,
+        phase: columnNodes[n].phase || '',
+        tint: flowPhaseTint(columnNodes[n].phase)
       });
       order.push(columnNodes[n].id);
     }
   });
 
   var byId = {};
-  for (var o = 0; o < outNodes.length; o++) byId[outNodes[o].node.id] = outNodes[o];
+  var maxBottom = 0;
+  for (var o = 0; o < outNodes.length; o++) {
+    byId[outNodes[o].node.id] = outNodes[o];
+    if (outNodes[o].y + outNodes[o].h > maxBottom) maxBottom = outNodes[o].y + outNodes[o].h;
+  }
+  var railY = flowSnap((maxBottom || FLOW_PAD + FLOW_HEADER_H + nodeH) + FLOW_RAIL_PAD);
 
   var outEdges = [];
+  var railUsed = false;
   for (var e = 0; e < edges.length && outEdges.length < FLOW_MAX_EDGES; e++) {
     var edge = edges[e];
+    if (!edge) continue;
     var from = byId[edge.from];
     var to = byId[edge.to];
     if (!from || !to || edge.from === edge.to) continue;
-    var geometry = flowEdgeGeometry(from, to);
+    var laneX = null;
+    if (to.x >= from.x + from.w) laneX = (from.x + from.w + to.x) / 2;
+    else railUsed = true;
+    var geometry = flowEdgeGeometry(from, to, laneX, railY);
+    var kind = FLOW_EDGE_KINDS.indexOf(edge.kind) >= 0 ? edge.kind : 'parent';
     outEdges.push({
       id: String(edge.id || (edge.from + '>' + edge.to)),
-      kind: FLOW_EDGE_KINDS.indexOf(edge.kind) >= 0 ? edge.kind : 'parent',
+      kind: kind,
       label: edge.label || '',
       d: geometry.d,
-      mx: geometry.mx,
-      my: geometry.my,
+      mx: flowRound(geometry.mx),
+      my: flowRound(geometry.my),
+      from: String(edge.from),
+      to: String(edge.to),
+      fromCol: from.col,
+      toCol: to.col,
       fromPhase: from.node.phase,
       toPhase: to.node.phase,
       fromTitle: from.node.title,
@@ -491,8 +628,18 @@ function flowLayout(allNodes, allEdges, dense) {
     });
   }
 
-  var contentW = FLOW_PAD * 2 + FLOW_NODE_TYPES.length * nodeW + (FLOW_NODE_TYPES.length - 1) * gapX;
-  var contentH = Math.max(FLOW_PAD * 2 + FLOW_HEADER_H + maxH + 8, 160);
+  var lastColumn = columns[columns.length - 1];
+  var maxRight = Math.max(FLOW_PAD + FLOW_NODE_W, lastColumn ? lastColumn.x + nodeW : FLOW_NODE_W);
+  for (var r = 0; r < outNodes.length; r += 1) {
+    if (outNodes[r].x + outNodes[r].w > maxRight) maxRight = outNodes[r].x + outNodes[r].w;
+  }
+  var contentW = flowSnap(maxRight + FLOW_PAD);
+  var contentH = flowSnap(Math.max(
+    maxBottom + FLOW_PAD,
+    railUsed ? railY + FLOW_PAD : 0,
+    FLOW_PAD * 2 + FLOW_HEADER_H + nodeH,
+    180
+  ));
 
   return {
     nodes: outNodes,
@@ -502,38 +649,73 @@ function flowLayout(allNodes, allEdges, dense) {
     bounds: { minX: 0, minY: 0, width: contentW, height: contentH },
     nodeW: nodeW,
     nodeH: nodeH,
-    key: flowSignature(nodes, edges) + '@' + nodeW + '@' + (dense ? 'dense' : 'normal')
+    gapX: gapX,
+    gapY: gapY,
+    railY: railY,
+    hiddenNodes: globalHidden + columnHidden,
+    hiddenColumns: columnHidden,
+    globalHidden: globalHidden,
+    key: flowSignature(source, edges) + '@' + nodeW + '@' + (dense ? 'dense' : 'normal') + '@' + String(maxPerColumn || 'all')
   };
 }
 
-function flowFitView(size, bounds, minScale) {
+function flowViewAt(size, bounds, k, anchor) {
   var width = Math.max(1, size && size.w || 0);
   var height = Math.max(1, size && size.h || 0);
   var boxW = Math.max(120, bounds ? bounds.width : 120);
   var boxH = Math.max(120, bounds ? bounds.height : 120);
-  var scale = Math.min((width - 24) / boxW, (height - 24) / boxH, 1.25);
-  // A five-column DAG in a narrow sidebar shrinks past readability at a pure
-  // fit. Keep the overview legible and let the operator pan/zoom from there.
-  scale = flowClamp(scale, minScale || FLOW_MIN_K, 1.25);
   var minX = bounds ? bounds.minX : 0;
   var minY = bounds ? bounds.minY : 0;
-  // When the DAG is wider than the pane, left-align instead of centring the
-  // overflow: the Goal column must stay readable and the rest pans into view.
-  var x = (width - boxW * scale) / 2 - minX * scale;
-  var y = (height - boxH * scale) / 2 - minY * scale;
-  if (boxW * scale > width - 24) x = 12 - minX * scale;
-  if (boxH * scale > height - 24) y = 12 - minY * scale;
-  return { k: scale, x: x, y: y };
+  var x = (width - boxW * k) / 2 - minX * k;
+  /* 'start' keeps the first columns fully inside the viewport instead of
+     centring a graph that is wider than the pane and cutting both edges. */
+  var y = (height - boxH * k) / 2 - minY * k;
+  if (anchor === 'start') {
+    x = FLOW_START_PAD - minX * k;
+    y = FLOW_START_PAD - minY * k;
+  }
+  return {
+    k: k,
+    x: x,
+    y: y
+  };
+}
+
+/* Natural scale at which the whole graph would fit the pane. */
+function flowNaturalScale(size, bounds) {
+  var width = Math.max(1, size && size.w || 0);
+  var height = Math.max(1, size && size.h || 0);
+  var boxW = Math.max(120, bounds ? bounds.width : 120);
+  var boxH = Math.max(120, bounds ? bounds.height : 120);
+  return Math.min((width - 24) / boxW, (height - 24) / boxH, 1.25);
+}
+
+/* A five-column DAG in a narrow sidebar shrinks past readability at a pure fit.
+   Fit may go down to the absolute floor so the whole graph is visible; the
+   default camera keeps a readable scale and starts at the first column. */
+function flowFitView(size, bounds, minScale, anchor) {
+  var scale = flowNaturalScale(size, bounds);
+  scale = flowClamp(scale, minScale || FLOW_MIN_K, FLOW_MAX_K);
+  return flowViewAt(size, bounds, scale, anchor);
+}
+
+/* Default view: the natural fit when it is readable, otherwise the 0.7 reading
+   view anchored to the start so Goal/Intent/Fact cards are never half-cut. */
+function flowDefaultView(size, bounds) {
+  var natural = flowNaturalScale(size, bounds);
+  if (natural >= FLOW_DEFAULT_K) return flowViewAt(size, bounds, FLOW_DEFAULT_K);
+  if (natural >= FLOW_READABLE_K) return flowViewAt(size, bounds, natural);
+  return flowViewAt(size, bounds, FLOW_READABLE_K, 'start');
 }
 
 /* ------------------------------------------------------------------ styles */
 
 var FLOW_CSS = [
-  '.rt-flow-root{position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:400px;min-width:0;box-sizing:border-box;color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px;background:transparent}',
-  '.rt-flow-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
+  '.rt-flow-root{position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:320px;min-width:0;box-sizing:border-box;overflow:hidden;color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px;background:transparent}',
+  '.rt-flow-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));min-width:0}',
   '.rt-flow-title{display:flex;align-items:baseline;gap:7px;margin-right:auto;min-width:0;font-weight:600;font-size:12.5px;letter-spacing:.01em}',
-  '.rt-flow-count{font-weight:500;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums}',
-  '.rt-flow-controls{display:flex;align-items:center;gap:4px}',
+  '.rt-flow-count{font-weight:500;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums;white-space:nowrap}',
+  '.rt-flow-controls{display:flex;align-items:center;gap:4px;flex-wrap:wrap}',
   '.rt-flow-btn{appearance:none;-webkit-appearance:none;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));background:var(--dsw-alias-button-tool-bar-fill,rgba(127,127,127,.08));color:inherit;border-radius:7px;height:26px;min-width:26px;padding:0 8px;font:inherit;font-size:11.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:background .14s ease,border-color .14s ease}',
   '.rt-flow-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.16));border-color:var(--dsw-alias-border-l3,rgba(127,127,127,.4))}',
   '.rt-flow-btn:active:not(:disabled){background:var(--dsw-alias-interactive-bg-active,rgba(127,127,127,.24))}',
@@ -541,20 +723,25 @@ var FLOW_CSS = [
   '.rt-flow-btn:focus-visible{outline:2px solid var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff));outline-offset:2px}',
   '.rt-flow-zoom{min-width:44px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,currentColor)}',
   '.rt-flow-filter-chip{display:inline-flex;align-items:center;gap:4px;max-width:190px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-state-warn-primary,rgba(224,160,48,.55));background:var(--dsw-alias-state-warn-tertiary,rgba(224,160,48,.14));color:var(--dsw-alias-label-primary,currentColor);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-  '.rt-flow-stage{position:relative;flex:1 1 auto;min-height:300px;overflow:hidden;background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 4%,var(--dsw-alias-bg-layer-2,#fff));background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--dsw-alias-label-secondary,#888) 18%,transparent) 1px,transparent 0),radial-gradient(120% 90% at 18% 0%,color-mix(in srgb,var(--rt-accent,#3b82f6) 6%,transparent),transparent 62%);background-size:18px 18px,100% 100%}',
+  '.rt-flow-stage{position:relative;flex:1 1 auto;min-height:220px;overflow:hidden;contain:layout paint;background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 4%,var(--dsw-alias-bg-layer-2,#fff));background-image:radial-gradient(120% 90% at 18% 0%,color-mix(in srgb,var(--rt-accent,#3b82f6) 6%,transparent),transparent 62%)}',
   '.rt-flow-svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}',
   '.rt-flow-svg text{font-family:inherit}',
   '.rt-flow-svg.rt-flow-panning{cursor:grabbing}',
-  '.rt-flow-node{cursor:pointer;outline:none;filter:drop-shadow(0 1.5px 2.5px rgba(0,0,0,.16))}',
-  '.rt-flow-node .rt-flow-focus-ring{opacity:0}',
+  '.rt-flow-colchips{position:absolute;top:8px;left:8px;right:8px;z-index:4;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}',
+  '.rt-flow-colchip{display:inline-flex;align-items:center;gap:5px;max-width:180px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.28));background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#16181d) 84%,transparent);color:var(--dsw-alias-label-secondary,currentColor);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.14)}',
+  '.rt-flow-colchip b{font-weight:650;color:var(--dsw-alias-label-primary,currentColor);font-variant-numeric:tabular-nums}',
+  '.rt-flow-node{cursor:pointer;outline:none;filter:drop-shadow(0 1.5px 2.5px rgba(0,0,0,.16));transition:opacity .14s ease}',
+  '.rt-flow-node .rt-flow-focus-ring{opacity:0;transition:opacity .14s ease}',
   '.rt-flow-node:focus-visible .rt-flow-focus-ring{opacity:1}',
-  '.rt-flow-node:hover .rt-flow-node-bg{stroke-width:1.2;fill:var(--dsw-alias-card-fill-hover,var(--dsw-alias-bg-layer-2,rgba(127,127,127,.16)))}',
-  '.rt-flow-node:focus-visible .rt-flow-node-bg{stroke-width:1.2;stroke:var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff))}',
+  '.rt-flow-node:hover .rt-flow-node-bg{stroke-width:1.4;fill:var(--dsw-alias-card-fill-hover,var(--dsw-alias-bg-layer-2,rgba(127,127,127,.16)))}',
+  '.rt-flow-node:focus-visible .rt-flow-node-bg{stroke-width:1.4;stroke:var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff))}',
+  '.rt-flow-node.rt-flow-node-linked .rt-flow-node-bg{stroke:var(--rt-accent,var(--dsw-alias-state-business-primary,#3b82f6));stroke-width:1.5}',
   '@supports not selector(:focus-visible){.rt-flow-node:focus .rt-flow-focus-ring{opacity:1}}',
-  '.rt-flow-selected-ring{animation:rt-flow-dash 2.4s linear infinite}',
-  '.rt-flow-no-motion .rt-flow-selected-ring,.rt-flow-no-motion .rt-flow-edge{animation:none!important}',
-  '.rt-flow-edge{transition:opacity .12s ease}',
-  '.rt-flow-edge-hit{stroke:transparent;stroke-width:14;fill:none}',
+  '.rt-flow-node-bg,.rt-flow-focus-ring{transition:stroke .14s ease,fill .14s ease,opacity .14s ease}',
+  '.rt-flow-selected-ring{opacity:.9}',
+  '.rt-flow-edge{transition:opacity .14s ease}',
+  '.rt-flow-edge-label{transition:opacity .14s ease}',
+  '.rt-flow-edge-hit{stroke:transparent;stroke-width:16;fill:none;pointer-events:stroke}',
   '.rt-flow-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}',
   '.rt-flow-empty-title{font-size:13px;font-weight:600}',
   '.rt-flow-empty-hint{margin:0;max-width:380px;font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,currentColor)}',
@@ -569,7 +756,8 @@ var FLOW_CSS = [
   '.rt-flow-swatch{display:inline-block;width:8px;height:8px;border-radius:2px;flex:0 0 auto}',
   '.rt-flow-more{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}',
   '.rt-flow-more span{padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.26));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.10));color:var(--dsw-alias-label-secondary,currentColor);font-size:10.5px;white-space:nowrap}',
-  '@keyframes rt-flow-dash{to{stroke-dashoffset:-18}}',
+  '.rt-flow-offscreen{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;height:28px;padding:0 10px;font-size:11px;background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.18));border-color:var(--dsw-alias-border-l3,rgba(127,127,127,.5));box-shadow:0 6px 18px rgba(0,0,0,.18)}',
+  '.rt-flow-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;padding:2px 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#16181d) 82%,transparent);color:var(--dsw-alias-label-tertiary,currentColor);font-size:10px;white-space:nowrap;pointer-events:none}',
   '.rt-inspector{position:absolute;top:0;right:0;bottom:0;width:344px;max-width:calc(100% - 12px);display:flex;flex-direction:column;z-index:8;overflow:hidden;background:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-base,#16181d));border-left:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));box-shadow:-14px 0 32px rgba(0,0,0,.22);color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px}',
   '.rt-inspector-head{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
   '.rt-inspector-type{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}',
@@ -660,19 +848,26 @@ function flowNodeElement(item, ctx) {
   var type = item.type;
   var color = flowTypeColor(type);
   var selected = ctx.selectedId === node.id;
-  var dim = ctx.phaseFilter && node.phase !== ctx.phaseFilter;
+  var phaseDim = ctx.phaseFilter && node.phase !== ctx.phaseFilter;
+  var linked = Boolean(ctx.endpointIds && ctx.endpointIds[node.id]);
+  var edgeDim = Boolean(ctx.hoveredEdgeId) && !linked && !selected;
+  var dim = phaseDim && !selected;
   var severity = (type === 'finding' || node.cvss !== null && node.cvss !== undefined && node.cvss !== '') ? flowSeverity(node) : null;
   var phaseName = flowPhaseName(ctx.snapshot, node, ctx.lang);
   var phaseText = phaseName || flowHumanize(node.phase);
   var statusKey = 'nodeStatus.' + String(node.status || '').toLowerCase();
   var statusText = flowT(ctx.lang, statusKey, '') || flowHumanize(node.status);
-  var titleChars = Math.max(14, Math.floor((item.w - 30) / 6.1));
+  var titleChars = Math.max(14, Math.floor((item.w - 28) / 6.1));
   var titleLines = flowWrapText(node.title || '', titleChars, 2);
   var confidenceText = flowConfidenceText(node);
-  var phaseChars = Math.max(8, Math.floor((item.w - 96) / 5.4));
-  var statusChars = Math.max(6, Math.floor((item.w - 120) / 5.4));
+  var statusChars = Math.max(6, Math.floor((item.w - 108) / 5.2));
+  var statusSafe = flowTruncateText(statusText, statusChars);
+  var statusW = statusSafe.length * 5.2;
+  var phaseChars = Math.max(6, Math.floor((item.w - 42 - statusW) / 5.2));
   var badges = [];
-  var opacity = dim && !selected ? 0.26 : 1;
+  var opacity = 1;
+  if (dim) opacity = 0.26;
+  else if (edgeDim) opacity = 0.58;
 
   if (severity) {
     var sevText = flowT(ctx.lang, 'severity.' + (severity.id === 'none' ? 'info' : severity.id), severity.text);
@@ -680,43 +875,45 @@ function flowNodeElement(item, ctx) {
     badges.push(FlowH('g', { key: 'sev' },
       FlowH('rect', {
         x: 13,
-        y: 51,
+        y: 54,
         width: sevWidth,
-        height: 17,
-        rx: 8.5,
+        height: 18,
+        rx: 9,
         fill: severity.fill,
         stroke: severity.color,
         strokeWidth: 1
       }),
-      FlowH('text', { x: 13 + 6, y: 63, fill: FLOW_TEXT, fontSize: 9.5, fontWeight: 600 }, sevText)
+      FlowH('text', { x: 13 + 7, y: 66.5, fill: FLOW_TEXT, fontSize: 9.5, fontWeight: 600 }, sevText)
     ));
   } else if (confidenceText) {
-    var confWidth = Math.min(74, Math.max(32, 16 + confidenceText.length * 5.2));
+    var confWidth = Math.min(84, Math.max(34, 16 + confidenceText.length * 5.2));
     badges.push(FlowH('g', { key: 'conf' },
       FlowH('rect', {
         x: 13,
-        y: 51,
+        y: 54,
         width: confWidth,
-        height: 17,
-        rx: 8.5,
+        height: 18,
+        rx: 9,
         fill: 'var(--dsw-alias-bg-layer-2, rgba(127,127,127,.08))',
         stroke: FLOW_NODE_BORDER,
         strokeWidth: 1
       }),
-      FlowH('text', { x: 13 + 6, y: 63, fill: FLOW_MUTED, fontSize: 9.5, fontWeight: 600 }, confidenceText)
+      FlowH('text', { x: 13 + 7, y: 66.5, fill: FLOW_MUTED, fontSize: 9.5, fontWeight: 600 }, confidenceText)
     ));
   }
 
   return FlowH('g', {
     key: 'node-' + node.id,
-    className: 'rt-flow-node',
+    className: 'rt-flow-node' + (linked ? ' rt-flow-node-linked' : ''),
     'data-flow-node': node.id,
+    'data-flow-type': type,
+    'data-flow-status': String(node.status || ''),
     transform: 'translate(' + flowRound(item.x) + ' ' + flowRound(item.y) + ')',
     role: 'button',
     tabIndex: 0,
     'aria-pressed': selected ? 'true' : 'false',
     'aria-label': flowNodeAriaLabel(ctx.lang, item, severity, phaseName),
-    style: { opacity: opacity },
+    style: { opacity: opacity, transition: 'opacity .14s ease' },
     ref: function (element) {
       if (element) ctx.refs.current[node.id] = element;
       else delete ctx.refs.current[node.id];
@@ -747,14 +944,22 @@ function flowNodeElement(item, ctx) {
     FlowH('rect', { x: 1.5, y: 10, width: 3, height: item.h - 20, rx: 1.5, fill: color, 'aria-hidden': 'true' }),
     FlowH('text', {
       x: 14,
-      y: 26,
+      y: 15,
+      fill: color,
+      fontSize: 8.5,
+      fontWeight: 700,
+      letterSpacing: '.08em'
+    }, flowTypeLabel(ctx.lang, type).toUpperCase()),
+    FlowH('text', {
+      x: 14,
+      y: 34,
       fill: FLOW_TEXT,
       fontSize: 12.5,
       fontWeight: 600
     }, titleLines[0] || ''),
     titleLines[1] ? FlowH('text', {
       x: 14,
-      y: 41,
+      y: 49,
       fill: FLOW_TEXT,
       fontSize: 12.5,
       fontWeight: 600
@@ -762,17 +967,25 @@ function flowNodeElement(item, ctx) {
     badges,
     FlowH('text', {
       x: 14,
-      y: item.h - 11,
+      y: item.h - 9,
       fill: FLOW_MUTED,
       fontSize: 9.5
     }, flowTruncateText(phaseText, phaseChars)),
+    FlowH('circle', {
+      cx: item.w - 16 - statusW,
+      cy: item.h - 13,
+      r: 3,
+      fill: flowStatusColor(node.status),
+      'aria-hidden': 'true'
+    }),
     FlowH('text', {
       x: item.w - 12,
-      y: item.h - 11,
+      y: item.h - 9,
       fill: FLOW_MUTED,
       fontSize: 9.5,
+      fontWeight: 600,
       textAnchor: 'end'
-    }, flowTruncateText(statusText, statusChars)),
+    }, statusSafe),
     FlowH('rect', {
       className: 'rt-flow-focus-ring',
       x: -3.5,
@@ -794,8 +1007,7 @@ function flowNodeElement(item, ctx) {
       fill: 'none',
       stroke: FLOW_ACCENT,
       strokeWidth: 2,
-      strokeDasharray: ctx.reduced ? undefined : '5 4',
-      style: ctx.reduced ? null : { animation: 'rt-flow-dash 2.4s linear infinite' }
+      strokeDasharray: '5 4'
     }) : null
   );
 }
@@ -804,15 +1016,18 @@ function flowEdgeElement(edge, ctx, showLabel) {
   var style = FLOW_EDGE_STYLES[edge.kind] || FLOW_EDGE_STYLES.parent;
   var dim = ctx.phaseFilter && (edge.fromPhase !== ctx.phaseFilter || edge.toPhase !== ctx.phaseFilter);
   var hovered = ctx.hoveredEdgeId === edge.id;
+  var selectedEdge = Boolean(ctx.selectedId) && (edge.from === ctx.selectedId || edge.to === ctx.selectedId);
   var labelText = edge.label ? flowTruncateText(edge.label, 26) : flowEdgeLabel(ctx.lang, edge.kind);
-  var labelWidth = Math.min(190, Math.max(34, labelText.length * 5.4 + 12));
+  var labelWidth = Math.min(172, Math.max(38, labelText.length * 5.6 + 14));
+  var show = Boolean(showLabel);
   return FlowH('g', {
     key: 'edge-' + edge.id,
     className: 'rt-flow-edge',
     'data-flow-edge': edge.id,
+    'data-flow-edge-kind': edge.kind,
     style: {
-      opacity: dim ? 0.16 : (hovered ? 1 : 0.82),
-      transition: 'opacity .12s ease'
+      opacity: dim ? 0.16 : (hovered || selectedEdge ? 1 : 0.74),
+      transition: 'opacity .14s ease'
     },
     onPointerEnter: function () { ctx.onHoverEdge(edge.id); },
     onPointerLeave: function () { ctx.onHoverEdge(null, edge.id); }
@@ -822,20 +1037,22 @@ function flowEdgeElement(edge, ctx, showLabel) {
     FlowH('path', {
       d: edge.d,
       fill: 'none',
-      stroke: style.color,
-      strokeWidth: hovered ? style.sw + 0.6 : style.sw,
+      stroke: hovered || selectedEdge ? FLOW_ACCENT : style.color,
+      strokeWidth: hovered ? 2.2 : (selectedEdge ? 1.9 : style.sw),
       strokeDasharray: style.dash || undefined,
       strokeLinecap: 'round',
+      strokeLinejoin: 'round',
       markerEnd: style.arrow ? 'url(#' + ctx.uid + '-arrow-' + edge.kind + ')' : undefined,
-      'aria-hidden': 'true'
+      'aria-hidden': 'true',
+      style: { transition: 'stroke .14s ease,stroke-width .14s ease,opacity .14s ease' }
     }),
-    showLabel ? FlowH('g', { key: 'label', 'aria-hidden': 'true' },
+    show ? FlowH('g', { key: 'label', className: 'rt-flow-edge-label', 'aria-hidden': 'true' },
       FlowH('rect', {
         x: edge.mx - labelWidth / 2,
-        y: edge.my - 8.5,
+        y: edge.my - 9,
         width: labelWidth,
-        height: 17,
-        rx: 5,
+        height: 18,
+        rx: 6,
         fill: FLOW_LABEL_BG,
         stroke: FLOW_NODE_BORDER,
         strokeWidth: 0.8
@@ -844,8 +1061,9 @@ function flowEdgeElement(edge, ctx, showLabel) {
         x: edge.mx,
         y: edge.my + 3.5,
         textAnchor: 'middle',
-        fontSize: 9.5,
-        fill: FLOW_MUTED
+        fontSize: 10,
+        fontWeight: 550,
+        fill: FLOW_TEXT
       }, labelText)
     ) : null
   );
@@ -889,6 +1107,9 @@ function FlowGraph(props) {
   var dragState = FlowReact.useState(false);
   var dragging = dragState[0];
   var setDragging = dragState[1];
+  var expandedState = FlowReact.useState(false);
+  var expanded = expandedState[0];
+  var setExpanded = expandedState[1];
 
   sizeRef.current = size;
   viewRef.current = view;
@@ -902,21 +1123,18 @@ function FlowGraph(props) {
   var nodesSig = flowSignature(snapshot.nodes || [], snapshot.edges || []);
 
   /* Layout is memoised on the node/edge signature so a polling snapshot that did not change
-     never recomputes coordinates. */
+     never recomputes coordinates. The collapse state is part of the key so expanding a
+     column re-lays out once, deliberately. */
   var layout = FlowReact.useMemo(function () {
     var all = (snapshot.nodes || []).filter(Boolean);
-    var chosen = all;
-    var hiddenNodes = 0;
-    if (all.length > FLOW_MAX_NODES) {
-      chosen = all.slice().sort(flowNewestFirst).slice(0, FLOW_MAX_NODES);
-      hiddenNodes = all.length - chosen.length;
-    }
     var byId = {};
-    chosen.forEach(function (node) { byId[node.id] = true; });
+    all.forEach(function (node) { byId[node.id] = true; });
     var edges = (snapshot.edges || []).filter(function (edge) {
       return edge && byId[edge.from] && byId[edge.to];
     });
-    var base = flowLayout(chosen, edges, chosen.length >= 60);
+    var base = flowLayout(all, edges, all.length >= 60, {
+      maxPerColumn: expanded ? 0 : FLOW_COL_MAX
+    });
     return {
       nodes: base.nodes,
       edges: base.edges,
@@ -926,9 +1144,11 @@ function FlowGraph(props) {
       nodeW: base.nodeW,
       nodeH: base.nodeH,
       key: base.key,
-      hiddenNodes: hiddenNodes
+      hiddenNodes: base.hiddenNodes,
+      hiddenColumns: base.hiddenColumns,
+      globalHidden: base.globalHidden
     };
-  }, [nodesSig]);
+  }, [nodesSig, expanded]);
 
   var selectedNodeId = selectedId || null;
 
@@ -971,7 +1191,7 @@ function FlowGraph(props) {
   function fitNow() {
     if (!layout.nodes.length) return;
     interactedRef.current = false;
-    setView(flowFitView(sizeRef.current, layout.bounds));
+    setView(flowFitView(sizeRef.current, layout.bounds, FLOW_MIN_K));
   }
 
   function selectNode(id) {
@@ -1019,6 +1239,21 @@ function FlowGraph(props) {
     if (event.key === 'Escape') {
       event.preventDefault();
       selectNode(null);
+      return;
+    }
+    if (event.key === '+' || event.key === '=') {
+      event.preventDefault();
+      zoomFromCenter(1.18);
+      return;
+    }
+    if (event.key === '-' || event.key === '_') {
+      event.preventDefault();
+      zoomFromCenter(1 / 1.18);
+      return;
+    }
+    if (event.key === '0') {
+      event.preventDefault();
+      fitNow();
       return;
     }
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'Home') {
@@ -1106,18 +1341,18 @@ function FlowGraph(props) {
     };
   }, []);
 
-  /* Auto-fit when the graph footprint changes (first paint, nodes added or removed);
-     status-only snapshot updates keep the operator's current zoom and pan. */
+  /* Fit on mount and when the node/edge set changes, never on a status-only
+     poll. Resizes keep the operator's view unless they never interacted. */
   FlowReact.useEffect(function () {
     if (!layout.nodes.length) return;
-    setView(flowFitView(sizeRef.current, layout.bounds, 0.55));
     interactedRef.current = false;
-  }, [layout.bounds.width, layout.bounds.height, layout.nodes.length]);
+    setView(flowDefaultView(sizeRef.current, layout.bounds));
+  }, [layout.key]);
 
   FlowReact.useEffect(function () {
     if (interactedRef.current) return;
     if (!size.w || !size.h || !layout.nodes.length) return;
-    setView(flowFitView(sizeRef.current, layout.bounds, 0.55));
+    setView(flowDefaultView(sizeRef.current, layout.bounds));
   }, [size.w, size.h]);
 
   FlowReact.useEffect(function () {
@@ -1176,53 +1411,142 @@ function FlowGraph(props) {
     }
   }
 
-  var defs = FlowH('defs', { key: 'defs' }, FLOW_EDGE_KINDS.map(function (kind) {
-    var style = FLOW_EDGE_STYLES[kind];
-    return FlowH('marker', {
-      key: kind,
-      id: uid + '-arrow-' + kind,
-      viewBox: '0 0 10 10',
-      refX: 8.6,
-      refY: 5,
-      markerWidth: 6.5,
-      markerHeight: 6.5,
-      orient: 'auto',
-      markerUnits: 'strokeWidth'
-    },
-      FlowH('path', {
-        d: 'M 1 1.6 L 8.4 5 L 1 8.4',
-        fill: 'none',
-        stroke: style.color,
-        strokeWidth: 1.4,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round'
-      })
-    );
+  var gridPattern = FlowH('pattern', {
+    key: 'grid',
+    id: uid + '-grid',
+    width: 24,
+    height: 24,
+    patternUnits: 'userSpaceOnUse'
+  }, FlowH('circle', {
+    cx: 1,
+    cy: 1,
+    r: 1,
+    fill: 'var(--dsw-alias-label-tertiary, rgba(127,127,127,.45))',
+    fillOpacity: 0.55
   }));
+
+  var defs = FlowH('defs', { key: 'defs' },
+    [gridPattern].concat(FLOW_EDGE_KINDS.map(function (kind) {
+      var style = FLOW_EDGE_STYLES[kind];
+      return FlowH('marker', {
+        key: kind,
+        id: uid + '-arrow-' + kind,
+        viewBox: '0 0 10 10',
+        refX: 8.6,
+        refY: 5,
+        markerWidth: 6.5,
+        markerHeight: 6.5,
+        orient: 'auto',
+        markerUnits: 'strokeWidth'
+      },
+        FlowH('path', {
+          d: 'M 1 1.6 L 8.4 5 L 1 8.4',
+          fill: 'none',
+          stroke: style.color,
+          strokeWidth: 1.4,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round'
+        })
+      );
+    }))
+  );
 
   var columnHeads = layout.columns.map(function (column) {
     var color = flowTypeColor(column.type);
-    return FlowH('g', { key: 'col-' + column.type, className: 'rt-flow-column-head', 'aria-hidden': 'true' },
+    var countText = String(column.count) + (column.hidden ? '+' + String(column.hidden) : '');
+    var pillW = Math.max(22, countText.length * 6 + 12);
+    var label = flowTypeLabel(lang, column.type);
+    return FlowH('g', {
+      key: 'col-' + column.type,
+      className: 'rt-flow-column-head',
+      'data-flow-column': column.type,
+      role: 'group',
+      'aria-label': label + ': ' + String(column.count) + (column.hidden ? ' (' + String(column.hidden) + ' hidden)' : '')
+    },
+      column.count ? FlowH('rect', {
+        key: 'band',
+        className: 'rt-flow-col-band',
+        x: column.x - 6,
+        y: column.bodyY - 8,
+        width: column.w + 12,
+        height: column.bodyH + 16,
+        rx: 14,
+        fill: column.tint,
+        fillOpacity: 0.045
+      }) : null,
+      FlowH('rect', {
+        key: 'head-bg',
+        className: 'rt-flow-col-head-bg',
+        x: column.x - 6,
+        y: FLOW_PAD - 4,
+        width: column.w + 12,
+        height: FLOW_HEADER_H - 8,
+        rx: 10,
+        fill: color,
+        fillOpacity: 0.07,
+        stroke: color,
+        strokeOpacity: 0.18
+      }),
+      FlowH('circle', { key: 'dot', cx: column.x + 5, cy: FLOW_PAD + 12, r: 3.5, fill: color, 'aria-hidden': 'true' }),
       FlowH('text', {
-        x: column.x,
-        y: FLOW_PAD + 13,
-        fill: FLOW_MUTED,
-        fontSize: 11,
-        fontWeight: 600,
-        letterSpacing: '.02em'
-      }, flowTypeLabel(lang, column.type) + ' \u00b7 ' + column.count),
-      FlowH('rect', { x: column.x, y: FLOW_PAD + 18, width: 26, height: 2.5, rx: 1.25, fill: color })
+        key: 'label',
+        x: column.x + 15,
+        y: FLOW_PAD + 16,
+        fill: FLOW_TEXT,
+        fontSize: 11.5,
+        fontWeight: 650,
+        letterSpacing: '.01em'
+      }, label),
+      FlowH('rect', {
+        key: 'count-bg',
+        x: column.x + column.w + 6 - pillW,
+        y: FLOW_PAD + 3,
+        width: pillW,
+        height: 18,
+        rx: 9,
+        fill: color,
+        fillOpacity: 0.16,
+        stroke: color,
+        strokeOpacity: 0.4
+      }),
+      FlowH('text', {
+        key: 'count',
+        x: column.x + column.w + 6 - pillW / 2,
+        y: FLOW_PAD + 15.5,
+        fill: color,
+        fontSize: 9.5,
+        fontWeight: 700,
+        textAnchor: 'middle',
+        style: { fontVariantNumeric: 'tabular-nums' }
+      }, countText),
+      column.phase ? FlowH('text', {
+        key: 'phase',
+        x: column.x + 15,
+        y: FLOW_PAD + 31,
+        fill: FLOW_FAINT,
+        fontSize: 8.5
+      }, flowTruncateText(flowPhaseName(snapshot, { phase: column.phase }, lang) || flowHumanize(column.phase), 26)) : null
     );
   });
 
-  var labelBudget = 0;
+  var hoveredEdge = null;
+  for (var he = 0; he < layout.edges.length; he += 1) {
+    if (layout.edges[he].id === hoverEdgeId) { hoveredEdge = layout.edges[he]; break; }
+  }
+  var endpointIds = {};
+  if (hoveredEdge) {
+    endpointIds[hoveredEdge.from] = true;
+    endpointIds[hoveredEdge.to] = true;
+  }
+
   var edgeEls = layout.edges.map(function (edge) {
-    var visible = hoverEdgeId === edge.id || (view.k >= FLOW_LABEL_ZOOM && labelBudget < FLOW_MAX_LABELS);
-    if (visible) labelBudget += 1;
+    var incident = Boolean(selectedNodeId) && (edge.from === selectedNodeId || edge.to === selectedNodeId);
+    var visible = hoverEdgeId === edge.id || incident;
     return flowEdgeElement(edge, {
       lang: lang,
       phaseFilter: phaseFilter,
       hoveredEdgeId: hoverEdgeId,
+      selectedId: selectedNodeId,
       uid: uid,
       onHoverEdge: function (id, onlyIfCurrent) {
         setHoverEdgeId(function (current) {
@@ -1239,6 +1563,8 @@ function FlowGraph(props) {
       snapshot: snapshot,
       phaseFilter: phaseFilter,
       selectedId: selectedNodeId,
+      hoveredEdgeId: hoverEdgeId,
+      endpointIds: endpointIds,
       reduced: reduced,
       refs: nodeElsRef,
       onSelect: selectNode,
@@ -1246,9 +1572,21 @@ function FlowGraph(props) {
     });
   });
 
+  var columnChips = layout.columns.map(function (column) {
+    return FlowH('span', { key: 'chip-' + column.type, className: 'rt-flow-colchip' },
+      FlowH('i', { className: 'rt-flow-dot', style: { background: flowTypeColor(column.type) }, 'aria-hidden': 'true' }),
+      flowTypeLabel(lang, column.type),
+      FlowH('b', null, String(column.count) + (column.hidden ? '+' + String(column.hidden) : ''))
+    );
+  });
+
   var zoomPercent = Math.round(view.k * 100);
   var hasNodes = layout.nodes.length > 0;
+  var offscreenColumns = layout.columns.filter(function (column) {
+    return column.count > 0 && (column.x + column.w) * view.k + view.x > size.w + 1;
+  }).length;
   var hiddenNodes = layout.hiddenNodes || 0;
+  var graphWider = layout.bounds.width * view.k > Math.max(1, size.w - 16);
 
   var stage;
   if (!hasNodes) {
@@ -1280,14 +1618,16 @@ function FlowGraph(props) {
     );
   } else {
     stage = [
+      FlowH('div', { key: 'colchips', className: 'rt-flow-colchips', 'aria-hidden': 'true' }, columnChips),
       FlowH('svg', {
         key: 'svg',
         ref: svgRef,
         className: 'rt-flow-svg' + (dragging ? ' rt-flow-panning' : ''),
         viewBox: '0 0 ' + Math.max(1, Math.round(size.w)) + ' ' + Math.max(1, Math.round(size.h)),
         preserveAspectRatio: 'xMidYMid meet',
-        role: 'group',
+        role: 'application',
         'aria-label': flowT(lang, 'flow.title', 'Flow graph'),
+        'aria-keyshortcuts': '+ - 0',
         tabIndex: 0,
         onPointerDown: handlePointerDown,
         onPointerMove: handlePointerMove,
@@ -1300,19 +1640,39 @@ function FlowGraph(props) {
           key: 'world',
           transform: 'translate(' + flowRound(view.x) + ' ' + flowRound(view.y) + ') scale(' + view.k.toFixed(4) + ')'
         },
+          FlowH('rect', {
+            key: 'grid-fill',
+            x: 0,
+            y: 0,
+            width: layout.bounds.width,
+            height: layout.bounds.height,
+            fill: 'url(#' + uid + '-grid)',
+            'aria-hidden': 'true'
+          }),
           columnHeads,
           edgeEls,
           nodeEls
         )
       ),
+      graphWider ? FlowH('div', { key: 'panhint', className: 'rt-flow-hint', 'aria-hidden': 'true' },
+        flowT(lang, 'flow.panHint', 'Drag to pan · scroll to zoom')) : null,
+      offscreenColumns > 0 && view.k >= FLOW_READABLE_K - 0.001 ? FlowH('button', {
+        key: 'offscreen',
+        type: 'button',
+        className: 'rt-flow-btn rt-flow-offscreen',
+        onClick: fitNow,
+        title: flowT(lang, 'flow.offscreenHint', 'Fit all columns to reveal the rest of the graph'),
+        'aria-label': flowT(lang, 'flow.offscreenHint', 'Fit all columns to reveal the rest of the graph')
+      }, flowT(lang, offscreenColumns === 1 ? 'flow.offscreenOne' : 'flow.offscreen', '→ {n} more columns', { n: offscreenColumns, count: offscreenColumns })) : null,
       legendOpen ? FlowH(FlowLegend, { key: 'legend', lang: lang, id: legendId }) : null
     ];
   }
 
+  var globalHidden = layout.globalHidden || 0;
   var moreNote = null;
-  if (hiddenNodes > 0) {
+  if (globalHidden > 0) {
     moreNote = FlowH('div', { className: 'rt-flow-more', key: 'more', role: 'status' },
-      FlowH('span', { key: 'n' }, flowT(lang, 'flow.more', '+{n} more', { n: hiddenNodes, count: hiddenNodes }))
+      FlowH('span', { key: 'n' }, flowT(lang, 'flow.more', '+{n} more', { n: globalHidden, count: globalHidden }))
     );
   }
 
@@ -1326,8 +1686,10 @@ function FlowGraph(props) {
     FlowH('div', { className: 'rt-flow-toolbar', key: 'toolbar' },
       FlowH('div', { className: 'rt-flow-title' },
         FlowH('span', null, flowT(lang, 'flow.title', 'Flow graph')),
-        FlowH('span', { className: 'rt-flow-count', 'aria-hidden': 'true' },
-          String(layout.nodes.length) + ' \u00b7 ' + String(layout.edges.length))
+        FlowH('span', {
+          className: 'rt-flow-count',
+          'aria-label': String(layout.nodes.length) + ' nodes, ' + String(layout.edges.length) + ' edges'
+        }, String(layout.nodes.length) + ' \u00b7 ' + String(layout.edges.length))
       ),
       phaseFilter ? FlowH('span', {
         className: 'rt-flow-filter-chip',
@@ -1358,9 +1720,32 @@ function FlowGraph(props) {
           onClick: fitNow,
           disabled: !hasNodes,
           'aria-label': flowT(lang, 'flow.fit', 'Fit'),
-          title: flowT(lang, 'flow.fit', 'Fit')
-        }, flowT(lang, 'flow.fit', 'Fit'))
+          title: flowT(lang, 'flow.fitHint', 'Fit the whole graph, including every column')
+        }, flowT(lang, 'flow.fit', 'Fit')),
+        graphWider && view.k > FLOW_FIT_MIN_K + 0.01 ? FlowH('button', {
+          type: 'button',
+          className: 'rt-flow-btn rt-flow-fitall',
+          onClick: fitNow,
+          disabled: !hasNodes,
+          'aria-label': flowT(lang, 'flow.fitAll', 'Fit all'),
+          title: flowT(lang, 'flow.fitAllHint', 'Zoom out so every column is visible at once')
+        }, flowT(lang, 'flow.fitAll', 'Fit all')) : null
       ),
+      layout.hiddenColumns ? FlowH('button', {
+        key: 'expand',
+        type: 'button',
+        className: 'rt-flow-btn',
+        onClick: function () { setExpanded(function (value) { return !value; }); },
+        'aria-pressed': expanded ? 'true' : 'false',
+        'aria-label': expanded
+          ? flowT(lang, 'flow.compact', 'Compact columns')
+          : flowT(lang, 'flow.expand', 'Show all nodes'),
+        title: expanded
+          ? flowT(lang, 'flow.compact', 'Compact columns')
+          : flowT(lang, 'flow.expand', 'Show all nodes')
+      }, expanded
+        ? flowT(lang, 'flow.compact', 'Compact')
+        : flowT(lang, 'flow.expand', 'Show all')) : null,
       FlowH('button', {
         type: 'button',
         className: 'rt-flow-btn',
@@ -1629,6 +2014,32 @@ function NodeInspector(props) {
     body
   );
 }
+
+RT.flowModel = {
+  layout: flowLayout,
+  fitView: flowFitView,
+  defaultView: flowDefaultView,
+  viewAt: flowViewAt,
+  severity: flowSeverity,
+  statusColor: flowStatusColor,
+  phaseTint: flowPhaseTint,
+  wrapText: flowWrapText,
+  edgeKinds: FLOW_EDGE_KINDS,
+  constants: {
+    maxNodes: FLOW_MAX_NODES,
+    maxEdges: FLOW_MAX_EDGES,
+    columnMax: FLOW_COL_MAX,
+    nodeWidth: FLOW_NODE_W,
+    nodeHeight: FLOW_NODE_H,
+    gapX: FLOW_GAP_X,
+    gapY: FLOW_GAP_Y,
+    grid: FLOW_GRID,
+    minZoom: FLOW_MIN_K,
+    maxZoom: FLOW_MAX_K,
+    defaultZoom: FLOW_DEFAULT_K,
+    fitMinZoom: FLOW_FIT_MIN_K
+  }
+};
 
 RT.components = RT.components || {};
 RT.components.FlowGraph = FlowGraph;

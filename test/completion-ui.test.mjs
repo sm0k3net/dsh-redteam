@@ -113,6 +113,16 @@ function createHarness() {
     api: () => Promise.resolve({ reports: [] }),
     splitLines: text => String(text || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean),
     copyText: () => Promise.resolve(true),
+    plural: (lang, n, en, ru) => (Number(n) === 1 ? (en || [])[0] : (en || [])[1]) || (ru || [])[2] || '',
+    severityVar: () => 'var(--rt-test)',
+    severityTextVar: () => 'var(--rt-test)',
+    typeVar: () => 'var(--rt-test)',
+    Progress: props => createElement('div', {
+      className: 'rt-progress',
+      role: 'progressbar',
+      'aria-valuenow': props.value,
+      title: props.title,
+    }, null),
     Btn: props => createElement('button', Object.assign({ type: 'button' }, props, {
       'aria-label': props.ariaLabel || props.title,
     }), props.children),
@@ -241,7 +251,7 @@ test('the changed fragments parse and the build order matches the artifact order
   const files = readdirSync(sourceDir).filter(name => name.endsWith('.js')).sort()
   assert.deepEqual(files, [
     '00-core.js', '10-flow.js', '20-ui.js', '30-drawers.js', '40-browser.js',
-    '50-api.js', '60-evidence.js', '90-app.js', '99-register.js',
+    '50-api.js', '60-evidence.js', '70-topology.js', '90-app.js', '99-register.js',
   ], 'build-client.mjs concatenates sorted source names')
 
   for (const fragment of [rawCore, rawPhases, rawDrawers, rawApp]) {
@@ -312,7 +322,7 @@ test('completion card sends the final report payload, shows busy state and reloa
   assert.ok(allText(tree).includes('completion.finishing'), 'busy label must be shown')
 
   await flush()
-  assert.deepEqual(calls, [['completeEngagement', { formats: ['md', 'pdf', 'json'] }]], 'exact payload')
+  assert.deepEqual(calls, [['completeEngagement', { formats: ['md', 'html', 'pdf', 'docx', 'json'] }]], 'exact payload')
   assert.equal(reloads, 0, 'onReload waits for the Host result')
   resolveCreate({ result: { message: 'final reports ready' } })
   await flush()
@@ -353,7 +363,7 @@ test('report panel badges draft and final reports and exposes the final formats 
     lastId: 'engagement-1.md',
     lastFormat: 'md',
     lastAt: '2026-01-02T03:04:05.000Z',
-    formats: ['md', 'pdf', 'json'],
+    formats: ['md', 'html', 'pdf', 'docx', 'json'],
     files: [
       { id: 'engagement-1.md', format: 'md', file: path, bytes: 120 },
       { id: 'engagement-1.pdf', format: 'pdf', file: path.replace('.md', '.pdf'), bytes: 240 },
@@ -393,7 +403,7 @@ test('report panel badges draft and final reports and exposes the final formats 
   const text = allText(tree)
   assert.ok(text.includes('completion.final'), 'final report badge must be shown')
   assert.ok(text.includes('completion.formats'), 'final formats must be labelled')
-  assert.ok(text.includes('md · pdf · json'), 'final format set must be listed')
+  assert.ok(text.includes('md · html · pdf · docx · json'), 'final format set must be listed')
   assert.ok(text.includes(path), 'final report path must be visible')
   const badges = findAll(expand(tree), node => node.type === 'span' && String(node.props.className || '').includes('rt-badge'))
   assert.ok(badges.some(node => textOf(node).includes('completion.final')), 'a Final badge must render')
@@ -511,4 +521,166 @@ test('the changed fragments use translations, theme tokens and no dangerous HTML
   assert.ok(drawerCode.includes('rt-banner'), 'feedback reuses rt-banner')
   assert.match(drawerCode, /data-rt-completion/, 'completion card exposes its state for testing')
   assert.match(phaseCode, /aria-label': t20\(props\.lang, 'phase\.skipReason'\)/, 'reason input needs an accessible name')
+})
+
+/* --------------------- shell, toolbar, tabs and a11y ---------------------- */
+
+function loadCore() {
+  const React = {
+    Component: class { constructor(props) { this.props = props } setState() {} },
+    createElement,
+    Fragment: 'Fragment',
+    useState: value => [typeof value === 'function' ? value() : value, () => {}],
+    useEffect: () => {},
+    useRef: value => ({ current: value }),
+  }
+  const fakeWindow = { localStorage: { getItem: () => null, setItem: () => {} } }
+  const core = new Function('React', 'window', `${rawCore}\n;return RT`)(React, fakeWindow)
+  assert.ok(core && core.dicts, 'core runtime must be returned for inspection')
+  return core
+}
+
+function statusProps(overrides) {
+  return Object.assign({
+    sessionId: 'session-1',
+    lang: 'en',
+    snapshot: {
+      sessionId: 'session-1',
+      progress: 42,
+      engagement: {
+        id: 'eng-1',
+        name: 'External perimeter',
+        startedAt: '2026-01-01T00:00:00Z',
+        mode: 'safe',
+        roe: { accepted: true },
+        scope: { targets: ['example.com'], cidrs: [], domains: [] },
+      },
+      phases: [{ id: 'recon', status: 'running', tools: ['nmap'] }],
+      approvals: [{ id: 'a1', status: 'pending' }],
+      findings: [{ id: 'f1', type: 'finding', severity: 'high' }],
+      evidence: { count: 2 },
+      toolState: { runtime: 'docker' },
+    },
+    onLang: () => {},
+    onMode: () => {},
+    onScope: () => {},
+    onTools: () => {},
+    onWordlists: () => {},
+    onOsint: () => {},
+    onBrowser: () => {},
+    onApi: () => {},
+    onEvidence: () => {},
+    onApprovals: () => {},
+  }, overrides)
+}
+
+test('header toolbar keeps accessible names and collapses secondary actions into a More menu', () => {
+  const harness = loadPhases()
+  const tree = harness.render('StatusBar', statusProps())
+  const toolbar = findAll(tree, node => node.type === 'div' && node.props.className === 'rt-toolbar')[0]
+  assert.ok(toolbar, 'toolbar must render')
+  assert.equal(toolbar.props.role, 'toolbar')
+  assert.ok(toolbar.props['aria-label'], 'toolbar needs an accessible name')
+
+  const buttons = findAll(tree, node => node.type === 'button')
+  const secondary = buttons.filter(node => String(node.props.className || '').includes('rt-toolbar-secondary'))
+  assert.equal(secondary.length, 6, 'six secondary drawers move behind the overflow trigger')
+  for (const button of secondary) {
+    assert.ok(button.props['aria-label'], 'each secondary action keeps an accessible name')
+    assert.ok(findAll(button, node => node.type === 'span' && String(node.props.className || '').includes('rt-btn-label')).length >= 1,
+      'each secondary action keeps a visible label for wide layouts')
+    assert.ok(button.props.onClick, 'secondary actions stay wired')
+  }
+
+  const primary = buttons.find(node => String(node.props.className || '').includes('rt-toolbar-primary'))
+  assert.ok(primary, 'one primary action stays visible')
+  assert.ok(String(primary.props.className).includes('primary'), 'starting an engagement is the primary action')
+  const primaryLabels = findAll(primary, node => node.type === 'span' && String(node.props.className || '').includes('rt-btn-label'))
+  assert.equal(primaryLabels.length, 2, 'the scope action ships a full and a compact label')
+  assert.ok(String(primaryLabels[0].props.className).includes('rt-label-full'))
+  assert.ok(String(primaryLabels[1].props.className).includes('rt-label-compact'))
+  assert.deepEqual(primaryLabels[0].children, ['status.settings'])
+  assert.deepEqual(primaryLabels[1].children, ['status.scope'])
+
+  const details = findAll(tree, node => node.type === 'details')
+  assert.equal(details.length, 1, 'a single More disclosure holds the overflow')
+  const summary = findAll(details[0], node => node.type === 'summary')[0]
+  assert.ok(summary, 'More disclosure needs a summary trigger')
+  assert.equal(summary.props['aria-label'], 'toolbar.more')
+  assert.ok(findAll(details[0], node => node.props && node.props.role === 'menuitem').length === 6,
+    'every secondary action is reachable from the menu')
+})
+
+test('responsive CSS removes toolbar clipping, adapts the phase rail and keeps motion user-safe', () => {
+  const css = loadCore().css
+  assert.ok(!/\.rt-toolbar\{[^}]*overflow-x:auto/.test(css), 'toolbar must not scroll-clip its buttons')
+  assert.ok(!/\.rt-toolbar\{[^}]*mask-image/.test(css), 'toolbar must not mask clipped actions')
+  assert.match(css, /\.rt-toolbar\{[^}]*flex-wrap:wrap/, 'toolbar wraps instead of clipping')
+  assert.match(css, /@container rt-root \(max-width: 820px\)/, 'narrow header tier must exist')
+  assert.match(css, /\.rt-toolbar-secondary\{display:none!important\}/, 'secondary buttons collapse at 820px')
+  assert.match(css, /\.rt-more\{display:block\}/, 'the More trigger appears at 820px')
+  assert.match(css, /#rt-tabpanel-flow\{display:flex;flex-direction:column;overflow:hidden;\}/, 'the flow pane is a full-height canvas')
+  assert.match(css, /#rt-tabpanel-flow>div\{[^}]*flex:1 1 auto/, 'the flow tab content stretches to the pane height')
+  assert.ok(!/@container rt-root \(max-width: 599px\)\{\.rt-toolbar \.rt-toolbar-primary \.rt-btn-label\{display:none\}/.test(css),
+    'the primary scope label stays visible on a 420px panel')
+  assert.match(css, /\.rt-label-compact\{display:none;\}/, 'compact labels are hidden until the narrow tier')
+  assert.match(css, /@container rt-main \(max-width: 520px\)/, 'phase rail hides on the smallest panel')
+  assert.match(css, /\.rt-phasebar\{width:150px\}/, 'phase rail narrows to 150px around 600px')
+  assert.match(css, /\.rt-phase-meta\{display:none\}/, 'phase metadata collapses to one line around 600px')
+  assert.match(css, /\.rt-narrow-phases\{display:flex!important\}/, 'a compact phase selector replaces the rail')
+  assert.match(css, /\.rt-drawer-head\{[^}]*min-height:44px/, 'drawer headers keep a 44px sticky target')
+  assert.match(css, /\.rt-modal-foot\{[^}]*min-height:48px/, 'drawer and modal footers keep a 48px target')
+  assert.match(css, /@container rt-root \(max-width: 560px\)\{\.rt-drawer\{width:100%/, 'drawers become full-width sheets in a 420px panel')
+  assert.match(css, /scroll-snap-type:x proximity/, 'tabs use scroll snapping')
+  assert.match(css, /mask-image:linear-gradient/, 'scrollable tabs keep an edge fade')
+  assert.match(css, /prefers-reduced-motion: reduce/, 'reduced motion is honoured')
+  assert.ok(!/animation:[^;}]*infinite/.test(css), 'no distraction loops are introduced')
+  assert.match(css, /outline:2px solid/, 'focus rings survive the reduced-motion rule')
+  assert.ok(!/font-size:(?:9|10)(?:\.5)?px\s*[;}]/.test(css), 'dense metadata declarations are at least 11.5px')
+})
+
+test('tabs expose roving tabindex, a labelled panel and arrow-key navigation', () => {
+  const core = loadCore()
+  assert.equal(core.nextTabIndex(6, 0, 'ArrowRight'), 1)
+  assert.equal(core.nextTabIndex(6, 5, 'ArrowRight'), 0, 'ArrowRight wraps')
+  assert.equal(core.nextTabIndex(6, 0, 'ArrowLeft'), 5, 'ArrowLeft wraps')
+  assert.equal(core.nextTabIndex(6, 3, 'Home'), 0)
+  assert.equal(core.nextTabIndex(6, 3, 'End'), 5)
+  assert.equal(core.nextTabIndex(6, 3, 'Enter'), null)
+  assert.equal(core.nextTabIndex(0, 0, 'ArrowRight'), null)
+
+  assert.match(appCode, /role: 'tablist'/, 'tabs form a tablist')
+  assert.match(appCode, /onKeyDown: onTabKeyDown/, 'the tablist handles arrow keys')
+  assert.match(appCode, /tabIndex: tab === item\.id \? 0 : -1/, 'roving tabindex')
+  assert.match(appCode, /id: 'rt-tab-' \+ item\.id/, 'every tab has an id')
+  assert.match(appCode, /'aria-controls': 'rt-tabpanel-' \+ item\.id/, 'every tab controls its panel')
+  assert.match(appCode, /id: 'rt-tabpanel-' \+ tab/, 'the active panel is labelled by its tab')
+  assert.match(appCode, /rt-tab-count/, 'tab counts render as pills')
+  assert.match(appCode, /rt-status-strip/, 'progress, phase and RoE actions collapse into a 32px strip')
+})
+
+test('empty states offer exactly one clear action', () => {
+  const core = loadCore()
+  const tree = core.Empty({ title: 'Nothing yet', hint: 'Try this', action: { label: 'Do it', onClick: () => {} } })
+  const buttons = findAll(tree, node => node.type === 'button')
+  assert.equal(buttons.length, 1, 'one action per empty state')
+  assert.equal(buttons[0].props.title, 'Do it')
+  const noAction = core.Empty({ title: 'Nothing yet' })
+  assert.equal(findAll(noAction, node => node.type === 'button').length, 0)
+})
+
+test('every panel dictionary key exists in both EN and RU', () => {
+  const enStart = rawCore.indexOf('RT.dicts.en = {')
+  const ruStart = rawCore.indexOf('RT.dicts.ru = {')
+  const enBlock = rawCore.slice(enStart, ruStart)
+  const ruBlock = rawCore.slice(ruStart, rawCore.indexOf('RT.t = function', ruStart))
+  const keys = block => new Set([...block.matchAll(/^\s*'([^']+)':/gm)].map(match => match[1]))
+  const en = keys(enBlock)
+  const ru = keys(ruBlock)
+  assert.deepEqual([...en].filter(key => !ru.has(key)), [], 'Russian dictionary must cover every English key')
+  assert.deepEqual([...ru].filter(key => !en.has(key)), [], 'English dictionary must cover every Russian key')
+  for (const key of ['toolbar.label', 'toolbar.more', 'tabs.label', 'findings.filterEmpty', 'findings.showAll', 'assets.emptyHint', 'report.emptyHint', 'activity.clearFilters']) {
+    assert.ok(en.has(key), `missing EN key ${key}`)
+    assert.ok(ru.has(key), `missing RU key ${key}`)
+  }
 })

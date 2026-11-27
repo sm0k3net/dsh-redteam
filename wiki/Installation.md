@@ -36,8 +36,8 @@ Releases attach `dsh-redteam-<tag>.tar.gz` and a `SHA256SUMS` file. Download bot
 
 ```bash
 sha256sum -c SHA256SUMS
-tar -xzf dsh-redteam-v1.0.0.tar.gz
-dsh plugin --profile web add "$PWD/dsh-redteam-v1.0.0"
+tar -xzf dsh-redteam-v1.1.0.tar.gz
+dsh plugin --profile web add "$PWD/dsh-redteam-v1.1.0"
 ```
 
 The directory you add must contain `package.json`, `cordis.patch.yml` and `index.js`; no npm release.

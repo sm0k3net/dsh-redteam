@@ -48,7 +48,7 @@ test('the host entry activates against the minimum services', async () => {
   assert.deepEqual(module.inject.sort(), ['tools', 'webServer'])
   const { ctx, routes, tools } = fakeContext()
   module.apply(ctx, { defaultMode: 'safe', containerName: 'dsh-redteam-kali' })
-  assert.equal(tools.size, 38)
+  assert.equal(tools.size, 41)
   assert.ok(routes.has('/dsh-redteam/state'))
   assert.ok(routes.has('/dsh-redteam/action'))
   assert.ok(routes.has('/dsh-redteam/report'))

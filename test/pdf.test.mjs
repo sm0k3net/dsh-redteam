@@ -185,12 +185,56 @@ test('English PDF contains its key finding titles', async t => {
   }
   const { stateDir, reports } = createService()
   t.after(() => fs.rmSync(stateDir, { recursive: true, force: true }))
-  const result = await reports.generate(SESSION_ID, { format: 'pdf', lang: 'en' })
+  const result = await reports.generate(SESSION_ID, { format: 'pdf', lang: 'en', includeTemplate: true })
   const textFile = path.join(stateDir, 'engagement-en.txt')
   const text = extractText(result.file, textFile)
   assert.ok(text.includes('Executive Summary'))
   assert.ok(text.includes('SQL Injection in /login'))
   assert.ok(text.includes('ENG-2026-0042'))
   assert.ok(!text.includes('Краткое резюме'))
+  assertNoMojibake(text)
+})
+
+test('English client PDF carries branding placeholders, charts and template fields', async t => {
+  if (!HAS_FONT) return t.skip('DejaVuSans.ttf is not installed')
+  if (!toolAvailable('pdfinfo') || !toolAvailable('pdftotext')) {
+    return t.skip('pdfinfo/pdftotext are not installed')
+  }
+  const { stateDir, reports } = createService()
+  t.after(() => fs.rmSync(stateDir, { recursive: true, force: true }))
+  const result = await reports.generate(SESSION_ID, { format: 'pdf', lang: 'en', includeTemplate: true })
+  const textFile = path.join(stateDir, 'client-en.txt')
+  const text = extractText(result.file, textFile)
+
+  // One-page executive summary content.
+  assert.ok(text.includes('Executive Summary'))
+  assert.ok(text.includes('Objective'))
+  assert.ok(text.includes('Overall risk in business terms'))
+  assert.ok(text.includes('Top three business issues'))
+  assert.ok(text.includes('What to fix first'))
+  assert.ok(text.includes('Coverage and limitations'))
+  assert.ok(text.includes('Sign-off'))
+
+  // Native tables and data bars.
+  assert.ok(text.includes('Findings by severity'))
+  assert.ok(text.includes('CVSS v3.1 / NIST severity bands'))
+  assert.ok(text.includes('OWASP Top 10 2021 checklist'))
+  assert.ok(text.includes('Coverage summary'))
+  assert.ok(text.includes('Remediation priority'))
+  assert.ok(text.includes('Appendix — Tool inventory'))
+  assert.ok(text.includes('█'), 'PDF data bars render as text bars inside tables')
+
+  // Template fields page and unbranded placeholders.
+  assert.ok(text.includes('TEMPLATE FIELDS'))
+  assert.ok(text.includes('DELETE BEFORE DELIVERY'))
+  for (const token of ['[COMPANY LOGO]', '[COMPANY NAME]', '[PREPARED BY]', '[DISTRIBUTION]', '[REPORT ID]']) {
+    assert.ok(text.includes(token), `PDF is missing placeholder ${token}`)
+  }
+
+  // Internal process is not part of the client PDF.
+  for (const phrase of ['Attack Simulation', 'Attack Narrative', 'Engagement timeline', 'Approvals', 'run-whatweb']) {
+    assert.ok(!text.includes(phrase), `internal process leaked into PDF: ${phrase}`)
+  }
+  assert.ok(/Page \d+ of \d+/.test(text))
   assertNoMojibake(text)
 })

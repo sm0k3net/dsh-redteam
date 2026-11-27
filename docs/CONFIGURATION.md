@@ -1,7 +1,7 @@
 # Configuration
 
 The plugin reads its configuration from the loader row that `cordis.patch.yml` inserts. Defaults
-are safe: nothing here has to be set for a normal engagement. Values are validated at activation
+are conservative: nothing here has to be set for a normal engagement. Values are validated at activation
 where a wrong value would be dangerous, and the settings that only affect a *new* Kali container
 never modify one that already exists.
 
@@ -11,7 +11,8 @@ never modify one that already exists.
 - [Hardening and resource limits](#hardening-and-resource-limits)
 - [Execution and approvals](#execution-and-approvals)
 - [Browser](#browser)
-- [AI wordlists](#ai-wordlists)
+- [AI wordlists and scope drafts](#ai-wordlists-and-scope-drafts)
+- [OSINT safety gates](#osint-safety-gates)
 - [Evidence](#evidence)
 - [Reports](#reports)
 - [Credentials and OSINT keys](#credentials-and-osint-keys)
@@ -27,7 +28,7 @@ The patch inserts one row:
     - id: dsh-redteam
       name: dsh-redteam
       config:
-        defaultMode: safe
+        defaultMode: default
         # …
 ```
 
@@ -39,7 +40,7 @@ plugin, or set the same values when the plugin is added. Defaults below match
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `defaultMode` | `safe` \| `default` | `safe` | First-install security mode for a new engagement. A stored engagement keeps its own mode; this only seeds new ones. Only `safe` and `default` are accepted — anything else falls back to `safe`. |
+| `defaultMode` | `safe` \| `default` | `default` | First-install security mode for a new engagement. `default` runs the full PTES chain inside the accepted RoE; `safe` gates exploitation-class actions on operator approval. A stored engagement keeps its own mode; this only seeds new ones. Only `safe` and `default` are accepted — anything else falls back to `default`. |
 
 ## Kali container
 
@@ -92,12 +93,13 @@ passed to Docker.
 | `browser.idleTimeoutMs` | integer | `600000` (10 min) | Idle sessions close themselves. Clamped to `60s..1h`. |
 | `browser.headless` | boolean | `true` | Headless mode. Set `false` only on a machine you are watching. |
 | `browser.noSandbox` | boolean | `false` | Adds `--no-sandbox`. Needed inside some containers; it weakens Chromium's own sandbox, so prefer fixing the environment. |
+| `browser.autoDismissDialogs` | boolean | `true` | Dismiss `alert`/`confirm`/`prompt`/`beforeunload` JavaScript dialogs so a blocked page cannot freeze snapshot or eval. Set `false` to leave dialogs open for manual inspection. |
 | `browser.width` / `browser.height` | integer | `1440` / `900` | Viewport. Clamped to `800..3840` and `600..2160`. |
 
 Every browser session is a separate process with a temporary profile; navigation is restricted to
 the engagement scope regardless of these values (see [SAFETY.md](SAFETY.md)).
 
-## AI wordlists
+## AI wordlists and scope drafts
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
@@ -106,6 +108,21 @@ the engagement scope regardless of these values (see [SAFETY.md](SAFETY.md)).
 | `aiEnhancement.model` | string | `""` | Model id. Empty uses the Host's default model route. |
 | `aiEnhancement.maxCandidates` | integer | `300` | Hard cap per generation. Clamped to `20..1000`. |
 | `aiEnhancement.allowRemoteContext` | boolean | `false` | When `false`, engagement context (target, technologies, observed paths) is only sent if the operator ticks the consent box or the tool passes `consent:true`. Category- and instruction-only generation never needs consent. |
+
+### AI scope draft
+
+The Scope drawer's **Build scope with AI** action reuses the `aiEnhancement` model route and
+options. Override them per feature with a `scopeAI` object; keys not set inherit from
+`aiEnhancement`.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `scopeAI.enabled` | boolean | inherits `aiEnhancement.enabled` | Turns the draft action off. |
+| `scopeAI.provider` / `scopeAI.model` | string | inherits | Explicit route for scope drafts. Empty uses the Host's current agent default model. |
+| `scopeAI.allowRemoteContext` | boolean | inherits | Reported in status for parity with wordlist AI; the prompt itself is operator-authored, so no engagement data is added either way. |
+
+A draft is plain data: it is never applied automatically, and the operator's subsequent scope save
+is what changes the engagement (and is audited).
 
 ## Evidence
 
@@ -124,6 +141,23 @@ Consumed by the vault; defaults match the module.
 |---|---|---|---|
 | `fontPath` | string | discovered | TrueType font embedded in generated PDFs. Empty auto-discovers DejaVuSans; set it when the distro keeps fonts elsewhere. |
 | `report.fontPath` | string | — | Same value under a nested key, for profiles that group report settings. |
+
+## OSINT safety gates
+
+The OSINT layer is explicit-query only. These settings decide whether sensitive connectors may be
+used at all; they are read by `lib/host/osint.js` and reported in its status payload.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `osint.osintAllowlist` | string[] | `[]` | When non-empty, a query must match a scoped domain, IP or e-mail domain. Entries are trimmed and capped at 200. |
+| `osint.approveLeakLookups` | boolean | `false` | Enables breach/leak connectors (HIBP, DeHashed, LeakCheck, Intelligence X, Snusbase, LeakIX, BreachDirectory). Without it they return `leak-approval-required`. Enable only after written authorization. |
+| `osint.enableOnionFetch` | boolean | `false` | Allows one explicit `.onion` URL fetch through a loopback Tor SOCKS proxy. Off by default; never triggered by a passive refresh. |
+| `osint.leakBudgetPerHour` | integer | `20` | Hourly leak-lookup budget per session, clamped to `0..500`. |
+| `osint.darkwebBudgetPerHour` | integer | `10` | Hourly dark-web lookup budget, clamped to `0..200`. |
+
+Additional OSINT variables are read from the environment: `OSINT_HASH_SALT` salts the subject hash
+written to the audit trail (default `dsh-redteam-osint`), and `TOR_SOCKS` selects the loopback Tor
+SOCKS endpoint (`127.0.0.1:9050`, then `9055`, when unset). Remote Tor endpoints are refused.
 
 ## Credentials and OSINT keys
 
@@ -158,6 +192,8 @@ installed).
 | `DSH_HOME` | Root of DSH state. The plugin writes under `$DSH_HOME/redteam/`. |
 | `DSH_REDTEAM_CHROMIUM` | Chromium binary for the browser, checked before the Playwright cache and `PATH`. |
 | `REDTEAM_DOCKER_TEST` | Set to `1` to enable the opt-in live Docker test (`test/docker-live.test.mjs`). |
+| `OSINT_HASH_SALT` | Salt for the subject hash in OSINT audit records (default `dsh-redteam-osint`). |
+| `TOR_SOCKS` | Loopback SOCKS endpoint for explicit onion fetches; remote endpoints are refused. |
 | `SHODAN_API_KEY`, `VT_API_KEY`, `IPINFO_TOKEN`, `NVD_API_KEY`, `HUNTER_API_KEY`, `HIBP_API_KEY`, `ABUSEIPDB_API_KEY`, `OTX_API_KEY`, `SECURITYTRAILS_API_KEY`, `CENSYS_API_ID`, `FOFA_API_KEY`, `ZOOMEYE_API_KEY`, `GREYNOISE_API_KEY`, `EMAILREP_API_KEY`, `DEHASHED_API_KEY`, `LEAKCHECK_API_KEY`, `GITHUB_TOKEN` | OSINT credentials when the credential service is not used. |
 
 ## Examples

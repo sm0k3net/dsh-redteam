@@ -8,6 +8,124 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.1.0] — 2026-11-27
+
+A reporting and hand-off release: DOCX and screenshot-rich deliverables, a one-archive bundle
+export, an AI-assisted scope draft, a target-topology view, a rebuilt report design, an
+offensive-skills library and a much wider OSINT layer. It also changes the first-install security
+default and tightens finding verification.
+
+### Added
+
+- **DOCX report format** (`pentest_report`, `pentest_complete_engagement`, the report panel and
+  `pentest_export_bundle` accept `docx`). `lib/host/docx.js` builds a standards-compliant
+  WordprocessingML package without dependencies: cover and document control, a real Word TOC
+  field, heading/table styles, A4 pages, first-page and default headers with PAGE/NUMPAGES
+  fields, document properties, repeating register headers and captioned evidence images sized to
+  the text column. Same model, same bytes on repeated renders.
+- **Evidence screenshots embedded in HTML reports.** `renderHtml(model, { images })` inlines
+  vault screenshots as data URIs in a captioned gallery with ids, targets and SHA-256 values, so
+  one HTML file is a complete deliverable. `loadGalleryImages` only reads files inside the
+  session's evidence directory and skips oversized or non-image records.
+- **`pentest_export_bundle`** — one deterministic ZIP with the whole project: reports
+  (md/html/json/pdf/slides/docx), evidence vault files grouped by kind, findings CSV and JSON,
+  `process/engagement-process.md` (internal timeline, never part of the client report),
+  `state/engagement.json`, `state/report-model.json`, `state/audit.jsonl`,
+  `state/tool-runs.json`, `state/commands.txt`, plus `manifest.json`, `README.txt` and
+  `sha256sums.txt`. Written under `$DSH_HOME/redteam/bundles/<session>/`, recorded in the
+  engagement and the audit trail.
+- **`pentest_nuclei`** — scoped, rate-limited Nuclei template scans; JSONL matches are parsed
+  into a fact plus structured template results (template id, name, severity, matched URL,
+  matcher, extracted values). Severity, tag and template-path filters are validated before
+  execution.
+- **Offensive-skills library (`lib/host/skills.js`, `pentest_skills`).** Auditable playbooks with
+  phase, objective, prerequisites, steps, tools, evidence requirements, stop conditions, safe
+  wording and validated MITRE ATT&CK / WSTG references. Actions: `list` (filter by phase,
+  category, tag, query), `get` (one playbook) and `recommend` (context-aware suggestions for the
+  live engagement). The snapshot carries the current recommendations; the library never executes
+  a tool or creates a finding.
+- **Expanded Kali catalogue (31 → 47):** `katana`, `gau` (packaged as `getallurls`), `gospider`,
+  `hakrawler`, `naabu`, `wpscan`, `paramspider`, `certipy`, `bloodhound-python`,
+  `enum4linux-ng`, `evil-winrm`, `ldapsearch`, `smbclient`, `rpcclient`, `mitmproxy` and
+  `bettercap`, with aliases, safe version probes and Nuclei template metadata
+  (`-update-templates`, `-tl`, `/root/.local/nuclei-templates`).
+- **OSINT layer expanded to 36 services**, grouped as recon, exposure, identity, vulnerabilities,
+  exploits, breach/leak and dark-web. New connectors include Pwned Passwords, HIBP domains,
+  Intelligence X, Snusbase, LeakIX, BreachDirectory, Ahmia (clearnet index), Tor/onion handling,
+  urlscan, Wayback, Gravatar, OSINT Framework, GitHub code search, RDAP, Shodan InternetDB and
+  Sherlock. Safety gates: `osintAllowlist`, explicit `approveLeakLookups`, hourly
+  `leakBudgetPerHour` and `darkwebBudgetPerHour`, `enableOnionFetch` off by default with a
+  loopback-only Tor proxy, local refusal of illegal query categories, metadata-only leak results,
+  salted subject hashes in the audit trail and a bounded in-memory cache.
+- **AI scope draft.** `lib/host/scope-ai.js` turns one operator-authored description into a
+  scope draft through the Host model route. The reply is treated as untrusted: strict JSON,
+  local host/CIDR/domain validation, URL-origin reduction, credential redaction, metadata
+  endpoints refused, bounded lists and a confidence score. It never applies anything; the
+  **Build scope with AI** panel in the Scope drawer fills the fields for operator review and the
+  accepted scope is audited as `scope_drafted`.
+- **Target topology in Assets.** A dependency-free SVG view of targets, assets, services,
+  findings and their edges (hosts/runs_on/identifies/proves/parent), with pan, zoom, fit,
+  keyboard navigation, focus and bounded node/edge counts.
+- **Rebuilt report design.** Document control and contents, an executive dashboard (risk index,
+  severity mix, phase/WSTG/evidence coverage, recorded attack path), CVSS base-metric breakdown,
+  finding cards with observation/impact/detection/reproduction, remediation priority and
+  recommended SLA, retest/closure register, explicit limitations and a responsive print-first
+  HTML layout. All values come from the stored engagement; the risk index and SLAs are labelled
+  as recommendations.
+- **Rebuilt Flow canvas.** Deterministic orthogonal edge routing on an 8 px grid, fixed type
+  columns, per-column collapse above eight cards, a bottom rail for back edges, and a
+  colour-independent status/phase language; the tab strip gained roving-focus keyboard
+  navigation and a compact progress/status strip.
+- Report panel **Export bundle (ZIP)** action and a bundle confirmation that reports file count
+  and size.
+
+### Changed
+
+- **First-install mode is now `default`; SAFE is opt-in.** The full PTES chain runs inside the
+  accepted RoE unless the operator selects SAFE. Upgrading an installation that relied on the
+  old default should set `defaultMode: safe` in the plugin configuration first.
+- `pentest_add_finding` no longer accepts a `verified`/`exploited` status on assertion alone: it
+  needs evidence text, a `toolRunId`, evidence ids or a validation record, otherwise the node is
+  stored as `unverified` and the result says why.
+- The completion control requests `md, html, pdf, docx, json`; the engine's own default set for
+  `pentest_complete_engagement` remains `md, pdf, json`.
+- API discovery now fails with a real error when every request failed at the network layer,
+  instead of reporting an empty inventory, and aligns loopback `servers`/Swagger hosts from a
+  spec with the URL actually discovered.
+- Browser automation dismisses blocking JavaScript dialogs by default (configurable with
+  `browser.autoDismissDialogs: false`) and retries a timed-out snapshot once after dismissing.
+- Tool execution refuses a Host loopback target when the active runtime is Docker, because the
+  container cannot reach Host services through `localhost`.
+
+### Fixed
+
+- Report evidence links survive snapshot clipping, so findings show the evidence they prove.
+- Bundle report names are de-duplicated: Markdown narrative and Markdown slides no longer
+  collide inside the archive (slides are stored as `*.slides.md`).
+- Bundle findings CSV accepts string or array values for OWASP/WSTG/evidence references.
+- Nuclei/ProjectDiscovery-style `v1.8.0` version output is parsed correctly.
+- The loopback-refusal message now resolves in English and Russian instead of returning a raw
+  i18n key.
+- `browser.autoDismissDialogs`, `scopeAI` and the `osint` safety block reach their modules.
+- The report model exposes evidence links, remediation/retest metrics and phase/WSTG coverage
+  without clipping.
+
+### Tests
+
+- New suites: `test/report-docx-bundle.test.mjs` (WordprocessingML structure, XML escaping,
+  image embedding, vault path-escape rejection, HTML gallery, bundle layout, manifest and
+  SHA-256 sums, determinism and name de-duplication), `test/scope-ai.test.mjs` (strict parsing,
+  scope validation, metadata and secret rejection, model-route status, no auto-apply),
+  `test/topology.test.mjs` (model building, layout, bounds, keyboard focus helpers) and
+  `test/skills.test.mjs` (skill registry integrity, filters, recommendations and knowledge
+  references).
+- Full suite: **469 tests, 467 passing, 0 failing, 2 skipped**. The skips are environment-dependent,
+  not failures: the opt-in live Docker check (`REDTEAM_DOCKER_TEST=1`) and one browser end-to-end
+  test whose external demo target (`demo.testfire.net`) was unreachable from this host.
+- New suites also cover the offensive-skills library (selection, phase filters, ATT&CK/WSTG
+  reference resolution) and the expanded OSINT catalogue (safety gates, leak budgets, onion
+  policy).
+
 ## [1.0.0] — 2026-11-27
 
 First public release. `dsh-redteam` is a complete Red Team workbench for DeepSeek Harness:
@@ -107,6 +225,12 @@ dependencies.
 - CI that rebuilds the client artifact and fails on drift, syntax-checks both entries and runs the
   suite on Node 20 and 22.
 
+### Requirements
+
+- Node.js 22 is recommended. Node 20 runs everything except browser automation, whose
+  DevTools transport needs the global `WebSocket` client added in Node 21; on Node 20 the browser
+  drawer reports itself unavailable with that reason.
+
 ### Security
 
 - Path guards on every file the HTTP bridge serves or accepts, resolved with `realpath` and
@@ -116,5 +240,6 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.0.0

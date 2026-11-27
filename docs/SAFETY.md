@@ -24,7 +24,7 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (38 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
+| **Agent** (41 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
 | **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
@@ -34,15 +34,16 @@ for any other actor. The agent's tool set contains no equivalent call.
 
 ## Mode: Safe vs DEFAULT
 
-| | **Safe** (default) | **DEFAULT** |
+| | **Safe** (opt-in) | **DEFAULT** (default) |
 |---|---|---|
 | Recon, enumeration, vulnerability analysis | runs directly | runs directly |
 | Exploitation, privesc, lateral, exfiltration, credential categories | **blocked pending an operator decision** | runs directly |
 | Scope checks, audit, evidence, reporting | always on | always on |
 | Who can switch | operator only | operator only |
 
-`defaultMode` seeds the mode of a *new* engagement. A stored engagement keeps its own mode, and
-every change is written to the audit log with the actor and timestamp.
+`defaultMode` seeds the mode of a *new* engagement and defaults to `default`; set
+`defaultMode: safe` when an installation must keep the 1.0 approval gate. A stored engagement
+keeps its own mode, and every change is written to the audit log with the actor and timestamp.
 
 Switching to DEFAULT does not disable scope enforcement, the audit trail, or the authorization
 disclaimer that every report carries.
@@ -101,6 +102,9 @@ Rules:
 4. **Only `http:` and `https:`** reach the browser and the HTTP client. `file:`, `data:`,
    `javascript:`, `chrome:`, `devtools:` and `view-source:` are refused.
 5. **An empty scope means no active testing**, not "everything allowed".
+6. **Loopback is not a path into the Host.** When the active runtime is Docker, a tool target of
+   `localhost`, `127.0.0.0/8` or `::1` is refused before execution: inside the container it would
+   address the container, not the Host, and the plugin does not provide a Host bridge.
 
 ## Audit trail
 
@@ -110,7 +114,7 @@ Rules:
   removals, report generation, evidence capture.
 - The snapshot exposes only a bounded tail (`maxAuditTail`, default 400) for the panel; the file
   keeps everything.
-- Every report includes an audit appendix and the engagement id. A report generated before the
+- The client report includes the engagement id and tool inventory; phase/tool/approval/audit records are in `process/engagement-process.md` inside the bundle, not the client document. A report generated before the
   engagement is closed is marked as a draft.
 
 ## Evidence integrity
@@ -120,7 +124,12 @@ Rules:
 - Nothing overwrites an existing record. A session manifest plus an append-only `manifest.jsonl`
   keep the index consistent.
 - A ZIP package contains `manifest.json`, `README.txt` with the authorization disclaimer, and
-  `sha256sums.txt`, so a third party can verify the hand-off without trusting the report.
+  `sha256sums.txt`, so a third party can verify the hand-off without trusting the report. The
+  full `pentest_export_bundle` archive adds the reports, findings CSV/JSON, state, audit trail and
+  tool-run log under the same manifest-and-sums contract.
+- A finding recorded as `verified` or `exploited` needs evidence text, a tool run, evidence ids or
+  a validation record; otherwise it is stored and reported as `unverified`. The report states the
+  recorded status rather than upgrading an assertion.
 - Paths accepted by the vault and the HTTP bridge are resolved and must stay inside
   `$DSH_HOME/redteam/`; copying files from arbitrary locations is refused.
 
@@ -140,8 +149,9 @@ Rules:
 | Path | Leaves? | Control |
 |---|---|---|
 | Your target, during testing | Yes, by definition | Scope and RoE |
-| OSINT lookups | The query goes to the third-party service | Configured keys; nothing else is attached |
+| OSINT lookups | The query goes to the third-party service | Configured keys; nothing else is attached; `osintAllowlist`, explicit leak approval and hourly budgets bound sensitive connectors |
 | AI wordlist generation | Prompt to the Host's model route | Category and instruction only by default; engagement context needs `consent:true` or `allowRemoteContext:true`; tokens/passwords/authorization values are redacted first |
+| AI scope draft | The operator-authored description only | No engagement document, target list or graph is attached; credentials are redacted and the reply is re-validated locally |
 | Telemetry | **No telemetry exists** | — |
 | Reports and evidence | Written locally only | You decide what to hand over |
 
@@ -155,7 +165,9 @@ The plugin enforces authorization, not judgement. You still own:
 - **Data handling.** Evidence can contain personal data and production secrets; store it
   accordingly and delete it when the engagement ends.
 - **Third-party services.** OSINT lookups may breach a provider's terms if used at scale; your
-  keys, your quota, your responsibility.
+  keys, your quota, your responsibility. Leak/breach lookups need written authorization and the
+  explicit `osint.approveLeakLookups` switch; onion fetch is off by default. See
+  [OSINT.md](OSINT.md).
 - **Reporting.** Send findings through the agreed channel, not through the target's own systems.
 
 ## Reporting a vulnerability in this plugin

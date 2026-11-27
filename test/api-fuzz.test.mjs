@@ -335,7 +335,8 @@ test('anomaly reasons cover status, length, reflection and error signatures', as
 
 test('a payload slower than three times the baseline is a duration anomaly', async () => {
   const impl = fakeFetch(async (_call, index) => {
-    if (index === 1) await new Promise(resolve => setTimeout(resolve, 40));
+    if (index === 0) await new Promise(resolve => setTimeout(resolve, 10));
+    if (index === 1) await new Promise(resolve => setTimeout(resolve, 100));
     return makeResponse({ body: 'ok' });
   });
   const result = await createApiFuzz({ fetchImpl: impl }).fuzz({

@@ -25,11 +25,12 @@ store, graph, wordlists, OSINT, browser, API testing, evidence, reports — work
 
 ## Can the agent exploit a target without my approval?
 
-Not in the default Safe mode. Tool runs in the `exploitation`, `privesc`, `lateral`,
-`exfiltration`, `credential` and `credential_dump` categories block on an approval card that
-shows the exact command, target, phase, rationale and expected impact. Only the operator can
-approve it. After the Rules of Engagement are accepted you may switch to DEFAULT, which removes
-the per-action gate but keeps scope, audit and the authorization disclaimer.
+In the default **DEFAULT** mode, yes — inside the accepted Rules of Engagement. Enable **SAFE**
+mode (opt-in, or `defaultMode: safe` for new engagements) to gate tool runs in the
+`exploitation`, `privesc`, `lateral`, `exfiltration`, `credential` and `credential_dump`
+categories. A gated call blocks on an approval card that shows the exact command, target, phase,
+rationale and expected impact; only the operator can approve it. Either mode keeps scope, audit
+and the authorization disclaimer.
 
 ## Can the agent accept the Rules of Engagement?
 
@@ -61,17 +62,20 @@ engagements.
 
 ## Does it work offline?
 
-Mostly. The store, phases, graph, methodology knowledge base, bundled wordlists, reports, PDF
-generation and in-container tools need no internet. OSINT connectors and web or API testing need
-network access to their targets, and AI wordlist enhancement needs a Host model route, which can
-be a local provider.
+Mostly. The store, phases, graph, methodology knowledge base, bundled wordlists, reports and the
+PDF/DOCX writers, bundle assembly and in-container tools need no internet. OSINT connectors and
+web or API testing need network access to their targets; AI wordlist enhancement and the AI scope
+draft need a Host model route, which can be a local provider.
 
 ## Does it send engagement data anywhere?
 
 Only when you ask it to. OSINT lookups send the query to the service you selected. AI wordlist
 enhancement sends the category and instruction, and sends target, technologies or observed paths
 only with explicit consent (`aiEnhancement.allowRemoteContext` or the drawer checkbox, which
-becomes `consent: true`). There is no telemetry, no analytics endpoint and no vendor callback.
+becomes `consent: true`). The AI scope draft sends only the description you typed, with
+credential-looking values redacted; it never attaches the engagement document, target list or
+graph. The model reply is re-validated locally and is not applied until you save the scope. There
+is no telemetry, no analytics endpoint and no vendor callback.
 
 ## Which OSINT keys are mandatory?
 
@@ -83,7 +87,7 @@ key at all (some with lower limits), and every keyed connector returns an explic
 ## Are the reports auditable?
 
 Yes, by construction. Reports are rendered from the stored engagement — findings, tool runs,
-approvals, evidence register and audit appendix — never from model memory. Every evidence record
+approvals, evidence register and tool inventory — never from model memory. Every evidence record
 carries a SHA-256 and the vault packages with `manifest.json` and `sha256sums.txt`, so a reviewer
 can verify integrity independently. `pentest_report` produces a draft; `pentest_complete_engagement`
 refuses to finish while phases are open and produces the final set.

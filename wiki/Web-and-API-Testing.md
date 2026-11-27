@@ -59,6 +59,10 @@ Top-level `Document` requests are intercepted through `Fetch.requestPaused`, so 
 redirect cannot escape scope; subresources still load. Blocked attempts are logged and counted, and
 an empty scope means no active testing rather than "everything allowed".
 
+Blocking JavaScript dialogs (`alert`, `confirm`, `prompt`, `beforeunload`) are dismissed
+automatically so they cannot wedge `snapshot` or `eval`; a timed-out snapshot is retried once after
+the dismissal. Set `browser.autoDismissDialogs: false` to inspect a dialog manually.
+
 A browser-driven check looks like this:
 
 ```text
@@ -121,6 +125,19 @@ matching content type. An anomaly is any of:
 
 The run stops after five consecutive transport errors, caps anomalies at 100 and results at 200,
 and reports requests, anomalies, errors, duration and truncation. You choose the rate and volume.
+
+## Nuclei template scans
+
+`pentest_nuclei` runs Nuclei against one in-scope URL with a fixed request budget: JSONL output,
+no colour, update checks disabled, one retry, 10 s timeout and a rate limit of 5–150 requests per
+second (default 50). `severity` and `tags` narrow the template set; `templates` points at a
+template file or directory inside the container. Matches are parsed into a fact plus structured
+rows (template id, name, severity, matched URL, matcher, extracted values); invalid filters are
+rejected before the process starts.
+
+The apt package ships no templates. Install them once with
+`pentest_exec({ tool: "nuclei", args: ["-update-templates"] })`; they land in
+`/root/.local/nuclei-templates` and `-tl` lists them without touching a target.
 
 ![API test drawer with discovery inventory and fuzzing controls](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/api-light.png)
 

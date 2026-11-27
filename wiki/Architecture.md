@@ -12,14 +12,14 @@ DSH Host (Node)
   index.js  apply(ctx, config)
     Store      $DSH_HOME/redteam/     snapshots + JSONL audit
     Engine     phases, graph, gates, approvals, exec, evidence, reports
-    services   kali · wordlists · wordlist-ai · osint · keys · methodology
-               browser · web-audit · api-pentest · api-fuzz · report/pdf
-    tools.js   38 pentest_* tools
+    services   kali · wordlists · wordlist-ai · scope-ai · osint · keys · methodology
+               browser · web-audit · api-pentest · api-fuzz · evidence · report/docx/pdf · bundle
+    tools.js   41 pentest_* tools
     api.js     /dsh-redteam/* routes
         ▲  HTTP + SSE, same origin
 Browser (DSH Web UI)
   client.js  build artifact of src-client/*.js
-    six tabs · eight drawers · approval modal
+    six tabs · eight drawers · topology view · approval modal
 ```
 
 `index.js` exports `inject = ['tools', 'webServer']` and `apply(ctx, config)`. Optional services
@@ -35,17 +35,20 @@ sessions and timers.
 | `store.js`, `domain.js` | Per-session JSON, atomic writes, append-only JSONL, plus node/edge/phase vocabulary. |
 | `engine.js` | Snapshot assembly, phase gates, node/edge operations, approvals, execution, evidence capture, reports, completion checklist. |
 | `scope.js` | Host, domain, CIDR and exclusion matching; blocked schemes and metadata addresses. |
-| `tools.js` | The 38 tool definitions: name, description, JSON schema, thin handler. |
+| `tools.js` | The 41 tool definitions: name, description, JSON schema, thin handler. |
 | `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
 | `kali.js` | Docker lifecycle, argv-only exec, catalogue, apt search/install, host fallback, process tracking. |
 | `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
-| `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception. |
+| `skills.js` | 20 offensive-security playbooks with validated ATT&CK/WSTG references and deterministic list/get/recommend selectors; never executes a tool. |
+| `scope-ai.js` | Strict-JSON scope/RoE draft through the Host model route; local validation, metadata refusal, redaction; never writes the store. |
+| `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception; JS dialogs are dismissed and timed-out snapshots retry once. |
 | `web-audit.js` | Bounded fetch assessment: headers, cookies, forms, technology, endpoints, safe probes. |
 | `api-pentest.js`, `api-fuzz.js` | OpenAPI/GraphQL discovery, JS mining, scoped requests, nine-category fuzzing with anomaly detection. |
-| `osint.js` / `keys.js` | Nineteen connectors and the four-layer credential chain. |
+| `osint.js` / `keys.js` | 36 connectors (recon, exposure, identity, vulnerabilities, exploits, breach/leak, dark-web) and the four-layer credential chain, with allowlist, leak approval, budgets and loopback-only Tor. |
 | `methodology.js` | Query layer over `lib/host/knowledge/*.json`. |
-| `evidence.js` | Write-once vault, SHA-256, manifests, redaction, path guards, ZIP packaging. |
-| `report.js` / `pdf.js` | Deterministic report model, five formats, en/ru templates, dependency-free PDF. |
+| `evidence.js` | Write-once vault, SHA-256, manifests, redaction, path guards, ZIP packaging and the shared deterministic `buildZip`. |
+| `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Deterministic report model, six formats, en/ru templates, dependency-free PDF and DOCX writers with embedded PNG evidence images. |
+| `bundle.js` | Pure project-bundle assembler: reports, evidence, process timeline, state, audit, tool runs, findings CSV/JSON, manifest and sums. |
 
 ## State directory
 
@@ -57,7 +60,8 @@ sanitised into one path segment.
 redteam/
   sessions/<session>.json      engagement, graph, runs, approvals
   audit/<session>.jsonl        append-only audit trail
-  reports/<session>/           md, html, json, pdf, slides
+  reports/<session>/           md, html, json, pdf, slides, docx
+  bundles/<session>/           deterministic project ZIPs
   evidence/<session>/          <evId>/<slug>, meta.json, manifest.json, manifest.jsonl
   artifacts/<session>/browser/ screenshots and HTML snapshots
   wordlists/                   custom and AI lists, _meta.json, ai-meta.json
@@ -117,7 +121,7 @@ The client registers a tab type (`dsh-redteam/panel`, kind `redteam`) through
 per page load when an engagement starts or an approval is pending. `useSnapshot` subscribes to
 `/stream` with polling fallback every five seconds; strings go through `RT.t(lang, key)`.
 
-## Nine security invariants
+## Eleven security invariants
 
 1. No agent path to operator authority: RoE, mode and approvals are operator actions only.
 2. No execution without scope and an accepted RoE: every acting entry point checks first.
@@ -128,13 +132,18 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
 7. Paths stay inside the vault: bridge and evidence paths are resolved and confined.
 8. The audit trail is append-only; every report contains the audit appendix it read.
 9. No self-propagation: no worm, no unapproved persistence, no exfiltration path.
+10. `verified`/`exploited` findings need evidence, a tool run, evidence ids or a validation record.
+11. Reports and bundles are deterministic for a given state, written `0600`, and bundles carry a
+    manifest and SHA-256 sums.
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 362 cases with Node builtins only: store atomicity, phase gates
-and engine policy, tool schemas, wordlist resolution, AI generation against a fake model route,
-OSINT normalisation with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP,
-every report format including the PDF text layer, client components under a React shim, and browser
-flows that skip when Chromium is absent. Tests never touch the network or a real container; the one
-opt-in test (`test/docker-live.test.mjs`) runs only with `REDTEAM_DOCKER_TEST=1`. CI runs on Node 20
+`node --test test/*.test.mjs` runs 469 cases (467 passing, 0 failing, 2 environment-dependent skips) with
+Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
+resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
+normalisation with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
+report format including DOCX structure and the PDF text layer, the deterministic bundle, topology
+layout, client components under a React shim, and browser flows that skip when Chromium is absent.
+Tests never touch the network or a real container; the two opt-in checks
+(`test/docker-live.test.mjs`, inventory) run only with `REDTEAM_DOCKER_TEST=1`. CI runs on Node 20
 and 22, rebuilds the client artifact, fails on drift, and syntax-checks both entries.

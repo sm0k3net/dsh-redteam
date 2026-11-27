@@ -1,6 +1,6 @@
 # Agent tools
 
-All 38 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+All 41 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
 group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
@@ -67,21 +67,29 @@ panel.
 - `pentest_api_request` — one scoped request with credential redaction and same-origin redirects.
 - `pentest_api_fuzz` — one parameter at a time across nine payload categories, rate-limited with
   anomaly detection.
+- `pentest_nuclei` — scoped, rate-limited Nuclei template scan; matches become a fact plus
+  structured template results.
 
 ## Evidence (no engagement gate)
 
 - `pentest_evidence_list` — id, kind, title, target, size, SHA-256 and linked findings.
 - `pentest_evidence_add` — add text, JSON or a note, hashed and stored write-once.
 - `pentest_evidence_get` — read one record with a bounded text preview.
-- `pentest_evidence_package` — build the ZIP with manifest, README and `sha256sums.txt`.
+- `pentest_evidence_package` — build the vault-only ZIP with manifest, README and `sha256sums.txt`.
+- `pentest_export_bundle` — export one deterministic ZIP with reports, evidence, findings CSV/JSON,
+  state, audit and tool runs.
 - `pentest_attach_evidence` — link an existing record to a finding, fact or asset.
 
 ## Knowledge and governance (RoE for OSINT and reports)
 
-- `pentest_osint` — one lookup across 19 connectors; results become facts, keys never surface.
+- `pentest_skills` — list, inspect or get context-aware recommendations from the 20-playbook
+  offensive-security library (phase, steps, tools, evidence requirements, ATT&CK/WSTG references).
+- `pentest_osint` — one lookup across 36 connectors; results become facts, keys never surface.
+  Leak lookups need explicit approval, dark-web fetch is opt-in and illegal categories are refused.
 - `pentest_methodology` — query PTES, WSTG, OWASP, CWE, ATT&CK or NIST, or recommend tests for an
   asset type.
-- `pentest_report` — render a draft in `md`, `html`, `json`, `pdf` or `slides`, English or Russian.
+- `pentest_report` — render a draft in `md`, `html`, `json`, `pdf`, `slides` or `docx`, English or
+  Russian; HTML and DOCX embed evidence screenshots.
 - `pentest_approvals` — list pending approval cards; resolution stays with the operator.
 - `pentest_audit` — the newest audit records, bounded by `limit` (default 100, max 400).
 
@@ -108,8 +116,8 @@ exchanges are already in Evidence.
 
 **Closure.** `pentest_state` (read `completionStatus`: open phases, verified findings, evidence
 count) → close or skip each open non-reporting phase with a note → `pentest_report { format: "md" }`
-as a last draft → `pentest_complete_engagement { formats: ["md", "pdf", "json"], lang: "en" }` →
-`pentest_evidence_package` and hand over both.
+as a last draft → `pentest_complete_engagement { formats: ["md", "html", "pdf", "docx", "json"],
+lang: "en" }` → `pentest_export_bundle` and hand over the archive.
 
 ## Going deeper
 

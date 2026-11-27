@@ -6,16 +6,16 @@ the plugin uses or recommends, with licence, maintenance signal and review date.
 This file is generated from [`resources/catalogue.json`](../resources/catalogue.json) by
 `node scripts/build-resources.mjs`. Edit the JSON, not this page; CI fails when the two drift.
 
-**Snapshot:** 110 entries · last catalogue update 2026-11-27 · review interval 180 days.
+**Snapshot:** 142 entries · last catalogue update 2026-11-27 · review interval 180 days.
 
-**Composition:** Kali catalogue 31 · Recommended 23 · OSINT connector 19 · Bundled 18 · Knowledge 8 · Upstream 8 · Agent doctrine 3.
+**Composition:** Kali catalogue 47 · OSINT connector 36 · Recommended 21 · Bundled 18 · Knowledge 8 · Upstream 8 · Agent doctrine 4.
 
 | Group | Entries | What it covers |
 |---|---|---|
-| [Agent skills and playbooks](#agent-skills) | 12 | What the agent can actually do in an engagement, and the rules it operates under. |
+| [Agent skills and playbooks](#agent-skills) | 13 | What the agent can actually do in an engagement, and the rules it operates under. |
 | [Wordlists and dictionaries](#wordlists) | 19 | Bundled compact lists plus the upstream dictionaries worth knowing. |
-| [Tools](#tools) | 39 | The curated Kali catalogue, installable from the Tool manager, plus candidates for the next revision. |
-| [OSINT sources](#osint) | 19 | The providers behind pentest_osint, with key handling and quota notes. |
+| [Tools](#tools) | 53 | The curated Kali catalogue, installable from the Tool manager, plus candidates for the next revision. |
+| [OSINT sources](#osint) | 36 | The providers behind pentest_osint, with key handling and quota notes. |
 | [Methodology and knowledge](#methodology) | 10 | Standards data shipped with the plugin, plus reference material for the operator. |
 | [Payloads and exploit data](#payloads) | 5 | Collections used for controlled fuzzing and authorised exploitation. |
 | [Repositories and platform](#repositories) | 6 | The infrastructure projects the plugin is built on. |
@@ -33,11 +33,12 @@ What the agent can actually do in an engagement, and the rules it operates under
 | [Evidence discipline](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#evidence) | Captures tool output, screenshots, HTTP exchanges and OSINT results with a SHA-256 hash and links each record to the node it proves. | Agent doctrine | MIT (this repository) | active | 2026-11-27 |
 | [Operating doctrine](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md)<br><sub>No tool output is ever invented; approvals are operator decisions.</sub> | Injects PTES order, evidence discipline, approval rules and reporting constraints into a session with a live engagement. | Agent doctrine | MIT (this repository) | active | 2026-11-27 |
 | [PTES phase engine](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md#5-data-model) | Enforces the nine PTES phases one step forward at a time, with free backtracking and a written reason for every skipped phase. | Bundled | MIT (this repository) | active | 2026-11-27 |
-| [Report generation skill](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#report) | Renders the deliverable from the stored graph, findings, approvals and audit trail — never from model memory — in five formats and two languages. | Bundled | MIT (this repository) | active | 2026-11-27 |
+| [Report generation skill](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#report) | Renders the deliverable from the stored graph, findings, approvals and audit trail — never from model memory — in six formats (md, html, json, pdf, docx, slides) and two languages. | Bundled | MIT (this repository) | active | 2026-11-27 |
 | [Web assessment skill](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#web-test) | Runs a bounded HTTP pass: security headers, cookie flags, CSRF heuristics, technology hints and safe exposed-file probes. | Bundled | MIT (this repository) | active | 2026-11-27 |
 | [WSTG test selection](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_methodology) | Recommends WSTG v4.2 tests for an asset type or technology and links them to intents so coverage can be computed. | Knowledge | CC-BY-SA-4.0 (WSTG data) | active | 2026-11-27 |
 | [HexStrike AI](https://github.com/0x4m4/hexstrike-ai)<br><sub>Third-party project; review its prompts and shell permissions before use.</sub> | MCP server exposing security tooling to AI agents; reference pattern for agent-to-tool integration. | Recommended | MIT | active | 2026-11-27 |
 | [PentAGI](https://github.com/vxcontrol/pentagi)<br><sub>Third-party; run only in isolated infrastructure with explicit authorization.</sub> | Autonomous multi-agent penetration testing system; reference architecture for agent-run engagements. | Recommended | MIT | active | 2026-11-27 |
+| [Offensive-skills library](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md)<br><sub>Playbooks inform the operator; they never execute a tool or create a finding.</sub> | Supplies 20 auditable playbooks with phase, steps, tools and ATT&CK/WSTG references through pentest_skills. | Agent doctrine | MIT (this repository) | active | 2026-11-27 |
 
 ## Wordlists and dictionaries
 
@@ -105,11 +106,25 @@ The curated Kali catalogue, installable from the Tool manager, plus candidates f
 | [BloodHound Community Edition](https://github.com/SpecterOps/BloodHound)<br><sub>SpecterOps maintains CE; collectors are separate SharpHound/AzureHound binaries.</sub> | Active Directory and Entra attack-path collection and graph analysis; Community Edition is the free build. | Recommended | Apache-2.0 | active | 2026-11-27 |
 | [Burp Suite Community Edition](https://portswigger.net/burp/communitydownload)<br><sub>Free Community Edition; Pro features are paid. Vendor releases dated 2026-11-25.</sub> | Manual interception proxy with Repeater and basic scanning for authenticated web testing. | Recommended | Proprietary/free | active | 2026-11-27 |
 | [Caido](https://caido.io/)<br><sub>Commercial product with a free plan; licence terms per vendor.</sub> | Web security proxy with Replay and Automate tooling for manual testing; free tier available. | Recommended | Proprietary/free | unknown | 2026-11-27 |
-| [Certipy](https://github.com/ly4k/Certipy) | AD Certificate Services enumeration and abuse, including ESC misconfigurations and PKINIT. | Recommended | MIT | active | 2026-11-27 |
+| [Certipy](https://github.com/ly4k/Certipy)<br><sub>Kali package certipy-ad.</sub> | AD Certificate Services enumeration and abuse, including ESC misconfigurations and PKINIT. | Kali catalogue | MIT | active | 2026-11-27 |
 | [gowitness](https://github.com/sensepost/gowitness) | Headless-Chrome screenshotting of many URLs to triage large web surfaces visually. | Recommended | GPL-3.0 | active | 2026-11-27 |
 | [kerbrute](https://github.com/ropnop/kerbrute)<br><sub>Last push 2024-08; widely used but low activity.</sub> | Kerberos pre-auth user enumeration and password spraying without triggering account lockout. | Recommended | Apache-2.0 | slow | 2026-11-27 |
-| [mitmproxy](https://github.com/mitmproxy/mitmproxy) | Interactive TLS-intercepting proxy with scriptable flows for API and mobile client testing. | Recommended | MIT | active | 2026-11-27 |
+| [mitmproxy](https://github.com/mitmproxy/mitmproxy)<br><sub>Catalogue name: mitmproxy.</sub> | Interactive TLS-intercepting proxy with scriptable flows for API and mobile client testing. | Kali catalogue | MIT | active | 2026-11-27 |
 | [RustScan](https://github.com/RustScan/RustScan) | Fast port scanner that hands discovered ports to nmap for service and version detection. | Recommended | GPL-3.0 | active | 2026-11-27 |
+| [Katana](https://github.com/projectdiscovery/katana)<br><sub>Catalogue name: katana.</sub> | Crawls in-scope web applications and feeds discovered endpoints into the engagement graph. | Kali catalogue | MIT | active | 2026-11-27 |
+| [gau (GetAllUrls)](https://github.com/lc/gau)<br><sub>Kali package getallurls; the binary prints as gau.</sub> | Fetches known URLs for an in-scope host from OTX, the Wayback Machine and Common Crawl. | Kali catalogue | MIT | active | 2026-11-27 |
+| [Gospider](https://github.com/jaeles-project/gospider)<br><sub>No release since April 2024; still packaged in Kali.</sub> | Spiders in-scope sites for links and assets during web enumeration. | Kali catalogue | MIT | slow | 2026-11-27 |
+| [hakrawler](https://github.com/hakluke/hakrawler)<br><sub>Has no version flag; a bare run prints usage.</sub> | Fast link and endpoint discovery for an in-scope web target. | Kali catalogue | GPL-3.0 | active | 2026-11-27 |
+| [Naabu](https://github.com/projectdiscovery/naabu)<br><sub>Catalogue name: naabu.</sub> | Port-scans in-scope hosts before service detection and web probing. | Kali catalogue | MIT | active | 2026-11-27 |
+| [WPScan](https://github.com/wpscanteam/wpscan)<br><sub>Dual-licensed; commercial use needs a paid licence.</sub> | Enumerates WordPress versions, plugins, themes and users on an in-scope site. | Kali catalogue | WPScan Public Source License (free for non-commercial use) | active | 2026-11-27 |
+| [ParamSpider](https://github.com/devanshbatham/ParamSpider)<br><sub>Catalogue name: paramspider.</sub> | Mines archived URLs for parameters to test on in-scope hosts. | Kali catalogue | MIT | active | 2026-11-27 |
+| [enum4linux-ng](https://github.com/cddmp/enum4linux-ng)<br><sub>Catalogue name: enum4linux-ng.</sub> | Enumerates SMB and Windows/Samba hosts: users, groups, shares and password policy. | Kali catalogue | GPL-3.0 | active | 2026-11-27 |
+| [Evil-WinRM](https://github.com/Hackplayers/evil-winrm)<br><sub>Catalogue name: evil-winrm.</sub> | Opens an authenticated WinRM shell for authorized host validation. | Kali catalogue | LGPL-3.0 | active | 2026-11-27 |
+| [ldapsearch (OpenLDAP)](https://www.openldap.org/)<br><sub>Kali package ldap-utils.</sub> | Queries in-scope LDAP directories for entries, schema and naming context. | Kali catalogue | OpenLDAP Public License 2.8 | active | 2026-11-27 |
+| [smbclient (Samba)](https://www.samba.org/)<br><sub>Kali package smbclient.</sub> | Lists SMB shares and transfers files for authorized share validation. | Kali catalogue | GPL-3.0 | active | 2026-11-27 |
+| [rpcclient (Samba)](https://www.samba.org/)<br><sub>Ships in the Kali smbclient package.</sub> | Issues authenticated MS-RPC queries against in-scope SMB hosts. | Kali catalogue | GPL-3.0 | active | 2026-11-27 |
+| [bettercap](https://github.com/bettercap/bettercap)<br><sub>Catalogue name: bettercap.</sub> | Runs authorized network, Wi-Fi and MITM reconnaissance from the toolbox. | Kali catalogue | GPL-3.0 | active | 2026-11-27 |
+| [BloodHound.py](https://github.com/dirkjanm/BloodHound.py)<br><sub>Kali package bloodhound.py; Neo4j is a separate server.</sub> | Collects Active Directory relationships into BloodHound-compatible JSON. | Kali catalogue | MIT | active | 2026-11-27 |
 
 ## OSINT sources
 
@@ -136,6 +151,23 @@ The providers behind pentest_osint, with key handling and quota notes.
 | [Shodan](https://www.shodan.io/)<br><sub>Key: SHODAN_API_KEY.</sub> | Exposed services, banners and host history for an in-scope address or domain. | OSINT connector | Commercial API (provider terms) | active | 2026-11-27 |
 | [VirusTotal](https://www.virustotal.com/)<br><sub>Key: VT_API_KEY.</sub> | Reputation and resolution history for a domain or IP. | OSINT connector | Commercial API (provider terms) | active | 2026-11-27 |
 | [ZoomEye](https://www.zoomeye.org/)<br><sub>Key: ZOOMEYE_API_KEY.</sub> | Host and service fingerprinting across regions. | OSINT connector | Commercial API (provider terms) | active | 2026-11-27 |
+| [HIBP Pwned Passwords](https://haveibeenpwned.com/API/v3#PwnedPasswords)<br><sub>Keyless; only the 5-character SHA-1 prefix leaves the host.</sub> | Checks whether a password hash appears in a breach corpus without sending the password or full hash. | OSINT connector | Provider terms (free tier where offered) | active | 2026-11-27 |
+| [HIBP Breached Domains](https://haveibeenpwned.com/API/v3#BreachedDomain)<br><sub>Key: HIBP_API_KEY; the domain must be verified in HIBP.</sub> | Counts breached accounts for an in-scope domain verified in HIBP. | OSINT connector | Commercial API (provider terms) | active | 2026-11-27 |
+| [Intelligence X](https://intelx.io/)<br><sub>Key: INTELX_API_KEY; source and date metadata only.</sub> | Searches Intelligence X for leak-source metadata tied to an in-scope subject. | OSINT connector | Commercial API (provider terms) | active | 2026-11-27 |
+| [Snusbase](https://snusbase.com/)<br><sub>Key: SNUSBASE_API_KEY; password and hash values are dropped.</sub> | Surfaces breach database and field names for an authorized subject. | OSINT connector | Commercial API (provider terms) | active | 2026-11-27 |
+| [LeakIX](https://docs.leakix.net/)<br><sub>Optional key: LEAKIX_API_KEY; host and type counts only.</sub> | Finds exposed services and leak metadata for an in-scope host. | OSINT connector | Provider terms (free tier where offered) | active | 2026-11-27 |
+| [BreachDirectory](https://rapidapi.com/rohan-paul/api/breachdirectory)<br><sub>Key: BREACHDIRECTORY_API_KEY; password and hash values are dropped.</sub> | Checks an authorized subject against a breach-directory index. | OSINT connector | Provider terms (free tier where offered) | active | 2026-11-27 |
+| [Ahmia (clearnet)](https://ahmia.fi/)<br><sub>Keyless; never fetches .onion pages.</sub> | Searches a clearnet onion index for .onion references to an in-scope subject. | OSINT connector | Provider terms (public clearnet index) | active | 2026-11-27 |
+| [Tor proxy status](https://github.com/torproject/tor)<br><sub>Keyless; loopback SOCKS only.</sub> | Reports whether a local Tor SOCKS proxy is reachable before any dark-web query. | OSINT connector | Open source (Tor Project); provider terms apply | active | 2026-11-27 |
+| [Onion fetch (Tor)](https://github.com/torproject/tor)<br><sub>Keyless; disabled unless enableOnionFetch is true.</sub> | Fetches one explicitly approved .onion URL through a loopback Tor proxy. | OSINT connector | Open source (Tor Project); provider terms apply | active | 2026-11-27 |
+| [urlscan.io](https://urlscan.io/)<br><sub>Optional key: URLSCAN_API_KEY.</sub> | Returns public urlscan.io scan metadata for an in-scope URL or domain. | OSINT connector | Provider terms (free tier where offered) | active | 2026-11-27 |
+| [Wayback CDX](https://web.archive.org/)<br><sub>Keyless; archived metadata only, no content fetch.</sub> | Lists archived captures of an in-scope URL from the Wayback CDX index. | OSINT connector | Provider terms (public archive) | active | 2026-11-27 |
+| [Gravatar](https://gravatar.com/)<br><sub>Keyless; the email is hashed locally and redacted.</sub> | Resolves public profile metadata from an email hash without sending the address. | OSINT connector | Provider terms (public profile metadata) | active | 2026-11-27 |
+| [OSINT Framework](https://osintframework.com/)<br><sub>Keyless; no request is sent.</sub> | Provides an offline method reference for choosing OSINT sources. | OSINT connector | Provider terms (public reference) | active | 2026-11-27 |
+| [GitHub code search](https://github.com/)<br><sub>Key: GITHUB_TOKEN; private repositories may be omitted.</sub> | Searches public GitHub code for an in-scope domain or identifier. | OSINT connector | Provider terms (free tier where offered) | active | 2026-11-27 |
+| [RDAP](https://rdap.org/)<br><sub>Keyless; coverage varies by TLD and RIR.</sub> | Looks up registration data for an in-scope domain or IP. | OSINT connector | Provider terms (public registry data) | active | 2026-11-27 |
+| [Shodan InternetDB](https://internetdb.shodan.io/)<br><sub>Keyless; a 404 means the address is not currently indexed.</sub> | Returns Shodan InternetDB ports and CVEs for an in-scope IP. | OSINT connector | Provider terms (free tier where offered) | active | 2026-11-27 |
+| [Sherlock (username)](https://github.com/sherlock-project/sherlock)<br><sub>Keyless; local binary only.</sub> | Checks a username across public sites with the local Sherlock tool. | OSINT connector | MIT (Sherlock project) | active | 2026-11-27 |
 
 ## Methodology and knowledge
 
@@ -161,7 +193,7 @@ Collections used for controlled fuzzing and authorised exploitation.
 | Resource | Used for | Integration | Licence | Maintenance | Reviewed |
 |---|---|---|---|---|---|
 | [AwesomeXSS](https://github.com/s0md3v/AwesomeXSS)<br><sub>Replaces payloadbox/xss-payload-list, whose URL now returns 404; last push 2024-10.</sub> | Curated XSS payload collection for manual validation beyond the bundled 60-payload list. | Recommended | MIT | slow | 2026-11-27 |
-| [Nuclei Templates](https://github.com/projectdiscovery/nuclei-templates)<br><sub>Review community templates before running them against production scope.</sub> | Community template corpus consumed by the nuclei catalogue tool for CVE, exposure and misconfiguration checks. | Recommended | MIT | active | 2026-11-27 |
+| [Nuclei Templates](https://github.com/projectdiscovery/nuclei-templates)<br><sub>Review community templates before running them against production scope.</sub> | Community template corpus consumed by pentest_nuclei and the nuclei catalogue tool for CVE, exposure and misconfiguration checks. | Recommended | MIT | active | 2026-11-27 |
 | [Payloads All The Things](https://github.com/swisskyrepo/PayloadsAllTheThings)<br><sub>Very large single-page references; cite the project when copying payloads.</sub> | Payload and bypass cheat-sheets for web, API and cloud testing; upstream lineage for the bundled SQLi and XSS lists. | Recommended | MIT | active | 2026-11-27 |
 | [php-reverse-shell](https://github.com/pentestmonkey/php-reverse-shell)<br><sub>Last commit 2024-08; edit the callback host/port before upload.</sub> | PHP reverse-shell script for obtaining an interactive shell after authorized remote code execution. | Recommended | GPL-2.0 | slow | 2026-11-27 |
 | [revshells.com](https://www.revshells.com/)<br><sub>Client-side generator with no stated licence; treat output as untrusted.</sub> | Online generator for reverse and bind shell one-liners across languages and encodings. | Recommended | Unclear — web service, no licence stated | unknown | 2026-11-27 |

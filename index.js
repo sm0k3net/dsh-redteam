@@ -16,6 +16,8 @@ import { createWebAudit } from './lib/host/web-audit.js'
 import { createApiPentest } from './lib/host/api-pentest.js'
 import { createApiFuzz } from './lib/host/api-fuzz.js'
 import { createEvidence } from './lib/host/evidence.js'
+import { createScopeAI } from './lib/host/scope-ai.js'
+import { createSkills } from './lib/host/skills.js'
 import { createKeys } from './lib/host/keys.js'
 import { createOsint } from './lib/host/osint.js'
 import { createMethodology } from './lib/host/methodology.js'
@@ -26,6 +28,7 @@ import { doctrine, situation } from './lib/host/doctrine.js'
 import { normalizeLang } from './lib/host/i18n.js'
 import { redteamRoot } from './lib/host/util.js'
 import { join } from 'node:path'
+import { appendFileSync, mkdirSync } from 'node:fs'
 
 /** Services the plugin cannot run without. `agentPresets` and `credentials` are optional. */
 export const inject = ['tools', 'webServer']
@@ -39,7 +42,7 @@ const PLUGIN_ID = 'dsh-redteam'
  */
 export function apply(ctx, config = {}) {
   const settings = {
-    defaultMode: config.defaultMode === 'default' ? 'default' : 'safe',
+    defaultMode: config.defaultMode === 'safe' ? 'safe' : 'default',
     dockerBin: String(config.dockerBin ?? 'docker'),
     containerName: String(config.containerName ?? 'dsh-redteam-kali'),
     image: String(config.image ?? 'kalilinux/kali-rolling'),
@@ -71,6 +74,7 @@ export function apply(ctx, config = {}) {
       idleTimeoutMs: Math.min(Math.max(Number(config.browser?.idleTimeoutMs) || 600000, 60000), 3600000),
       headless: config.browser?.headless !== false,
       noSandbox: config.browser?.noSandbox === true,
+      autoDismissDialogs: config.browser?.autoDismissDialogs !== false,
       width: Math.min(Math.max(Number(config.browser?.width) || 1440, 800), 3840),
       height: Math.min(Math.max(Number(config.browser?.height) || 900, 600), 2160),
     },
@@ -80,6 +84,15 @@ export function apply(ctx, config = {}) {
       model: String(config.aiEnhancement?.model ?? ''),
       maxCandidates: Math.min(Math.max(Number(config.aiEnhancement?.maxCandidates) || 300, 20), 1000),
       allowRemoteContext: config.aiEnhancement?.allowRemoteContext === true,
+    },
+    // Scope drafting inherits aiEnhancement and can be narrowed separately.
+    scopeAI: config.scopeAI && typeof config.scopeAI === 'object' ? config.scopeAI : {},
+    osint: {
+      approveLeakLookups: config.osint?.approveLeakLookups === true,
+      enableOnionFetch: config.osint?.enableOnionFetch === true,
+      osintAllowlist: Array.isArray(config.osint?.osintAllowlist) ? config.osint.osintAllowlist.map(String).slice(0, 200) : [],
+      leakBudgetPerHour: Math.min(Math.max(Number(config.osint?.leakBudgetPerHour) || 20, 0), 500),
+      darkwebBudgetPerHour: Math.min(Math.max(Number(config.osint?.darkwebBudgetPerHour) || 10, 0), 200),
     },
   }
   const log = message => {
@@ -152,6 +165,17 @@ export function apply(ctx, config = {}) {
     },
   )
 
+  const skills = guard('Offensive skills library', () => createSkills(), {
+    list: () => [],
+    get: () => undefined,
+    recommend: () => [],
+  })
+
+  const scopeAI = guard('AI scope builder', () => createScopeAI({ ctx, config: settings, log }), {
+    status: () => ({ enabled: false, available: false, reason: 'unavailable' }),
+    draft: async () => ({ ok: false, error: 'unavailable' }),
+  })
+
   const evidence = guard('Evidence vault', () => createEvidence({
     root: join(redteamRoot(), 'evidence'),
     config: settings,
@@ -220,7 +244,17 @@ export function apply(ctx, config = {}) {
     },
   )
 
-  const osint = guard('OSINT connectors', () => createOsint({ keys, config: settings, log }), {
+  const osint = guard('OSINT connectors', () => createOsint({
+    keys,
+    config: { ...settings, ...settings.osint },
+    log,
+    audit: event => {
+      try {
+        mkdirSync(redteamRoot(), { recursive: true })
+        appendFileSync(join(redteamRoot(), 'osint-audit.jsonl'), `${JSON.stringify({ at: new Date().toISOString(), ...event })}\n`, { encoding: 'utf8', mode: 0o600 })
+      } catch { /* audit is best effort */ }
+    },
+  }), {
     catalog: () => [],
     services: async () => [],
     lookup: async () => ({ ok: false, error: 'OSINT connectors unavailable.' }),
@@ -279,6 +313,8 @@ export function apply(ctx, config = {}) {
     apiPentest,
     apiFuzz,
     evidence,
+    scopeAI,
+    skills,
     osint,
     reports,
     log,

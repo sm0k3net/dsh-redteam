@@ -72,22 +72,39 @@ ZIP itself. The package is capped at 256 MiB by default (`evidence.maxPackageByt
 build when the cap would be exceeded. Downloads are served by the bridge routes `/evidence/file`
 and `/evidence/package`, with a realpath check confining both to the session directory.
 
+## The full project bundle
+
+`pentest_export_bundle` (or **Export bundle (ZIP)** in the Report tab) is the hand-off archive.
+It contains the reports, the evidence vault files grouped by kind, `findings/findings.csv` and
+`findings/findings.json`, the engagement state, the audit trail and the tool-run log, plus a
+`manifest.json` (counts, bytes, per-file SHA-256), `README.txt` and `sha256sums.txt`. The archive
+is written under `$DSH_HOME/redteam/bundles/<session>/`, recorded in `state.bundle` and the audit
+trail, and is deterministic for the same recorded state. The vault-only
+`pentest_evidence_package` remains available when the client only wants the evidence.
+
 ## Report formats and sections
 
-`pentest_report` renders from the snapshot only. Five formats:
+`pentest_report` renders from the snapshot only. Six formats:
 
 - **Markdown** — portable, good for review and diffing;
-- **HTML** — one self-contained file;
+- **HTML** — one self-contained file, with evidence screenshots embedded as data URIs in a
+  captioned gallery; responsive and print-first;
 - **JSON** — the full model, useful for automation;
 - **PDF** — dependency-free writer with an embedded TrueType font, Latin and Cyrillic, page
   numbers and simple tables; complex HTML is flattened by design;
+- **DOCX** — WordprocessingML with a cover, document control, a real TOC field, heading/table
+  styles, A4 pages, PAGE/NUMPAGES headers/footers and captioned PNG evidence images;
 - **Slides** — a Markdown outline suitable for a deck.
 
-Sections, in order: summary, scope, methodology, risk, findings, narrative, simulation, compliance
-and audit. Findings carry severity, CVSS and vector, CWE, OWASP, WSTG ids, evidence excerpts and
-remediation. The audit appendix is the bounded tail (400 entries) of the same append-only trail,
-and the evidence register is capped at 200 rows with an explicit truncation line when there are
-more. English and Russian templates are built in, independent of the UI language.
+Sections, in order: document control and contents, executive summary with a dashboard (risk
+index, severity mix, phase/WSTG/evidence coverage, recorded attack path), scope, methodology,
+risk, findings with CVSS base-metric breakdown and remediation/retest registers, narrative,
+simulation, compliance and audit. Findings carry severity, CVSS and vector, CWE, OWASP, WSTG ids,
+evidence excerpts and remediation. The risk index and recommended SLAs are additive triage aids,
+not CVSS or client-agreed values. The audit appendix is the bounded tail (400 entries) of the
+same append-only trail, and the evidence register is capped at 200 rows with an explicit
+truncation line when there are more. English and Russian templates are built in, independent of
+the UI language.
 
 ## Draft versus final
 
@@ -109,17 +126,19 @@ same checklist, which is the cheapest way to see what still blocks closure.
 ## Handing evidence to a client
 
 1. Finish the phases, then run `pentest_complete_engagement` with the formats you need.
-2. Download the report and the evidence package from the Report and Evidence drawers (or the two
-   bridge routes).
-3. Send both, plus the engagement id. The report names the engagement and includes the audit
-   appendix; the package README repeats the authorization disclaimer.
+2. Run `pentest_export_bundle` (or **Export bundle (ZIP)** in the Report tab) for one archive with
+   the reports, evidence, findings CSV/JSON and state; use the vault-only package only when that
+   is all the client wants.
+3. Send the archive, plus the engagement id. The report names the engagement and includes the
+   audit appendix; the bundle README repeats the authorization disclaimer and the manifest lists
+   every file with its hash.
 4. Tell the client how to verify:
 
 ```bash
-unzip evidence-<session>-<stamp>.zip -d evidence
-cd evidence
+unzip bundle-<session>-<stamp>.zip -d bundle
+cd bundle
 sha256sum -c sha256sums.txt          # every file matches
-sha256sum evidence-*.zip             # compare with the hash returned at package time
+sha256sum bundle-*.zip               # compare with the hash returned at export time
 ```
 
 5. A record's hash in `manifest.json` is the same value the report cites, so a modified file, a
@@ -134,6 +153,7 @@ sha256sum evidence-*.zip             # compare with the hash returned at package
 | Package size | 256 MiB |
 | List page size | 200 (tool allows up to 300) |
 | Report download / audit tail | 64 MiB / 400 entries |
+| Bundle entries / evidence files | 4000 entries / 1000 evidence records per export |
 
 Evidence and reports are client data: store them encrypted, delete them when the engagement ends,
 and remember that screenshots and HTTP exchanges can contain personal data and production secrets.

@@ -68,16 +68,25 @@ function fakeFetch(handler) {
   return fn;
 }
 
-function makeOsint({ entries = {}, handler, config = {}, kali, fetchImpl } = {}) {
+function makeOsint({ entries = {}, handler, config = {}, kali, fetchImpl, ...extra } = {}) {
   const fetch = fetchImpl || fakeFetch(handler || (() => jsonResponse({})));
   const osint = createOsint({
     keys: fakeKeys(entries),
     config: { cacheTtlMs: 0, ...config },
     fetchImpl: fetch,
     kali,
+    ...extra,
   });
   return { osint, fetch };
 }
+
+const AHMIA_HTML = `
+<html><body><ul>
+  <li class="result"><h4><a href="/search/redirect?search_term=x&amp;redirect_url=http%3A%2F%2Fabc123.onion%2Fpage">Alpha onion</a></h4><p>First <b>result</b></p></li>
+  <li class="result"><h4><a href="http://def456.onion/forum">Beta forum</a></h4><p>Second result</p></li>
+  <li class="result"><h4><a href="https://clearnet.example/">Not onion but listed</a></h4><p>Third</p></li>
+</ul></body></html>`;
+
 
 const shodanBody = {
   ip_str: '1.2.3.4',
@@ -634,6 +643,502 @@ test('defaultKeyFile follows DSH_HOME', () => {
     if (originalHome === undefined) delete process.env.DSH_HOME;
     else process.env.DSH_HOME = originalHome;
   }
+});
+
+// ---------------------------------------------------------------------------
+// Leak / dark-web expansion (all offline: fake fetch, fake Tor, fake tools)
+// ---------------------------------------------------------------------------
+
+test('expanded catalog exposes leak/darkweb descriptors, aliases and safety metadata', async () => {
+  const { osint } = makeOsint();
+  const catalog = osint.catalog();
+  for (const id of [
+    'intelx', 'snusbase', 'leakix', 'breachdirectory', 'pwnedpasswords', 'hibp-domain',
+    'ahmia', 'tor', 'onion', 'urlscan', 'wayback', 'gravatar', 'osint-framework', 'rdap',
+    'shodan-internetdb', 'sherlock', 'github-code',
+  ]) {
+    assert.ok(catalog.some((entry) => entry.id === id), `missing ${id}`);
+  }
+  const byId = new Map(catalog.map((entry) => [entry.id, entry]));
+  for (const id of ['hibp', 'dehashed', 'leakcheck', 'intelx', 'snusbase', 'leakix', 'breachdirectory', 'pwnedpasswords', 'hibp-domain']) {
+    assert.equal(byId.get(id).leak, true, `${id} must be flagged leak`);
+    assert.match(byId.get(id).legal, /breach|authoris/i);
+  }
+  assert.equal(byId.get('ahmia').darkweb, true);
+  assert.equal(byId.get('ahmia').requiresTor, false);
+  assert.equal(byId.get('tor').requiresTor, true);
+  assert.equal(byId.get('onion').requiresTor, true);
+  assert.equal(byId.get('dehashed').auth, 'key');
+  assert.equal(byId.get('leakix').auth, 'optional');
+  assert.equal(byId.get('leakcheck').auth, 'optional');
+  assert.equal(byId.get('pwnedpasswords').auth, 'none');
+  assert.equal(byId.get('crtsh').group, 'recon');
+  for (const entry of catalog) {
+    assert.equal(typeof entry.group, 'string');
+    assert.equal(typeof entry.limitations, 'string');
+    assert.ok(entry.limitations.length > 0);
+    assert.match(entry.docs, /^https:\/\//);
+    assert.equal(typeof entry.legal, 'string');
+  }
+  const alias = await osint.lookup('logoutify', 'x');
+  assert.equal(alias.error, 'leak-approval-required');
+});
+
+test('services() is passive: no connector, Tor probe or leak/darkweb request', async () => {
+  let torCalls = 0;
+  const { osint, fetch } = makeOsint({
+    entries: { INTELX_API_KEY: 'ix-secret', HIBP_API_KEY: 'hibp-secret' },
+    config: { approveLeakLookups: true },
+    torProbe: async () => {
+      torCalls += 1;
+      return { available: true };
+    },
+  });
+  const services = await osint.services();
+  const byId = new Map(services.map((entry) => [entry.id, entry]));
+  assert.equal(fetch.calls.length, 0);
+  assert.equal(torCalls, 0);
+  assert.equal(byId.get('intelx').configured, true);
+  assert.equal(byId.get('intelx').leak, true);
+  assert.equal(byId.get('ahmia').darkweb, true);
+  assert.equal(byId.get('breachdirectory').configured, false);
+  assert.deepEqual(byId.get('dehashed').keys, ['DEHASHED_API_KEY']);
+  assert.ok(byId.get('intelx').keyConfigured.every((item) => !JSON.stringify(item).includes('ix-secret')));
+  const serialized = JSON.stringify(services);
+  assert.ok(!serialized.includes('ix-secret'));
+  assert.ok(!serialized.includes('hibp-secret'));
+});
+
+test('Ahmia keyless search parses redirects, caps results and never fetches onions', async () => {
+  let html = '';
+  for (let i = 0; i < 15; i += 1) {
+    html += `<li class="result"><h4><a href="http://h${i}.onion/">Hit ${i}</a></h4><p>desc ${i}</p></li>`;
+  }
+  const { osint, fetch } = makeOsint({ entries: {}, handler: () => jsonResponse(html) });
+  const res = await osint.lookup('ahmia', 'ransomware leak');
+  assert.equal(res.ok, true);
+  assert.match(fetch.calls[0].url, /^https:\/\/ahmia\.fi\/search\/\?q=ransomware\+leak/);
+  assert.equal(fetch.calls.length, 1, 'onion pages must not be fetched automatically');
+  assert.equal(res.data.results, 10);
+  assert.ok(res.facts.length <= 12);
+  assert.ok(res.facts.some((fact) => /Ahmia results/.test(fact.title)));
+  assert.equal(res.darkweb, undefined);
+  assert.match(res.notice, /dark-web|Tor/i);
+  assert.ok(!JSON.stringify(res).includes('<li'));
+
+  const redirect = makeOsint({ entries: {}, handler: () => jsonResponse(AHMIA_HTML) });
+  const parsed = await redirect.osint.lookup('ahmia', 'alpha');
+  assert.equal(parsed.ok, true);
+  assert.ok(parsed.data.onions.includes('http://abc123.onion/page'));
+  assert.ok(parsed.data.onions.includes('http://def456.onion/forum'));
+  assert.equal(parsed.data.onions.length, 2, 'clearnet links are not returned by the darkweb service');
+});
+
+test('dangerous dark-web/leak queries are refused before any request', async () => {
+  const { osint, fetch } = makeOsint({
+    entries: { INTELX_API_KEY: 'ix' },
+    config: { approveLeakLookups: true },
+  });
+  const csam = await osint.lookup('ahmia', 'csam links');
+  assert.equal(csam.ok, false);
+  assert.equal(csam.error, 'policy-blocked');
+  const market = await osint.lookup('ahmia', 'darknet market vendor');
+  assert.equal(market.error, 'policy-blocked');
+  const dox = await osint.lookup('ahmia', 'doxx my neighbour');
+  assert.equal(dox.error, 'policy-blocked');
+  assert.equal(fetch.calls.length, 0);
+});
+
+test('leak lookups require explicit approval, allowlist and budget', async () => {
+  const noApproval = makeOsint({ entries: { HIBP_API_KEY: 'h' }, handler: () => jsonResponse([]) });
+  const blocked = await noApproval.osint.lookup('hibp', 'user@example.com');
+  assert.equal(blocked.error, 'leak-approval-required');
+  assert.equal(noApproval.fetch.calls.length, 0);
+
+  const allowed = makeOsint({
+    entries: { INTELX_API_KEY: 'ix' },
+    config: { approveLeakLookups: true, osintAllowlist: ['example.com'] },
+    handler: () => jsonResponse({ id: 's1', records: [] }),
+  });
+  const outside = await allowed.osint.lookup('intelx', 'user@evil.test');
+  assert.equal(outside.error, 'out-of-allowlist');
+  assert.equal(allowed.fetch.calls.length, 0);
+
+  const budget = makeOsint({
+    entries: { INTELX_API_KEY: 'ix' },
+    config: { approveLeakLookups: true, leakBudgetPerHour: 1 },
+    handler: () => jsonResponse({ id: 's1', records: [] }),
+  });
+  assert.equal((await budget.osint.lookup('intelx', 'one@example.com')).ok, true);
+  const exceeded = await budget.osint.lookup('intelx', 'two@example.com');
+  assert.equal(exceeded.error, 'budget-exhausted');
+});
+
+test('Intelligence X two-step search normalizes counts and drops record names', async () => {
+  const handler = (url) => {
+    if (url.includes('/intelligent/search/result')) {
+      return jsonResponse({
+        records: [
+          { name: 'alice@example.com:supersecretpassword', bucket: 'Collection A', media: 1, date: 1_600_000_000 },
+          { name: 'bob@example.com:hunter2', bucket: 'Collection B', media: 2, date: 1_700_000_000 },
+        ],
+      });
+    }
+    return jsonResponse({ id: 'search-123', status: 0 });
+  };
+  const { osint, fetch } = makeOsint({
+    entries: { INTELX_API_KEY: 'ix-secret' },
+    config: { approveLeakLookups: true },
+    handler,
+  });
+  const res = await osint.lookup('intelx', 'example.com');
+  assert.equal(res.ok, true);
+  assert.equal(fetch.calls.length, 2);
+  assert.equal(res.data.records, 2);
+  assert.deepEqual(res.data.buckets, ['Collection A', 'Collection B']);
+  assert.ok(res.facts.some((fact) => /Date range/.test(fact.title)));
+  const serialized = JSON.stringify(res);
+  assert.ok(!serialized.includes('supersecretpassword'));
+  assert.ok(!serialized.includes('hunter2'));
+  assert.ok(!serialized.includes('alice@example.com'));
+  assert.ok(!serialized.includes('ix-secret'));
+  assert.match(res.subjectHash, /^[a-f0-9]{64}$/);
+  assert.match(res.notice, /breach|authoris/i);
+});
+
+test('Snusbase/DeHashed/LeakCheck normalize records and redact credentials', async () => {
+  const snus = makeOsint({
+    entries: { SNUSBASE_API_KEY: 'snus-secret' },
+    config: { approveLeakLookups: true },
+    handler: () => jsonResponse({
+      took: 1,
+      results: {
+        'Breach <b>One</b>': [
+          { email: 'victim@example.com', password: 'p@ssw0rd!', hash: 'deadbeef', username: 'victim' },
+          { email: 'other@example.com', password: 'letmein', hash: 'cafebabe', username: 'other' },
+        ],
+        'Breach Two': [{ email: 'victim@example.com', ip: '203.0.113.5' }],
+      },
+    }),
+  });
+  const snusRes = await snus.osint.lookup('snusbase', 'victim@example.com');
+  assert.equal(snusRes.ok, true);
+  assert.equal(snusRes.data.records, 3);
+  assert.ok(snusRes.data.fields.includes('credential'));
+  assert.ok(!snusRes.data.fields.includes('password'));
+  const snusJson = JSON.stringify(snusRes);
+  assert.ok(!snusJson.includes('p@ssw0rd!'));
+  assert.ok(!snusJson.includes('letmein'));
+  assert.ok(!snusJson.includes('deadbeef'));
+  assert.ok(!snusJson.includes('<b>'));
+
+  const deh = makeOsint({
+    entries: { DEHASHED_API_KEY: 'deh-secret' },
+    config: { approveLeakLookups: true },
+    handler: () => jsonResponse({
+      total: 2,
+      entries: [
+        { email: 'victim@example.com', password: 'plaintext-pass', hashed_password: 'abcdef', database_name: 'DB One' },
+        { email: 'victim@example.com', database_name: 'DB Two' },
+      ],
+    }),
+  });
+  const dehRes = await deh.osint.lookup('dehashed', 'victim@example.com');
+  assert.equal(dehRes.ok, true);
+  assert.equal(deh.fetched, undefined);
+  assert.equal(deh.fetch.calls[0].headers['Dehashed-Api-Key'], 'deh-secret');
+  assert.equal(deh.fetch.calls[0].headers.Authorization, undefined);
+  assert.ok(!JSON.stringify(dehRes).includes('plaintext-pass'));
+  assert.ok(!JSON.stringify(dehRes).includes('abcdef'));
+
+  const publicLeak = makeOsint({
+    entries: {},
+    config: { approveLeakLookups: true },
+    handler: () => jsonResponse({ success: true, found: 2, sources: [{ name: 'Breach A' }, 'Breach B'], fields: ['email', 'password'] }),
+  });
+  const pub = await publicLeak.osint.lookup('leakcheck', 'victim@example.com');
+  assert.equal(pub.ok, true);
+  assert.equal(pub.data.public, true);
+  assert.equal(pub.data.found, 2);
+  assert.ok(pub.data.sources.includes('Breach A'));
+  assert.equal(publicLeak.fetch.calls[0].headers['X-API-Key'], undefined);
+  assert.match(publicLeak.fetch.calls[0].url, /leakcheck\.io\/api\/public\?check=/);
+});
+
+test('BreachDirectory drops password/hash values and caps sources', async () => {
+  const results = Array.from({ length: 20 }, (_, i) => ({
+    password: `secret-${i}`,
+    sha1: `sha-${i}`,
+    sources: [`Source ${i}`, `Source ${i + 100}`],
+  }));
+  const { osint } = makeOsint({
+    entries: { BREACHDIRECTORY_API_KEY: 'bd-secret' },
+    config: { approveLeakLookups: true },
+    handler: () => jsonResponse({ found: 900, result: results }),
+  });
+  const res = await osint.lookup('breachdirectory', 'victim@example.com');
+  assert.equal(res.ok, true);
+  assert.equal(res.data.found, 900);
+  assert.equal(res.data.credentialFields, true);
+  assert.ok(res.data.sources.length <= 10);
+  const serialized = JSON.stringify(res);
+  assert.ok(!serialized.includes('secret-0'));
+  assert.ok(!serialized.includes('sha-0'));
+});
+
+test('Tor status uses only loopback and injected probes; no traffic', async () => {
+  let probes = [];
+  const { osint, fetch } = makeOsint({
+    entries: {},
+    config: { torSocks: '127.0.0.1:9050' },
+    torProbe: async (info) => {
+      probes.push(info);
+      return { available: true };
+    },
+  });
+  const up = await osint.lookup('tor', 'status');
+  assert.equal(up.ok, true);
+  assert.equal(up.data.available, true);
+  assert.equal(up.data.endpoint, '127.0.0.1:9050');
+  assert.equal(probes.length, 1);
+  assert.equal(fetch.calls.length, 0, 'Tor status must not use HTTP');
+
+  const down = makeOsint({
+    entries: {},
+    config: { torSocks: '127.0.0.1:9055' },
+    torProbe: async () => ({ available: false, error: 'ECONNREFUSED' }),
+  });
+  const off = await down.osint.lookup('tor', 'status');
+  assert.equal(off.ok, true);
+  assert.equal(off.data.available, false);
+  assert.equal(off.data.endpoint, '127.0.0.1:9055');
+
+  let remoteProbe = 0;
+  const remote = makeOsint({
+    entries: {},
+    config: { torSocks: '10.0.0.5:9050' },
+    torProbe: async () => {
+      remoteProbe += 1;
+      return { available: true };
+    },
+  });
+  const status = await remote.osint.torStatus();
+  assert.equal(status.available, false);
+  assert.equal(status.error, 'tor-not-loopback');
+  assert.equal(remoteProbe, 0);
+});
+
+test('onion fetch is disabled by default, fails closed and never auto-runs', async () => {
+  let onionCalls = 0;
+  const base = {
+    entries: {},
+    config: { torSocks: '127.0.0.1:9050' },
+    torProbe: async () => ({ available: true }),
+    onionFetch: async () => {
+      onionCalls += 1;
+      return { ok: true, body: '<html><title>Hidden service</title><body>hello alice@example.com</body></html>' };
+    },
+  };
+  const disabled = makeOsint(base);
+  const off = await disabled.osint.lookup('onion', 'http://abc.onion/');
+  assert.equal(off.error, 'onion-disabled');
+  assert.equal(onionCalls, 0);
+  assert.equal(disabled.fetch.calls.length, 0);
+
+  const enabled = makeOsint({ ...base, config: { ...base.config, enableOnionFetch: true } });
+  const on = await enabled.osint.lookup('onion', 'http://abc.onion/');
+  assert.equal(on.ok, true);
+  assert.equal(onionCalls, 1);
+  assert.equal(on.data.bytes > 0, true);
+  assert.ok(on.facts.some((fact) => /Hidden service/.test(fact.detail)));
+  assert.ok(!JSON.stringify(on).includes('alice@example.com'));
+
+  const noTor = makeOsint({
+    entries: {},
+    config: { enableOnionFetch: true, torSocks: '127.0.0.1:9050' },
+    torProbe: async () => ({ available: false }),
+    onionFetch: async () => ({ ok: true, body: 'should not run' }),
+  });
+  const failed = await noTor.osint.lookup('onion', 'http://abc.onion/');
+  assert.equal(failed.error, 'tor-unavailable');
+
+  const bad = await enabled.osint.lookup('onion', 'https://example.com/');
+  assert.equal(bad.error, 'invalid-query');
+});
+
+test('Pwned Passwords is k-anonymous, hash-only and redacts the query', async () => {
+  const sha1 = '5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8'; // "password"
+  const { osint, fetch } = makeOsint({
+    entries: {},
+    config: { approveLeakLookups: true },
+    handler: () => jsonResponse(`0018A45C4D1DEF81644B54AB7F969B88D65:1\r\n${sha1.slice(5)}:12345\r\n`),
+  });
+  const res = await osint.lookup('pwnedpasswords', sha1);
+  assert.equal(res.ok, true);
+  assert.equal(res.data.found, true);
+  assert.equal(res.data.count, 12345);
+  assert.match(fetch.calls[0].url, /^https:\/\/api\.pwnedpasswords\.com\/range\/5BAA6$/);
+  assert.equal(res.query, '[redacted]');
+  const serialized = JSON.stringify(res);
+  assert.ok(!serialized.includes(sha1));
+  assert.ok(!serialized.includes(sha1.slice(0, 5)));
+
+  const plaintext = await osint.lookup('pwnedpasswords', 'password');
+  assert.equal(plaintext.error, 'invalid-query');
+  assert.equal(fetch.calls.length, 1);
+});
+
+test('HIBP domain handles verification and never returns addresses', async () => {
+  const notVerified = makeOsint({
+    entries: { HIBP_API_KEY: 'hibp-secret' },
+    config: { approveLeakLookups: true },
+    handler: () => jsonResponse({ message: 'domain not verified' }, { status: 403 }),
+  });
+  const denied = await notVerified.osint.lookup('hibp-domain', 'example.com');
+  assert.equal(denied.error, 'domain-not-verified');
+
+  const verified = makeOsint({
+    entries: { HIBP_API_KEY: 'hibp-secret' },
+    config: { approveLeakLookups: true },
+    handler: () => jsonResponse({
+      'alice@example.com': ['Breach A'],
+      'bob@example.com': ['Breach A', 'Breach B'],
+    }),
+  });
+  const res = await verified.osint.lookup('hibp-domain', 'example.com');
+  assert.equal(res.ok, true);
+  assert.equal(res.data.accounts, 2);
+  assert.deepEqual(res.data.breaches, ['Breach A', 'Breach B']);
+  assert.ok(!JSON.stringify(res).includes('alice@example.com'));
+});
+
+test('urlscan, Wayback, RDAP, InternetDB, Gravatar and OSINT Framework normalize offline', async () => {
+  const urlscan = makeOsint({
+    entries: { URLSCAN_API_KEY: 'us-key' },
+    handler: () => jsonResponse({ total: 3, results: [
+      { page: { url: 'https://example.com/a', domain: 'example.com', ip: '203.0.113.9' } },
+      { page: { url: 'https://example.com/b', domain: 'example.com', ip: '203.0.113.9' } },
+    ] }),
+  });
+  const us = await urlscan.osint.lookup('urlscan', 'example.com');
+  assert.equal(us.ok, true);
+  assert.equal(us.data.total, 3);
+  assert.deepEqual(us.data.ips, ['203.0.113.9']);
+  assert.equal(urlscan.fetch.calls[0].headers['api-key'], 'us-key');
+
+  const wayback = makeOsint({
+    entries: {},
+    handler: () => jsonResponse([
+      ['timestamp', 'original', 'statuscode', 'mimetype'],
+      ['20240101000000', 'https://example.com/old', '200', 'text/html'],
+    ]),
+  });
+  const wb = await wayback.osint.lookup('wayback', 'example.com');
+  assert.equal(wb.ok, true);
+  assert.equal(wb.data.snapshots, 1);
+  assert.deepEqual(wb.data.urls, ['https://example.com/old']);
+
+  const rdap = makeOsint({
+    entries: {},
+    handler: () => jsonResponse({
+      handle: 'EXAMPLE-COM',
+      status: ['active'],
+      nameservers: [{ ldhName: 'NS1.EXAMPLE.COM' }],
+      events: [{ eventAction: 'registration', eventDate: '1995-08-14T04:00:00Z' }],
+    }),
+  });
+  const rd = await rdap.osint.lookup('rdap', 'example.com');
+  assert.equal(rd.ok, true);
+  assert.ok(rd.facts.some((fact) => /Nameservers/.test(fact.title)));
+
+  const idb = makeOsint({
+    entries: {},
+    handler: () => jsonResponse({ ports: [80, 443], hostnames: ['example.com'], vulns: ['CVE-2021-1234'] }),
+  });
+  const idbRes = await idb.osint.lookup('shodan-internetdb', '203.0.113.9');
+  assert.equal(idbRes.ok, true);
+  assert.deepEqual(idbRes.data.ports, [80, 443]);
+  assert.ok(idbRes.facts.some((fact) => /Known vulnerabilities/.test(fact.title)));
+
+  const gravatar = makeOsint({
+    entries: {},
+    handler: () => jsonResponse({ entry: [{ displayName: 'Alice', aboutMe: 'mail alice@example.com', accounts: [{ domain: 'github.com' }] }] }),
+  });
+  const gv = await gravatar.osint.lookup('gravatar', 'alice@example.com');
+  assert.equal(gv.ok, true);
+  assert.equal(gv.data.accounts, 1);
+  assert.match(gravatar.fetch.calls[0].url, /gravatar\.com\/[a-f0-9]{32}\.json$/);
+  assert.ok(!JSON.stringify(gv).includes('alice@example.com'));
+
+  const framework = makeOsint({ entries: {} });
+  const fw = await framework.osint.lookup('osint-framework', 'email');
+  assert.equal(fw.ok, true);
+  assert.equal(framework.fetch.calls.length, 0);
+  assert.ok(fw.data.categories.includes('Email address'));
+});
+
+test('Sherlock reports tool-missing or parses mocked local output', async () => {
+  const missing = makeOsint({ entries: {}, config: { sherlockBin: '/nonexistent/sherlock' } });
+  const absent = await missing.osint.lookup('sherlock', 'alice');
+  assert.equal(absent.error, 'tool-missing');
+  assert.equal(missing.fetch.calls.length, 0);
+
+  const mocked = makeOsint({
+    entries: {},
+    config: { sherlockBin: process.execPath },
+    sherlockRun: async ({ username }) => ({
+      exitCode: 0,
+      stdout: `[*] Checking username ${username}\nhttps://github.com/alice\nhttps://example.com/alice\n`,
+      stderr: '',
+    }),
+  });
+  const found = await mocked.osint.lookup('sherlock', 'alice');
+  assert.equal(found.ok, true);
+  assert.equal(found.data.found, 2);
+  assert.ok(found.facts.some((fact) => fact.title === 'Profile'));
+});
+
+test('new-service failures distinguish rate limits and redact error bodies', async () => {
+  const limited = makeOsint({
+    entries: {},
+    config: { approveLeakLookups: true },
+    handler: () => jsonResponse({ error: 'slow down' }, { status: 429, headers: { 'retry-after': '60' } }),
+  });
+  const res = await limited.osint.lookup('ahmia', 'test');
+  assert.equal(res.error, 'rate-limited');
+  assert.equal(res.rateLimited, true);
+  assert.equal(res.quota.retryAfter, 60);
+
+  const leakLimited = makeOsint({
+    entries: { INTELX_API_KEY: 'ix-secret' },
+    config: { approveLeakLookups: true },
+    handler: () => jsonResponse({ message: 'invalid key ix-secret' }, { status: 401 }),
+  });
+  const auth = await leakLimited.osint.lookup('intelx', 'example.com');
+  assert.equal(auth.error, 'unauthorized');
+  assert.ok(!JSON.stringify(auth).includes('ix-secret'));
+});
+
+test('safety policy reports gates without values or network', async () => {
+  const { osint, fetch } = makeOsint({
+    entries: {},
+    config: {
+      approveLeakLookups: true,
+      enableOnionFetch: true,
+      osintAllowlist: ['example.com'],
+      leakBudgetPerHour: 5,
+      torSocks: '127.0.0.1:9055',
+    },
+  });
+  const policy = osint.policy();
+  assert.match(policy.leakLookups, /approved/);
+  assert.match(policy.onionFetch, /enabled/);
+  assert.equal(policy.tor.loopbackOnly, true);
+  assert.equal(policy.tor.autoTraffic, false);
+  assert.deepEqual(policy.allowlist, ['example.com']);
+  assert.equal(policy.budget.leakPerHour, 5);
+  assert.match(policy.retention, /plaintext/i);
+  assert.equal(fetch.calls.length, 0);
 });
 
 // ---------------------------------------------------------------------------

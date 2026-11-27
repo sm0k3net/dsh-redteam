@@ -86,7 +86,7 @@
           "id": "report-generation-skill",
           "name": "Report generation skill",
           "url": "https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#report",
-          "usedFor": "Renders the deliverable from the stored graph, findings, approvals and audit trail \u2014 never from model memory \u2014 in five formats and two languages.",
+          "usedFor": "Renders the deliverable from the stored graph, findings, approvals and audit trail — never from model memory — in six formats (md, html, json, pdf, docx, slides) and two languages.",
           "integration": "bundled",
           "license": "MIT (this repository)"
         },
@@ -133,6 +133,17 @@
           "license": "MIT",
           "repo": "vxcontrol/pentagi",
           "notes": "Third-party; run only in isolated infrastructure with explicit authorization."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "skills-library",
+          "name": "Offensive-skills library",
+          "url": "https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md",
+          "usedFor": "Supplies 20 auditable playbooks with phase, steps, tools and ATT&CK/WSTG references through pentest_skills.",
+          "integration": "doctrine",
+          "license": "MIT (this repository)",
+          "notes": "Playbooks inform the operator; they never execute a tool or create a finding."
         }
       ]
     },
@@ -317,7 +328,7 @@
           "url": "https://github.com/six2dez/OneListForAll",
           "usedFor": "Consolidated web-fuzzing dictionary ('rockyou for web fuzzing') for directory and parameter discovery.",
           "integration": "recommended",
-          "license": "Unclear \u2014 verify before bundling",
+          "license": "Unclear — verify before bundling",
           "repo": "six2dez/OneListForAll",
           "notes": "Repo ships no LICENSE file; ~418 category lists (~930 MB), 6 files omitted for size."
         },
@@ -353,7 +364,7 @@
           "url": "https://weakpass.com/",
           "usedFor": "Public password-wordlist and hash-lookup service offering large cracked-password collections for authorized cracking.",
           "integration": "recommended",
-          "license": "Unclear \u2014 site terms apply",
+          "license": "Unclear — site terms apply",
           "notes": "No open licence stated; service terms govern download and reuse."
         }
       ]
@@ -755,9 +766,10 @@
           "name": "Certipy",
           "url": "https://github.com/ly4k/Certipy",
           "usedFor": "AD Certificate Services enumeration and abuse, including ESC misconfigurations and PKINIT.",
-          "integration": "recommended",
+          "integration": "catalogue",
           "license": "MIT",
-          "repo": "ly4k/Certipy"
+          "repo": "ly4k/Certipy",
+          "notes": "Kali package certipy-ad."
         },
         {
           "reviewedAt": "2026-11-27",
@@ -789,9 +801,10 @@
           "name": "mitmproxy",
           "url": "https://github.com/mitmproxy/mitmproxy",
           "usedFor": "Interactive TLS-intercepting proxy with scriptable flows for API and mobile client testing.",
-          "integration": "recommended",
+          "integration": "catalogue",
           "license": "MIT",
-          "repo": "mitmproxy/mitmproxy"
+          "repo": "mitmproxy/mitmproxy",
+          "notes": "Catalogue name: mitmproxy."
         },
         {
           "reviewedAt": "2026-11-27",
@@ -803,6 +816,174 @@
           "integration": "recommended",
           "license": "GPL-3.0",
           "repo": "RustScan/RustScan"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-katana",
+          "name": "Katana",
+          "url": "https://github.com/projectdiscovery/katana",
+          "usedFor": "Crawls in-scope web applications and feeds discovered endpoints into the engagement graph.",
+          "integration": "catalogue",
+          "license": "MIT",
+          "notes": "Catalogue name: katana.",
+          "repo": "projectdiscovery/katana"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-gau",
+          "name": "gau (GetAllUrls)",
+          "url": "https://github.com/lc/gau",
+          "usedFor": "Fetches known URLs for an in-scope host from OTX, the Wayback Machine and Common Crawl.",
+          "integration": "catalogue",
+          "license": "MIT",
+          "notes": "Kali package getallurls; the binary prints as gau.",
+          "repo": "lc/gau"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "slow",
+          "id": "ext-gospider",
+          "name": "Gospider",
+          "url": "https://github.com/jaeles-project/gospider",
+          "usedFor": "Spiders in-scope sites for links and assets during web enumeration.",
+          "integration": "catalogue",
+          "license": "MIT",
+          "notes": "No release since April 2024; still packaged in Kali.",
+          "repo": "jaeles-project/gospider"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-hakrawler",
+          "name": "hakrawler",
+          "url": "https://github.com/hakluke/hakrawler",
+          "usedFor": "Fast link and endpoint discovery for an in-scope web target.",
+          "integration": "catalogue",
+          "license": "GPL-3.0",
+          "notes": "Has no version flag; a bare run prints usage.",
+          "repo": "hakluke/hakrawler"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-naabu",
+          "name": "Naabu",
+          "url": "https://github.com/projectdiscovery/naabu",
+          "usedFor": "Port-scans in-scope hosts before service detection and web probing.",
+          "integration": "catalogue",
+          "license": "MIT",
+          "notes": "Catalogue name: naabu.",
+          "repo": "projectdiscovery/naabu"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-wpscan",
+          "name": "WPScan",
+          "url": "https://github.com/wpscanteam/wpscan",
+          "usedFor": "Enumerates WordPress versions, plugins, themes and users on an in-scope site.",
+          "integration": "catalogue",
+          "license": "WPScan Public Source License (free for non-commercial use)",
+          "notes": "Dual-licensed; commercial use needs a paid licence.",
+          "repo": "wpscanteam/wpscan"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-paramspider",
+          "name": "ParamSpider",
+          "url": "https://github.com/devanshbatham/ParamSpider",
+          "usedFor": "Mines archived URLs for parameters to test on in-scope hosts.",
+          "integration": "catalogue",
+          "license": "MIT",
+          "notes": "Catalogue name: paramspider.",
+          "repo": "devanshbatham/ParamSpider"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-enum4linux-ng",
+          "name": "enum4linux-ng",
+          "url": "https://github.com/cddmp/enum4linux-ng",
+          "usedFor": "Enumerates SMB and Windows/Samba hosts: users, groups, shares and password policy.",
+          "integration": "catalogue",
+          "license": "GPL-3.0",
+          "notes": "Catalogue name: enum4linux-ng.",
+          "repo": "cddmp/enum4linux-ng"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-evilwinrm",
+          "name": "Evil-WinRM",
+          "url": "https://github.com/Hackplayers/evil-winrm",
+          "usedFor": "Opens an authenticated WinRM shell for authorized host validation.",
+          "integration": "catalogue",
+          "license": "LGPL-3.0",
+          "notes": "Catalogue name: evil-winrm.",
+          "repo": "Hackplayers/evil-winrm"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-ldapsearch",
+          "name": "ldapsearch (OpenLDAP)",
+          "url": "https://www.openldap.org/",
+          "usedFor": "Queries in-scope LDAP directories for entries, schema and naming context.",
+          "integration": "catalogue",
+          "license": "OpenLDAP Public License 2.8",
+          "notes": "Kali package ldap-utils.",
+          "repo": "openldap/openldap"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-smbclient",
+          "name": "smbclient (Samba)",
+          "url": "https://www.samba.org/",
+          "usedFor": "Lists SMB shares and transfers files for authorized share validation.",
+          "integration": "catalogue",
+          "license": "GPL-3.0",
+          "notes": "Kali package smbclient.",
+          "repo": "samba-team/samba"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-rpcclient",
+          "name": "rpcclient (Samba)",
+          "url": "https://www.samba.org/",
+          "usedFor": "Issues authenticated MS-RPC queries against in-scope SMB hosts.",
+          "integration": "catalogue",
+          "license": "GPL-3.0",
+          "notes": "Ships in the Kali smbclient package.",
+          "repo": "samba-team/samba"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-bettercap",
+          "name": "bettercap",
+          "url": "https://github.com/bettercap/bettercap",
+          "usedFor": "Runs authorized network, Wi-Fi and MITM reconnaissance from the toolbox.",
+          "integration": "catalogue",
+          "license": "GPL-3.0",
+          "notes": "Catalogue name: bettercap.",
+          "repo": "bettercap/bettercap"
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "ext-bloodhoundpython",
+          "name": "BloodHound.py",
+          "url": "https://github.com/dirkjanm/BloodHound.py",
+          "usedFor": "Collects Active Directory relationships into BloodHound-compatible JSON.",
+          "integration": "catalogue",
+          "license": "MIT",
+          "notes": "Kali package bloodhound.py; Neo4j is a separate server.",
+          "repo": "dirkjanm/BloodHound.py"
         }
       ]
     },
@@ -1019,6 +1200,193 @@
           "integration": "connector",
           "license": "Commercial API (provider terms)",
           "notes": "Key: ZOOMEYE_API_KEY."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-pwnedpasswords",
+          "name": "HIBP Pwned Passwords",
+          "url": "https://haveibeenpwned.com/API/v3#PwnedPasswords",
+          "usedFor": "Checks whether a password hash appears in a breach corpus without sending the password or full hash.",
+          "integration": "connector",
+          "license": "Provider terms (free tier where offered)",
+          "notes": "Keyless; only the 5-character SHA-1 prefix leaves the host."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-hibp-domain",
+          "name": "HIBP Breached Domains",
+          "url": "https://haveibeenpwned.com/API/v3#BreachedDomain",
+          "usedFor": "Counts breached accounts for an in-scope domain verified in HIBP.",
+          "integration": "connector",
+          "license": "Commercial API (provider terms)",
+          "notes": "Key: HIBP_API_KEY; the domain must be verified in HIBP."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-intelx",
+          "name": "Intelligence X",
+          "url": "https://intelx.io/",
+          "usedFor": "Searches Intelligence X for leak-source metadata tied to an in-scope subject.",
+          "integration": "connector",
+          "license": "Commercial API (provider terms)",
+          "notes": "Key: INTELX_API_KEY; source and date metadata only."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-snusbase",
+          "name": "Snusbase",
+          "url": "https://snusbase.com/",
+          "usedFor": "Surfaces breach database and field names for an authorized subject.",
+          "integration": "connector",
+          "license": "Commercial API (provider terms)",
+          "notes": "Key: SNUSBASE_API_KEY; password and hash values are dropped."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-leakix",
+          "name": "LeakIX",
+          "url": "https://docs.leakix.net/",
+          "usedFor": "Finds exposed services and leak metadata for an in-scope host.",
+          "integration": "connector",
+          "license": "Provider terms (free tier where offered)",
+          "notes": "Optional key: LEAKIX_API_KEY; host and type counts only."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-breachdirectory",
+          "name": "BreachDirectory",
+          "url": "https://rapidapi.com/rohan-paul/api/breachdirectory",
+          "usedFor": "Checks an authorized subject against a breach-directory index.",
+          "integration": "connector",
+          "license": "Provider terms (free tier where offered)",
+          "notes": "Key: BREACHDIRECTORY_API_KEY; password and hash values are dropped."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-ahmia",
+          "name": "Ahmia (clearnet)",
+          "url": "https://ahmia.fi/",
+          "usedFor": "Searches a clearnet onion index for .onion references to an in-scope subject.",
+          "integration": "connector",
+          "license": "Provider terms (public clearnet index)",
+          "notes": "Keyless; never fetches .onion pages."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-tor",
+          "name": "Tor proxy status",
+          "url": "https://github.com/torproject/tor",
+          "usedFor": "Reports whether a local Tor SOCKS proxy is reachable before any dark-web query.",
+          "integration": "connector",
+          "license": "Open source (Tor Project); provider terms apply",
+          "notes": "Keyless; loopback SOCKS only."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-onion",
+          "name": "Onion fetch (Tor)",
+          "url": "https://github.com/torproject/tor",
+          "usedFor": "Fetches one explicitly approved .onion URL through a loopback Tor proxy.",
+          "integration": "connector",
+          "license": "Open source (Tor Project); provider terms apply",
+          "notes": "Keyless; disabled unless enableOnionFetch is true."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-urlscan",
+          "name": "urlscan.io",
+          "url": "https://urlscan.io/",
+          "usedFor": "Returns public urlscan.io scan metadata for an in-scope URL or domain.",
+          "integration": "connector",
+          "license": "Provider terms (free tier where offered)",
+          "notes": "Optional key: URLSCAN_API_KEY."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-wayback",
+          "name": "Wayback CDX",
+          "url": "https://web.archive.org/",
+          "usedFor": "Lists archived captures of an in-scope URL from the Wayback CDX index.",
+          "integration": "connector",
+          "license": "Provider terms (public archive)",
+          "notes": "Keyless; archived metadata only, no content fetch."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-gravatar",
+          "name": "Gravatar",
+          "url": "https://gravatar.com/",
+          "usedFor": "Resolves public profile metadata from an email hash without sending the address.",
+          "integration": "connector",
+          "license": "Provider terms (public profile metadata)",
+          "notes": "Keyless; the email is hashed locally and redacted."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-osint-framework",
+          "name": "OSINT Framework",
+          "url": "https://osintframework.com/",
+          "usedFor": "Provides an offline method reference for choosing OSINT sources.",
+          "integration": "connector",
+          "license": "Provider terms (public reference)",
+          "notes": "Keyless; no request is sent."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-github-code",
+          "name": "GitHub code search",
+          "url": "https://github.com/",
+          "usedFor": "Searches public GitHub code for an in-scope domain or identifier.",
+          "integration": "connector",
+          "license": "Provider terms (free tier where offered)",
+          "notes": "Key: GITHUB_TOKEN; private repositories may be omitted."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-rdap",
+          "name": "RDAP",
+          "url": "https://rdap.org/",
+          "usedFor": "Looks up registration data for an in-scope domain or IP.",
+          "integration": "connector",
+          "license": "Provider terms (public registry data)",
+          "notes": "Keyless; coverage varies by TLD and RIR."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-shodan-internetdb",
+          "name": "Shodan InternetDB",
+          "url": "https://internetdb.shodan.io/",
+          "usedFor": "Returns Shodan InternetDB ports and CVEs for an in-scope IP.",
+          "integration": "connector",
+          "license": "Provider terms (free tier where offered)",
+          "notes": "Keyless; a 404 means the address is not currently indexed."
+        },
+        {
+          "reviewedAt": "2026-11-27",
+          "maintenance": "active",
+          "id": "osint-sherlock",
+          "name": "Sherlock (username)",
+          "url": "https://github.com/sherlock-project/sherlock",
+          "usedFor": "Checks a username across public sites with the local Sherlock tool.",
+          "integration": "connector",
+          "license": "MIT (Sherlock project)",
+          "notes": "Keyless; local binary only."
         }
       ]
     },
@@ -1083,7 +1451,7 @@
           "reviewedAt": "2026-11-27",
           "maintenance": "active",
           "id": "kb-ptes",
-          "name": "PTES \u2014 Penetration Testing Execution Standard",
+          "name": "PTES — Penetration Testing Execution Standard",
           "url": "https://github.com/pentest-standard/docs",
           "usedFor": "The nine-phase engagement model the plugin enforces, with objectives and deliverables per phase.",
           "integration": "knowledge",
@@ -1161,7 +1529,7 @@
           "id": "ext-nucleitemplates",
           "name": "Nuclei Templates",
           "url": "https://github.com/projectdiscovery/nuclei-templates",
-          "usedFor": "Community template corpus consumed by the nuclei catalogue tool for CVE, exposure and misconfiguration checks.",
+          "usedFor": "Community template corpus consumed by pentest_nuclei and the nuclei catalogue tool for CVE, exposure and misconfiguration checks.",
           "integration": "recommended",
           "license": "MIT",
           "repo": "projectdiscovery/nuclei-templates",
@@ -1199,7 +1567,7 @@
           "url": "https://www.revshells.com/",
           "usedFor": "Online generator for reverse and bind shell one-liners across languages and encodings.",
           "integration": "recommended",
-          "license": "Unclear \u2014 web service, no licence stated",
+          "license": "Unclear — web service, no licence stated",
           "notes": "Client-side generator with no stated licence; treat output as untrusted."
         }
       ]

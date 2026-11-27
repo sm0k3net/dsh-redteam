@@ -4,6 +4,7 @@
  */
 
 import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -18,6 +19,7 @@ import {
   renderHtml,
   renderJson,
   renderMarkdown,
+  renderProcessMarkdown,
   renderSlides,
 } from '../lib/host/report.js'
 import {
@@ -35,11 +37,25 @@ const EN_HEADINGS = [
   'Methodology',
   'Risk Posture',
   'Findings',
-  'Attack Narrative',
-  'Attack Simulation',
+  'Evidence register',
   'Compliance Mapping',
-  'Approvals & Audit Appendix',
+  'Appendix — Tool inventory',
   'Authorization Disclaimer',
+]
+
+const BRANDING_TOKENS = [
+  '[COMPANY LOGO]',
+  '[COMPANY NAME]',
+  '[PREPARED BY]',
+  '[REVIEWED BY]',
+  '[CONTACT]',
+  '[WEBSITE]',
+  '[REPORT VERSION]',
+  '[CLASSIFICATION]',
+  '[DISTRIBUTION]',
+  '[CLIENT SIGN-OFF]',
+  '[AUTHORIZATION DATE]',
+  '[REPORT ID]',
 ]
 
 /** English boilerplate that must never survive Russian localization. */
@@ -84,10 +100,10 @@ function cleanup(t, dir) {
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
 }
 
-test('formats() exposes the five contracted formats', () => {
+test('formats() exposes the contracted formats including docx', () => {
   const { stateDir, reports } = createService()
   assert.deepEqual(reports.formats(), REPORT_FORMATS)
-  assert.deepEqual(reports.formats(), ['md', 'html', 'json', 'pdf', 'slides'])
+  assert.deepEqual(reports.formats(), ['md', 'html', 'json', 'pdf', 'slides', 'docx'])
   fs.rmSync(stateDir, { recursive: true, force: true })
 })
 
@@ -109,7 +125,7 @@ test('markdown report contains every required section and finding detail', async
   assert.ok(content.includes('2026-11-20'))
 
   // Findings: title, asset, CVSS score/vector, CWE, OWASP/WSTG, evidence and remediation.
-  assert.ok(content.includes('### F-001 — SQL Injection in /login'))
+  assert.ok(content.includes('### F-01 — SQL Injection in /login'))
   assert.ok(content.includes('portal.acme.test'))
   assert.ok(content.includes('9.8'))
   assert.ok(content.includes('CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'))
@@ -121,15 +137,20 @@ test('markdown report contains every required section and finding detail', async
   assert.ok(content.includes('Use parameterized queries'))
   assert.ok(content.includes('https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html'))
 
-  // Risk posture, simulation, compliance and audit appendix.
+  // Risk posture, charts, OWASP checklist and client appendices.
   assert.ok(content.includes('9.0 – 10.0'))
-  assert.ok(content.includes('Kill chain'))
   assert.ok(content.includes('A01') && content.includes('A10'))
   assert.ok(content.includes('PCI DSS v4.0'))
   assert.ok(content.includes('ISO/IEC 27001:2022'))
-  assert.ok(content.includes('ap-1'))
-  assert.ok(content.includes('Approved once'))
+  assert.ok(content.includes('run-whatweb') || content.includes('whatweb'))
   assert.ok(content.includes('ENG-2026-0042'))
+
+  // Internal process material is absent from the default client report.
+  assert.ok(!content.includes('## Attack Simulation'))
+  assert.ok(!content.includes('## Attack Narrative'))
+  assert.ok(!content.includes('Approvals & Audit Appendix'))
+  assert.ok(!content.includes('Kill chain'))
+  assert.ok(!content.includes('## Attack Narrative'))
 
   // Report content uses snapshot timestamps; file metadata carries generation time.
   assert.equal(result.reportDate, '2026-11-20T17:30:00.000Z')
@@ -164,13 +185,23 @@ test('section filtering keeps the disclaimer and engagement id', async t => {
 test('JSON is machine-readable with schema version and bounded content', async t => {
   const { stateDir, reports } = createService()
   cleanup(t, stateDir)
-  const result = await reports.generate(SESSION_ID, { format: 'json' })
+  const clientResult = await reports.generate(SESSION_ID, { format: 'json' })
+  const clientData = JSON.parse(readReport(clientResult))
+  assert.equal(clientData.includeInternal, false)
+  assert.equal(clientData.sections.includes('simulation'), false)
+  assert.equal(clientData.approvals, undefined)
+  assert.equal(clientData.audit, undefined)
+  assert.equal(clientData.narrative, undefined)
+  assert.ok(clientData.branding.tokens.length >= 12)
+
+  const result = await reports.generate(SESSION_ID, { format: 'json', includeInternal: true })
   const data = JSON.parse(readReport(result))
   assert.equal(data.schemaVersion, REPORT_SCHEMA_VERSION)
   assert.equal(data.generator, 'dsh-redteam')
   assert.equal(data.lang, 'en')
   assert.equal(data.engagement.id, 'ENG-2026-0042')
-  assert.equal(data.sections.length, 9)
+  assert.equal(data.sections.length, 12)
+  assert.equal(data.includeInternal, true)
   assert.equal(data.findings.length, 5)
   assert.equal(data.findings[0].id, 'F-001')
   assert.equal(data.compliance.owasp.length, 10)
@@ -223,7 +254,7 @@ test('slides output is a Markdown outline with separators', async t => {
   assert.ok(content.includes('# Red Team Engagement Report — Acme External Perimeter Assessment'))
   assert.ok(content.includes('## Executive Summary'))
   assert.ok(content.includes('## Findings'))
-  assert.ok(content.includes('F-001 — SQL Injection in /login'))
+  assert.ok(content.includes('F-01 — SQL Injection in /login'))
   assert.ok(content.includes('## Authorization Disclaimer'))
 })
 
@@ -424,13 +455,16 @@ test('evidence register is empty-safe and tolerates a missing items array', () =
   assert.equal(empty.summary.evidence.size, '0 B')
 
   const markdown = renderMarkdown(empty)
-  assert.ok(markdown.includes('### Evidence register'))
+  assert.ok(markdown.includes('## Evidence register'))
+  assert.ok(!markdown.includes('### Evidence register'), 'the inner Evidence register heading must be removed')
   assert.ok(markdown.includes('Evidence vault: 0 records, 0 B total.'))
   assert.ok(markdown.includes('No evidence was collected for this engagement.'))
-  assert.ok(markdown.includes('### Approvals'), 'audit appendix content must survive')
-  // Section filtering still gates the register with the audit appendix.
+  assert.ok(!markdown.includes('### Approvals'), 'internal approvals are not part of the client report')
+  const internal = renderMarkdown(buildReportModel(createReportState(), { includeInternal: true }))
+  assert.ok(internal.includes('### Approvals'), 'internal copy keeps the audit appendix')
+  // Section filtering still gates the register.
   const summaryOnly = renderMarkdown(buildReportModel(createReportState(), { sections: ['summary'] }))
-  assert.ok(!summaryOnly.includes('### Evidence register'))
+  assert.ok(!summaryOnly.includes('## Evidence register'))
 
   const html = renderHtml(empty)
   assert.ok(html.includes('Evidence register'))
@@ -459,7 +493,8 @@ test('evidence register lists id, kind, target, hash, links and file in every fo
   cleanup(t, stateDir)
 
   const markdown = readReport(await reports.generate(SESSION_ID, { format: 'md' }))
-  assert.ok(markdown.includes('### Evidence register'))
+  assert.ok(markdown.includes('## Evidence register'))
+  assert.ok(!markdown.includes('### Evidence register'), 'the inner Evidence register heading must be removed')
   assert.ok(markdown.includes('Evidence vault: 3 records, 25 KB total.'))
   assert.ok(markdown.includes('#### Screenshots (1)'))
   assert.ok(markdown.includes('#### HTTP captures (1)'))
@@ -469,16 +504,19 @@ test('evidence register lists id, kind, target, hash, links and file in every fo
   assert.ok(markdown.includes('2026-11-18 15:36Z'))
   assert.ok(markdown.includes('20 KB'))
   assert.ok(markdown.includes(EVIDENCE_SHA))
-  assert.ok(markdown.includes('F-001'))
-  assert.ok(markdown.includes('[F-001, F-003]') || markdown.includes('F-001, F-003'))
+  assert.ok(markdown.includes('F-01'))
+  assert.ok(markdown.includes('[F-01, F-03]') || markdown.includes('F-01, F-03'))
   assert.ok(markdown.includes('login.png'))
   assert.ok(!markdown.includes('/home/analyst'), 'absolute vault paths must not leak into reports')
   assert.ok(markdown.includes('(Redacted)'), 'redacted capture must be flagged')
 
   const html = readReport(await reports.generate(SESSION_ID, { format: 'html' }))
-  assert.ok(html.includes('<h3>Evidence register</h3>'))
-  assert.ok(html.includes('<table class="evidence">'))
+  assert.match(html, /<h2>Evidence register<\/h2>/)
+  assert.ok(html.includes('class="evidence-card"'))
+  assert.ok(html.includes('data-evidence-id="ev-0001"'))
+  assert.ok(html.includes('class="evidence-grid"'))
   assert.ok(html.includes('login.png'))
+  assert.ok(!html.includes('<table class="evidence"'), 'wide evidence table is replaced by cards')
   assert.ok(!html.includes('<img'), 'evidence files are text rows, never inline images')
   assert.ok(html.includes('&lt;script&gt;alert(&quot;evidence-xss&quot;)&lt;/script&gt;'))
   assert.ok(!html.includes('<script>alert("evidence-xss")</script>'), 'evidence title must be escaped')
@@ -513,14 +551,14 @@ test('evidence register heading and summary are localized in Russian', async t =
   cleanup(t, stateDir)
 
   const markdown = readReport(await reports.generate(SESSION_ID, { format: 'md', lang: 'ru' }))
-  assert.ok(markdown.includes('### Реестр доказательств'))
+  assert.ok(markdown.includes('## Реестр доказательств'))
   assert.ok(markdown.includes('Хранилище доказательств: записей — 3, общий размер — 25 KB.'))
   assert.ok(markdown.includes('#### Снимки экрана (1)'))
   assert.ok(markdown.includes('Связанные находки'))
   assert.ok(!markdown.includes('Evidence register'))
 
   const html = readReport(await reports.generate(SESSION_ID, { format: 'html', lang: 'ru' }))
-  assert.ok(html.includes('<h3>Реестр доказательств</h3>'))
+  assert.match(html, /<h2>Реестр доказательств<\/h2>/)
   assert.ok(!html.includes('Evidence register'))
 
   const blocks = buildPdfBlocks(buildReportModel(state, { lang: 'ru', methodology: createReportMethodology() }))
@@ -557,8 +595,8 @@ test('evidence register caps rows at 200, reports totals, and bounds JSON at 500
   assert.ok(markdown.includes('Showing the newest 200 of 520 evidence records in this report.'))
 
   const html = renderHtml(model)
-  const htmlRows = [...html.matchAll(/<tr><td>ev-\d{4}<\/td>/g)].length
-  assert.equal(htmlRows, 200, 'HTML evidence rows must be capped at 200')
+  const htmlRows = [...html.matchAll(/data-evidence-id="ev-\d{4}"/g)].length
+  assert.equal(htmlRows, 200, 'HTML evidence cards must be capped at 200')
   assert.ok(html.includes('Showing the newest 200 of 520 evidence records in this report.'))
 
   const json = JSON.parse(renderJson(model))
@@ -568,4 +606,737 @@ test('evidence register caps rows at 200, reports totals, and bounds JSON at 500
   const pdfRows = buildPdfBlocks(model)
     .filter(block => block.type === 'li' && String(block.text).startsWith('ev-')).length
   assert.equal(pdfRows, 200, 'PDF evidence rows must be capped at 200')
+})
+
+/* ----------------------- professional report layout ---------------------- */
+
+test('model exposes executive metrics without inventing data', () => {
+  const model = buildReportModel(createReportState(), { methodology: createReportMethodology() })
+  assert.equal(model.metrics.total, 5)
+  assert.equal(model.metrics.verified, 3, 'exploited and verified statuses count as verified')
+  assert.equal(model.metrics.exploited, 1)
+  assert.equal(model.metrics.averageCvss, 5.2)
+  assert.equal(model.metrics.peakCvss, 9.8)
+  assert.equal(model.metrics.riskIndex, 52, 'additive severity index: 25+15+8+3+1')
+  assert.equal(model.metrics.phase.done, 6, 'done and skipped phases are completed')
+  assert.equal(model.metrics.phase.percent, 67)
+  assert.equal(model.metrics.wstg.count, 4)
+  assert.equal(model.metrics.wstg.percent, 68)
+  assert.equal(model.metrics.evidence.findingsWithEvidence, 4)
+  assert.equal(model.metrics.evidence.coveragePercent, 80)
+  assert.equal(model.summary.verified, 3)
+  assert.equal(model.risk.peakCvss, 9.8)
+  assert.equal(model.remediation.rows.length, 5)
+  assert.equal(model.remediation.rows[0].priority, 'P1')
+  assert.equal(model.remediation.rows[0].slaDays, 1)
+  assert.equal(model.remediation.rows[0].closure, 'open')
+  // Priority and targets are recommendations, clearly labelled as such.
+  assert.match(model.remediation.note, /Recommended target/i)
+  assert.doesNotMatch(model.remediation.note, /agreed SLA/i)
+})
+
+test('HTML dashboard, TOC, findings cards and CVSS breakdown are present', () => {
+  const model = buildReportModel(createReportState(), { methodology: createReportMethodology() })
+  const html = renderHtml(model)
+
+  assert.match(html, /class="toc no-print"/)
+  assert.match(html, /<details class="toc-details" open>/)
+  assert.match(html, /class="skip-link"/)
+  assert.match(html, /id="summary"/)
+  assert.match(html, /class="dashboard"/)
+  assert.match(html, /class="risk-card"/)
+  assert.match(html, /class="tiles"/)
+  assert.match(html, /class="severity-bar"/)
+  assert.match(html, /coverage-panel/)
+  assert.match(html, /class="attack-path"/)
+  assert.match(html, /Risk index \(0–100\)/)
+  assert.match(html, /<caption>/)
+  assert.match(html, /id="findings-register"/)
+  assert.match(html, /class="finding sev-critical"/)
+  assert.match(html, /class="finding-id"/)
+  assert.match(html, /class="cvss-breakdown"/)
+  assert.match(html, /CVSS:3\.1\/AV:N\/AC:L\/PR:N\/UI:N\/S:U\/C:H\/I:H\/A:H/)
+  assert.match(html, /Attack Vector/)
+  assert.match(html, /id="remediation"/)
+  assert.match(html, /class="plan-grid"/)
+  assert.match(html, /id="retest"/)
+  assert.match(html, /id="evidence"/)
+  assert.match(html, /id="severity-chart"/)
+  assert.match(html, /id="cvss-bands"/)
+  assert.match(html, /id="owasp-checklist"/)
+  assert.match(html, /id="coverage-summary"/)
+  assert.match(html, /id="remediation-priority"/)
+  assert.match(html, /id="tools"/)
+  assert.match(html, /class="data-bar sev-critical"/)
+  assert.match(html, /class="status-tag tested"/)
+  assert.match(html, /id="objective"/)
+  assert.match(html, /id="verdict"/)
+  assert.match(html, /id="signoff"/)
+  assert.match(html, /class="logo-box"/)
+  assert.doesNotMatch(html, /id="audit"/)
+  assert.doesNotMatch(html, /id="simulation"/)
+  // Severity is never conveyed by colour alone: every badge carries text.
+  assert.match(html, /class="badge sev-critical"><span class="sev-dot" aria-hidden="true"><\/span>Critical/)
+})
+
+test('HTML is responsive by construction and never needs page-level scrolling', () => {
+  const model = buildReportModel(withEvidence(evidenceItems()), { methodology: createReportMethodology() })
+  const html = renderHtml(model)
+  const style = /<style>([\s\S]*?)<\/style>/.exec(html)?.[1] ?? ''
+
+  // No fixed minimum width above the 320px design floor.
+  const fixedMinWidths = [...style.matchAll(/(?<!\()min-width:\s*(\d+)px/g)].map(match => Number(match[1]))
+  assert.ok(fixedMinWidths.length > 0, 'the stylesheet must state explicit min-width rules')
+  for (const width of fixedMinWidths) assert.ok(width <= 320, `min-width ${width}px exceeds the 320px floor`)
+  assert.doesNotMatch(style, /(?<!\()min-width:\s*(?:3[3-9]\d|[4-9]\d\d|\d{4,})px/)
+
+  // The grid collapses structurally instead of relying on a page-level clip.
+  assert.match(style, /grid-template-columns:240px minmax\(0,1fr\)/)
+  assert.match(style, /@media \(max-width:1023px\)/)
+  assert.match(style, /@media \(max-width:640px\)/)
+  assert.match(style, /overflow-wrap:anywhere/)
+  assert.match(style, /\.report-body\{min-width:0\}/)
+  assert.match(style, /grid-template-areas:"toc cover" "toc main" "toc footer"/)
+  assert.match(style, /\.toc-details>summary\{display:flex;align-items:center;justify-content:space-between/)
+  assert.ok(html.indexOf('<header class="cover"') < html.indexOf('class="toc no-print"'), 'cover must precede the TOC in source order')
+  assert.match(style, /\.table-wrap\{[^}]*overflow-x:auto/)
+  assert.match(style, /\.table-wrap\{[^}]*max-width:100%/)
+  assert.match(style, /\.gallery\{[^}]*grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,320px\),1fr\)\)/)
+
+  // Print-first: A4 page, repeated table headers, stable blocks, exact colours.
+  assert.match(style, /@media print/)
+  assert.match(style, /@page\{size:A4;margin:18mm 16mm 20mm\}/)
+  assert.match(style, /thead\{display:table-header-group\}/)
+  assert.match(style, /break-inside:avoid/)
+  assert.match(style, /print-color-adjust:exact/)
+  assert.match(style, /\.no-print,\.toc,\.skip-link/)
+  assert.match(style, /\.table-wrap\{overflow:visible/)
+
+  // No external assets and no hidden wide table for evidence.
+  assert.doesNotMatch(html, /<link\s/)
+  assert.doesNotMatch(html, /<script\s+src=/)
+  assert.doesNotMatch(html, /<table class="evidence"/)
+  assert.match(html, /class="evidence-card"/)
+  assert.match(html, /data-evidence-id="ev-0001"/)
+  assert.match(html, /class="hash-row"/)
+  assert.match(html, /class="meta-grid"/)
+  assert.match(html, /role="region" aria-label="[^"]+"/)
+})
+
+test('HTML renders empty and image galleries safely', () => {
+  const empty = buildReportModel(createReportState())
+  const emptyHtml = renderHtml(empty)
+  assert.match(emptyHtml, /Evidence register/)
+  assert.match(emptyHtml, /No evidence was collected for this engagement\./)
+  assert.doesNotMatch(emptyHtml, /class="evidence-card"/)
+
+  const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==',
+    'base64',
+  )
+  const model = buildReportModel(withEvidence(evidenceItems()), { methodology: createReportMethodology() })
+  const html = renderHtml(model, {
+    images: [
+      {
+        id: 'ev-0001',
+        title: 'Shot <x>',
+        target: 'portal.acme.test',
+        sha256: 'a'.repeat(64),
+        dataUri: `data:image/png;base64,${png.toString('base64')}`,
+      },
+    ],
+  })
+  assert.match(html, /class="gallery evidence-media"/)
+  assert.match(html, /<img src="data:image\/png;base64,/)
+  assert.match(html, /Shot &lt;x&gt;/)
+  assert.match(html, /Figure 1/)
+  assert.match(html, /sha256 a{16}/)
+  assert.match(html, new RegExp(`data-copy="${EVIDENCE_SHA}"`))
+  assert.doesNotMatch(html, /loading="lazy"[^>]*><script/)
+})
+
+test('finding evidence counts come from evidence links, not only inline evidence', () => {
+  const state = createReportState()
+  const finding = state.nodes.find(node => node.type === 'finding')
+  state.evidence = {
+    count: 1,
+    bytes: 10,
+    items: [{
+      id: 'ev_link_test',
+      kind: 'screenshot',
+      title: 'linked screenshot',
+      createdAt: '2026-11-27T09:30:00.000Z',
+      target: finding.asset,
+      bytes: 10,
+      sha256: 'a'.repeat(64),
+      file: 'ev_link_test/shot.png',
+      links: [{ nodeId: finding.id, type: 'evidence' }],
+    }],
+  }
+  const model = buildReportModel(state, {})
+  const row = model.findings.find(item => item.id === finding.id)
+  assert.equal(row.evidenceCount, 1)
+  assert.equal(row.hasEvidence, true)
+  assert.match(renderHtml(model), /Linked evidence[\s\S]{0,80}1/)
+})
+
+/* ------------------------- branding and templates ------------------------ */
+
+const BRANDING = {
+  companyName: 'Acme Security Labs',
+  preparedBy: 'A. Tester, Senior Consultant',
+  reviewedBy: 'R. Lead, Engagement Manager',
+  contact: 'soc@acme.test',
+  website: 'https://acme.test',
+  reportVersion: '2.4',
+  classification: 'CLIENT CONFIDENTIAL',
+  distribution: 'Client and authorized recipients only',
+  clientSignOff: 'C. Client, CISO',
+  authorizationDate: '2026-11-01',
+  reportId: 'RPT-2026-0042',
+}
+
+test('branding tokens default to bracketed placeholders, never blank', () => {
+  const model = buildReportModel(createReportState(), { methodology: createReportMethodology(), includeTemplate: true })
+  const html = renderHtml(model)
+  const markdown = renderMarkdown(model)
+  for (const token of BRANDING_TOKENS) {
+    assert.ok(html.includes(token), `HTML is missing placeholder ${token}`)
+  }
+  assert.ok(markdown.includes('[COMPANY NAME]'))
+  assert.ok(markdown.includes('TEMPLATE FIELDS'))
+  assert.ok(html.includes('TEMPLATE FIELDS'))
+  assert.ok(html.includes('DELETE BEFORE DELIVERY'))
+  assert.ok(!html.includes('{{'))
+  assert.ok(!markdown.includes('{{'))
+  // Placeholders are real text, not empty table cells.
+  for (const token of BRANDING_TOKENS) assert.notEqual(token, '')
+  // Template fields page lists every token and replacement hint.
+  assert.equal(model.branding.tokens.length, 12)
+  assert.ok(model.branding.tokens.every(entry => entry.token.startsWith('[') && entry.value === entry.token))
+})
+
+test('configured branding replaces placeholders in every renderer', async t => {
+  const state = createReportState()
+  const model = buildReportModel(state, { methodology: createReportMethodology(), branding: BRANDING, includeTemplate: true })
+  const html = renderHtml(model)
+  const withoutTemplate = html.replace(/<section id="template"[\s\S]*?<\/section>/, '')
+  assert.ok(html.includes('Acme Security Labs'))
+  assert.ok(html.includes('A. Tester, Senior Consultant'))
+  assert.ok(html.includes('R. Lead, Engagement Manager'))
+  assert.ok(html.includes('soc@acme.test'))
+  assert.ok(html.includes('https://acme.test'))
+  assert.ok(html.includes('2.4'))
+  assert.ok(html.includes('CLIENT CONFIDENTIAL'))
+  assert.ok(html.includes('Client and authorized recipients only'))
+  assert.ok(html.includes('C. Client, CISO'))
+  assert.ok(html.includes('RPT-2026-0042'))
+  assert.ok(html.includes('2026-11-01'))
+  assert.ok(!withoutTemplate.includes('[COMPANY NAME]'))
+  assert.ok(html.includes('[COMPANY NAME]'), 'template fields page always lists the token')
+  const markdown = renderMarkdown(model)
+  assert.ok(markdown.includes('Acme Security Labs'))
+  assert.ok(markdown.includes('RPT-2026-0042'))
+
+  // config.report.branding is picked up by the report service.
+  const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-rt-brand-'))
+  t.after(() => fs.rmSync(stateDir, { recursive: true, force: true }))
+  const reports = createReports({
+    store: createReportStore(),
+    methodology: createReportMethodology(),
+    config: { report: { branding: BRANDING } },
+    stateDir,
+    log: message => testLog.warn(message),
+  })
+  const generated = await reports.generate(SESSION_ID, { format: 'html' })
+  const content = fs.readFileSync(generated.file, 'utf8')
+  assert.ok(content.includes('Acme Security Labs'))
+  assert.ok(content.includes('[COMPANY LOGO]'), 'logo stays a placeholder when not configured')
+  assert.ok(content.includes('RPT-2026-0042'))
+})
+
+test('configured logo renders as an image placeholder box in HTML and PDF metadata', () => {
+  const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==',
+    'base64',
+  )
+  const model = buildReportModel(createReportState(), {
+    methodology: createReportMethodology(),
+    branding: { ...BRANDING, logo: `data:image/png;base64,${png.toString('base64')}` },
+  })
+  assert.equal(model.branding.configured.logo, true)
+  const html = renderHtml(model)
+  assert.match(html, /class="logo-box"><img src="data:image\/png;base64,/)
+  const withoutTemplate = html.replace(/<section id="template"[\s\S]*?<\/section>/, '')
+  assert.ok(!withoutTemplate.includes('[COMPANY LOGO]'))
+  const branded = JSON.stringify(buildPdfBlocks(model))
+  assert.ok(branded.includes('Acme Security Labs'))
+  assert.ok(!branded.includes('data:image'), 'PDF blocks never embed image payloads')
+})
+
+/* ---------------------- charts, CVSS and OWASP tables -------------------- */
+
+test('severity chart, CVSS bands and OWASP checklist are native and data-derived', () => {
+  const model = buildReportModel(createReportState(), { methodology: createReportMethodology() })
+  const html = renderHtml(model)
+  assert.ok(html.includes('risk-table'))
+  assert.match(html, /class="data-bar sev-critical"/)
+  assert.ok(html.includes('cvss-table'))
+  assert.ok(html.includes('owasp-table'))
+  assert.match(html, /class="status-tag tested"/)
+  assert.match(html, /class="status-tag not-tested"/)
+  assert.match(html, /OWASP Top 10 2021 checklist/)
+  assert.match(html, /CVSS v3\.1 \/ NIST severity bands/)
+  assert.equal(model.charts.severity.total, 5)
+  assert.equal(model.charts.cvss.rows.length, 5)
+  assert.equal(model.charts.cvss.rows.find(row => row.key === 'critical').count, 1)
+  assert.equal(model.charts.cvss.rows.find(row => row.key === 'high').count, 1)
+  assert.equal(model.charts.cvss.rows.find(row => row.key === 'low').count, 1)
+  assert.equal(model.compliance.owasp.filter(item => item.status === 'tested').length, 3)
+  assert.equal(model.compliance.owasp.filter(item => item.status === 'not-tested').length, 7)
+
+  // Explicit engagement data is the only source of "not applicable".
+  const state = createReportState()
+  const explicit = buildReportModel(state, {
+    methodology: createReportMethodology(),
+    coverage: {
+      percent: 68,
+      byPhase: {},
+      byOwasp: [
+        { family: 'A03', percent: 100 },
+        { family: 'A10', percent: 0, applicable: false },
+      ],
+      testedWstg: [],
+    },
+  })
+  assert.equal(explicit.compliance.owasp.find(item => item.id === 'A10').status, 'not-applicable')
+  assert.ok(renderHtml(explicit).includes('status-tag not-applicable'))
+
+  const markdown = renderMarkdown(model)
+  assert.ok(markdown.includes('█'))
+  assert.ok(markdown.includes('░'))
+  const pdf = JSON.stringify(buildPdfBlocks(model))
+  assert.ok(pdf.includes('█'))
+  assert.ok(pdf.includes('Findings by severity'))
+  assert.ok(pdf.includes('OWASP Top 10 2021 checklist'))
+})
+
+/* --------------------- internal process is opt-in only ------------------ */
+
+test('client reports omit simulation, narrative, approvals, audit and phase process', async t => {
+  const state = createReportState()
+  const model = buildReportModel(state, { methodology: createReportMethodology() })
+  assert.equal(model.includeInternal, false)
+  for (const section of ['narrative', 'simulation', 'audit']) {
+    assert.ok(!model.sections.includes(section), `${section} must not be a default client section`)
+  }
+  const markdown = renderMarkdown(model)
+  const html = renderHtml(model)
+  const pdf = JSON.stringify(buildPdfBlocks(model))
+  for (const output of [markdown, html, pdf]) {
+    assert.ok(!output.includes('Attack Simulation'))
+    assert.ok(!output.includes('Attack Narrative'))
+    assert.ok(!output.includes('Approvals & Audit Appendix'))
+    assert.ok(!output.includes('Engagement timeline'))
+    assert.ok(!output.includes('ap-1'))
+    assert.ok(!output.includes('Approved once'))
+  }
+  // The client-safe appendix survives.
+  assert.ok(markdown.includes('Appendix — Tool inventory'))
+  assert.ok(markdown.includes('whatweb'))
+
+  const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-rt-internal-'))
+  t.after(() => fs.rmSync(stateDir, { recursive: true, force: true }))
+  const reports = createReports({
+    store: createReportStore(),
+    methodology: createReportMethodology(),
+    config: testConfig,
+    stateDir,
+    log: message => testLog.warn(message),
+  })
+  const internalResult = await reports.generate(SESSION_ID, { format: 'md', includeInternal: true })
+  const internal = fs.readFileSync(internalResult.file, 'utf8')
+  assert.ok(internal.includes('## Attack Simulation'))
+  assert.ok(internal.includes('## Attack Narrative'))
+  assert.ok(internal.includes('## Approvals & Audit Appendix'))
+  assert.ok(internal.includes('### Engagement timeline'))
+  assert.ok(internal.includes('Kill chain'))
+  assert.ok(internal.includes('ap-1'))
+  assert.ok(internal.includes('Approved once'))
+  assert.ok(internal.includes('sqlmap -u'))
+})
+
+test('renderProcessMarkdown exports the internal process record for the bundle', () => {
+  const state = createReportState()
+  const model = buildReportModel(state, { methodology: createReportMethodology() })
+  const markdown = renderProcessMarkdown(state)
+  assert.match(markdown, /^<!-- dsh-redteam:format=process engagement=ENG-2026-0042 -->/)
+  assert.ok(markdown.includes('# Engagement process record'))
+  assert.ok(markdown.includes('not part of the client report'))
+  assert.ok(markdown.includes('## Phase timeline'))
+  assert.ok(markdown.includes('Reconnaissance'))
+  assert.ok(markdown.includes('## Tool runs'))
+  assert.ok(markdown.includes('run-whatweb'))
+  assert.ok(markdown.includes('sqlmap -u'))
+  assert.ok(markdown.includes('## Approvals'))
+  assert.ok(markdown.includes('ap-1'))
+  assert.ok(markdown.includes('## Audit trail'))
+  assert.ok(markdown.includes('Event 430'))
+
+  // Accepts an already-built model too, is deterministic, and localizes.
+  assert.equal(renderProcessMarkdown(model), renderProcessMarkdown(model))
+  assert.match(renderProcessMarkdown(model), /^<!-- dsh-redteam:format=process/)
+  const ru = renderProcessMarkdown(state, 'ru')
+  assert.ok(ru.includes('Запись процесса работ'))
+  assert.ok(ru.includes('Хронология этапов'))
+  assert.ok(ru.includes('Журнал аудита'))
+  assert.ok(ru.includes('ENG-2026-0042'))
+  assert.ok(!ru.includes('## Phase timeline'))
+})
+
+/* ---------------------- responsive layout verification ------------------ */
+
+function discoverChromium() {
+  const roots = [
+    path.join(os.homedir(), '.cache', 'ms-playwright'),
+    process.env.PLAYWRIGHT_BROWSERS_PATH,
+  ].filter(Boolean)
+  const candidates = []
+  for (const root of roots) {
+    let entries = []
+    try {
+      entries = fs.readdirSync(root)
+    } catch {
+      continue
+    }
+    // Prefer the headless shell when the full browser is unavailable.
+    entries.sort((a, b) => (a.includes('headless') ? -1 : 0) - (b.includes('headless') ? -1 : 0))
+    for (const entry of entries) {
+      if (!entry.startsWith('chromium')) continue
+      for (const rel of [
+        'chrome-linux/headless_shell',
+        'chrome-linux/chrome',
+        'chrome-linux64/chrome',
+      ]) {
+        const candidate = path.join(root, entry, rel)
+        if (fs.existsSync(candidate)) candidates.push(candidate)
+      }
+    }
+  }
+  return candidates[0] ?? null
+}
+
+async function measureOverflow(executable, html, widths) {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-rt-overflow-'))
+  const child = spawn(
+    executable,
+    [
+      '--headless',
+      '--no-sandbox',
+      '--disable-gpu',
+      '--disable-dev-shm-usage',
+      '--remote-debugging-port=0',
+      `--user-data-dir=${profile}`,
+      'about:blank',
+    ],
+    { stdio: 'ignore' },
+  )
+  const cleanup = () => {
+    try {
+      child.kill('SIGKILL')
+    } catch {}
+    fs.rmSync(profile, { recursive: true, force: true })
+  }
+  try {
+    const portFile = path.join(profile, 'DevToolsActivePort')
+    let port = 0
+    for (let attempt = 0; attempt < 120 && !port; attempt += 1) {
+      try {
+        port = Number(fs.readFileSync(portFile, 'utf8').split('\n')[0]) || 0
+      } catch {}
+      if (!port) await new Promise(resolve => setTimeout(resolve, 100))
+    }
+    if (!port) throw new Error('Chromium did not expose a debugging port')
+    const version = await fetch(`http://127.0.0.1:${port}/json/version`).then(response => response.json())
+    const socket = new WebSocket(version.webSocketDebuggerUrl)
+    await new Promise((resolve, reject) => {
+      socket.onopen = resolve
+      socket.onerror = reject
+    })
+    let messageId = 0
+    const pending = new Map()
+    const send = (method, params = {}, session = null) =>
+      new Promise((resolve, reject) => {
+        messageId += 1
+        pending.set(messageId, { resolve, reject })
+        socket.send(JSON.stringify({ id: messageId, method, params, ...(session ? { sessionId: session } : {}) }))
+      })
+    socket.onmessage = event => {
+      const message = JSON.parse(event.data)
+      const waiter = pending.get(message.id)
+      if (!waiter) return
+      pending.delete(message.id)
+      if (message.error) waiter.reject(new Error(JSON.stringify(message.error)))
+      else waiter.resolve(message.result)
+    }
+    const { targetId } = await send('Target.createTarget', { url: 'about:blank' })
+    const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true })
+    const call = (method, params) => send(method, params, sessionId)
+    await call('Page.enable')
+    const results = []
+    for (const width of widths) {
+      await call('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 1000,
+        deviceScaleFactor: 1,
+        mobile: width <= 430,
+      })
+      await call('Page.navigate', {
+        url: `data:text/html;base64,${Buffer.from(html, 'utf8').toString('base64')}`,
+      })
+      await new Promise(resolve => setTimeout(resolve, 250))
+      const measured = await call('Runtime.evaluate', {
+        returnByValue: true,
+        expression: `(function () {
+          var viewport = document.documentElement.clientWidth;
+          var offenders = [];
+          var nodes = document.querySelectorAll('body *');
+          for (var index = 0; index < nodes.length; index += 1) {
+            var node = nodes[index];
+            var rect = node.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) continue;
+            if (rect.right <= viewport + 1) continue;
+            var scroller = false;
+            var parent = node.parentElement;
+            while (parent && parent !== document.body) {
+              var style = window.getComputedStyle(parent);
+              if ((style.overflowX === 'auto' || style.overflowX === 'scroll') &&
+                  parent.getBoundingClientRect().right <= viewport + 1) {
+                scroller = true;
+                break;
+              }
+              parent = parent.parentElement;
+            }
+            if (!scroller) offenders.push(node.tagName + '.' + String(node.className || '').slice(0, 60) + ' @ ' + Math.round(rect.right));
+            if (offenders.length > 4) break;
+          }
+          return JSON.stringify({
+            viewport: viewport,
+            layoutWidth: document.documentElement.clientWidth,
+            documentWidth: document.documentElement.scrollWidth,
+            bodyWidth: document.body.scrollWidth,
+            offenders: offenders
+          });
+        })()`,
+      })
+      results.push({ width, ...JSON.parse(measured.result.value) })
+    }
+    socket.close()
+    return results
+  } finally {
+    cleanup()
+  }
+}
+
+test('HTML has zero horizontal overflow at 320, 430 and 820 px', async t => {
+  const executable = discoverChromium()
+  if (!executable) return t.skip('Chromium is not available for layout measurement')
+  const state = withEvidence(evidenceItems())
+  const model = buildReportModel(state, {
+    methodology: createReportMethodology(),
+    branding: BRANDING,
+  })
+  const html = renderHtml(model, {
+    images: [
+      {
+        id: 'ev-0001',
+        title: 'Screenshot',
+        target: 'portal.acme.test',
+        sha256: 'a'.repeat(64),
+        dataUri: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==',
+      },
+    ],
+  })
+  const measured = await measureOverflow(executable, html, [320, 430, 820])
+  for (const result of measured) {
+    assert.ok(
+      result.documentWidth <= result.layoutWidth + 1,
+      `document overflows at ${result.width}px: ${result.offenders.join('; ')}`,
+    )
+    assert.ok(
+      result.bodyWidth <= result.layoutWidth + 1,
+      `body overflows at ${result.width}px: ${result.offenders.join('; ')}`,
+    )
+    assert.deepEqual(result.offenders, [], `elements overflow at ${result.width}px`)
+  }
+  // The static stylesheet states the same guarantee for reviewers.
+  const style = /<style>([\s\S]*?)<\/style>/.exec(html)?.[1] ?? ''
+  assert.match(style, /@media \(max-width:820px\)/)
+  assert.match(style, /@media \(max-width:430px\)/)
+  assert.match(style, /@media \(max-width:640px\)/)
+  assert.match(style, /overflow-wrap:anywhere/)
+  assert.match(style, /\.table-wrap\{[^}]*overflow-x:auto/)
+  assert.match(style, /min-width:0/)
+})
+
+/* -------------------- QA round 2 report regressions --------------------- */
+
+test('evidence register renders one section heading in Markdown, HTML and PDF', () => {
+  const model = buildReportModel(withEvidence(evidenceItems()), {
+    methodology: createReportMethodology(),
+  })
+  const markdown = renderMarkdown(model)
+  assert.equal((markdown.match(/^## Evidence register$/gm) ?? []).length, 1)
+  assert.equal((markdown.match(/^### Evidence register$/gm) ?? []).length, 0)
+
+  const html = renderHtml(model)
+  assert.equal((html.match(/<h2>Evidence register<\/h2>/g) ?? []).length, 1)
+
+  const blocks = buildPdfBlocks(model)
+  assert.equal(blocks.filter(block => block.type === 'h2' && block.text === 'Evidence register').length, 1)
+  assert.equal(blocks.filter(block => block.type === 'h3' && block.text === 'Evidence register').length, 0)
+})
+
+test('classification and distribution agree on cover, document control and footer', () => {
+  const state = createReportState()
+  const model = buildReportModel(state, { methodology: createReportMethodology() })
+  assert.equal(model.meta.classification, 'CONFIDENTIAL')
+  assert.equal(model.authorization.classification, 'CONFIDENTIAL')
+  assert.equal(model.authorization.distribution, 'Authorized distribution only.')
+
+  const html = renderHtml(model)
+  assert.ok(html.includes('class="classification">CONFIDENTIAL<'))
+  assert.match(html, /<dt>Classification<\/dt><dd>CONFIDENTIAL<\/dd>/)
+  assert.match(html, /Generated by<\/dt><dd>DSH Red Team<\/dd>/)
+  assert.doesNotMatch(html, /Generated by<\/dt><dd>\d{4}-\d{2}-\d{2}/)
+  assert.ok(!html.includes('[CLASSIFICATION]'))
+  assert.ok(!html.includes('[DISTRIBUTION]'))
+  assert.ok(html.includes('Authorized distribution only.'))
+
+  const markdown = renderMarkdown(model)
+  assert.ok(markdown.includes('| Classification | CONFIDENTIAL |'))
+  assert.ok(markdown.includes('| Distribution | Authorized distribution only. |'))
+  assert.ok(markdown.includes('| Generated by | DSH Red Team |'))
+  assert.ok(!markdown.includes('[CLASSIFICATION]'))
+  assert.ok(!markdown.includes('[DISTRIBUTION]'))
+
+  // The bracket tokens remain available on the explicit opt-in template page.
+  const template = buildReportModel(state, {
+    methodology: createReportMethodology(),
+    includeTemplate: true,
+  })
+  assert.equal(template.branding.tokens.length, 12)
+  const templateHtml = renderHtml(template)
+  for (const token of BRANDING_TOKENS) {
+    assert.ok(templateHtml.includes(token), `template page is missing ${token}`)
+  }
+})
+
+test('OWASP status requires coverage or recorded finding evidence, not seed presence', () => {
+  const state = createReportState()
+  state.findings = []
+  state.nodes = state.nodes.filter(node => node.type !== 'finding')
+  const seeded = buildReportModel(state, {
+    methodology: createReportMethodology(),
+    coverage: {
+      percent: 0,
+      byPhase: [],
+      byOwasp: Object.fromEntries(
+        ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10'].map(id => [id, 0]),
+      ),
+      testedWstg: [],
+    },
+  })
+  assert.equal(seeded.compliance.owasp.filter(item => item.status === 'tested').length, 0)
+  assert.equal(seeded.compliance.owasp.filter(item => item.status === 'not-tested').length, 10)
+
+  const withFindings = buildReportModel(createReportState(), {
+    methodology: createReportMethodology(),
+    coverage: { percent: 0, byPhase: [], byOwasp: {}, testedWstg: [] },
+  })
+  assert.equal(withFindings.compliance.owasp.find(item => item.id === 'A03').status, 'tested')
+  assert.equal(withFindings.compliance.owasp.find(item => item.id === 'A10').status, 'not-tested')
+
+  const explicit = buildReportModel(state, {
+    methodology: createReportMethodology(),
+    coverage: {
+      percent: 20,
+      byPhase: [],
+      byOwasp: [
+        { family: 'A10', status: 'tested' },
+        { family: 'A04', status: 'not-tested' },
+      ],
+      testedWstg: [],
+    },
+  })
+  assert.equal(explicit.compliance.owasp.find(item => item.id === 'A10').status, 'tested')
+  assert.equal(explicit.compliance.owasp.find(item => item.id === 'A04').status, 'not-tested')
+})
+
+test('WSTG coverage falls back to finding evidence when state coverage is empty', () => {
+  const state = createReportState()
+  state.coverage = { percent: 0, testedWstg: [], byOwasp: {} }
+  const findings = state.findings
+  findings[3].wstg = []
+  findings[4].wstg = []
+  assert.equal(findings.filter(node => (node.wstg ?? []).length).length, 3)
+
+  const model = buildReportModel(state, { methodology: createReportMethodology() })
+  assert.equal(model.methodology.coverage.testedWstg.length, 3)
+  assert.equal(model.metrics.wstg.count, 3)
+  assert.equal(model.metrics.wstg.percent, 60)
+  assert.equal(model.compliance.testedWstg.length, 3)
+  const markdown = renderMarkdown(model)
+  assert.ok(markdown.includes('Tested WSTG checks: WSTG-CRYP-01, WSTG-INPV-02, WSTG-INPV-05'))
+  assert.ok(markdown.includes('Overall WSTG coverage: 60%.'))
+})
+
+test('findings use friendly sequential display ids while machine ids and anchors stay stable', () => {
+  const state = createReportState()
+  state.nodes = state.nodes.filter(node => node.type !== 'finding')
+  state.findings = [
+    { id: 'nd_alpha', type: 'finding', title: 'Alpha', severity: 'low', cvss: 3.1, owasp: 'A05:2021', wstg: ['WSTG-CONF-01'], asset: 'asset-web', status: 'open' },
+    { id: 'nd_beta', type: 'finding', title: 'Beta', severity: 'critical', cvss: 9.8, owasp: 'A03:2021', wstg: ['WSTG-INPV-05'], asset: 'asset-web', status: 'exploited' },
+    { id: 'nd_gamma', type: 'finding', title: 'Gamma', severity: 'medium', cvss: 5.3, owasp: 'A02:2021', wstg: [], asset: 'asset-api', status: 'verified' },
+  ]
+  const model = buildReportModel(state, { methodology: createReportMethodology() })
+  assert.deepEqual(model.findings.map(finding => finding.displayId), ['F-01', 'F-02', 'F-03'])
+  assert.deepEqual(model.findings.map(finding => finding.id), ['nd_beta', 'nd_gamma', 'nd_alpha'])
+  assert.equal(new Set(model.findings.map(finding => finding.displayId)).size, 3)
+
+  const markdown = renderMarkdown(model)
+  assert.ok(markdown.includes('### F-01 — Beta'))
+  assert.ok(!markdown.includes('### nd_beta — Beta'))
+  const html = renderHtml(model)
+  assert.match(html, /id="finding-nd_beta"/)
+  assert.match(html, /class="finding-id">F-01</)
+  assert.ok(!html.includes('class="finding-id">nd_beta<'))
+  const blocks = buildPdfBlocks(model)
+  assert.ok(JSON.stringify(blocks).includes('F-01 — Beta'))
+
+  const json = JSON.parse(renderJson(model))
+  assert.deepEqual(json.findings.map(finding => finding.id), ['nd_beta', 'nd_gamma', 'nd_alpha'])
+  assert.deepEqual(json.findings.map(finding => finding.displayId), ['F-01', 'F-02', 'F-03'])
+})
+
+test('business impact uses the recorded field and a concise fallback, without inventing facts', () => {
+  const state = createReportState()
+  state.nodes = state.nodes.filter(node => node.type !== 'finding')
+  state.findings = [
+    { id: 'nd_impact', type: 'finding', title: 'Recorded impact', severity: 'high', cvss: 8.1, impact: 'Customer account takeover is possible.', asset: 'asset-web', status: 'verified' },
+    { id: 'nd_noimpact', type: 'finding', title: 'No impact', severity: 'low', cvss: 3.1, asset: 'asset-api', status: 'open' },
+  ]
+  const model = buildReportModel(state, { methodology: createReportMethodology() })
+  const withImpact = model.executive.topIssues.find(issue => issue.id === 'nd_impact')
+  const withoutImpact = model.executive.topIssues.find(issue => issue.id === 'nd_noimpact')
+  assert.equal(withImpact.impact, 'Customer account takeover is possible.')
+  assert.equal(withoutImpact.impact, 'Not recorded')
+  assert.ok(!JSON.stringify(model.executive).includes('No business impact statement was recorded'))
+
+  const markdown = renderMarkdown(model)
+  assert.ok(markdown.includes('**Business impact:** Customer account takeover is possible.'))
+  assert.ok(markdown.includes('**Business impact:** Not recorded'))
+  const html = renderHtml(model)
+  assert.ok(html.includes('Customer account takeover is possible.'))
+  assert.ok(html.includes('<h4>Business impact</h4><p>Not recorded</p>'))
 })

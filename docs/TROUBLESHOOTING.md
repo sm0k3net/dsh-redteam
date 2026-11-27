@@ -55,8 +55,8 @@ before filing an issue.
 5. You are on a global page (Settings, Plugin Manager) that hides the sidebar. The panel is
    per-session; return to a session and press **+**.
 
-The plugin's own activation line is `[dsh-redteam] ready (dsh-redteam, mode safe, state
-/…)`; if it is absent from the startup output, the bundle never mounted.
+The plugin's own activation line is `[dsh-redteam] ready (dsh-redteam, mode <default|safe>,
+state /…)`; if it is absent from the startup output, the bundle never mounted.
 
 ## The panel says "docker unavailable"
 

@@ -49,30 +49,36 @@ installed tools, not engagement state, which never lives in the container.
 
 ## Curated catalogue
 
-The catalogue is a planning aid, not an allowlist: any Kali package can be installed. It has **31
-entries**. README and CHANGELOG still say 29, predating `arjun` and `nuclei`; code and tests assert 31.
+The catalogue is a planning aid, not an allowlist: any Kali package can be installed. It has **47
+entries**. `pentest_tool_inventory` reports each entry's installed state against the running
+container, so a catalogue miss is visible rather than silent.
 
 | Category | Tools |
 |---|---|
-| Scanning | `nmap`, `masscan`, `nuclei` |
-| Recon | `amass`, `subfinder`, `httpx`, `dnsx` |
-| Web | `whatweb`, `zaproxy`, `nikto` |
+| Scanning | `nmap`, `masscan`, `nuclei`, `naabu` |
+| Recon | `amass`, `subfinder`, `httpx`, `dnsx`, `katana`, `gau`, `gospider`, `hakrawler` |
+| Web | `whatweb`, `zaproxy`, `nikto`, `wpscan` |
 | Exploitation | `sqlmap`, `metasploit-framework`, `searchsploit` |
 | Fuzzing | `gobuster`, `ffuf`, `wfuzz`, `feroxbuster` |
-| Active Directory | `crackmapexec`, `impacket`, `responder` |
+| Active Directory | `crackmapexec`, `impacket`, `responder`, `certipy`, `bloodhound-python`, `enum4linux-ng`, `evil-winrm`, `ldapsearch`, `smbclient`, `rpcclient` |
 | Passwords | `hydra`, `john`, `hashcat` |
 | Tunneling | `chisel`, `ligolo-ng` |
 | Utilities | `netcat-openbsd`, `socat`, `curl`, `wget`, `jq` |
-| API | `arjun` |
+| API | `arjun`, `paramspider` |
+| Network / interception | `mitmproxy`, `bettercap` |
 
 Catalogue names are not always binary names; the executor maps them before spawning, so
 `metasploit-framework` runs `msfconsole`, `searchsploit` comes from the `exploitdb` package,
 `httpx` from `httpx-toolkit`, `crackmapexec` from `netexec` (`nxc`), `impacket` from
-`python3-impacket` (`impacket-secretsdump`) and `ligolo-ng` from `ligolo-proxy`. A `127` means the
-mapped binary is genuinely absent.
+`python3-impacket` (`impacket-secretsdump`), `ligolo-ng` from `ligolo-proxy`, `gau` from the
+`getallurls` package (binary `getallurls`), `certipy` from `certipy-ad`, `bloodhound-python` from
+`bloodhound.py`, `ldapsearch` from `ldap-utils` and `rpcclient` from `smbclient`. A `127` means
+the mapped binary is genuinely absent.
 
 The inventory reports installed state, version, size and source (`dpkg`, `path` or `catalog`) per
-entry. `pentest_tool_inventory` with `refresh:true` re-queries the container.
+entry. Nuclei ships no templates in the apt package: run `nuclei -update-templates` once (or
+`pentest_exec({ tool: "nuclei", args: ["-update-templates"] })`); templates land in
+`/root/.local/nuclei-templates` (`-tl` lists them without scanning). `pentest_tool_inventory` with `refresh:true` re-queries the container.
 
 ## Setup, install, search, remove
 

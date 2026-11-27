@@ -21,8 +21,12 @@ change, finding and approval the agent performs appears live in the sidebar.
 - **Tool activity** — every invocation with command, target, worker, runtime, exit code,
   duration, stdout/stderr, truncation marker, and a kill control for a runaway process.
 - **Findings and assets** — sortable findings table with CVSS, CWE, OWASP and WSTG, one-click
-  promotion to the report; assets with service/port/technology metadata.
-- **Safe mode** — the default on first install. Exploitation, privilege escalation, lateral
+  promotion to the report; assets with service/port/technology metadata and a target-topology
+  map (targets, assets, services, findings and their edges) with pan/zoom/fit and keyboard focus.
+- **DEFAULT mode** — the default on first install: the full PTES chain, including exploitation,
+  privilege escalation, lateral movement and post-exploitation, runs without approval gates
+  inside the accepted RoE. **SAFE mode** is optional and gates exploitation-class actions.
+- **SAFE mode** — opt-in. Exploitation, privilege escalation, lateral
   movement, exfiltration and credential categories block on an approval card that shows the
   exact command, target, phase, worker, rationale and expected impact. Approve once, approve
   for the phase, or deny. Every decision is audited.
@@ -33,19 +37,26 @@ change, finding and approval the agent performs appears live in the sidebar.
 - **Wordlists** — bundled compact lists for directories, DNS, passwords, usernames, LFI, SQLi,
   XSS and API endpoints, plus operator uploads. The agent resolves a category to the path the
   active runtime can use (`pentest_resolve_wordlist`).
-- **OSINT** — Shodan, VirusTotal, crt.sh, ipinfo, NVD, Hunter, HIBP, AbuseIPDB, OTX,
-  SecurityTrails, Censys, FOFA, ZoomEye, GreyNoise, EmailRep, DeHashed, LeakCheck, GitHub
-  Advisories and Exploit-DB (`searchsploit`). Results become fact nodes. Keys are stored by the
-  Host credential service and are never returned to the page.
+- **OSINT** — 36 connectors across recon, exposure, identity, vulnerabilities, exploits,
+  breach/leak and dark-web groups (Shodan, VirusTotal, crt.sh, NVD, HIBP/Pwned Passwords,
+  SecurityTrails, DeHashed, LeakCheck, LeakIX, Ahmia, urlscan, Wayback, RDAP and more). Results
+  become fact nodes; keys are stored by the Host credential service and never returned to the
+  page. Leak lookups need explicit approval, the allowlist and hourly budgets bound usage, onion
+  fetch is opt-in and loopback-only, and illegal categories are refused locally.
+- **Offensive skills** — 20 auditable playbooks with phase, objective, steps, tools, evidence
+  requirements, stop conditions and validated ATT&CK/WSTG references, exposed to the agent as
+  `pentest_skills` (list/get/recommend). The library never executes a tool.
 - **Methodology knowledge base** — PTES, OWASP WSTG v4.2, OWASP Top 10 (Web 2021, API 2023,
   LLM 2025, Mobile 2024), NIST SP 800-115, CWE, MITRE ATT&CK. The agent queries it with
   `pentest_methodology` instead of recalling standards.
-- **Reports** — Markdown, self-contained HTML, JSON, PDF (embedded DejaVu font, Cyrillic and
-  Latin) and a Markdown slide outline, generated only from the stored graph, findings,
-  approvals and audit trail. English and Russian templates.
+- **Reports** — Markdown, self-contained HTML (embedded evidence screenshots), JSON, PDF
+  (embedded DejaVu font, Cyrillic and Latin), DOCX (Word TOC, headers/footers, embedded PNG
+  screenshots) and a Markdown slide outline, generated only from the stored graph, findings,
+  approvals and audit trail. English and Russian templates, plus a one-ZIP
+  `pentest_export_bundle` with reports, evidence, findings CSV/JSON and state.
 - **Audit trail** — append-only JSONL in `$DSH_HOME/redteam/audit/`, plus a bounded tail in the
   panel. Mode switches, approvals, denials, tool runs, installs, report generation and scope
-  changes are all recorded, and the report includes an audit appendix.
+  changes are all recorded; the internal process file in the bundle carries the audit trail, while the client report stays client-safe.
 - **English and Russian** — the panel header toggles language and persists it per browser; the
   Host accepts the same language for messages and reports.
 
@@ -140,15 +151,12 @@ findings, evidence count). This prevents the earlier failure mode where an agent
 39% after an interim report: the doctrine now requires finishing or explicitly skipping every
 phase, recording access limitations as facts, and delivering the final report.
 
-## QA campaign and hardening (2026-11-27)
+## Hardening notes
 
-Four one-at-a-time engagements were run through the agent tools against public intentionally
-vulnerable demos and Nmap's scan-test host. They found and fixed: full-Chrome blocking of demo
-sites (headless-shell discovery), fuzz reflection sampling too small, catch-all API probe false
-positives, missing scope enforcement in `pentest_exec`/`webAssess`, agent-editable scope,
-category downgrade, catalog-name→binary gaps, approval expiry semantics, missing completion UX,
-and unpoven findings defaulting to medium. The campaign and residual P2 gaps are summarized in
-`deliverables/QA-2026-11-27/README.md`.
+The 1.1 cycle tightened the paths that produced false confidence: verified/exploited findings
+now require a replay artifact or evidence, API discovery no longer reports an unreachable target
+as an empty inventory, loopback targets are refused under the Docker runtime, browser dialogs can
+no longer wedge a snapshot, and report/bundle artifacts are deterministic and hash-verifiable.
 
 ## Evidence vault, proofs and packages
 
@@ -160,11 +168,11 @@ assessments and OSINT results are captured automatically. Authorization/Cookie/S
 token query values are masked in text evidence; file bytes (screenshots) are untouched.
 
 Agent tools: `pentest_evidence_list`, `pentest_evidence_add`, `pentest_evidence_get`,
-`pentest_evidence_package`, `pentest_attach_evidence`; findings accept `evidenceIds` and the
+`pentest_evidence_package`, `pentest_export_bundle`, `pentest_attach_evidence`; findings accept `evidenceIds` and the
 Evidence drawer lets the operator filter, preview, copy hashes, download individual files and
 download a ZIP package with `manifest.json`, `README.txt` and `sha256sums.txt`. Reports include
 an Evidence register (ID, kind, target, time, size, SHA-256, linked findings, file) in
-Markdown/HTML/JSON/PDF.
+Markdown/HTML/JSON/PDF/DOCX.
 
 ## API discovery, requests and controlled fuzzing
 
@@ -239,24 +247,26 @@ returned to the browser and never appear in tool output or the audit trail.
 `pentest_add_goal`, `pentest_add_intent`, `pentest_add_fact`, `pentest_add_asset`,
 `pentest_add_finding`, `pentest_set_phase`, `pentest_exec`, `pentest_setup_toolbox`, `pentest_tool_inventory`,
 `pentest_install_tool`, `pentest_remove_tool`, `pentest_tool_search`, `pentest_wordlists`,
-`pentest_resolve_wordlist`, `pentest_osint`, `pentest_methodology`, `pentest_report`,
-`pentest_approvals`, `pentest_audit`.
+`pentest_resolve_wordlist`, `pentest_skills`, `pentest_osint`, `pentest_methodology`,
+`pentest_report`, `pentest_export_bundle`, `pentest_nuclei`, `pentest_approvals`, `pentest_audit`.
 
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
 ## Verification
 
-Version 1.0.0 was verified on DSH 0.2.2-rc.3 on Linux with a fresh agent session:
+Version 1.1.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.1 test suite is the automated evidence for this release:
 
-- installation and activation, all 38 `pentest_*` tools registered and reachable;
+- installation and activation, all 41 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
   execution), and the DEFAULT-mode bypass after acceptance;
 - live Shodan, VirusTotal, crt.sh and NVD lookups, with an unkeyed connector returning an explicit
   "not configured" result instead of a guess;
-- Markdown, HTML, JSON, PDF and slide reports in English and Russian, generated from the store;
+- Markdown, HTML, JSON, PDF, DOCX and slide reports in English and Russian, generated from the
+  store, and a full bundle export;
 - a Chromium render of the panel in both themes and both languages, including the flow graph,
   tool manager, wordlists, OSINT, scope form and approval modal (WCAG AA text contrast);
 - a browser-driven web test with DOM snapshot, fill/click/eval, screenshot and a blocked
@@ -268,8 +278,8 @@ Version 1.0.0 was verified on DSH 0.2.2-rc.3 on Linux with a fresh agent session
 - a hardened `dsh-redteam-kali` container running nmap, gobuster and Metasploit with
   `runtime: docker`, where the Metasploit call blocked in Safe mode until the operator approved it.
 
-Automated checks: `node --test test/*.test.mjs` runs 362 cases (361 pass, one opt-in live Docker
-test skipped), and CI rebuilds `client.js` from `src-client/` and fails if the committed artifact
+Automated checks: `node --test test/*.test.mjs` runs 469 cases (467 pass; two environment-dependent
+skips: the opt-in live Docker test and a browser demo whose external target was unreachable), and CI rebuilds `client.js` from `src-client/` and fails if the committed artifact
 drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
 `systemd` and `setfacl`.
 

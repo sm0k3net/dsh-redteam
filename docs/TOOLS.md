@@ -1,6 +1,6 @@
 # Agent tools
 
-All 38 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 41 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
@@ -8,6 +8,7 @@ reference the agent works from; the operator's equivalent controls are described
 - [Result and error contract](#result-and-error-contract)
 - [Engagement and graph](#engagement-and-graph)
 - [Execution and toolbox](#execution-and-toolbox)
+- [Toolset catalogue](#toolset-catalogue)
 - [Wordlists](#wordlists)
 - [Web and API testing](#web-and-api-testing)
 - [Evidence](#evidence)
@@ -371,6 +372,128 @@ Search the Kali package index for installable security tools.
 - Searches `apt-cache` inside the container; a host-mode profile searches the host index instead.
 
 
+## Toolset catalogue
+
+The Kali controller keeps a curated catalogue of 47 tools. Each entry maps an
+operator-facing name to the Debian/Kali package, the real binary and a safe
+version probe; `pentest_exec` accepts either the catalogue name or the binary
+and always resolves aliases before spawning. `pentest_tool_inventory` reports
+`installed`, `version` and the runtime (Docker container or degraded host).
+
+Install with `pentest_install_tool` (for example `package: "katana"`); never run
+apt on the host. The additions below were installed and verified in
+`dsh-redteam-kali` on Kali 2026.3.
+
+| Catalogue | apt package | Binary | Version probe | Purpose |
+|---|---|---|---|---|
+| `katana` | `katana` | `katana` | `-version` | JavaScript-aware crawler: follows links, forms and script-sourced endpoints, optionally headless. Use after `subfinder`/`httpx` to build an endpoint inventory. |
+| `gau` | `getallurls` | `getallurls` | `--version` | Fetches known URLs from Wayback, OTX and Common Crawl. Use to recover historical endpoints, parameters and forgotten files for the in-scope domain. |
+| `gospider` | `gospider` | `gospider` | `--version` | Fast concurrent crawler for links, script URLs, sitemaps and robots entries. Pairs with `httpx` and `gau` during content discovery. |
+| `hakrawler` | `hakrawler` | `hakrawler` | none (`[]`) | Minimal stdin-driven link crawler; pipe URLs into it. Deliberately has no `-version` flag — the bare binary prints a usage hint and the container inventory reports the dpkg version (2.1). |
+| `naabu` | `naabu` | `naabu` | `-version` | Fast TCP port scanner for pre-enumeration; emits host:port pairs for `httpx` or `nmap -sV`. |
+| `paramspider` | `paramspider` | `paramspider` | `-h` | Extracts and classifies query parameters from archived URLs; feeds `arjun`, `ffuf` or `sqlmap` parameter testing. |
+| `wpscan` | `wpscan` | `wpscan` | `--version` | WordPress enumeration and vulnerability matching (plugins, themes, users, versions). Requires an API token for vulnerability data; scope the target to the blog root. |
+
+Additional notes:
+
+- `gau` is the catalogue name; Kali packages it as `getallurls`, which installs
+  the binary of the same name. `pentest_exec({ tool: "gau" })` resolves to
+  `getallurls`, and both names are accepted by the catalogue lookup.
+- `paramspider` has no version flag; `-h` is a safe usage probe. Docker
+  inventory reports its package version (1.0.1-3).
+- `naabu`/`katana`/`gospider` print a ProjectDiscovery banner before the version;
+  the parser keeps the `v1.8.0`/`v1.1.6` style token intact.
+
+### Active Directory, SMB and interception additions
+
+Installed and verified in `dsh-redteam-kali` on Kali 2026.3 (arm64) on
+2026-11-27. Versions are the installed `dpkg` versions; the version probe is
+safe and never touches a target.
+
+| Catalogue | apt package | Binary | Version probe | Installed version | Purpose |
+|---|---|---|---|---|---|
+| `certipy` | `certipy-ad` | `certipy-ad` | `--version` | 5.1.0 | AD Certificate Services enumeration and abuse: find vulnerable templates/CAs, request and relay certificates, and recover accounts. |
+| `bloodhound-python` | `bloodhound.py` | `bloodhound-python` | `--help` | 1.9.0 | Python BloodHound collector: gathers AD users, groups, sessions, ACLs and trusts and writes importable JSON; no Neo4j needed for collection. |
+| `enum4linux-ng` | `enum4linux-ng` | `enum4linux-ng` | `-h` | 1.3.10 | Modern SMB/NetBIOS/RPC enumeration: users, groups, shares, password policy and OS info in one pass. |
+| `evil-winrm` | `evil-winrm` | `evil-winrm` | `--version` | 4.1 | WinRM shell with file upload/download and in-memory PowerShell; use only with recovered or authorized credentials. |
+| `ldapsearch` | `ldap-utils` | `ldapsearch` | `-VV` | 2.6.14 | Raw LDAP queries against AD/OpenLDAP: naming contexts, object attributes and ACLs for directory enumeration. |
+| `smbclient` | `smbclient` | `smbclient` | `--version` | 4.25.1 | SMB share listing, anonymous/credentialed file access and targeted file pulls. |
+| `rpcclient` | `smbclient` | `rpcclient` | `--version` | 4.25.1 | MS-RPC enumeration (users, groups, domains, printers) over a null or authenticated SMB session. |
+| `mitmproxy` | `mitmproxy` | `mitmproxy` | `--version` | 12.2.3 | TLS-intercepting HTTP(S) proxy for authorized client testing, request replay and traffic capture; needs its CA trusted by the client and an explicit port bind. |
+| `bettercap` | `bettercap` | `bettercap` | `-version` | 2.41.5 | Network MITM/recon framework (ARP/DNS spoofing, sniffing, HTTP(S) proxy). Category `network`; requires `CAP_NET_RAW`/`CAP_NET_ADMIN` and explicit authorization for the segment. |
+
+Notes and caveats:
+
+- Install each entry through the tool manager with its exact apt package:
+  `pentest_install_tool({ package: "certipy-ad" })`,
+  `{ package: "bloodhound.py" }`, `{ package: "enum4linux-ng" }`,
+  `{ package: "evil-winrm" }`, `{ package: "ldap-utils" }`,
+  `{ package: "smbclient" }`, `{ package: "mitmproxy" }` and
+  `{ package: "bettercap" }`. Never run `apt` on the host; the controller
+  installs inside `dsh-redteam-kali` only.
+- For a disposable dev container the same set is one command inside it:
+  `apt-get install -y certipy-ad bloodhound.py enum4linux-ng evil-winrm ldap-utils smbclient mitmproxy bettercap`.
+- `certipy` is only packaged as `certipy-ad`; the catalogue name is `certipy`
+  and `pentest_exec({ tool: "certipy" })` resolves to the `certipy-ad` binary.
+  Do not confuse it with the unrelated `python3-certipy` 0.2.x package.
+- `bloodhound-python` is the collector only: it writes JSON for BloodHound.
+  The `neo4j` package is a database server, not a playbook tool, so it is not a
+  catalogue entry; run it separately in a lab if the operator wants the graph UI.
+  `bloodhound-python -h` is the safe probe; collection needs credentials, a
+  domain, a name server and an explicitly authorized target DC.
+- `rpcclient` has no package of its own — it is installed by `smbclient` and is
+  a separate catalogue entry so the correct binary is executed.
+- `enum4linux-ng` has no clean `--version` flag: `--version` prints the usage
+  banner, while `-h` prints `ENUM4LINUX - next generation (v1.3.10)`. The
+  catalogue uses `-h` and the inventory reports the `dpkg` version.
+- `bettercap -version` writes color/terminal warnings to stderr before the
+  version line; the parser skips those and keeps `2.41.5`. Running it without
+  a caplet starts an interactive session, so only use version/help probes or a
+  scoped `-eval` command.
+- `mitmproxy` and `bettercap` are active interception tools: they belong to
+  `web`/`network` and still pass the normal scope and category gates, but the
+  operator must authorize the network segment or client device explicitly.
+- Installing this set pulled ~70 dependency packages (Ruby for `evil-winrm`,
+  Python for `mitmproxy`, `iptables`/wireless helpers for `bettercap`). The
+  controller's post-install apt cleanup keeps the image from retaining lists.
+
+### Nuclei templates
+
+The `nuclei` apt package does not ship templates. Install them once inside the
+container:
+
+```
+pentest_exec({ tool: "nuclei", args: ["-update-templates"] })
+```
+
+They land in `/root/.local/nuclei-templates` (89 MB, 14 065 templates at the
+time of writing). Verify locally without scanning a target:
+
+```
+pentest_exec({ tool: "nuclei", args: ["-tl", "-disable-update-check"] })
+```
+
+`-tl` only lists installed templates. `-update-templates` requires outbound
+HTTPS from the container; if it is blocked, mount or copy a template tree to
+`/root/.local/nuclei-templates` and re-run the list command.
+
+### Known unavailable (Kali 2026.3)
+
+| Tool | Status | Alternative |
+|---|---|---|
+| `jsluice` | No apt or pip package in the image, and no Go toolchain. | Mine JavaScript endpoints with `katana` and `gospider`, then filter with `grep`/`jq`. |
+| `waybackurls` | No apt package. | `gau`/`getallurls` covers Wayback plus OTX and Common Crawl. |
+| `nuclei-templates` | Not an apt package (templates are data, not a tool). | `nuclei -update-templates` as above. |
+| `kerbrute` | No `kerbrute`/`kerbrute-bin` package in the Kali 2026.3 index; no Go toolchain in the image to build it. | Use `impacket` Kerberos tooling already in the catalogue (`impacket-GetNPUsers`, `impacket-GetUserSPNs`) or `nxc kerberos` for user enumeration and roastable-account discovery. |
+| `certipy` (as a package name) | Kali packages it as `certipy-ad`, so a bare `apt install certipy` fails. | Install `certipy-ad`; the catalogue entry `certipy` already points at that package and binary. |
+| `kiterunner` | No apt package in the Kali 2026.3 index; the project ships GitHub release binaries only. | Use `ffuf`/`gobuster` with an API wordlist, or `arjun`/`paramspider` for parameter discovery. |
+| `graphqlmap` | No apt package; it is a GitHub/pip project, not Kali-packaged. | Use `pentest_api_discover` GraphQL introspection plus `pentest_api_request`/`pentest_api_fuzz` for queries, mutations and authorization checks. |
+| `neo4j` | Available in Kali, but it is a long-running graph database server (Java, 500 MB+), not a one-shot playbook tool. | Install it only in a separate lab host if the full BloodHound UI is required; `bloodhound-python` collects without it. |
+
+No catalogue entry is added for these: an entry that cannot be installed by
+`apt` would show as permanently missing in the inventory.
+
+
 ## Wordlists
 
 Bundled lists, operator uploads and AI-generated lists share one registry. Resolution by id or category keeps the agent from guessing paths that only exist in one runtime.
@@ -576,6 +699,28 @@ Fuzz one API parameter with built-in SQLi/XSS/LFI/SSRF/NoSQL/redirect/traversal/
 - Non-destructive by default; the operator decides what the engagement allows.
 
 
+### `pentest_nuclei`
+
+Run a scoped, rate-limited Nuclei template scan and parse JSONL matches into a fact plus structured template findings. Use severity/tags to keep the run focused; confirm and convert matches to findings with evidence.
+
+**Gate:** RoE + scope
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `url` | string | yes | In-scope http(s) URL. |
+| `severity` | string | no | Comma-separated severities, e.g. `critical,high,medium`. |
+| `tags` | string | no | Nuclei tag filter, e.g. `cve,exposure,tech`. |
+| `templates` | string | no | Optional template file/directory inside the Kali container. |
+| `rateLimit` | integer | no | Requests per second, 5-150 (default 50). |
+
+**Notes**
+
+- Requires `nuclei` in the active runtime. The apt package ships no templates: install them once with `pentest_exec({ tool: "nuclei", args: ["-update-templates"] })`; they land in `/root/.local/nuclei-templates`.
+- Parses up to 100 JSONL matches into a fact (`factId`) and returns `runId`, `count` and the first 50 structured matches.
+- Severity, tag and template-path filters are validated before the process starts; the target is checked against the engagement scope and the run is rate-limited.
+
 ## Evidence
 
 Captures are automatic where possible and explicit where not. A record is immutable once written, and its hash is what the report cites.
@@ -633,7 +778,7 @@ Read one evidence record and a bounded text preview by evidence id.
 
 ### `pentest_evidence_package`
 
-Build a ZIP evidence package with manifest, SHA-256 sums and all captured files; returns the path, size and hash for the report/hand-off.
+Build a ZIP with the evidence vault only (manifest, SHA-256 sums, captured files). For a full project archive including reports and state use `pentest_export_bundle`.
 
 **Gate:** —
 
@@ -642,6 +787,26 @@ Build a ZIP evidence package with manifest, SHA-256 sums and all captured files;
 **Notes**
 
 - Writes `manifest.json`, `README.txt` and `sha256sums.txt` next to the files; returns path, size, count and hash.
+
+### `pentest_export_bundle`
+
+Export the whole project as one ZIP: reports (md/html/pdf/docx/slides/json), evidence vault files (screenshots, HTTP captures, tool output), engagement state, audit trail, tool runs and a findings CSV/JSON, plus `manifest.json` and `sha256sums.txt`. Use it when the client wants every artefact, not only the final report.
+
+**Gate:** RoE must be accepted.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formats` | string[] (`md`, `html`, `json`, `pdf`, `slides`, `docx`) | no | Report formats inside the bundle. Default `md, html, pdf, docx`. |
+| `lang` | `en` \| `ru` | no | Report language for the bundled reports. |
+| `note` | string | no | Note written into the bundle `README.txt`. |
+
+**Notes**
+
+- Layout: `reports/`, `evidence/<kind>/`, `findings/findings.csv`, `findings/findings.json`, `state/engagement.json`, `state/audit.jsonl`, `state/tool-runs.json`, `state/commands.txt`.
+- Written to `$DSH_HOME/redteam/bundles/<session>/`; returns path, size, entry count and SHA-256.
+- The archive is deterministic for the same engagement state, so hashes are comparable between exports.
 
 ### `pentest_attach_evidence`
 
@@ -663,11 +828,35 @@ Link an existing evidence record to a finding, fact or asset node.
 
 Standards as data, reports as a render of the store, and the audit trail as the record of who decided what.
 
+### `pentest_skills`
+
+List, inspect or get recommendations from the offensive-security skill/playbook library. Each skill carries phase, objective, steps, tools, ATT&CK/WSTG references, evidence requirements, stop conditions and safety notes. Use it to structure an engagement instead of improvising.
+
+**Gate:** —
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `action` | enum | no | `list`, `get` or `recommend`; default `recommend`. |
+| `id` | string | for `get` | Skill id. |
+| `phase` | string | no | Phase filter for `list`. |
+| `category` | string | no | Category filter for `list` (recon, osint, web, api, auth, injection, cloud, active-directory, exploitation, privilege-escalation, lateral-movement, post-exploitation, evidence-qc, reporting). |
+| `tag` | string | no | Tag filter for `list`. |
+| `query` | string | no | Free-text filter over title, objective and tags. |
+| `limit` | integer | no | Result cap, 1–100. |
+
+**Notes**
+
+- `recommend` derives suggestions from the live engagement's phase, findings, assets and gaps.
+- The library is data plus deterministic selectors: it never executes a tool and never creates a finding or evidence.
+- Every ATT&CK and WSTG reference is checked against the shipped knowledge base by the test suite.
+
+See [SKILLS.md](SKILLS.md) for the playbook catalogue, filters and reference format.
+
 ### `pentest_osint`
 
-Run one OSINT lookup and record its results as facts. Services: shodan (IP, domain, or "api-info"), virustotal (IP or domain), crtsh, ipinfo, nvd, hunter, hibp, abuseipdb, otx, securitytrails, censys, fofa, zoomeye, greynoise, emailrep, dehashed, leakcheck, github-advisories, exploitdb. Aliases such as shodan-host, virustotal-domain and hunter-domain are accepted. A service without a key returns a configuration error rather than a guess.
+Run one OSINT lookup and record its results as facts. 36 services across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups; aliases such as shodan-host, virustotal-domain and hunter-domain are accepted. Breach/leak lookups need explicit approval and dark-web fetch is opt-in; a service without a key returns a configuration error rather than a guess.
 
-**Gate:** RoE + key configured
+**Gate:** RoE (key required for keyed services)
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -676,8 +865,11 @@ Run one OSINT lookup and record its results as facts. Services: shodan (IP, doma
 
 **Notes**
 
-- 19 services; the full list and query shapes are in the tool description and in [USER-GUIDE.md](USER-GUIDE.md#osint).
+- 36 services; the full matrix, key variables and limitations are in [OSINT.md](OSINT.md).
 - Results become fact nodes (max 12 per lookup). A service without a configured key returns an explicit configuration error.
+- Breach/leak connectors return `leak-approval-required` until `osint.approveLeakLookups: true`; `osint.osintAllowlist` restricts queries; hourly leak/dark-web budgets apply.
+- Dark-web access is opt-in (`osint.enableOnionFetch: false` by default), loopback-Tor only, and one explicit URL per lookup.
+- Illegal query categories are refused locally with `policy-blocked`; leak results keep metadata only and audit records use a salted subject hash.
 - Keys are resolved from the DSH credential service, then the environment, then `$DSH_HOME/osint-keys.env`; values never appear in output.
 
 ### `pentest_methodology`
@@ -700,29 +892,29 @@ Query the bundled methodology knowledge base instead of recalling standards: PTE
 
 ### `pentest_report`
 
-Generate a DRAFT report from the stored graph, findings, approvals and audit trail (md, html, json, pdf, slides). A draft is not the final deliverable: finish every phase (done or skipped with a reason) and call pentest_complete_engagement to close the engagement and generate the final report set.
+Generate a DRAFT report from the stored graph, findings, approvals and audit trail (md, html, json, pdf, slides, docx; html and docx embed evidence screenshots). A draft is not the final deliverable: finish every phase (done or skipped with a reason) and call pentest_complete_engagement to close the engagement and generate the final report set.
 
 **Gate:** RoE
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `format` | enum | no | Defaults to md. One of: `md`, `html`, `json`, `pdf`, `slides`. |
+| `format` | enum | no | Defaults to md. One of: `md`, `html`, `json`, `pdf`, `slides`, `docx`. |
 | `lang` | enum | no |  One of: `en`, `ru`. |
 
 **Notes**
 
 - Renders from the store only. A report generated before closure is marked `draft:true`.
-- Formats: `md`, `html` (self-contained), `json`, `pdf` (embedded font, Latin + Cyrillic), `slides` (Markdown outline).
+- Formats: `md`, `html` (self-contained, with embedded screenshots), `json`, `pdf` (embedded font, Latin + Cyrillic), `slides` (Markdown outline), `docx` (Word with embedded PNG screenshots).
 
 ### `pentest_complete_engagement`
 
-FINISH the engagement: requires every non-reporting phase to be done or skipped with a reason, marks reporting done, sets status completed, and generates the final report set (default md, pdf, json). Use this instead of stopping at an interim draft. Returns the final report paths and completion checklist.
+FINISH the engagement: requires every non-reporting phase to be done or skipped with a reason, marks reporting done, sets status completed, and generates the final report set (default md, pdf, json; html/docx embed evidence screenshots). Use this instead of stopping at an interim draft. Returns the final report paths and completion checklist.
 
 **Gate:** RoE + completion checklist
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `formats` | array<string> | no | Defaults to md, pdf, json. |
+| `formats` | array<string> | no | Defaults to md, pdf, json. Any of `md`, `html`, `json`, `pdf`, `slides`, `docx`. |
 | `lang` | enum | no |  One of: `en`, `ru`. |
 | `note` | string | no | Closure note for the reporting phase. |
 

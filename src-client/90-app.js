@@ -42,6 +42,7 @@ RT.TabBody = function (props) {
   var workerFilterHook = React.useState('')
   var workerFilter = workerFilterHook[0]
   var setWorkerFilter = workerFilterHook[1]
+  var tabRefs = React.useRef({})
   var toast = RT.useToast()
 
   var live = RT.useSnapshot(sessionId, lang)
@@ -105,6 +106,21 @@ RT.TabBody = function (props) {
 
   var nextPhase = snapshot.nextPhase && snapshot.nextPhase.id ? snapshot.nextPhase.id : null
   var canAdvance = Boolean(engagement.startedAt && nextPhase && nextPhase !== 'pre-engagement')
+  var runningPhase = phases.filter(function (phase) { return phase.status === 'running' })[0] || null
+
+  function onTabKeyDown(event) {
+    var index = -1
+    for (var cursor = 0; cursor < tabs.length; cursor += 1) {
+      if (tabs[cursor].id === tab) { index = cursor; break }
+    }
+    var next = RT.nextTabIndex(tabs.length, index, event.key)
+    if (next === null) return
+    event.preventDefault()
+    var nextId = tabs[next].id
+    setTab(nextId)
+    var node = tabRefs.current[nextId]
+    if (node && typeof node.focus === 'function') node.focus()
+  }
 
   function pane() {
     if (live.loading && !live.snapshot) {
@@ -131,6 +147,7 @@ RT.TabBody = function (props) {
       return h90('div', null,
         h90(RT.components.Findings, {
           snapshot: snapshot, lang: lang,
+          onScope: function () { setDrawer('scope') },
           onOpen: function (node) { setFinding(node) },
           onPromote: function (node) {
             actWithToast('promoteFinding', { id: node.id }, t('findings.promoted')).catch(function () {})
@@ -139,7 +156,7 @@ RT.TabBody = function (props) {
       )
     }
     if (tab === 'assets') {
-      return h90(RT.components.Assets, { snapshot: snapshot, lang: lang })
+      return h90(RT.components.Assets, { snapshot: snapshot, lang: lang, onScope: function () { setDrawer('scope') } })
     }
     if (tab === 'report') {
       return h90(RT.components.ReportPanel, {
@@ -203,11 +220,15 @@ RT.TabBody = function (props) {
         },
       }),
       h90('div', { className: 'rt-content' },
-        h90('div', { className: 'rt-narrow-phases', style: { display: 'none', padding: '6px 10px 0' } },
+        h90('div', { className: 'rt-narrow-phases' },
+          h90('span', { className: 'rt-phase-chip', title: t('phase.title') },
+            h90('span', { className: 'rt-dot', style: { background: runningPhase ? 'var(--dsw-alias-brand-primary,#4f8cff)' : 'var(--dsw-alias-state-idle-primary,#6b7280)' } }),
+            runningPhase ? t('phase.' + runningPhase.id) : t('phase.title'),
+          ),
           h90(RT.Select, {
             value: phaseFilter || '',
             onChange: function (event) { setPhaseFilter(event.target.value || null) },
-            style: { width: '100%' },
+            style: { width: 'auto' },
             'aria-label': t('phase.title'),
           },
             h90('option', { value: '' }, t('phase.clearFilter')),
@@ -216,34 +237,60 @@ RT.TabBody = function (props) {
             }),
           ),
         ),
-        h90('div', { className: 'rt-tabs', role: 'tablist' },
+        h90('div', {
+          className: 'rt-tabs',
+          role: 'tablist',
+          'aria-label': t('tabs.label'),
+          onKeyDown: onTabKeyDown,
+        },
           tabs.map(function (item) {
             return h90('button', {
-              key: item.id, type: 'button', role: 'tab', className: 'rt-tab',
+              key: item.id,
+              type: 'button',
+              role: 'tab',
+              className: 'rt-tab',
+              id: 'rt-tab-' + item.id,
               'aria-selected': tab === item.id,
+              'aria-controls': 'rt-tabpanel-' + item.id,
+              'aria-label': item.count ? item.label + ' (' + item.count + ')' : item.label,
+              tabIndex: tab === item.id ? 0 : -1,
+              ref: function (node) { tabRefs.current[item.id] = node },
               onClick: function () { setTab(item.id) },
-            }, item.label, item.count ? ' ' + item.count : '')
+            }, item.label, item.count
+              ? h90('span', { className: 'rt-tab-count', 'aria-hidden': 'true' }, String(item.count))
+              : null)
           }),
         ),
-        engagement.startedAt && !engagement.roe.accepted
-          ? h90('div', { className: 'rt-banner safe', style: { margin: '8px 10px 0' } },
-            t('roe.required'),
-            h90('span', { className: 'rt-spacer' }),
-            h90(RT.Btn, { size: 'sm', onClick: function () { setDrawer('scope') } }, t('roe.accept')),
-          )
-          : null,
-        canAdvance && engagement.roe.accepted && tab !== 'report' && tab !== 'audit'
-          ? h90('div', { className: 'rt-row', style: { padding: '6px 10px 0', fontSize: 11.5 } },
-            h90('span', { className: 'rt-dim' }, t('status.progress') + ': ' + (snapshot.progress || 0) + '%'),
-            h90('span', { className: 'rt-spacer' }),
-            h90(RT.Btn, {
-              size: 'sm', onClick: function () {
-                actWithToast('setPhase', { phase: nextPhase, status: 'running' }, t('phase.setRunning')).catch(function () {})
-              },
-            }, t('phase.advance') + ' → ' + t('phase.' + nextPhase)),
-          )
-          : null,
-        h90('div', { className: 'rt-pane', role: 'tabpanel' },
+        h90('div', { className: 'rt-status-strip', role: 'group', 'aria-label': t('status.engagement') },
+          h90(RT.Progress, { value: snapshot.progress || 0, title: t('status.progress') + ' ' + (snapshot.progress || 0) + '%' }),
+          h90('span', { className: 'rt-progress-value' }, (snapshot.progress || 0) + '%'),
+          runningPhase
+            ? h90('span', { className: 'rt-phase-chip', title: t('phase.' + runningPhase.id) },
+              h90('span', { className: 'rt-dot', style: { background: 'var(--dsw-alias-brand-primary,#4f8cff)' } }),
+              t('phase.' + runningPhase.id))
+            : null,
+          h90('span', { className: 'rt-spacer' }),
+          engagement.startedAt && !engagement.roe.accepted
+            ? h90(React.Fragment, null,
+              h90('span', { className: 'rt-warn rt-strip-note', title: t('roe.required') }, t('status.roeMissing')),
+              h90(RT.Btn, { size: 'sm', onClick: function () { setDrawer('scope') } }, t('roe.accept')),
+            )
+            : canAdvance && engagement.roe.accepted && tab !== 'report' && tab !== 'audit'
+              ? h90(RT.Btn, {
+                size: 'sm',
+                onClick: function () {
+                  actWithToast('setPhase', { phase: nextPhase, status: 'running' }, t('phase.setRunning')).catch(function () {})
+                },
+              }, t('phase.advance') + ' → ' + t('phase.' + nextPhase))
+              : null,
+        ),
+        h90('div', {
+          className: 'rt-pane',
+          role: 'tabpanel',
+          id: 'rt-tabpanel-' + tab,
+          'aria-labelledby': 'rt-tab-' + tab,
+          tabIndex: 0,
+        },
           h90(RT.ErrorBoundary, { key: tab, lang: lang }, pane()),
         ),
       ),

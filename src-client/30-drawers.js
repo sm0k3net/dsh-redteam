@@ -76,9 +76,9 @@ RT.components.ToolManager = function (props) {
   },
     h30('div', { className: 'rt-row' },
       h30(RT.Badge, { tone: runtime === 'docker' ? 'default' : runtime === 'host' ? 'safe' : 'danger' }, String(runtime).toUpperCase()),
-      h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, installedCount + ' / ' + packages.length + ' ' + props.t('tools.curatedCount')),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, installedCount + ' / ' + packages.length + ' ' + props.t('tools.curatedCount')),
       h30('span', { className: 'rt-spacer' }),
-      h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, state.container && state.container.name ? state.container.name : ''),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, state.container && state.container.name ? state.container.name : ''),
     ),
     docker.available && state.container && state.container.state !== 'running'
       ? h30('div', { className: 'rt-banner safe' },
@@ -104,7 +104,7 @@ RT.components.ToolManager = function (props) {
       : null,
     runtime !== 'docker' ? h30('div', { className: 'rt-banner ' + (runtime === 'host' ? 'safe' : 'error') },
       props.t('tools.dockerHelp'),
-      docker.error ? h30('details', { className: 'rt-dim', style: { fontSize: 10.5, flexBasis: '100%', wordBreak: 'break-word' } },
+      docker.error ? h30('details', { className: 'rt-dim', style: { fontSize: 11.5, flexBasis: '100%', wordBreak: 'break-word' } },
         h30('summary', null, props.t('tools.dockerError')),
         h30('div', { className: 'rt-mono', style: { marginTop: 3 } }, String(docker.error).slice(0, 240)),
       ) : null,
@@ -124,8 +124,8 @@ RT.components.ToolManager = function (props) {
       h30('div', { className: 'rt-section-title' }, props.t('tools.searchResults')),
       results.length === 0 ? h30('div', { className: 'rt-dim' }, props.t('tools.noResults')) : results.slice(0, 40).map(function (pkg) {
         return h30('div', { key: pkg.name, className: 'rt-item' },
-          h30('div', { className: 'rt-row' }, h30('strong', { className: 'rt-mono' }, pkg.name), h30('span', { className: 'rt-spacer' }), h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, pkg.version || '')),
-          h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, pkg.description || ''),
+          h30('div', { className: 'rt-row' }, h30('strong', { className: 'rt-mono' }, pkg.name), h30('span', { className: 'rt-spacer' }), h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, pkg.version || '')),
+          h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, pkg.description || ''),
           h30('div', { className: 'rt-row', style: { marginTop: 4 } },
             h30(RT.Btn, {
               size: 'sm', variant: 'primary', disabled: busy === 'installTool' || runtime !== 'docker',
@@ -143,10 +143,10 @@ RT.components.ToolManager = function (props) {
           h30('strong', { className: 'rt-mono' }, pkg.name),
           h30('span', { className: 'rt-chip' }, pkg.category || 'utility'),
           h30('span', { className: 'rt-spacer' }),
-          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, pkg.installed ? (pkg.version || props.t('tools.installed')) : props.t('tools.notInstalled')),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, pkg.installed ? (pkg.version || props.t('tools.installed')) : props.t('tools.notInstalled')),
         ),
         h30('div', { className: 'rt-row', style: { marginTop: 4 } },
-          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, pkg.size ? props.t('tools.size') + ': ' + pkg.size : '', pkg.lastUpdated ? ' · ' + pkg.lastUpdated : ''),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, pkg.size ? props.t('tools.size') + ': ' + pkg.size : '', pkg.lastUpdated ? ' · ' + pkg.lastUpdated : ''),
           h30('span', { className: 'rt-spacer' }),
           pkg.installed
             ? h30(RT.Btn, { size: 'sm', variant: 'danger', disabled: busy === 'removeTool' || runtime !== 'docker', title: props.t('tools.containerRequired'), onClick: function () { setConfirm(pkg) } }, props.t('tools.remove'))
@@ -560,10 +560,10 @@ RT.components.Wordlists = function (props) {
         h30('span', { className: 'rt-spacer' }),
       ),
       h30('div', { className: 'rt-row', style: { marginTop: 3 } },
-        h30('span', { className: aiReady ? 'rt-ok' : 'rt-dim', style: { fontSize: 11, minWidth: 0, wordBreak: 'break-word' } }, aiStatusText),
+        h30('span', { className: aiReady ? 'rt-ok' : 'rt-dim', style: { fontSize: 11.5, minWidth: 0, wordBreak: 'break-word' } }, aiStatusText),
       ),
       aiOpen ? h30('div', { id: 'rt-wordlist-ai-panel', className: 'rt-col', style: { gap: 8, marginTop: 8, minWidth: 0 } },
-        h30('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.subtitle')),
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.subtitle')),
         h30('div', { className: 'rt-col', style: { gap: 6 } },
           h30(RT.Field, { label: props.t('wordlists.ai.base') },
             h30(RT.Select, {
@@ -637,7 +637,7 @@ RT.components.Wordlists = function (props) {
             }),
             h30('span', null, props.t('wordlists.ai.includeContext')),
           ),
-          h30('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.includeContextHint')),
+          h30('div', { className: 'rt-dim', style: { fontSize: 11.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.includeContextHint')),
           aiConsent ? h30('div', { className: 'rt-row', style: { gap: 4, marginTop: 2, minWidth: 0 } },
             context.target ? h30('span', { className: 'rt-chip rt-mono', title: context.target, style: { maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', display: 'inline-block' } }, context.target) : null,
             context.technologies.slice(0, 6).map(function (technology) {
@@ -646,7 +646,7 @@ RT.components.Wordlists = function (props) {
             context.observedPaths.slice(0, 3).map(function (path) {
               return h30('span', { key: path, className: 'rt-chip rt-mono', title: path, style: { maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', display: 'inline-block' } }, path)
             }),
-            context.observedPaths.length > 3 ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, '+' + (context.observedPaths.length - 3)) : null,
+            context.observedPaths.length > 3 ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, '+' + (context.observedPaths.length - 3)) : null,
           ) : null,
         ),
         h30('div', { 'aria-live': 'polite', 'aria-atomic': 'true', className: 'rt-col', style: { gap: 6, minWidth: 0 } },
@@ -663,14 +663,14 @@ RT.components.Wordlists = function (props) {
               h30('strong', null, props.t('wordlists.ai.result')),
               h30('span', { className: 'rt-spacer' }),
               aiResult.provider || aiResult.model
-                ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.provider', { provider: aiResult.provider || '—', model: aiResult.model || '—' }))
+                ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5, wordBreak: 'break-word' } }, props.t('wordlists.ai.provider', { provider: aiResult.provider || '—', model: aiResult.model || '—' }))
                 : null,
             ),
             h30('div', { className: 'rt-row' },
               h30(RT.Badge, { tone: 'default' }, props.t('wordlists.ai.added', { n: Number(aiResult.added) || 0 })),
               h30(RT.Badge, { tone: 'neutral' }, props.t('wordlists.ai.overlap', { n: Number(aiResult.overlap) || 0 })),
             ),
-            aiResult.list ? h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 10.5, wordBreak: 'break-all' } },
+            aiResult.list ? h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 11.5, wordBreak: 'break-all' } },
               props.t('wordlists.ai.savedAs', { name: aiResult.list.name || aiResult.list.id || '' }),
               aiResult.list.containerPath ? h30('div', { style: { wordBreak: 'break-all' } }, aiResult.list.containerPath) : null,
             ) : null,
@@ -687,7 +687,7 @@ RT.components.Wordlists = function (props) {
             ) : null,
           ) : null,
         ),
-        h30('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } },
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5, wordBreak: 'break-word' } },
           props.t('wordlists.ai.adapt') + ' · ',
           h30('code', { className: 'rt-mono' }, 'pentest_wordlist_adapt'),
           ' — ',
@@ -695,7 +695,7 @@ RT.components.Wordlists = function (props) {
         ),
       ) : null,
     ),
-    h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, props.t('wordlists.legal')),
+    h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('wordlists.legal')),
     note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe') }, note.text) : null,
     h30('div', { className: 'rt-row' },
       h30('select', {
@@ -734,14 +734,14 @@ RT.components.Wordlists = function (props) {
           h30('span', { className: 'rt-chip' }, item.category || 'custom'),
           isAi ? h30(RT.Badge, { tone: 'default' }, props.t('wordlists.ai.source')) : null,
           h30('span', { className: 'rt-spacer' }),
-          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, item.lines ? item.lines + ' ' + props.t('wordlists.lines') : '', item.size ? ' · ' + RT.fmt.bytes(item.size) : ''),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, item.lines ? item.lines + ' ' + props.t('wordlists.lines') : '', item.size ? ' · ' + RT.fmt.bytes(item.size) : ''),
         ),
-        h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 10.5, marginTop: 2, wordBreak: 'break-all' } }, item.containerPath || item.hostPath || ''),
+        h30('div', { className: 'rt-dim rt-mono', style: { fontSize: 11.5, marginTop: 2, wordBreak: 'break-all' } }, item.containerPath || item.hostPath || ''),
         isAi ? h30('div', { className: 'rt-row', style: { marginTop: 2, gap: 6 } },
-          info.model ? h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 10.5, wordBreak: 'break-all' } }, info.model) : null,
-          info.generatedAt ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, RT.fmt.time(info.generatedAt)) : null,
+          info.model ? h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 11.5, wordBreak: 'break-all' } }, info.model) : null,
+          info.generatedAt ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.time(info.generatedAt)) : null,
           info.hits !== null || info.misses !== null
-            ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } },
+            ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } },
               props.t('wordlists.ai.hits') + ': ' + String(info.hits === null ? 0 : info.hits) + ' · ' + props.t('wordlists.ai.misses') + ': ' + String(info.misses === null ? 0 : info.misses))
             : null,
         ) : null,
@@ -758,7 +758,7 @@ RT.components.Wordlists = function (props) {
       width: 620,
       footer: h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setPreview(null) } }, props.t('common.close')),
     },
-      h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, (preview.lines || []).length + ' ' + props.t('wordlists.linesShown')),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, (preview.lines || []).length + ' ' + props.t('wordlists.linesShown')),
       h30('pre', { className: 'rt-code', style: { maxHeight: 420 } }, (preview.lines || []).join('\n')),
     ) : null,
     feedbackList ? h30(RT.Modal, {
@@ -769,7 +769,7 @@ RT.components.Wordlists = function (props) {
         h30(RT.Btn, { key: 'save', size: 'sm', variant: 'primary', disabled: feedbackBusy, onClick: saveFeedback }, props.t('common.save')),
       ],
     },
-      h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, (feedbackList.name || feedbackList.id) + ' · ' + (feedbackList.category || 'custom')),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, (feedbackList.name || feedbackList.id) + ' · ' + (feedbackList.category || 'custom')),
       h30(RT.Field, { label: props.t('wordlists.ai.hits') },
         h30(RT.Textarea, {
           value: feedbackHits,
@@ -797,6 +797,12 @@ RT.components.Wordlists = function (props) {
 RT.components.Osint = function (props) {
   var s = props.snapshot || {}
   var services = (s.osint && s.osint.services) || []
+  var filterHook = RT.React.useState('all')
+  var filter = filterHook[0]
+  var setFilter = filterHook[1]
+  var categories = ['all']
+  services.forEach(function (service) { if (service.category && categories.indexOf(service.category) < 0) categories.push(service.category) })
+  var visible = filter === 'all' ? services : services.filter(function (service) { return service.category === filter })
   var keyHook = RT.React.useState({})
   var keyDraft = keyHook[0]
   var setKeyDraft = keyHook[1]
@@ -849,19 +855,23 @@ RT.components.Osint = function (props) {
   }
 
   return h30(RT.Drawer, { title: props.t('osint.title'), icon: 'globe', onClose: props.onClose },
-    h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, props.t('osint.keyHelp')),
+    h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('osint.keyHelp')),
     note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe') }, note.text) : null,
-    services.length === 0 ? h30(RT.Empty, { title: props.t('osint.empty'), icon: 'globe' }) : services.map(function (service) {
+    services.length ? h30('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 5, margin: '6px 0 2px' } }, categories.map(function (category) { return h30('button', { key: category, type: 'button', className: 'rt-chip', 'aria-pressed': filter === category, onClick: function () { setFilter(category) }, style: { cursor: 'pointer' } }, category === 'all' ? props.t('osint.all') : category + ' · ' + services.filter(function (service) { return service.category === category }).length) })) : null,
+    filter === 'darkweb' || filter === 'breach' ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, margin: '4px 0' } }, props.t('osint.legalWarning')) : null,
+    services.length === 0 ? h30(RT.Empty, { title: props.t('osint.empty'), icon: 'globe' }) : visible.map(function (service) {
       return h30('div', { key: service.id, className: 'rt-item' },
         h30('div', { className: 'rt-row' },
           h30('strong', null, service.name || service.id),
           h30('span', { className: 'rt-chip' }, service.category || 'osint'),
+          service.darkweb ? h30(RT.Badge, { tone: 'safe' }, props.t('osint.darkweb')) : null,
+          service.leak ? h30(RT.Badge, { tone: 'danger' }, props.t('osint.leak')) : null,
           h30('span', { className: 'rt-spacer' }),
           h30(RT.Badge, { tone: service.configured ? 'default' : 'neutral' }, service.configured ? props.t('osint.configured') : props.t('osint.notConfigured')),
           service.paid ? h30(RT.Badge, { tone: 'safe' }, props.t('osint.paid')) : null,
         ),
-        service.quota !== undefined && service.quota !== null ? h30('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('osint.quota') + ': ' + String(service.quota), service.usage !== undefined ? ' · ' + String(service.usage) : '') : null,
-        service.lastError ? h30('div', { className: 'rt-err', style: { fontSize: 10.5 } }, String(service.lastError).slice(0, 200)) : null,
+        service.quota !== undefined && service.quota !== null ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('osint.quota') + ': ' + String(service.quota), service.usage !== undefined ? ' · ' + String(service.usage) : '') : null,
+        service.lastError ? h30('div', { className: 'rt-err', style: { fontSize: 11.5 } }, String(service.lastError).slice(0, 200)) : null,
         h30('div', { className: 'rt-row', style: { marginTop: 5 } },
           h30(RT.Input, {
             type: 'password', placeholder: props.t('osint.keyPlaceholder'),
@@ -926,7 +936,7 @@ RT.components.CompletionCard = function (props) {
     if (busy || complete || !canComplete) return
     setBusy(true)
     setNote(null)
-    Promise.resolve(props.act('completeEngagement', { formats: ['md', 'pdf', 'json'] })).then(function (response) {
+    Promise.resolve(props.act('completeEngagement', { formats: ['md', 'html', 'pdf', 'docx', 'json'] })).then(function (response) {
       var value = response && response.result ? response.result : null
       setBusy(false)
       setNote({ kind: 'ok', text: value && value.message ? String(value.message) : props.t('completion.success') })
@@ -950,26 +960,26 @@ RT.components.CompletionCard = function (props) {
       h30('span', { className: 'rt-chip' }, props.t('completion.findings') + ': ' + findings),
       h30('span', { className: 'rt-chip' }, props.t('completion.verifiedFindings') + ': ' + verified),
       h30('span', { className: 'rt-chip' }, props.t('completion.evidence') + ': ' + evidenceCount),
-      evidenceBytes ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, RT.fmt.bytes(evidenceBytes)) : null,
+      evidenceBytes ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.bytes(evidenceBytes)) : null,
     ),
     h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } },
       openPhases.length
         ? props.t('completion.openPhases') + ': ' + openPhases.map(function (id) { return props.t('phase.' + id) }).join(', ')
         : props.t('completion.allClosed'),
     ),
-    openPhases.length ? h30('div', { className: 'rt-dim', style: { fontSize: 11, lineHeight: 1.4 } }, props.t('completion.closeHint')) : null,
+    openPhases.length ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, lineHeight: 1.4 } }, props.t('completion.closeHint')) : null,
     h30('div', { className: 'rt-row' },
       h30(RT.Btn, {
         size: 'sm',
-        variant: 'primary',
+        variant: complete ? 'default' : 'primary',
         disabled: busy || complete || !canComplete,
         onClick: finish,
         title: props.t('completion.finish'),
       }, busy ? props.t('completion.finishing') : props.t('completion.finish')),
-      complete ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('completion.alreadyComplete')) : null,
-      !complete && !canComplete ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('completion.finishBlocked')) : null,
+      complete ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.alreadyComplete')) : null,
+      !complete && !canComplete ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishBlocked')) : null,
     ),
-    h30('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('completion.finishHint')),
+    h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishHint')),
     note ? h30('div', {
       className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'),
       role: note.kind === 'error' ? 'alert' : 'status',
@@ -1014,7 +1024,20 @@ RT.components.ReportPanel = function (props) {
     }).catch(function (error) { setBusy(false); setNote({ kind: 'error', text: String(error.message || error) }) })
   }
 
-  var formats = ['md', 'html', 'pdf', 'json', 'slides']
+  function exportBundle() {
+    if (busy) return
+    setBusy(true)
+    setNote(null)
+    props.act('exportBundle', {}).then(function (response) {
+      setBusy(false)
+      var value = response ? response.result : null
+      var text = value && value.file ? props.t('toast.bundleReady') + ': ' + value.file : props.t('toast.bundleReady')
+      if (value && value.entries) text += ' · ' + value.entries + ' files · ' + RT.fmt.bytes(value.bytes)
+      setNote({ kind: 'ok', text: text })
+    }).catch(function (error) { setBusy(false); setNote({ kind: 'error', text: String(error.message || error) }) })
+  }
+
+  var formats = ['md', 'html', 'pdf', 'docx', 'json', 'slides']
   return h30('div', { className: 'rt-pane' },
     h30('div', { className: 'rt-section' },
       h30(RT.components.CompletionCard, {
@@ -1026,7 +1049,7 @@ RT.components.ReportPanel = function (props) {
       }),
     ),
     h30('div', { className: 'rt-section' },
-      h30('div', { className: 'rt-section-title' },
+      h30('h2', { className: 'rt-section-title' },
         props.t('report.title'),
         reportFinal || reportDraft
           ? h30(RT.Badge, { tone: reportTone, title: props.t('completion.status') }, props.t(reportFinal ? 'completion.final' : 'completion.draft'))
@@ -1041,16 +1064,23 @@ RT.components.ReportPanel = function (props) {
           onChange: setFormat,
         }),
         h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy, onClick: generate }, busy ? props.t('report.generating') : props.t('report.generate')),
+        h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy, title: props.t('report.bundleHint'), onClick: exportBundle }, busy ? props.t('report.bundling') : props.t('report.bundle')),
       ),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('report.bundleHint')),
       note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'), style: { marginTop: 8 } }, note.text) : null,
-      report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
+      report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
       reportFinal && Array.isArray(report.formats) && report.formats.length
-        ? h30('div', { className: 'rt-dim', style: { fontSize: 11, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
+        ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
         : null,
     ),
     h30('div', { className: 'rt-section' },
-      h30('div', { className: 'rt-section-title' }, props.t('report.history')),
-      list.length === 0 ? h30(RT.Empty, { title: props.t('report.empty'), icon: 'file' }) : h30('div', { className: 'rt-list' }, list.map(function (item) {
+      h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
+      list.length === 0 ? h30(RT.Empty, {
+        title: props.t('report.empty'),
+        icon: 'file',
+        hint: props.t('report.emptyHint'),
+        action: { label: props.t('report.generate'), onClick: generate, variant: 'default' },
+      }) : h30('div', { className: 'rt-list' }, list.map(function (item) {
         var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
         var current = report.lastId === item.id
         var badgeKey = current ? (reportFinal ? 'completion.final' : (reportDraft ? 'completion.draft' : null)) : null
@@ -1058,13 +1088,13 @@ RT.components.ReportPanel = function (props) {
           h30('div', { className: 'rt-row' },
             h30('strong', { className: 'rt-mono' }, item.format ? item.format.toUpperCase() : 'FILE'),
             badgeKey ? h30(RT.Badge, { tone: reportFinal ? 'default' : 'neutral' }, props.t(badgeKey)) : null,
-            h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, (item.file || '').split('/').pop()),
+            h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, (item.file || '').split('/').pop()),
             h30('span', { className: 'rt-spacer' }),
-            h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, RT.fmt.bytes(item.bytes || 0)),
+            h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.bytes(item.bytes || 0)),
             h30('a', { className: 'rt-btn sm', href: href, download: true }, h30(RT.Icon, { name: 'download' }), props.t('report.download')),
           ),
-          h30('div', { className: 'rt-mono rt-dim', style: { fontSize: 10, marginTop: 2, wordBreak: 'break-all' } }, item.file || item.id),
-          h30('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } }, RT.fmt.time(item.generatedAt)),
+          h30('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 2, wordBreak: 'break-all' } }, item.file || item.id),
+          h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } }, RT.fmt.time(item.generatedAt)),
         )
       })),
     ),
@@ -1088,16 +1118,16 @@ RT.components.Audit = function (props) {
   return h30('div', null,
     h30('div', { className: 'rt-section', style: { display: 'flex', alignItems: 'center', gap: 8, paddingBottom: 4 } },
       h30('span', { className: 'rt-section-title', style: { margin: 0 } }, t30(props.lang, 'audit.title')),
-      h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, t30(props.lang, 'audit.rows', { n: records.length })),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t30(props.lang, 'audit.rows', { n: records.length })),
     ),
     h30('div', { className: 'rt-list', style: { padding: '0 10px 10px' } }, records.map(function (record, index) {
       var item = record && typeof record === 'object' ? record : { detail: record }
       return h30('div', { key: index, className: 'rt-item' },
         h30('div', { className: 'rt-row' },
           h30('span', { className: 'rt-chip' }, String(item.type || 'event')),
-          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, String(item.actor || 'system')),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, String(item.actor || 'system')),
           h30('span', { className: 'rt-spacer' }),
-          h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 10.5 } }, RT.fmt.clock(item.ts)),
+          h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 11.5 } }, RT.fmt.clock(item.ts)),
         ),
         h30('div', { style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-word' } }, wordlistAuditText(item.detail)),
       )
@@ -1144,6 +1174,40 @@ RT.components.ScopeDrawer = function (props) {
   var error = errorHook[0]
   var setError = errorHook[1]
   var busy = Boolean(props.busy)
+  var aiPromptHook = RT.React.useState('')
+  var aiPrompt = aiPromptHook[0]
+  var setAiPrompt = aiPromptHook[1]
+  var aiBusyHook = RT.React.useState(false)
+  var aiBusy = aiBusyHook[0]
+  var setAiBusy = aiBusyHook[1]
+  var aiInfoHook = RT.React.useState(null)
+  var aiInfo = aiInfoHook[0]
+  var setAiInfo = aiInfoHook[1]
+
+  function buildWithAI() {
+    if (!aiPrompt.trim() || aiBusy) return
+    setAiBusy(true)
+    setError('')
+    setAiInfo(null)
+    props.act('scopeAiDraft', { prompt: aiPrompt.trim(), lang: props.lang }).then(function (response) {
+      setAiBusy(false)
+      var value = response ? response.result : null
+      if (!value || value.ok === false) {
+        setError((value && (value.detail || value.error)) || props.t('common.error'))
+        return
+      }
+      if (value.name && !name.trim()) setName(value.name)
+      if (value.client && !client.trim()) setClient(value.client)
+      setTargets((value.scope.targets || []).join('\n'))
+      setCidrs((value.scope.cidrs || []).join('\n'))
+      setDomains((value.scope.domains || []).join('\n'))
+      setExclusions((value.scope.exclusions || []).join('\n'))
+      setAiInfo(value)
+    }).catch(function (err) {
+      setAiBusy(false)
+      setError(String(err && err.message || err))
+    })
+  }
 
   function scopePayload() {
     return {
@@ -1183,13 +1247,40 @@ RT.components.ScopeDrawer = function (props) {
     error ? h30('div', { className: 'rt-banner error' }, error) : null,
     h30(RT.Field, { label: props.t('start.name') }, h30(RT.Input, { value: name, onChange: function (event) { setName(event.target.value) } })),
     h30(RT.Field, { label: props.t('start.client') }, h30(RT.Input, { value: client, onChange: function (event) { setClient(event.target.value) } })),
+    h30('div', { className: 'rt-ai-scope' },
+      h30('div', { className: 'rt-section-title', style: { marginBottom: 4 } }, props.t('scope.ai.title')),
+      h30(RT.Field, { label: props.t('scope.ai.prompt') },
+        h30(RT.Textarea, {
+          value: aiPrompt,
+          placeholder: props.t('scope.ai.placeholder'),
+          onChange: function (event) { setAiPrompt(event.target.value) },
+          style: { minHeight: 64 },
+        }),
+      ),
+      h30('div', { className: 'rt-row', style: { gap: 8, alignItems: 'center', flexWrap: 'wrap' } },
+        h30(RT.Btn, { size: 'sm', onClick: buildWithAI, disabled: aiBusy || !aiPrompt.trim(), 'aria-busy': aiBusy ? 'true' : 'false' }, aiBusy ? props.t('scope.ai.busy') : props.t('scope.ai.build')),
+        h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('scope.ai.hint')),
+      ),
+      aiInfo ? h30('div', { className: 'rt-item', style: { marginTop: 6 } },
+        h30('div', { className: 'rt-row' },
+          h30('span', { className: 'rt-chip' }, props.t('scope.ai.confidence') + ': ' + Math.round(Number(aiInfo.confidence || 0) * 100) + '%'),
+          aiInfo.provider ? h30('span', { className: 'rt-dim' }, String(aiInfo.provider) + (aiInfo.model ? ' / ' + aiInfo.model : '')) : null,
+        ),
+        aiInfo.summary ? h30('div', { style: { fontSize: 11.5, marginTop: 4 } }, String(aiInfo.summary)) : null,
+        (aiInfo.assumptions || []).length ? h30('div', { style: { fontSize: 11.5, marginTop: 4 } },
+          h30('strong', null, props.t('scope.ai.assumptions') + ': '),
+          (aiInfo.assumptions || []).slice(0, 6).join(' · '),
+        ) : null,
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('scope.ai.applied')),
+      ) : null,
+    ),
     h30('div', { className: 'rt-grid2' },
       h30(RT.Field, { label: props.t('scope.targets') }, h30(RT.Textarea, { value: targets, placeholder: props.t('scope.placeholder'), onChange: function (event) { setTargets(event.target.value) } })),
       h30(RT.Field, { label: props.t('scope.exclusions') }, h30(RT.Textarea, { value: exclusions, placeholder: props.t('scope.placeholder'), onChange: function (event) { setExclusions(event.target.value) } })),
       h30(RT.Field, { label: props.t('scope.cidrs') }, h30(RT.Textarea, { value: cidrs, placeholder: '10.0.0.0/24', onChange: function (event) { setCidrs(event.target.value) }, style: { minHeight: 48 } })),
       h30(RT.Field, { label: props.t('scope.domains') }, h30(RT.Textarea, { value: domains, placeholder: 'example.com', onChange: function (event) { setDomains(event.target.value) }, style: { minHeight: 48 } })),
     ),
-    h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy, onClick: saveScope }, started ? props.t('scope.save') : props.t('start.button')),
+    h30(RT.Btn, { size: 'sm', variant: roe.accepted ? 'primary' : 'default', disabled: busy, onClick: saveScope }, started ? props.t('scope.save') : props.t('start.button')),
     h30('div', { className: 'rt-divider' }),
     h30('div', { className: 'rt-section-title' }, props.t('roe.title')),
     roe.accepted
@@ -1206,7 +1297,7 @@ RT.components.ScopeDrawer = function (props) {
           h30('input', { type: 'checkbox', checked: confirmed, onChange: function (event) { setConfirmed(event.target.checked) }, style: { marginTop: 2 } }),
           h30('span', null, props.t('roe.confirm')),
         ),
-        h30('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('roe.disclaimer')),
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('roe.disclaimer')),
         h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy || !confirmed, onClick: accept }, props.t('roe.accept')),
       ),
   )

@@ -52,3 +52,6 @@ yarn-error.log*
 ._*
 Thumbs.db
 Desktop.ini
+
+# Internal design records, kept local and never published
+/docs/CAPABILITY-REVIEW.md

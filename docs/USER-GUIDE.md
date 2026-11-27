@@ -32,12 +32,12 @@ remembered per session.
 ## Panel anatomy
 
 ```
-┌ Red Team  SAFE  RT-20261127-6A6C                        EN  RU ┐
+┌ Red Team  DEFAULT  RT-20261127-6A6C                      EN  RU ┐
 │ Container verification · 1 target                    DOCKER   │
 │ RoE not accepted · Session 2d3b2c… · Pre-engagement      6%   │
 │ [Scope & RoE] [Tool manager] [Wordlists] [OSINT] [Web test]   │
 │ [API test] [Evidence] [Approvals]              [Mode switch]  │
-│ ! SAFE MODE — exploitation-class actions wait for your approval│
+│ Full PTES chain inside the accepted RoE · SAFE stays opt-in   │
 ├───────────────────────────────────────────────────────────────┤
 │ PHASES                 │ Flow  Activity 2  Findings 1  Assets  │
 │ ● Pre-engagement       │ ─────────────────────────────────────  │
@@ -48,8 +48,8 @@ remembered per session.
 ```
 
 - **Header** — engagement name, mode badge, engagement id, language toggle.
-- **Status line** — client/scope summary, RoE state, session id, current phase, progress, runtime
-  badge (`DOCKER` / `HOST` / `UNAVAILABLE`).
+- **Status line** — client/scope summary, RoE state, session id, current phase, a compact
+  progress/status strip, runtime badge (`DOCKER` / `HOST` / `UNAVAILABLE`).
 - **Action row** — the eight drawers and the mode switch. The mode switch is disabled until the
   RoE is accepted.
 - **Banner** — the current constraint: acceptance required, Safe mode active, degraded runtime.
@@ -63,7 +63,11 @@ remembered per session.
 The graph is the engagement: `Goal → Intent → Fact → Finding → Asset`, with labelled edges —
 `spawns` (dashed), `yields` (solid), `derived_from` (dotted), `proves` (bold), `parent` (grey).
 
-- **Controls:** zoom, fit, legend, phase filter.
+- **Controls:** zoom, fit, legend, phase filter. The canvas uses deterministic orthogonal lanes
+  on an 8 px grid, collapses each type column above eight cards and marks status with both colour
+  and a text label.
+- **Keyboard:** the tab strip supports arrow/Home/End navigation; focused nodes expose their
+  inspector action.
 - **Click a node** to open the inspector: detail, CVSS/CWE/OWASP/WSTG, the tool run behind it with
   exit code and output excerpt, linked evidence, and the edges in and out.
 - **Empty state** explains the first two calls (`pentest_add_goal`, `pentest_add_intent`) rather
@@ -92,14 +96,22 @@ port, service and technology metadata. API discovery adds endpoints here automat
 
 ### Report
 
-- **Formats:** Markdown, self-contained HTML, JSON, PDF, Markdown slide outline.
+- **Formats:** Markdown, self-contained HTML (with embedded evidence screenshots), JSON, PDF,
+  DOCX (Word TOC, headers/footers and evidence images) and a Markdown slide outline.
 - **Languages:** English and Russian, independent of the UI language.
 - **Draft vs final:** a report generated before closure is marked as a draft. The final set is
   produced by `pentest_complete_engagement` (or the completion control), which refuses while a
   non-reporting phase is neither done nor skipped with a reason.
-- **Contents:** executive summary, scope and authorization, methodology, risk posture, findings
-  with CVSS/CWE/OWASP/WSTG and evidence, attack narrative, compliance mapping, evidence register,
-  audit appendix and the authorization disclaimer.
+- **Contents:** document control and contents, executive dashboard (risk index, severity mix,
+  phase/WSTG/evidence coverage, recorded attack path), scope and authorization, methodology,
+  risk posture, findings with CVSS breakdown/CWE/OWASP/WSTG and evidence, attack narrative,
+  compliance mapping, remediation and retest registers, evidence register and gallery, audit
+  appendix and the authorization disclaimer. The risk index and recommended SLAs are labelled
+  as triage aids, not client-agreed values.
+- **Export bundle (ZIP)** packs the reports, the whole evidence vault, the findings CSV/JSON, the
+  engagement state, the audit trail and the tool-run log with `manifest.json` and
+  `sha256sums.txt`. The archive is written under `$DSH_HOME/redteam/bundles/<session>/` and its
+  path, size and SHA-256 are shown in the panel.
 - Download from the row, or from the completion checklist when the set is generated.
 
 ![Report tab](images/report-light.png)
@@ -124,6 +136,12 @@ report generation and evidence capture. The full trail lives in
 
 **Accept and start** records the RoE (client, contact, start and end dates, notes) and is what
 unlocks gated phases and the mode switch. The agent cannot do this for you.
+
+**Build scope with AI** (optional) turns one description into a draft: names, client, targets,
+CIDRs, domains, exclusions, assumptions and a confidence score. The draft is validated locally
+(metadata endpoints and embedded credentials are removed, URLs are reduced to their origin) and
+only fills the fields for review — nothing is saved or applied until you press **Save**. It needs
+a configured Host model route; the request contains only the text you typed.
 
 Scope can be edited later; acceptance survives a scope edit, and both changes are audited.
 
@@ -158,12 +176,20 @@ Scope can be edited later; acceptance survives a scope edit, and both changes ar
 
 ### OSINT
 
-- Nineteen services with configured/unconfigured state, source of the key, quota where the
+- 36 services with configured/unconfigured state, source of the key, quota where the
   provider reports it, and the last error.
 - Set a key in the drawer: it is written through the DSH credential service when available,
   otherwise to a 0600 env file. Values are never displayed again.
 - A lookup returns a summary and turns the useful parts into fact nodes.
 - Services without a key return an explicit "not configured" result rather than a guess.
+- **Breach/leak connectors** stay blocked (`leak-approval-required`) until the operator enables
+  `osint.approveLeakLookups`; hourly budgets bound them and results keep metadata only, never
+  plaintext credentials. `osint.osintAllowlist` restricts queries to approved assets.
+- **Dark-web** search uses a clearnet Ahmia index by default; fetching a `.onion` URL needs
+  `osint.enableOnionFetch: true` plus a loopback Tor proxy, and is one explicit query at a time.
+- Illegal query categories are refused locally with `policy-blocked` before any request.
+- The agent reaches the same layer through `pentest_skills` and `pentest_osint`; the skills
+  drawer is not a separate UI surface, so playbooks are inspected with the tool or the docs.
 
 ![OSINT](images/osint-light.png)
 
@@ -199,7 +225,9 @@ Two capabilities in one drawer:
 - **Filters:** all, screenshots, HTTP, tool output, data, notes.
 - **Per record:** title, kind, target, time, size, SHA-256 (copyable), linked finding, download,
   and an inline preview for text or an image.
-- **Download evidence package:** a ZIP with `manifest.json`, `README.txt` and `sha256sums.txt`.
+- **Download evidence package:** a ZIP of the vault with `manifest.json`, `README.txt` and
+  `sha256sums.txt`. For the full project archive (reports, findings CSV and state too) use
+  **Export bundle (ZIP)** in the Report tab or `pentest_export_bundle`.
 - **Add note:** record an observation that is not a tool output, optionally linked to a finding.
 - Captures are automatic for executions, browser screenshots, HTTP exchanges, API inventories,
   web assessments and OSINT results.
@@ -254,7 +282,8 @@ the rationale and the expected impact.
 2. Findings should be `verified` or `exploited` where you claim them; `unverified` is allowed but
    the report says so.
 3. Run the completion control (or `pentest_complete_engagement`) with the formats you need.
-4. Hand over the report plus the evidence package; both carry the engagement id.
+4. Hand over the final reports plus the **Export bundle (ZIP)**; the archive carries the
+   engagement id, `manifest.json` and `sha256sums.txt` for verification.
 
 ## Appearance and languages
 
@@ -276,7 +305,9 @@ the rationale and the expected impact.
   deciding.
 - **Docker absence degrades rather than blocks.** Recon still works with host tools; install and
   remove do not.
-- **PDF is a built-in writer.** Headings, paragraphs, lists, code, simple tables, page numbers and
-  embedded text are supported; complex HTML is flattened by design.
+- **PDF and DOCX are built-in writers.** PDF supports headings, paragraphs, lists, code, simple
+  tables, page numbers and embedded text; complex HTML is flattened by design. DOCX embeds PNG
+  evidence screenshots (up to 24) and uses a Word TOC field that Word populates on open; other
+  formats ignore images by design.
 - **Long outputs are truncated** with a marker; the full run is in the evidence vault where it
   matters.

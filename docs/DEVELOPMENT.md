@@ -45,21 +45,25 @@ docs/                     User, tool, configuration, safety, architecture and op
 | `lib/host/domain.js` | Phase, node, edge, category and status vocabulary plus the initial session state; dependency-free so everything can import it. |
 | `lib/host/store.js` | Durable per-session state: cached JSON documents, atomic writes, append-only audit JSONL, subscriptions. |
 | `lib/host/engine.js` | The engagement engine: phases and gates, graph mutations, execution with approvals, OSINT/browser/API/evidence orchestration, actions, snapshot. |
-| `lib/host/tools.js` | The 38 `pentest_*` tool definitions and their text output contract. |
+| `lib/host/tools.js` | The 41 `pentest_*` tool definitions and their text output contract. |
 | `lib/host/api.js` | The `/dsh-redteam` HTTP bridge: snapshot, actions, reports, wordlists, evidence and the SSE stream. |
 | `lib/host/kali.js` | Docker container lifecycle, catalogue, install/remove, executor with a strict host fallback. |
 | `lib/host/wordlists.js` | Bundled and custom lists, upload, resolve per runtime, preview, container sync. |
 | `lib/host/wordlist-ai.js` | AI wordlist generation through the Host model route, plus local adaptive variants and feedback. |
 | `lib/host/scope.js` | Scope matching for active testing: http(s) only, exclusions win, targets/domains/CIDRs. |
+| `lib/host/scope-ai.js` | One-prompt scope draft through the model route, with local validation and no store writes. |
+| `lib/host/skills.js` | 20 offensive-security playbooks with validated ATT&CK/WSTG references and deterministic selectors. |
 | `lib/host/browser.js` | Chromium discovery, one process per session, CDP driver, scope interception, screenshots. |
 | `lib/host/web-audit.js` | Bounded HTTP assessment: headers, cookies, forms, technology, safe probes. |
 | `lib/host/api-pentest.js` | API discovery: OpenAPI/Swagger, GraphQL introspection, JS mining, path probing, single requests. |
 | `lib/host/api-fuzz.js` | Parameter fuzzing with a baseline, anomaly detection, rate limits and bounded concurrency. |
 | `lib/host/evidence.js` | Immutable hashed evidence vault, redaction, linking, ZIP packaging. |
 | `lib/host/keys.js` | OSINT key resolution across credential service, environment, `osint-keys.env` and config. |
-| `lib/host/osint.js` | The 19 OSINT connectors, normalised into at most 12 facts per lookup. |
+| `lib/host/osint.js` | The 36 OSINT connectors, normalised into at most 12 facts per lookup. |
 | `lib/host/methodology.js` | Query layer over the shipped knowledge JSON. |
-| `lib/host/report.js` | Report generation for markdown, html, json, pdf and slides from the store snapshot only. |
+| `lib/host/report.js` | Report generation for markdown, html, json, pdf, slides and docx from the store snapshot only. |
+| `lib/host/docx.js` | Dependency-free WordprocessingML writer with TOC, headers/footers and embedded PNG evidence images. |
+| `lib/host/bundle.js` | Pure full-project bundle assembler (reports, evidence, findings, state, manifest, sums). |
 | `lib/host/report-i18n.js` | All report copy in English and Russian. |
 | `lib/host/pdf.js` | Dependency-free PDF 1.4 writer with an embedded TrueType font. |
 | `lib/host/doctrine.js` | The per-session operating doctrine and situation summary injected into the system prompt. |

@@ -9,7 +9,7 @@ longer code-path explanations:
 ## How to read a failure
 
 - Every plugin log line starts with `[dsh-redteam]`; the startup line is
-  `[dsh-redteam] ready (dsh-redteam, mode safe, state …)`.
+  `[dsh-redteam] ready (dsh-redteam, mode <default|safe>, state …)`.
 - A guarded subsystem that failed logs `<name> failed to initialize: …` and the panel opens
   degraded instead of crashing. A working tab can hide a dead subsystem, so read the log.
 - The same event is usually in the audit trail (`$DSH_HOME/redteam/audit/<session>.jsonl`) and in

@@ -11,7 +11,7 @@ authorization; they are not a licence.
 
 ### Which versions does it need?
 
-DeepSeek Harness `0.2.2-rc.3` or newer and Node.js 20 or newer. CI runs the suite on Node 20 and 22.
+DeepSeek Harness `0.2.2-rc.3` or newer and Node.js 20 or newer (22 recommended: the browser drawer needs the global `WebSocket` available from Node 21). CI runs the suite on Node 20 and 22.
 There are no npm runtime dependencies.
 
 ### Is Docker required?
@@ -22,8 +22,9 @@ never touches the host.
 
 ### How do approvals work?
 
-Safe mode is the default. Exploitation, privesc, lateral, exfiltration, credential and
-credential_dump categories create a card showing the command, target, phase, rationale and impact.
+DEFAULT mode is the default; SAFE is opt-in (or `defaultMode: safe` for new engagements).
+In SAFE mode, exploitation, privesc, lateral, exfiltration, credential and credential_dump
+categories create a card showing the command, target, phase, rationale and impact.
 The operator approves once, approves for the phase, or denies; no answer within
 `approvalTimeoutMs` (5 min) expires the request and the call returns a denial.
 
