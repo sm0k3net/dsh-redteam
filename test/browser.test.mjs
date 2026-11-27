@@ -138,6 +138,21 @@ async function probeReachable(url) {
   }
 }
 
+test('browser: a runtime without a WebSocket client degrades instead of throwing', async () => {
+  const saved = globalThis.WebSocket;
+  try {
+    delete globalThis.WebSocket;
+    const status = browser.status();
+    assert.equal(status.available, false);
+    assert.match(String(status.reason), /WebSocket|Node 22/);
+    const launched = await browser.launch({ url: 'http://example.test/', sessionId: 'no-ws' });
+    assert.equal(launched.ok, false);
+    assert.equal(launched.error, 'browser-unavailable');
+  } finally {
+    if (saved !== undefined) globalThis.WebSocket = saved;
+  }
+});
+
 test('browser: Chromium CDP controller end to end', async (t) => {
   const availability = browser.status();
   if (!availability.available) {
