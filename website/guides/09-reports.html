@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building the report — dsh-redteam field manual</title>
+<meta name="description" content="Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dsh-redteam">
+<meta property="og:title" content="Building the report — dsh-redteam field manual">
+<meta property="og:description" content="Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:alt" content="Chapter 09 of the dsh-redteam field manual: Building the report">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building the report — dsh-redteam field manual">
+<meta name="twitter:description" content="Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="Chapter 09 of the dsh-redteam field manual: Building the report">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html",
+      "name": "Building the report — dsh-redteam field manual",
+      "description": "Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#article"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#article",
+      "headline": "Building the report — dsh-redteam field manual",
+      "description": "Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      },
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "articleSection": "Field manual",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "isAccessibleForFree": true,
+      "copyrightHolder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Usage guidelines",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Building the report",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../articles/">Articles</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a href="../samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">Field manual · 09</a></p>
+      <h1>Building the report</h1>
+      <p class="article-deck">Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>7 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#six-formats">Six formats, one model</a></li>
+        <li><a href="#draft-and-final">Draft versus final, and the completion gate</a></li>
+        <li><a href="#reuse-and-force">Reuse and force</a></li>
+        <li><a href="#the-dashboard">The dashboard: risk index, mix, coverage, path</a></li>
+        <li><a href="#document-control">Document control and template fields</a></li>
+        <li><a href="#structure">The sections a client report actually has</a></li>
+        <li><a href="#languages-and-rendering">English, Russian and the renderers</a></li>
+        <li><a href="#where-files-land">Where the files land</a></li>
+        <li><a href="#review-checklist">Reviewing a report before you hand it over</a></li>
+      </ol>
+      <h2 style="margin-top:18px">Chapters</h2>
+      <ol>
+        <li><a href="01-getting-started.html">Getting started</a></li>
+        <li><a href="02-interface.html">The panel</a></li>
+        <li><a href="03-scope-and-modes.html">Scope and modes</a></li>
+        <li><a href="04-running-the-engagement.html">Running</a></li>
+        <li><a href="05-toolbox-and-intel.html">Toolbox and intel</a></li>
+        <li><a href="06-web-and-api-testing.html">Web and API</a></li>
+        <li><a href="07-exploitation-and-paths.html">Exploitation</a></li>
+        <li><a href="08-evidence-and-findings.html">Evidence</a></li>
+        <li><a href="09-reports.html">Reports</a></li>
+        <li><a href="10-export-bundle.html">Export bundle</a></li>
+        <li><a href="11-team-mode.html">Team mode</a></li>
+        <li><a href="12-troubleshooting.html">Troubleshooting</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p class="lede-inline">The report is a render of the store, not a document you write. If a fact is not in the engagement, it cannot appear in the PDF.</p>
+
+      <h2 id="six-formats">Six formats, one model</h2>
+      <p><code>pentest_report</code> renders one model in six formats. Every format comes from one snapshot, so Markdown and PDF cannot disagree about a CVSS score.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Format</th><th>Extension</th><th>What it is</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><code>md</code></td><td><code>.md</code></td><td>Portable Markdown with GFM tables and a format marker comment</td><td>Review, diff, ticket attachments</td></tr>
+            <tr><td><code>html</code></td><td><code>.html</code></td><td>Self-contained page: inline CSS, contents rail, theme toggle, print action, embedded screenshots</td><td>Reading and printing to PDF by hand</td></tr>
+            <tr><td><code>json</code></td><td><code>.json</code></td><td>The report model, schema 1.0.0 — every number the other formats print</td><td>Automation, evidence of what was reported</td></tr>
+            <tr><td><code>pdf</code></td><td><code>.pdf</code></td><td>Print-ready A4 with an embedded TrueType font and page numbers</td><td>The client deliverable</td></tr>
+            <tr><td><code>slides</code></td><td><code>.md</code></td><td>Markdown outline with slide separators and a <code>dsh-redteam:format=slides</code> marker</td><td>Turning the summary into a deck</td></tr>
+            <tr><td><code>docx</code></td><td><code>.docx</code></td><td>Word document: cover, heading styles, real TOC field, PAGE/NUMPAGES footer, embedded PNG evidence</td><td>Client edits and sign-off</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>HTML, DOCX and PDF are the only formats that carry images. DOCX embeds up to 24 PNG evidence images, sized to the A4 text column with alt text; HTML embeds the same gallery inline; Markdown, JSON and slides ignore images.</p>
+
+      <h2 id="draft-and-final">Draft versus final, and the completion gate</h2>
+      <p>A report generated before the engagement is closed is a draft, and it is marked as one — the tool result says <code>draft: true</code>, the model carries the flag, and the panel labels the file. A draft is not the deliverable.</p>
+      <p><code>pentest_complete_engagement</code> closes the engagement. It refuses while any non-reporting phase is neither <code>done</code> nor <code>skipped</code>; a <code>blocked</code> phase is never terminal, including a blocked reporting phase. It then marks reporting done (leaving a reasoned skip alone), sets the status to <code>completed</code>, persists coverage, audits <code>engagement_completed</code>, and generates the final set — <code>md</code>, <code>pdf</code>, <code>json</code> by default, or the <code>formats</code> you pass. If every format fails it restores the engagement to <code>active</code> and throws, rather than leaving you completed with no report.</p>
+      <pre><code>{ "formats": ["md", "html", "pdf", "docx"],
+  "lang": "en",
+  "note": "Final set after closure" }</code></pre>
+      <figure>
+        <svg class="dgm" viewBox="0 0 720 250" role="img" aria-labelledby="fig92t">
+          <title id="fig92t">Report pipeline: stored state passes the completion gate, generates one model in several formats, and lands in the session reports directory</title>
+          <rect class="box" x="12" y="30" width="150" height="86" rx="9"></rect>
+          <text class="lbl" x="26" y="56">Store</text>
+          <text class="sub" x="26" y="74">graph · findings</text>
+          <text class="sub" x="26" y="90">evidence · audit</text>
+          <text class="sub" x="26" y="106">coverage snapshot</text>
+          <rect class="box-accent" x="206" y="30" width="158" height="86" rx="9"></rect>
+          <text class="lbl" x="220" y="56">Completion gate</text>
+          <text class="sub" x="220" y="74">every phase done</text>
+          <text class="sub" x="220" y="90">or skipped + reason</text>
+          <text class="sub" x="220" y="106">blocked ≠ terminal</text>
+          <rect class="box" x="408" y="30" width="140" height="86" rx="9"></rect>
+          <text class="lbl" x="422" y="56">Report model</text>
+          <text class="sub" x="422" y="74">dashboard · sections</text>
+          <text class="sub" x="422" y="90">findings · register</text>
+          <rect class="box" x="592" y="18" width="116" height="112" rx="9"></rect>
+          <text class="sub" x="604" y="40">md</text>
+          <text class="sub" x="604" y="58">html</text>
+          <text class="sub" x="604" y="76">json</text>
+          <text class="sub" x="604" y="94">pdf</text>
+          <text class="sub" x="604" y="112">docx / slides</text>
+          <path class="edge-accent" d="M162 73 H200" color="currentColor" marker-end="url(#a9)"></path>
+          <path class="edge-accent" d="M364 73 H402" color="currentColor" marker-end="url(#a9)"></path>
+          <path class="edge-accent" d="M548 73 H586" color="currentColor" marker-end="url(#a9)"></path>
+          <defs>
+            <marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="currentColor" class="glyph"></path>
+            </marker>
+          </defs>
+          <text class="num" x="12" y="170">reports/&lt;session&gt;/&lt;ENGAGEMENT&gt;-&lt;timestamp&gt;[-N].&lt;ext&gt;</text>
+          <text class="sub" x="12" y="196">Written create-exclusive, mode 0600. A repeated generation adds a numeric suffix; nothing is overwritten.</text>
+          <text class="sub" x="12" y="218">The bundle reuses these files instead of minting a second set.</text>
+        </svg>
+        <figcaption><b>Figure 9.1</b> — One model, six renderers, one gate. The arrow into <code>reports/</code> is create-exclusive: two generations produce two files, never one overwritten file.</figcaption>
+      </figure>
+
+      <h2 id="reuse-and-force">Reuse and <code>force</code></h2>
+      <p>Once an engagement is completed it owns its final report set. Asking <code>pentest_report</code> for a format that already exists returns the existing file with <code>reused: true</code> and the original path, instead of minting a second “final” report. To regenerate on purpose, pass <code>force: true</code>; the new file sits alongside the old and becomes the recorded final for that format. The same rule governs bundle export: a completed engagement reuses readable final files and generates only missing formats.</p>
+      <p>Writes are create-exclusive: generation never overwrites, and a collision adds a numeric suffix (<code>-2</code>, <code>-3</code>). That is why directories accumulate drafts, and why a hand-over names exact files.</p>
+
+      <h2 id="the-dashboard">The dashboard: risk index, mix, coverage, path</h2>
+      <p>The HTML report opens with a dashboard; the JSON model carries the same metrics, including <code>riskIndex</code>, while Markdown, PDF and DOCX print them as tables and prose. Four elements do the work:</p>
+      <ul>
+        <li><strong>Risk index</strong> — an additive triage aid, capped at 100, weighted 25 per critical, 15 per high, 8 per medium, 3 per low and 1 per informational. The sample's one critical, one high and one medium give 48/100. It is labelled as a triage aid, not a CVSS replacement.</li>
+        <li><strong>Severity mix</strong> — tiles and a bar from the CVSS-derived bands, with each band's share.</li>
+        <li><strong>Coverage</strong> — phases completed, WSTG checks tested and findings with evidence. The sample reads 9 of 9 phases (100%), 3 WSTG checks (3%) and 3 of 3 findings with evidence.</li>
+        <li><strong>Recorded attack path</strong> — up to eight steps, each linking to its finding card.</li>
+      </ul>
+      <p>Coverage can look weak and be right: three tested WSTG checks is 3%, and printing that is more credible than omitting it. The limitations paragraph explains why — external-only scope, a time box, a target that fell over.</p>
+
+      <h2 id="document-control">Document control and template fields</h2>
+      <p>The cover and document-control block are driven by <code>report.branding</code> in the plugin configuration: <code>companyName</code>, <code>preparedBy</code>, <code>reviewedBy</code>, <code>contact</code>, <code>website</code>, <code>reportVersion</code>, <code>classification</code>, <code>distribution</code>, <code>clientSignOff</code>, <code>authorizationDate</code>, <code>reportId</code> and <code>logo</code>. Configured values replace the tokens; unconfigured ones print visible bracketed placeholders such as <code>[PREPARED BY]</code>, so a field is never silently blank.</p>
+      <p>Passing <code>templateFields: true</code> adds a clearly marked TEMPLATE FIELDS page listing every token and a replacement hint. It is off by default, so a client report never contains instructions — but if you generate one with it on, delete that page before delivery. The document-control table itself is not a placeholder: it prints the real engagement id, classification, distribution and status.</p>
+      <div class="callout warn">
+        <span class="k">Check the cover before the findings</span>
+        <p>In the published sample every branding token is still bracketed — <code>[COMPANY NAME]</code>, <code>[PREPARED BY]</code>, <code>[CLASSIFICATION]</code> — because the lab engagement configured none. A report with the right findings and the wrong cover still fails the hand-over.</p>
+      </div>
+
+      <h2 id="structure">The sections a client report actually has</h2>
+      <p>The client section set is <code>summary</code>, <code>scope</code>, <code>methodology</code>, <code>risk</code>, <code>findings</code>, <code>evidence</code>, <code>compliance</code> and <code>tools</code>; <code>narrative</code>, <code>simulation</code> and <code>audit</code> are internal and need <code>includeInternal</code>. The order varies by format — the sample Markdown puts Findings before Compliance, the HTML the reverse. This is the Markdown order:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Section</th><th>What it holds</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Cover and Document control</td><td>Engagement id, client, date, status, mode, progress, classification, version, prepared/reviewed by, distribution</td></tr>
+            <tr><td>2</td><td>Executive Summary</td><td>Objective, risk in business terms, top three issues, what to fix first, coverage and limitations, sign-off</td></tr>
+            <tr><td>3</td><td>Scope &amp; Authorization</td><td>RoE acceptance, client and contact, window, targets, CIDRs, domains, exclusions</td></tr>
+            <tr><td>4</td><td>Methodology</td><td>PTES phases with timestamps, coverage by phase, tested WSTG checks</td></tr>
+            <tr><td>5</td><td>Risk Posture</td><td>Severity bands, CVSS/NIST bands, coverage summary, remediation priority, average score</td></tr>
+            <tr><td>6</td><td>Findings</td><td>Register, then one card per finding: metadata, evidence, remediation, references, retest</td></tr>
+            <tr><td>7</td><td>Compliance Mapping</td><td>OWASP Top 10 families and the PCI DSS / ISO 27001 tags that were actually recorded</td></tr>
+            <tr><td>8</td><td>Evidence register</td><td>Every record grouped by kind, with SHA-256, linked findings and file name</td></tr>
+            <tr><td>9</td><td>Appendix — Tool inventory</td><td>Tools, run counts, non-zero exits, phases and first/last use</td></tr>
+            <tr><td>10</td><td>Authorization Disclaimer</td><td>Scope statement, confidentiality and the warning not to reuse the report as authorization</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="languages-and-rendering">English, Russian and the renderers</h2>
+      <p><code>lang</code> is independent of the UI language: <code>en</code> and <code>ru</code> both produce a complete report from the same state, and the sample set includes all five document formats in both. The PDF writer embeds DejaVuSans as a Type0 font with a ToUnicode map and full Cyrillic coverage; if the font is missing it fails loudly with the expected path and the advice to install <code>fonts-dejavu-core</code>. Set <code>fontPath</code> to another TrueType file if you need a brand font.</p>
+      <p>The PDF is a purpose-built writer, not a browser print: headings, paragraphs, lists, code, simple tables and page numbers are supported, complex HTML is flattened by design. The DOCX is A4 with real Word styles, a TOC field that Word populates on open, a PAGE/NUMPAGES footer and PNG evidence; both formats state that priorities and the risk index are recommendations, never client-agreed SLAs.</p>
+
+      <h2 id="where-files-land">Where the files land</h2>
+      <p>Reports go to <code>$DSH_HOME/redteam/reports/&lt;session&gt;/</code> as <code>&lt;ENGAGEMENT&gt;-&lt;timestamp&gt;.&lt;ext&gt;</code>, mode <code>0600</code>. The panel's Report tab lists generated files with format, size and time and offers a download per row; the completion card keeps the single final action. Nothing is emailed, uploaded or copied outside that directory — the bundle export is the only packaged route out.</p>
+      <figure>
+        <img src="../assets/img/report-light.png" alt="Report tab with format buttons MD, HTML, PDF, JSON and SLIDES, a Generate report action and the generated-files list" width="820" height="1000" loading="lazy">
+        <figcaption><b>Figure 9.2</b> — The Report tab: one generation control per format, the generated-files list below. The state is early — no report yet and the RoE banner still showing.</figcaption>
+      </figure>
+
+      <h2 id="review-checklist">Reviewing a report before you hand it over</h2>
+      <p>Read the artefact, not the tool result: cover and document control (no bracketed tokens, correct client); summary figures against the dashboard; scope against what you actually touched; each finding's CVSS vector, CWE, OWASP and WSTG ids, and that its evidence id exists in the register; the register hashes against the vault; the limitations paragraph; the disclaimer. Then run <code>pdftotext -layout</code> over the PDF — a blank page is usually an empty store, not a broken writer.</p>
+      <p>Finally, check the file set matches the claim. “Reports delivered” means the exact paths in the completion result, not every draft in the directory.</p>
+
+      <p>Deep reference: <a href="../docs.html">documentation</a>, <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/REPORT-DESIGN.md">report design</a>, <a href="https://github.com/sm0k3net/dsh-redteam/wiki">wiki</a>, <a href="../samples/">sample artefacts</a>, <a href="../resources.html">resources</a>.</p>
+
+      <div class="takeaways">
+        <h2>What good looks like</h2>
+        <ul>
+          <li>One final set generated by <code>pentest_complete_engagement</code>, with the paths recorded and handed over explicitly.</li>
+          <li>Branding configured, or template fields deliberately stripped from the delivered copy.</li>
+          <li>Dashboard numbers read before delivery; coverage and limitations explain the gaps.</li>
+          <li><code>force</code> used only when a regeneration is intended, never to “refresh” a final report by accident.</li>
+          <li>Both languages produced from the same state when the client asks for them — never hand-edited.</li>
+        </ul>
+      </div>
+
+      <nav class="article-nav" aria-label="Chapters">
+        <a href="08-evidence-and-findings.html"><span class="dir">Previous</span><span class="ttl">Evidence and findings</span></a>
+        <a class="next" href="10-export-bundle.html"><span class="dir">Next</span><span class="ttl">The export bundle</span></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid footer-grid--five">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#workflow">Workflow</a>
+        <a href="../index.html#panel">Panel</a>
+        <a href="../index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="../resources.html">Resources</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../articles/">Articles</a>
+        <a href="../guides/">Guides</a>
+        <a href="../samples/">Samples</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a[href^="#"]')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding the panel — dsh-redteam field manual</title>
+<meta name="description" content="Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dsh-redteam">
+<meta property="og:title" content="Understanding the panel — dsh-redteam field manual">
+<meta property="og:description" content="Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:alt" content="Chapter 02 of the dsh-redteam field manual: Understanding the panel">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Understanding the panel — dsh-redteam field manual">
+<meta name="twitter:description" content="Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="Chapter 02 of the dsh-redteam field manual: Understanding the panel">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html",
+      "name": "Understanding the panel — dsh-redteam field manual",
+      "description": "Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html#article"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html#article",
+      "headline": "Understanding the panel — dsh-redteam field manual",
+      "description": "Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      },
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "articleSection": "Field manual",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "isAccessibleForFree": true,
+      "copyrightHolder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Usage guidelines",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Understanding the panel",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../articles/">Articles</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a href="../samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">Field manual · 02</a></p>
+      <h1>Understanding the panel</h1>
+      <p class="article-deck">Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>7 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#anatomy">Panel anatomy</a></li>
+        <li><a href="#tabs">The tabs</a></li>
+        <li><a href="#flow-graph">The flow graph and inspector</a></li>
+        <li><a href="#drawers">The eight drawers</a></li>
+        <li><a href="#layout">Layout, themes and language</a></li>
+        <li><a href="#keyboard">Keyboard, focus and errors</a></li>
+      </ol>
+      <h2 style="margin-top:18px">Chapters</h2>
+      <ol>
+        <li><a href="01-getting-started.html">Getting started</a></li>
+        <li><a href="02-interface.html" aria-current="true">The panel</a></li>
+        <li><a href="03-scope-and-modes.html">Scope and modes</a></li>
+        <li><a href="04-running-the-engagement.html">Running</a></li>
+        <li><a href="05-toolbox-and-intel.html">Toolbox and intel</a></li>
+        <li><a href="06-web-and-api-testing.html">Web and API</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+
+      <p class="lede-inline">The panel has one job: make the engagement legible while it is happening. Tabs are for reading the engagement; drawers are for changing it. Once that split is clear, every control is where you expect it.</p>
+
+      <h2 id="anatomy">Panel anatomy</h2>
+      <p>The tab docks in the right sidebar like any other DSH surface. It is per session: a Settings or Plugin Manager page hides the sidebar, so no Red Team tab appears there. The panel opens itself once per session per page load when an engagement becomes live, and staying closed after you dismiss it is deliberate.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Region</th><th>What it shows</th><th>What you can do there</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Header</td><td>Panel name, mode badge (<code>DEFAULT</code> or <code>SAFE</code>), engagement id, <code>EN</code>/<code>RU</code> toggle</td><td>Switch UI language; read the mode at a glance</td></tr>
+            <tr><td>Status line</td><td>Client and scope summary, RoE state, session id, current phase, compact progress strip, runtime badge</td><td>Orient without opening a drawer</td></tr>
+            <tr><td>Action row</td><td>Eight drawers and the mode switch</td><td>Open a drawer; switch mode after acceptance</td></tr>
+            <tr><td>Banner</td><td>The current constraint: acceptance required, SAFE active, degraded runtime</td><td>Follow its action, usually scope or approval</td></tr>
+            <tr><td>Phase rail</td><td>Nine PTES phases with status, timers, tools and workers for the running phase</td><td>Read where the engagement is; phase changes come from the agent or panel controls</td></tr>
+            <tr><td>Body</td><td>The selected tab's content, inside an error boundary</td><td>Graph, runs, findings, assets, reports, audit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="../assets/img/flow-dark.png" width="820" height="1000" alt="Red Team panel in dark theme with mode badge, status line, drawer row, phase rail and Flow graph" decoding="async">
+        <figcaption><b>Figure 1. The whole surface in one screen.</b> The header answers "which engagement and which mode"; the rail answers "which phase"; the canvas answers "what do we actually know". The banner is not decoration — it names the one constraint that currently applies.</figcaption>
+      </figure>
+
+      <h2 id="tabs">The tabs</h2>
+      <p>Six of the seven tabs are read-only views of the engagement: Flow, Activity, Findings, Assets, Report and Audit. The seventh, <strong>Team</strong>, is the one tab that can change something — it plans and updates the task board described in the next chapter. For every other change, use a drawer, the agent, or an operator-only control.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tab</th><th>Question it answers</th><th>What is inside</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Flow</td><td>What do we know, and what proves it?</td><td>The live <code>Goal → Intent → Fact → Finding → Asset</code> graph and node inspector</td></tr>
+            <tr><td>Activity</td><td>What actually ran?</td><td>Every invocation with command, target, category, runtime, worker, exit code, duration and a kill control</td></tr>
+            <tr><td>Findings</td><td>What will we report?</td><td>Sortable findings with severity, CVSS, CWE, OWASP, WSTG, asset and status; promote to report</td></tr>
+            <tr><td>Assets</td><td>What is in front of us?</td><td>Hosts, URLs, services, accounts, cloud resources, data stores and API endpoints, plus a topology view</td></tr>
+            <tr><td>Report</td><td>What do we hand over?</td><td>Draft and final formats, language, downloads and the completion checklist</td></tr>
+            <tr><td>Team</td><td>Who is doing what?</td><td>The role and task board, task counts, and plan/handoff controls</td></tr>
+            <tr><td>Audit</td><td>Who decided what, and when?</td><td>The bounded tail of the append-only audit trail, newest last</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="../assets/img/findings-light.png" width="820" height="1000" alt="Findings tab showing one medium finding with CVSS 5.3, CWE-548, OWASP A05:2021, WSTG-INFO-01 and a Promote to report button" decoding="async">
+        <figcaption><b>Figure 2. Findings are a view of stored nodes, not a scratch list.</b> Each row carries the identifiers the report will cite. "Promote to report" changes the finding's status; it does not invent evidence or move it between stores.</figcaption>
+      </figure>
+
+      <h2 id="flow-graph">The flow graph and inspector</h2>
+      <p>The graph is the engagement. Five node types and five edge kinds carry the whole argument: <code>spawns</code> (dashed), <code>yields</code> (solid), <code>derived_from</code> (dotted), <code>proves</code> (bold) and <code>parent</code> (grey). A finding with no incoming <code>proves</code> edge is an assertion; the graph makes that visible.</p>
+      <p>Controls are zoom out, zoom in, <strong>Fit</strong>, <strong>Legend</strong> and a phase filter. The canvas uses deterministic orthogonal lanes on an 8 px grid, collapses each type column above eight cards, and marks status with both colour and a text label, so a monochrome screenshot is still readable. Selecting a node opens the inspector: detail, CVSS/CWE/OWASP/WSTG, the tool run behind it with exit code and output excerpt, linked evidence, and the edges in and out.</p>
+      <p>The empty state is worth reading once. It names the first two calls — <code>pentest_add_goal</code> and <code>pentest_add_intent</code> — rather than showing a blank canvas and leaving you to guess.</p>
+
+      <h2 id="drawers">The eight drawers</h2>
+      <p>The drawer row holds more than fits at 820 px; scroll it horizontally rather than assuming a control is missing. The mode switch sits at the end of the row until the RoE is accepted.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Drawer</th><th>Purpose</th><th>Gate or condition</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Scope &amp; RoE</td><td>Targets, CIDRs, domains, exclusions; client and contact; acceptance; optional AI draft</td><td>Acceptance is operator-only; scope edits are audited</td></tr>
+            <tr><td>Tool manager</td><td>Runtime badge, curated catalogue, install and remove, Kali package search, container setup</td><td>Install needs Docker; read-only in host mode</td></tr>
+            <tr><td>Wordlists</td><td>Bundled and custom lists, preview, AI enhancement, hit/miss feedback</td><td>AI needs a model route; context needs consent</td></tr>
+            <tr><td>OSINT</td><td>Connector state, key source, quota, last error, lookups</td><td>RoE accepted; leak and dark-web gates apply</td></tr>
+            <tr><td>Web test</td><td>Browser sessions and HTTP assessment results</td><td>RoE and scope; Chromium for sessions</td></tr>
+            <tr><td>API test</td><td>Discovery inventory, single requests, fuzzing</td><td>RoE and scope</td></tr>
+            <tr><td>Evidence</td><td>Hashed captures, filters, preview, downloads, package</td><td>Always available once a session exists</td></tr>
+            <tr><td>Approvals</td><td>Pending Safe-mode requests with command, target, scope, phase, rationale, impact</td><td>SAFE mode only; decisions are operator-only</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="layout">Layout, themes and language</h2>
+      <p>The tab docks like any other sidebar tab: drag to split, float, fullscreen or resize. The layout is remembered per session, so a split you set up for a long assessment survives a page reload. Appearance follows the Host theme tokens — light, dark or system — and the flow canvas, drawers and modals use token-derived surfaces so they stay legible on a white sidebar. The layouts were checked at 820 px and 430 px, which is why the drawer row scrolls instead of wrapping into an unreadable stack.</p>
+      <p>English and Russian are built in for the panel <em>and</em> for reports, and the two choices are independent: a Russian report from an English UI is a supported combination. The header toggle stores the UI language per browser. If a theme or language choice gets stuck after a reload, clear the two local keys and reload:</p>
+      <pre><code>localStorage.removeItem('dsh-redteam-theme');
+localStorage.removeItem('dsh-redteam.lang');</code></pre>
+
+      <h2 id="keyboard">Keyboard, focus and errors</h2>
+      <p>The tab strip supports roving-focus arrow navigation, plus Home and End. Modals trap focus, restore it to the control that opened them on close, and honour <code>prefers-reduced-motion</code>. Drawer fields are ordinary form controls, so Tab order follows the visual layout; the Escape key closes the drawer.</p>
+      <div class="callout ok">
+        <span class="k">A rendering fault is contained</span>
+        <p>Each tab body sits inside an error boundary. A fault shows a retry card in that tab instead of blanking the panel, so an approval or a running command remains reachable. If a tab stays broken after a retry, reload the page before restarting the Host — the failure is usually in the renderer, not the engagement store.</p>
+      </div>
+      <p>The split between reading and changing is also a safety property: no reading tab holds an operator decision. Acceptance, mode switching and approval resolution live in the bridge and are refused for every other actor, which is why the panel is the only place those buttons exist.</p>
+      <p>Next: <a href="03-scope-and-modes.html">scope, the RoE gate and the two security modes</a>. For the same surface from the operator's side, see the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md">user guide</a>; for the implementation, the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md">architecture note</a>; for the agent-facing menu, the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">tool reference</a>.</p>
+
+
+      <div class="takeaways">
+        <h2>What good looks like</h2>
+        <ul>
+          <li>Tabs read the engagement; drawers change it. No tab can accept the RoE, switch the mode or resolve an approval.</li>
+          <li>The header and status line answer the four questions you repeat all engagement: which mode, which scope, which phase, which runtime.</li>
+          <li>The graph is the report source. If a conclusion has no node and no edge, it will not survive into the deliverable.</li>
+          <li>The drawer row scrolls at narrow widths; a missing control is usually off-screen, not absent.</li>
+          <li>Every tab is error-bounded, so one bad render does not take the approval controls away from you.</li>
+        </ul>
+      </div>
+
+      <nav class="article-nav" aria-label="Chapters">
+        <a class="prev" href="01-getting-started.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">Getting started</span>
+        </a>
+        <a class="next" href="03-scope-and-modes.html">
+          <span class="dir">Next</span>
+          <span class="ttl">Scope, RoE and security modes</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid footer-grid--five">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#workflow">Workflow</a>
+        <a href="../index.html#panel">Panel</a>
+        <a href="../index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="../resources.html">Resources</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../articles/">Articles</a>
+        <a href="../guides/">Guides</a>
+        <a href="../samples/">Samples</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a[href^="#"]')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+
+</body>
+</html>

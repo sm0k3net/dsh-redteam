@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team mode and planning — dsh-redteam field manual</title>
+<meta name="description" content="The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dsh-redteam">
+<meta property="og:title" content="Team mode and planning — dsh-redteam field manual">
+<meta property="og:description" content="The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:alt" content="Chapter 11 of the dsh-redteam field manual: Team mode and planning">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team mode and planning — dsh-redteam field manual">
+<meta name="twitter:description" content="The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="Chapter 11 of the dsh-redteam field manual: Team mode and planning">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html",
+      "name": "Team mode and planning — dsh-redteam field manual",
+      "description": "The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html#article"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html#article",
+      "headline": "Team mode and planning — dsh-redteam field manual",
+      "description": "The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      },
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "articleSection": "Field manual",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "isAccessibleForFree": true,
+      "copyrightHolder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Usage guidelines",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Team mode and planning",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../articles/">Articles</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a href="../samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">Field manual · 11</a></p>
+      <h1>Team mode and planning</h1>
+      <p class="article-deck">The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>7 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#the-plan">The plan: objective, steps, budget</a></li>
+        <li><a href="#the-critic">The critic: deterministic, six checks</a></li>
+        <li><a href="#roles">Nine roles, nine phases</a></li>
+        <li><a href="#team-tasks">Team tasks: statuses, dependencies, write scopes</a></li>
+        <li><a href="#delegation">Delegation, without inventing a second truth</a></li>
+        <li><a href="#when-an-agent-fails">When an agent fails or a task is blocked</a></li>
+        <li><a href="#closing-the-team">Closing the plan and the team</a></li>
+      </ol>
+      <h2 style="margin-top:18px">Chapters</h2>
+      <ol>
+        <li><a href="01-getting-started.html">Getting started</a></li>
+        <li><a href="02-interface.html">The panel</a></li>
+        <li><a href="03-scope-and-modes.html">Scope and modes</a></li>
+        <li><a href="04-running-the-engagement.html">Running</a></li>
+        <li><a href="05-toolbox-and-intel.html">Toolbox and intel</a></li>
+        <li><a href="06-web-and-api-testing.html">Web and API</a></li>
+        <li><a href="07-exploitation-and-paths.html">Exploitation</a></li>
+        <li><a href="08-evidence-and-findings.html">Evidence</a></li>
+        <li><a href="09-reports.html">Reports</a></li>
+        <li><a href="10-export-bundle.html">Export bundle</a></li>
+        <li><a href="11-team-mode.html">Team mode</a></li>
+        <li><a href="12-troubleshooting.html">Troubleshooting</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p class="lede-inline">One agent can run an engagement. A team can run it faster, provided the work is written down, ordered, scoped and checked. The plan is the contract; the team board is who is doing what; the critic is the part that refuses to lie.</p>
+
+      <h2 id="the-plan">The plan: objective, steps, budget</h2>
+      <p><code>pentest_plan</code> manages one plan at <code>state.plan</code>. Actions are <code>create</code>, <code>status</code>, <code>update</code>, <code>consume</code>, <code>critic</code> and <code>close</code>. <code>create</code> needs an <code>objective</code> and accepts <code>steps</code> plus optional <code>maxTools</code>, <code>maxTokens</code>, <code>maxMinutes</code> and <code>maxParallel</code>. Another plan cannot be created while one is active — close the old one first.</p>
+      <p>Each step carries <code>phase</code>, <code>objective</code>, <code>owner</code>, <code>status</code>, <code>tools</code>, <code>deliverable</code> and a <code>budget</code>. Statuses are <code>pending</code>, <code>in_progress</code>, <code>done</code>, <code>blocked</code> and <code>skipped</code>, and transitions are constrained: a step gets to <code>done</code> only from <code>in_progress</code>, and <code>done</code> is terminal. <code>maxParallel</code> is enforced when you start a step, not advised. A plan starts as <code>draft</code> and becomes <code>active</code> on the first status change or usage record. Percent complete counts <code>done</code> plus <code>skipped</code> over the total — a reasoned skip is progress, a silently dropped step is not.</p>
+      <p>Budgets are advisory ceilings in the honest sense: <code>consume</code> only records work that happened (<code>tools</code>, <code>tokens</code>, <code>minutes</code>) and the critic reports an overrun instead of clamping it. Defaults are 1000 tools, 2,000,000 tokens, 480 minutes and two parallel steps; the hard caps are 50 steps, 10,000 tools, 50,000,000 tokens, 20,160 minutes and eight parallel steps.</p>
+      <pre><code>{ "action": "create",
+ "objective": "Prove /ping + privesc",
+ "maxParallel": 2,
+ "steps": [
+  { "phase": "vulnerability-analysis",
+    "objective": "Confirm injection",
+    "owner": "agent-web" },
+  { "phase": "exploitation",
+    "objective": "Minimal proof of exec",
+    "owner": "agent-exploit" },
+  { "phase": "privilege-escalation",
+    "objective": "Prove sudo find to root",
+    "owner": "agent-privesc" }
+ ] }</code></pre>
+
+      <h2 id="the-critic">The critic: deterministic, six checks</h2>
+      <p><code>action: "critic"</code> runs six checks and returns a verdict with a score. It is deterministic — fixed order, no clock, no randomness, no model call — so the same state always produces the same verdict. It blocks on three things: an <code>exploited</code> finding with no evidence, a hard budget overrun, and a risk flag that says the work left scope or turned destructive. It warns on a <code>verified</code> finding without evidence, phases that are not done or skipped, approvals still waiting, budgets at or above 90%, duplicate step objectives, and unreviewed risk flags.</p>
+      <p>The score starts at 100 and loses 40 per blocking failure and 10 per warning. <code>pass</code>, <code>warn</code> and <code>block</code> are the verdicts, and an unresolved block is meant to stop reporting: fix the evidence or record the limitation. The critic is the cheapest independent review you will ever get, and it is the reason “the agent said it was fine” is not a review.</p>
+      <figure>
+        <svg class="dgm" viewBox="0 0 720 300" role="img" aria-labelledby="fig111t">
+          <title id="fig111t">Sequence from plan creation through task delegation and critic verdict to engagement completion</title>
+          <rect class="box" x="12" y="14" width="130" height="40" rx="7"></rect>
+          <text class="lbl" x="26" y="39">Lead</text>
+          <rect class="box" x="196" y="14" width="140" height="40" rx="7"></rect>
+          <text class="lbl" x="210" y="39">pentest_plan</text>
+          <rect class="box" x="390" y="14" width="140" height="40" rx="7"></rect>
+          <text class="lbl" x="404" y="39">pentest_team</text>
+          <rect class="box" x="584" y="14" width="124" height="40" rx="7"></rect>
+          <text class="lbl" x="598" y="39">Subagents</text>
+          <path class="edge" d="M142 34 H192" color="currentColor" marker-end="url(#a11)"></path>
+          <path class="edge" d="M336 34 H386" color="currentColor" marker-end="url(#a11)"></path>
+          <path class="edge" d="M530 34 H580" color="currentColor" marker-end="url(#a11)"></path>
+          <text class="num" x="12" y="84">1</text>
+          <text class="sub" x="34" y="84">create objective + steps + maxParallel</text>
+          <text class="num" x="12" y="108">2</text>
+          <text class="sub" x="34" y="108">plan roles/phases → tasks t-01…, dependencies, write scopes</text>
+          <text class="num" x="12" y="132">3</text>
+          <text class="sub" x="34" y="132">publish:true → native tasks in dependency order (blocked_by)</text>
+          <text class="num" x="12" y="156">4</text>
+          <text class="sub" x="34" y="156">prompt per task → subagent claims, works, reports evidence</text>
+          <text class="num" x="12" y="180">5</text>
+          <text class="sub" x="34" y="180">update status; blocked / handoff / reassign when it stalls</text>
+          <text class="num" x="12" y="204">6</text>
+          <text class="sub" x="34" y="204">critic → pass | warn | block, with checks and score</text>
+          <text class="num" x="12" y="228">7</text>
+          <text class="sub" x="34" y="228">close team, close plan, complete engagement</text>
+          <rect class="box-accent" x="34" y="248" width="674" height="38" rx="7"></rect>
+          <text class="sub" x="48" y="272">A blocking critic check must be fixed or recorded as a limitation — it is not advisory.</text>
+          <defs>
+            <marker id="a11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="currentColor" class="glyph"></path>
+            </marker>
+          </defs>
+        </svg>
+        <figcaption><b>Figure 11.1</b> — Plan → tasks → delegation → critic. The critic runs before reporting, and its verdict is the last gate before the engagement is closed.</figcaption>
+      </figure>
+
+      <h2 id="roles">Nine roles, nine phases</h2>
+      <p><code>pentest_team action: "plan"</code> builds tasks from the roles and phases you select; both default to the full set. A role supplies the objective, tools, stop conditions, deliverable and write scope that go into the delegation prompt.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Primary phase</th><th>Covers</th></tr></thead>
+          <tbody>
+            <tr><td><code>lead</code> — Engagement lead</td><td>pre-engagement</td><td>pre-engagement, reporting</td></tr>
+            <tr><td><code>recon</code> — Reconnaissance</td><td>recon</td><td>recon</td></tr>
+            <tr><td><code>network</code> — Service enumeration</td><td>enumeration</td><td>enumeration, lateral-movement</td></tr>
+            <tr><td><code>web-api</code> — Web and API tester</td><td>vulnerability-analysis</td><td>vulnerability-analysis, exploitation</td></tr>
+            <tr><td><code>exploitation</code> — Exploitation</td><td>exploitation</td><td>exploitation</td></tr>
+            <tr><td><code>privesc-ad</code> — Privilege escalation / AD</td><td>privilege-escalation</td><td>privilege-escalation, lateral-movement, post-exploitation</td></tr>
+            <tr><td><code>cloud</code> — Cloud / post-exploitation</td><td>post-exploitation</td><td>post-exploitation</td></tr>
+            <tr><td><code>evidence-qc</code> — Evidence reviewer</td><td>reporting</td><td>reporting</td></tr>
+            <tr><td><code>reporting</code> — Reporting</td><td>reporting</td><td>reporting</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>When <code>evidence-qc</code> and <code>reporting</code> are both selected, a QC task is inserted before the reporting task — an independent check that did not execute the work. The team defaults to safe mode, has at most 50 tasks, 9 roles and 8 parallel tasks, and distributes a default budget of 500 tools, 1,000,000 tokens and 480 minutes evenly across tasks.</p>
+
+      <h2 id="team-tasks">Team tasks: statuses, dependencies, write scopes</h2>
+      <p><code>pentest_team</code> actions are <code>plan</code>, <code>status</code>, <code>add</code>, <code>update</code>, <code>focus</code>, <code>reassign</code>, <code>handoff</code>, <code>prompt</code> and <code>close</code>. A task carries <code>title</code>, <code>role</code>, <code>phase</code>, <code>status</code>, <code>dependencies</code>, <code>owner</code>, <code>focus</code>, <code>writeScopes</code>, <code>priority</code>, <code>budget</code>, <code>deliverable</code>, a generated <code>prompt</code> and a <code>handoffs</code> history.</p>
+      <p>Task statuses are <code>pending</code>, <code>in_progress</code>, <code>review</code>, <code>done</code> and <code>blocked</code>, with a stricter graph than the plan: <code>pending</code> → <code>in_progress</code> or <code>blocked</code>; <code>in_progress</code> → <code>pending</code>, <code>review</code> or <code>blocked</code>; <code>review</code> → <code>in_progress</code>, <code>done</code> or <code>blocked</code>. New tasks must start <code>pending</code>. Entering <code>in_progress</code>, <code>review</code> or <code>done</code> requires every dependency to be <code>done</code> — a blocked upstream task therefore blocks its dependents, and that is visible in <code>status</code>'s <code>blockedReasons</code> and <code>ready</code> flags.</p>
+      <p>Dependencies are validated against cycles and self-reference when the task is created or updated, and <code>maxParallel</code> is enforced on entry to <code>in_progress</code>. An active task needs an owner: if you start one without naming an owner, the role becomes the owner, and two active tasks cannot share an owner. Write scopes default to <code>deliverables/</code> for every role; up to 32 scopes of 200 characters each can be declared, and the doctrine is explicit that two agents may never hold the same scope at once. Order the dependent task after its blocker rather than hoping the scheduler is polite.</p>
+
+            <figure>
+        <svg class="dgm" viewBox="0 0 720 210" role="img" aria-labelledby="fig112t">
+          <title id="fig112t">Task status machine: pending to in progress to review to done, with blocked as the side state that blocks dependents</title>
+          <rect class="box" x="14" y="34" width="132" height="62" rx="9"></rect>
+          <text class="lbl" x="28" y="60">pending</text>
+          <text class="sub" x="28" y="80">ready when deps done</text>
+          <rect class="box-accent" x="196" y="34" width="132" height="62" rx="9"></rect>
+          <text class="lbl" x="210" y="60">in_progress</text>
+          <text class="sub" x="210" y="80">owner + maxParallel</text>
+          <rect class="box" x="378" y="34" width="132" height="62" rx="9"></rect>
+          <text class="lbl" x="392" y="60">review</text>
+          <text class="sub" x="392" y="80">independent check</text>
+          <rect class="box" x="560" y="34" width="132" height="62" rx="9"></rect>
+          <text class="lbl" x="574" y="60">done</text>
+          <text class="sub" x="574" y="80">terminal</text>
+          <rect class="box" x="196" y="138" width="132" height="52" rx="9"></rect>
+          <text class="lbl" x="210" y="162">blocked</text>
+          <text class="sub" x="210" y="180">reason required</text>
+          <path class="edge-accent" d="M146 65 H192" color="currentColor" marker-end="url(#a11b)"></path>
+          <path class="edge-accent" d="M328 65 H374" color="currentColor" marker-end="url(#a11b)"></path>
+          <path class="edge-accent" d="M510 65 H556" color="currentColor" marker-end="url(#a11b)"></path>
+          <path class="edge" d="M262 96 V134" color="currentColor" marker-end="url(#a11b)"></path>
+          <path class="edge" d="M444 96 V134" color="currentColor" marker-end="url(#a11b)"></path>
+          <path class="edge" d="M328 164 H192 V96" color="currentColor" marker-end="url(#a11b)"></path>
+          <text class="sub" x="14" y="204">A blocked task keeps its dependents not-ready until it is resumed and completed.</text>
+          <defs>
+            <marker id="a11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="currentColor" class="glyph"></path>
+            </marker>
+          </defs>
+        </svg>
+        <figcaption><b>Figure 11.2</b> — Task statuses. <code>blocked</code> is reachable from the three active states and returns to <code>pending</code> or <code>in_progress</code>; dependents stay unready meanwhile.</figcaption>
+      </figure>
+
+<h2 id="delegation">Delegation, without inventing a second truth</h2>
+      <p>The doctrine's sequence is six steps: read the plan and team status; create each parallel-ready task with acceptance criteria, write scopes and <code>blocked_by</code> ids; start each agent with the generated role prompt naming its task id, scope, budget and deliverables; poll <code>team_task_list</code> and the critic rather than the agents' prose; require every agent to claim and complete through <code>team_task_update</code> and report facts and evidence ids; close with the critic verdict and <code>pentest_complete_engagement</code>.</p>
+      <p><code>action: "prompt"</code> returns the complete delegation prompt plus a payload for native task creation. With <code>publish: true</code> on <code>plan</code> or <code>prompt</code>, the plugin also creates native Agent Teams tasks in dependency order, maps <code>blockedBy</code> to the native ids and passes the write scopes — but only when Agent Teams is enabled for the session. Otherwise it returns a warning and keeps the local team plan, which is the authoritative board either way.</p>
+      <pre><code>{ "action": "plan", "publish": true,
+  "roles": ["lead", "recon", "web-api", "evidence-qc", "reporting"],
+  "phases": ["pre-engagement", "recon", "vulnerability-analysis", "reporting"],
+  "maxParallel": 2 }</code></pre>
+      <p>The board stays truthful only if the lead updates it. Claiming work in the prompt but never in the task board produces a plan that looks untouched while the subagents are far ahead — and a report that cannot explain where the work came from.</p>
+
+      <h2 id="when-an-agent-fails">When an agent fails or a task is blocked</h2>
+      <p>Failure has a vocabulary. An agent that loses scope, waits for credentials, hits an approval or finds the target unstable reports <code>blocked</code> with a note — a real transition, not a silent stop. From <code>blocked</code> the task can return to <code>pending</code>, <code>in_progress</code>, or be left blocked and recorded as a limitation. <code>reassign</code> changes the owner; <code>handoff</code> records <code>from</code>, <code>to</code> and a mandatory <code>note</code>, refuses a stale hand-off when the current owner does not match, and refuses an owner already active elsewhere.</p>
+      <p>Two rules keep the team honest under pressure. Do not close the team — or the engagement — while tasks are <code>in_progress</code> or <code>review</code>; the close action refuses. And do not let two agents hold one critical task without a single accountable owner: <code>focus</code> can add several roles to one task, but the owner stays unique and the others are read-only.</p>
+      <div class="callout warn">
+        <span class="k">The critic is not a rubber stamp</span>
+        <p>An independent QC agent that did not execute the step checks evidence sufficiency, reproducibility, scope and severity. Unresolved blocking checks stop the report; fix them, or write the limitation into the report and the plan note. “The subagent said it worked” is not evidence.</p>
+      </div>
+
+      <h2 id="closing-the-team">Closing the plan and the team</h2>
+      <p><code>pentest_plan action: "close"</code> requires that no step is <code>in_progress</code>; it records a note and closes the plan. <code>pentest_team action: "close"</code> requires that no task is <code>in_progress</code> or <code>review</code>. Then the engagement close runs the phase gate, generates the final report set and — if you export it — the bundle, whose <code>process/engagement-process.md</code> carries the phase, tool-run and approval record. The plan and team board live in the state document, so they travel with the audit trail even though they are not printed in the client report.</p>
+
+      <p>Deep reference: <a href="../docs.html">documentation</a>, <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">tool reference</a>, <a href="https://github.com/sm0k3net/dsh-redteam/wiki">wiki</a>, <a href="../samples/">sample artefacts</a>, <a href="../resources.html">resources</a>.</p>
+
+      <div class="takeaways">
+        <h2>What good looks like</h2>
+        <ul>
+          <li>A plan with an objective, ordered steps, real owners, a parallel limit and a budget you actually consume against.</li>
+          <li>One task per step, one accountable owner, dependencies declared as <code>blocked_by</code> instead of assumed.</li>
+          <li>Write scopes that do not overlap while two agents are active.</li>
+          <li>A critic verdict read and acted on — blocking checks resolved or documented before reporting.</li>
+          <li>Every task ending <code>done</code> or explicitly <code>blocked</code> with a reason, before the team and plan are closed.</li>
+        </ul>
+      </div>
+
+      <nav class="article-nav" aria-label="Chapters">
+        <a href="10-export-bundle.html"><span class="dir">Previous</span><span class="ttl">The export bundle</span></a>
+        <a class="next" href="12-troubleshooting.html"><span class="dir">Next</span><span class="ttl">Troubleshooting and limits</span></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid footer-grid--five">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#workflow">Workflow</a>
+        <a href="../index.html#panel">Panel</a>
+        <a href="../index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="../resources.html">Resources</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../articles/">Articles</a>
+        <a href="../guides/">Guides</a>
+        <a href="../samples/">Samples</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a[href^="#"]')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+
+</body>
+</html>

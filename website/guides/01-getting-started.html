@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started — dsh-redteam field manual</title>
+<meta name="description" content="Requirements, the three install commands, Docker access, the health check and your first panel.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dsh-redteam">
+<meta property="og:title" content="Getting started — dsh-redteam field manual">
+<meta property="og:description" content="Requirements, the three install commands, Docker access, the health check and your first panel.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:alt" content="Chapter 01 of the dsh-redteam field manual: Getting started">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Getting started — dsh-redteam field manual">
+<meta name="twitter:description" content="Requirements, the three install commands, Docker access, the health check and your first panel.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="Chapter 01 of the dsh-redteam field manual: Getting started">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html",
+      "name": "Getting started — dsh-redteam field manual",
+      "description": "Requirements, the three install commands, Docker access, the health check and your first panel.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html#article"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html#article",
+      "headline": "Getting started — dsh-redteam field manual",
+      "description": "Requirements, the three install commands, Docker access, the health check and your first panel.",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      },
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "articleSection": "Field manual",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "isAccessibleForFree": true,
+      "copyrightHolder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Usage guidelines",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Getting started",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../articles/">Articles</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a href="../samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">Field manual · 01</a></p>
+      <h1>Getting started</h1>
+      <p class="article-deck">Requirements, the three install commands, Docker access, the health check and your first panel.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>8 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#install">Install in three commands</a></li>
+        <li><a href="#docker-access">Docker access for the toolbox</a></li>
+        <li><a href="#first-launch">First launch and the panel</a></li>
+        <li><a href="#health-check">The health check</a></li>
+        <li><a href="#first-engagement">Your first engagement</a></li>
+      </ol>
+      <h2 style="margin-top:18px">Chapters</h2>
+      <ol>
+        <li><a href="01-getting-started.html" aria-current="true">Getting started</a></li>
+        <li><a href="02-interface.html">The panel</a></li>
+        <li><a href="03-scope-and-modes.html">Scope and modes</a></li>
+        <li><a href="04-running-the-engagement.html">Running</a></li>
+        <li><a href="05-toolbox-and-intel.html">Toolbox and intel</a></li>
+        <li><a href="06-web-and-api-testing.html">Web and API</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+
+      <p class="lede-inline">The install is short. The part worth slowing down for is the authorization step: until the operator accepts the Rules of Engagement, a gated phase will not start and the mode switch stays locked.</p>
+
+      <h2 id="requirements">Requirements</h2>
+      <p>Install on a machine you control, and only for work you have written permission to perform. The plugin is a DSH bundle: a Host half in Node and a Web client artifact. It declares no npm dependencies and needs no build step for the Host code.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Version or state</th><th>Needed for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>DeepSeek Harness</td><td><code>0.2.2-rc.3</code> or newer</td><td>Everything; this build is verified against that release</td></tr>
+            <tr><td>Node.js</td><td>22 recommended, 20 minimum</td><td>The Host half and the tests</td></tr>
+            <tr><td>Docker Engine</td><td>Optional, reachable by the DSH process user</td><td>The Kali toolbox: container creation, install and remove</td></tr>
+            <tr><td>Chromium or Playwright browser</td><td>Optional, auto-discovered</td><td>Browser sessions and browser-driven web tests</td></tr>
+            <tr><td>DejaVu fonts</td><td>Optional</td><td>PDF reports with Latin and Cyrillic text</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Each optional component degrades in a stated way. On Node 20 the Host half, the toolbox and the report writer work, but browser automation needs the global <code>WebSocket</code> added in Node 21, so the Web test drawer reports itself unavailable. Without Docker the runtime badge reads <code>HOST</code> and <code>pentest_exec</code> uses binaries already on the DSH user's <code>PATH</code>; installation and removal remain impossible. Without Chromium, <code>pentest_web_assess</code>, API discovery, requests and fuzzing still run because they are fetch-based. Without a model route, AI wordlists and the AI scope draft report why they are unavailable, and every manual path still works.</p>
+
+      <h2 id="install">Install in three commands</h2>
+      <p>Install into the DSH profile that serves the Web UI you actually use. The examples use <code>web</code>; substitute your profile name.</p>
+      <pre><code>git clone https://github.com/sm0k3net/dsh-redteam.git
+cd dsh-redteam
+dsh plugin --profile web add "$PWD"</code></pre>
+      <p>Because the package declares <code>dsh.bundle.patch</code>, that last command links the checkout <em>and</em> selects the bundle. The profile records a local link and appends <code>dsh-redteam</code> to its bundle list. Nothing is copied: the files that load are the files in this directory, so moving or deleting the checkout breaks the plugin until you add it again from the new path.</p>
+      <p>For a release tarball, verify it first, then add the extracted directory that contains <code>package.json</code>, <code>cordis.patch.yml</code> and <code>index.js</code>:</p>
+      <pre><code>sha256sum -c SHA256SUMS
+tar -xzf dsh-redteam-v1.2.0.tar.gz
+dsh plugin --profile web add "$PWD/dsh-redteam-v1.2.0"</code></pre>
+      <div class="callout warn">
+        <span class="k">Do not move the checkout</span>
+        <p>The install is a link, not a copy. If you keep engagements running while you reorganise directories, re-add the plugin from the new location and restart the Host before the next tool call. State under <code>$DSH_HOME/redteam/</code> is unaffected by the move.</p>
+      </div>
+
+      <h2 id="docker-access">Docker access for the toolbox</h2>
+      <p>The Tool Manager, <code>pentest_setup_toolbox</code>, <code>pentest_install_tool</code>, <code>pentest_remove_tool</code> and <code>pentest_tool_search</code> need a Docker daemon the DSH process can reach. On a single-user Linux install, the repository's helper grants access without a logout:</p>
+      <pre><code>sudo ./scripts/enable-docker-access.sh "$USER"
+docker info --format '{{.Server.Version}}'</code></pre>
+      <p>The script creates the <code>docker</code> group if needed, adds you to it, installs <code>acl</code> when <code>setfacl</code> is absent, grants the running socket <code>rw</code>, and writes a systemd drop-in that re-applies the ACL when Docker recreates the socket. The ACL takes effect at once, so the running DSH process can use Docker; group membership only reaches new login sessions, which matters for terminals you open later.</p>
+      <p>If you cannot grant socket access, leave <code>allowHostFallback</code> at its default <code>true</code>. The panel labels the runtime <code>HOST</code> and the executor uses present binaries. Setting it to <code>false</code> makes <code>pentest_exec</code> fail with <code>docker-unavailable</code> instead. Neither mode ever runs <code>apt</code> on the host.</p>
+
+      <h2 id="first-launch">First launch and the panel</h2>
+      <p>Reload the Web page, open the right sidebar, press <strong>+</strong> and choose <strong>Red Team</strong>. If the entry is missing after a reload, restart the server with <code>dsh --profile web</code> and reload again. The panel is per session: Settings and the Plugin Manager hide the sidebar, so no tab appears there.</p>
+      <ol>
+        <li><strong>Reload</strong> so the module loader fetches the new <code>client.js</code>.</li>
+        <li><strong>Add the tab</strong> from the sidebar's <strong>+</strong> menu. The panel opens with its tabs and drawers.</li>
+        <li><strong>Create an engagement</strong> from <strong>Scope &amp; RoE</strong>, or let the agent start one; the panel opens itself once per session when an engagement becomes live.</li>
+      </ol>
+      <figure>
+        <img src="../assets/img/flow-light.png" width="820" height="1000" alt="Red Team panel in the DSH right sidebar showing the SAFE mode badge, engagement id, runtime badge, eight drawers, nine-phase rail and the Flow graph" decoding="async">
+        <figcaption><b>What a live engagement looks like.</b> Header: panel name, mode badge, engagement id and language toggle. Status line: client and scope summary, RoE state, session id, current phase, runtime badge and progress. Below it the drawer row, the constraint banner, the nine-phase rail and the selected tab. This capture ran in SAFE mode; a fresh install starts in DEFAULT.</figcaption>
+      </figure>
+
+      <h2 id="health-check">The health check</h2>
+      <p>The health route answers on the DSH Web server port. Run it on the DSH host itself: the bridge rejects an unauthenticated request from a remote peer, and a request carrying an <code>Origin</code> header must be same-origin.</p>
+      <pre><code>curl -s http://127.0.0.1:3080/dsh-redteam/health
+dsh --profile web --dump-config | grep -n "dsh-redteam"</code></pre>
+      <p>The response carries <code>ok</code>, the plugin <code>version</code> and <code>revision</code>, the registered <code>routes</code>, and the effective <code>defaultMode</code>, <code>containerName</code>, <code>image</code>, <code>allowHostFallback</code> and phase ids. The composed-config row must exist and must not carry <code>disabled: true</code>; a profile patch that disables the row wins over the bundle and nothing activates.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Check</th><th>Expected result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tab registered</td><td>The <strong>+</strong> menu lists <strong>Red Team</strong>; the panel opens with its tabs.</td></tr>
+            <tr><td>Health route</td><td><code>ok: true</code> with the version, revision and route list.</td></tr>
+            <tr><td>Composed row</td><td>A <code># == dsh-redteam</code> layer and an <code>- id: dsh-redteam</code> row, not disabled.</td></tr>
+            <tr><td>Tool Manager</td><td>A <code>DOCKER</code> badge and an installed-over-total catalogue counter, or a labelled <code>HOST</code> fallback.</td></tr>
+            <tr><td>Agent tools</td><td>The agent can call <code>pentest_state</code>; the engagement starts from there.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Before the first packet, confirm:</strong></p>
+      <ul>
+        <li>the health route answers <code>ok: true</code> and the composed row is present;</li>
+        <li>the <strong>Red Team</strong> tab opens and the Tool Manager shows a runtime badge;</li>
+        <li>scope fields match the written authorization, including exclusions;</li>
+        <li>the Rules of Engagement are accepted, and the mode badge shows the mode you intend to run;</li>
+        <li>the agent can read <code>pentest_state</code> and sees the same engagement.</li>
+      </ul>
+
+      <h2 id="first-engagement">Your first engagement</h2>
+      <p>This build registers 48 <code>pentest_*</code> tools, a 47-entry Kali catalogue and 36 OSINT connectors, measured from the shipped code on 27 November 2026. You do not need any of them for the first three steps.</p>
+      <ol>
+        <li><strong>Describe the authorization.</strong> In <strong>Scope &amp; RoE</strong>, enter the targets, CIDRs, domains and exclusions exactly as the written permission states them. Add the client, contact and work window.</li>
+        <li><strong>Accept the Rules of Engagement.</strong> Tick the confirmation and press <strong>Accept and start</strong>. This is operator-only: the agent has no tool that can do it. Acceptance unlocks gated phases and the mode switch, and is written to the audit trail.</li>
+        <li><strong>Start the work.</strong> Ask the agent for a scoped first phase. It calls <code>pentest_start_engagement</code> with <code>name</code>, <code>client</code> and the scope, seeds the nine phases, and begins with <code>pentest_set_phase</code>.</li>
+      </ol>
+      <pre><code>Start a DEFAULT-mode engagement named "Acme storefront" for acme.example,
+scope includes that host only. Run recon, record what you find as facts
+and assets, and stop before exploitation.</code></pre>
+      <p>The panel opens itself once per page load when the engagement becomes live. From then on, the Flow tab is the record: a fact you cannot point to in the graph will not appear in the report.</p>
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 250" role="img" aria-labelledby="fig2-title fig2-desc">
+          <title id="fig2-title">From checkout to the first gated phase</title>
+          <desc id="fig2-desc">Five steps left to right: link the checkout with dsh plugin add; reload the page and add the Red Team tab; save scope; accept the Rules of Engagement as operator; then start a phase. The first three are reversible setup steps; acceptance and phase start are audited.</desc>
+          <text class="sub" x="24" y="18">SETUP</text>
+          <text class="sub" x="300" y="18">AUTHORIZATION</text>
+          <text class="sub" x="560" y="18">WORK</text>
+
+          <rect class="box" x="24" y="42" width="128" height="76" rx="7"/>
+          <text class="lbl" x="36" y="68">dsh plugin add</text>
+          <text class="sub" x="36" y="88">links the checkout</text>
+          <text class="sub" x="36" y="104">and selects bundle</text>
+
+          <rect class="box" x="168" y="42" width="128" height="76" rx="7"/>
+          <text class="lbl" x="180" y="68">Reload + tab</text>
+          <text class="sub" x="180" y="88">loader fetches</text>
+          <text class="sub" x="180" y="104">client.js</text>
+
+          <rect class="box" x="312" y="42" width="128" height="76" rx="7"/>
+          <text class="lbl" x="324" y="68">Save scope</text>
+          <text class="sub" x="324" y="88">targets, CIDRs,</text>
+          <text class="sub" x="324" y="104">domains, exclusions</text>
+
+          <rect class="box box-accent" x="456" y="42" width="128" height="76" rx="7"/>
+          <text class="lbl" x="468" y="68">Accept RoE</text>
+          <text class="sub" x="468" y="88">operator only</text>
+          <text class="sub" x="468" y="104">audited</text>
+
+          <rect class="box box-accent" x="600" y="42" width="136" height="76" rx="7"/>
+          <text class="lbl" x="612" y="68">Start phase</text>
+          <text class="sub" x="612" y="88">one step forward</text>
+          <text class="sub" x="612" y="104">scope checked</text>
+
+          <line class="edge" x1="152" y1="80" x2="166" y2="80"/>
+          <line class="edge" x1="296" y1="80" x2="310" y2="80"/>
+          <line class="edge-accent" x1="440" y1="80" x2="454" y2="80"/>
+          <line class="edge-accent" x1="584" y1="80" x2="598" y2="80"/>
+
+          <line class="edge" x1="24" y1="150" x2="736" y2="150"/>
+          <text class="sub" x="24" y="176">Nothing runs before this point.</text>
+          <text class="sub" x="24" y="198">Scope is checked again before every execution, browser launch and HTTP request; exclusions win.</text>
+          <text class="sub" x="24" y="220">The health route and the composed row are the two fastest install checks.</text>
+        </svg>
+        <figcaption><b>Figure 2.</b> Setup is reversible; acceptance is not a formality. The audit trail records scope changes, acceptance, mode changes and every phase transition.</figcaption>
+      </figure>
+      <p>Next: <a href="02-interface.html">understand the panel</a> before you run anything, or go deeper with the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/INSTALL.md">install reference</a>, the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md">safety model</a> and the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">tool reference</a>.</p>
+
+
+      <div class="takeaways">
+        <h2>What good looks like</h2>
+        <ul>
+          <li>Three commands link the checkout and select the bundle; the install is a link, so do not move the directory afterwards.</li>
+          <li>Docker is optional. Without it the runtime degrades to host tools and installation is refused, not silently attempted on the host.</li>
+          <li>The health route, the composed row and the Tool Manager badge diagnose almost every failed first launch.</li>
+          <li>The operator accepts the Rules of Engagement; the agent cannot. Acceptance is what unlocks gated phases and the mode switch.</li>
+          <li>A first engagement is scope, acceptance, then one phase — not a scan of everything the tool can reach.</li>
+        </ul>
+      </div>
+
+      <nav class="article-nav" aria-label="Chapters">
+        <a class="prev" href="index.html">
+          <span class="dir">Field manual</span>
+          <span class="ttl">All chapters</span>
+        </a>
+        <a class="next" href="02-interface.html">
+          <span class="dir">Next</span>
+          <span class="ttl">Understanding the panel</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid footer-grid--five">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#workflow">Workflow</a>
+        <a href="../index.html#panel">Panel</a>
+        <a href="../index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="../resources.html">Resources</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../articles/">Articles</a>
+        <a href="../guides/">Guides</a>
+        <a href="../samples/">Samples</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a[href^="#"]')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+
+</body>
+</html>

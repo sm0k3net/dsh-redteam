@@ -1915,13 +1915,14 @@ html.js .reveal {
 html.js .reveal.in { opacity: 1; transform: none; }
 
 /* ---------------------------------------------------------------- responsive */
-/* The ninth site link (Samples) needs a denser desktop rail; the tab labels stay
-   on one line from 1181 px up. */
+/* Ten site links (Capabilities … Wiki) need a denser desktop rail; the tab labels
+   stay on one line from 1181 px up. */
 @media (min-width: 1181px) {
-  .header-inner { gap: 16px; }
-  .nav { gap: 0; margin-left: 4px; }
-  .nav a { padding: 7px 7px; font-size: 14px; }
-  .nav-div { margin-inline: 4px; }
+  .header-inner { gap: 12px; }
+  .brand { gap: 8px; font-size: 15px; }
+  .nav { gap: 0; margin-left: 2px; }
+  .nav a { padding: 7px 5.5px; font-size: 13.5px; }
+  .nav-div { margin-inline: 3px; }
 }
 
 @media (max-width: 1180px) {

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running the engagement — dsh-redteam field manual</title>
+<meta name="description" content="The nine phases, the plan, tool execution, approvals in the middle of a run and how to recover.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dsh-redteam">
+<meta property="og:title" content="Running the engagement — dsh-redteam field manual">
+<meta property="og:description" content="The nine phases, the plan, tool execution, approvals in the middle of a run and how to recover.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:alt" content="Chapter 04 of the dsh-redteam field manual: Running the engagement">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Running the engagement — dsh-redteam field manual">
+<meta name="twitter:description" content="The nine phases, the plan, tool execution, approvals in the middle of a run and how to recover.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="Chapter 04 of the dsh-redteam field manual: Running the engagement">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html",
+      "name": "Running the engagement — dsh-redteam field manual",
+      "description": "The nine phases, the plan, tool execution, approvals in the middle of a run and how to recover.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#article"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#article",
+      "headline": "Running the engagement — dsh-redteam field manual",
+      "description": "The nine phases, the plan, tool execution, approvals in the middle of a run and how to recover.",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      },
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "articleSection": "Field manual",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "isAccessibleForFree": true,
+      "copyrightHolder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Usage guidelines",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Running the engagement",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../articles/">Articles</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a href="../samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">Field manual · 04</a></p>
+      <h1>Running the engagement</h1>
+      <p class="article-deck">The nine phases, the plan, tool execution, approvals in the middle of a run and how to recover.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>10 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#phases">The nine phases</a></li>
+        <li><a href="#gating">Phase gating and backtracking</a></li>
+        <li><a href="#planning">Planning and the team board</a></li>
+        <li><a href="#exec">The pentest_exec contract</a></li>
+        <li><a href="#approvals">Approvals in the middle of a run</a></li>
+        <li><a href="#blocked">When a call blocks</a></li>
+        <li><a href="#completion">Progress and completion</a></li>
+      </ol>
+      <h2 style="margin-top:18px">Chapters</h2>
+      <ol>
+        <li><a href="01-getting-started.html">Getting started</a></li>
+        <li><a href="02-interface.html">The panel</a></li>
+        <li><a href="03-scope-and-modes.html">Scope and modes</a></li>
+        <li><a href="04-running-the-engagement.html" aria-current="true">Running</a></li>
+        <li><a href="05-toolbox-and-intel.html">Toolbox and intel</a></li>
+        <li><a href="06-web-and-api-testing.html">Web and API</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+
+      <p class="lede-inline">A run is a sequence of small, recorded decisions: move a phase, check the tool and the scope, execute, turn output into facts, and leave the phase closed with a reason. The engine enforces the order; you enforce the judgement.</p>
+
+      <h2 id="phases">The nine phases</h2>
+      <p>The phase order is fixed. Each phase has a status (<code>pending</code>, <code>running</code>, <code>done</code>, <code>blocked</code> or <code>skipped</code>), a start and end time, a note, and the tools and workers recorded against it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Phase</th><th>What you are establishing</th><th>Typical catalogue tools</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Pre-engagement</td><td>Authorization, scope, success criteria</td><td>No execution; scope and RoE</td></tr>
+            <tr><td>2</td><td>Recon</td><td>Reachable hosts, names, certificates, exposure</td><td><code>nmap</code>, <code>subfinder</code>, <code>httpx</code>, <code>amass</code>, <code>dnsx</code></td></tr>
+            <tr><td>3</td><td>Enumeration</td><td>Services, paths, parameters, identities</td><td><code>gobuster</code>, <code>ffuf</code>, <code>katana</code>, <code>enum4linux-ng</code></td></tr>
+            <tr><td>4</td><td>Vulnerability analysis</td><td>Candidate weaknesses with evidence</td><td><code>nikto</code>, <code>nuclei</code>, <code>whatweb</code>, web/API tools</td></tr>
+            <tr><td>5</td><td>Exploitation</td><td>Controlled proof that a weakness is real</td><td><code>sqlmap</code>, <code>metasploit-framework</code> (gated in SAFE)</td></tr>
+            <tr><td>6</td><td>Privilege escalation</td><td>Proof of a higher-privilege path</td><td>Host and AD tooling (gated in SAFE)</td></tr>
+            <tr><td>7</td><td>Lateral movement</td><td>Proof of reach into another system</td><td><code>impacket</code>, <code>evil-winrm</code>, <code>chisel</code> (gated)</td></tr>
+            <tr><td>8</td><td>Post-exploitation</td><td>Minimal-impact collection and detection notes</td><td>Scoped utilities; no persistence</td></tr>
+            <tr><td>9</td><td>Reporting</td><td>Verified findings, evidence and deliverables</td><td><code>pentest_report</code>, <code>pentest_complete_engagement</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="gating">Phase gating and backtracking</h2>
+      <p>Forward movement is limited to one phase beyond the furthest phase reached; backward movement is always allowed, because a new fact can invalidate a conclusion. A call with only <code>phase</code> starts a pending phase or closes a running one. <code>running</code> and <code>done</code> require an accepted RoE. <code>skipped</code> and <code>blocked</code> require a written note — the reason becomes part of the report, so a gap is documented rather than hidden. Moving forward closes the previous running phase as done.</p>
+      <pre><code>pentest_set_phase({ phase: "recon" })
+pentest_set_phase({ phase: "enumeration", status: "running" })
+pentest_set_phase({ phase: "exploitation", status: "skipped",
+  note: "Client deferred exploitation to a second engagement." })</code></pre>
+      <p>Skipping is not a shortcut for "we ran out of time" on a phase that was never attempted; use <code>blocked</code> when a real obstacle stopped you, and state the obstacle. The completion checklist accepts both, but a reader can tell the difference.</p>
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 300" role="img" aria-labelledby="fig2-title fig2-desc">
+          <title id="fig2-title">One-step-forward phase movement with backtracking</title>
+          <desc id="fig2-desc">Nine phases in order. From the furthest reached phase you may start the next one or move back; jumping two phases ahead is refused with a phase-order error. A skipped or blocked phase needs a reason and stays visible in the report. Reporting is closed by completion.</desc>
+          <text class="sub" x="24" y="18">FIXED ORDER</text>
+          <rect class="box" x="24" y="36" width="72" height="40" rx="6"/><text class="sub" x="34" y="61">pre</text>
+          <rect class="box" x="108" y="36" width="72" height="40" rx="6"/><text class="sub" x="118" y="61">recon</text>
+          <rect class="box" x="192" y="36" width="72" height="40" rx="6"/><text class="sub" x="202" y="61">enum</text>
+          <rect class="box" x="276" y="36" width="72" height="40" rx="6"/><text class="sub" x="286" y="61">vuln</text>
+          <rect class="box box-accent" x="360" y="36" width="72" height="40" rx="6"/><text class="sub" x="370" y="61">exploit</text>
+          <rect class="box" x="444" y="36" width="72" height="40" rx="6"/><text class="sub" x="454" y="61">privesc</text>
+          <rect class="box" x="528" y="36" width="72" height="40" rx="6"/><text class="sub" x="538" y="61">lateral</text>
+          <rect class="box" x="612" y="36" width="64" height="40" rx="6"/><text class="sub" x="622" y="61">post</text>
+          <rect class="box" x="688" y="36" width="48" height="40" rx="6"/><text class="sub" x="698" y="61">report</text>
+
+          <line class="edge-accent" x1="432" y1="86" x2="432" y2="118"/>
+          <text class="num" x="440" y="108">+1 only</text>
+          <line class="edge" x1="396" y1="86" x2="396" y2="140" stroke-dasharray="3 3"/>
+          <text class="sub" x="300" y="160">backtracking is allowed when facts change</text>
+
+          <rect class="box" x="24" y="184" width="220" height="62" rx="7"/>
+          <text class="lbl" x="36" y="208">skipped / blocked</text>
+          <text class="sub" x="36" y="228">requires a note; stays in the report</text>
+
+          <rect class="box" x="264" y="184" width="220" height="62" rx="7"/>
+          <text class="lbl" x="276" y="208">running / done</text>
+          <text class="sub" x="276" y="228">requires an accepted RoE</text>
+
+          <rect class="box" x="504" y="184" width="232" height="62" rx="7"/>
+          <text class="lbl" x="516" y="208">completion</text>
+          <text class="sub" x="516" y="228">all non-reporting phases closed</text>
+        </svg>
+        <figcaption><b>Figure 2.</b> The phase engine is a ratchet with a reverse gear: one step forward, any number back, and every exception carries a reason.</figcaption>
+      </figure>
+
+      <h2 id="planning">Planning and the team board</h2>
+      <p><code>pentest_plan</code> keeps a deterministic plan beside the engagement: an objective and steps, per-step status, owner, phase, tools, deliverable and budget, plus consumed usage in tools, tokens and minutes. Actions are <code>create</code>, <code>status</code>, <code>update</code>, <code>consume</code>, <code>critic</code> and <code>close</code>. The critic returns a verdict and a score against the stored plan; it does not invent work.</p>
+      <pre><code>pentest_plan({ action: "create", objective: "Validate the checkout flow",
+  steps: [
+    { phase: "recon", objective: "Map the storefront and auth endpoints" },
+    { phase: "vulnerability-analysis", objective: "Test idempotency and coupon reuse" }
+  ] })</code></pre>
+      <p><code>pentest_team</code> keeps a role and task board: <code>plan</code>, <code>status</code>, <code>add</code>, <code>update</code>, <code>focus</code>, <code>reassign</code>, <code>handoff</code>, <code>prompt</code> and <code>close</code>. Tasks carry dependencies, owner, priority, write scopes and a deliverable; <code>prompt</code> builds a delegation prompt for one task. With <code>publish: true</code> on <code>plan</code> or <code>prompt</code>, the tool creates matching native Agent Teams tasks in dependency order when Team mode is enabled; otherwise it returns a warning and the local board still stands.</p>
+      <p>This build adds a <strong>Team</strong> tab that renders the same board and task counts. The plan is operational scaffolding, not a second source of findings: close the plan when the work is done, and let the graph carry the evidence.</p>
+
+      <h2 id="exec">The pentest_exec contract</h2>
+      <p>Every command goes through one executor, whether it runs in the Kali container or in degraded host mode. The contract is deliberately narrow:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Parameter</th><th>Required</th><th>Behaviour</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>tool</code></td><td>yes</td><td>Catalogue name, apt package or binary; aliases resolve before spawning</td></tr>
+            <tr><td><code>args</code></td><td>yes</td><td>argv array, never a shell string; no interpolation</td></tr>
+            <tr><td><code>target</code></td><td>no</td><td>Checked against scope before an approval exists; out-of-scope is refused</td></tr>
+            <tr><td><code>category</code></td><td>no</td><td>May raise the catalogue category, never lower it; the more severe wins</td></tr>
+            <tr><td><code>timeoutMs</code></td><td>no</td><td>Per-call budget, capped at one hour; default 15 minutes</td></tr>
+            <tr><td><code>rationale</code>, <code>impact</code></td><td>no</td><td>Shown on the approval card in SAFE mode</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre><code>pentest_exec({
+  tool: "nmap",
+  args: ["-sV", "-Pn", "-p", "443,8443", "shop.example.com"],
+  target: "shop.example.com",
+  category: "recon",
+  rationale: "Fingerprint the TLS endpoints named in the scope.",
+  impact: "Service probes only; no authentication attempts."
+})</code></pre>
+      <p>stdout and stderr are captured up to 200 KB each, with exit code, duration and the runtime actually used. The capture becomes hashed evidence automatically, so an attempt is visible in the report even when it fails. Exit <code>126</code> or <code>127</code> means the binary is missing or not executable in the active runtime; check <code>pentest_tool_inventory</code> before retrying.</p>
+
+      <h2 id="approvals">Approvals in the middle of a run</h2>
+      <p>In SAFE mode, a call whose effective category is <code>exploitation</code>, <code>privesc</code>, <code>lateral</code>, <code>exfiltration</code>, <code>credential</code> or <code>credential_dump</code> creates an approval request after the target has passed the scope check. The card records the tool, exact command, target, phase, category, worker, rationale and expected impact.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Decision</th><th>Effect</th><th>Recorded status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Approve once</td><td>This call runs; a later call asks again</td><td><code>approved_once</code></td></tr>
+            <tr><td>Approve for phase</td><td>Grants that category for that phase; later calls in the same phase and category skip the card</td><td><code>approved_phase</code></td></tr>
+            <tr><td>Deny</td><td>The call returns a denial result; nothing executes</td><td><code>denied</code></td></tr>
+            <tr><td>No answer</td><td>Expires after <code>approvalTimeoutMs</code> (default five minutes); the call returns a denial</td><td><code>expired</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="../assets/img/approval-light.png" width="820" height="1000" alt="Approval required modal showing a Metasploit command, target, in-scope result, phase, worker, rationale, expected impact and three decision buttons" decoding="async">
+        <figcaption><b>Figure 1. What the operator sees before a gated call runs.</b> The scope result is shown because it was checked first: an out-of-scope target never reaches this card. Deny, approve for the phase, or approve once. The agent waits; it cannot resolve the card itself.</figcaption>
+      </figure>
+      <p>Approvals are never granted automatically, never persist across engagements, and are not a queue the agent can clear. A phase grant is the only decision with memory, and it is scoped to one category in one phase.</p>
+
+      <h2 id="blocked">When a call blocks</h2>
+      <p>A blocked call is a normal result, not an error to route around. Read the queue with <code>pentest_approvals</code> (it lists pending requests for this engagement), then decide in the Approvals drawer.</p>
+      <div class="callout warn">
+        <span class="k">Retry is not approval</span>
+        <p>Repeating a blocked call does not create consent and does not clear the card. If the approval expired, approve and then repeat the call so a fresh request is created; if it was denied, stop and change the plan. The audit trail records every attempt, including the ones that went nowhere.</p>
+      </div>
+      <pre><code>pentest_approvals()
+pentest_state()   // phase, pending approvals, next gate reason</code></pre>
+      <p>If the card vanished and the tool never ran, it expired. Expiry is not a denial: the run stays blocked, the record becomes <code>expired</code>, and nothing executed. Approve, then repeat the call so a fresh approval is created. If a run is already executing and will not finish, the Activity tab's <strong>kill</strong> control terminates it; the run keeps its partial output, exit status and audit record. Killing does not delete evidence.</p>
+
+      <h2 id="completion">Progress and completion</h2>
+      <p>Progress is a simple function of phase state: done and skipped phases count one, a running phase counts half, and the total is nine. That is why a phase you never started shows as zero even if the graph is busy.</p>
+      <p><code>pentest_complete_engagement</code> is the only action that produces a final set. It refuses while any non-reporting phase is neither <code>done</code> nor <code>skipped</code> with a reason, and refuses if reporting is <code>blocked</code>. On success it marks reporting done, sets the engagement <code>completed</code>, and generates the requested formats (default <code>md</code>, <code>pdf</code>, <code>json</code>). Any report generated before that point is stamped as a draft.</p>
+      <pre><code>pentest_complete_engagement({
+  formats: ["md", "html", "pdf", "docx"],
+  lang: "en",
+  note: "All agreed phases closed; exploitation deferred in writing."
+})</code></pre>
+      <p>The returned checklist names open phases, verified findings, evidence count and the report paths. If it refuses, fix the named phase rather than generating another draft.</p>
+      <p>Next: <a href="05-toolbox-and-intel.html">the toolbox, wordlists and OSINT</a>. Reference: <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">TOOLS.md</a> and <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md">USER-GUIDE.md</a>.</p>
+
+
+      <div class="takeaways">
+        <h2>What good looks like</h2>
+        <ul>
+          <li>Phases advance one step at a time and can always move back; skipped and blocked phases need a written reason.</li>
+          <li>pentest_exec takes an argv array and validates the target against scope before any approval request exists.</li>
+          <li>Category can be raised by the caller but never lowered, so an exploitation use of a recon tool still hits the SAFE gate.</li>
+          <li>Approve once, approve for the phase, deny or let it expire — and never retry a blocked call in a loop.</li>
+          <li>Completion needs every non-reporting phase closed and produces the only final report set; earlier reports are drafts.</li>
+        </ul>
+      </div>
+
+      <nav class="article-nav" aria-label="Chapters">
+        <a class="prev" href="03-scope-and-modes.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">Scope, RoE and security modes</span>
+        </a>
+        <a class="next" href="05-toolbox-and-intel.html">
+          <span class="dir">Next</span>
+          <span class="ttl">Toolbox, wordlists and OSINT</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid footer-grid--five">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#workflow">Workflow</a>
+        <a href="../index.html#panel">Panel</a>
+        <a href="../index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="../resources.html">Resources</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../articles/">Articles</a>
+        <a href="../guides/">Guides</a>
+        <a href="../samples/">Samples</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a[href^="#"]')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+
+</body>
+</html>

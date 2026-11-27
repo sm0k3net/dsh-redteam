@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web and API testing — dsh-redteam field manual</title>
+<meta name="description" content="Assessment passes, browser sessions, OpenAPI/GraphQL discovery, scoped requests, fuzzing and Nuclei.">
+<meta name="author" content="Uladzislau Murashka">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dsh-redteam">
+<meta property="og:title" content="Web and API testing — dsh-redteam field manual">
+<meta property="og:description" content="Assessment passes, browser sessions, OpenAPI/GraphQL discovery, scoped requests, fuzzing and Nuclei.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:alt" content="Chapter 06 of the dsh-redteam field manual: Web and API testing">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web and API testing — dsh-redteam field manual">
+<meta name="twitter:description" content="Assessment passes, browser sessions, OpenAPI/GraphQL discovery, scoped requests, fuzzing and Nuclei.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="Chapter 06 of the dsh-redteam field manual: Web and API testing">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      document.documentElement.classList.add('js');
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html",
+      "name": "Web and API testing — dsh-redteam field manual",
+      "description": "Assessment passes, browser sessions, OpenAPI/GraphQL discovery, scoped requests, fuzzing and Nuclei.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-27",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#article"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#article",
+      "headline": "Web and API testing — dsh-redteam field manual",
+      "description": "Assessment passes, browser sessions, OpenAPI/GraphQL discovery, scoped requests, fuzzing and Nuclei.",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      },
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "articleSection": "Field manual",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "isAccessibleForFree": true,
+      "copyrightHolder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Usage guidelines",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Web and API testing",
+          "item": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+      <a href="../index.html#capabilities">Capabilities</a>
+      <a href="../index.html#workflow">Workflow</a>
+      <a href="../index.html#panel">Panel</a>
+      <a href="../index.html#safety">Safety</a>
+      <span class="nav-div" aria-hidden="true"></span>
+      <a href="../resources.html">Resources</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../articles/">Articles</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a href="../samples/">Samples</a>
+      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">Field manual · 06</a></p>
+      <h1>Web and API testing</h1>
+      <p class="article-deck">Assessment passes, browser sessions, OpenAPI/GraphQL discovery, scoped requests, fuzzing and Nuclei.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-27">27 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>11 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#web-assess">The bounded web assessment</a></li>
+        <li><a href="#browser">Browser sessions</a></li>
+        <li><a href="#api-discovery">API discovery</a></li>
+        <li><a href="#api-request">Single scoped requests</a></li>
+        <li><a href="#api-fuzz">Parameter fuzzing</a></li>
+        <li><a href="#nuclei">Nuclei template scans</a></li>
+      </ol>
+      <h2 style="margin-top:18px">Chapters</h2>
+      <ol>
+        <li><a href="01-getting-started.html">Getting started</a></li>
+        <li><a href="02-interface.html">The panel</a></li>
+        <li><a href="03-scope-and-modes.html">Scope and modes</a></li>
+        <li><a href="04-running-the-engagement.html">Running</a></li>
+        <li><a href="05-toolbox-and-intel.html">Toolbox and intel</a></li>
+        <li><a href="06-web-and-api-testing.html" aria-current="true">Web and API</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+
+      <p class="lede-inline">Three levels of fidelity, one boundary. A fetch-only assessment for the cheap checks, a real Chromium session for what needs a browser, and an API inventory with controlled requests and fuzzing. All three check RoE and scope before the first byte.</p>
+
+      <h2 id="web-assess">The bounded web assessment</h2>
+      <p><code>pentest_web_assess</code> takes one in-scope <code>url</code> and one bounded <code>fetch</code> pass. It is not a browser: no JavaScript runs, no session is created, and redirects are followed manually so a redirect to a non-HTTP scheme is never fetched. The response body is capped at 2 MB, headers at 100, and set-cookies at 20; cookie values are never echoed back.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Check family</th><th>Examples</th><th>Evidence recorded</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Security headers</td><td>CSP presence and strength, HSTS max-age, <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, Referrer-Policy, Permissions-Policy</td><td>The exact header value or its absence</td></tr>
+            <tr><td>Cookies and forms</td><td>Secure/HttpOnly/SameSite flags, password form over plaintext HTTP, state-changing form without a CSRF token</td><td>The cookie attributes and the form action/inputs</td></tr>
+            <tr><td>Technology and endpoints</td><td>Library and framework hints, script sources, in-page links and API-looking paths</td><td>The script URL or body signature that matched</td></tr>
+            <tr><td>Safe probes</td><td>HEAD-only, same-origin, never followed: <code>/.git/HEAD</code>, <code>/.env</code>, <code>/server-status</code>; presence of <code>robots.txt</code>, <code>sitemap.xml</code>, <code>security.txt</code></td><td>The status code and the response excerpt</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre><code>pentest_web_assess({ url: "https://shop.example.com/" })</code></pre>
+      <p>Every finding carries a WSTG id and OWASP category, and the whole pass records one fact with its findings. Bounds are deliberate: 40 findings, 80 checks, 10 forms, 20 endpoints. When the output is truncated, the marker and byte count tell you so.</p>
+
+      <h2 id="browser">Browser sessions</h2>
+      <p><code>pentest_browser</code> drives an isolated Chromium session. <code>launch</code> takes a URL and returns a <code>browserId</code>; every later action takes that id. The 13 actions are <code>launch</code>, <code>goto</code>, <code>snapshot</code>, <code>click</code>, <code>fill</code>, <code>press</code>, <code>eval</code>, <code>screenshot</code>, <code>cookies</code>, <code>storage</code>, <code>network</code>, <code>console</code> and <code>close</code>.</p>
+      <pre><code>pentest_browser({
+  action: "launch",
+  url: "https://shop.example.com/login",
+  width: 1440,
+  height: 900
+})
+
+pentest_browser({
+  action: "fill",
+  browserId: "&lt;from-launch&gt;",
+  selector: "#email",
+  value: "qa+engagement@example.com",
+  submit: true
+})</code></pre>
+      <p>Scope is enforced at launch and on every navigation: only <code>http(s)</code> URLs whose host matches a target, domain or IPv4 CIDR are accepted, exclusions win, and metadata, <code>file:</code>, <code>data:</code>, <code>javascript:</code>, <code>chrome:</code> and <code>devtools:</code> are refused. Top-level <code>Document</code> requests are intercepted through the DevTools protocol, so a redirect cannot leave scope; blocked attempts appear in the session action log. Subresources still load, which is what lets a real page render.</p>
+      <p>JavaScript dialogs are dismissed by default so a stuck <code>alert</code> cannot freeze a snapshot or an eval; set <code>browser.autoDismissDialogs: false</code> when you need to inspect one. Sessions are limited to three by default and close after ten idle minutes. Screenshots land in the session's browser artifact directory and become evidence automatically. Without a Chromium binary the drawer reports <code>available: false</code> with the discovery reason, and the fetch-based tools keep working.</p>
+      <figure>
+        <img src="../assets/img/browser-light.png" width="820" height="1000" alt="Web test drawer showing a ready Chromium session, current URL and title, action counters and a screenshot preview of the Acme Portal login" decoding="async">
+        <figcaption><b>Figure 1. A live browser session.</b> URL, title, last action, counters for screenshots, requests and console entries, and the latest capture. The scope notice is not advisory: navigation outside it is blocked at the document level and logged.</figcaption>
+      </figure>
+
+      <p><strong>Worked example, web.</strong> Assess the login page, then use the browser only for what the fetch pass cannot see: the JavaScript-rendered error state and the authenticated dashboard. Record a finding with the WSTG id the assessment supplied rather than inventing one.</p>
+      <pre><code>pentest_browser({ action: "snapshot", browserId: "&lt;from-launch&gt;" })
+pentest_browser({ action: "screenshot", browserId: "&lt;from-launch&gt;", fullPage: true })
+pentest_add_finding({
+  title: "Login error state reflects the submitted address",
+  severity: "low",
+  cwe: "CWE-79",
+  owasp: "A03:2021",
+  wstgIds: ["WSTG-INPV-01"],
+  evidence: "Snapshot after submit shows the address echoed unencoded.",
+  status: "unverified"
+})</code></pre>
+
+      <h2 id="api-discovery">API discovery</h2>
+      <p><code>pentest_api_discover</code> takes an in-scope <code>baseUrl</code> and merges five sources into one inventory. <code>probeLimit</code> caps common-path probes (0–100, default 60) and <code>maxRequests</code> caps the total request budget (1–200, default 120). The run is same-origin, no-redirect for discovery, rate-limited and bounded at 300 endpoints.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Source</th><th>What it contributes</th><th>Limit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Browser-observed traffic</td><td>XHR/fetch endpoints seen in a session passed as <code>browserId</code></td><td>Up to 500 observed entries, merged first</td></tr>
+            <tr><td>OpenAPI / Swagger</td><td>Paths, methods, parameters, request bodies, security and server base</td><td>JSON is parsed fully; YAML is detected and reported but not expanded</td></tr>
+            <tr><td>GraphQL introspection</td><td>Types, queries and mutations from <code>/graphql</code> and <code>/api/graphql</code></td><td>Up to 200 field names per type</td></tr>
+            <tr><td>JavaScript bundles</td><td>API-looking paths extracted from supplied same-origin scripts</td><td>10 scripts, 1 MB each, 200 endpoints</td></tr>
+            <tr><td>Bounded path probe</td><td>Common API paths and methods</td><td>Caller <code>probeLimit</code>; found statuses are 200/201/204/301/302/401/403/405</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre><code>pentest_api_discover({
+  baseUrl: "https://shop.example.com/api/",
+  browserId: "&lt;from-launch&gt;",
+  probeLimit: 40,
+  maxRequests: 80
+})</code></pre>
+      <p>Endpoints become <code>api-endpoint</code> assets plus an inventory fact, so the API surface appears in the Assets tab and the report without a second recording step.</p>
+
+      <h2 id="api-request">Single scoped requests</h2>
+      <p><code>pentest_api_request</code> is the explicit escape hatch for one authenticated call. It takes <code>url</code>, optional <code>method</code> (default GET), <code>headers</code>, <code>body</code>, <code>contentType</code> and <code>allowRedirects</code>. Redirects are manual, same-origin and capped at five; the response body is capped at 2 MB and only a 4 KB excerpt is returned, with <code>bodyBytes</code> and <code>truncated</code>.</p>
+      <pre><code>pentest_api_request({
+  method: "PATCH",
+  url: "https://shop.example.com/api/v1/orders/1042",
+  headers: { "Authorization": "Bearer &lt;token&gt;", "Content-Type": "application/json" },
+  body: '{"status":"refunded"}',
+  allowRedirects: false
+})</code></pre>
+      <p><code>Authorization</code>, <code>Proxy-Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code> and <code>X-Api-Key</code> values are redacted in the result while the header names stay visible; token-looking query values are masked in stored targets. The exchange is captured as <code>http</code> evidence, so the redaction applies to the console representation, not to the proof you can download from the vault.</p>
+
+      <h2 id="api-fuzz">Parameter fuzzing</h2>
+      <p><code>pentest_api_fuzz</code> substitutes one parameter at a time. It sends a benign baseline first, then the payloads, and compares each response against that baseline. Nine payload families ship: <code>sqli</code>, <code>xss</code>, <code>lfi</code>, <code>ssrf</code>, <code>nosql</code>, <code>redirect</code>, <code>traversal</code>, <code>idor</code> and <code>format</code>. Explicit <code>payloads</code> override the category.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Control</th><th>Range</th><th>Default</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>location</code></td><td><code>query</code>, <code>path</code>, <code>body</code>, <code>header</code></td><td>required</td></tr>
+            <tr><td><code>concurrency</code></td><td>1–8</td><td>3</td></tr>
+            <tr><td><code>ratePerSecond</code></td><td>1–50</td><td>10</td></tr>
+            <tr><td><code>maxRequests</code></td><td>1–200</td><td>100</td></tr>
+            <tr><td>Per-request timeout</td><td>fixed</td><td>15 seconds; redirects are never followed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>An anomaly is a status change, a body-length delta, a timing spike, a reflected payload or an error signature. The run stops after five consecutive transport errors and returns bounded partial results rather than pretending the endpoint was clean. Start with a small <code>maxRequests</code> and a low rate; widen only when the target tolerates it.</p>
+      <pre><code>pentest_api_fuzz({
+  url: "https://shop.example.com/api/v1/search?q=FUZZ",
+  method: "GET",
+  location: "query",
+  parameter: "q",
+  category: "sqli",
+  ratePerSecond: 5,
+  maxRequests: 30
+})</code></pre>
+      <figure>
+        <img src="../assets/img/api-light.png" width="820" height="1000" alt="API test drawer with discovery results for an OpenAPI document and GraphQL endpoint, base URL, 24 endpoints with methods and response codes" decoding="async">
+        <figcaption><b>Figure 2. The API inventory after discovery.</b> Spec title and version, GraphQL type/query/mutation counts, and endpoints with method, source, auth hint and last status. Each row is an asset; the inventory itself is a fact with a request budget behind it.</figcaption>
+      </figure>
+
+      <p><strong>Worked example, API.</strong> Discover the surface, read the inventory for undocumented or unauthenticated endpoints, then make one explicit request and one small fuzz run. Keep the evidence and record only what the responses actually show.</p>
+      <pre><code>pentest_api_request({
+  method: "GET",
+  url: "https://shop.example.com/api/v1/orders/1042",
+  allowRedirects: false
+})
+
+pentest_api_fuzz({
+  url: "https://shop.example.com/api/v1/orders/{parameter}",
+  location: "path",
+  parameter: "id",
+  category: "idor",
+  maxRequests: 20
+})</code></pre>
+
+      <h2 id="nuclei">Nuclei template scans</h2>
+      <p><code>pentest_nuclei</code> runs a scoped, rate-limited template scan and parses JSONL matches into a fact plus structured findings. Filters are <code>url</code> (required), <code>severity</code> (comma-separated), <code>tags</code>, <code>templates</code> and <code>rateLimit</code> (5–150, default 50).</p>
+      <pre><code>pentest_exec({ tool: "nuclei", args: ["-update-templates"] })
+pentest_nuclei({
+  url: "https://shop.example.com/",
+  severity: "critical,high",
+  tags: "cve,exposure",
+  rateLimit: 25
+})</code></pre>
+      <p>The apt package ships no templates. Install them once inside the container with <code>-update-templates</code>; they land in <code>/root/.local/nuclei-templates</code>. The scan parses up to 100 JSONL matches into one fact and returns <code>runId</code>, <code>count</code> and the first 50 structured matches. A match is a candidate, not a confirmed finding: convert it with evidence, and say so when the template is informational.</p>
+      <div class="callout warn">
+        <span class="k">Rate is part of the authorization</span>
+        <p>Fuzzing and template scans are the two places where volume can hurt a target. A low <code>ratePerSecond</code> and a small <code>maxRequests</code> are not timidity; they are how you keep a production system inside the agreed impact. If the target shows instability, stop and record the observation instead of completing the run.</p>
+      </div>
+      <div class="callout ok">
+        <span class="k">Every request left a record</span>
+        <p>Web assessments, browser screenshots, API inventories, single requests and fuzz exchanges are captured as evidence automatically. You do not need a second tool to preserve the proof; you need to read the response before you write the finding.</p>
+      </div>
+      <p>Next: the remaining chapters cover exploitation paths, evidence and findings, reports and the export bundle. Start at <a href="index.html">the field manual index</a>, or read the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">full tool reference</a> and the <a href="../samples/">sample deliverables</a>.</p>
+
+
+      <div class="takeaways">
+        <h2>What good looks like</h2>
+        <ul>
+          <li>pentest_web_assess is fetch-only: headers, cookies, forms, technology, endpoints and three safe HEAD probes, all bounded.</li>
+          <li>Browser navigation is scope-intercepted at the document level; a redirect cannot leave scope, and blocked attempts are logged.</li>
+          <li>API discovery merges observed traffic, OpenAPI/GraphQL, JavaScript mining and a bounded path probe into asset nodes.</li>
+          <li>Requests redact credentials in the result; fuzzing compares against a baseline and stops on repeated transport errors.</li>
+          <li>Nuclei matches are candidates: install templates once, keep the rate low, and convert a match only with evidence.</li>
+        </ul>
+      </div>
+
+      <nav class="article-nav" aria-label="Chapters">
+        <a class="prev" href="05-toolbox-and-intel.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">Toolbox, wordlists and OSINT</span>
+        </a>
+        <a class="next" href="07-exploitation-and-paths.html">
+          <span class="dir">Next</span>
+          <span class="ttl">Exploitation and attack paths</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid footer-grid--five">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#workflow">Workflow</a>
+        <a href="../index.html#panel">Panel</a>
+        <a href="../index.html#safety">Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="../resources.html">Resources</a>
+        <a href="../docs.html">Docs</a>
+        <a href="../articles/">Articles</a>
+        <a href="../guides/">Guides</a>
+        <a href="../samples/">Samples</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+<script>
+  (() => {
+    const bar = document.querySelector('[data-article-progress]');
+    const headings = [...document.querySelectorAll('.prose h2[id]')];
+    const links = [...document.querySelectorAll('.article-toc a[href^="#"]')];
+    if (headings.length && links.length && 'IntersectionObserver' in window) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) a.removeAttribute('aria-current');
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      for (const h of headings) observer.observe(h);
+    }
+    if (bar) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+
+</body>
+</html>

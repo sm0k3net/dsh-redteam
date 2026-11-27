@@ -14,6 +14,10 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
 - `404.html` — the GitHub Pages 404 page (absolute `/dsh-redteam/` links, as Pages requires)
 - `articles/` — nine long-form articles maintained alongside the site; linked from the primary
   navigation, the footer and the docs page
+- `guides/` — the **Usage guidelines** field manual: a hub and twelve chapters (`01-…` to `12-…`)
+  covering install, scope and modes, running the engagement, the toolbox, web/API testing,
+  exploitation, evidence and verification, reports, the export bundle, team mode and
+  troubleshooting. Built from `scripts/guide-template.html`; see [Guides](#guides)
 - `samples/` — downloadable 1.1.0 deliverables from an authorized local lab engagement: the
   English report in Markdown, HTML, PDF, DOCX and JSON, a Russian rendition, a per-file manifest
   and the deterministic export bundle (ZIP)
@@ -71,8 +75,8 @@ markup serves all widths; only CSS and a few progressive-enhancement branches ch
 - **Workflow demo** — the rail turns vertical and each step is a 46–48 px row; the status line
   gets its own row above three 44 px controls. The seven detail panels still share one grid
   cell, so the measured panel height is identical across steps at every width.
-- **Gallery** — six tabs become a 3×2 (2×3 under 421 px) grid of 44 px buttons; screenshots
-  keep their `width`/`height` and are never cropped.
+- **Gallery** — the six screenshot tabs become a 3×2 (2×3 under 421 px) grid of 44 px
+  buttons; screenshots keep their `width`/`height` and are never cropped.
 - **Samples** — the report frame steps down from 640/540/480 px and uses a viewport-relative
   height at 480 px and below, where a plain link to the standalone report also appears.
 - **Articles** — the table of contents turns into a horizontal chip rail under 721 px that
@@ -103,17 +107,66 @@ navigation falls back to a wrapped row because the menu button cannot open.
 ## Navigation and theme
 
 The primary navigation groups the four homepage sections, then
-**Resources · Docs · Articles · Samples** with the Wiki link (hidden between 1101 and 1180 px,
-where the row would otherwise crowd, and always present in the footer). Below 1181 px the
+**Resources · Docs · Articles · Guides · Samples** with the Wiki link (hidden between 1101 and
+1180 px, where the row would otherwise crowd, and always present in the footer). The order is
+identical on every page: Resources, Docs, Articles, Guides, Samples, Wiki. Below 1181 px the
 navigation becomes the menu; the menu button reports `aria-expanded`, locks page scrolling,
 moves focus to its first link when it opens, closes on Escape, on an outside click, on a link
 and on resize, and returns focus to the toggle on Escape. A scrim catches the first tap outside
-the panel. The footer repeats Docs, Articles, Samples, Resources and Wiki under **Learn** on
-every page in this shell, including 404.
+the panel. The footer repeats **Resources · Docs · Articles · Guides · Samples · Wiki** under
+**Learn** on every page in this shell, including 404 and every guide chapter.
+
+`aria-current="page"` marks the section hub that owns the current page: Docs, Resources,
+Articles (index and article pages), Samples, and Guides (hub and chapters); the homepage and
+404 carry none.
 
 The theme toggle persists `dsh-redteam-theme` (`light` or `dark`) in `localStorage`, updates
 `<meta name="theme-color">`, the hero screenshot (`data-src-light` / `data-src-dark`) and the
 toggle's accessible name. With no saved choice, it follows `prefers-color-scheme`.
+
+## Guides
+
+`guides/` is the field manual: `index.html` is the hub and `01-…` to `12-…` are the chapters.
+The hub is the entry point everywhere — the primary navigation, the footer Learn group, the
+docs page (`link-row` and `doc-nav`), the homepage documentation grid, the articles index and
+the plugin-guide article.
+
+- **Shell.** Each chapter is generated from `scripts/guide-template.html`: same header, nav,
+  footer and scripts as the rest of the site, with `../`-relative paths. `article.css` supplies
+  the two-column reading layout, the sticky on-page TOC with the chapter rail, reading progress
+  and the print styles.
+- **Head.** Every chapter carries a unique `<title>`, `description`, self-referencing
+  `canonical`, the full Open Graph and Twitter-card set, `og:type=website`, and
+  `robots=index,follow`; the OG image is the shared `assets/img/og.png`.
+- **Structure.** Exactly one `<h1>`; content sections are `<h2 id="…">`; the TOC lists every
+  `<h2>` plus the chapter rail with the current chapter marked `aria-current="true"`. Each
+  chapter ends by linking the next one and the deep reference docs.
+- **Cross-links.** Chapters link to `docs/*.md` on GitHub, to `samples/` for real artefacts and
+  to each other; the hub links the docs, samples, wiki, articles, catalogue and tool reference.
+
+When adding a chapter: copy the template, fill the placeholders, add the card to the hub grid,
+add the next/previous links in the neighbouring chapters, add the URL to `sitemap.xml`, and bump
+the chapter count in this file and in the hub copy.
+
+## What changed in 1.2.0
+
+The 1.2.0 site adds the `guides/` field manual and actualises the 1.1.x pages to the 1.2.0
+working tree:
+
+- 48 agent tools, 47 curated Kali catalogue tools, 36 OSINT connectors, 632 tests (631 passing,
+  1 environment-dependent skip — the opt-in Docker check) and six report formats
+  (md, html, json, pdf, docx, slides);
+- seven panel tabs (Flow, Activity, Findings, Assets, Report, Team, Audit) and eight drawers;
+- new surfaces: plan and team mode (`pentest_plan`, `pentest_team`, Team tab), the identity and
+  access matrix (`pentest_identity`), inert scoped OOB canaries (`pentest_oob`), evidence-only
+  verifiers (`pentest_verify`), the retest lifecycle (`pentest_retest`) and SARIF 2.1.0
+  (`pentest_sarif`);
+- DEFAULT is the install default and SAFE is opt-in, with scope, operator-only RoE acceptance,
+  append-only audit, hashed evidence and scoped canaries always on;
+- every page footer and download action reads `v1.2.0`; the Open Graph card reads 48 / 47 / 36.
+
+The published samples stay 1.1.0 output and keep their hashes; `samples/index.html` carries a
+provenance note explaining what a 1.2 export of the same engagement contains.
 
 ## What changed in 1.1.0
 
@@ -121,7 +174,7 @@ The 1.1.0 site adds `samples/` (a new page with downloadable deliverables from a
 engagement); no new screenshots were added, so the shell keeps the 1.0 panel captures. The
 content was actualised to the 1.1.0 working tree:
 
-- 41 agent tools, 47 curated Kali catalogue tools, 36 OSINT connectors, 469 tests (467 passing,
+- At that release: 41 agent tools, 47 curated Kali catalogue tools, 36 OSINT connectors, 469 tests (467 passing,
   2 environment-dependent skips) and six report formats (md, html, json, pdf, docx, slides);
 - DEFAULT is the install default and SAFE is opt-in, with scope, operator-only RoE acceptance,
   append-only audit and evidence hashing always on;
@@ -139,9 +192,15 @@ on the home page, `TechArticle` + `BreadcrumbList` on articles, `CollectionPage`
 `ItemList` on the catalogue, articles index and samples). `404.html` is
 `noindex,follow` and is excluded from the sitemap.
 
-- `sitemap.xml` lists all 14 indexable URLs with `lastmod`, `changefreq` and `priority`.
+- `sitemap.xml` lists all 27 indexable URLs — the 14 original pages plus the guides hub
+  (`priority 0.8`) and the twelve chapters (`priority 0.6`) — with `lastmod 2026-11-27`,
+  `changefreq` and `priority`. 404 is excluded; `samples/reports/**` are downloadable artefacts,
+  not indexable pages.
 - `feed.xml` is an Atom feed for the nine articles; article pages and the articles
-  index advertise it with `<link rel="alternate" type="application/atom+xml">`.
+  index advertise it with `<link rel="alternate" type="application/atom+xml">`. The guides are
+  not in the feed (they are a navigation path, not dated posts) and do not advertise it.
+- Every guide chapter carries the same per-page head as the articles; the hub and the chapters
+  are self-canonical and are not listed in `feed.xml`.
 - `assets/img/og/` holds one 1200×630 card per article, rendered from
   `scripts/og-article.html` (replace `{{TITLE}}`, `{{CATEGORY}}`, `{{KICKER}}`,
   `{{INDEX}}` and `{{FONT_SIZE}}`; keep each PNG under ~180 KB). The home page keeps
@@ -165,14 +224,30 @@ The generated block lives between `BEGIN GENERATED RESOURCES` and `END GENERATED
 
 Every footer carries the released version and the site update date, both hard-coded:
 
-- `dsh-redteam v1.1.0`
+- `dsh-redteam v1.2.0`
 - `site updated 2026-11-27` (`<time datetime="2026-11-27">`)
 
-Bump both in `index.html`, `docs.html`, `resources.html`, `404.html` and every
-`articles/*.html` footer in the same commit as the release. The version also appears in the
-header/hero `Download v1.1.0` actions, their `aria-label`s, and `softwareVersion` in the
-`index.html` JSON-LD; keep all of them equal to `version` in `package.json`. The term
-`v1.0.0` in the 1.0.0 changelog or release notes is historical and stays.
+Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
+`articles/*.html` and every `guides/*.html` footer in the same commit as the release. The
+version also appears in the header/hero `Download v1.2.0` actions, their `aria-label`s, and
+`softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
+`package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
+stays; the `v1.1.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
+published artefacts and also stays.
+
+Release checklist for a version bump:
+
+1. `grep -rn 'v1\.1\.1\|v1\.2\.0' website/ --include='*.html'` — expect only footers, download
+   actions, the homepage JSON-LD `softwareVersion` and the samples provenance (`v1.1.0`).
+2. Replace the old version in `index.html`, `docs.html`, `resources.html`, `404.html`,
+   `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta).
+3. Update `"softwareVersion"` in the `index.html` JSON-LD.
+4. Update the fact counts in `index.html` (hero meta, tools groups and heading, docs cards),
+   `docs.html` (test count in the develop snippet) and `articles/dsh-redteam-plugin-guide.html`,
+   then the "What changed in …" section here.
+5. Re-render `assets/img/og.png` if a count on the card changed, and refresh `sitemap.xml`
+   `lastmod` for the pages you touched.
+6. Run `node scripts/build-resources.mjs --check` and `node --check assets/js/site.js`.
 
 ## Preview
 
@@ -198,6 +273,6 @@ chrome-headless-shell --headless --disable-gpu --hide-scrollbars \
 ```
 
 Keep the card's wording in sync with the page title and description. The hero headline
-("Red team engagements, not chat logs.") is unchanged, so the card is in sync as committed;
-re-render it if that headline or the counts on the card change. The 1.1.0 card reads
-**41 agent tools · 47 Kali tools · 36 OSINT**.
+("Red team engagements, not chat logs.") is unchanged; re-render the card whenever a count on
+it changes. The 1.2.0 card reads **48 agent tools · 47 Kali tools · 36 OSINT**. The guides hub
+and every chapter reuse the same `og.png` (`og:image`), so one re-render covers them.
