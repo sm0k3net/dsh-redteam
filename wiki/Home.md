@@ -68,7 +68,7 @@ Full requirements, the release-tarball route, verification and uninstall are in
 
 ## Requirements
 
-DeepSeek Harness `0.2.2-rc.3` or newer · Node.js 20+ · Docker Engine optional (Kali toolbox only) ·
+DeepSeek Harness `0.2.2-rc.3` or newer · Node.js 20+ (22 for the browser) · Docker Engine optional (Kali toolbox only) ·
 Chromium or Playwright optional (browser drawers only). No npm dependencies, no runtime build step.
 
 ## Start here

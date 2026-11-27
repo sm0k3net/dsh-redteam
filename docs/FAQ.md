@@ -13,7 +13,7 @@ Read [SAFETY.md](SAFETY.md) before the first engagement.
 
 ## Which DSH version does it need?
 
-DeepSeek Harness `0.2.2-rc.3` or newer, and Node.js 20+. The plugin has no npm dependencies, so
+DeepSeek Harness `0.2.2-rc.3` or newer, and Node.js 20+ (Node 22 recommended). The plugin has no npm dependencies, so
 there is nothing else to install for the Host half. See [INSTALL.md](INSTALL.md#requirements).
 
 ## Do I need Docker?

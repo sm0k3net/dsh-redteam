@@ -28,7 +28,7 @@ and the invariants that keep an engagement honest.
 4. **Scope is validated in code, at the moment of action.** Not in a prompt, not in a document.
    Every outward-facing call (exec, browser, HTTP, fuzzing, OSINT) resolves the engagement scope
    and checks the target against it, with exclusions winning.
-5. **Nothing external is required.** No npm dependencies; Node 20+ builtins and the DSH Host and
+5. **Nothing external is required.** No npm dependencies; Node builtins and the DSH Host and
    Client APIs only. The Kali container is the only heavyweight prerequisite, and it is optional.
 6. **Bounded everything.** Bodies, outputs, previews, queues, list sizes and timeouts all have
    explicit caps, so a hostile or broken target cannot exhaust the Host.

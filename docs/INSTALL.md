@@ -13,7 +13,7 @@ control, against targets you are authorized to test.
 | Component | Version or state | Needed for |
 |---|---|---|
 | DeepSeek Harness | `0.2.2-rc.3` or newer | Everything. This plugin is developed and verified against that release. |
-| Node.js | 20+ | The Host half, the client build and the test suite. |
+| Node.js | 22 recommended, 20 minimum | The Host half, the client build and the test suite. Browser automation needs the global `WebSocket` available from Node 21; on Node 20 the browser drawer reports itself unavailable. |
 | Docker Engine | Optional, reachable by the DSH process user | The Kali toolbox: container creation, `apt` install and remove. |
 | Chromium or Playwright browser | Optional, auto-discovered | The Browser drawer and browser-driven web tests. |
 | DejaVu fonts | Optional, `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf` | PDF reports: the embedded font renders Latin and Cyrillic. |

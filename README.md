@@ -125,7 +125,7 @@ Dark theme, Russian UI and narrow-sidebar layouts are in [docs/SCREENSHOTS.md](d
 | | |
 |---|---|
 | **DeepSeek Harness** | `0.2.2-rc.3` or newer (the plugin is verified against it) |
-| **Node.js** | 20+ (no runtime dependencies, no build step for the Host half) |
+| **Node.js** | 22 recommended, 20 minimum. No runtime dependencies and no build step for the Host half. Browser automation needs the global `WebSocket` that Node 21+ provides; on Node 20 the browser drawer reports itself unavailable and everything else works. |
 | **Docker** | Optional but recommended for the Kali toolbox. Without it the plugin runs present host tools in a degraded mode. |
 | **Browser** | Chromium/Playwright for the browser and Web-test drawers (auto-discovered) |
 
