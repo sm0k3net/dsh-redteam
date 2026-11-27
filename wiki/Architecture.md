@@ -131,7 +131,7 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 361 cases with Node builtins only: store atomicity, phase gates
+`node --test test/*.test.mjs` runs 362 cases with Node builtins only: store atomicity, phase gates
 and engine policy, tool schemas, wordlist resolution, AI generation against a fake model route,
 OSINT normalisation with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP,
 every report format including the PDF text layer, client components under a React shim, and browser

@@ -116,4 +116,4 @@ MIT — see [LICENSE](https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE)
 compact derivatives of SecLists (MIT); the methodology data cites OWASP, NIST, MITRE and the PTES
 project. See [ATTRIBUTION](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ATTRIBUTION.md).
 
-Version 1.0.0 · 38 agent tools · 361 `node:test` cases · CI on Node 20 and 22.
+Version 1.0.0 · 38 agent tools · 362 `node:test` cases · CI on Node 20 and 22.

@@ -101,7 +101,7 @@ dependencies.
 
 **Quality**
 
-- 361 `node:test` cases covering the store, engine gates, tool schemas, wordlists and AI
+- 362 `node:test` cases covering the store, engine gates, tool schemas, wordlists and AI
   generation, OSINT normalization, methodology data, evidence, report formats and the PDF writer,
   client widgets and browser flows; one opt-in live Docker test.
 - CI that rebuilds the client artifact and fails on drift, syntax-checks both entries and runs the

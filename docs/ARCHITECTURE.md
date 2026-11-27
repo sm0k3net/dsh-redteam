@@ -252,7 +252,7 @@ These are the rules a pull request must not weaken, and each is covered by tests
 
 ## 10. Testing
 
-`node --test test/*.test.mjs` runs 361 cases with only Node builtins: store atomicity and audit
+`node --test test/*.test.mjs` runs 362 cases with only Node builtins: store atomicity and audit
 tail, phase gates and engine policy, tool schemas, wordlist resolution and AI generation with a
 fake model route, OSINT normalization with fake fetch, methodology data integrity, evidence
 hashing, redaction and ZIP structure, report rendering in every format including the PDF text

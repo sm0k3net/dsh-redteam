@@ -9,7 +9,7 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/dsh)
 [![Tools](https://img.shields.io/badge/agent%20tools-38-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-361%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-362%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 
 <picture>
@@ -225,7 +225,7 @@ lib/host/             Store, engine, Kali, wordlists, OSINT, methodology,
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 361 node:test cases (360 pass, 1 opt-in Docker skip)
+test/                 362 node:test cases (361 pass, 1 opt-in Docker skip)
 ```
 
 The architecture, module contracts and data model are in

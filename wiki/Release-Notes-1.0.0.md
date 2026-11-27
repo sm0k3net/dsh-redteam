@@ -94,7 +94,7 @@ the Web UI so the client artifact is re-fetched.
 
 ## Verification summary
 
-- 361 `node:test` cases, 360 passing in a normal run with one opt-in Docker test skipped; no
+- 362 `node:test` cases, 361 passing in a normal run with one opt-in Docker test skipped; no
   network and no real container in the default suite.
 - CI runs on Node 20 and 22, rebuilds `client.js` and fails on drift, and syntax-checks both
   entries.

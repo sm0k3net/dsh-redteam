@@ -268,7 +268,7 @@ Version 1.0.0 was verified on DSH 0.2.2-rc.3 on Linux with a fresh agent session
 - a hardened `dsh-redteam-kali` container running nmap, gobuster and Metasploit with
   `runtime: docker`, where the Metasploit call blocked in Safe mode until the operator approved it.
 
-Automated checks: `node --test test/*.test.mjs` runs 361 cases (360 pass, one opt-in live Docker
+Automated checks: `node --test test/*.test.mjs` runs 362 cases (361 pass, one opt-in live Docker
 test skipped), and CI rebuilds `client.js` from `src-client/` and fails if the committed artifact
 drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
 `systemd` and `setfacl`.
