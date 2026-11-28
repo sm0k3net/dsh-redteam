@@ -9,10 +9,10 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
 - `resources.html` — the filterable resource catalogue; its body is generated from
   `resources/catalogue.json` by `scripts/build-resources.mjs`
 - `docs.html` — install, first engagement (DEFAULT default, SAFE opt-in), configuration, safety
-  and contribution entry points, with links to `docs/SKILLS.md`, `docs/OSINT.md` and
-  `docs/REPORT-DESIGN.md`
+  and contribution entry points, with links to `docs/SKILLS.md`, `docs/OSINT.md`,
+  `docs/EXPLOITATION.md` and `docs/REPORT-DESIGN.md`
 - `404.html` — the GitHub Pages 404 page (absolute `/dsh-redteam/` links, as Pages requires)
-- `articles/` — nine long-form articles maintained alongside the site; linked from the primary
+- `articles/` — ten long-form articles maintained alongside the site; linked from the primary
   navigation, the footer and the docs page
 - `guides/` — the **Usage guidelines** field manual: a hub and twelve chapters (`01-…` to `12-…`)
   covering install, scope and modes, running the engagement, the toolbox, web/API testing,
@@ -148,6 +148,31 @@ When adding a chapter: copy the template, fill the placeholders, add the card to
 add the next/previous links in the neighbouring chapters, add the URL to `sitemap.xml`, and bump
 the chapter count in this file and in the hub copy.
 
+## What changed in 1.3.0
+
+The 1.3.0 site actualises every page to the 1.3.0 working tree and adds the OSINT surface:
+
+- 51 agent tools, 47 curated Kali catalogue tools, 39 OSINT connectors, 714 tests (712 passing,
+  2 environment-dependent skips — the opt-in Docker check and the browser demo against an
+  unreachable external target) and six report formats (md, html, json, pdf, docx, slides);
+- eight panel tabs (Flow, Activity, Findings, Assets, OSINT, Report, Team, Audit) and eight
+  drawers; the screenshot gallery still shows the 1.0 captures and now says so, because it
+  predates the OSINT tab;
+- new surfaces: passive OSINT enrichment (`pentest_osint_enrich`), the standalone OSINT report
+  (`pentest_osint_report`), the OSINT tab/client board, safe scope expansion from a discovery
+  (`pentest_scope` with `target`), the bounded exploitation loop (`pentest_exploitation`), the
+  stop/restart engagement lifecycle, and the findings-first HTML report brief;
+- the resource catalogue regenerated at 145 entries (47 Kali tools, 39 connectors);
+- the guides record the OSINT tab, enrichment and report workflow, the exploitation loop, scope
+  expansion, stop/restart and the findings-first brief;
+- the new OSINT article (`articles/osint-for-authorized-engagements.html`) documents all 39
+  connectors, the enrichment/report tools, the gates and query minimisation; its card, OSINT
+  filter, sitemap URL and feed entry are present;
+- every page footer and download action reads `v1.3.0`; the Open Graph card reads 51 / 47 / 39.
+
+The published samples stay 1.1.0 output and keep their hashes; `samples/index.html` carries a
+provenance note explaining what a 1.3 export of the same engagement contains.
+
 ## What changed in 1.2.0
 
 The 1.2.0 site adds the `guides/` field manual and actualises the 1.1.x pages to the 1.2.0
@@ -192,11 +217,11 @@ on the home page, `TechArticle` + `BreadcrumbList` on articles, `CollectionPage`
 `ItemList` on the catalogue, articles index and samples). `404.html` is
 `noindex,follow` and is excluded from the sitemap.
 
-- `sitemap.xml` lists all 27 indexable URLs — the 14 original pages plus the guides hub
-  (`priority 0.8`) and the twelve chapters (`priority 0.6`) — with `lastmod 2026-11-27`,
+- `sitemap.xml` lists all 28 indexable URLs — the 15 original pages plus the guides hub
+  (`priority 0.8`) and the twelve chapters (`priority 0.6`) — with `lastmod 2026-11-28`,
   `changefreq` and `priority`. 404 is excluded; `samples/reports/**` are downloadable artefacts,
   not indexable pages.
-- `feed.xml` is an Atom feed for the nine articles; article pages and the articles
+- `feed.xml` is an Atom feed for the ten articles; article pages and the articles
   index advertise it with `<link rel="alternate" type="application/atom+xml">`. The guides are
   not in the feed (they are a navigation path, not dated posts) and do not advertise it.
 - Every guide chapter carries the same per-page head as the articles; the hub and the chapters
@@ -224,12 +249,12 @@ The generated block lives between `BEGIN GENERATED RESOURCES` and `END GENERATED
 
 Every footer carries the released version and the site update date, both hard-coded:
 
-- `dsh-redteam v1.2.0`
-- `site updated 2026-11-27` (`<time datetime="2026-11-27">`)
+- `dsh-redteam v1.3.0`
+- `site updated 2026-11-28` (`<time datetime="2026-11-28">`)
 
 Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 `articles/*.html` and every `guides/*.html` footer in the same commit as the release. The
-version also appears in the header/hero `Download v1.2.0` actions, their `aria-label`s, and
+version also appears in the header/hero `Download v1.3.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
 stays; the `v1.1.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
@@ -237,14 +262,15 @@ published artefacts and also stays.
 
 Release checklist for a version bump:
 
-1. `grep -rn 'v1\.1\.1\|v1\.2\.0' website/ --include='*.html'` — expect only footers, download
-   actions, the homepage JSON-LD `softwareVersion` and the samples provenance (`v1.1.0`).
+1. `grep -rn 'v1\.1\.1\|v1\.2\.0' website/ --include='*.html'` — expect no hits; the samples
+   provenance is `v1.1.0`, which is historical.
 2. Replace the old version in `index.html`, `docs.html`, `resources.html`, `404.html`,
    `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta).
 3. Update `"softwareVersion"` in the `index.html` JSON-LD.
-4. Update the fact counts in `index.html` (hero meta, tools groups and heading, docs cards),
-   `docs.html` (test count in the develop snippet) and `articles/dsh-redteam-plugin-guide.html`,
-   then the "What changed in …" section here.
+4. Update the fact counts in `index.html` (hero meta, trust strip, tools groups and heading,
+   docs cards, JSON-LD `featureList`), `docs.html` (test count in the develop snippet),
+   `articles/dsh-redteam-plugin-guide.html`, the guide chapters that state counts, the OSINT
+   article, and the "What changed in …" section here.
 5. Re-render `assets/img/og.png` if a count on the card changed, and refresh `sitemap.xml`
    `lastmod` for the pages you touched.
 6. Run `node scripts/build-resources.mjs --check` and `node --check assets/js/site.js`.
@@ -274,5 +300,5 @@ chrome-headless-shell --headless --disable-gpu --hide-scrollbars \
 
 Keep the card's wording in sync with the page title and description. The hero headline
 ("Red team engagements, not chat logs.") is unchanged; re-render the card whenever a count on
-it changes. The 1.2.0 card reads **48 agent tools · 47 Kali tools · 36 OSINT**. The guides hub
+it changes. The 1.3.0 card reads **51 agent tools · 47 Kali tools · 39 OSINT**. The guides hub
 and every chapter reuse the same `og.png` (`og:image`), so one re-render covers them.

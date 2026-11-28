@@ -104,7 +104,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/resources.html#breadcrumb"
       },
@@ -222,9 +222,9 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.2.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.3.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.2.0</span>
+        <span class="header-cta-label">Download v1.3.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -273,7 +273,7 @@
     <button class="chip" type="button" data-res-group="repositories" aria-pressed="false">Repositories and platform</button>
   </div>
 </div>
-<p class="count-line"><span data-res-count>142 resources</span> · catalogue updated 2026-11-27 · review interval 180 days</p>
+<p class="count-line"><span data-res-count>145 resources</span> · catalogue updated 2026-11-28 · review interval 180 days</p>
 <section class="res-group" data-res-group-block id="agent-skills">
   <h2>Agent skills and playbooks <small>13</small></h2>
   <p class="intro">What the agent can actually do in an engagement, and the rules it operates under.</p>
@@ -1039,7 +1039,7 @@
   </div>
 </section>
 <section class="res-group" data-res-group-block id="osint">
-  <h2>OSINT sources <small>36</small></h2>
+  <h2>OSINT sources <small>39</small></h2>
   <p class="intro">The providers behind pentest_osint, with key handling and quota notes.</p>
   <div class="res-table">
     <div class="res-row res-head" aria-hidden="true">
@@ -1369,6 +1369,33 @@
       <span><span class="tag tag--connector">OSINT connector</span></span>
       <span class="res-lic">MIT (Sherlock project)</span>
     </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="team cymru ip-to-asn origin as and announced prefix for an address over dns txt. provider terms (public dns service) connector keyless; a missing answer is not proof of no announcement.">
+      <span class="res-name">
+        <a href="https://team-cymru.com/community-services/ip-asn-mapping/" rel="noopener">Team Cymru IP-to-ASN</a>
+        <span>Keyless; a missing answer is not proof of no announcement.</span>
+      </span>
+      <span class="res-use">Origin AS and announced prefix for an address over DNS TXT.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (public DNS service)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="spamhaus zen dnsbl reputation signal for an address or domain. provider terms (public dnsbl, free for non-commercial low volume) connector keyless; public resolvers are often blocked and answer 127.255.255.x.">
+      <span class="res-name">
+        <a href="https://www.spamhaus.org/zen/" rel="noopener">Spamhaus ZEN</a>
+        <span>Keyless; public resolvers are often blocked and answer 127.255.255.x.</span>
+      </span>
+      <span class="res-use">DNSBL reputation signal for an address or domain.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">Provider terms (public DNSBL, free for non-commercial low volume)</span>
+    </div>
+    <div class="res-row" data-res-row data-group="osint" data-search="urlhaus (abuse.ch) whether a url or host appears in the urlhaus malware corpus. cc0 / provider terms connector keyless; absence only means not listed in urlhaus.">
+      <span class="res-name">
+        <a href="https://urlhaus.abuse.ch/" rel="noopener">URLhaus (abuse.ch)</a>
+        <span>Keyless; absence only means not listed in URLhaus.</span>
+      </span>
+      <span class="res-use">Whether a URL or host appears in the URLhaus malware corpus.</span>
+      <span><span class="tag tag--connector">OSINT connector</span></span>
+      <span class="res-lic">CC0 / provider terms</span>
+    </div>
   </div>
 </section>
 <section class="res-group" data-res-group-block id="methodology">
@@ -1669,7 +1696,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
       <a class="to-top" href="#main">Back to top ↑</a>
     </div>

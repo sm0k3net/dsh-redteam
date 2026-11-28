@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building the report — dsh-redteam field manual</title>
-<meta name="description" content="Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.">
+<meta name="description" content="Six formats, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Building the report — dsh-redteam field manual">
-<meta property="og:description" content="Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.">
+<meta property="og:description" content="Six formats, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 09 of the dsh-redteam field manual: Building the report">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Building the report — dsh-redteam field manual">
-<meta name="twitter:description" content="Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.">
+<meta name="twitter:description" content="Six formats, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 09 of the dsh-redteam field manual: Building the report">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html",
       "name": "Building the report — dsh-redteam field manual",
-      "description": "Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.",
+      "description": "Six formats, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#article",
       "headline": "Building the report — dsh-redteam field manual",
-      "description": "Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.",
+      "description": "Six formats, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -218,7 +218,7 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 09</a></p>
       <h1>Building the report</h1>
-      <p class="article-deck">Six formats, draft versus final, the completion gate, the dashboard, document control, template fields, English and Russian, and how to review a report before hand-over.</p>
+      <p class="article-deck">Six formats, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
@@ -236,7 +236,7 @@
         <li><a href="#six-formats">Six formats, one model</a></li>
         <li><a href="#draft-and-final">Draft versus final, and the completion gate</a></li>
         <li><a href="#reuse-and-force">Reuse and force</a></li>
-        <li><a href="#the-dashboard">The dashboard: risk index, mix, coverage, path</a></li>
+        <li><a href="#the-dashboard">The findings-first brief: verdict, issues, detail</a></li>
         <li><a href="#document-control">Document control and template fields</a></li>
         <li><a href="#structure">The sections a client report actually has</a></li>
         <li><a href="#languages-and-rendering">English, Russian and the renderers</a></li>
@@ -328,15 +328,17 @@
       <p>Once an engagement is completed it owns its final report set. Asking <code>pentest_report</code> for a format that already exists returns the existing file with <code>reused: true</code> and the original path, instead of minting a second “final” report. To regenerate on purpose, pass <code>force: true</code>; the new file sits alongside the old and becomes the recorded final for that format. The same rule governs bundle export: a completed engagement reuses readable final files and generates only missing formats.</p>
       <p>Writes are create-exclusive: generation never overwrites, and a collision adds a numeric suffix (<code>-2</code>, <code>-3</code>). That is why directories accumulate drafts, and why a hand-over names exact files.</p>
 
-      <h2 id="the-dashboard">The dashboard: risk index, mix, coverage, path</h2>
-      <p>The HTML report opens with a dashboard; the JSON model carries the same metrics, including <code>riskIndex</code>, while Markdown, PDF and DOCX print them as tables and prose. Four elements do the work:</p>
+      <h2 id="the-dashboard">The findings-first brief: verdict, issues, detail</h2>
+      <p>The HTML report is no longer a KPI dashboard. It opens with the answer: a verdict panel in business terms, the severity mix, the three business issues that matter and what to fix first. Each business issue links straight to its finding card, so a reader can move from “what does this mean” to “what exactly was observed” without scrolling a wall of tiles. The risk index survives as a small supporting figure, never as the headline.</p>
       <ul>
-        <li><strong>Risk index</strong> — an additive triage aid, capped at 100, weighted 25 per critical, 15 per high, 8 per medium, 3 per low and 1 per informational. The sample's one critical, one high and one medium give 48/100. It is labelled as a triage aid, not a CVSS replacement.</li>
-        <li><strong>Severity mix</strong> — tiles and a bar from the CVSS-derived bands, with each band's share.</li>
-        <li><strong>Coverage</strong> — phases completed, WSTG checks tested and findings with evidence. The sample reads 9 of 9 phases (100%), 3 WSTG checks (3%) and 3 of 3 findings with evidence.</li>
-        <li><strong>Recorded attack path</strong> — up to eight steps, each linking to its finding card.</li>
+        <li><strong>Verdict and severity mix</strong> — the overall posture and the CVSS-derived bands, in text and colour.</li>
+        <li><strong>Business issues</strong> — three prioritized statements, each deep-linking to the finding that proves it.</li>
+        <li><strong>Findings as primary cards</strong> — severity, confidence, business impact and remediation visible; CVSS breakdown, CWE/OWASP/WSTG mappings, reproduction and references behind a per-finding expander.</li>
+        <li><strong>F-01-style display ids and absolute anchors</strong> — stable labels a client can quote, and in-report links that work from an exported copy.</li>
+        <li><strong>Supporting analysis collapsed</strong> — methodology, risk posture, compliance, the evidence register and the tool inventory sit behind native expanders on screen and open automatically for print.</li>
       </ul>
-      <p>Coverage can look weak and be right: three tested WSTG checks is 3%, and printing that is more credible than omitting it. The limitations paragraph explains why — external-only scope, a time box, a target that fell over.</p>
+      <p>Coverage is worded honestly: “Phases accounted for” reports executed and skipped-by-scope counts rather than implying that every phase was exercised. The JSON model carries the same metrics, including <code>riskIndex</code>, while Markdown, PDF and DOCX print them as tables and prose.</p>
+      <p>The risk index remains an additive triage aid, capped at 100, weighted 25 per critical, 15 per high, 8 per medium, 3 per low and 1 per informational. The sample's one critical, one high and one medium give 48/100; it is labelled as a triage aid, not a CVSS replacement. A weak-looking coverage number can be the honest one — three tested WSTG checks is 3%, and printing that is more credible than omitting it.</p>
 
       <h2 id="document-control">Document control and template fields</h2>
       <p>The cover and document-control block are driven by <code>report.branding</code> in the plugin configuration: <code>companyName</code>, <code>preparedBy</code>, <code>reviewedBy</code>, <code>contact</code>, <code>website</code>, <code>reportVersion</code>, <code>classification</code>, <code>distribution</code>, <code>clientSignOff</code>, <code>authorizationDate</code>, <code>reportId</code> and <code>logo</code>. Configured values replace the tokens; unconfigured ones print visible bracketed placeholders such as <code>[PREPARED BY]</code>, so a field is never silently blank.</p>
@@ -388,7 +390,7 @@
         <ul>
           <li>One final set generated by <code>pentest_complete_engagement</code>, with the paths recorded and handed over explicitly.</li>
           <li>Branding configured, or template fields deliberately stripped from the delivered copy.</li>
-          <li>Dashboard numbers read before delivery; coverage and limitations explain the gaps.</li>
+          <li>Brief numbers read before delivery; coverage wording and limitations explain the gaps.</li>
           <li><code>force</code> used only when a regeneration is intended, never to “refresh” a final report by accident.</li>
           <li>Both languages produced from the same state when the client asks for them — never hand-edited.</li>
         </ul>
@@ -446,7 +448,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
     </div>
   </div>

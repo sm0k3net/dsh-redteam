@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toolbox, wordlists and OSINT — dsh-redteam field manual</title>
-<meta name="description" content="The Kali catalogue, installs, wordlist resolution and AI expansion, 36 OSINT connectors and their gates.">
+<meta name="description" content="The Kali catalogue, installs, wordlist resolution and AI expansion, 39 OSINT connectors and their gates.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Toolbox, wordlists and OSINT — dsh-redteam field manual">
-<meta property="og:description" content="The Kali catalogue, installs, wordlist resolution and AI expansion, 36 OSINT connectors and their gates.">
+<meta property="og:description" content="The Kali catalogue, installs, wordlist resolution and AI expansion, 39 OSINT connectors and their gates.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 05 of the dsh-redteam field manual: Toolbox, wordlists and OSINT">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Toolbox, wordlists and OSINT — dsh-redteam field manual">
-<meta name="twitter:description" content="The Kali catalogue, installs, wordlist resolution and AI expansion, 36 OSINT connectors and their gates.">
+<meta name="twitter:description" content="The Kali catalogue, installs, wordlist resolution and AI expansion, 39 OSINT connectors and their gates.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 05 of the dsh-redteam field manual: Toolbox, wordlists and OSINT">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html",
       "name": "Toolbox, wordlists and OSINT — dsh-redteam field manual",
-      "description": "The Kali catalogue, installs, wordlist resolution and AI expansion, 36 OSINT connectors and their gates.",
+      "description": "The Kali catalogue, installs, wordlist resolution and AI expansion, 39 OSINT connectors and their gates.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html#article",
       "headline": "Toolbox, wordlists and OSINT — dsh-redteam field manual",
-      "description": "The Kali catalogue, installs, wordlist resolution and AI expansion, 36 OSINT connectors and their gates.",
+      "description": "The Kali catalogue, installs, wordlist resolution and AI expansion, 39 OSINT connectors and their gates.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -218,7 +218,7 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 05</a></p>
       <h1>Toolbox, wordlists and OSINT</h1>
-      <p class="article-deck">The Kali catalogue, installs, wordlist resolution and AI expansion, 36 OSINT connectors and their gates.</p>
+      <p class="article-deck">The Kali catalogue, installs, wordlist resolution and AI expansion, 39 OSINT connectors and their gates.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
@@ -304,7 +304,8 @@ pentest_resolve_wordlist({
       <p>Two follow-ups close the loop. <code>pentest_wordlist_feedback</code> records <code>hits</code> and <code>misses</code> against a list, biasing later generation. <code>pentest_wordlist_adapt</code> derives variants from real gobuster, ffuf or nmap output, or from explicit hits, and works without a model route; the result states which mode produced it. If no model is configured, the enhancement panel reports <code>disabled</code>, <code>no-llm</code> or <code>no-model</code>, and the bundled and uploaded lists keep working.</p>
 
       <h2 id="osint">OSINT connectors and gates</h2>
-      <p><code>pentest_osint</code> runs one explicit lookup at a time: <code>service</code> and <code>query</code>, where the query is an IP, domain, email, organisation or keyword depending on the connector. There are 36 connectors in the catalogue, counted from <code>lib/host/osint.js</code> on 27 November 2026. Results become fact nodes (at most 12 per lookup). A service without a key returns an explicit <code>not-configured</code> error rather than a guess.</p>
+      <p><code>pentest_osint</code> runs one explicit lookup at a time: <code>service</code> and <code>query</code>, where the query is an IP, domain, email, organisation or keyword depending on the connector. There are 39 connectors in the catalogue, counted from <code>lib/host/osint.js</code> on 28 November 2026. Results become fact nodes (at most 12 per lookup). A service without a key returns an explicit <code>not-configured</code> error rather than a guess.</p>
+      <p><strong>Passive enrichment.</strong> <code>pentest_osint_enrich</code> takes one in-scope <code>target</code> — IP, CIDR, domain or hostname — plus an optional <code>maxHosts</code> and <code>phase</code>. It combines the connectors into a report-ready model: ASN and announced prefix, country/city, ISP/organisation, reverse DNS, observed hostnames, related domains, certificate-transparency subdomains, third-party port observations, CVE ids, reputation signals, a per-source record with timestamps, a <code>fieldSources</code> provenance map, a heuristic confidence with its basis, and an explicit limitations list. It is passive by construction: it never scans, never opens a connection to the target and never invents a value a source did not return. A CIDR is sampled to 16 addresses by default (256 hard) and IPv6 blocks wider than /120 are refused. The results land in the <strong>OSINT</strong> tab and in the fact graph.</p>
       <p>Keys resolve in four layers, first hit wins: the DSH credential service, the process environment, <code>$DSH_HOME/osint-keys.env</code> (0600), then the plugin row's <code>keys</code> object. The drawer writes through the credential service when available and reports only <code>configured</code> plus the source; the value is never returned to the page, tool output, audit trail or report. Services needing two credentials accept <code>first:second</code> in one field.</p>
       <div class="table-wrap">
         <table>
@@ -335,6 +336,7 @@ pentest_resolve_wordlist({
         <p>Breach records are personal data under GDPR, CCPA and similar regimes. Obtain written authorization and legal sign-off before enabling <code>approveLeakLookups</code> or onion fetch, collect only what the engagement needs, prefer counts and metadata, and delete raw responses when the report is done. The plugin enforces approval, allowlists and budgets; it does not decide whether the lookup is lawful.</p>
       </div>
       <p>What leaves the machine is narrow: the query goes to the third-party service, nothing else is attached, and there is no telemetry. Keys, the engagement document, the graph and the evidence never travel with an OSINT request.</p>
+      <p><strong>The OSINT tab and the standalone report.</strong> The eighth tab is a read-only board over the stored results: one row per IP, CIDR, domain or hostname with its kind, identity fields, reputation, sources, timestamp, confidence and the graph nodes it connects to. It starts no lookup. From there or from the agent, <code>pentest_osint_report</code> writes a standalone Markdown, HTML or JSON brief (<code>formats</code>, <code>title</code>, <code>basename</code>) from stored facts and enrichment models only. It makes no network or DNS call, uses stored timestamps and sorted rows, escapes every dynamic value, scrubs keys and tokens, and never overwrites an existing file. It is separate from the six engagement report formats and is not embedded in the main report — write it beside the report, not instead of it.</p>
 
       <h2 id="skills">Playbooks</h2>
       <p><code>pentest_skills</code> exposes 20 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&amp;CK. Each carries an objective, when to use it, prerequisites, bounded steps, tools, required evidence, stop conditions, ATT&amp;CK and WSTG references, validation and safety notes. The library is advisory: it never executes a tool, writes a finding or creates evidence.</p>
@@ -414,7 +416,7 @@ pentest_skills({ action: "get", id: "api-authorization-matrix" })</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
     </div>
   </div>

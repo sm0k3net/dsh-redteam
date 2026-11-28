@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/10-export-bundle.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "The archived export bundle — dsh-redteam field manual",
       "description": "What is inside the deterministic ZIP, how the manifest and checksums work, where it lands, how to verify it, and what it deliberately does not contain.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -264,7 +264,7 @@
 
       <h2 id="what-it-is">One archive, everything in it</h2>
       <p><code>pentest_export_bundle</code> requires an accepted Rules of Engagement and assembles the whole project into a single deterministic ZIP: narrative reports, evidence vault files, the findings table in CSV and JSON, engagement state, audit trail, tool runs, a process record, and a SARIF log. It then adds <code>manifest.json</code>, <code>README.txt</code> and <code>sha256sums.txt</code> so a recipient can verify what they received without trusting the narrative.</p>
-      <p>Three parameters only: <code>formats</code> (any of <code>md</code>, <code>html</code>, <code>json</code>, <code>pdf</code>, <code>slides</code>, <code>docx</code>), <code>lang</code> (<code>en</code> or <code>ru</code>) and a free-text <code>note</code> written into the README. With no <code>formats</code>, the engine exports <code>md</code>, <code>html</code>, <code>json</code>, <code>pdf</code> and <code>docx</code>. For the vault alone, <code>pentest_evidence_package</code> builds a smaller ZIP with <code>manifest.json</code>, <code>README.txt</code>, <code>sha256sums.txt</code> and the evidence under <code>files/</code>; the bundle is the full-project variant, not a replacement. The build measured on 27 November 2026 ships 48 agent tools, a 47-entry Kali catalogue and 36 OSINT connectors — the sources a bundle's tool inventory and findings come from.</p>
+      <p>Three parameters only: <code>formats</code> (any of <code>md</code>, <code>html</code>, <code>json</code>, <code>pdf</code>, <code>slides</code>, <code>docx</code>), <code>lang</code> (<code>en</code> or <code>ru</code>) and a free-text <code>note</code> written into the README. With no <code>formats</code>, the engine exports <code>md</code>, <code>html</code>, <code>json</code>, <code>pdf</code> and <code>docx</code>. For the vault alone, <code>pentest_evidence_package</code> builds a smaller ZIP with <code>manifest.json</code>, <code>README.txt</code>, <code>sha256sums.txt</code> and the evidence under <code>files/</code>; the bundle is the full-project variant, not a replacement. The build measured on 28 November 2026 ships 51 agent tools, a 47-entry Kali catalogue and 39 OSINT connectors — the sources a bundle's tool inventory and findings come from.</p>
       <p>Caps are enforced rather than warned about: 64 MiB per entry, 4000 entries, up to 1000 evidence records, and a SARIF log capped at 1000 results. Zero-byte entries are skipped, unreadable vault files are skipped and reported back in <code>skipped</code>, and duplicate names are suffixed (<code>-2</code>) instead of overwriting. A slides outline and a Markdown report both end in <code>.md</code>, which is why a bundled slides file is renamed <code>.slides.md</code>.</p>
 
       <h2 id="archive-layout">The archive layout</h2>
@@ -444,7 +444,7 @@ jq -r '.files[] | "\(.sha256)  \(.name)"' \
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
     </div>
   </div>

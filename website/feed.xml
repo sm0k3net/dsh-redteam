@@ -3,7 +3,7 @@
   <id>https://sm0k3net.github.io/dsh-redteam/feed.xml</id>
   <title>dsh-redteam — articles</title>
   <subtitle>Field notes on penetration testing methodology, OWASP, tooling and DeepSeek Harness.</subtitle>
-  <updated>2026-11-27T00:00:00Z</updated>
+  <updated>2026-11-28T00:00:00Z</updated>
   <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
   <link rel="self" type="application/atom+xml" href="https://sm0k3net.github.io/dsh-redteam/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/"/>
@@ -94,9 +94,19 @@
     <title>The dsh-redteam plugin: guidance and use cases</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-28T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="DeepSeek Harness"/>
     <summary>Install the dsh-redteam plugin, scope an engagement, run PTES phases, survive the approval gate and hand over hashed evidence without breaking flow.</summary>
+  </entry>
+  <entry>
+    <id>https://sm0k3net.github.io/dsh-redteam/articles/osint-for-authorized-engagements.html</id>
+    <title>OSINT for authorized engagements: open sources to evidence</title>
+    <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/osint-for-authorized-engagements.html"/>
+    <published>2026-11-28T00:00:00Z</published>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
+    <category term="OSINT"/>
+    <summary>How 39 open-source connectors turn public records into dated, hashed engagement evidence — and where the legal, breach and dark-web gates sit.</summary>
   </entry>
 </feed>

@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Running the engagement — dsh-redteam field manual",
       "description": "The nine phases, the plan, tool execution, approvals in the middle of a run and how to recover.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -239,6 +239,7 @@
         <li><a href="#exec">The pentest_exec contract</a></li>
         <li><a href="#approvals">Approvals in the middle of a run</a></li>
         <li><a href="#blocked">When a call blocks</a></li>
+        <li><a href="#lifecycle">Stopping and restarting</a></li>
         <li><a href="#completion">Progress and completion</a></li>
       </ol>
       <h2 style="margin-top:18px">Chapters</h2>
@@ -327,7 +328,7 @@ pentest_set_phase({ phase: "exploitation", status: "skipped",
     { phase: "vulnerability-analysis", objective: "Test idempotency and coupon reuse" }
   ] })</code></pre>
       <p><code>pentest_team</code> keeps a role and task board: <code>plan</code>, <code>status</code>, <code>add</code>, <code>update</code>, <code>focus</code>, <code>reassign</code>, <code>handoff</code>, <code>prompt</code> and <code>close</code>. Tasks carry dependencies, owner, priority, write scopes and a deliverable; <code>prompt</code> builds a delegation prompt for one task. With <code>publish: true</code> on <code>plan</code> or <code>prompt</code>, the tool creates matching native Agent Teams tasks in dependency order when Team mode is enabled; otherwise it returns a warning and the local board still stands.</p>
-      <p>This build adds a <strong>Team</strong> tab that renders the same board and task counts. The plan is operational scaffolding, not a second source of findings: close the plan when the work is done, and let the graph carry the evidence.</p>
+      <p>The <strong>Team</strong> tab renders the same board and task counts. The plan is operational scaffolding, not a second source of findings: close the plan when the work is done, and let the graph carry the evidence.</p>
 
       <h2 id="exec">The pentest_exec contract</h2>
       <p>Every command goes through one executor, whether it runs in the Kali container or in degraded host mode. The contract is deliberately narrow:</p>
@@ -387,6 +388,26 @@ pentest_set_phase({ phase: "exploitation", status: "skipped",
 pentest_state()   // phase, pending approvals, next gate reason</code></pre>
       <p>If the card vanished and the tool never ran, it expired. Expiry is not a denial: the run stays blocked, the record becomes <code>expired</code>, and nothing executed. Approve, then repeat the call so a fresh approval is created. If a run is already executing and will not finish, the Activity tab's <strong>kill</strong> control terminates it; the run keeps its partial output, exit status and audit record. Killing does not delete evidence.</p>
 
+      <h2 id="lifecycle">Stopping and restarting</h2>
+      <p>Not every engagement ends with a report. 1.3 adds an explicit lifecycle so an engagement can be halted or reset without losing the record or the authorisation. Both actions live in <strong>Scope &amp; RoE</strong>, ask for confirmation and are operator-only — there is no agent tool for either.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Action</th><th>What it does</th><th>What it keeps</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stop</strong></td><td>Kills active tool runs, interrupts tracked native agents, marks the running phase blocked, denies pending approvals and sets the engagement to <code>stopped</code></td><td>Findings, evidence, reports, the plan and the full audit trail</td></tr>
+            <tr><td><strong>Restart from scratch</strong></td><td>Archives the old state and artifacts, then starts a new engagement id from pre-engagement with the same name, client, scope, accepted RoE and mode</td><td>Scope, client, RoE and mode; the archive on disk</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Stop is refused for a completed engagement — the final report set is already the end of that lifecycle. Restart accepts a stopped, completed or active engagement; an active one is stopped first, and any agent that could not be interrupted is reported as a warning rather than silently ignored.</p>
+      <p>The archive is written under <code>$DSH_HOME/redteam/archives/&lt;session&gt;/&lt;engagement&gt;-&lt;timestamp&gt;/</code>, containing <code>state.json</code> and the moved artifact directories. The new engagement starts with no findings, tool runs, reports, plan or team board; the old ones are in the archive, not deleted. Edit the scope while stopped, then restart to begin again from pre-engagement.</p>
+      <pre><code># examples of the lifecycle records you will see in the audit trail
+engagement_stopped
+engagement_restarted</code></pre>
+      <p>Restart is destructive by intent: it is a new engagement with the same authorization, not a rollback. If you need to preserve a final set, complete and export it before restarting.</p>
+
       <h2 id="completion">Progress and completion</h2>
       <p>Progress is a simple function of phase state: done and skipped phases count one, a running phase counts half, and the total is nine. That is why a phase you never started shows as zero even if the graph is busy.</p>
       <p><code>pentest_complete_engagement</code> is the only action that produces a final set. It refuses while any non-reporting phase is neither <code>done</code> nor <code>skipped</code> with a reason, and refuses if reporting is <code>blocked</code>. On success it marks reporting done, sets the engagement <code>completed</code>, and generates the requested formats (default <code>md</code>, <code>pdf</code>, <code>json</code>). Any report generated before that point is stamped as a draft.</p>
@@ -407,6 +428,7 @@ pentest_state()   // phase, pending approvals, next gate reason</code></pre>
           <li>Category can be raised by the caller but never lowered, so an exploitation use of a recon tool still hits the SAFE gate.</li>
           <li>Approve once, approve for the phase, deny or let it expire — and never retry a blocked call in a loop.</li>
           <li>Completion needs every non-reporting phase closed and produces the only final report set; earlier reports are drafts.</li>
+          <li>Stop and Restart are operator-only, audited and archive the record — restart begins a new engagement, it does not roll back.</li>
         </ul>
       </div>
 
@@ -468,7 +490,7 @@ pentest_state()   // phase, pending approvals, next gate reason</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
     </div>
   </div>

@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Getting started — dsh-redteam field manual",
       "description": "Requirements, the three install commands, Docker access, the health check and your first panel.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -281,8 +281,8 @@ dsh plugin --profile web add "$PWD"</code></pre>
       <p>Because the package declares <code>dsh.bundle.patch</code>, that last command links the checkout <em>and</em> selects the bundle. The profile records a local link and appends <code>dsh-redteam</code> to its bundle list. Nothing is copied: the files that load are the files in this directory, so moving or deleting the checkout breaks the plugin until you add it again from the new path.</p>
       <p>For a release tarball, verify it first, then add the extracted directory that contains <code>package.json</code>, <code>cordis.patch.yml</code> and <code>index.js</code>:</p>
       <pre><code>sha256sum -c SHA256SUMS
-tar -xzf dsh-redteam-v1.2.0.tar.gz
-dsh plugin --profile web add "$PWD/dsh-redteam-v1.2.0"</code></pre>
+tar -xzf dsh-redteam-v1.3.0.tar.gz
+dsh plugin --profile web add "$PWD/dsh-redteam-v1.3.0"</code></pre>
       <div class="callout warn">
         <span class="k">Do not move the checkout</span>
         <p>The install is a link, not a copy. If you keep engagements running while you reorganise directories, re-add the plugin from the new location and restart the Host before the next tool call. State under <code>$DSH_HOME/redteam/</code> is unaffected by the move.</p>
@@ -336,7 +336,7 @@ dsh --profile web --dump-config | grep -n "dsh-redteam"</code></pre>
       </ul>
 
       <h2 id="first-engagement">Your first engagement</h2>
-      <p>This build registers 48 <code>pentest_*</code> tools, a 47-entry Kali catalogue and 36 OSINT connectors, measured from the shipped code on 27 November 2026. You do not need any of them for the first three steps.</p>
+      <p>This build registers 51 <code>pentest_*</code> tools, a 47-entry Kali catalogue and 39 OSINT connectors, measured from the shipped code on 28 November 2026. The suite reports 714 cases: 712 passing and 2 environment-dependent skips. You do not need any of them for the first three steps.</p>
       <ol>
         <li><strong>Describe the authorization.</strong> In <strong>Scope &amp; RoE</strong>, enter the targets, CIDRs, domains and exclusions exactly as the written permission states them. Add the client, contact and work window.</li>
         <li><strong>Accept the Rules of Engagement.</strong> Tick the confirmation and press <strong>Accept and start</strong>. This is operator-only: the agent has no tool that can do it. Acceptance unlocks gated phases and the mode switch, and is written to the audit trail.</li>
@@ -463,7 +463,7 @@ and assets, and stop before exploitation.</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
     </div>
   </div>

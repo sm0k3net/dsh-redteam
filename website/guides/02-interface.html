@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Understanding the panel — dsh-redteam field manual",
       "description": "Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -268,7 +268,7 @@
             <tr><td>Action row</td><td>Eight drawers and the mode switch</td><td>Open a drawer; switch mode after acceptance</td></tr>
             <tr><td>Banner</td><td>The current constraint: acceptance required, SAFE active, degraded runtime</td><td>Follow its action, usually scope or approval</td></tr>
             <tr><td>Phase rail</td><td>Nine PTES phases with status, timers, tools and workers for the running phase</td><td>Read where the engagement is; phase changes come from the agent or panel controls</td></tr>
-            <tr><td>Body</td><td>The selected tab's content, inside an error boundary</td><td>Graph, runs, findings, assets, reports, audit</td></tr>
+            <tr><td>Body</td><td>The selected tab's content, inside an error boundary</td><td>Graph, runs, findings, assets, OSINT, reports, audit</td></tr>
           </tbody>
         </table>
       </div>
@@ -278,7 +278,7 @@
       </figure>
 
       <h2 id="tabs">The tabs</h2>
-      <p>Six of the seven tabs are read-only views of the engagement: Flow, Activity, Findings, Assets, Report and Audit. The seventh, <strong>Team</strong>, is the one tab that can change something — it plans and updates the task board described in the next chapter. For every other change, use a drawer, the agent, or an operator-only control.</p>
+      <p>Six of the eight tabs are read-only views of the engagement: Flow, Activity, Findings, Assets, Report and Audit. <strong>Team</strong> is the tab that changes the task board, and <strong>OSINT</strong> can generate the standalone intelligence report from what was collected; the OSINT board itself starts no lookup. For every other change, use a drawer, the agent, or an operator-only control.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -289,6 +289,7 @@
             <tr><td>Activity</td><td>What actually ran?</td><td>Every invocation with command, target, category, runtime, worker, exit code, duration and a kill control</td></tr>
             <tr><td>Findings</td><td>What will we report?</td><td>Sortable findings with severity, CVSS, CWE, OWASP, WSTG, asset and status; promote to report</td></tr>
             <tr><td>Assets</td><td>What is in front of us?</td><td>Hosts, URLs, services, accounts, cloud resources, data stores and API endpoints, plus a topology view</td></tr>
+            <tr><td>OSINT</td><td>What did passive collection find?</td><td>IP/CIDR/domain/hostname rows with ASN, country/city, ISP, reverse DNS, reputation, sources, confidence, timestamps and graph links; generates the standalone Markdown/HTML/JSON report</td></tr>
             <tr><td>Report</td><td>What do we hand over?</td><td>Draft and final formats, language, downloads and the completion checklist</td></tr>
             <tr><td>Team</td><td>Who is doing what?</td><td>The role and task board, task counts, and plan/handoff controls</td></tr>
             <tr><td>Audit</td><td>Who decided what, and when?</td><td>The bounded tail of the append-only audit trail, newest last</td></tr>
@@ -410,7 +411,7 @@ localStorage.removeItem('dsh-redteam.lang');</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
     </div>
   </div>

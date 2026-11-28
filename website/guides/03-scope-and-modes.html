@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/03-scope-and-modes.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Scope, RoE and security modes — dsh-redteam field manual",
       "description": "Targets, exclusions, the Rules of Engagement gate, the AI scope draft, DEFAULT versus SAFE.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-28",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -235,6 +235,7 @@
       <ol>
         <li><a href="#scope-fields">Scope fields and matching</a></li>
         <li><a href="#roe">The Rules of Engagement</a></li>
+        <li><a href="#expansion">Scope expansion after a discovery</a></li>
         <li><a href="#ai-draft">The AI scope draft</a></li>
         <li><a href="#modes">DEFAULT versus SAFE</a></li>
         <li><a href="#choosing">Which mode for which engagement</a></li>
@@ -270,7 +271,7 @@
         </table>
       </div>
       <p>Five rules decide the edge cases. An empty scope means no active testing, not "everything allowed". The four cloud metadata addresses (<code>169.254.169.254</code>, <code>100.100.100.200</code>, <code>metadata.google.internal</code>, <code>metadata.google.com</code>) are refused even if someone puts them in scope. Only <code>http:</code> and <code>https:</code> reach the browser and HTTP client; <code>file:</code>, <code>data:</code>, <code>javascript:</code>, <code>chrome:</code>, <code>devtools:</code> and <code>view-source:</code> are refused. When the runtime is Docker, a tool target of <code>localhost</code>, <code>127.0.0.0/8</code> or <code>::1</code> is refused before execution, because inside the container it would address the container rather than the Host. And exclusions are not a hint: a range that merely touches an excluded range is out.</p>
-      <p>Scope can be supplied when the engagement is created — <code>pentest_start_engagement</code> takes <code>targets</code>, <code>cidrs</code>, <code>domains</code> and <code>exclusions</code> — but after that, editing it is operator-only. An agent call to <code>pentest_scope</code> is refused by design, and the rejection is audited. A scope save replaces the whole object rather than merging, so review all four fields before you press save.</p>
+      <p>Scope can be supplied when the engagement is created — <code>pentest_start_engagement</code> takes <code>targets</code>, <code>cidrs</code>, <code>domains</code> and <code>exclusions</code> — but after that, replacing it is operator-only. An agent call to <code>pentest_scope</code> without <code>target</code> is refused by design, and the rejection is audited. A scope save replaces the whole object rather than merging, so review all four fields before you press save. The one agent path that can change the boundary is a discovery expansion, described next.</p>
       <figure>
         <img src="../assets/img/scope-light.png" width="820" height="1000" alt="Scope and RoE drawer with engagement name, client, targets, exclusions, CIDR ranges, domains, the confirmation checkbox and Accept and start" decoding="async">
         <figcaption><b>Figure 1. The Scope &amp; RoE drawer.</b> The four scope fields, then the authorization text. <strong>Save scope</strong> edits the boundary; <strong>Accept and start</strong> records acceptance. The mode switch and gated phases stay locked until the second action, and acceptance survives a later scope edit.</figcaption>
@@ -283,6 +284,24 @@
         <span class="k">Acceptance is not a checklist item</span>
         <p>Accepting the RoE attests that you are authorized to test the listed scope. The plugin records the attestation and enforces the lists; it cannot verify that your permission is real. If the written authorization and the drawer disagree, fix the drawer before the first packet.</p>
       </div>
+
+      <h2 id="expansion">Scope expansion after a discovery</h2>
+      <p>Recon and OSINT routinely find a host nobody listed. Stopping the engagement for a drawer edit is safe but wasteful, so 1.3 adds a constrained expansion path: the agent calls <code>pentest_scope</code> with <code>target</code> plus the discovering <code>factId</code> or <code>evidenceId</code>, a short <code>source</code>, a <code>reason</code> and an optional confidence (default 0.6). Supplying scope arrays in the same call is refused — an expansion is not a replacement.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Situation</th><th>Decision</th><th>What you see</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Inside an authorized target, CIDR or domain root</td><td><code>applied</code> automatically; the new entry is audited with its source</td><td>A scope change plus <code>scope_expanded</code> in the audit trail</td></tr>
+            <tr><td>Outside every root</td><td><code>pending</code> proposal, not authorized</td><td>A row in <strong>Scope proposals</strong> with target, root matched or missed, source, confidence, reason and time, plus a <code>scope_proposal_created</code> audit entry</td></tr>
+            <tr><td>Exclusion or cloud-metadata endpoint</td><td>Refused before any proposal</td><td><code>scope_expansion_rejected</code> with the reason</td></tr>
+            <tr><td>Already in scope or already proposed</td><td><code>duplicate</code>, no change</td><td>An unchanged result naming the existing status</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The operator resolves a pending proposal with <strong>Approve</strong> or <strong>Reject</strong> in the Scope &amp; RoE drawer. An approval adds the target; a rejection records the decision and leaves the boundary alone. The Rules of Engagement acceptance is never reset by an expansion, because it is still the same authorized relationship — the audit trail, not the acceptance timestamp, is where you prove what was in scope at any moment.</p>
+      <p>This is deliberately narrower than “the agent can edit scope”. It cannot replace the lists, it cannot override an exclusion, and it cannot authorize itself outside a root. The planner lives in <code>lib/host/scope.js</code> (<code>classifyScopeTarget</code>, <code>planScopeExpansion</code>, <code>resolveScopeProposal</code>, <code>reconcileScopeExpansion</code>), so the decision is deterministic and testable.</p>
 
       <h2 id="ai-draft">The AI scope draft</h2>
       <p><strong>Build scope with AI</strong> turns one plain-language description into a draft: name, client, summary, targets, CIDRs, domains, exclusions, assumptions and a confidence score. It reuses the Host model route, or the explicit <code>scopeAI.provider</code> and <code>scopeAI.model</code> when set. If no route is configured, the action is unavailable and the fields remain manual.</p>
@@ -447,7 +466,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.2.0 · site updated <time datetime="2026-11-27">2026-11-27</time></span></span>
+      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
       <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
     </div>
   </div>
