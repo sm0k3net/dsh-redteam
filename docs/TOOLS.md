@@ -1,6 +1,6 @@
 # Agent tools
 
-All 48 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 51 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
@@ -77,21 +77,28 @@ Create and start a Red Team engagement for the current session. Requires an auth
 
 ### `pentest_scope`
 
-Replace the engagement scope. Operator-only: the operator edits Scope & RoE in the Red Team panel, and agent calls are refused. The Rules of Engagement acceptance is not reset.
+Scope tool with two modes. Without `target` it replaces the engagement scope and is operator-only: the operator edits Scope & RoE in the Red Team panel, and agent calls are refused. With `target` it safely expands the scope after a discovery. The Rules of Engagement acceptance is never reset.
 
-**Gate:** Operator-only
+**Gate:** Operator-only for a replacement; an expansion is allowed to both actors
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `targets` | array<string> | no | — |
-| `cidrs` | array<string> | no | — |
-| `domains` | array<string> | no | — |
-| `exclusions` | array<string> | no | — |
+| `targets` | array<string> | no | Replacement mode: authorized targets. |
+| `cidrs` | array<string> | no | Replacement mode: authorized CIDRs. |
+| `domains` | array<string> | no | Replacement mode: authorized domains. |
+| `exclusions` | array<string> | no | Replacement mode: exclusions (always win). |
+| `target` | string | no | Expansion mode: a discovered host, `host:port`, URL, IP or CIDR. |
+| `factId`, `evidenceId` | string | no | The fact/vault record that discovered the target; stored on the expansion entry. |
+| `source` | string | no | Short note such as the tool that found it. |
+| `confidence` | number | no | Discovery confidence 0–1, default 0.6. |
+| `reason` | string | no | Why the discovery belongs in the engagement. |
 
 **Notes**
 
-- Operator-only. The agent receives a refusal — scope is an authorization boundary, not an agent convenience.
-- Replaces the whole scope object; it does not merge. Acceptance of the Rules of Engagement survives.
+- Operator-only in replacement mode. The agent receives a refusal — scope is an authorization boundary, not an agent convenience.
+- Replacement replaces the whole scope object; it does not merge. Acceptance of the Rules of Engagement survives.
+- Expansion mode classifies the target against every authorized target/CIDR/domain root: inside a root it is applied and audited automatically with its `factId`/`evidenceId`; outside every root it becomes a `proposed` entry that only the operator can approve or reject in the Scope drawer.
+- Exclusions and cloud-metadata endpoints always win. Do not send `target` together with the scope arrays.
 
 ### `pentest_state`
 
@@ -855,7 +862,7 @@ See [SKILLS.md](SKILLS.md) for the playbook catalogue, filters and reference for
 
 ### `pentest_osint`
 
-Run one OSINT lookup and record its results as facts. 36 services across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups; aliases such as shodan-host, virustotal-domain and hunter-domain are accepted. Breach/leak lookups need explicit approval and dark-web fetch is opt-in; a service without a key returns a configuration error rather than a guess.
+Run one OSINT lookup and record its results as facts. 39 services across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups; aliases such as shodan-host, virustotal-domain and hunter-domain are accepted. Breach/leak lookups need explicit approval and dark-web fetch is opt-in; a service without a key returns a configuration error rather than a guess.
 
 **Gate:** RoE (key required for keyed services)
 
@@ -866,7 +873,7 @@ Run one OSINT lookup and record its results as facts. 36 services across recon, 
 
 **Notes**
 
-- 36 services; the full matrix, key variables and limitations are in [OSINT.md](OSINT.md).
+- 39 services; the full matrix, key variables and limitations are in [OSINT.md](OSINT.md).
 - Results become fact nodes (max 12 per lookup). A service without a configured key returns an explicit configuration error.
 - Breach/leak connectors return `leak-approval-required` until `osint.approveLeakLookups: true`; `osint.osintAllowlist` restricts queries; hourly leak/dark-web budgets apply.
 - Dark-web access is opt-in (`osint.enableOnionFetch: false` by default), loopback-Tor only, and one explicit URL per lookup.
@@ -1181,6 +1188,49 @@ enabled.
   enabled; otherwise the local board is still saved and the result carries a warning.
 - Tool calls made by child agents resolve to the root session, so subagents share the engagement,
   plan and team board.
+
+
+## `pentest_exploitation`
+
+Bounded, evidence-driven exploitation loop.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `action` | enum | yes | `plan`, `status`, `record` or `delegate`. |
+| `target` | string | for plan | In-scope host or URL. |
+| `candidates` | object[] | no | Searchsploit/Exploit-DB, CVE, Metasploit, nuclei, NSE, sqlmap, manual/custom candidates. |
+| `service`, `version`, `vector` | string | no | Fingerprint context used by candidate guidance. |
+| `cve`, `edbId`, `searchsploitQuery` | string | no | Exact advisory identifiers. |
+| `maxRounds`, `maxAttemptsPerCandidate` | integer | no | Bounded loop limits (max 12 rounds, 5 attempts/candidate). |
+| `outcome`, `exitCode`, `stdout`, `stderr`, `timedOut` | mixed | for record | Real executor observation; never a guessed result. |
+| `evidenceIds` | string[] | no | Vault ids proving the round. |
+| `confirmed` | boolean | no | Reproduction flag; only a reproduced success can become exploited. |
+| `maxParallel` | integer | no | Delegation fanout (max 8). |
+
+`delegate` returns three specialist prompts/tasks: `exploit-researcher` (read-only), `exploit-operator` and independent `exploit-verifier`, with disjoint write scopes and logical blocked-by order. Use the native `subagent` tool and `team_task_*` to execute them.
+
+## `pentest_osint_enrich`
+
+Passive IP/CIDR/domain/hostname enrichment.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `target` | string | yes | In-scope IP, CIDR, domain or hostname. |
+| `maxHosts` | integer | no | CIDR sample cap; default 16, max 256. |
+| `phase` | string | no | Fact phase, normally `recon`. |
+
+Collects ASN/prefix, country/city, ISP/org, PTR, observed hostnames, related domains, certificates/subdomains, malware/blacklist reputation, sources, confidence, conflicts and limitations. It never scans or connects; ports are third-party observations only.
+
+## `pentest_osint_report`
+
+Generate the standalone OSINT report.
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `formats` | enum[] | no | `md`, `html`, `json`; defaults to all three. |
+| `title`, `basename` | string | no | Report title and file base name. |
+
+Writes a separate OSINT report beside the engagement reports. It is also available from the OSINT tab with the **OSINT report** button.
 
 ## See also
 

@@ -6,16 +6,16 @@ the plugin uses or recommends, with licence, maintenance signal and review date.
 This file is generated from [`resources/catalogue.json`](../resources/catalogue.json) by
 `node scripts/build-resources.mjs`. Edit the JSON, not this page; CI fails when the two drift.
 
-**Snapshot:** 142 entries · last catalogue update 2026-11-27 · review interval 180 days.
+**Snapshot:** 145 entries · last catalogue update 2026-11-28 · review interval 180 days.
 
-**Composition:** Kali catalogue 47 · OSINT connector 36 · Recommended 21 · Bundled 18 · Knowledge 8 · Upstream 8 · Agent doctrine 4.
+**Composition:** Kali catalogue 47 · OSINT connector 39 · Recommended 21 · Bundled 18 · Knowledge 8 · Upstream 8 · Agent doctrine 4.
 
 | Group | Entries | What it covers |
 |---|---|---|
 | [Agent skills and playbooks](#agent-skills) | 13 | What the agent can actually do in an engagement, and the rules it operates under. |
 | [Wordlists and dictionaries](#wordlists) | 19 | Bundled compact lists plus the upstream dictionaries worth knowing. |
 | [Tools](#tools) | 53 | The curated Kali catalogue, installable from the Tool manager, plus candidates for the next revision. |
-| [OSINT sources](#osint) | 36 | The providers behind pentest_osint, with key handling and quota notes. |
+| [OSINT sources](#osint) | 39 | The providers behind pentest_osint, with key handling and quota notes. |
 | [Methodology and knowledge](#methodology) | 10 | Standards data shipped with the plugin, plus reference material for the operator. |
 | [Payloads and exploit data](#payloads) | 5 | Collections used for controlled fuzzing and authorised exploitation. |
 | [Repositories and platform](#repositories) | 6 | The infrastructure projects the plugin is built on. |
@@ -168,6 +168,9 @@ The providers behind pentest_osint, with key handling and quota notes.
 | [RDAP](https://rdap.org/)<br><sub>Keyless; coverage varies by TLD and RIR.</sub> | Looks up registration data for an in-scope domain or IP. | OSINT connector | Provider terms (public registry data) | active | 2026-11-27 |
 | [Shodan InternetDB](https://internetdb.shodan.io/)<br><sub>Keyless; a 404 means the address is not currently indexed.</sub> | Returns Shodan InternetDB ports and CVEs for an in-scope IP. | OSINT connector | Provider terms (free tier where offered) | active | 2026-11-27 |
 | [Sherlock (username)](https://github.com/sherlock-project/sherlock)<br><sub>Keyless; local binary only.</sub> | Checks a username across public sites with the local Sherlock tool. | OSINT connector | MIT (Sherlock project) | active | 2026-11-27 |
+| [Team Cymru IP-to-ASN](https://team-cymru.com/community-services/ip-asn-mapping/)<br><sub>Keyless; a missing answer is not proof of no announcement.</sub> | Origin AS and announced prefix for an address over DNS TXT. | OSINT connector | Provider terms (public DNS service) | active | 2026-11-28 |
+| [Spamhaus ZEN](https://www.spamhaus.org/zen/)<br><sub>Keyless; public resolvers are often blocked and answer 127.255.255.x.</sub> | DNSBL reputation signal for an address or domain. | OSINT connector | Provider terms (public DNSBL, free for non-commercial low volume) | active | 2026-11-28 |
+| [URLhaus (abuse.ch)](https://urlhaus.abuse.ch/)<br><sub>Keyless; absence only means not listed in URLhaus.</sub> | Whether a URL or host appears in the URLhaus malware corpus. | OSINT connector | CC0 / provider terms | active | 2026-11-28 |
 
 ## Methodology and knowledge
 

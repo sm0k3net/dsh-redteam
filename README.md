@@ -8,8 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tools](https://img.shields.io/badge/agent%20tools-48-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-632%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tools](https://img.shields.io/badge/agent%20tools-51-2f855a.svg)](docs/TOOLS.md)
+[![Tests](https://img.shields.io/badge/tests-714%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 [![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
@@ -24,7 +24,7 @@
 ---
 
 `dsh-redteam` turns DeepSeek Harness into an operator-controlled penetration-testing
-workbench. The agent gets 48 `pentest_*` tools; you get a native right-sidebar panel that
+workbench. The agent gets 51 `pentest_*` tools; you get a native right-sidebar panel that
 shows the engagement as it happens — phases, findings, command output, approvals, evidence
 and the final report. Both halves read and write the same store, so nothing the agent does is
 invisible and nothing you approve is unrecorded.
@@ -58,6 +58,11 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   contact, dates and notes. Gated phases refuse to start before acceptance. An optional
   **Build scope with AI** panel turns one description into a draft for operator review; nothing
   is applied without a save and a scope change is audited.
+- **Safe scope expansion** — a host discovered during recon or OSINT is applied automatically,
+  with its source fact/evidence, when it sits inside an authorized target/CIDR/domain root; a
+  target outside every root becomes a pending proposal that only the operator can approve or
+  reject in the Scope drawer. Exclusions and cloud-metadata endpoints always win, and the RoE
+  acceptance is never reset.
 - **Live flow graph** — `Goal → Intent → Fact → Finding → Asset` with labelled `parent`,
   `yields`, `derived_from`, `proves` and `spawns` edges, type colours, zoom/pan/fit, phase
   filters and an inspector that shows the raw tool run behind any node.
@@ -84,6 +89,11 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   JavaScript bundle mining and bounded path probing; single authenticated requests; controlled
   SQLi/XSS/LFI/SSRF/NoSQL/redirect/traversal/IDOR/format fuzzing with anomaly detection against
   a benign baseline; scoped, rate-limited Nuclei template scans via `pentest_nuclei`.
+- **Bounded exploitation loop** — `pentest_exploitation` plans candidates from
+  searchsploit/Exploit-DB, CVE/NVD, Metasploit and nuclei, records each real attempt with its
+  exit code and a redacted excerpt, classifies the outcome, adapts one variable or pivots, and
+  caps the work (6 rounds default / 12 max, 3 attempts per candidate / 5 max, 20 candidates).
+  The methodology reference is [docs/EXPLOITATION.md](docs/EXPLOITATION.md).
 
 ### Assurance & team
 
@@ -114,11 +124,20 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   or base list; they are validated, deduplicated, saved as `source:"ai"` lists and synced to the
   container. Hit/miss feedback and real gobuster/ffuf output bias the next round. Scope context
   leaves the machine only with explicit consent.
-- **OSINT** — 36 connectors across recon, exposure, identity, vulnerabilities, exploits,
+- **OSINT** — 39 connectors across recon, exposure, identity, vulnerabilities, exploits,
   breach/leak and dark-web sources (Shodan, VirusTotal, crt.sh, NVD, HIBP/Pwned Passwords,
-  DeHashed, LeakCheck, LeakIX, Ahmia, urlscan, Wayback, RDAP and more). Results become fact
-  nodes; keys never reach the page. Leak lookups need explicit approval, a scope allowlist can
-  restrict queries, onion fetch is off by default and illegal categories are refused locally.
+  DeHashed, LeakCheck, LeakIX, Ahmia, urlscan, Wayback, RDAP, Team Cymru, Spamhaus ZEN, URLhaus
+  and more). Results become fact nodes; keys never reach the page. Leak lookups need explicit
+  approval, a scope allowlist can restrict queries, onion fetch is off by default and illegal
+  categories are refused locally.
+- **Passive OSINT enrichment and report** — `pentest_osint_enrich` turns one in-scope IP, CIDR,
+  domain or hostname into ASN/prefix, country/city, ISP, PTR, hostnames, related domains,
+  certificate subdomains, third-party port observations, reputation and confidence with sources
+  and limits, without scanning or connecting to the target. `pentest_osint_report` writes that
+  evidence as a standalone Markdown, HTML or JSON deliverable (`lib/host/osint-report.js`).
+- **OSINT tab** — an eighth panel tab listing IP/CIDR/domain/hostname rows with identity fields,
+  reputation and blacklist signals, source badges, graph connections and confidence, rendered
+  only from recorded data.
 - **Evidence vault** — hashed, write-once captures with a browser, filters, per-file download,
   a vault-only ZIP package and a full engagement bundle that adds reports, findings and state.
 - **Reports** — Markdown, self-contained HTML with embedded screenshots, JSON, PDF (embedded
@@ -207,26 +226,28 @@ exploitation-class commands wait for your click only in optional SAFE mode.
 
 ## The panel
 
-Seven tabs — **Flow**, **Activity**, **Findings**, **Assets**, **Report**, **Team**, **Audit** — plus
-eight drawers: **Scope & RoE**, **Tool manager**, **Wordlists**, **OSINT**, **Web test**, **API test**,
-**Evidence**, **Approvals**. Assets combines the asset table with the target topology; Report
-adds the **Export bundle (ZIP)** action; Team shows the delegation plan, task board, budgets and
-independent critic; Scope & RoE includes the optional AI draft. It docks
+Eight tabs — **Flow**, **Activity**, **Findings**, **Assets**, **OSINT**, **Report**, **Team**,
+**Audit** — plus eight drawers: **Scope & RoE**, **Tool manager**, **Wordlists**, **OSINT**,
+**Web test**, **API test**, **Evidence**, **Approvals**. Assets combines the asset table with the
+target topology; OSINT renders the collected IP/CIDR/domain/hostname intelligence; Report adds
+the **Export bundle (ZIP)** action; Team shows the delegation plan, task board, budgets and
+independent critic; Scope & RoE includes the optional AI draft, pending scope proposals and the
+**Stop**/**Restart from scratch** lifecycle actions. It docks
 like every other DSH sidebar tab: drag, split, float, fullscreen, resize, per-session layout
 memory. Light, dark and system appearance are inherited from the Host theme tokens; English and
 Russian are built in.
 
 ## Agent tools
 
-48 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
+51 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
 `add_goal`, `add_intent`, `add_fact`, `add_asset`, `add_finding`, `set_phase`,
 `update_engagement`, `complete_engagement`), execution (`exec`, `setup_toolbox`,
 `tool_inventory`, `install_tool`, `remove_tool`, `tool_search`), wordlists (`wordlists`,
 `resolve_wordlist`, `enhance_wordlist`, `wordlist_feedback`, `wordlist_adapt`), web & API
 (`browser`, `web_assess`, `api_discover`, `api_request`, `api_fuzz`, `nuclei`), evidence (`evidence_list`,
 `evidence_add`, `evidence_get`, `evidence_package`, `export_bundle`, `attach_evidence`), knowledge and
-governance (`skills`, `osint`, `methodology`, `report`, `approvals`, `audit`), assurance and team
-(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`).
+governance (`skills`, `osint`, `osint_enrich`, `osint_report`, `methodology`, `report`, `approvals`, `audit`), assurance and team
+(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`, `exploitation`).
 
 Every tool: parameters, effects and safety class are documented in
 [docs/TOOLS.md](docs/TOOLS.md).
@@ -237,6 +258,16 @@ The 1.2 surfaces — deterministic verification, identity matrix, local OOB cana
 replay, SARIF export, the planner/critic and the nine-role team board — are documented per tool in
 [docs/TOOLS.md](docs/TOOLS.md), operator-side in [docs/USER-GUIDE.md](docs/USER-GUIDE.md), and at
 the module level in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Engagement lifecycle
+
+- **Stop** kills active tool runs, interrupts tracked native agents, blocks the running phase and
+  denies pending approvals while keeping findings and evidence.
+- **Restart from scratch** archives the previous state under `$DSH_HOME/redteam/archives/`, keeps
+  the same scope/client/RoE and starts a new engagement ID with no findings, tool runs, reports,
+  plan or team board. Update the scope while stopped, then restart from the beginning.
+- Start/Save requires accepted RoE and auto-launches the native Red Team agent; Team → Launch agent
+  recovers an already-started session.
 
 ## Safety model
 
@@ -271,7 +302,7 @@ lib/host/             Store, engine, Kali, wordlists, OSINT, skills, methodology
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 632 node:test cases (631 pass, 1 environment-dependent skip)
+test/                 714 node:test cases (712 pass, 2 environment-dependent skips)
 ```
 
 The architecture, module contracts and data model are in
@@ -284,14 +315,15 @@ The architecture, module contracts and data model are in
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Requirements, install, upgrade, uninstall, Docker access |
 | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end |
-| [docs/TOOLS.md](docs/TOOLS.md) | The 48 agent tools with parameters and effects |
+| [docs/TOOLS.md](docs/TOOLS.md) | The 51 agent tools with parameters and effects |
 | [docs/SKILLS.md](docs/SKILLS.md) | The 20 offensive-security playbooks behind `pentest_skills` |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `cordis.patch.yml` fields, defaults, tuning |
 | [docs/SAFETY.md](docs/SAFETY.md) | Modes, approvals, scope, audit, legal use |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modules, store layout, HTTP bridge, data model |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Build, tests, extending the plugin |
 | [docs/REPORT-DESIGN.md](docs/REPORT-DESIGN.md) | Report structure, dashboard, evidence gallery and format design |
-| [docs/OSINT.md](docs/OSINT.md) | OSINT services, key handling, leak/dark-web gates and legal constraints |
+| [docs/OSINT.md](docs/OSINT.md) | The 39 OSINT connectors, passive enrichment, the standalone report and the leak/dark-web gates |
+| [docs/EXPLOITATION.md](docs/EXPLOITATION.md) | The bounded exploitation loop, its caps, evidence contract and sub-agent roles |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Symptoms and fixes |
 | [docs/FAQ.md](docs/FAQ.md) | Short answers |
 | [Wiki](https://github.com/sm0k3net/dsh-redteam/wiki) | Task-oriented guides and recipes |

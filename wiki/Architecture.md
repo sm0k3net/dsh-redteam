@@ -14,12 +14,12 @@ DSH Host (Node)
     Engine     phases, graph, gates, approvals, exec, evidence, reports
     services   kali · wordlists · wordlist-ai · scope-ai · osint · keys · methodology
                browser · web-audit · api-pentest · api-fuzz · evidence · report/docx/pdf · bundle
-    tools.js   48 pentest_* tools
+    tools.js   51 pentest_* tools
     api.js     /dsh-redteam/* routes
         ▲  HTTP + SSE, same origin
 Browser (DSH Web UI)
   client.js  build artifact of src-client/*.js
-    seven tabs · eight drawers · topology view · approval modal
+    eight tabs · eight drawers · topology view · approval modal
 ```
 
 `index.js` exports `inject = ['tools', 'webServer']` and `apply(ctx, config)`. Optional services
@@ -44,7 +44,8 @@ sessions and timers.
 | `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception; JS dialogs are dismissed and timed-out snapshots retry once. |
 | `web-audit.js` | Bounded fetch assessment: headers, cookies, forms, technology, endpoints, safe probes. |
 | `api-pentest.js`, `api-fuzz.js` | OpenAPI/GraphQL discovery, JS mining, scoped requests, nine-category fuzzing with anomaly detection. |
-| `osint.js` / `keys.js` | 36 connectors (recon, exposure, identity, vulnerabilities, exploits, breach/leak, dark-web) and the four-layer credential chain, with allowlist, leak approval, budgets and loopback-only Tor. |
+| `osint.js` / `keys.js` | 39 connectors (recon, exposure, identity, vulnerabilities, exploits, breach/leak, dark-web, reference) plus the passive enrichment pipelines, and the four-layer credential chain, with a scope guard, CIDR sampling caps, allowlist, leak approval, budgets and loopback-only Tor. |
+| `osint-report.js` | Standalone OSINT deliverable (Markdown/HTML/JSON) from stored facts: deterministic, escaped, secret-scrubbed, no network or evidence access. |
 | `methodology.js` | Query layer over `lib/host/knowledge/*.json`. |
 | `evidence.js` | Write-once vault, SHA-256, manifests, redaction, path guards, ZIP packaging and the shared deterministic `buildZip`. |
 | `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Deterministic report model, six formats, en/ru templates, dependency-free PDF and DOCX writers with embedded PNG evidence images. |
@@ -156,8 +157,8 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 632 cases (631 passing, 0 failing, 1 environment-dependent skip) with
-Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
+`node --test test/*.test.mjs` runs 714 cases (712 passing, 0 failing, 2 environment-dependent skips)
+with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
 normalisation with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
 report format including DOCX structure and the PDF text layer, the deterministic bundle, topology

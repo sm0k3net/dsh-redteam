@@ -1,14 +1,16 @@
 # OSINT services, keys and legal constraints
 
-The OSINT layer in `lib/host/osint.js` runs one explicit lookup at a time and
-normalizes the answer into bounded facts for the engagement graph. It is a
-collection aid, not an automated harvester: `services()` is passive and no
-breach, leak, Ahmia or Tor request is ever started by a page refresh, a status
-poll or a probe of another service.
+The OSINT layer in `lib/host/osint.js` runs one explicit lookup or
+enrichment at a time and normalizes the answer into bounded facts for the
+engagement graph. It is a collection aid, not an automated harvester:
+`services()` is passive and no breach, leak, Ahmia or Tor request is ever
+started by a page refresh, a status poll or a probe of another service.
 
-- **Host module:** `lib/host/osint.js`
+- **Host modules:** `lib/host/osint.js` (connectors + enrichment) and
+  `lib/host/osint-report.js` (standalone Markdown/HTML/JSON report)
 - **Key store:** `lib/host/keys.js`
-- **Offline tests:** `test/osint.test.mjs` (`node --test test/osint.test.mjs`)
+- **Offline tests:** `test/osint.test.mjs`, `test/osint-enrich.test.mjs`,
+  `test/osint-report.test.mjs` (`node --test test/osint*.test.mjs`)
 - **Method reference:** <https://osintframework.com/>
 
 ## Safety model
@@ -38,6 +40,12 @@ poll or a probe of another service.
 6. **Tor stays local.** Only loopback SOCKS endpoints are accepted
    (`127.0.0.1`/`::1`/`localhost`), defaulting to `127.0.0.1:9050` then
    `127.0.0.1:9055`. A remote proxy is refused (`tor-not-loopback`).
+7. **Enrichment is passive and scoped.** `enrich()` never scans or connects to
+   the target: ports and hostnames come only from already-collected authorized
+   connector output and keyless DNS. It refuses a target outside a supplied
+   `{targets,cidrs,domains,exclusions}` scope unless `allowOutOfScope: true` is
+   passed explicitly, and `enforceOsintScope: true` requires a scope for every
+   call. DNS answers never override the engine's RoE gate.
 
 ## Service matrix
 
@@ -66,6 +74,86 @@ related. Limitations are the short form of the catalogue metadata.
 | Wayback CDX | `wayback` | archive | none | — | Archived metadata only; no content fetch. |
 | RDAP | `rdap` | recon | none | — | Registration metadata only; coverage varies by TLD/RIR. |
 | Shodan InternetDB | `shodan-internetdb` | exposure | none | — | Ports/CVEs only; 404 means not currently indexed. |
+| Team Cymru IP-to-ASN | `team-cymru` | recon | none (DNS) | — | DNS TXT lookup; origin AS/prefix only, and a missing answer is not proof of no announcement. |
+| Spamhaus ZEN | `spamhaus` | threat-intel | none (DNS) | — | DNSBL reputation, not proof of compromise; public resolvers are often blocked (127.255.255.x). |
+| URLhaus | `urlhaus` | threat-intel | none | — | Community malware-URL corpus; no result means only "not in URLhaus". |
+
+### Enrichment pipelines (passive, no scans)
+
+`osint.enrich(target)`, `enrichIp()`, `enrichCidr()` and `enrichDomain()` combine
+the connectors above into one report-ready model. They never port-scan, never
+fetch a page and never create a value that a source did not return.
+
+- **IP / CIDR:** ASN, announced prefix, country/city, ISP/organisation,
+  reverse DNS (PTR), observed hostnames, related domains, third-party port
+  observations, CVE IDs and reputation signals (AbuseIPDB, VirusTotal, OTX,
+  Spamhaus DNSBL, URLhaus, GreyNoise, Shodan InternetDB/Shodan, Censys, ipinfo,
+  RDAP). A CIDR is expanded to bounded usable addresses (default 16, hard cap
+  256; network/broadcast excluded for prefixes <= /30) and marked `sampled`
+  when larger. IPv6 blocks wider than /120 are refused with `cidr-too-large`
+  instead of silently enumerating them.
+- **Domain:** A/AAAA (bounded to four addresses), origin ASN for the first
+  three addresses, MX, NS, TXT/SPF, `_dmarc` TXT/DMARC (report addresses are
+  redacted), certificate-transparency subdomains (crt.sh), SecurityTrails
+  samples, urlscan domains/IPs, OTX/VirusTotal reputation and RDAP registration
+  dates.
+- **Provenance:** every value carries a per-source record (`id`, `ok`, `at`,
+  `error`, `detail`), `fieldSources` map, a heuristic `confidence`
+  (`score`/`label`/`basis`) and a `limitations` array. Missing keys appear as
+  `not-configured` sources, never as guessed values. Absent DNS records stay
+  empty rather than being inferred.
+- **Safety:** `enrich(target, { scope })` refuses out-of-scope targets before
+  any request (`out-of-scope`); `allowOutOfScope: true` records the override in
+  the result. `enforceOsintScope: true` makes a scope mandatory
+  (`scope-required`). Exclusions cannot be overridden. All HTTP fetches keep the
+  15 s timeout, one retry on network errors, in-memory cache and key redaction;
+  DNS calls have their own timeout/cache. Enrichment is sequential with a small
+  delay (`enrichmentDelayMs`) so one lookup cannot burst every provider.
+- **Open ports:** only observations returned by authorized third-party
+  connectors are reported. The pipeline never opens a connection to the target,
+  so "no port" here means only "not observed in the available sources".
+
+### Standalone OSINT report
+
+`lib/host/osint-report.js` turns stored facts/enrichment results into
+Markdown, HTML and JSON. It makes no network or DNS call and does not read the
+evidence vault.
+
+```js
+import { buildOsintReportModel, renderOsintReport, createOsintReportService }
+  from './lib/host/osint-report.js'
+
+const model = buildOsintReportModel(state)          // or { state, results }
+const md = renderOsintReport(model, 'md')           // 'html' | 'json'
+const service = createOsintReportService({ store })
+await service.generate(sessionId, { formats: ['md', 'html', 'json'] })
+```
+
+Sections: scope and authorisation, summary, IP/CIDR table (ASN, country/city,
+ISP/org, rDNS, ports, reputation, confidence, sources), domains and hostnames
+(resolved IPs/ASN, NS/MX, SPF/DMARC records), certificates/subdomains,
+relationships, confidence and basis, sources/timestamps plus lookup history,
+observations and an explicit limitations list. All dynamic values are
+HTML-escaped and table-cell escaped for Markdown; keys/tokens/authorization
+headers are scrubbed before rendering. The model is deterministic: it uses
+stored timestamps (falling back to `state.updatedAt`) and sorted rows, never a
+wall clock. Files are written without overwriting an existing report.
+
+Engine integration contract (the engine still owns state persistence and RoE):
+
+- `state.osint.enrichments` (or `results`) may hold `enrich()` results; the
+  report reads them if present. Each result also carries flat
+  `target/asn/country/city/isp/ptr/hostnames/reputation/confidence/updatedAt`
+  compatibility fields, so it can be stored directly in `state.osint.results`
+  and rendered by the results drawer.
+- Fact nodes produced by `lookupOsint` already carry `meta.service`,
+  `meta.query` and the connector's `data` fields, so they are reconstructed
+  without extra storage.
+- Suggested wiring: an `osintEnrich` action calls
+  `osint.enrich(target, { scope })`, appends the result to
+  `state.osint.enrichments` (bounded) and adds its `facts` through `addFact`;
+  `osintReport` calls `service.generate(sessionId, payload)`. Do not add those
+  actions without the RoE gate that already guards `lookupOsint`.
 
 ### Identity
 
@@ -141,8 +229,8 @@ Key names by service: `SHODAN_API_KEY`, `VT_API_KEY`, `IPINFO_TOKEN`,
 `SNUSBASE_API_KEY`, `LEAKIX_API_KEY`, `BREACHDIRECTORY_API_KEY`
 (RapidAPI key), `GITHUB_TOKEN`, `URLSCAN_API_KEY`.
 Keyless: `crtsh`, `pwnedpasswords`, `ahmia`, `tor`, `onion`, `wayback`,
-`gravatar`, `osint-framework`, `rdap`, `shodan-internetdb`, `sherlock`,
-`exploitdb`.
+`gravatar`, `osint-framework`, `rdap`, `shodan-internetdb`, `team-cymru`,
+`spamhaus`, `urlhaus`, `sherlock`, `exploitdb`.
 
 Use the drawer's **Test** action (`osint.probe(id)`) to validate a key. It
 prints only a status/HTTP result and never the value. A rejected credential
@@ -162,6 +250,12 @@ reports `unauthorized`; exhausted quota reports `rate-limited` with
 | `hashSalt` | `OSINT_HASH_SALT` or internal | Salt for `subjectHash` in audit/result metadata. |
 | `intelxSelector` | unset | Optional Intelligence X selector value. |
 | `cacheTtlMs` | `60000` | In-memory result TTL (`0` disables caching). |
+| `dnsCacheTtlMs` | `60000` | DNS answer TTL for enrichment (`0` disables caching). |
+| `dnsTimeoutMs` | `5000` | Per-DNS-query timeout (capped by `requestTimeoutMs`). |
+| `enrichmentDelayMs` | `50` | Pacing between enrichment requests; `0` disables the delay. |
+| `maxCidrHosts` | `16` | Addresses queried per CIDR (hard cap 256). |
+| `enforceOsintScope` | `false` | Require `{targets,cidrs,domains}` for every `enrich()` call. |
+| `enrichAllSources` | `false` | Attempt keyed sources even when their key is absent (they return `not-configured`). |
 | `requestTimeoutMs` | `15000` | Per-request timeout; one retry on network errors. |
 | `sherlockBin` / `exploitdbBin` | PATH lookup | Local tool overrides. |
 
@@ -224,11 +318,19 @@ video, business records, and dark web (authorised use only).
 
 ```bash
 cd plugins/dsh-redteam
-node --test test/osint.test.mjs
+node --test test/osint*.test.mjs
 ```
 
-The suite is fully offline: fake fetch, fake credential store, fake Tor probe,
-fake onion fetcher and fake Sherlock runner. It covers Ahmia parsing/caps,
+`test/osint-enrich.test.mjs` covers CIDR parsing/sampling, ASN/geo/rDNS/ports/
+reputation merging, keyless DNSBL/Team Cymru/URLhaus paths, missing-key and
+timeout degradation, scope guard/override, DMARC redaction, determinism and
+caching. `test/osint-report.test.mjs` covers model building from stored facts
+and enrichment results, deterministic Markdown/HTML/JSON, section coverage,
+HTML/Markdown escaping, secret scrubbing, empty-state limitations and file
+writing/audit.
+
+The suite is fully offline: fake fetch, fake credential store, fake DNS resolver,
+fake Tor probe, fake onion fetcher and fake Sherlock runner. It covers Ahmia parsing/caps,
 leak normalization and credential redaction, Tor loopback/availability,
 fail-closed onion behaviour, approval/allowlist/budget gates, policy refusals,
 rate-limit mapping and passive `services()`. A live check is opt-in and prints

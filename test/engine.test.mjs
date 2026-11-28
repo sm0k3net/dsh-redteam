@@ -196,6 +196,7 @@ before(() => {
     osint,
     evidence,
     reports,
+    launchAgent: async () => ({ childId: 'child-1', name: 'redteam-test' }),
     log: () => {},
   })
 })
@@ -884,4 +885,120 @@ test('snapshot redacts OOB tokens and preserves every audit entry object', async
   assert.ok(snapshot.audit.length >= 20)
   assert.ok(snapshot.audit.every(entry => entry && typeof entry === 'object'), 'audit entries stay objects')
   assert.ok(!JSON.stringify(snapshot.audit).includes('rt-abcdef0123456789'), 'OOB token is redacted in audit')
+})
+
+
+test('launchEngagementAgent starts the native agent only for an active authorized engagement', async () => {
+  const sessionId = 'launch-agent-session'
+  await assert.rejects(() => engine.launchEngagementAgent(sessionId, {}, 'operator'), /active session/i)
+  engine.startEngagement(sessionId, { name: 'Launch test', targets: ['127.0.0.1'] }, 'operator')
+  await assert.rejects(() => engine.launchEngagementAgent(sessionId, {}, 'operator'), /RoE|Rules of Engagement/i)
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  const started = await engine.launchEngagementAgent(sessionId, {}, 'operator')
+  assert.equal(started.ok, true)
+  assert.equal(started.childId, 'child-1')
+  assert.ok(engine.stateOf(sessionId).audit.some(item => item.type === 'agent_launched'))
+})
+
+test('stop then restart from scratch preserves scope/RoE and clears engagement data', async () => {
+  const sessionId = 'stop-restart-session'
+  engine.startEngagement(sessionId, {
+    name: 'Restart lab',
+    client: 'Acme',
+    scope: { targets: ['127.0.0.1'], cidrs: ['10.0.0.0/24'], domains: [], exclusions: [] },
+  }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  engine.addFinding(sessionId, { title: 'Before restart', severity: 'low', evidence: 'proof', status: 'unverified' }, 'agent')
+  const before = engine.stateOf(sessionId)
+  assert.equal(before.engagement.status, 'active')
+
+  const stopped = await engine.stopEngagement(sessionId, {}, 'operator')
+  assert.equal(stopped.ok, true)
+  assert.equal(engine.stateOf(sessionId).engagement.status, 'stopped')
+  assert.ok(engine.stateOf(sessionId).phases.some(phase => phase.status === 'blocked'))
+
+  const restarted = await engine.restartEngagement(sessionId, {}, 'operator')
+  assert.equal(restarted.ok, true)
+  assert.ok(restarted.archive)
+  const after = engine.stateOf(sessionId)
+  assert.notEqual(after.engagement.id, before.engagement.id)
+  assert.equal(after.engagement.status, 'active')
+  assert.equal(after.engagement.scope.cidrs[0], '10.0.0.0/24')
+  assert.equal(after.engagement.roe.accepted, true)
+  assert.equal(after.nodes.length, 0)
+  assert.equal(after.toolRuns.length, 0)
+  assert.equal(after.report?.lastId ?? null, null)
+  assert.ok(after.audit.some(item => item.type === 'engagement_restarted'))
+})
+
+test('a stopped engagement rejects tools, phase mutation and agent restart', async () => {
+  const sessionId = 'stopped-guard-session'
+  engine.startEngagement(sessionId, { name: 'Guard', scope: { targets: ['127.0.0.1'] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  await engine.stopEngagement(sessionId, {}, 'operator')
+  await assert.rejects(() => engine.execute(sessionId, { tool: 'nmap', args: ['127.0.0.1'] }), /stopped|active/i)
+  assert.throws(() => engine.setPhase(sessionId, 'recon', { status: 'done' }, 'operator'), /stopped|active/i)
+  assert.throws(() => engine.startEngagement(sessionId, { name: 'Revive' }, 'agent'), /Restart|started|stopped/i)
+  await assert.rejects(() => engine.stopEngagement(sessionId, {}, 'agent'), /operator/i)
+})
+
+test('restart carries agent interrupt warnings into the new audit and result', async () => {
+  const sessionId = 'restart-warning-session'
+  engine.startEngagement(sessionId, { name: 'Warn', scope: { targets: ['127.0.0.1'] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  const state = engine.stateOf(sessionId)
+  state.agentRuns = [{ id: 'agent-orphan', status: 'stop-failed', name: 'orphan' }]
+  const restarted = await engine.restartEngagement(sessionId, {}, 'operator')
+  assert.equal(restarted.ok, true)
+  assert.match(restarted.warnings.join(' '), /agent-orphan/)
+  assert.ok(engine.stateOf(sessionId).audit.some(item => /agent-orphan/.test(item.detail)))
+})
+
+test('exploitation plan records rounds and delegation roles', () => {
+  const sessionId = 'exploit-loop-engine-session'
+  engine.startEngagement(sessionId, {
+    name: 'Exploit loop test',
+    scope: { targets: ['127.0.0.1'], cidrs: [], domains: [], exclusions: [] },
+  }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  engine.setPhase(sessionId, 'enumeration', { status: 'done' }, 'operator')
+  engine.setPhase(sessionId, 'vulnerability-analysis', { status: 'done' }, 'operator')
+  engine.setPhase(sessionId, 'exploitation', { status: 'done' }, 'operator')
+  const planned = engine.exploitationPlan(sessionId, {
+    target: '127.0.0.1',
+    service: 'http',
+    version: '1.0',
+    candidates: [{ source: 'searchsploit', id: 'EDB-12345', title: 'Test candidate' }],
+    maxRounds: 3,
+  }, 'agent')
+  assert.equal(planned.ok, true)
+  assert.equal(planned.plan.maxRounds, 3)
+  const recorded = engine.exploitationRecord(sessionId, {
+    outcome: 'no-effect', tool: 'searchsploit', excerpt: 'no observable change', actionName: 'attempt',
+  }, 'agent')
+  assert.ok(recorded.entry.outcome)
+  assert.ok(recorded.next && typeof recorded.next.action === 'string')
+  const delegate = engine.exploitationDelegate(sessionId, {}, 'agent')
+  assert.equal(delegate.roles.length, 3)
+  assert.ok(delegate.tasks.length >= 3)
+  const status = engine.exploitationStatus(sessionId)
+  assert.equal(status.history.length, 1)
+})
+
+test('scope expansion applies inside roots and proposes outside', () => {
+  const sessionId = 'scope-expand-engine-session'
+  engine.startEngagement(sessionId, {
+    name: 'Scope expansion test',
+    scope: { targets: ['10.10.0.5'], cidrs: ['10.10.0.0/24'], domains: ['example.com'], exclusions: ['10.10.0.9'] },
+  }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  const inside = engine.expandScope(sessionId, { target: '10.10.0.7', factId: 'fact-1', confidence: 0.9 }, 'agent')
+  assert.equal(inside.decision, 'applied')
+  assert.ok(inside.scope.targets.includes('10.10.0.7'))
+  const outside = engine.expandScope(sessionId, { target: 'outside.example.net', factId: 'fact-2' }, 'agent')
+  assert.equal(outside.decision, 'proposed')
+  assert.ok(engine.stateOf(sessionId).engagement.scopeExpansion.entries.some(entry => entry.target === 'outside.example.net' && entry.status === 'proposed'))
+  const approved = engine.resolveScopeProposal(sessionId, { id: outside.entry.id, decision: 'approve' }, 'operator')
+  assert.equal(approved.ok, true)
+  assert.ok(engine.stateOf(sessionId).engagement.scope.targets.includes('outside.example.net'))
 })

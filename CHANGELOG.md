@@ -8,6 +8,130 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.3.0] — 2026-11-28
+
+The intelligence and lifecycle release: the OSINT layer grows to 39 connectors with passive
+enrichment and a standalone report, a new **OSINT** tab renders the collected intelligence, the
+scope can be safely expanded from a discovery, exploitation becomes a bounded evidence loop, and
+an engagement can be stopped and restarted without losing the audit trail. The HTML report is
+rebuilt as a findings-first brief and the panel gains a stacked flow layout for narrow sidebars.
+
+### Added
+
+- **OSINT expansion to 39 connectors (`lib/host/osint.js`).** Team Cymru IP-to-ASN (`team-cymru`),
+  Spamhaus ZEN (`spamhaus`) and URLhaus (`urlhaus`) join the catalogue with keyless DNS/HTTP
+  paths, so reconnaissance now covers origin AS/prefix and two reputation corpora. Each entry
+  keeps its category, key variables, quota and explicit limitation, and a missing key still
+  reports `not-configured` instead of a guess.
+- **Passive enrichment (`enrichIp`/`enrichCidr`/`enrichDomain`, `pentest_osint_enrich`,
+  `lib/host/osint.js`).** One in-scope IP, CIDR, domain or hostname becomes a report-ready model:
+  ASN and announced prefix, country/city, ISP/organisation, PTR, observed hostnames, related
+  domains, certificate-transparency subdomains, third-party port observations, reputation and
+  blacklist signals, per-source records, a `fieldSources` map, heuristic confidence with its
+  basis, and a `limitations` list. It never scans or connects to the target; out-of-scope targets
+  are refused (`out-of-scope`) unless `allowOutOfScope` is explicit, `enforceOsintScope` makes a
+  scope mandatory, CIDR samples are capped (16 default, 256 hard) and IPv6 blocks wider than /120
+  are refused with `cidr-too-large`.
+- **Standalone OSINT report (`lib/host/osint-report.js`, `pentest_osint_report`).** Markdown, HTML
+  and JSON deliverables built only from stored facts/enrichment: authorisation and scope, summary,
+  IP/CIDR table, domains and hostnames, certificates, relationships, confidence basis, sources and
+  timestamps, lookup history, observations and limitations. Rendering is deterministic (stored
+  timestamps, sorted rows), every dynamic value is escaped per format, secrets are scrubbed, and
+  an existing report file is never overwritten.
+- **OSINT tab and results board (`src-client/45-osint.js`).** A new eighth tab renders recorded
+  intelligence only: kind filter (IP/CIDR/domain/hostname), identity fields, reputation and
+  blacklist entries, per-source badges with timestamps, a graph-connection list that links to
+  related nodes, and confidence. Absent data stays absent and an empty engagement shows the empty
+  state and the next action instead of a placeholder.
+- **Safe scope expansion (`lib/host/scope.js`, `pentest_scope` with `target`).** A discovered
+  host, URL, IP or CIDR is classified against the authorised roots: inside a root it is applied
+  and audited automatically with its source fact/evidence; outside every root it becomes a
+  pending operator proposal that the agent cannot approve. Exclusions and cloud-metadata
+  endpoints always win, the RoE acceptance is never reset, and the Scope drawer shows pending,
+  applied and rejected entries with approve/reject controls.
+- **Bounded exploitation loop (`lib/host/exploitation.js`, `pentest_exploitation`).**
+  `exploitationPlan`/`exploitationRecord`/`exploitationStatus`/`exploitationDelegate` implement
+  candidate → baseline → attempt → classify → adapt/pivot → confirm with caps (6 rounds default,
+  12 maximum, 3 attempts per candidate, 5 maximum, 20 candidates), deterministic attempt
+  classification from real exit codes/output, redacted excerpts, and sub-agent role prompts with
+  write scopes for research, attempts and verification.
+- **Engagement stop and restart (`lib/host/engine.js`, Scope drawer).** **Stop** kills active tool
+  runs, interrupts tracked native agents, blocks the running phase and denies pending approvals
+  while keeping findings and evidence. **Restart from scratch** archives state and artifacts under
+  `$DSH_HOME/redteam/archives/<session>/<engagement>-<timestamp>/`, keeps scope/client/RoE, and
+  starts a new engagement id with no findings, tool runs, reports, plan or team board.
+- **Native agent launch from the panel.** Starting an engagement, or Team → Launch agent, asks the
+  Host to start the native Red Team sub-agent through the `spawn` provider and shows its id; the
+  engagement cannot be started before the RoE is accepted.
+- **`docs/EXPLOITATION.md`.** The exploitation methodology reference: the ten-stage loop table, the
+  caps, candidate sources, attempt classification, evidence contract, sub-agent roles and the
+  stop conditions — the human-readable form of `lib/host/exploitation.js`.
+
+### Changed
+
+- **HTML report rebuilt as a findings-first brief (`lib/host/report.js`, `report-i18n.js`).**
+  A verdict panel, executive brief blocks and a severity mix replace the KPI wall; business
+  issues link straight to their finding, supporting analysis (matrices, coverage detail,
+  technical breakdowns) is collapsed on screen and expanded in print, findings carry stable
+  `F-01`-style display ids and absolute in-report anchors, and each finding gets a technical
+  details block with CVSS breakdown, mappings, reproduction and references.
+- **Coverage wording is honest.** "Phases completed" becomes "Phases accounted for" with
+  `{executed}`/`{skipped by scope}` counts in EN and RU, so a skipped phase is not presented as
+  work that was performed.
+- **Flow tab stacks in a narrow sidebar (`src-client/10-flow.js`).** Below the layout threshold the
+  graph renders sectioned stacked cards with per-section links, keyboard focus, fit/zoom and a
+  "stacked" hint, instead of drawing an unreadable shrinking topology.
+- **Report DOCX drops the TOC instruction paragraph (`lib/host/docx.js`).** The generated Word
+  contents field no longer ships a "right-click and update field" note inside the deliverable.
+- **SARIF artifact URIs for bare hosts (`lib/host/sarif.js`).** A host or domain becomes
+  `https://host/` instead of being joined onto the report root, so a scan of an external host no
+  longer leaks a local path into the SARIF log.
+- **Operator doctrine (`lib/host/doctrine.js`, `prompts.js`).** The system prompt now requires
+  passive enrichment for every in-scope IP/CIDR/domain, scope expansion through `pentest_scope`
+  when a discovery lands outside a root, and bounded exploitation rounds with one changed variable.
+- **Plugin icon (`icon.svg`).** A simplified 32 px monochrome shield-and-cross mark that stays
+  legible at sidebar size.
+- **OSINT gates are actually configurable.** `osint.enforceOsintScope` and
+  `osint.enrichmentDelayMs` are normalized in `index.js` and documented in `cordis.patch.yml`, so
+  the gates the enrichment pipeline enforces can be set from the Host row instead of only in code.
+- **Version metadata.** `package.json`, `PLUGIN_VERSION`, the SARIF default tool version, the
+  health endpoint (`1.3.0` / revision `2026-11-28.1`), install examples, the issue-template
+  placeholder and the plugin-manager locale metadata (en/ru) all move to 1.3.0 and describe the
+  new OSINT, scope and exploitation surfaces.
+
+### Fixed
+
+- **Delegated agents keep the engagement root they were launched for.** The `pentest_*` tools
+  resolved the root session through `ctx.subagents`, a service the plugin never declares in
+  `inject`, so Cordis raised `cannot get property "subagents" without inject`; the guard around
+  that read swallowed the error and fell back to the caller's own session. Every delegated or
+  UI-launched Red Team agent therefore opened a fresh, empty engagement instead of the
+  operator's scope and accepted RoE. The service is now read through `ctx.get('subagents')`
+  with the property read kept as a fallback, and `test/tools.test.mjs` models the inject guard
+  so the regression cannot return.
+- **Scope proposals can be resolved before the engine ships the action.** A narrow bridge over
+  `engine.action('scopeProposalResolve')` lets the Scope drawer approve/reject a pending proposal
+  through the pure planner, and delegates to `engine.resolveScopeProposal()` as soon as it exists.
+- **Bundle CSV keeps stable finding ids.** `findings.csv` gains a `display_id` column next to the
+  raw record id, so a bundle exported from the report matches the `F-01` labels a reader sees.
+- **OSINT results survive an empty snapshot.** `snapshotOsint()` always returns a shaped
+  `{ services, lastLookups, results, updatedAt }` object and `ensureOsintState()` normalizes
+  `results`/`enrichments`/`lastLookups` to arrays, so the new tab renders the empty state instead
+  of throwing when a session has no OSINT data.
+
+### Tests
+
+- **714 `node:test` cases: 712 passing, 0 failing, 2 environment-dependent skips** (the opt-in
+  live Docker check and the optional browser demo run, whose external demo target is unreachable
+  from this host). The suite grew from 632 cases.
+- New `test/osint-enrich.test.mjs`, `test/osint-report.test.mjs`, `test/exploitation.test.mjs`,
+  `test/scope.test.mjs` and `test/flow-osint-ui.test.mjs`; `test/engine.test.mjs` adds engagement
+  launch/stop/restart, exploitation-plan and scope-expansion coverage; `test/report.test.mjs`
+  asserts the findings-first brief has no KPI wall; `test/completion-ui.test.mjs` covers the agent
+  launch and the Stop/Restart actions; `test/tools.test.mjs` models the inject guard.
+- `node scripts/build-client.mjs` remains deterministic (identical SHA-256 across two runs) and CI
+  still fails on a drifted `client.js`.
+
 ## [1.2.0] — 2026-11-27
 
 The assurance and collaboration release: deterministic finding verification, an identity/access
@@ -366,7 +490,8 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.1.1...v1.2.0
 [1.1.0]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sm0k3net/dsh-redteam/releases/tag/v1.0.0

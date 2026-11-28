@@ -4,8 +4,10 @@ The generated report follows a client-auditable structure derived from PTES, OWA
 NIST SP 800-115 and OSSTMM:
 
 1. Cover and document control (classification, report format version, distribution, engagement id).
-2. Executive summary and risk dashboard (risk index, severity tiles, coverage, top findings,
-   attack path). Risk index is an additive triage aid, not a CVSS replacement.
+2. Executive brief on the first page of the body: risk verdict in business terms, the three
+   business issues that matter, what to fix first, scope/coverage and evidence confidence.
+   The risk index is an additive triage aid, not a CVSS replacement; it is shown as a small
+   supporting figure, never a KPI dashboard.
 3. Scope, RoE, authorization and limitations.
 4. Methodology, phase timeline and WSTG/coverage matrix.
 5. Attack narrative (timeline, path, failed attempts, detection observations).
@@ -15,11 +17,43 @@ NIST SP 800-115 and OSSTMM:
 8. Risk posture and business impact; remediation plan/priority/SLA recommendation.
 9. Retest/closure; appendices, approvals and audit trail; disclaimer.
 
-HTML is self-contained and print-first (A4, repeated table headers, break-inside avoid), responsive
-from 320 px with zero page-level horizontal scroll, a contents rail, a theme toggle and a print
-action; wide tables become labelled cards at narrow widths. DOCX is A4 with a real Word TOC field, cover, heading styles, repeating table headers,
+HTML is self-contained and print-first (A4, repeated table headers, break-inside rules), responsive
+from 320 px with zero page-level horizontal scroll, a plain contents rail, a theme toggle, an
+expand/collapse action and a print action; wide tables become labelled cards at narrow widths.
+The layout is deliberately calm: one accent colour, a restrained type scale, generous whitespace
+and a readable measure. Severity is the only saturated colour and is always
+carried by text, not colour alone.
+
+The reading order is progressive: the executive brief is always expanded; findings are primary
+cards with severity, confidence, business impact and remediation visible; CVSS breakdowns,
+mappings, evidence and reproduction details sit behind a native `<details>` control per finding.
+Methodology, risk posture, compliance, the evidence register and the tool inventory are
+collapsed secondary sections. All collapsed content is expanded automatically when printing
+(CSS plus a `beforeprint` handler), so a printed or PDF copy remains complete and auditable.
+DOCX is A4 with a real Word TOC field, cover, heading styles, repeating table headers,
 PAGE/NUMPAGES fields and captioned evidence images. Both formats state that priorities/SLA and
 the risk index are recommendations, and never invent engagement data.
+
+## Standalone OSINT report
+
+`pentest_osint_report` (`lib/host/osint-report.js`) produces a separate Markdown, HTML or JSON
+deliverable for the intelligence collected about the engagement's in-scope addresses and domains.
+It is not one of the six engagement report formats and is not embedded in the main report; it is
+written beside it, and it reads only stored facts and enrichment results — no network, DNS or
+evidence-vault access.
+
+- **Sections:** scope and authorisation, summary, IP/CIDR table (ASN, country/city, ISP/org,
+  reverse DNS, observed ports, reputation, confidence, sources), domains and hostnames (resolved
+  IPs/ASN, NS/MX, SPF/DMARC records), certificates and subdomains, relationships, confidence and
+  its basis, sources and timestamps plus lookup history, observations and an explicit limitations
+  list.
+- **Determinism:** stored timestamps (falling back to `state.updatedAt`) and sorted rows; no wall
+  clock, so two runs over the same state are byte-identical.
+- **Safety:** every dynamic value is HTML-escaped and table-cell-escaped for Markdown, keys,
+  tokens and authorization headers are scrubbed before rendering, and an existing report file is
+  never overwritten.
+- **Honesty:** a field no source returned stays empty; a source that answered nothing is recorded
+  as a source record with `ok: false`, never as a negative finding.
 
 Public templates were used as references only; wording and layout are original. The standards and
 their licences are recorded in [ATTRIBUTION.md](ATTRIBUTION.md) and

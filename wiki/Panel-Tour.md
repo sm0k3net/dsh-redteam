@@ -13,10 +13,10 @@ audit tail. Open it from **+**, or let the agent start an engagement and it open
 - **Banner** — the current constraint: SAFE mode active, acceptance required, or a degraded runtime.
 - **Phase rail** — the nine PTES phases with status and timer, **Set done** for the running phase, and
   **Show all phases** below 820 px.
-- **Tab strip and body** — seven tabs with counts, each body inside an error boundary. Light and dark
+- **Tab strip and body** — eight tabs with counts, each body inside an error boundary. Light and dark
   follow Host theme tokens; layouts are checked at 820 px and 430 px.
 
-## The seven tabs
+## The eight tabs
 
 ### Flow
 
@@ -41,6 +41,16 @@ A sortable table: title, severity, CVSS, CWE, OWASP, WSTG, asset and status (`un
 A target-topology map of targets, assets, services, findings and their edges (pan, zoom, fit,
 keyboard focus), followed by the asset list: hosts, URLs, services, accounts, cloud resources, data
 stores and LLM endpoints, with metadata.
+
+### OSINT
+
+The read-only intelligence board: one row per IP, CIDR, domain or hostname with identity fields
+(ASN, country, ISP/organisation, reverse DNS), reputation and blacklist signals, the sources that
+answered with timestamps, graph connections and a confidence indicator. A kind filter switches
+between All/IP/CIDR/Domain/Hostname. Nothing is invented: a field no source returned stays absent,
+and an engagement with no OSINT data shows the empty state and the next action (run a lookup or
+configure a service). The **OSINT report** action writes the standalone Markdown/HTML/JSON
+deliverable. Lookups themselves are started from the OSINT drawer, not here.
 
 ### Report
 
@@ -74,6 +84,16 @@ constraints and the confirmation box. **Accept and start** records acceptance an
 **Build scope with AI** (optional) drafts names, targets, CIDRs, domains and exclusions from one
 description; review the fields, then save — nothing is applied automatically.
 
+**Scope proposals** lists what the agent discovered and asked to add: the target, `pending`/
+`applied`/`rejected` status, the matched root (or the reason it missed), the discovering fact and
+evidence ids, confidence and time. In-root expansions are already `applied`; everything else waits
+for **Approve**/**Reject**. Exclusions and metadata endpoints are never expandable.
+
+**Stop** and **Restart from scratch** close or reset the engagement: Stop kills runs, interrupts
+tracked agents, blocks the running phase and denies pending approvals while keeping findings and
+evidence; Restart archives the previous state under `$DSH_HOME/redteam/archives/` and starts a clean
+engagement with the same scope, client and RoE.
+
 ![Scope & RoE drawer: scope fields and the Rules of Engagement form](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/scope-light.png)
 
 ### Tool manager
@@ -92,8 +112,10 @@ category, candidate count, instruction and a consent tick. Hit and miss feedback
 
 ### OSINT
 
-36 services with configured state, key source, quota where reported and last error. A key set
-here goes through the credential service when available and is never displayed again.
+39 services with configured state, key source, quota where reported and last error. A key set
+here goes through the credential service when available and is never displayed again. Lookups run
+from here; the OSINT tab is where the collected results are read. Passive enrichment accepts one
+in-scope IP, CIDR, domain or hostname and never scans or connects to it.
 
 ![OSINT drawer: connector state, key source and quota](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/osint-light.png)
 

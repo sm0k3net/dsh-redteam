@@ -40,10 +40,18 @@ for resolving approvals and switching modes.
 
 ## Can the agent change the scope or the mode?
 
-No. The `pentest_scope` tool is registered but refuses an agent actor: the call reaches
-`updateScope`, which rejects it and audits the attempt as `scope_denied`. Mode changes are
-operator-only as well. Scope is an authorization boundary, so only the panel's bridge may move
-it.
+Not the authoritative scope, and never the mode.
+
+- **Replacing the scope** stays operator-only: `pentest_scope` without `target` reaches
+  `updateScope`, which rejects an agent actor and audits the attempt as `scope_denied`, and the
+  panel's bridge is the only path that may move the boundary.
+- **Expanding the scope after a discovery** is allowed, but bounded: `pentest_scope` with `target`
+  applies the host automatically only when it is provably inside an authorized target/CIDR/domain
+  root, together with the discovering fact/evidence. Anything outside every root becomes a
+  `proposed` entry that the agent cannot resolve — the operator approves or rejects it in
+  Scope & RoE. Exclusions and cloud-metadata endpoints never expand, and the RoE acceptance is not
+  reset.
+- **Mode changes** are operator-only in every case.
 
 ## Where is my data stored?
 

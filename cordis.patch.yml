@@ -50,6 +50,10 @@
           osintAllowlist: []
           leakBudgetPerHour: 20
           darkwebBudgetPerHour: 10
+          # Passive enrichment gate: when true, every enrichment call must carry a scope.
+          enforceOsintScope: false
+          # Delay between enrichment provider calls, in milliseconds (0..10000).
+          enrichmentDelayMs: 50
         aiEnhancement:
           enabled: true
           provider: ''

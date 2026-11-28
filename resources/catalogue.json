@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-28",
   "reviewIntervalDays": 180,
   "groups": [
     {
@@ -1387,6 +1387,39 @@
           "integration": "connector",
           "license": "MIT (Sherlock project)",
           "notes": "Keyless; local binary only."
+        },
+        {
+          "reviewedAt": "2026-11-28",
+          "maintenance": "active",
+          "id": "osint-team-cymru",
+          "name": "Team Cymru IP-to-ASN",
+          "url": "https://team-cymru.com/community-services/ip-asn-mapping/",
+          "usedFor": "Origin AS and announced prefix for an address over DNS TXT.",
+          "integration": "connector",
+          "license": "Provider terms (public DNS service)",
+          "notes": "Keyless; a missing answer is not proof of no announcement."
+        },
+        {
+          "reviewedAt": "2026-11-28",
+          "maintenance": "active",
+          "id": "osint-spamhaus",
+          "name": "Spamhaus ZEN",
+          "url": "https://www.spamhaus.org/zen/",
+          "usedFor": "DNSBL reputation signal for an address or domain.",
+          "integration": "connector",
+          "license": "Provider terms (public DNSBL, free for non-commercial low volume)",
+          "notes": "Keyless; public resolvers are often blocked and answer 127.255.255.x."
+        },
+        {
+          "reviewedAt": "2026-11-28",
+          "maintenance": "active",
+          "id": "osint-urlhaus",
+          "name": "URLhaus (abuse.ch)",
+          "url": "https://urlhaus.abuse.ch/",
+          "usedFor": "Whether a URL or host appears in the URLhaus malware corpus.",
+          "integration": "connector",
+          "license": "CC0 / provider terms",
+          "notes": "Keyless; absence only means not listed in URLhaus."
         }
       ]
     },

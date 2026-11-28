@@ -45,7 +45,7 @@ A DSH plugin has two halves that are loaded and executed separately:
 │    ├─ services     kali · wordlists · wordlist-ai · scope-ai · skills · osint    │
 │    │               methodology · browser · web-audit · api-pentest · api-fuzz    │
 │    │               evidence · report/docx/pdf · bundle                           │
-│    ├─ tools.js     registers 48 `pentest_*` tools on ctx.tools                   │
+│    ├─ tools.js     registers 51 `pentest_*` tools on ctx.tools                   │
 │    └─ api.js       registers `/dsh-redteam/*` routes on ctx.webServer            │
 └──────────────────────────────────────────────────────────────────────────────────┘
                                    ▲   HTTP + SSE (same origin)
@@ -54,7 +54,7 @@ A DSH plugin has two halves that are loaded and executed separately:
 │  client.js  (build artifact of src-client/*.js)                                  │
 │    RT.dicts / RT.api / RT.useSnapshot  → EventSource /state + /stream            │
 │    sidebar.right.pane.tab + .title slots, plus the sidebarRight service          │
-│    seven tabs · eight drawers · topology view · approval modal                   │
+│    eight tabs · eight drawers · topology view · approval modal                   │
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -109,8 +109,8 @@ programming errors throw.
 | `store.js` | Per-session JSON documents under `$DSH_HOME/redteam/sessions/`, atomic writes, bounded audit tail, append-only JSONL audit, `subscribe`/`notify` for the SSE stream. |
 | `domain.js` | Vocabulary and rules: node types, edge kinds, the fixed phase order, statuses, transitions. |
 | `engine.js` | The heart: snapshot assembly, phase gates, node/edge operations, approval lifecycle, execution, evidence auto-capture, report orchestration, completion checklist. |
-| `scope.js` | `urlInScope` / `targetInScope`: host, domain (including subdomains), CIDR and exclusion matching, plus blocked schemes and metadata addresses. |
-| `tools.js` | The 48 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
+| `scope.js` | `urlInScope` / `targetInScope`: host, domain (including subdomains), CIDR and exclusion matching, plus blocked schemes and metadata addresses. Also the pure scope-expansion planner: `classifyScopeTarget`, `planScopeExpansion`, `resolveScopeProposal`, `reconcileScopeExpansion` decide whether a discovered target is auto-applied or must wait as an operator proposal, and produce the audit record. |
+| `tools.js` | The 51 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
 | `api.js` | The HTTP bridge (§7): routing, method allowlists, origin gate, body caps, error shaping, report download, SSE. |
 | `util.js` | Paths (`dshHome`, `redteamRoot`, `safeSessionId`), atomic JSON, bounded text, JSON response helpers. |
 | `i18n.js` | Host-side message dictionaries (en/ru). |
@@ -134,11 +134,12 @@ programming errors throw.
 |---|---|
 | `skills.js` | Offensive-security playbook library: 20 skills with phase, steps, tools, evidence requirements, stop conditions and validated ATT&CK/WSTG references; pure selectors for list/get/recommend. |
 | `scope-ai.js` | One-prompt scope/RoE draft through the Host model route: strict JSON, local host/CIDR/domain validation, metadata-endpoint refusal, URL-origin reduction, secret redaction, bounded lists. Returns plain data; never writes the store. |
-| `osint.js` / `keys.js` | 36 connectors across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups; allowlist, explicit leak approval, hourly budgets, loopback-only Tor and metadata-only leak results; credential resolution chain (DSH credentials → env → `$DSH_HOME/osint-keys.env` → config); values never returned to the page. |
+| `osint.js` / `keys.js` | 39 connectors across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups, plus the passive enrichment pipelines (`enrichIp`/`enrichCidr`/`enrichDomain`) with per-source provenance, `fieldSources`, heuristic confidence and limitations; scope guard (`out-of-scope`/`scope-required`), CIDR sample caps, allowlist, explicit leak approval, hourly budgets, loopback-only Tor and metadata-only leak results; credential resolution chain (DSH credentials → env → `$DSH_HOME/osint-keys.env` → config); values never returned to the page. |
+| `osint-report.js` | Standalone OSINT deliverable: deterministic Markdown/HTML/JSON model from stored facts and enrichment results, per-source table, relationships, confidence basis, scrubbed secrets; no network, DNS or evidence read. |
 | `methodology.js` | Query layer over `lib/host/knowledge/*.json`: WSTG (97 tests), OWASP families, CWE (62), ATT&CK (57), NIST phases, PTES, recommendation and coverage. |
 | `evidence.js` | Immutable vault: SHA-256, per-record `meta.json`, session `manifest.json` + append-only `manifest.jsonl`, redaction, path guards, ZIP packaging. Also exports the deterministic `buildZip` used by reports and bundles. |
-| `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Report model from the snapshot, six formats (md/html/json/pdf/slides/docx), English/Russian templates, dependency-free PDF 1.4 writer with an embedded TrueType font and a dependency-free WordprocessingML (DOCX) writer with embedded PNG evidence images. |
-| `bundle.js` | Pure bundle assembler: reports, evidence files, state, audit, tool runs, findings CSV/JSON and SARIF (`findings/findings.sarif`) plus `manifest.json` and `sha256sums.txt`, packed deterministically by `buildZip`. |
+| `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Report model from the snapshot, six formats (md/html/json/pdf/slides/docx), English/Russian templates, findings-first HTML brief with `F-01` display ids, absolute anchors and collapsed secondary sections, dependency-free PDF 1.4 writer with an embedded TrueType font and a dependency-free WordprocessingML (DOCX) writer with embedded PNG evidence images. |
+| `bundle.js` | Pure bundle assembler: reports, evidence files, state, audit, tool runs, findings CSV/JSON (with `display_id`) and SARIF (`findings/findings.sarif`) plus `manifest.json` and `sha256sums.txt`, packed deterministically by `buildZip`. |
 
 ### Assurance, planning and team
 
@@ -151,6 +152,7 @@ programming errors throw.
 | `team.js` | Nine-role red-team team plan: dependency-ordered task board, owners/focus, write scopes, per-task budgets, focus/reassign/handoff, and deterministic delegation prompts + `team_task_create` payloads. |
 | `sarif.js` | Pure SARIF 2.1.0 exporter: one rule per CWE, OWASP/WSTG tags, CVSS score/vector, severity-mapped level, stable `dshFinding/v1` fingerprints, evidence ids. Never exports bodies, headers or tool output. |
 | `retest.js` | Offline replay planner/evaluator: parses raw HTTP or curl evidence, allows GET/HEAD/POST over HTTP(S), refuses destructive paths, records fixed/still-vulnerable/inconclusive and a secret-free lifecycle record. |
+| `exploitation.js` | Pure bounded exploitation loop: candidate normalization (searchsploit/Exploit-DB, CVE, Metasploit, nuclei, NSE, sqlmap, custom), `buildExploitLoopPlan`, deterministic `classifyAttempt`/`nextAttempt` from real observations, redacted/bounded excerpts, round summary, and `buildExploitSubagentPrompt` for the researcher/operator/verifier roles. Never executes a tool. |
 
 ## 5. Data model
 
@@ -182,7 +184,12 @@ programming errors throw.
   teamStatus,                    // roles, task board, budgets, counts, critic
   identity, identityGaps,        // accounts and the deterministic gap list
   oob,                           // canaries with redacted tokens and hits
-  retests                        // last 200 retest lifecycle records
+  retests,                       // last 200 retest lifecycle records
+  // 1.3 surfaces (derived from state; no parallel cache)
+  osint.results,                 // normalized enrichment/lookup rows for the OSINT tab
+  osint.enrichments,             // stored enrich() models with fieldSources + confidence
+  scopeExpansion,                // proposed/applied/rejected scope entries + audit trail
+  exploitation                   // bounded loop plan, round history and summary
 }
 ```
 
@@ -201,6 +208,7 @@ Everything the plugin owns lives under `$DSH_HOME/redteam/` (respecting an expli
 
 ```
 redteam/
+  archives/<session>/<engagement>-<ts>/   state.json + moved artifacts of a restarted engagement
   sessions/<session>.json      engagement document + graph + runs + approvals (0600)
   audit/<session>.jsonl        append-only audit trail
   reports/<session>/           generated md/html/json/pdf/slides/docx artifacts
@@ -223,7 +231,7 @@ Routes are registered on the Host web server under `/dsh-redteam`:
 | `/health` | GET | Liveness, version, mode, runtime state |
 | `/state?sessionId=` | GET | One bounded snapshot |
 | `/stream?sessionId=` | GET (SSE) | Snapshot frames on store change, coalesced at 350 ms, heartbeats |
-| `/action` | POST | Operator actions (`acceptRoe`, `setMode`, `resolveApproval`, `installTool`, …) |
+| `/action` | POST | Operator/agent actions (`acceptRoe`, `setMode`, `resolveApproval`, `installTool`, `launchAgent`, `stopEngagement`, `restartEngagement`, `expandScope`, `scopeProposalResolve`, `osintEnrich`, `osintReport`, `exploitationPlan`, …) |
 | `/report?sessionId=&id=&format=` | GET | Download a generated report |
 | `/wordlist` · `/wordlist/upload` | GET · POST | Preview and upload wordlists |
 | `/browser/screenshot` | GET | Serve a screenshot inside one session's artifact dir |
@@ -301,10 +309,23 @@ These are the rules a pull request must not weaken, and each is covered by tests
     passwords, tokens and keys are rejected or redacted, and bundles never carry them.
 16. **The plan is advisory, the audit is not.** Budget consumption records real usage and reports
     overruns; it never clamps or rewrites history, and the critic is deterministic.
+17. **Scope expansion cannot widen authority silently.** An agent expansion is applied only when
+    the target is provably inside an existing authorized target/CIDR/domain root; otherwise it is a
+    `proposed` entry that only the operator can resolve. Exclusions and cloud-metadata endpoints win
+    over every root, and an expansion never resets the RoE acceptance.
+18. **Enrichment is passive.** `pentest_osint_enrich` never scans or connects to the target: every
+    value comes from an authorized connector, keyless DNS or already-collected data, out-of-scope
+    targets are refused before any request, CIDR sampling is capped and IPv6 blocks wider than /120
+    are refused.
+19. **The exploitation loop cannot spray.** Round/attempt/candidate caps are enforced in
+    `exploitation.js`, an identical command is never retried, a finding is only `exploited` after a
+    reproduction, and every round records the exact argv, exit code and a redacted excerpt.
+20. **Restart archives, it does not erase.** A restart writes the previous state and artifacts
+    under `$DSH_HOME/redteam/archives/` with `0600` files before a fresh engagement id is created.
 
 ## 10. Testing
 
-`node --test test/*.test.mjs` runs 632 cases (631 passing, 0 failing, 1 environment-dependent skip) with
+`node --test test/*.test.mjs` runs 714 cases (712 passing, 0 failing, 2 environment-dependent skips) with
 only Node builtins: store atomicity and audit tail, phase gates and engine policy, tool schemas,
 wordlist resolution and AI generation with a fake model route, scope-AI parsing and validation,
 the skills registry and its ATT&CK/WSTG references, OSINT normalization and safety gates with fake
@@ -312,13 +333,16 @@ fetch, methodology data integrity, evidence hashing, redaction and ZIP structure
 in every format including DOCX package structure, XML escaping, embedded images, the PDF text
 layer and the deterministic bundle, the deterministic verifiers, identity matrix, OOB token/hit
 redaction, planner transitions and critic, the team board and prompts, SARIF shape and fingerprints,
-retest parsing/refusal, client component behaviour and topology layout under a minimal React shim,
-and browser flows that skip gracefully when Chromium is absent.
+retest parsing/refusal, the scope-expansion planner (auto-apply inside roots, proposal outside,
+exclusions and metadata refusal), passive enrichment parsing/refusal and CIDR sampling caps, the
+standalone OSINT report model and escaping, the exploitation loop caps/classification/redaction,
+client component behaviour and topology layout plus the stacked flow layout and OSINT board under a
+minimal React shim, and browser flows that skip gracefully when Chromium is absent.
 
 Tests never touch the network or a real Kali container. The live Docker check
 (`test/docker-live.test.mjs`) runs only when `REDTEAM_DOCKER_TEST=1`; browser end-to-end cases skip
 when Chromium or their external demo target is unavailable. Skips are environment-dependent, not
-failures; the 1.2.0 release run has exactly one (the opt-in Docker check).
+failures; the 1.3.0 release run has exactly two (the opt-in Docker check and the browser demo).
 
 ## 11. Extension points
 

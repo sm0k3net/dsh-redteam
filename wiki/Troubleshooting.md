@@ -83,6 +83,11 @@ longer code-path explanations:
 | `rate-limited` | Quota exhausted | Wait for `retryAfter`, or lower the lookup rate; the plugin does not retry a 429. |
 | `tool-missing` for ExploitDB | `searchsploit` is not installed in the container | Install the `exploitdb` package, or use the local host mode. |
 | Drawer shows configured, lookups fail | Key valid but the provider is unreachable | Check egress/DNS from the DSH host. |
+| Enrichment returns `out-of-scope` | Target outside every supplied scope entry | Add the target as the operator, or pass `allowOutOfScope: true` with written authorization. |
+| Enrichment returns `scope-required` | `osint.enforceOsintScope: true` and no scope supplied | Pass `{targets,cidrs,domains,exclusions}` or turn the gate off. |
+| Enrichment returns `cidr-too-large` | IPv6 block wider than /120 | Enrich one address or a narrower prefix. |
+| OSINT tab stays empty after lookups | Nothing was recorded for this session, or the lookup hit no recording connector | Run `pentest_osint`/`pentest_osint_enrich` for an in-scope target and reload; the tab never pads with placeholders. |
+| Old findings reappear after **Restart from scratch** | Stale page state; restart archives rather than deletes | Reload the page; the archive is at `$DSH_HOME/redteam/archives/<session>/`. |
 
 ## AI wordlists
 

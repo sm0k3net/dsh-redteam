@@ -24,7 +24,7 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (48 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
+| **Agent** (51 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
 | **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
@@ -90,6 +90,9 @@ Scope is `{ targets, cidrs, domains, exclusions }` and is checked at the moment 
 - **HTTP, API discovery, requests and fuzzing** — the base URL is checked before the first
   request; probes are same-origin only.
 - **OSINT** — requires an accepted RoE; queries are for a target, not a destination to navigate.
+  Passive enrichment refuses a target outside a supplied scope (`out-of-scope`) unless
+  `allowOutOfScope: true` is explicit, and `osint.enforceOsintScope: true` requires a scope for
+  every enrichment call (`scope-required`). Exclusions cannot be overridden.
 
 Rules:
 
@@ -105,6 +108,11 @@ Rules:
 6. **Loopback is not a path into the Host.** When the active runtime is Docker, a tool target of
    `localhost`, `127.0.0.0/8` or `::1` is refused before execution: inside the container it would
    address the container, not the Host, and the plugin does not provide a Host bridge.
+7. **Expansion never widens authority by itself.** An agent may call `pentest_scope` with a
+   discovered `target`; inside an authorized target/CIDR/domain root it is applied and audited with
+   the discovering fact/evidence, outside every root it becomes a `proposed` entry that only the
+   operator can resolve in Scope & RoE. Exclusions and metadata endpoints are never expandable, and
+   the RoE acceptance survives an expansion.
 
 ## Assurance operations
 
@@ -205,6 +213,7 @@ changes the approval, scope or audit rules.
 |---|---|---|
 | Your target, during testing | Yes, by definition | Scope and RoE |
 | OSINT lookups | The query goes to the third-party service | Configured keys; nothing else is attached; `osintAllowlist`, explicit leak approval and hourly budgets bound sensitive connectors |
+| Passive enrichment | The target goes to the configured OSINT connectors and to keyless DNS (PTR/NS/MX/TXT/RDAP/crt.sh) | Only the target; no scan or connection to it, no engagement document attached; the scope guard runs before the first request, CIDR samples are capped and `enrichmentDelayMs` spaces the calls |
 | AI wordlist generation | Prompt to the Host's model route | Category and instruction only by default; engagement context needs `consent:true` or `allowRemoteContext:true`; tokens/passwords/authorization values are redacted first |
 | OOB canary hit | Inbound only: the target requests the canary URL | The token is the capability; TTL, per-token rate limit, 4 KiB body cap; token/URL redacted from snapshots, audit and bundles |
 | AI scope draft | The operator-authored description only | No engagement document, target list or graph is attached; credentials are redacted and the reply is re-validated locally |

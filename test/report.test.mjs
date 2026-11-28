@@ -687,25 +687,61 @@ test('model exposes executive metrics without inventing data', () => {
   assert.doesNotMatch(model.remediation.note, /agreed SLA/i)
 })
 
-test('HTML dashboard, TOC, findings cards and CVSS breakdown are present', () => {
+test('HTML executive brief is focused, findings-first and free of a KPI wall', () => {
   const model = buildReportModel(createReportState(), { methodology: createReportMethodology() })
   const html = renderHtml(model)
 
+  // Navigation, skip link and a single numbered hierarchy.
   assert.match(html, /class="toc no-print"/)
   assert.match(html, /<details class="toc-details" open>/)
   assert.match(html, /class="skip-link"/)
   assert.match(html, /id="summary"/)
-  assert.match(html, /class="dashboard"/)
-  assert.match(html, /class="risk-card"/)
-  assert.match(html, /class="tiles"/)
-  assert.match(html, /class="severity-bar"/)
-  assert.match(html, /coverage-panel/)
-  assert.match(html, /class="attack-path"/)
+  assert.ok(html.indexOf('id="summary"') < html.indexOf('id="scope"'), 'the executive brief is the first section')
+  assert.ok(html.indexOf('id="summary"') < html.indexOf('id="findings"'), 'the executive brief precedes findings')
+
+  // One-page brief: verdict, top issues, fix order, coverage and evidence confidence.
+  assert.match(html, /class="verdict-panel"/)
+  assert.match(html, /id="verdict"/)
+  assert.match(html, /id="business-issues"/)
+  assert.match(html, /id="fix-first"/)
+  assert.match(html, /id="exec-coverage"/)
+  assert.match(html, /class="issue-list"/)
+  assert.match(html, /class="fix-list"/)
+  assert.match(html, /Evidence confidence/)
   assert.match(html, /Risk index \(0–100\)/)
-  assert.match(html, /<caption>/)
+  assert.match(html, /class="verdict-posture sev-critical"/)
+  assert.match(html, /class="severity-mix"/)
+  assert.match(html, /id="objective"/)
+  assert.match(html, /id="signoff"/)
+
+  // No competing KPI grid, dashboard cards or gradient hero.
+  assert.doesNotMatch(html, /class="dashboard"/)
+  assert.doesNotMatch(html, /class="tiles"/)
+  assert.doesNotMatch(html, /class="kpi/)
+  assert.doesNotMatch(html, /class="risk-card"/)
+  assert.doesNotMatch(html, /linear-gradient\(135deg,var\(--navy\)/)
+
+  // Findings are primary cards with severity and confidence.
   assert.match(html, /id="findings-register"/)
   assert.match(html, /class="finding sev-critical"/)
   assert.match(html, /class="finding-id"/)
+  assert.match(html, /class="badge sev-critical"/)
+  assert.match(html, /class="badge confidence"/)
+  assert.match(html, /class="fact-list finding-facts"/)
+  assert.match(html, /<h4>Business impact<\/h4>/)
+  assert.ok(html.indexOf('finding-facts') < html.indexOf('class="finding-tech"'), 'summary comes before technical detail')
+
+  // Technical material is progressive: collapsed by default and expanded for print.
+  assert.match(html, /class="finding-tech"/)
+  assert.match(html, /<details class="finding-tech">/)
+  assert.match(html, /class="section-details"/)
+  assert.match(html, /class="report-section major is-secondary"/)
+  const style = /<style>([\s\S]*?)<\/style>/.exec(html)?.[1] ?? ''
+  assert.match(style, /\.section-details>\*:not\(summary\)\{display:block!important\}/)
+  assert.match(style, /\.finding\{box-shadow:none;break-inside:auto\}/)
+  assert.match(html, /id="expand-details"/)
+
+  // Secondary analysis remains complete in the document.
   assert.match(html, /class="cvss-breakdown"/)
   assert.match(html, /CVSS:3\.1\/AV:N\/AC:L\/PR:N\/UI:N\/S:U\/C:H\/I:H\/A:H/)
   assert.match(html, /Attack Vector/)
@@ -721,12 +757,10 @@ test('HTML dashboard, TOC, findings cards and CVSS breakdown are present', () =>
   assert.match(html, /id="tools"/)
   assert.match(html, /class="data-bar sev-critical"/)
   assert.match(html, /class="status-tag tested"/)
-  assert.match(html, /id="objective"/)
-  assert.match(html, /id="verdict"/)
-  assert.match(html, /id="signoff"/)
   assert.match(html, /class="logo-box"/)
   assert.doesNotMatch(html, /id="audit"/)
   assert.doesNotMatch(html, /id="simulation"/)
+
   // Severity is never conveyed by colour alone: every badge carries text.
   assert.match(html, /class="badge sev-critical"><span class="sev-dot" aria-hidden="true"><\/span>Critical/)
 })
@@ -858,11 +892,11 @@ test('branding resolves sensible defaults and keeps only the logo placeholder', 
   // Default client copy carries usable identity fields, never raw tokens.
   assert.equal(model.branding.companyName, 'DSH Red Team')
   assert.equal(model.branding.preparedBy, 'DSH Red Team')
-  assert.equal(model.branding.reviewedBy, 'DSH Red Team')
+  assert.equal(model.branding.reviewedBy, 'Independent QA review')
   assert.equal(model.branding.contact, 'Not recorded')
   assert.equal(model.branding.website, 'Not recorded')
   assert.equal(model.branding.reportVersion, '1.0')
-  assert.equal(model.branding.clientSignOff, 'Client representative')
+  assert.equal(model.branding.clientSignOff, 'Acme Corporation authorized representative')
   assert.equal(model.branding.authorizationDate, '2026-11-20')
   assert.equal(model.branding.reportId, 'ENG-2026-0042')
   for (const token of BRANDING_TOKENS) {

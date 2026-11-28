@@ -41,7 +41,7 @@ remembered per session.
 │ Full PTES chain inside the accepted RoE · SAFE stays opt-in   │
 ├───────────────────────────────────────────────────────────────┤
 │ PHASES                 │ Flow  Activity 2  Findings 1  Assets  │
-│                        │ Report  Team 3  Audit                 │
+│                        │ OSINT  Report  Team 3  Audit          │
 │ ● Pre-engagement       │ ─────────────────────────────────────  │
 │ ✓ Recon                │ acceptance banner                     │
 │ ○ Enumeration          │ graph / table / report / audit body    │
@@ -95,6 +95,23 @@ into the report. Add findings from the agent side with `pentest_add_finding`, or
 
 Hosts, URLs, services, accounts, cloud resources, data stores, mobile apps and LLM endpoints, with
 port, service and technology metadata. API discovery adds endpoints here automatically.
+
+### OSINT
+
+The intelligence board for everything the OSINT layer recorded — no lookup starts here, it only
+renders what is in the snapshot.
+
+- **Rows** — one per IP, CIDR, domain or hostname target with a kind badge, its identity fields
+  (ASN, country, ISP/organisation, reverse DNS), reputation/blacklist entries, the sources that
+  answered, when it was last updated, and a confidence indicator.
+- **Kind filter** — All / IP / CIDR / Domain / Hostname; counts update per filter.
+- **Connections** — related graph nodes (facts, assets, findings) for the selected target, so an
+  OSINT result can be followed into the engagement.
+- **Empty state** — when nothing has been collected the tab says so and names the next action
+  (run `pentest_osint` for an in-scope target, or configure a service) instead of showing a
+  template.
+- **OSINT report** — generates the standalone Markdown/HTML/JSON intelligence report from the
+  recorded data.
 
 ### Report
 
@@ -168,6 +185,24 @@ a configured Host model route; the request contains only the text you typed.
 
 Scope can be edited later; acceptance survives a scope edit, and both changes are audited.
 
+**Scope proposals** lists what an agent discovered and asked to add. Each entry shows the target,
+its status (`pending`, `applied`, `rejected`), the root it matched or missed, the discovering
+source (fact id, evidence id, note), confidence, reason and time. An expansion that sits inside an
+authorized target/CIDR/domain root is applied automatically and appears as `applied`; anything
+outside every root waits as `pending` until you press **Approve** or **Reject**. Exclusions and
+cloud-metadata endpoints are never expandable, and the RoE acceptance is not reset.
+
+**Stop** and **Restart from scratch** manage the engagement lifecycle:
+
+- **Stop** kills active tool runs, interrupts tracked native agents, blocks the running phase and
+  denies pending approvals; findings, evidence and the audit trail are kept.
+- **Restart from scratch** archives the old state and artifacts under
+  `$DSH_HOME/redteam/archives/<session>/<engagement>-<timestamp>/`, keeps the scope, client and
+  accepted RoE, and starts a new engagement id with no findings, tool runs, reports, plan or team
+  board. Edit the scope while stopped, then restart to begin again from pre-engagement.
+
+Both actions ask for confirmation and are audited.
+
 ![Scope and RoE](images/scope-light.png)
 
 ### Tool manager
@@ -199,7 +234,7 @@ Scope can be edited later; acceptance survives a scope edit, and both changes ar
 
 ### OSINT
 
-- 36 services with configured/unconfigured state, source of the key, quota where the
+- 39 services with configured/unconfigured state, source of the key, quota where the
   provider reports it, and the last error.
 - Set a key in the drawer: it is written through the DSH credential service when available,
   otherwise to a 0600 env file. Values are never displayed again.
@@ -211,8 +246,15 @@ Scope can be edited later; acceptance survives a scope edit, and both changes ar
 - **Dark-web** search uses a clearnet Ahmia index by default; fetching a `.onion` URL needs
   `osint.enableOnionFetch: true` plus a loopback Tor proxy, and is one explicit query at a time.
 - Illegal query categories are refused locally with `policy-blocked` before any request.
-- The agent reaches the same layer through `pentest_skills` and `pentest_osint`; the skills
-  drawer is not a separate UI surface, so playbooks are inspected with the tool or the docs.
+- **Enrichment** turns one in-scope IP, CIDR, domain or hostname into a report-ready model
+  (ASN/prefix, country/city, ISP, PTR, hostnames, related domains, certificate subdomains,
+  third-party port observations, reputation, sources, confidence and limits) without scanning or
+  connecting to the target. It refuses out-of-scope targets and caps CIDR samples.
+- **OSINT report** writes the standalone Markdown/HTML/JSON report from the recorded data.
+- Results land in the **OSINT** tab, which is the read-only board — the drawer is for configuring
+  and running a lookup, the tab is for reading what was collected.
+- The agent reaches the same layer through `pentest_osint`, `pentest_osint_enrich` and
+  `pentest_osint_report`; playbooks are inspected with `pentest_skills` or the docs.
 
 ![OSINT](images/osint-light.png)
 

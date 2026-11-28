@@ -270,7 +270,7 @@ test('findingsCsv quotes separators and newlines', () => {
   ])
   assert.match(csv, /"A, B"/)
   assert.match(csv, /"line1\nline2"/)
-  assert.match(csv, /^id,title,severity/)
+  assert.match(csv, /^id,display_id,title,severity/)
 })
 
 test('assembleBundle packs reports, evidence, state and a verifying manifest', () => {
@@ -589,7 +589,7 @@ test('DOCX uses effective classification/distribution and keeps tokens opt-in', 
   assert.ok(document.includes('DSH Red Team'), 'default prepared-by/company resolve to the generator identity')
   assert.ok(document.includes('Not recorded'))
   assert.ok(document.includes('Not recorded'))
-  assert.ok(document.includes('Client representative'))
+  assert.ok(document.includes('authorized representative'))
   assert.ok(document.includes('ENG-2026-0042'), 'default report id follows the engagement id')
   assert.ok(document.includes('2026-11-20'), 'default authorization date follows the report date')
   assert.ok(document.includes('CONFIDENTIAL'))

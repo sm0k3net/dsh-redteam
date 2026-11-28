@@ -98,16 +98,28 @@ trail, and is deterministic for the same recorded state. The vault-only
   styles, A4 pages, PAGE/NUMPAGES headers/footers and captioned PNG evidence images;
 - **Slides** — a Markdown outline suitable for a deck.
 
-Sections, in order: document control and contents, executive summary with a dashboard (risk
-index, severity mix, phase/WSTG/evidence coverage, recorded attack path), scope, methodology,
-risk, findings with CVSS base-metric breakdown and remediation/retest registers, narrative,
-simulation, compliance and audit. Findings carry severity, CVSS and vector, CWE, OWASP, WSTG ids,
+Sections, in order: document control and contents, executive brief (business verdict, the three
+issues that matter, what to fix first, scope/coverage and evidence confidence), scope, methodology,
+findings as primary cards (CVSS base-metric breakdown, mappings, evidence, reproduction,
+remediation/retest registers), then risk posture, narrative, simulation, compliance and audit as
+collapsed secondary sections. The HTML brief keeps detail behind a native per-finding disclosure,
+expands everything for print, and uses stable `F-01` finding ids with absolute anchors. Findings carry severity, CVSS and vector, CWE, OWASP, WSTG ids,
 evidence excerpts, remediation and, when `pentest_verify` has run, the deterministic verdict with
 its confidence and checks. A retest verdict appears in the retest register and on the finding. The risk index and recommended SLAs are additive triage aids,
 not CVSS or client-agreed values. The audit appendix is the bounded tail (400 entries) of the
 same append-only trail, and the evidence register is capped at 200 rows with an explicit
 truncation line when there are more. English and Russian templates are built in, independent of
 the UI language.
+
+## Standalone OSINT report
+
+Separate from the six engagement formats, `pentest_osint_report` writes a Markdown, HTML or JSON
+intelligence deliverable (`lib/host/osint-report.js`) from stored facts and enrichment results:
+scope and authorisation, summary, IP/CIDR table (ASN, country/city, ISP, rDNS, observed ports,
+reputation, confidence, sources), domains/hostnames (resolved IPs, NS/MX, SPF/DMARC), certificates,
+relationships, confidence basis, sources and timestamps, lookup history, observations and
+limitations. It is deterministic, escaped per format, scrubbed of secrets, writes no network call,
+and never overwrites an existing file. It also has its own action in the OSINT tab.
 
 ## Deterministic validation and retest
 

@@ -16,7 +16,7 @@ Small, self-contained improvements that fit the current architecture.
 - **Report templates.** The report model has a fixed section order and two languages. Candidate:
   selectable templates (short executive, full technical) and a per-engagement title page/branding
   field, without letting a template bypass the audit appendix or disclaimer.
-- **More OSINT connectors.** 36 connectors ship today. Candidates are services operators
+- **More OSINT connectors.** 39 connectors ship today. Candidates are services operators
   repeatedly ask for, each with the same rules: key or explicit "not configured", no fabrication,
   facts capped, keys redacted.
 - **Wordlist quality of life.** Larger optional directory/DNS downloads, category import from a

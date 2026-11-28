@@ -60,6 +60,8 @@ RT.TabBody = function (props) {
   var engagement = snapshot.engagement || {}
   var phases = snapshot.phases || []
   var pending = (snapshot.approvals || []).filter(function (item) { return item.status === 'pending' })
+  var osintModel = RT.osintModel && typeof RT.osintModel.collect === 'function' ? RT.osintModel.collect(snapshot) : null
+  var osintCount = osintModel && osintModel.items ? osintModel.items.length : 0
 
   RT.lang = lang
 
@@ -109,6 +111,7 @@ RT.TabBody = function (props) {
     { id: 'activity', label: t('tab.activity'), icon: 'list', count: (snapshot.toolRuns || []).length },
     { id: 'findings', label: t('tab.findings'), icon: 'shield', count: (snapshot.findings || []).length },
     { id: 'assets', label: t('tab.assets'), icon: 'globe', count: (snapshot.assets || []).length },
+    { id: 'osint', label: t('tab.osint'), icon: 'globe', count: osintCount },
     { id: 'report', label: t('tab.report'), icon: 'file' },
     { id: 'team', label: t('tab.team'), icon: 'users', count: rtTeamTaskCount(snapshot) },
     { id: 'audit', label: t('tab.audit'), icon: 'book' },
@@ -168,6 +171,21 @@ RT.TabBody = function (props) {
     if (tab === 'assets') {
       return h90(RT.components.Assets, { snapshot: snapshot, lang: lang, onScope: function () { setDrawer('scope') } })
     }
+    if (tab === 'osint') {
+      return h90(RT.components.OsintResults, {
+        snapshot: snapshot,
+        lang: lang,
+        onOpenServices: function () { setDrawer('osint') },
+        onOpenNode: function (id) {
+          setSelectedId(id)
+          setTab('flow')
+        },
+        onReload: function () { live.reload() },
+        onReport: function () {
+          actWithToast('osintReport', {}, 'OSINT report generated.').catch(function () {})
+        },
+      })
+    }
     if (tab === 'report') {
       return h90(RT.components.ReportPanel, {
         snapshot: snapshot, lang: lang, sessionId: sessionId, t: t,
@@ -204,6 +222,7 @@ RT.TabBody = function (props) {
         node: (snapshot.nodes || []).filter(function (node) { return node.id === selectedId })[0],
         snapshot: snapshot,
         lang: lang,
+        onNavigate: function (id) { setSelectedId(id) },
         onClose: function () { setSelectedId(null) },
       }) : null,
     )

@@ -26,6 +26,11 @@ before filing an issue.
 | Browser launch fails immediately | Chromium sandbox unavailable in this environment | The launch retries with `--no-sandbox`; force it with `browser.noSandbox: true`. |
 | Navigation blocked as out of scope | Host not in scope, excluded, or metadata address | Add the target as the operator; check exclusions. |
 | OSINT returns `not-configured` | No key for that connector | Set the key in the OSINT drawer or the environment. |
+| Enrichment returns `out-of-scope` | The target is outside every supplied scope entry | Add the target as the operator, or (with written authorization) pass `allowOutOfScope: true`. |
+| Enrichment returns `scope-required` | `osint.enforceOsintScope: true` and no scope was supplied | Pass `{targets,cidrs,domains,exclusions}` or disable the gate for trusted sessions. |
+| Enrichment returns `cidr-too-large` | The IPv6 block is wider than /120 | Enrich a single address or a narrower prefix. |
+| OSINT tab is empty although lookups ran | No OSINT facts/enrichment were stored for this session, or no lookup reached a recording connector | Run `pentest_osint`/`pentest_osint_enrich` for an in-scope target and reload; the tab never shows placeholders. |
+| Team tab or engagement reports survive a **Restart from scratch** | Old artifacts were archived, not deleted, and the panel is showing the previous page state | Reload the page; the archive is under `$DSH_HOME/redteam/archives/<session>/` if you need the old files. |
 | AI wordlists report unavailable | No Host model route selected, or the feature is disabled | Configure a default model or `aiEnhancement.provider` and `model`. |
 | Report generation fails | Report engine unavailable, or the font is missing for PDF | Check the `[dsh-redteam]` log; install DejaVu fonts. |
 | PDF opens blank | The report reflects an empty store, or the font failed | Check the file size, then `pdftotext -layout`. |

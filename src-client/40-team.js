@@ -324,6 +324,10 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return run('teamPlan', {}, 'team.planned')
   }
 
+  function launchAgent() {
+    return run('launchAgent', {}, 'team.launched')
+  }
+
   function selectTask(task) {
     setSelectedId(task && task.id ? String(task.id) : null)
     setStatusDraft(teamStatusKey(task && task.status))
@@ -540,6 +544,15 @@ RT.components.TeamPanel = function TeamPanel(props) {
       h40('span', { className: 'rt-chip' }, t('team.tasks') + ': ' + tasks.length),
       h40('span', { className: 'rt-chip' }, t('team.maxParallel') + ': ' + String((plan && plan.parallel && plan.parallel.max) || (team && team.maxParallel) || '—')),
       h40('span', { className: 'rt-spacer' }),
+      snapshot.engagement && snapshot.engagement.startedAt && !(snapshot.toolRuns || []).length
+        ? h40(RT.Btn, {
+          size: 'sm',
+          disabled: pending,
+          ariaLabel: t('team.launchAgent'),
+          title: t('team.launchHint'),
+          onClick: launchAgent,
+        }, busy === 'launchAgent' ? t('team.launching') : t('team.launchAgent'))
+        : null,
       h40(RT.Btn, {
         size: 'sm',
         variant: 'primary',

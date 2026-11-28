@@ -264,7 +264,7 @@ test('the changed fragments parse and the build order matches the artifact order
   const files = readdirSync(sourceDir).filter(name => name.endsWith('.js')).sort()
   assert.deepEqual(files, [
     '00-core.js', '10-flow.js', '20-ui.js', '30-drawers.js', '40-browser.js',
-    '40-team.js', '50-api.js', '60-evidence.js', '70-topology.js', '90-app.js', '99-register.js',
+    '40-team.js', '45-osint.js', '50-api.js', '60-evidence.js', '70-topology.js', '90-app.js', '99-register.js',
   ], 'build-client.mjs concatenates sorted source names')
 
   for (const fragment of [rawCore, rawPhases, rawDrawers, rawApp, rawTeam]) {
@@ -1194,4 +1194,26 @@ test('doctrine contains a mandatory delegation protocol with native tools and ro
   }
   assert.ok(!/TODO|TBD/.test(en), 'the protocol must not contain placeholders')
   assert.ok(!/TODO|TBD/.test(ru))
+})
+
+test('starting an engagement also asks the Host to launch the native agent', () => {
+  assert.match(
+    rawDrawers,
+    /props\.act\('launchAgent', \{\}\)/,
+    'the scope drawer must launch the agent immediately after a first start',
+  )
+  assert.match(
+    rawDrawers,
+    /var wasStarted = started/,
+    'the drawer must not relaunch an already-started engagement on Update scope',
+  )
+  const rawTeam = readFileSync(join(sourceDir, '40-team.js'), 'utf8')
+  assert.match(rawTeam, /function launchAgent\(\)/, 'the Team tab exposes a recovery Launch agent action')
+})
+
+test('scope drawer exposes explicit Stop and Restart lifecycle actions', () => {
+  assert.match(rawDrawers, /props\.act\('stopEngagement', \{\}\)/, 'Stop must call the engine stop action')
+  assert.match(rawDrawers, /props\.act\('restartEngagement', \{\}\)/, 'Restart must call the engine restart action')
+  assert.match(rawDrawers, /scope\.stopConfirm/, 'Stop needs an explicit confirmation')
+  assert.match(rawDrawers, /scope\.restartConfirm/, 'Restart needs an explicit confirmation')
 })

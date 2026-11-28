@@ -228,9 +228,11 @@ test('English client PDF carries branding placeholders, charts and template fiel
   // Template fields page and unbranded placeholders.
   assert.ok(text.includes('TEMPLATE FIELDS'))
   assert.ok(text.includes('DELETE BEFORE DELIVERY'))
-  for (const token of ['[COMPANY LOGO]', '[COMPANY NAME]', '[PREPARED BY]', '[DISTRIBUTION]', '[REPORT ID]']) {
+  for (const token of ['[COMPANY LOGO]']) {
     assert.ok(text.includes(token), `PDF is missing placeholder ${token}`)
   }
+  assert.ok(text.includes('DSH Red Team'), 'PDF renders default branding')
+  assert.ok(text.includes('Independent QA review'), 'PDF renders the reviewer default')
 
   // Internal process is not part of the client PDF.
   for (const phrase of ['Attack Simulation', 'Attack Narrative', 'Engagement timeline', 'Approvals', 'run-whatweb']) {
@@ -288,7 +290,7 @@ test('default PDF resolves branding defaults and keeps evidence links friendly',
     'DSH Red Team',
     'Not recorded',
     'Not recorded',
-    'Client representative',
+    'Acme Corporation authorized representative',
     'ENG-2026-0042',
     '2026-11-20',
   ]) {

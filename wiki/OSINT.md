@@ -1,7 +1,8 @@
 # OSINT
 
-36 connectors turn a domain, IP, CVE, email, username or organisation into normalised facts in
-the engagement graph. Free services work without a key, keyed services fail with an explicit
+39 connectors turn a domain, IP, CVE, email, username or organisation into normalised facts in
+the engagement graph, and passive enrichment turns those facts into a report-ready intelligence
+model. Free services work without a key, keyed services fail with an explicit
 "not configured" result instead of guessing, and credential values never reach the page, a tool
 result, the audit trail or a report.
 
@@ -33,6 +34,47 @@ lower rate limit, and uses the key when present.
 | `leakcheck` | Breach exposure for an email, domain or username | `LEAKCHECK_API_KEY` | required |
 | `github-advisories` | GHSA and CVE advisories for a package, CVE or keyword | `GITHUB_TOKEN` | optional |
 | `exploitdb` | Local exploit records for a product or CVE | — | keyless |
+
+## Added in 1.3
+
+Three keyless connectors join the catalogue (39 total), plus the enrichment pipelines and the
+standalone OSINT report:
+
+| Id | Answers | Key | Group |
+|---|---|---|---|
+| `team-cymru` | Origin AS and announced prefix for an IP (DNS TXT) | — (DNS) | recon |
+| `spamhaus` | DNSBL reputation for an IP or domain | — (DNS) | threat-intel |
+| `urlhaus` | Whether a URL or host appears in the URLhaus malware corpus | — | threat-intel |
+
+A missing DNS answer means "not observed here", never "clean"; public resolvers are often blocked
+by Spamhaus and answer `127.255.255.x`. URLhaus "no result" only means "not in URLhaus".
+
+### Passive enrichment
+
+`pentest_osint_enrich` (Host: `enrich()`, `enrichIp()`, `enrichCidr()`, `enrichDomain()`) combines
+the connectors above into one model for a single in-scope IP, CIDR, domain or hostname:
+
+- **IP / CIDR** — ASN, announced prefix, country/city, ISP/organisation, PTR, observed hostnames,
+  related domains, third-party port observations, CVE ids and reputation (AbuseIPDB, VirusTotal,
+  OTX, Spamhaus, URLhaus, GreyNoise, Shodan/InternetDB, Censys, ipinfo, RDAP). A CIDR is sampled
+  (16 addresses by default, 256 hard cap; network/broadcast excluded for prefixes <= /30) and
+  marked `sampled` when larger; IPv6 blocks wider than /120 are refused with `cidr-too-large`.
+- **Domain** — A/AAAA (bounded to four addresses), origin ASN, MX, NS, TXT/SPF, `_dmarc` (report
+  addresses redacted), crt.sh subdomains, SecurityTrails samples, urlscan domains/IPs, OTX and
+  VirusTotal reputation, RDAP registration dates.
+- **Provenance** — every value carries a per-source record (`id`, `ok`, `at`, `error`, `detail`), a
+  `fieldSources` map, a heuristic `confidence` (`score`/`label`/`basis`) and a `limitations` array.
+- **Safety** — it never scans or connects to the target, refuses an out-of-scope target
+  (`out-of-scope`) unless `allowOutOfScope: true` is explicit, and `osint.enforceOsintScope: true`
+  makes a scope mandatory (`scope-required`). Exclusions cannot be overridden.
+
+### Standalone OSINT report
+
+`pentest_osint_report` renders stored facts and enrichment results as Markdown, HTML or JSON
+(`lib/host/osint-report.js`) — no network or DNS call, no evidence-vault read. Sections: scope and
+authorisation, summary, IP/CIDR table, domains and hostnames, certificates, relationships,
+confidence basis, sources and timestamps, lookup history, observations and limitations. Output is
+deterministic, escaped per format, secret-scrubbed and never overwrites an existing file.
 
 ## Added in 1.1
 

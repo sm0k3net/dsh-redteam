@@ -198,6 +198,7 @@ RT.dicts.en = {
   'tab.activity': 'Activity',
   'tab.findings': 'Findings',
   'tab.assets': 'Assets',
+  'tab.osint': 'OSINT',
   'tab.report': 'Report',
   'tab.team': 'Team',
   'tab.audit': 'Audit',
@@ -265,6 +266,12 @@ RT.dicts.en = {
   'flow.zoomIn': 'Zoom in',
   'flow.zoomOut': 'Zoom out',
   'flow.legend': 'Legend',
+  'flow.links': '{n} links',
+  'flow.confidence': 'Confidence',
+  'flow.sectionEmpty': 'No {type} in this graph yet',
+  'flow.stack': 'stacked',
+  'flow.stackHint': 'Stacked layout keeps every card readable in a narrow pane',
+  'flow.stackFitHint': 'Reset the stacked zoom and return to the first section',
   'flow.more': '+{n} more nodes not drawn',
   'flow.filtered': 'Filtered by phase',
   'flow.node.goal': 'Goal',
@@ -288,6 +295,7 @@ RT.dicts.en = {
   'inspector.exit': 'Exit code',
   'inspector.output': 'Output',
   'inspector.meta': 'Raw metadata',
+  'inspector.connections': 'Connections',
   'inspector.close': 'Close inspector',
   'inspector.empty': 'Select a node to inspect it.',
   'activity.title': 'Tool activity',
@@ -473,6 +481,63 @@ RT.dicts.en = {
   'osint.configuredVia': 'via {source}',
   'osint.facts': '{n} facts recorded',
   'osint.lookupFailed': 'Lookup failed',
+  'osint.results': 'OSINT results',
+  'osint.resultsSubtitle': 'IP, CIDR, domain and hostname intelligence collected for this engagement.',
+  'osint.resultsCount': '{n} results',
+  'osint.resultsOne': '{n} result',
+  'osint.resultsShort': 'results',
+  'osint.resultsShortOne': 'result',
+  'osint.resultsEmpty': 'No OSINT results yet',
+  'osint.resultsEmptyHint': 'Run pentest_osint for an in-scope target, or configure an OSINT service. Results are collected from the snapshot; nothing is pre-filled.',
+  'osint.resultsEmptyServicesHint': 'OSINT services are configured. Run a lookup from the OSINT services drawer; recorded IP, CIDR, domain and hostname facts appear here.',
+  'osint.allKinds': 'All',
+  'osint.kindFilter': 'Result type',
+  'osint.kind.ip': 'IP',
+  'osint.kind.cidr': 'CIDR',
+  'osint.kind.domain': 'Domain',
+  'osint.kind.hostname': 'Hostname',
+  'osint.kind.target': 'Target',
+  'osint.targets': 'targets',
+  'osint.targetOne': '{n} target',
+  'osint.targetShortOne': 'target',
+  'osint.sources': 'Sources',
+  'osint.sourcesShort': 'sources',
+  'osint.sourceCount': '{n} sources',
+  'osint.sourceOne': '{n} source',
+  'osint.sourceShortOne': 'source',
+  'osint.sourceEmpty': 'No source recorded.',
+  'osint.relationCount': '{n} connections',
+  'osint.relationOne': '{n} connection',
+  'osint.relationShort': '{n} links',
+  'osint.relationShortOne': '{n} link',
+  'osint.relationships': 'Connections',
+  'osint.noRelationships': 'No graph connections for this target.',
+  'osint.identity': 'Identity',
+  'osint.asn': 'ASN',
+  'osint.country': 'Country',
+  'osint.isp': 'ISP / organisation',
+  'osint.ptr': 'Reverse DNS',
+  'osint.status': 'Status',
+  'osint.updated': 'Updated',
+  'osint.confidence': 'Confidence',
+  'osint.reputation': 'Reputation',
+  'osint.malware': 'Malware',
+  'osint.blacklists': 'Blacklists',
+  'osint.score': 'Score',
+  'osint.hostnames': 'Hostnames',
+  'osint.domains': 'Domains',
+  'osint.attributes': 'Attributes',
+  'osint.raw': 'Raw metadata',
+  'osint.detail': 'OSINT result detail',
+  'osint.openServices': 'OSINT services',
+  'osint.report': 'OSINT report',
+  'osint.openSource': 'open',
+  'osint.lookups': 'Recent lookups',
+  'osint.lookupOk': 'ok',
+  'osint.searchPlaceholder': 'Filter by target, ASN, source or country',
+  'osint.clearFilter': 'Clear filter',
+  'osint.noMatch': 'No result matches this filter.',
+  'osint.evidence': 'Evidence',
   'mode.title': 'Security mode',
   'mode.safe': 'SAFE',
   'mode.default': 'DEFAULT',
@@ -533,11 +598,16 @@ RT.dicts.en = {
   'scope.domains': 'Domains',
   'scope.exclusions': 'Exclusions',
   'scope.save': 'Save scope',
+  'scope.lifecycle': 'Engagement controls',
+  'scope.stop': 'Stop engagement',
+  'scope.stopConfirm': 'Stop all active work now? Current evidence and findings are kept; the engagement can be restarted from scratch with the same scope.',
+  'scope.restart': 'Restart from scratch',
+  'scope.restartConfirm': 'Restart from scratch with the current scope? The current state is archived first; findings, evidence, reports, plan and team board are cleared.',
   'scope.placeholder': 'One entry per line',
   'scope.name': 'Engagement name',
   'scope.client': 'Client',
   'start.title': 'Start an engagement',
-  'start.hint': 'Define the authorized scope. The agent can also start it with pentest_start_engagement.',
+  'start.hint': 'Define the authorized scope. Saving starts the engagement and launches the native Red Team agent; if it is unavailable, use Team → Launch agent.',
   'start.name': 'Engagement name',
   'start.client': 'Client / owner',
   'start.targets': 'Targets (one per line)',
@@ -548,6 +618,10 @@ RT.dicts.en = {
   'start.starting': 'Starting…',
   'team.title': 'Agent team',
   'team.plan': 'Plan team',
+  'team.launchAgent': 'Launch agent',
+  'team.launching': 'Launching…',
+  'team.launched': 'Agent launched.',
+  'team.launchHint': 'Start the native Red Team agent for this engagement.',
   'team.planning': 'Planning…',
   'team.planned': 'Plan ready',
   'team.empty': 'No team plan yet',
@@ -811,6 +885,7 @@ RT.dicts.ru = {
   'tab.activity': 'Активность',
   'tab.findings': 'Находки',
   'tab.assets': 'Активы',
+  'tab.osint': 'OSINT',
   'tab.report': 'Отчёт',
   'tab.team': 'Команда',
   'tab.audit': 'Аудит',
@@ -878,6 +953,12 @@ RT.dicts.ru = {
   'flow.zoomIn': 'Приблизить',
   'flow.zoomOut': 'Отдалить',
   'flow.legend': 'Обозначения',
+  'flow.links': 'связей: {n}',
+  'flow.confidence': 'Достоверность',
+  'flow.sectionEmpty': 'В графе пока нет раздела «{type}»',
+  'flow.stack': 'стек',
+  'flow.stackHint': 'Стековая раскладка сохраняет читаемость карточек в узкой панели',
+  'flow.stackFitHint': 'Сбросить масштаб стека и вернуться к первому разделу',
   'flow.more': '+{n} узлов не показано',
   'flow.filtered': 'Фильтр по фазе',
   'flow.node.goal': 'Цель',
@@ -901,6 +982,7 @@ RT.dicts.ru = {
   'inspector.exit': 'Код возврата',
   'inspector.output': 'Вывод',
   'inspector.meta': 'Метаданные',
+  'inspector.connections': 'Связи',
   'inspector.close': 'Закрыть инспектор',
   'inspector.empty': 'Выберите узел для просмотра.',
   'activity.title': 'Активность инструментов',
@@ -1086,6 +1168,63 @@ RT.dicts.ru = {
   'osint.configuredVia': 'источник: {source}',
   'osint.facts': 'Записано фактов: {n}',
   'osint.lookupFailed': 'Запрос не выполнен',
+  'osint.results': 'Результаты OSINT',
+  'osint.report': 'OSINT-отчёт',
+  'osint.resultsSubtitle': 'Разведданные по IP, CIDR, доменам и хостам, собранные в рамках этих работ.',
+  'osint.resultsCount': '{n} результатов',
+  'osint.resultsOne': '{n} результат',
+  'osint.resultsShort': 'результатов',
+  'osint.resultsShortOne': 'результат',
+  'osint.resultsEmpty': 'Результатов OSINT пока нет',
+  'osint.resultsEmptyHint': 'Запустите pentest_osint для цели в скоупе или настройте сервис OSINT. Результаты берутся из снимка состояния, ничего не подставляется заранее.',
+  'osint.resultsEmptyServicesHint': 'Сервисы OSINT настроены. Выполните запрос в панели сервисов OSINT; записанные факты по IP, CIDR, доменам и хостам появятся здесь.',
+  'osint.allKinds': 'Все',
+  'osint.kindFilter': 'Тип результата',
+  'osint.kind.ip': 'IP',
+  'osint.kind.cidr': 'CIDR',
+  'osint.kind.domain': 'Домен',
+  'osint.kind.hostname': 'Хост',
+  'osint.kind.target': 'Цель',
+  'osint.targets': 'целей',
+  'osint.targetOne': '{n} цель',
+  'osint.targetShortOne': 'цель',
+  'osint.sources': 'Источники',
+  'osint.sourcesShort': 'источников',
+  'osint.sourceCount': '{n} источников',
+  'osint.sourceOne': '{n} источник',
+  'osint.sourceShortOne': 'источник',
+  'osint.sourceEmpty': 'Источник не записан.',
+  'osint.relationCount': '{n} связей',
+  'osint.relationOne': '{n} связь',
+  'osint.relationShort': '{n} связей',
+  'osint.relationShortOne': '{n} связь',
+  'osint.relationships': 'Связи',
+  'osint.noRelationships': 'Связей с графом для этой цели нет.',
+  'osint.identity': 'Идентификация',
+  'osint.asn': 'ASN',
+  'osint.country': 'Страна',
+  'osint.isp': 'ISP / организация',
+  'osint.ptr': 'Обратный DNS',
+  'osint.status': 'Статус',
+  'osint.updated': 'Обновлено',
+  'osint.confidence': 'Достоверность',
+  'osint.reputation': 'Репутация',
+  'osint.malware': 'Вредоносное ПО',
+  'osint.blacklists': 'Чёрные списки',
+  'osint.score': 'Оценка',
+  'osint.hostnames': 'Хосты',
+  'osint.domains': 'Домены',
+  'osint.attributes': 'Атрибуты',
+  'osint.raw': 'Исходные метаданные',
+  'osint.detail': 'Детали результата OSINT',
+  'osint.openServices': 'Сервисы OSINT',
+  'osint.openSource': 'открыть',
+  'osint.lookups': 'Последние запросы',
+  'osint.lookupOk': 'успешно',
+  'osint.searchPlaceholder': 'Фильтр по цели, ASN, источнику или стране',
+  'osint.clearFilter': 'Сбросить фильтр',
+  'osint.noMatch': 'Ни один результат не подходит под фильтр.',
+  'osint.evidence': 'Доказательство',
   'mode.title': 'Режим безопасности',
   'mode.safe': 'SAFE',
   'mode.default': 'DEFAULT',
@@ -1146,6 +1285,11 @@ RT.dicts.ru = {
   'scope.domains': 'Домены',
   'scope.exclusions': 'Исключения',
   'scope.save': 'Сохранить скоуп',
+  'scope.lifecycle': 'Управление проектом',
+  'scope.stop': 'Остановить проект',
+  'scope.stopConfirm': 'Остановить все активные работы? Доказательства и находки сохранятся; проект можно перезапустить с тем же скоупом.',
+  'scope.restart': 'Начать заново',
+  'scope.restartConfirm': 'Начать заново с текущим скоупом? Текущее состояние сначала архивируется; находки, доказательства, отчёты, план и команда будут очищены.',
   'scope.placeholder': 'По одному значению в строке',
   'scope.name': 'Название работ',
   'scope.client': 'Клиент',
@@ -1161,6 +1305,10 @@ RT.dicts.ru = {
   'start.starting': 'Запуск…',
   'team.title': 'Команда агентов',
   'team.plan': 'Спланировать команду',
+  'team.launchAgent': 'Запустить агента',
+  'team.launching': 'Запуск…',
+  'team.launched': 'Агент запущен.',
+  'team.launchHint': 'Запустить нативного Red Team агента для этого проекта.',
   'team.planning': 'Планирование…',
   'team.planned': 'План готов',
   'team.empty': 'Плана команды пока нет',
@@ -1618,6 +1766,12 @@ RT.css = [
   '#rt-tabpanel-flow{display:flex;flex-direction:column;overflow:hidden;}',
   '#rt-tabpanel-flow>div{display:flex;flex-direction:column;flex:1 1 auto;min-height:0!important;height:auto;}',
   '#rt-tabpanel-flow .rt-flow-root{flex:1 1 auto;min-height:0;}',
+  /* The OSINT board owns its own scroll regions: the result grid scrolls while
+     the header and filters stay pinned, and the detail panel overlays the grid
+     instead of reflowing it. */
+  '#rt-tabpanel-osint{display:flex;flex-direction:column;overflow:hidden;}',
+  '#rt-tabpanel-osint>div{display:flex;flex-direction:column;flex:1 1 auto;min-height:0!important;height:auto;}',
+  '#rt-tabpanel-osint .rt-osint{flex:1 1 auto;min-height:0;}',
   '.rt-status-strip{display:flex;align-items:center;gap:8px;min-height:32px;max-height:32px;padding:0 10px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);background:color-mix(in srgb,var(--dsw-alias-bg-base,#16181d) 88%,var(--dsw-alias-bg-layer-1,#1d2026));font-size:11.5px;flex:none;overflow:hidden;}',
   '.rt-status-strip .rt-progress{height:4px;min-width:44px;max-width:140px;}',
   '.rt-status-strip .rt-btn.sm{padding:2px 6px;font-size:11.5px;}',
@@ -1750,6 +1904,96 @@ RT.css = [
   '@container rt-root (max-width: 560px){.rt-drawer{width:100%;max-width:100%;border-left:0}.rt-drawer-head{padding:7px 10px}.rt-drawer-body{padding:9px 10px}.rt-overlay .rt-modal{width:100%}}',
   '@container rt-root (max-width: 420px){.rt-header{padding:8px 9px}.rt-team-cards{grid-template-columns:1fr}.rt-team-head{padding:7px 8px}.rt-team-section{padding:8px}.rt-team-budget{grid-template-columns:52px minmax(30px,1fr) auto}.rt-grid2{grid-template-columns:1fr}.rt-kv{grid-template-columns:minmax(66px,88px) minmax(0,1fr)}.rt-status-strip{padding:0 7px;gap:5px}.rt-status-strip .rt-phase-chip,.rt-strip-note{display:none}.rt-progress-value{min-width:28px}.rt-banner{font-size:11.5px;padding:4px 8px}.rt-tab{padding:7px 7px}}',
   '@media (max-width:560px){.rt-drawer{width:100vw;max-width:100vw;border-left:0}.rt-drawer-body{padding:8px 10px}}',
+  '.rt-osint{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0;color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px}',
+  '.rt-osint-head{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:9px 10px 7px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));flex:none;min-width:0}',
+  '.rt-osint-head-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 240px}',
+  '.rt-osint-title{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:650}',
+  '.rt-osint-title svg{color:var(--rt-accent,var(--dsw-alias-state-business-primary,#3b82f6));flex:none}',
+  '.rt-osint-subtitle{margin:0;font-size:11px;line-height:1.45;color:var(--dsw-alias-label-secondary,currentColor);overflow-wrap:anywhere}',
+  '.rt-osint-head-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}',
+  '.rt-osint-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.18));flex:none;min-width:0}',
+  '.rt-osint-filters{display:flex;align-items:center;gap:3px;flex-wrap:wrap;min-width:0}',
+  '.rt-osint-filter{appearance:none;-webkit-appearance:none;border:1px solid transparent;background:transparent;color:var(--dsw-alias-label-secondary,currentColor);border-radius:999px;padding:2px 8px;font:inherit;font-size:11.5px;line-height:1.5;cursor:pointer;white-space:nowrap;transition:background .14s ease,color .14s ease,border-color .14s ease}',
+  '.rt-osint-filter:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12));color:var(--dsw-alias-label-primary,currentColor)}',
+  '.rt-osint-filter[aria-pressed="true"]{border-color:var(--dsw-alias-border-l2,rgba(127,127,127,.32));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.14));color:var(--dsw-alias-label-primary,currentColor);font-weight:600}',
+  '.rt-osint-filter:focus-visible{outline:2px solid var(--rt-accent,var(--dsw-alias-brand-primary,#4f8cff));outline-offset:1px}',
+  '.rt-osint-search{flex:1 1 170px;min-width:120px;max-width:320px}',
+  '.rt-osint-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.16));font-size:11.5px;color:var(--dsw-alias-label-secondary,currentColor);flex:none;min-width:0}',
+  '.rt-osint-stats b{color:var(--dsw-alias-label-primary,currentColor);font-variant-numeric:tabular-nums;font-weight:650}',
+  '.rt-osint-stats-sep{width:1px;height:10px;background:var(--dsw-alias-border-l1,rgba(127,127,127,.34))}',
+  '.rt-osint-body{position:relative;display:flex;flex:1 1 auto;min-height:0;overflow:hidden}',
+  '.rt-osint-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:7px;padding:9px;overflow:auto;align-content:start;flex:1 1 auto;min-width:0}',
+  '.rt-osint-card{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;text-align:left;font:inherit;font-size:12px;color:inherit;background:var(--dsw-alias-card-fill,var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08)));border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));border-left:3px solid var(--rt-osint-kind,var(--rt-accent));border-radius:10px;padding:8px 9px 7px;cursor:pointer;transition:border-color .14s ease,background .14s ease,box-shadow .14s ease}',
+  '.rt-osint-card:hover{border-color:var(--dsw-alias-border-l3,rgba(127,127,127,.5));background:var(--dsw-alias-card-fill-hover,var(--dsw-alias-bg-layer-2,rgba(127,127,127,.14)))}',
+  '.rt-osint-card:focus-visible{outline:2px solid var(--rt-accent,var(--dsw-alias-brand-primary,#4f8cff));outline-offset:2px}',
+  '.rt-osint-card[data-selected="true"]{border-color:var(--rt-accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rt-accent) 50%,transparent),0 6px 16px rgba(0,0,0,.18)}',
+  '.rt-osint-card-head{display:flex;align-items:center;gap:5px;min-width:0}',
+  '.rt-osint-kind{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;border:1px solid var(--rt-osint-kind,var(--rt-accent));color:var(--dsw-alias-label-primary,currentColor);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;flex:none}',
+  '.rt-osint-kind-dot{width:5px;height:5px;border-radius:50%;background:var(--rt-osint-kind,var(--rt-accent));flex:none}',
+  '.rt-osint-card-conf{margin-left:auto;font-size:11.5px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums;white-space:nowrap}',
+  '.rt-osint-target{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:650;line-height:1.35;overflow-wrap:anywhere;word-break:break-word;min-width:0;color:var(--dsw-alias-label-primary,currentColor)}',
+  '.rt-osint-card-facts{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;font-size:11.5px;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-osint-card-facts span{display:inline-flex;align-items:center;max-width:100%;padding:1px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08));overflow-wrap:anywhere;word-break:break-word}',
+  '.rt-osint-rep{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;font-size:11.5px}',
+  '.rt-osint-rep-item{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:5px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.24));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08));white-space:nowrap;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-osint-rep-item b{color:var(--dsw-alias-label-primary,currentColor);font-weight:650}',
+  '.rt-osint-rep-item[data-tone="danger"]{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 45%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 10%,transparent)}',
+  '.rt-osint-rep-item[data-tone="warn"]{border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 45%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 10%,transparent)}',
+  '.rt-osint-card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;font-size:11.5px;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-osint-card-sources{display:inline-flex;align-items:center;gap:3px;min-width:0;overflow-wrap:anywhere}',
+  '.rt-osint-card-time{white-space:nowrap;flex:none}',
+  '.rt-osint-card-relations{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}',
+  '.rt-osint-empty{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:30px 20px;text-align:center;overflow:auto;flex:1 1 auto;min-height:0}',
+  '.rt-osint-empty-icon{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px dashed var(--dsw-alias-border-l2,rgba(127,127,127,.4));color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-osint-empty-title{font-size:13.5px;font-weight:600}',
+  '.rt-osint-empty-hint{margin:0;max-width:400px;font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-osint-empty-note{margin:0;font-size:11px;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-osint-lookups{width:100%;max-width:520px;margin-top:6px;text-align:left}',
+  '.rt-osint-lookups-title{font-size:11.5px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor);margin-bottom:4px;text-align:left}',
+  '.rt-osint-lookup{display:grid;grid-template-columns:minmax(60px,100px) minmax(0,1fr) auto;gap:6px;align-items:baseline;padding:3px 0;border-top:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.16));font-size:11px;min-width:0}',
+  '.rt-osint-lookup-service{color:var(--dsw-alias-label-secondary,currentColor);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '.rt-osint-lookup-target{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;word-break:break-word;min-width:0}',
+  '.rt-osint-lookup-result{font-size:11.5px;white-space:nowrap}',
+  '.rt-osint-no-match{padding:24px 16px;text-align:center;font-size:11.5px;color:var(--dsw-alias-label-secondary,currentColor);flex:1 1 auto}',
+  '.rt-osint-detail{position:absolute;top:0;right:0;bottom:0;width:344px;max-width:calc(100% - 8px);display:flex;flex-direction:column;z-index:8;overflow:hidden;background:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-base,#16181d));border-left:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));box-shadow:-14px 0 32px rgba(0,0,0,.22);color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px}',
+  '.rt-osint-detail-head{display:flex;align-items:center;gap:7px;padding:9px 8px 9px 11px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));min-width:0}',
+  '.rt-osint-detail-head .rt-osint-kind{flex:none}',
+  '.rt-osint-detail-close{margin-left:auto;width:28px;height:28px;border-radius:7px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}',
+  '.rt-osint-detail-close:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.16))}',
+  '.rt-osint-detail-close:focus-visible{outline:2px solid var(--rt-accent);outline-offset:1px}',
+  '.rt-osint-detail-body{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 11px 20px;display:flex;flex-direction:column;gap:9px}',
+  '.rt-osint-detail-target{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere;word-break:break-word;margin:0}',
+  '.rt-osint-detail-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11.5px;color:var(--dsw-alias-label-secondary,currentColor);min-width:0}',
+  '.rt-osint-section{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.18));padding-top:8px;min-width:0}',
+  '.rt-osint-section-title{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-osint-rows{display:flex;flex-direction:column;gap:4px;min-width:0}',
+  '.rt-osint-row{display:grid;grid-template-columns:minmax(78px,102px) minmax(0,1fr);gap:8px;align-items:baseline;min-width:0}',
+  '.rt-osint-row-label{font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,currentColor);white-space:normal;overflow-wrap:anywhere;line-height:1.35}',
+  '.rt-osint-row-value{font-size:11.5px;overflow-wrap:anywhere;word-break:break-word;min-width:0}',
+  '.rt-osint-chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}',
+  '.rt-osint-chip{display:inline-flex;align-items:center;max-width:100%;padding:1px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08));font-size:11.5px;overflow-wrap:anywhere;word-break:break-word}',
+  '.rt-osint-rep-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}',
+  '.rt-osint-source{display:flex;align-items:center;gap:5px;min-width:0;font-size:11px;padding:2px 0}',
+  '.rt-osint-source a{color:var(--dsw-alias-link,var(--rt-accent));text-decoration:none;overflow-wrap:anywhere}',
+  '.rt-osint-source a:hover{text-decoration:underline}',
+  '.rt-osint-source-name{font-weight:600;flex:0 0 auto}',
+  '.rt-osint-source-time{color:var(--dsw-alias-label-tertiary,currentColor);font-size:11.5px;white-space:nowrap}',
+  '.rt-osint-rel{display:flex;align-items:center;gap:5px;width:100%;min-width:0;padding:4px 5px;border:1px solid transparent;border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:11px;text-align:left;overflow-wrap:anywhere}',
+  'button.rt-osint-rel{cursor:pointer;transition:background .14s ease,border-color .14s ease}',
+  'button.rt-osint-rel:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12));border-color:var(--dsw-alias-border-l1,rgba(127,127,127,.24))}',
+  'button.rt-osint-rel:focus-visible{outline:2px solid var(--rt-accent);outline-offset:1px}',
+  '.rt-osint-rel-type{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor);flex:0 0 auto}',
+  '.rt-osint-rel-title{min-width:0;overflow-wrap:anywhere}',
+  '.rt-osint-attribute{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:11px}',
+  '.rt-osint-attribute-label{font-size:11.5px;color:var(--dsw-alias-label-secondary,currentColor);overflow-wrap:anywhere}',
+  '.rt-osint-attribute-value{overflow-wrap:anywhere;word-break:break-word}',
+  '.rt-osint-details{border-top:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.18));padding-top:7px}',
+  '.rt-osint-details summary{cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-osint-details summary:hover{color:var(--dsw-alias-label-primary,currentColor)}',
+  '.rt-osint-pre{margin:0;padding:7px 8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));background:var(--dsw-alias-markdown-code-block,rgba(127,127,127,.08));color:var(--dsw-alias-label-primary,currentColor);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}',
+  '@container rt-root (max-width: 620px){.rt-osint-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:8px}.rt-osint-detail{width:100%;max-width:100%;border-left:0}.rt-osint-head,.rt-osint-toolbar,.rt-osint-stats{padding-left:8px;padding-right:8px}.rt-osint-row{grid-template-columns:minmax(70px,88px) minmax(0,1fr)}}',
+  '@container rt-root (max-width: 420px){.rt-osint-grid{grid-template-columns:1fr}.rt-osint-search{flex:1 1 100%;max-width:none}.rt-osint-lookup{grid-template-columns:minmax(54px,84px) minmax(0,1fr);row-gap:1px}.rt-osint-lookup-result{grid-column:2;font-size:11.5px}.rt-osint-head-actions{width:100%}.rt-osint-stats{gap:6px}.rt-osint-detail-body{padding:9px 9px 16px}}',
+  '@media (prefers-reduced-motion:reduce){.rt-osint *{transition:none!important;animation:none!important}}'
 
 ].join('\n')
 
@@ -2077,6 +2321,14 @@ var FLOW_READABLE_K = 0.7;
 var FLOW_NARROW_MAX_W = 420;
 var FLOW_NARROW_MIN_K = 0.45;
 var FLOW_NARROW_GUTTER = 24;
+/* Below this pane width five fixed columns cannot be read at a usable scale, so
+   the graph switches to the stacked layout: the same Goal -> Asset order, one
+   readable section per type. Widening the pane brings the columns back. */
+var FLOW_COLUMNS_MIN_W = 760;
+var FLOW_STACK_CARD_MIN = 260;
+var FLOW_STACK_MAX_COLS = 2;
+var FLOW_STACK_GAP = 8;
+var FLOW_STACK_PAD = 10;
 var FLOW_SEQ = 0;
 
 var FLOW_TYPE_LABEL = {
@@ -2706,6 +2958,149 @@ function flowLayout(allNodes, allEdges, dense, options) {
   };
 }
 
+/* Stacked layout for narrow panes. The five type groups keep the same
+   Goal -> Intent -> Fact -> Finding -> Asset order, but become full-width
+   sections with one or two readable cards per row. It returns the same shape
+   as flowLayout where it matters (order, hidden counts, a signature key) so
+   selection, the phase filter and the inspector stay identical in both modes. */
+function flowStackLayout(allNodes, allEdges, width, options) {
+  var source = (allNodes || []).filter(Boolean);
+  var edges = allEdges || [];
+  var opts = options || {};
+  var maxPerSection = opts.maxPerSection === 0 ? 0 : (opts.maxPerSection || FLOW_COL_MAX);
+  var paneWidth = Math.max(280, Number(width) || 420);
+
+  var globalHidden = 0;
+  var nodes = source.slice();
+  if (nodes.length > FLOW_MAX_NODES) {
+    nodes = nodes.sort(flowNewestFirst).slice(0, FLOW_MAX_NODES);
+    globalHidden = source.length - nodes.length;
+  }
+
+  var byType = { goal: [], intent: [], fact: [], finding: [], asset: [] };
+  var totalsByType = { goal: 0, intent: 0, fact: 0, finding: 0, asset: 0 };
+  for (var i = 0; i < nodes.length; i += 1) {
+    var node = nodes[i];
+    var type = FLOW_NODE_TYPES.indexOf(node.type) >= 0 ? node.type : 'fact';
+    byType[type].push(node);
+    totalsByType[type] += 1;
+  }
+  FLOW_NODE_TYPES.forEach(function (item) {
+    byType[item].sort(flowCompareNodes);
+  });
+
+  var usable = Math.max(240, paneWidth - FLOW_STACK_PAD * 2);
+  var columns = Math.max(1, Math.min(FLOW_STACK_MAX_COLS, Math.floor((usable + FLOW_STACK_GAP) / (FLOW_STACK_CARD_MIN + FLOW_STACK_GAP))));
+  var cardW = Math.floor((usable - (columns - 1) * FLOW_STACK_GAP) / columns);
+  var hiddenPerSection = 0;
+  var sections = [];
+  var order = [];
+  var visibleById = {};
+  var visibleNodesById = {};
+  var sectionHiddenTotal = 0;
+
+  FLOW_NODE_TYPES.forEach(function (item) {
+    var bucket = byType[item];
+    var total = totalsByType[item];
+    var hidden = 0;
+    var visible = bucket;
+    if (maxPerSection && bucket.length > maxPerSection) {
+      hidden = bucket.length - maxPerSection;
+      visible = bucket.slice(bucket.length - maxPerSection);
+      sectionHiddenTotal += hidden;
+    }
+    var phaseCount = {};
+    var phase = '';
+    var phaseBest = 0;
+    for (var p = 0; p < visible.length; p += 1) {
+      var key = String(visible[p].phase || '');
+      if (!key) continue;
+      phaseCount[key] = (phaseCount[key] || 0) + 1;
+      if (phaseCount[key] > phaseBest) {
+        phaseBest = phaseCount[key];
+        phase = key;
+      }
+    }
+    var rendered = visible.map(function (entry, index) {
+      visibleById[entry.id] = item;
+      visibleNodesById[entry.id] = entry;
+      order.push(entry.id);
+      return {
+        node: entry,
+        type: item,
+        index: index,
+        x: 0,
+        y: 0,
+        w: cardW,
+        h: FLOW_NODE_H,
+        col: FLOW_NODE_TYPES.indexOf(item),
+        phase: entry.phase || '',
+        tint: flowPhaseTint(entry.phase)
+      };
+    });
+    sections.push({
+      type: item,
+      label: flowTypeLabel(opts.lang || 'en', item),
+      columns: columns,
+      cardW: cardW,
+      count: rendered.length,
+      total: total,
+      hidden: hidden,
+      nodes: rendered,
+      phase: phase,
+      phaseCount: phaseBest,
+      tint: flowPhaseTint(phase)
+    });
+  });
+
+  var outEdges = [];
+  var linksById = {};
+  for (var e = 0; e < edges.length && outEdges.length < FLOW_MAX_EDGES; e += 1) {
+    var edge = edges[e];
+    if (!edge) continue;
+    var fromType = visibleById[edge.from];
+    var toType = visibleById[edge.to];
+    if (!fromType || !toType || edge.from === edge.to) continue;
+    var kind = FLOW_EDGE_KINDS.indexOf(edge.kind) >= 0 ? edge.kind : 'parent';
+    outEdges.push({
+      id: String(edge.id || (edge.from + '>' + edge.to)),
+      kind: kind,
+      label: edge.label || '',
+      from: String(edge.from),
+      to: String(edge.to),
+      fromType: fromType,
+      toType: toType,
+      fromTitle: String((visibleNodesById[edge.from] && visibleNodesById[edge.from].title) || ''),
+      toTitle: String((visibleNodesById[edge.to] && visibleNodesById[edge.to].title) || '')
+    });
+    if (!linksById[edge.from]) linksById[edge.from] = { in: 0, out: 0 };
+    if (!linksById[edge.to]) linksById[edge.to] = { in: 0, out: 0 };
+    linksById[edge.from].out += 1;
+    linksById[edge.to].in += 1;
+  }
+
+  var hiddenNodes = globalHidden + sectionHiddenTotal;
+  return {
+    nodes: sections.reduce(function (list, section) { return list.concat(section.nodes); }, []),
+    sections: sections,
+    order: order,
+    edges: outEdges,
+    linksById: linksById,
+    columns: columns,
+    cardW: cardW,
+    nodeW: cardW,
+    nodeH: FLOW_NODE_H,
+    gapX: FLOW_STACK_GAP,
+    gapY: FLOW_STACK_GAP,
+    hiddenNodes: hiddenNodes,
+    hiddenColumns: sectionHiddenTotal,
+    globalHidden: globalHidden,
+    bounds: { minX: 0, minY: 0, width: Math.round(paneWidth), height: 720 },
+    key: flowSignature(source, edges) + '@stack@' + String(cardW) + '@' + String(columns) + '@' + String(maxPerSection || 'all')
+  };
+}
+
+
 function flowViewAt(size, bounds, k, anchor) {
   var width = Math.max(1, size && size.w || 0);
   var height = Math.max(1, size && size.h || 0);
@@ -2784,8 +3179,8 @@ var FLOW_CSS = [
   '.rt-flow-btn:focus-visible{outline:2px solid var(--dsw-alias-label-primary-bluish,var(--dsw-alias-brand-primary,#4f8cff));outline-offset:2px}',
   '.rt-flow-zoom{min-width:44px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,currentColor)}',
   '.rt-flow-filter-chip{display:inline-flex;align-items:center;gap:4px;max-width:190px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-state-warn-primary,rgba(224,160,48,.55));background:var(--dsw-alias-state-warn-tertiary,rgba(224,160,48,.14));color:var(--dsw-alias-label-primary,currentColor);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-  '.rt-flow-stage{position:relative;flex:1 1 auto;min-height:220px;overflow:hidden;contain:layout paint;background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 4%,var(--dsw-alias-bg-layer-2,#fff));background-image:radial-gradient(120% 90% at 18% 0%,color-mix(in srgb,var(--rt-accent,#3b82f6) 6%,transparent),transparent 62%)}',
-  '.rt-flow-svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}',
+  '.rt-flow-stage{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:220px;overflow:hidden;contain:layout paint;background-color:color-mix(in srgb,var(--dsw-alias-label-primary,#111) 4%,var(--dsw-alias-bg-layer-2,#fff));background-image:radial-gradient(120% 90% at 18% 0%,color-mix(in srgb,var(--rt-accent,#3b82f6) 6%,transparent),transparent 62%)}',
+  '.rt-flow-svg{display:block;flex:1 1 auto;min-height:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}',
   '.rt-flow-svg text{font-family:inherit}',
   '.rt-flow-svg.rt-flow-panning{cursor:grabbing}',
   '.rt-flow-colchips{position:absolute;top:8px;left:8px;right:8px;z-index:4;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}',
@@ -2808,6 +3203,31 @@ var FLOW_CSS = [
   '.rt-flow-empty-hint{margin:0;max-width:380px;font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-secondary,currentColor)}',
   '.rt-flow-empty-types{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}',
   '.rt-flow-empty-type{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.24));font-size:10.5px;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-flow-stack{position:relative;flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;scroll-padding-top:8px}',
+  '.rt-flow-section{flex:0 0 auto;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.24));border-radius:11px;background:color-mix(in srgb,var(--dsw-alias-card-fill,rgba(127,127,127,.06)) 78%,transparent);min-width:0;overflow:hidden}',
+  '.rt-flow-section-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;padding:7px 9px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.2));background:color-mix(in srgb,var(--rt-section-color,var(--rt-accent)) 7%,var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08)))}',
+  '.rt-flow-section-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dsw-alias-label-primary,currentColor);white-space:nowrap}',
+  '.rt-flow-section-count{font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,currentColor);white-space:nowrap}',
+  '.rt-flow-section-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-left:auto;min-width:0}',
+  '.rt-flow-section-link{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:1px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.26));color:var(--dsw-alias-label-secondary,currentColor);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '.rt-flow-section-grid{display:grid;grid-template-columns:repeat(var(--rt-section-cols,1),minmax(0,1fr));gap:8px;padding:8px;align-items:start}',
+  '.rt-flow-section-empty{margin:0;padding:9px 10px;font-size:11px;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-flow-card{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;text-align:left;font:inherit;font-size:12px;color:inherit;background:var(--dsw-alias-card-fill,var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08)));border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.32));border-left:3px solid var(--rt-card-color,var(--rt-accent));border-radius:10px;padding:9px 10px 8px;cursor:pointer;transition:border-color .14s ease,background .14s ease,box-shadow .14s ease,opacity .14s ease}',
+  '.rt-flow-card:hover{border-color:var(--dsw-alias-border-l3,rgba(127,127,127,.5));background:var(--dsw-alias-card-fill-hover,var(--dsw-alias-bg-layer-2,rgba(127,127,127,.14)))}',
+  '.rt-flow-card:focus-visible{outline:2px solid var(--rt-accent);outline-offset:2px}',
+  '.rt-flow-card-selected{border-color:var(--rt-accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rt-accent) 55%,transparent),0 6px 16px rgba(0,0,0,.18)}',
+  '.rt-flow-card-linked{border-color:color-mix(in srgb,var(--rt-accent) 55%,var(--dsw-alias-border-l2,rgba(127,127,127,.32)))}',
+  '.rt-flow-card-head{display:flex;align-items:center;gap:6px;min-width:0}',
+  '.rt-flow-card-type{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rt-card-color,var(--rt-accent));white-space:nowrap}',
+  '.rt-flow-card-status{display:inline-flex;align-items:center;gap:4px;margin-left:auto;min-width:0;font-size:10px;color:var(--dsw-alias-label-secondary,currentColor);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '.rt-flow-card-title{font-size:12.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;word-break:break-word;min-width:0}',
+  '.rt-flow-card-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}',
+  '.rt-flow-card-chip{display:inline-flex;align-items:center;max-width:100%;padding:1px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08));color:var(--dsw-alias-label-secondary,currentColor);font-size:10px;overflow-wrap:anywhere;word-break:break-word}',
+  '.rt-flow-card-sev{color:var(--dsw-alias-label-primary,currentColor);font-weight:600}',
+  '.rt-flow-card-asset{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-width:100%;overflow-wrap:anywhere}',
+  '.rt-flow-card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;font-size:10px;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-flow-card-links{white-space:nowrap;font-variant-numeric:tabular-nums}',
+  '.rt-flow-card-time{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
   '.rt-flow-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 auto}',
   '.rt-flow-legend{position:absolute;left:10px;bottom:10px;z-index:3;max-width:246px;padding:7px 9px 8px;border-radius:9px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.26));background:var(--dsw-alias-bg-layer-1,rgba(127,127,127,.10));box-shadow:0 6px 18px rgba(0,0,0,.16);backdrop-filter:blur(7px)}',
   '.rt-flow-legend-title{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor);margin-bottom:5px}',
@@ -2833,6 +3253,14 @@ var FLOW_CSS = [
   '.rt-inspector-label{font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,currentColor);white-space:nowrap}',
   '.rt-inspector-value{font-size:11.5px;color:var(--dsw-alias-label-primary,currentColor);word-break:break-word}',
   '.rt-inspector-chips{display:flex;flex-wrap:wrap;gap:5px}',
+  '.rt-inspector-connections{display:flex;flex-direction:column;gap:3px;min-width:0}',
+  '.rt-inspector-connection{display:flex;align-items:center;gap:5px;min-width:0;width:100%;padding:4px 6px;border-radius:6px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:11px;text-align:left;text-decoration:none;overflow-wrap:anywhere}',
+  'button.rt-inspector-connection{cursor:pointer;transition:background .14s ease,border-color .14s ease}',
+  'button.rt-inspector-connection:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12));border-color:var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
+  'button.rt-inspector-connection:focus-visible{outline:2px solid var(--rt-accent);outline-offset:1px}',
+  '.rt-inspector-connection-dir{color:var(--dsw-alias-label-secondary,currentColor);white-space:nowrap;flex:0 0 auto}',
+  '.rt-inspector-connection-type{color:var(--dsw-alias-label-tertiary,currentColor);white-space:nowrap;flex:0 0 auto}',
+  '.rt-inspector-connection-title{min-width:0;overflow-wrap:anywhere;color:var(--dsw-alias-label-primary,currentColor)}',
   '.rt-inspector-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));font-size:10.5px;background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.08));color:var(--dsw-alias-label-primary,currentColor);white-space:nowrap}',
   '.rt-inspector-section{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.18));padding-top:9px}',
   '.rt-inspector-field{display:flex;flex-direction:column;gap:4px}',
@@ -2843,6 +3271,7 @@ var FLOW_CSS = [
   '.rt-inspector-details{border-top:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.18));padding-top:8px}',
   '.rt-inspector-details summary{cursor:pointer;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor)}',
   '.rt-inspector-details summary:hover{color:var(--dsw-alias-label-primary,currentColor)}',
+  '@container rt-root (max-width: 520px){.rt-inspector{width:100%;max-width:100%;border-left:0}.rt-inspector-row{grid-template-columns:minmax(76px,88px) minmax(0,1fr)}.rt-flow-stack{padding:8px;gap:7px}.rt-flow-section-grid{padding:7px;gap:7px}.rt-flow-toolbar{padding:6px 8px}}',
   '@media (prefers-reduced-motion:reduce){.rt-flow-root *,.rt-inspector *{animation:none!important;transition:none!important}}'
 ].join('\n');
 
@@ -3073,6 +3502,80 @@ function flowNodeElement(item, ctx) {
   );
 }
 
+/* Stacked-layout card: a real button, so keyboard selection, focus rings and
+   the native accessible name work without an SVG role shim. */
+function flowStackCard(item, ctx) {
+  var node = item.node || {};
+  var type = item.type;
+  var color = flowTypeColor(type);
+  var selected = ctx.selectedId === node.id;
+  var neighbor = Boolean(ctx.neighborIds && ctx.neighborIds[node.id]);
+  var dim = ctx.phaseFilter && node.phase !== ctx.phaseFilter && !selected;
+  var severity = (type === 'finding' || node.cvss !== null && node.cvss !== undefined && node.cvss !== '') ? flowSeverity(node) : null;
+  var phaseName = flowPhaseName(ctx.snapshot, node, ctx.lang);
+  var phaseText = phaseName || flowHumanize(node.phase);
+  var statusText = flowT(ctx.lang, 'nodeStatus.' + String(node.status || '').toLowerCase(), '') || flowHumanize(node.status);
+  var confidence = flowConfidenceText(node);
+  var links = (ctx.linksById && ctx.linksById[node.id]) || { in: 0, out: 0 };
+  var linkCount = links.in + links.out;
+  var title = String(node.title || '');
+  var meta = [];
+  if (phaseText) meta.push(FlowH('span', { key: 'phase', className: 'rt-flow-card-chip' }, phaseText));
+  if (severity) {
+    meta.push(FlowH('span', { key: 'sev', className: 'rt-flow-card-chip rt-flow-card-sev', style: { borderColor: severity.color }, title: severity.text }, severity.text));
+  } else if (confidence) {
+    meta.push(FlowH('span', { key: 'conf', className: 'rt-flow-card-chip' }, flowT(ctx.lang, 'flow.confidence', 'Confidence') + ' ' + confidence));
+  }
+  if (node.asset) meta.push(FlowH('span', { key: 'asset', className: 'rt-flow-card-chip rt-flow-card-asset', title: String(node.asset) }, String(node.asset)));
+
+  var aria = [flowTypeLabel(ctx.lang, type), title];
+  if (statusText) aria.push(statusText);
+  if (phaseText) aria.push(phaseText);
+  if (severity) aria.push(severity.text);
+  if (linkCount) aria.push(flowT(ctx.lang, 'flow.links', '{n} links', { n: linkCount, count: linkCount }));
+  return FlowH('button', {
+    key: 'stack-' + node.id,
+    type: 'button',
+    className: 'rt-flow-card' + (selected ? ' rt-flow-card-selected' : '') + (neighbor ? ' rt-flow-card-linked' : ''),
+    'data-flow-node': node.id,
+    'data-flow-type': type,
+    'data-flow-status': String(node.status || ''),
+    'aria-pressed': selected ? 'true' : 'false',
+    'aria-label': aria.join(', '),
+    ref: function (element) {
+      if (element) ctx.refs.current[node.id] = element;
+      else delete ctx.refs.current[node.id];
+    },
+    onClick: function (event) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      ctx.onSelect(node.id);
+    },
+    onKeyDown: function (event) { ctx.onNodeKeyDown(event, node.id); },
+    style: {
+      '--rt-card-color': color,
+      opacity: dim ? 0.45 : 1
+    }
+  },
+    FlowH('span', { className: 'rt-flow-card-head', key: 'head' },
+      FlowH('span', { className: 'rt-flow-card-type' }, flowTypeLabel(ctx.lang, type)),
+      FlowH('span', { className: 'rt-flow-card-status', key: 'status' },
+        FlowH('i', { className: 'rt-flow-dot', style: { background: flowStatusColor(node.status) }, 'aria-hidden': 'true' }),
+        statusText || flowT(ctx.lang, 'common.unknown', 'unknown')
+      )
+    ),
+    FlowH('span', { className: 'rt-flow-card-title', key: 'title', title: title }, title || '\u2014'),
+    meta.length ? FlowH('span', { className: 'rt-flow-card-meta', key: 'meta' }, meta) : null,
+    FlowH('span', { className: 'rt-flow-card-foot', key: 'foot' },
+      FlowH('span', { className: 'rt-flow-card-links', key: 'links' },
+        flowT(ctx.lang, 'flow.links', '{n} links', { n: linkCount, count: linkCount })
+      ),
+      node.updatedAt || node.createdAt
+        ? FlowH('span', { className: 'rt-flow-card-time', key: 'time' }, flowTimeText(node.updatedAt || node.createdAt))
+        : null
+    )
+  );
+}
+
 function flowEdgeElement(edge, ctx, showLabel) {
   var style = FLOW_EDGE_STYLES[edge.kind] || FLOW_EDGE_STYLES.parent;
   var dim = ctx.phaseFilter && (edge.fromPhase !== ctx.phaseFilter || edge.toPhase !== ctx.phaseFilter);
@@ -3142,6 +3645,8 @@ function FlowGraph(props) {
   var stageRef = FlowReact.useRef(null);
   var svgRef = FlowReact.useRef(null);
   var nodeElsRef = FlowReact.useRef({});
+  var stackElsRef = FlowReact.useRef({});
+  var stackScrollRef = FlowReact.useRef(null);
   var rafRef = FlowReact.useRef(0);
   var pendingRef = FlowReact.useRef(null);
   var dragRef = FlowReact.useRef(null);
@@ -3171,6 +3676,9 @@ function FlowGraph(props) {
   var expandedState = FlowReact.useState(false);
   var expanded = expandedState[0];
   var setExpanded = expandedState[1];
+  var stackZoomState = FlowReact.useState(1);
+  var stackZoom = stackZoomState[0];
+  var setStackZoom = stackZoomState[1];
 
   sizeRef.current = size;
   viewRef.current = view;
@@ -3211,6 +3719,23 @@ function FlowGraph(props) {
     };
   }, [nodesSig, expanded]);
 
+  /* The stacked model is always available; the breakpoint only decides which
+     one is rendered. Keeping the hook unconditional preserves hook order when
+     the pane crosses the breakpoint. */
+  var stackLayout = FlowReact.useMemo(function () {
+    var all = (snapshot.nodes || []).filter(Boolean);
+    var byId = {};
+    all.forEach(function (node) { byId[node.id] = true; });
+    var edges = (snapshot.edges || []).filter(function (edge) {
+      return edge && byId[edge.from] && byId[edge.to];
+    });
+    return flowStackLayout(all, edges, size.w, {
+      maxPerSection: expanded ? 0 : FLOW_COL_MAX,
+      lang: lang
+    });
+  }, [nodesSig, expanded, Math.round(size.w), lang]);
+
+  var stackMode = size.w < FLOW_COLUMNS_MIN_W;
   var selectedNodeId = selectedId || null;
 
   /* ---- viewport plumbing */
@@ -3255,6 +3780,22 @@ function FlowGraph(props) {
     setView(flowFitView(sizeRef.current, layout.bounds, FLOW_MIN_K));
   }
 
+  function stackZoomBy(factor) {
+    setStackZoom(function (value) {
+      return flowClamp(value * factor, 0.8, 1.3);
+    });
+  }
+
+  function stackFit() {
+    setStackZoom(1);
+    var element = stackScrollRef.current;
+    if (element && typeof element.scrollTo === 'function') {
+      try { element.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch (error) { element.scrollTop = 0; }
+    } else if (element) {
+      element.scrollTop = 0;
+    }
+  }
+
   function selectNode(id) {
     if (typeof onSelect === 'function') {
       try { onSelect(id); } catch (error) { /* host selection handler is best effort */ }
@@ -3284,6 +3825,40 @@ function FlowGraph(props) {
         if (next < 0) next = 0;
         if (next > list.length - 1) next = list.length - 1;
         var target = nodeElsRef.current[list[next]];
+        if (target && typeof target.focus === 'function') {
+          try { target.focus(); } catch (error) { /* focus is best effort */ }
+        }
+      }
+    }
+    if (handled) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+
+  function handleStackNodeKeyDown(event, id) {
+    if (!event) return;
+    var key = event.key;
+    var handled = false;
+    if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+      handled = true;
+      selectNode(id);
+    } else if (key === 'Escape') {
+      handled = true;
+      selectNode(null);
+    } else {
+      var list = stackLayout.order;
+      var index = list.indexOf(id);
+      var next = -1;
+      if (key === 'ArrowRight' || key === 'ArrowDown') next = index + 1;
+      else if (key === 'ArrowLeft' || key === 'ArrowUp') next = index - 1;
+      else if (key === 'Home') next = 0;
+      else if (key === 'End') next = list.length - 1;
+      if (next >= 0 || key === 'Home' || key === 'End') {
+        handled = true;
+        if (next < 0) next = 0;
+        if (next > list.length - 1) next = list.length - 1;
+        var target = stackElsRef.current[list[next]];
         if (target && typeof target.focus === 'function') {
           try { target.focus(); } catch (error) { /* focus is best effort */ }
         }
@@ -3470,6 +4045,9 @@ function FlowGraph(props) {
         }
       }
     }
+    if (filterLabel === String(phaseFilter)) {
+      filterLabel = flowT(lang, 'phase.' + phaseFilter, '') || flowHumanize(phaseFilter);
+    }
   }
 
   var gridPattern = FlowH('pattern', {
@@ -3600,9 +4178,21 @@ function FlowGraph(props) {
     endpointIds[hoveredEdge.to] = true;
   }
 
+  /* With a small graph, labels for every edge are readable; on a dense graph
+     they appear on hover or for the selected node, so the lanes stay clean. */
+  var showAllLabels = layout.edges.length <= 8 && view.k >= 0.6 && !phaseFilter;
+  var neighborIds = {};
+  if (selectedNodeId) {
+    (snapshot.edges || []).forEach(function (edge) {
+      if (!edge) return;
+      if (edge.from === selectedNodeId) neighborIds[edge.to] = true;
+      else if (edge.to === selectedNodeId) neighborIds[edge.from] = true;
+    });
+  }
+
   var edgeEls = layout.edges.map(function (edge) {
     var incident = Boolean(selectedNodeId) && (edge.from === selectedNodeId || edge.to === selectedNodeId);
-    var visible = hoverEdgeId === edge.id || incident;
+    var visible = hoverEdgeId === edge.id || incident || showAllLabels;
     return flowEdgeElement(edge, {
       lang: lang,
       phaseFilter: phaseFilter,
@@ -3633,6 +4223,71 @@ function FlowGraph(props) {
     });
   });
 
+  var stackSectionEls = stackLayout.sections.map(function (section) {
+    var color = flowTypeColor(section.type);
+    var outgoing = {};
+    var incoming = {};
+    stackLayout.edges.forEach(function (edge) {
+      if (edge.fromType === section.type) {
+        var outKey = edge.toType + '|' + edge.kind;
+        outgoing[outKey] = (outgoing[outKey] || 0) + 1;
+      }
+      if (edge.toType === section.type) {
+        var inKey = edge.fromType + '|' + edge.kind;
+        incoming[inKey] = (incoming[inKey] || 0) + 1;
+      }
+    });
+    var links = [];
+    Object.keys(outgoing).sort().slice(0, 2).forEach(function (key) {
+      var parts = key.split('|');
+      links.push(FlowH('span', {
+        key: 'out-' + key,
+        className: 'rt-flow-section-link',
+        title: String(outgoing[key]) + ' ' + flowEdgeLabel(lang, parts[1]) + ' → ' + flowTypeLabel(lang, parts[0])
+      }, String(outgoing[key]) + ' → ' + flowTypeLabel(lang, parts[0])));
+    });
+    Object.keys(incoming).sort().slice(0, 2).forEach(function (key) {
+      var parts = key.split('|');
+      links.push(FlowH('span', {
+        key: 'in-' + key,
+        className: 'rt-flow-section-link',
+        title: String(incoming[key]) + ' ' + flowEdgeLabel(lang, parts[1]) + ' ← ' + flowTypeLabel(lang, parts[0])
+      }, '← ' + String(incoming[key]) + ' ' + flowTypeLabel(lang, parts[0])));
+    });
+    var sectionNodes = section.nodes.map(function (item) {
+      return flowStackCard(item, {
+        lang: lang,
+        snapshot: snapshot,
+        phaseFilter: phaseFilter,
+        selectedId: selectedNodeId,
+        neighborIds: neighborIds,
+        linksById: stackLayout.linksById,
+        refs: stackElsRef,
+        onSelect: selectNode,
+        onNodeKeyDown: handleStackNodeKeyDown
+      });
+    });
+    return FlowH('section', {
+      key: 'section-' + section.type,
+      className: 'rt-flow-section',
+      'data-flow-section': section.type,
+      style: { '--rt-section-color': color, '--rt-section-cols': String(section.columns) },
+      'aria-label': flowTypeLabel(lang, section.type) + ': ' + String(section.total) + (section.hidden ? ' (' + String(section.hidden) + ' hidden)' : '')
+    },
+      FlowH('div', { className: 'rt-flow-section-head' },
+        FlowH('i', { className: 'rt-flow-dot', style: { background: color }, 'aria-hidden': 'true' }),
+        FlowH('span', { className: 'rt-flow-section-title' }, flowTypeLabel(lang, section.type)),
+        FlowH('span', { className: 'rt-flow-section-count' },
+          String(section.count) + (section.hidden ? ' / ' + String(section.total) : '')),
+        links.length ? FlowH('span', { className: 'rt-flow-section-links' }, links) : null
+      ),
+      sectionNodes.length
+        ? FlowH('div', { className: 'rt-flow-section-grid' }, sectionNodes)
+        : FlowH('p', { className: 'rt-flow-section-empty' },
+          flowT(lang, 'flow.sectionEmpty', 'No {type} in this graph yet', { type: flowTypeLabel(lang, section.type).toLowerCase() }))
+    );
+  });
+
   var columnChips = layout.columns.map(function (column) {
     return FlowH('span', { key: 'chip-' + column.type, className: 'rt-flow-colchip' },
       FlowH('i', { className: 'rt-flow-dot', style: { background: flowTypeColor(column.type) }, 'aria-hidden': 'true' }),
@@ -3642,12 +4297,14 @@ function FlowGraph(props) {
   });
 
   var zoomPercent = Math.round(view.k * 100);
-  var hasNodes = layout.nodes.length > 0;
-  var offscreenColumns = layout.columns.filter(function (column) {
+  var visibleNodeCount = stackMode ? stackLayout.nodes.length : layout.nodes.length;
+  var visibleEdgeCount = stackMode ? stackLayout.edges.length : layout.edges.length;
+  var hasNodes = visibleNodeCount > 0;
+  var offscreenColumns = stackMode ? 0 : layout.columns.filter(function (column) {
     return column.count > 0 && (column.x + column.w) * view.k + view.x > size.w + 1;
   }).length;
-  var hiddenNodes = layout.hiddenNodes || 0;
-  var graphWider = layout.bounds.width * view.k > Math.max(1, size.w - 16);
+  var hiddenNodes = (stackMode ? stackLayout.hiddenNodes : layout.hiddenNodes) || 0;
+  var graphWider = !stackMode && layout.bounds.width * view.k > Math.max(1, size.w - 16);
 
   var stage;
   if (!hasNodes) {
@@ -3677,6 +4334,15 @@ function FlowGraph(props) {
         );
       }))
     );
+  } else if (stackMode) {
+    stage = FlowH('div', {
+      key: 'stack',
+      ref: stackScrollRef,
+      className: 'rt-flow-stack',
+      role: 'group',
+      'aria-label': flowT(lang, 'flow.title', 'Flow graph'),
+      style: stackZoom === 1 ? null : { zoom: stackZoom }
+    }, stackSectionEls);
   } else {
     stage = [
       FlowH('div', { key: 'colchips', className: 'rt-flow-colchips', 'aria-hidden': 'true' }, columnChips),
@@ -3724,12 +4390,11 @@ function FlowGraph(props) {
         onClick: fitNow,
         title: flowT(lang, 'flow.offscreenHint', 'Fit all columns to reveal the rest of the graph'),
         'aria-label': flowT(lang, 'flow.offscreenHint', 'Fit all columns to reveal the rest of the graph')
-      }, flowT(lang, offscreenColumns === 1 ? 'flow.offscreenOne' : 'flow.offscreen', '→ {n} more columns', { n: offscreenColumns, count: offscreenColumns })) : null,
-      legendOpen ? FlowH(FlowLegend, { key: 'legend', lang: lang, id: legendId }) : null
+      }, flowT(lang, offscreenColumns === 1 ? 'flow.offscreenOne' : 'flow.offscreen', '→ {n} more columns', { n: offscreenColumns, count: offscreenColumns })) : null
     ];
   }
 
-  var globalHidden = layout.globalHidden || 0;
+  var globalHidden = (stackMode ? stackLayout.globalHidden : layout.globalHidden) || 0;
   var moreNote = null;
   if (globalHidden > 0) {
     moreNote = FlowH('div', { className: 'rt-flow-more', key: 'more', role: 'status' },
@@ -3749,8 +4414,13 @@ function FlowGraph(props) {
         FlowH('span', null, flowT(lang, 'flow.title', 'Flow graph')),
         FlowH('span', {
           className: 'rt-flow-count',
-          'aria-label': String(layout.nodes.length) + ' nodes, ' + String(layout.edges.length) + ' edges'
-        }, String(layout.nodes.length) + ' \u00b7 ' + String(layout.edges.length))
+          'aria-label': String(visibleNodeCount) + ' nodes, ' + String(visibleEdgeCount) + ' edges'
+        }, String(visibleNodeCount) + ' \u00b7 ' + String(visibleEdgeCount)),
+        stackMode ? FlowH('span', {
+          key: 'mode',
+          className: 'rt-flow-count',
+          title: flowT(lang, 'flow.stackHint', 'Stacked layout keeps every card readable in a narrow pane')
+        }, flowT(lang, 'flow.stack', 'stacked')) : null
       ),
       phaseFilter ? FlowH('span', {
         className: 'rt-flow-filter-chip',
@@ -3761,16 +4431,17 @@ function FlowGraph(props) {
         FlowH('button', {
           type: 'button',
           className: 'rt-flow-btn',
-          onClick: function () { zoomFromCenter(1 / 1.2); },
+          onClick: stackMode ? function () { stackZoomBy(1 / 1.12); } : function () { zoomFromCenter(1 / 1.2); },
           disabled: !hasNodes,
           'aria-label': flowT(lang, 'flow.zoomOut', 'Zoom out'),
           title: flowT(lang, 'flow.zoomOut', 'Zoom out')
         }, '\u2212'),
-        FlowH('span', { className: 'rt-flow-zoom', 'aria-label': zoomPercent + '%' }, zoomPercent + '%'),
+        FlowH('span', { className: 'rt-flow-zoom', 'aria-label': (stackMode ? Math.round(stackZoom * 100) : zoomPercent) + '%' },
+          (stackMode ? Math.round(stackZoom * 100) : zoomPercent) + '%'),
         FlowH('button', {
           type: 'button',
           className: 'rt-flow-btn',
-          onClick: function () { zoomFromCenter(1.2); },
+          onClick: stackMode ? function () { stackZoomBy(1.12); } : function () { zoomFromCenter(1.2); },
           disabled: !hasNodes,
           'aria-label': flowT(lang, 'flow.zoomIn', 'Zoom in'),
           title: flowT(lang, 'flow.zoomIn', 'Zoom in')
@@ -3778,21 +4449,15 @@ function FlowGraph(props) {
         FlowH('button', {
           type: 'button',
           className: 'rt-flow-btn',
-          onClick: fitNow,
+          onClick: stackMode ? stackFit : fitNow,
           disabled: !hasNodes,
           'aria-label': flowT(lang, 'flow.fit', 'Fit'),
-          title: flowT(lang, 'flow.fitHint', 'Fit the whole graph, including every column')
-        }, flowT(lang, 'flow.fit', 'Fit')),
-        graphWider && view.k > FLOW_FIT_MIN_K + 0.01 ? FlowH('button', {
-          type: 'button',
-          className: 'rt-flow-btn rt-flow-fitall',
-          onClick: fitNow,
-          disabled: !hasNodes,
-          'aria-label': flowT(lang, 'flow.fitAll', 'Fit all'),
-          title: flowT(lang, 'flow.fitAllHint', 'Zoom out so every column is visible at once')
-        }, flowT(lang, 'flow.fitAll', 'Fit all')) : null
+          title: stackMode
+            ? flowT(lang, 'flow.stackFitHint', 'Reset the stacked zoom and return to the first section')
+            : flowT(lang, 'flow.fitHint', 'Fit the whole graph, including every column')
+        }, flowT(lang, 'flow.fit', 'Fit'))
       ),
-      layout.hiddenColumns ? FlowH('button', {
+      hiddenNodes ? FlowH('button', {
         key: 'expand',
         type: 'button',
         className: 'rt-flow-btn',
@@ -3818,7 +4483,11 @@ function FlowGraph(props) {
         title: flowT(lang, 'flow.legend', 'Legend')
       }, flowT(lang, 'flow.legend', 'Legend'))
     ),
-    FlowH('div', { className: 'rt-flow-stage', key: 'stage', ref: stageRef }, stage, moreNote)
+    FlowH('div', { className: 'rt-flow-stage', key: 'stage', ref: stageRef },
+      stage,
+      moreNote,
+      legendOpen ? FlowH(FlowLegend, { key: 'legend', lang: lang, id: legendId }) : null
+    )
   );
 }
 
@@ -3838,6 +4507,14 @@ function flowFindFinding(snapshot, node) {
   var findings = (snapshot && snapshot.findings) || [];
   for (var i = 0; i < findings.length; i++) {
     if (findings[i] && String(findings[i].id) === String(node.id)) return findings[i];
+  }
+  return null;
+}
+
+function flowFindNode(snapshot, id) {
+  var nodes = (snapshot && snapshot.nodes) || [];
+  for (var i = 0; i < nodes.length; i++) {
+    if (nodes[i] && String(nodes[i].id) === String(id)) return nodes[i];
   }
   return null;
 }
@@ -3880,6 +4557,7 @@ function NodeInspector(props) {
   var node = props && props.node || null;
   var snapshot = props && props.snapshot || {};
   var onClose = props && props.onClose;
+  var onNavigate = props && props.onNavigate;
   var lang = props && props.lang || snapshot.lang || 'en';
   var drawerRef = FlowReact.useRef(null);
   var closeRef = FlowReact.useRef(null);
@@ -3993,6 +4671,40 @@ function NodeInspector(props) {
       flowInspectorRow(flowT(lang, 'inspector.created', 'Created'), flowTimeText(node.createdAt), 'created')
     ];
 
+    var connectionSection = null;
+    var incidentEdges = (snapshot.edges || []).filter(function (edge) {
+      return edge && (String(edge.from) === String(node.id) || String(edge.to) === String(node.id));
+    });
+    if (incidentEdges.length) {
+      var connectionRows = incidentEdges.slice(0, 40).map(function (edge, index) {
+        var outgoing = String(edge.from) === String(node.id);
+        var otherId = outgoing ? edge.to : edge.from;
+        var other = flowFindNode(snapshot, otherId);
+        var otherType = other && FLOW_NODE_TYPES.indexOf(other.type) >= 0 ? other.type : 'fact';
+        var otherTypeColor = flowTypeColor(otherType);
+        var content = [
+          FlowH('i', { key: 'dot', className: 'rt-flow-dot', style: { background: otherTypeColor }, 'aria-hidden': 'true' }),
+          FlowH('span', { key: 'dir', className: 'rt-inspector-connection-dir' }, (outgoing ? '→ ' : '← ') + flowEdgeLabel(lang, edge.kind)),
+          FlowH('span', { key: 'type', className: 'rt-inspector-connection-type' }, flowTypeLabel(lang, otherType)),
+          FlowH('span', { key: 'title', className: 'rt-inspector-connection-title' }, other ? String(other.title || '') : flowShortId(otherId))
+        ];
+        if (other && typeof onNavigate === 'function') {
+          return FlowH('button', {
+            key: 'conn-' + index,
+            type: 'button',
+            className: 'rt-inspector-connection',
+            title: String(other.title || other.id || ''),
+            onClick: function () { onNavigate(other.id); }
+          }, content);
+        }
+        return FlowH('div', { key: 'conn-' + index, className: 'rt-inspector-connection' }, content);
+      });
+      connectionSection = FlowH('div', { className: 'rt-inspector-section', key: 'connections' },
+        flowSectionTitle(flowT(lang, 'inspector.connections', 'Connections') + ' (' + String(incidentEdges.length) + ')'),
+        FlowH('div', { className: 'rt-inspector-connections' }, connectionRows)
+      );
+    }
+
     var toolSection = null;
     if (node.toolRunId || toolRun) {
       var toolChildren = [];
@@ -4051,6 +4763,7 @@ function NodeInspector(props) {
       FlowH('h2', { className: 'rt-inspector-title' }, String(node.title || '')),
       FlowH('div', { className: 'rt-inspector-rows' }, rows),
       chips.length ? FlowH('div', { className: 'rt-inspector-chips' }, chips) : null,
+      connectionSection,
       toolSection,
       findingSection,
       FlowH('details', { className: 'rt-inspector-details', key: 'meta' },
@@ -4078,6 +4791,7 @@ function NodeInspector(props) {
 
 RT.flowModel = {
   layout: flowLayout,
+  stackLayout: flowStackLayout,
   fitView: flowFitView,
   defaultView: flowDefaultView,
   viewAt: flowViewAt,
@@ -4100,7 +4814,10 @@ RT.flowModel = {
     defaultZoom: FLOW_DEFAULT_K,
     fitMinZoom: FLOW_FIT_MIN_K,
     narrowMaxWidth: FLOW_NARROW_MAX_W,
-    narrowMinZoom: FLOW_NARROW_MIN_K
+    narrowMinZoom: FLOW_NARROW_MIN_K,
+    columnsMinWidth: FLOW_COLUMNS_MIN_W,
+    stackCardMin: FLOW_STACK_CARD_MIN,
+    stackMaxCols: FLOW_STACK_MAX_COLS
   }
 };
 
@@ -6011,6 +6728,8 @@ RT.components.ScopeDrawer = function (props) {
   var s = props.snapshot || {}
   var engagement = s.engagement || {}
   var started = Boolean(engagement.startedAt)
+  var stopped = engagement.status === 'stopped'
+  var completed = engagement.status === 'completed'
   var scope = engagement.scope || {}
   var roe = engagement.roe || {}
   var nameHook = RT.React.useState(engagement.name || '')
@@ -6053,6 +6772,104 @@ RT.components.ScopeDrawer = function (props) {
   var aiInfoHook = RT.React.useState(null)
   var aiInfo = aiInfoHook[0]
   var setAiInfo = aiInfoHook[1]
+  var stopHook = RT.React.useState(false)
+  var stopConfirm = stopHook[0]
+  var setStopConfirm = stopHook[1]
+  var restartHook = RT.React.useState(false)
+  var restartConfirm = restartHook[0]
+  var setRestartConfirm = restartHook[1]
+  var expansion = engagement.scopeExpansion && typeof engagement.scopeExpansion === 'object' ? engagement.scopeExpansion : {}
+  var expansionEntries = Array.isArray(expansion.entries) ? expansion.entries : []
+  var pendingExpansions = expansionEntries.filter(function (entry) { return entry && entry.status === 'proposed' })
+  var appliedExpansions = expansionEntries.filter(function (entry) { return entry && entry.status === 'applied' }).slice(-8).reverse()
+  var rejectedExpansions = expansionEntries.filter(function (entry) { return entry && entry.status === 'rejected' }).slice(-5).reverse()
+  var resolveHook = RT.React.useState('')
+  var resolvingId = resolveHook[0]
+  var setResolvingId = resolveHook[1]
+  var dirtyHook = RT.React.useState(false)
+  var scopeDirty = dirtyHook[0]
+  var setScopeDirty = dirtyHook[1]
+  var uiRu = String(props.lang || 'en').toLowerCase().indexOf('ru') === 0
+
+  // Keep an untouched manual form in sync with server-side auto-applied targets,
+  // but never overwrite edits the operator is making right now.
+  RT.React.useEffect(function () {
+    if (scopeDirty) return
+    var live = engagement.scope || {}
+    setTargets((live.targets || []).join('\n'))
+    setCidrs((live.cidrs || []).join('\n'))
+    setDomains((live.domains || []).join('\n'))
+    setExclusions((live.exclusions || []).join('\n'))
+  }, [engagement.scope, scopeDirty])
+
+  function scopeText(en, ru) {
+    return uiRu ? ru : en
+  }
+
+  function expansionStatusLabel(status) {
+    if (status === 'applied') return scopeText('applied', 'применено')
+    if (status === 'rejected') return scopeText('rejected', 'отклонено')
+    return scopeText('proposed', 'предложено')
+  }
+
+  function expansionSourceText(entry) {
+    var source = entry.source && typeof entry.source === 'object' ? entry.source : {}
+    var factId = source.factId || entry.factId
+    var evidenceId = source.evidenceId || entry.evidenceId
+    var note = source.note || entry.note
+    var bits = []
+    if (factId) bits.push('fact ' + factId)
+    if (evidenceId) bits.push('evidence ' + evidenceId)
+    if (note) bits.push(String(note))
+    return bits.length ? bits.join(' · ') : scopeText('no source recorded', 'источник не записан')
+  }
+
+  function expansionTime(entry) {
+    return entry.resolvedAt || entry.appliedAt || entry.rejectedAt || entry.proposedAt || entry.updatedAt || ''
+  }
+
+  function expansionRow(entry) {
+    var status = entry.status || 'proposed'
+    return h30('div', { className: 'rt-item', key: entry.id, style: { marginTop: 6 } },
+      h30('div', { className: 'rt-row', style: { gap: 6, flexWrap: 'wrap', alignItems: 'center' } },
+        h30('span', { className: 'rt-chip', 'data-rt-scope-status': status }, expansionStatusLabel(status)),
+        h30('span', { className: 'rt-mono', style: { fontSize: 11.5, wordBreak: 'break-all' } }, String(entry.target || '')),
+        typeof entry.confidence === 'number' ? h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, Math.round(entry.confidence * 100) + '%') : null,
+        entry.root ? h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, '← ' + String(entry.root)) : null,
+      ),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, expansionSourceText(entry)),
+      entry.reason ? h30('div', { style: { fontSize: 11.5, marginTop: 2 } }, String(entry.reason)) : null,
+      h30('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } }, RT.fmt.time(expansionTime(entry))),
+      status === 'proposed' ? h30('div', { className: 'rt-row', style: { gap: 6, marginTop: 5 } },
+        h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy || Boolean(resolvingId), onClick: function () { resolveExpansion(entry, 'approve') } }, resolvingId === entry.id ? scopeText('Saving…', 'Сохранение…') : scopeText('Approve', 'Одобрить')),
+        h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy || Boolean(resolvingId), onClick: function () { resolveExpansion(entry, 'reject') } }, scopeText('Reject', 'Отклонить')),
+      ) : null,
+    )
+  }
+
+  function resolveExpansion(entry, decision) {
+    if (resolvingId) return
+    setError('')
+    setResolvingId(entry.id)
+    props.act('scopeProposalResolve', {
+      id: entry.id,
+      decision: decision,
+      reason: decision === 'approve'
+        ? scopeText('Approved in Scope & RoE', 'Одобрено в Scope & RoE')
+        : scopeText('Rejected in Scope & RoE', 'Отклонено в Scope & RoE'),
+    }).then(function (response) {
+      setResolvingId('')
+      var value = response && response.result
+      if (value && value.ok === false) {
+        setError(value.error || value.reason || props.t('common.error'))
+        return
+      }
+      if (props.onSaved) props.onSaved()
+    }).catch(function (err) {
+      setResolvingId('')
+      setError(String(err && err.message || err))
+    })
+  }
 
   function buildWithAI() {
     if (!aiPrompt.trim() || aiBusy) return
@@ -6068,6 +6885,7 @@ RT.components.ScopeDrawer = function (props) {
       }
       if (value.name && !name.trim()) setName(value.name)
       if (value.client && !client.trim()) setClient(value.client)
+      setScopeDirty(true)
       setTargets((value.scope.targets || []).join('\n'))
       setCidrs((value.scope.cidrs || []).join('\n'))
       setDomains((value.scope.domains || []).join('\n'))
@@ -6092,11 +6910,64 @@ RT.components.ScopeDrawer = function (props) {
     }
   }
 
+  function launchIfAuthorized() {
+    return props.act('launchAgent', {}).then(function (response) {
+      var value = response && response.result
+      if (value && value.ok === false) {
+        setError(value.warning || value.error || 'Agent launch failed.')
+        return false
+      }
+      return true
+    }).catch(function (err) { setError(String(err.message || err)); return false })
+  }
+
   function saveScope() {
     setError('')
+    if (!roe.accepted) {
+      setError(props.t('roe.required'))
+      return
+    }
     var payload = scopePayload()
-    var request = started ? props.act('updateScope', payload) : props.act('startEngagement', payload)
-    request.then(function () { props.onSaved && props.onSaved() }).catch(function (err) { setError(String(err.message || err)) })
+    var wasStarted = started
+    var request = wasStarted ? props.act('updateScope', payload) : props.act('startEngagement', payload)
+    request.then(function () {
+      setScopeDirty(false)
+      // Starting the engagement is not the same as authorizing it. Only launch
+      // the native agent when an RoE is already accepted; otherwise the RoE
+      // button below performs the launch after acceptance.
+      if (!roe.accepted || wasStarted) {
+        if (props.onSaved) props.onSaved()
+        return
+      }
+      return launchIfAuthorized().then(function (launched) {
+        if (launched && props.onSaved) props.onSaved()
+      })
+    }).catch(function (err) { setError(String(err.message || err)) })
+  }
+
+  function stopNow() {
+    setError('')
+    props.act('stopEngagement', {}).then(function (response) {
+      var value = response && response.result
+      var warnings = value && Array.isArray(value.warnings) ? value.warnings : []
+      if (warnings.length) setError(warnings.join(' '))
+      setStopConfirm(false)
+      if (props.onSaved) props.onSaved()
+    }).catch(function (err) { setError(String(err.message || err)) })
+  }
+
+  function restartNow() {
+    setError('')
+    props.act('restartEngagement', {}).then(function (response) {
+      var value = response && response.result
+      var warnings = value && Array.isArray(value.warnings) ? value.warnings : []
+      if (warnings.length) setError(warnings.join(' '))
+      return launchIfAuthorized().then(function (launched) {
+        if (!launched) return
+        setRestartConfirm(false)
+        if (props.onSaved) props.onSaved()
+      })
+    }).catch(function (err) { setError(String(err.message || err)) })
   }
 
   function accept() {
@@ -6110,7 +6981,15 @@ RT.components.ScopeDrawer = function (props) {
       client: client.trim(),
       contact: contact.trim(),
       notes: notes.trim(),
-    }).then(function () { props.onSaved && props.onSaved() }).catch(function (err) { setError(String(err.message || err)) })
+    }).then(function () {
+      if (!started) {
+        if (props.onSaved) props.onSaved()
+        return null
+      }
+      return launchIfAuthorized().then(function (launched) {
+        if (launched && props.onSaved) props.onSaved()
+      })
+    }).catch(function (err) { setError(String(err.message || err)) })
   }
 
   return h30(RT.Drawer, { title: props.t('scope.title'), icon: 'shield', onClose: props.onClose },
@@ -6145,12 +7024,58 @@ RT.components.ScopeDrawer = function (props) {
       ) : null,
     ),
     h30('div', { className: 'rt-grid2' },
-      h30(RT.Field, { label: props.t('scope.targets') }, h30(RT.Textarea, { value: targets, placeholder: props.t('scope.placeholder'), onChange: function (event) { setTargets(event.target.value) } })),
-      h30(RT.Field, { label: props.t('scope.exclusions') }, h30(RT.Textarea, { value: exclusions, placeholder: props.t('scope.placeholder'), onChange: function (event) { setExclusions(event.target.value) } })),
-      h30(RT.Field, { label: props.t('scope.cidrs') }, h30(RT.Textarea, { value: cidrs, placeholder: '10.0.0.0/24', onChange: function (event) { setCidrs(event.target.value) }, style: { minHeight: 48 } })),
-      h30(RT.Field, { label: props.t('scope.domains') }, h30(RT.Textarea, { value: domains, placeholder: 'example.com', onChange: function (event) { setDomains(event.target.value) }, style: { minHeight: 48 } })),
+      h30(RT.Field, { label: props.t('scope.targets') }, h30(RT.Textarea, { value: targets, placeholder: props.t('scope.placeholder'), onChange: function (event) { setScopeDirty(true); setTargets(event.target.value) } })),
+      h30(RT.Field, { label: props.t('scope.exclusions') }, h30(RT.Textarea, { value: exclusions, placeholder: props.t('scope.placeholder'), onChange: function (event) { setScopeDirty(true); setExclusions(event.target.value) } })),
+      h30(RT.Field, { label: props.t('scope.cidrs') }, h30(RT.Textarea, { value: cidrs, placeholder: '10.0.0.0/24', onChange: function (event) { setScopeDirty(true); setCidrs(event.target.value) }, style: { minHeight: 48 } })),
+      h30(RT.Field, { label: props.t('scope.domains') }, h30(RT.Textarea, { value: domains, placeholder: 'example.com', onChange: function (event) { setScopeDirty(true); setDomains(event.target.value) }, style: { minHeight: 48 } })),
     ),
     h30(RT.Btn, { size: 'sm', variant: roe.accepted ? 'primary' : 'default', disabled: busy, onClick: saveScope }, started ? props.t('scope.save') : props.t('start.button')),
+    h30('div', { className: 'rt-section', 'data-rt-scope-expansion': 'controls' },
+      h30('div', { className: 'rt-section-title' }, scopeText('Scope expansion', 'Расширение скоупа')),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, scopeText(
+        'Agent discoveries inside an authorized root are applied automatically with their source fact. Targets outside every root wait here for your approval; exclusions and metadata endpoints are always refused.',
+        'Находки агента внутри авторизованного корня применяются автоматически с указанием факта-источника. Цели вне всех корней ждут здесь вашего одобрения; исключения и metadata-эндпоинты отклоняются всегда.',
+      )),
+      expansionEntries.length === 0
+        ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 6 } }, scopeText('No discovered targets yet.', 'Обнаруженных целей пока нет.'))
+        : null,
+      pendingExpansions.length ? h30('div', { style: { marginTop: 8 } },
+        h30('div', { className: 'rt-section-title' }, scopeText('Pending approval', 'Ожидают одобрения') + ' · ' + pendingExpansions.length),
+        pendingExpansions.slice(-8).reverse().map(expansionRow),
+      ) : null,
+      appliedExpansions.length ? h30('div', { style: { marginTop: 8 } },
+        h30('div', { className: 'rt-section-title' }, scopeText('Applied', 'Применено') + ' · ' + appliedExpansions.length),
+        appliedExpansions.map(expansionRow),
+      ) : null,
+      rejectedExpansions.length ? h30('div', { style: { marginTop: 8 } },
+        h30('div', { className: 'rt-section-title' }, scopeText('Rejected', 'Отклонено') + ' · ' + rejectedExpansions.length),
+        rejectedExpansions.map(expansionRow),
+      ) : null,
+      appliedExpansions.length ? h30('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 6 } }, scopeText('Applied targets are already in the engagement scope; your manual edits above are left untouched.', 'Применённые цели уже в скоупе работ; ваши ручные правки выше не изменяются.')) : null,
+    ),
+    started ? h30('div', { className: 'rt-section', 'data-rt-lifecycle': 'controls' },
+      h30('div', { className: 'rt-section-title' }, props.t('scope.lifecycle')),
+      stopConfirm
+        ? h30('div', { className: 'rt-banner error', role: 'alert' },
+          h30('div', null, props.t('scope.stopConfirm')),
+          h30('div', { className: 'rt-row', style: { marginTop: 6 } },
+            h30(RT.Btn, { size: 'sm', variant: 'danger', onClick: stopNow }, props.t('scope.stop')),
+            h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setStopConfirm(false) } }, props.t('common.cancel')),
+          ),
+        )
+        : h30('div', { className: 'rt-row', style: { gap: 6, flexWrap: 'wrap' } },
+          !stopped && !completed ? h30(RT.Btn, { size: 'sm', variant: 'danger', disabled: busy, onClick: function () { setStopConfirm(true) } }, props.t('scope.stop')) : null,
+          roe.accepted ? h30(RT.Btn, { size: 'sm', disabled: busy, onClick: function () { setRestartConfirm(true) } }, props.t('scope.restart')) : null,
+        ),
+      restartConfirm && roe.accepted
+        ? h30('div', { className: 'rt-banner error', role: 'alert', style: { marginTop: 6 } },
+          h30('div', null, props.t('scope.restartConfirm')),
+          h30('div', { className: 'rt-row', style: { marginTop: 6 } },
+            h30(RT.Btn, { size: 'sm', variant: 'danger', onClick: restartNow }, props.t('scope.restart')),
+            h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setRestartConfirm(false) } }, props.t('common.cancel')),
+          ),
+        ) : null,
+    ) : null,
     h30('div', { className: 'rt-divider' }),
     h30('div', { className: 'rt-section-title' }, props.t('roe.title')),
     roe.accepted
@@ -6798,6 +7723,10 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return run('teamPlan', {}, 'team.planned')
   }
 
+  function launchAgent() {
+    return run('launchAgent', {}, 'team.launched')
+  }
+
   function selectTask(task) {
     setSelectedId(task && task.id ? String(task.id) : null)
     setStatusDraft(teamStatusKey(task && task.status))
@@ -7014,6 +7943,15 @@ RT.components.TeamPanel = function TeamPanel(props) {
       h40('span', { className: 'rt-chip' }, t('team.tasks') + ': ' + tasks.length),
       h40('span', { className: 'rt-chip' }, t('team.maxParallel') + ': ' + String((plan && plan.parallel && plan.parallel.max) || (team && team.maxParallel) || '—')),
       h40('span', { className: 'rt-spacer' }),
+      snapshot.engagement && snapshot.engagement.startedAt && !(snapshot.toolRuns || []).length
+        ? h40(RT.Btn, {
+          size: 'sm',
+          disabled: pending,
+          ariaLabel: t('team.launchAgent'),
+          title: t('team.launchHint'),
+          onClick: launchAgent,
+        }, busy === 'launchAgent' ? t('team.launching') : t('team.launchAgent'))
+        : null,
       h40(RT.Btn, {
         size: 'sm',
         variant: 'primary',
@@ -7204,6 +8142,924 @@ RT.components.TeamPanel = function TeamPanel(props) {
     error ? h40('div', { className: 'rt-err', role: 'alert', style: { padding: '0 10px 10px' } }, error) : null,
   )
 }
+
+/* ===== 45-osint.js ===== */
+/* OSINT results */
+/* Read-only intelligence board for the OSINT tab. It renders only data that is
+   already in the snapshot: explicit snapshot.osint.results entries when the Host
+   provides them, otherwise facts/artifacts collected by the OSINT connectors.
+   Nothing is invented; an absent field stays absent and an absent dataset shows
+   the empty state. Plain function declarations only, like the other client
+   fragments. */
+
+var OsintReact = RT.React;
+var OsintH = RT.h || (OsintReact && OsintReact.createElement);
+
+var OSINT_KINDS = ['ip', 'cidr', 'domain', 'hostname'];
+var OSINT_KIND_LABEL = {
+  ip: 'IP',
+  cidr: 'CIDR',
+  domain: 'Domain',
+  hostname: 'Hostname',
+  target: 'Target'
+};
+var OSINT_KIND_COLOR = {
+  ip: 'var(--rt-accent, var(--dsw-alias-state-business-primary, #3b82f6))',
+  cidr: 'var(--rt-intent, #8b5cf6)',
+  domain: 'var(--rt-fact, var(--dsw-alias-state-success-primary, #2f9e6b))',
+  hostname: 'var(--rt-asset, var(--dsw-alias-state-warn-primary, #d4a017))',
+  target: 'var(--dsw-alias-label-secondary, #8a8f98)'
+};
+var OSINT_KIND_ORDER = { ip: 0, cidr: 1, domain: 2, hostname: 3, target: 4 };
+
+function osintT(lang, key, fallback, vars) {
+  var value = null;
+  try {
+    if (RT && typeof RT.t === 'function') value = RT.t(lang, key, vars);
+  } catch (error) {
+    value = null;
+  }
+  if (value === null || value === undefined || value === '' || value === key) value = fallback;
+  value = String(value);
+  if (!vars) return value;
+  return value.replace(/\{(\w+)\}/g, function (match, name) {
+    var entry = vars[name];
+    return entry === null || entry === undefined ? match : String(entry);
+  });
+}
+
+function osintCountText(lang, count, oneKey, manyKey, oneFallback, manyFallback) {
+  var value = Number(count) || 0;
+  return osintT(lang, value === 1 ? oneKey : manyKey, value === 1 ? oneFallback : manyFallback, { n: value, count: value });
+}
+
+function osintHumanize(value) {
+  if (value === null || value === undefined) return '';
+  var text = String(value).replace(/[_-]+/g, ' ').trim();
+  if (!text) return '';
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function osintKindLabel(lang, kind) {
+  var key = OSINT_KIND_LABEL[kind] ? kind : 'target';
+  return osintT(lang, 'osint.kind.' + key, OSINT_KIND_LABEL[key] || key);
+}
+
+function osintNormalizeKind(value) {
+  var text = String(value || '').trim().toLowerCase();
+  if (text === 'ip' || text === 'ipv4' || text === 'ipv6' || text === 'ip-address' || text === 'ipaddress') return 'ip';
+  if (text === 'cidr' || text === 'network' || text === 'netblock' || text === 'range') return 'cidr';
+  if (text === 'domain' || text === 'fqdn' || text === 'dns') return 'domain';
+  if (text === 'hostname' || text === 'host' || text === 'url' || text === 'website') return 'hostname';
+  return '';
+}
+
+function osintInferKind(target, hint) {
+  var explicit = osintNormalizeKind(hint);
+  if (explicit) return explicit;
+  var text = String(target || '').trim();
+  if (!text) return 'target';
+  var lower = text.toLowerCase();
+  if (lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0) {
+    try {
+      var parsed = new URL(text);
+      if (parsed.hostname) return osintInferKind(parsed.hostname, hint);
+    } catch (error) {
+      /* fall through to the string checks */
+    }
+  }
+  if (lower.indexOf('/') > 0 && (/^\d{1,3}(\.\d{1,3}){3}\/\d{1,2}$/.test(lower) || lower.indexOf(':') > 0)) return 'cidr';
+  if (/^(\d{1,3}\.){3}\d{1,3}$/.test(lower) || lower.indexOf(':') > 0 && /^[0-9a-f:]+$/.test(lower)) return 'ip';
+  if (/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i.test(lower)) return 'domain';
+  if (/^[a-z0-9][a-z0-9-]*$/i.test(lower)) return 'hostname';
+  return 'hostname';
+}
+
+function osintPick(source, names) {
+  if (!source || typeof source !== 'object') return undefined;
+  for (var i = 0; i < names.length; i += 1) {
+    var value = source[names[i]];
+    if (value !== undefined && value !== null && value !== '') return value;
+  }
+  return undefined;
+}
+
+function osintList(value) {
+  if (value === null || value === undefined || value === '') return [];
+  if (Array.isArray(value)) {
+    return value.map(function (entry) {
+      if (entry === null || entry === undefined) return '';
+      if (typeof entry === 'string' || typeof entry === 'number') return String(entry);
+      if (typeof entry === 'object') return String(entry.value || entry.name || entry.host || entry.domain || '');
+      return '';
+    }).filter(Boolean);
+  }
+  if (typeof value === 'string') return value.split(/[,\s]+/).map(function (entry) { return entry.trim() }).filter(Boolean);
+  return [String(value)];
+}
+
+function osintSafeUrl(value) {
+  var text = String(value || '').trim();
+  if (!/^https?:\/\//i.test(text)) return '';
+  return text;
+}
+
+function osintTimeText(iso) {
+  if (!iso) return '';
+  try {
+    if (RT.fmt && typeof RT.fmt.time === 'function') {
+      var formatted = RT.fmt.time(iso);
+      if (formatted) return String(formatted);
+    }
+  } catch (error) {
+    /* fall through */
+  }
+  try {
+    var date = new Date(iso);
+    if (!isNaN(date.getTime())) return date.toISOString().replace('T', ' ').slice(0, 16) + 'Z';
+  } catch (error2) {
+    /* ignore */
+  }
+  return String(iso);
+}
+
+function osintTimeValue(iso) {
+  if (!iso) return 0;
+  var parsed = Date.parse(iso);
+  return isNaN(parsed) ? 0 : parsed;
+}
+
+function osintConfidence(value) {
+  if (value === null || value === undefined || value === '') return '';
+  var number = Number(value);
+  if (isNaN(number)) return String(value);
+  if (number > 0 && number <= 1) number = number * 100;
+  return Math.round(number) + '%';
+}
+
+function osintSourceList(raw, fallbackAt) {
+  var list = [];
+  var seen = {};
+  function add(name, url, at) {
+    var label = String(name || '').trim();
+    if (!label) return;
+    var key = label.toLowerCase() + '|' + String(at || '');
+    if (seen[key]) return;
+    seen[key] = true;
+    list.push({ name: label, url: osintSafeUrl(url), at: at || fallbackAt || null });
+  }
+  if (Array.isArray(raw)) {
+    raw.forEach(function (entry) {
+      if (entry === null || entry === undefined) return;
+      if (typeof entry === 'string') add(entry, '', fallbackAt);
+      else if (typeof entry === 'object') add(entry.name || entry.service || entry.id || entry.source, entry.url || entry.href, entry.at || entry.time || entry.updatedAt);
+    });
+  } else if (typeof raw === 'string') {
+    add(raw, '', fallbackAt);
+  } else if (raw && typeof raw === 'object') {
+    Object.keys(raw).forEach(function (name) {
+      var entry = raw[name];
+      if (entry && typeof entry === 'object') add(entry.name || name, entry.url, entry.at || fallbackAt);
+      else add(name, '', fallbackAt);
+    });
+  }
+  return list;
+}
+
+function osintAttributes(raw) {
+  var list = [];
+  var source = raw && (raw.attributes || raw.fields || raw.props);
+  if (Array.isArray(source)) {
+    source.forEach(function (entry, index) {
+      if (entry === null || entry === undefined) return;
+      if (typeof entry === 'string' || typeof entry === 'number') list.push({ key: 'attr-' + index, label: osintHumanize('attribute'), value: String(entry) });
+      else if (typeof entry === 'object') {
+        var label = entry.label || entry.name || entry.key || entry.title;
+        var value = entry.value !== undefined ? entry.value : entry.detail;
+        if (label || value) list.push({ key: 'attr-' + index, label: String(label || 'Attribute'), value: value === null || value === undefined ? '' : String(value) });
+      }
+    });
+  } else if (source && typeof source === 'object') {
+    Object.keys(source).forEach(function (key, index) {
+      var value = source[key];
+      if (value === null || value === undefined || typeof value === 'object') return;
+      list.push({ key: 'attr-' + index, label: osintHumanize(key), value: String(value) });
+    });
+  }
+  return list;
+}
+
+function osintReputationEntries(item) {
+  var entries = [];
+  var rep = item.reputation;
+  function push(key, label, value) {
+    if (value === null || value === undefined || value === '') return;
+    if (Array.isArray(value) && value.length === 0) return;
+    entries.push({
+      key: key,
+      label: label,
+      value: typeof value === 'object' ? JSON.stringify(value) : String(value)
+    });
+  }
+  if (rep && typeof rep === 'object' && !Array.isArray(rep)) {
+    push('malware', osintT(RT.lang || 'en', 'osint.malware', 'Malware'), rep.malware);
+    push('blacklists', osintT(RT.lang || 'en', 'osint.blacklists', 'Blacklists'), rep.blacklists);
+    push('score', osintT(RT.lang || 'en', 'osint.score', 'Score'), rep.score);
+    Object.keys(rep).forEach(function (key) {
+      if (key === 'malware' || key === 'blacklists' || key === 'score') return;
+      var value = rep[key];
+      if (value === null || value === undefined || typeof value === 'object') return;
+      push('rep-' + key, osintHumanize(key), value);
+    });
+  } else if (rep !== null && rep !== undefined && rep !== '') {
+    push('score', osintT(RT.lang || 'en', 'osint.score', 'Score'), rep);
+  }
+  if (!entries.length) {
+    push('malware', osintT(RT.lang || 'en', 'osint.malware', 'Malware'), item.malware);
+    push('blacklists', osintT(RT.lang || 'en', 'osint.blacklists', 'Blacklists'), item.blacklists);
+    push('score', osintT(RT.lang || 'en', 'osint.score', 'Score'), item.score);
+  }
+  return entries;
+}
+
+/* One canonical result. Unknown keys stay in raw/meta; known keys are copied to
+   the fields the grid and detail panel use. */
+function osintNormalizeItem(raw, index, fallbackKind) {
+  if (!raw || typeof raw !== 'object') return null;
+  var data = raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data) ? raw.data : {};
+  var meta = raw.meta && typeof raw.meta === 'object' && !Array.isArray(raw.meta) ? raw.meta : {};
+  var target = osintPick(raw, ['target', 'query', 'host', 'ip', 'domain', 'cidr', 'hostname', 'value', 'asset', 'title']);
+  if (target === undefined) target = osintPick(data, ['target', 'query', 'host', 'ip', 'domain', 'cidr', 'hostname', 'value']);
+  if (target === undefined) target = osintPick(meta, ['query', 'target', 'host', 'ip', 'domain']);
+  if (target === undefined || target === null || String(target).trim() === '') return null;
+  target = String(target).trim();
+  var kind = osintInferKind(target, osintPick(raw, ['kind', 'type', 'category']) || fallbackKind);
+  var updatedAt = osintPick(raw, ['updatedAt', 'updated_at', 'at', 'createdAt', 'lastSeen', 'last_seen']);
+  var sources = osintSourceList(raw.sources, updatedAt);
+  if (!sources.length && raw.source) sources = osintSourceList(raw.source, updatedAt);
+  if (!sources.length && raw.service) sources = osintSourceList(raw.service, updatedAt);
+  var confidence = osintPick(raw, ['confidence', 'score_confidence', 'certainty']);
+  if (confidence === undefined) confidence = osintPick(meta, ['confidence']);
+  var hostnames = osintList(osintPick(raw, ['hostnames', 'hostNames', 'hosts']) || osintPick(data, ['hostnames', 'hostNames', 'hosts']) || meta.hostnames);
+  var domains = osintList(osintPick(raw, ['domains', 'domainNames']) || osintPick(data, ['domains', 'domainNames']) || meta.domains);
+  var reputation = raw.reputation !== undefined ? raw.reputation : (data.reputation !== undefined ? data.reputation : meta.reputation);
+  var item = {
+    id: String(raw.id || raw.key || ('osint-' + index)),
+    target: target,
+    kind: kind,
+    asn: osintPick(raw, ['asn']) || osintPick(data, ['asn']) || osintPick(meta, ['asn']),
+    country: osintPick(raw, ['country', 'countryCode', 'country_code']) || osintPick(data, ['country', 'countryCode']) || osintPick(meta, ['country']),
+    isp: osintPick(raw, ['isp', 'org', 'organisation', 'organization', 'asnName']) || osintPick(data, ['isp', 'org', 'organisation', 'organization']) || osintPick(meta, ['org', 'isp']),
+    ptr: osintPick(raw, ['ptr', 'reverseDns', 'reverse_dns', 'hostname']) || osintPick(data, ['ptr', 'reverseDns', 'hostname']) || osintPick(meta, ['ptr', 'hostname']),
+    hostnames: hostnames,
+    domains: domains,
+    reputation: reputation,
+    sources: sources,
+    confidence: confidence,
+    updatedAt: updatedAt || null,
+    status: osintPick(raw, ['status', 'state']),
+    attributes: osintAttributes(raw),
+    factIds: Array.isArray(raw.factIds) ? raw.factIds.map(String) : (raw.id ? [String(raw.id)] : []),
+    relations: Array.isArray(raw.relations) ? raw.relations : (Array.isArray(raw.related) ? raw.related : []),
+    raw: raw
+  };
+  if (Array.isArray(raw.hostnames) && !item.hostnames.length) item.hostnames = raw.hostnames.map(String);
+  return item;
+}
+
+function osintGroupFacts(facts, fallbackKind) {
+  var groups = {};
+  var order = [];
+  facts.forEach(function (fact, index) {
+    var item = osintNormalizeItem(fact, index, fallbackKind);
+    if (!item) return;
+    var service = item.sources[0] ? item.sources[0].name : 'OSINT';
+    var key = service + '|' + item.target + '|' + item.kind;
+    if (!groups[key]) {
+      groups[key] = item;
+      order.push(key);
+      return;
+    }
+    var current = groups[key];
+    var mergedSources = current.sources.slice();
+    item.sources.forEach(function (source) {
+      var exists = mergedSources.some(function (entry) { return entry.name === source.name && String(entry.at || '') === String(source.at || ''); });
+      if (!exists) mergedSources.push(source);
+    });
+    current.sources = mergedSources;
+    if (osintTimeValue(item.updatedAt) > osintTimeValue(current.updatedAt)) current.updatedAt = item.updatedAt;
+    var currentConfidence = Number(current.confidence);
+    var nextConfidence = Number(item.confidence);
+    if (!isNaN(nextConfidence) && (isNaN(currentConfidence) || nextConfidence > currentConfidence)) current.confidence = item.confidence;
+    current.attributes = current.attributes.concat(item.attributes);
+    current.factIds = current.factIds.concat(item.factIds);
+    if (!current.asn && item.asn) current.asn = item.asn;
+    if (!current.country && item.country) current.country = item.country;
+    if (!current.isp && item.isp) current.isp = item.isp;
+    if (!current.ptr && item.ptr) current.ptr = item.ptr;
+    if (!current.hostnames.length && item.hostnames.length) current.hostnames = item.hostnames;
+    if (!current.domains.length && item.domains.length) current.domains = item.domains;
+    if (!current.reputation && item.reputation) current.reputation = item.reputation;
+  });
+  return order.map(function (key) { return groups[key]; });
+}
+
+function osintFactItems(snapshot) {
+  var out = [];
+  var box = snapshot && snapshot.osint && typeof snapshot.osint === 'object' ? snapshot.osint : {};
+  if (Array.isArray(box.facts)) out = out.concat(box.facts);
+  if (Array.isArray(snapshot && snapshot.osintFacts)) out = out.concat(snapshot.osintFacts);
+  var nodes = (snapshot && snapshot.nodes) || [];
+  nodes.forEach(function (node) {
+    if (!node || node.type !== 'fact') return;
+    var meta = node.meta && typeof node.meta === 'object' ? node.meta : {};
+    if (!meta.service && !meta.osint && node.source !== 'osint') return;
+    out.push({
+      id: node.id,
+      target: meta.query || node.asset || node.title,
+      kind: meta.kind,
+      data: meta,
+      meta: meta,
+      confidence: node.confidence,
+      updatedAt: node.updatedAt || node.createdAt,
+      attributes: node.detail ? [{ label: node.title || 'Observation', value: node.detail }] : [],
+      source: meta.service || (node.source === 'osint' ? 'OSINT' : ''),
+      factIds: [node.id]
+    });
+  });
+  return out;
+}
+
+function osintNormalizeLookups(box) {
+  var raw = box && Array.isArray(box.lastLookups) ? box.lastLookups : [];
+  return raw.filter(function (entry) { return entry && typeof entry === 'object'; }).map(function (entry, index) {
+    var failed = entry.ok === false || Boolean(entry.error);
+    return {
+      key: 'lookup-' + index + '-' + String(entry.service || ''),
+      service: String(entry.service || entry.id || 'OSINT'),
+      target: String(entry.query || entry.target || ''),
+      kind: osintInferKind(entry.query || entry.target || ''),
+      at: entry.at || null,
+      ok: !failed,
+      facts: Number(entry.facts) || 0,
+      error: entry.error ? String(entry.error) : ''
+    };
+  }).sort(function (a, b) { return osintTimeValue(b.at) - osintTimeValue(a.at); }).slice(0, 8);
+}
+
+function osintCollect(snapshot) {
+  var s = snapshot && typeof snapshot === 'object' ? snapshot : {};
+  var box = s.osint && typeof s.osint === 'object' ? s.osint : {};
+  var explicit = [];
+  [box.results, box.items, box.entries, box.findings].forEach(function (candidate) {
+    if (Array.isArray(candidate) && candidate.length) explicit = explicit.concat(candidate);
+  });
+  var explicitCount = explicit.length;
+  var items = explicit.map(function (entry, index) { return osintNormalizeItem(entry, index); }).filter(Boolean);
+
+  if (!items.length) {
+    var artifacts = Array.isArray(s.artifacts) ? s.artifacts : [];
+    var osintArtifacts = artifacts.filter(function (entry) {
+      if (!entry || typeof entry !== 'object') return false;
+      var source = String(entry.source || entry.origin || '').toLowerCase();
+      var kind = String(entry.kind || entry.type || '').toLowerCase();
+      return source.indexOf('osint') >= 0 || kind === 'osint' || entry.osint === true;
+    });
+    if (osintArtifacts.length) items = osintArtifacts.map(function (entry, index) { return osintNormalizeItem(entry, index); }).filter(Boolean);
+  }
+
+  if (!items.length) {
+    var facts = osintFactItems(s);
+    if (facts.length) items = osintGroupFacts(facts);
+  }
+
+
+  var seen = {};
+  items = items.filter(function (item) {
+    var key = String(item.id) + '|' + item.target + '|' + item.kind;
+    if (seen[key]) return false;
+    seen[key] = true;
+    return true;
+  });
+
+  items.sort(function (a, b) {
+    var kindDiff = (OSINT_KIND_ORDER[a.kind] === undefined ? 9 : OSINT_KIND_ORDER[a.kind]) - (OSINT_KIND_ORDER[b.kind] === undefined ? 9 : OSINT_KIND_ORDER[b.kind]);
+    if (kindDiff !== 0) return kindDiff;
+    var timeDiff = osintTimeValue(b.updatedAt) - osintTimeValue(a.updatedAt);
+    if (timeDiff !== 0) return timeDiff;
+    return String(a.target).localeCompare(String(b.target));
+  });
+
+  var latest = 0;
+  items.forEach(function (item) { latest = Math.max(latest, osintTimeValue(item.updatedAt)); });
+  return {
+    items: items,
+    lastLookups: osintNormalizeLookups(box),
+    services: Array.isArray(box.services) ? box.services : [],
+    updatedAt: box.updatedAt || (latest ? new Date(latest).toISOString() : null),
+    explicitCount: explicitCount,
+    source: explicitCount ? 'results' : (items.length ? 'facts' : 'empty')
+  };
+}
+
+function osintTargetMatches(item, node) {
+  if (!item || !node) return false;
+  var target = String(item.target || '').trim().toLowerCase();
+  if (!target) return false;
+  var meta = node.meta && typeof node.meta === 'object' ? node.meta : {};
+  var candidates = [node.asset, node.title, meta.query, meta.host, meta.ip, meta.domain, meta.hostname, meta.asset];
+  var hay = candidates.filter(Boolean).map(function (value) { return String(value).trim().toLowerCase(); });
+  if (hay.some(function (value) { return value === target; })) return true;
+  if (target.length >= 5 && hay.some(function (value) { return value.indexOf(target) >= 0; })) return true;
+  if (target.indexOf('://') >= 0) {
+    var host = '';
+    try { host = new URL(item.target).hostname.toLowerCase(); } catch (error) { host = ''; }
+    if (host && hay.some(function (value) { return value === host || value.indexOf(host) >= 0; })) return true;
+  }
+  return false;
+}
+
+function osintRelations(item, snapshot) {
+  if (!item) return [];
+  var out = [];
+  var seen = {};
+  function add(node, via) {
+    if (!node || !node.id) return;
+    var id = String(node.id);
+    if (seen[id]) return;
+    seen[id] = true;
+    out.push({
+      id: id,
+      type: node.type || 'fact',
+      title: String(node.title || node.id),
+      asset: node.asset ? String(node.asset) : '',
+      status: node.status ? String(node.status) : '',
+      via: via || 'asset'
+    });
+  }
+  var explicit = item.relations || [];
+  explicit.forEach(function (relation) {
+    if (!relation) return;
+    if (typeof relation === 'string') {
+      var node = null;
+      var nodes = (snapshot && snapshot.nodes) || [];
+      for (var i = 0; i < nodes.length; i += 1) {
+        if (nodes[i] && String(nodes[i].id) === relation) { node = nodes[i]; break; }
+      }
+      add(node, 'linked');
+      return;
+    }
+    if (typeof relation === 'object') {
+      var found = null;
+      var all = (snapshot && snapshot.nodes) || [];
+      for (var j = 0; j < all.length; j += 1) {
+        if (all[j] && String(all[j].id) === String(relation.id || relation.nodeId || '')) { found = all[j]; break; }
+      }
+      if (found) add(found, relation.via || relation.kind || 'linked');
+      else if (relation.id && relation.title) out.push({ id: String(relation.id), type: relation.type || 'fact', title: String(relation.title), asset: relation.asset ? String(relation.asset) : '', status: relation.status ? String(relation.status) : '', via: relation.via || 'linked' });
+    }
+  });
+  var nodes = (snapshot && snapshot.nodes) || [];
+  nodes.forEach(function (node) {
+    if (node && osintTargetMatches(item, node)) add(node, 'asset');
+  });
+  return out.slice(0, 30);
+}
+
+/* ------------------------------------------------------------------ styles */
+
+
+
+
+function osintRelationLabel(lang, type) {
+  if (type === 'evidence') return osintT(lang, 'osint.evidence', 'Evidence');
+  try {
+    if (typeof flowTypeLabel === 'function') return flowTypeLabel(lang, type);
+  } catch (error) {
+    /* fall through */
+  }
+  return osintT(lang, 'flow.node.' + type, osintHumanize(type) || 'Fact');
+}
+
+/* ------------------------------------------------------------------ detail */
+
+function OsintDetail(props) {
+  var item = props && props.item;
+  var snapshot = props && props.snapshot || {};
+  var lang = props && props.lang || 'en';
+  var onClose = props && props.onClose;
+  var onOpenNode = props && props.onOpenNode;
+  var onOpenServices = props && props.onOpenServices;
+  var closeRef = OsintReact.useRef(null);
+
+  OsintReact.useEffect(function () {
+    if (closeRef.current && typeof closeRef.current.focus === 'function') {
+      try { closeRef.current.focus(); } catch (error) { /* focus is best effort */ }
+    }
+  }, []);
+
+  OsintReact.useEffect(function () {
+    if (typeof document === 'undefined') return undefined;
+    function onKey(event) {
+      if (event && event.key === 'Escape' && typeof onClose === 'function') {
+        event.preventDefault();
+        onClose();
+      }
+    }
+    document.addEventListener('keydown', onKey);
+    return function () { document.removeEventListener('keydown', onKey); };
+  }, [onClose]);
+
+  if (!item) return null;
+  var kindColor = OSINT_KIND_COLOR[item.kind] || OSINT_KIND_COLOR.target;
+  var relations = osintRelations(item, snapshot);
+  var reputation = osintReputationEntries(item);
+  var detailRows = [
+    [osintT(lang, 'osint.asn', 'ASN'), item.asn],
+    [osintT(lang, 'osint.country', 'Country'), item.country],
+    [osintT(lang, 'osint.isp', 'ISP / organisation'), item.isp],
+    [osintT(lang, 'osint.ptr', 'Reverse DNS'), item.ptr],
+    [osintT(lang, 'osint.status', 'Status'), item.status],
+    [osintT(lang, 'osint.updated', 'Updated'), item.updatedAt ? osintTimeText(item.updatedAt) : ''],
+    [osintT(lang, 'osint.confidence', 'Confidence'), osintConfidence(item.confidence)]
+  ].filter(function (row) { return row[1] !== null && row[1] !== undefined && row[1] !== ''; });
+
+  var sourceRows = item.sources.map(function (source, index) {
+    return OsintH('div', { className: 'rt-osint-source', key: 'source-' + index },
+      OsintH('span', { className: 'rt-osint-source-name' }, source.name),
+      source.url ? OsintH('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, osintT(lang, 'osint.openSource', 'open')) : null,
+      source.at ? OsintH('span', { className: 'rt-osint-source-time' }, osintTimeText(source.at)) : null
+    );
+  });
+
+  var relationRows = relations.map(function (relation) {
+    var content = [
+      OsintH('span', { key: 'type', className: 'rt-osint-rel-type' }, osintRelationLabel(lang, relation.type)),
+      OsintH('span', { key: 'title', className: 'rt-osint-rel-title' }, relation.title)
+    ];
+    if (typeof onOpenNode === 'function') {
+      return OsintH('button', {
+        key: 'rel-' + relation.id,
+        type: 'button',
+        className: 'rt-osint-rel',
+        title: relation.title,
+        onClick: function () { onOpenNode(relation.id); }
+      }, content);
+    }
+    return OsintH('div', { key: 'rel-' + relation.id, className: 'rt-osint-rel' }, content);
+  });
+
+  var rawText = '';
+  try {
+    rawText = JSON.stringify(item.raw, null, 2);
+    if (rawText && rawText.length > 6000) rawText = rawText.slice(0, 6000) + '\u2026';
+  } catch (error) {
+    rawText = '\u2014';
+  }
+
+  return OsintH('aside', {
+    className: 'rt-osint-detail',
+    role: 'dialog',
+    'aria-modal': 'false',
+    'aria-label': osintT(lang, 'osint.detail', 'OSINT result detail'),
+    'data-rt-osint-detail': item.id
+  },
+    OsintH('div', { className: 'rt-osint-detail-head', key: 'head' },
+      OsintH('span', { className: 'rt-osint-kind', style: { '--rt-osint-kind': kindColor } },
+        OsintH('i', { className: 'rt-osint-kind-dot', 'aria-hidden': 'true' }),
+        osintKindLabel(lang, item.kind)
+      ),
+      OsintH('button', {
+        key: 'close',
+        ref: closeRef,
+        type: 'button',
+        className: 'rt-osint-detail-close',
+        onClick: onClose,
+        'aria-label': osintT(lang, 'common.close', 'Close'),
+        title: osintT(lang, 'common.close', 'Close')
+      }, '\u00d7')
+    ),
+    OsintH('div', { className: 'rt-osint-detail-body', key: 'body' },
+      OsintH('h2', { className: 'rt-osint-detail-target', key: 'target' }, item.target),
+      OsintH('div', { className: 'rt-osint-detail-meta', key: 'meta' },
+        item.sources.length
+          ? OsintH('span', null, osintCountText(lang, item.sources.length, 'osint.sourceOne', 'osint.sourceCount', '{n} source', '{n} sources'))
+          : null,
+        relations.length
+          ? OsintH('span', null, osintCountText(lang, relations.length, 'osint.relationOne', 'osint.relationCount', '{n} connection', '{n} connections'))
+          : null
+      ),
+      detailRows.length ? OsintH('div', { className: 'rt-osint-section', key: 'identity' },
+        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.identity', 'Identity')),
+        OsintH('div', { className: 'rt-osint-rows' }, detailRows.map(function (row, index) {
+          return OsintH('div', { className: 'rt-osint-row', key: 'row-' + index },
+            OsintH('span', { className: 'rt-osint-row-label' }, row[0]),
+            OsintH('span', { className: 'rt-osint-row-value' }, String(row[1]))
+          );
+        }))
+      ) : null,
+      reputation.length ? OsintH('div', { className: 'rt-osint-section', key: 'reputation' },
+        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.reputation', 'Reputation')),
+        OsintH('div', { className: 'rt-osint-rep-row' }, reputation.map(function (entry, index) {
+          var tone = (entry.key === 'malware' && Number(entry.value) > 0) || (entry.key === 'blacklists' && Number(entry.value) > 0) ? 'danger' : '';
+          return OsintH('span', { className: 'rt-osint-rep-item', key: 'rep-' + index, 'data-tone': tone || undefined },
+            entry.label + ': ',
+            OsintH('b', null, entry.value)
+          );
+        }))
+      ) : null,
+      item.hostnames.length ? OsintH('div', { className: 'rt-osint-section', key: 'hostnames' },
+        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.hostnames', 'Hostnames')),
+        OsintH('div', { className: 'rt-osint-chips' }, item.hostnames.slice(0, 24).map(function (host, index) {
+          return OsintH('span', { className: 'rt-osint-chip', key: 'host-' + index }, host);
+        }))
+      ) : null,
+      item.domains.length ? OsintH('div', { className: 'rt-osint-section', key: 'domains' },
+        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.domains', 'Domains')),
+        OsintH('div', { className: 'rt-osint-chips' }, item.domains.slice(0, 24).map(function (domain, index) {
+          return OsintH('span', { className: 'rt-osint-chip', key: 'domain-' + index }, domain);
+        }))
+      ) : null,
+      OsintH('div', { className: 'rt-osint-section', key: 'sources' },
+        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.sources', 'Sources')),
+        sourceRows.length ? OsintH('div', null, sourceRows) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.sourceEmpty', 'No source recorded.'))
+      ),
+      OsintH('div', { className: 'rt-osint-section', key: 'relations' },
+        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.relationships', 'Connections')),
+        relationRows.length ? OsintH('div', null, relationRows) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.noRelationships', 'No graph connections for this target.'))
+      ),
+      item.attributes.length ? OsintH('div', { className: 'rt-osint-section', key: 'attributes' },
+        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.attributes', 'Attributes')),
+        item.attributes.slice(0, 30).map(function (attribute, index) {
+          return OsintH('div', { className: 'rt-osint-attribute', key: 'attr-' + index },
+            OsintH('span', { className: 'rt-osint-attribute-label' }, attribute.label),
+            OsintH('span', { className: 'rt-osint-attribute-value' }, attribute.value)
+          );
+        })
+      ) : null,
+      OsintH('details', { className: 'rt-osint-details', key: 'raw' },
+        OsintH('summary', null, osintT(lang, 'osint.raw', 'Raw metadata')),
+        OsintH('pre', { className: 'rt-osint-pre' }, rawText || '\u2014')
+      ),
+      onOpenServices ? OsintH('div', { className: 'rt-osint-section', key: 'services' },
+        OsintH(RT.Btn, { size: 'sm', variant: 'ghost', onClick: onOpenServices }, osintT(lang, 'osint.openServices', 'OSINT services'))
+      ) : null
+    )
+  );
+}
+
+/* ------------------------------------------------------------------ results */
+
+RT.components.OsintResults = function (props) {
+  var snapshot = props && props.snapshot || {};
+  var lang = props && props.lang || 'en';
+  var onOpenNode = props && props.onOpenNode;
+  var onOpenServices = props && props.onOpenServices;
+  var onReload = props && props.onReload;
+  var onReport = props && props.onReport;
+  var model = osintCollect(snapshot);
+  var items = model.items;
+
+  var filterState = OsintReact.useState('all');
+  var filter = filterState[0];
+  var setFilter = filterState[1];
+  var searchState = OsintReact.useState('');
+  var search = searchState[0];
+  var setSearch = searchState[1];
+  var selectedState = OsintReact.useState(null);
+  var selectedId = selectedState[0];
+  var setSelectedId = selectedState[1];
+
+  var counts = { all: items.length };
+  OSINT_KINDS.forEach(function (kind) { counts[kind] = 0; });
+  items.forEach(function (item) {
+    if (counts[item.kind] !== undefined) counts[item.kind] += 1;
+    else counts.target = (counts.target || 0) + 1;
+  });
+  var kinds = OSINT_KINDS.filter(function (kind) { return counts[kind] > 0; });
+  if (counts.target) kinds.push('target');
+
+  var needle = String(search || '').trim().toLowerCase();
+  var filtered = items.filter(function (item) {
+    if (filter !== 'all' && item.kind !== filter) return false;
+    if (!needle) return true;
+    var hay = [item.target, item.kind, item.asn, item.country, item.isp, item.ptr, item.status]
+      .concat(item.hostnames || [], item.domains || [], (item.sources || []).map(function (source) { return source.name; }));
+    return hay.some(function (value) { return value !== null && value !== undefined && String(value).toLowerCase().indexOf(needle) >= 0; });
+  });
+
+  var selected = null;
+  if (selectedId) {
+    for (var i = 0; i < items.length; i += 1) {
+      if (items[i].id === selectedId) { selected = items[i]; break; }
+    }
+  }
+
+  var uniqueTargets = {};
+  var uniqueSources = {};
+  items.forEach(function (item) {
+    uniqueTargets[item.target] = true;
+    (item.sources || []).forEach(function (source) { uniqueSources[source.name] = true; });
+  });
+  var targetCount = Object.keys(uniqueTargets).length;
+  var sourceCount = Object.keys(uniqueSources).length;
+  var latest = model.updatedAt;
+
+  function kindColor(kind) {
+    return OSINT_KIND_COLOR[kind] || OSINT_KIND_COLOR.target;
+  }
+
+  function handleCardKeyDown(event, item) {
+    if (!event) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setSelectedId(null);
+      return;
+    }
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+      event.preventDefault();
+      setSelectedId(item.id);
+    }
+  }
+
+  var filterButtons = [{ id: 'all', label: osintT(lang, 'osint.allKinds', 'All'), count: counts.all }].concat(kinds.map(function (kind) {
+    return { id: kind, label: osintKindLabel(lang, kind), count: counts[kind] || 0 };
+  }));
+
+  var cards = filtered.map(function (item) {
+    var color = kindColor(item.kind);
+    var reputation = osintReputationEntries(item);
+    var sources = item.sources || [];
+    var relationCount = osintRelations(item, snapshot).length;
+    var facts = [];
+    if (item.asn) facts.push('ASN ' + String(item.asn));
+    if (item.country) facts.push(String(item.country));
+    if (item.isp) facts.push(String(item.isp));
+    if (item.ptr) facts.push(String(item.ptr));
+    return OsintH('button', {
+      key: 'card-' + item.id,
+      type: 'button',
+      className: 'rt-osint-card',
+      'data-selected': selectedId === item.id ? 'true' : 'false',
+      title: item.target,
+      'aria-label': [
+        osintKindLabel(lang, item.kind),
+        item.target,
+        osintT(lang, 'osint.confidence', 'Confidence') + ' ' + (osintConfidence(item.confidence) || osintT(lang, 'common.unknown', 'unknown')),
+        (sources.length ? osintT(lang, 'osint.sourceCount', '{n} sources', { n: sources.length, count: sources.length }) : '')
+      ].join(', '),
+      style: { '--rt-osint-kind': color },
+      onClick: function () { setSelectedId(item.id); },
+      onKeyDown: function (event) { handleCardKeyDown(event, item); }
+    },
+      OsintH('span', { className: 'rt-osint-card-head', key: 'head' },
+        OsintH('span', { className: 'rt-osint-kind', style: { '--rt-osint-kind': color } },
+          OsintH('i', { className: 'rt-osint-kind-dot', 'aria-hidden': 'true' }),
+          osintKindLabel(lang, item.kind)
+        ),
+        osintConfidence(item.confidence)
+          ? OsintH('span', { className: 'rt-osint-card-conf', key: 'conf' }, osintConfidence(item.confidence))
+          : null
+      ),
+      OsintH('span', { className: 'rt-osint-target', key: 'target' }, item.target),
+      facts.length ? OsintH('span', { className: 'rt-osint-card-facts', key: 'facts' },
+        facts.slice(0, 3).map(function (fact, index) { return OsintH('span', { key: 'fact-' + index }, fact); })
+      ) : null,
+      reputation.length ? OsintH('span', { className: 'rt-osint-rep', key: 'rep' },
+        reputation.slice(0, 3).map(function (entry, index) {
+          var tone = (entry.key === 'malware' && Number(entry.value) > 0) || (entry.key === 'blacklists' && Number(entry.value) > 0) ? 'danger' : '';
+          return OsintH('span', { className: 'rt-osint-rep-item', key: 'rep-' + index, 'data-tone': tone || undefined },
+            entry.label + ': ',
+            OsintH('b', null, entry.value)
+          );
+        })
+      ) : null,
+      OsintH('span', { className: 'rt-osint-card-foot', key: 'foot' },
+        OsintH('span', { className: 'rt-osint-card-sources' },
+          sources.length
+            ? osintCountText(lang, sources.length, 'osint.sourceOne', 'osint.sourceCount', '{n} source', '{n} sources')
+            : osintT(lang, 'osint.sourceEmpty', 'No source recorded.')
+        ),
+        OsintH('span', { className: 'rt-osint-card-time' },
+          relationCount ? osintCountText(lang, relationCount, 'osint.relationShortOne', 'osint.relationShort', '{n} link', '{n} links') + ' \u00b7 ' : '',
+          item.updatedAt ? osintTimeText(item.updatedAt) : ''
+        )
+      )
+    );
+  });
+
+  var recentLookups = model.lastLookups.length ? OsintH('div', { className: 'rt-osint-lookups', key: 'lookups' },
+    OsintH('div', { className: 'rt-osint-lookups-title' }, osintT(lang, 'osint.lookups', 'Recent lookups')),
+    model.lastLookups.map(function (lookup) {
+      return OsintH('div', { className: 'rt-osint-lookup', key: lookup.key },
+        OsintH('span', { className: 'rt-osint-lookup-service' }, lookup.service),
+        OsintH('span', { className: 'rt-osint-lookup-target' }, lookup.target || '\u2014'),
+        OsintH('span', { className: 'rt-osint-lookup-result ' + (lookup.ok ? 'rt-ok' : 'rt-err') },
+          lookup.ok ? osintT(lang, 'osint.lookupOk', 'ok') + ' \u00b7 ' + String(lookup.facts) : (lookup.error || osintT(lang, 'osint.lookupFailed', 'Lookup failed')))
+      );
+    })
+  ) : null;
+
+  var empty = null;
+  if (!items.length) {
+    empty = OsintH('div', { className: 'rt-osint-empty', key: 'empty' },
+      OsintH('div', { className: 'rt-osint-empty-icon', key: 'icon' }, OsintH(RT.Icon, { name: 'globe', size: 22 })),
+      OsintH('div', { className: 'rt-osint-empty-title', key: 'title' }, osintT(lang, 'osint.resultsEmpty', 'No OSINT results yet')),
+      OsintH('p', { className: 'rt-osint-empty-hint', key: 'hint' },
+        model.services.length
+          ? osintT(lang, 'osint.resultsEmptyServicesHint', 'OSINT services are configured. Run a lookup from the OSINT services drawer; recorded IP, CIDR, domain and hostname facts appear here.')
+          : osintT(lang, 'osint.resultsEmptyHint', 'Run pentest_osint for an in-scope target, or configure an OSINT service. Results are collected from the snapshot; nothing is pre-filled.')
+      ),
+      OsintH('div', { className: 'rt-osint-head-actions', key: 'actions' },
+        onReport ? OsintH(RT.Btn, { size: 'sm', variant: 'primary', onClick: onReport }, osintT(lang, 'osint.report', 'OSINT report')) : null,
+        onOpenServices ? OsintH(RT.Btn, { size: 'sm', variant: 'primary', onClick: onOpenServices }, osintT(lang, 'osint.openServices', 'OSINT services')) : null,
+        onReload ? OsintH(RT.Btn, { size: 'sm', onClick: onReload }, osintT(lang, 'common.refresh', 'Refresh')) : null
+      ),
+      recentLookups
+    );
+  }
+
+  var noMatch = items.length && !filtered.length ? OsintH('div', { className: 'rt-osint-no-match', key: 'nomatch' },
+    osintT(lang, 'osint.noMatch', 'No result matches this filter.'),
+    ' ',
+    OsintH(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setFilter('all'); setSearch(''); } }, osintT(lang, 'osint.clearFilter', 'Clear filter'))
+  ) : null;
+
+  var body = empty || OsintH('div', { className: 'rt-osint-body', key: 'body' },
+    OsintH('div', { className: 'rt-osint-grid', key: 'grid', role: 'list', 'aria-label': osintT(lang, 'osint.results', 'OSINT results') },
+      noMatch || cards
+    ),
+    selected ? OsintH(OsintDetail, {
+      key: 'detail',
+      item: selected,
+      snapshot: snapshot,
+      lang: lang,
+      onClose: function () { setSelectedId(null); },
+      onOpenNode: onOpenNode,
+      onOpenServices: onOpenServices
+    }) : null
+  );
+
+  return OsintH('div', { className: 'rt-osint', 'data-rt-osint': 'results', role: 'group', 'aria-label': osintT(lang, 'osint.results', 'OSINT results') },
+    OsintH('div', { className: 'rt-osint-head', key: 'head' },
+      OsintH('div', { className: 'rt-osint-head-main' },
+        OsintH('div', { className: 'rt-osint-title' },
+          OsintH(RT.Icon, { name: 'globe', size: 15 }),
+          OsintH('span', null, osintT(lang, 'osint.results', 'OSINT results')),
+          OsintH('span', { className: 'rt-osint-card-conf' },
+            osintCountText(lang, items.length, 'osint.resultsOne', 'osint.resultsCount', '{n} result', '{n} results'))
+        ),
+        OsintH('p', { className: 'rt-osint-subtitle' }, osintT(lang, 'osint.resultsSubtitle', 'IP, CIDR, domain and hostname intelligence collected for this engagement.'))
+      ),
+      OsintH('div', { className: 'rt-osint-head-actions', key: 'actions' },
+        onReport ? OsintH(RT.Btn, { size: 'sm', variant: 'primary', onClick: onReport }, osintT(lang, 'osint.report', 'OSINT report')) : null,
+        onOpenServices ? OsintH(RT.Btn, { size: 'sm', variant: 'ghost', onClick: onOpenServices }, osintT(lang, 'osint.openServices', 'OSINT services')) : null,
+        onReload ? OsintH(RT.Btn, { size: 'sm', variant: 'ghost', onClick: onReload, title: osintT(lang, 'common.refresh', 'Refresh'), 'aria-label': osintT(lang, 'common.refresh', 'Refresh') },
+          OsintH(RT.Icon, { name: 'refresh', size: 13 })) : null
+      )
+    ),
+    items.length ? OsintH('div', { className: 'rt-osint-toolbar', key: 'toolbar' },
+      OsintH('div', { className: 'rt-osint-filters', role: 'group', 'aria-label': osintT(lang, 'osint.kindFilter', 'Result type') },
+        filterButtons.map(function (entry) {
+          return OsintH('button', {
+            key: 'filter-' + entry.id,
+            type: 'button',
+            className: 'rt-osint-filter',
+            'aria-pressed': filter === entry.id,
+            onClick: function () { setFilter(entry.id); }
+          }, entry.label + (entry.id === 'all' ? '' : ' ' + String(entry.count)));
+        })
+      ),
+      OsintH(RT.Input, {
+        className: 'rt-input rt-osint-search',
+        type: 'search',
+        value: search,
+        placeholder: osintT(lang, 'osint.searchPlaceholder', 'Filter by target, ASN, source or country'),
+        onChange: function (event) { setSearch(event.target.value); },
+        'aria-label': osintT(lang, 'osint.searchPlaceholder', 'Filter by target, ASN, source or country')
+      })
+    ) : null,
+    items.length ? OsintH('div', { className: 'rt-osint-stats', key: 'stats' },
+      OsintH('span', null, OsintH('b', null, String(items.length)), ' ' + (items.length === 1 ? osintT(lang, 'osint.resultsShortOne', 'result') : osintT(lang, 'osint.resultsShort', 'results'))),
+      OsintH('span', { className: 'rt-osint-stats-sep', 'aria-hidden': 'true' }),
+      OsintH('span', null, OsintH('b', null, String(targetCount)), ' ' + (targetCount === 1 ? osintT(lang, 'osint.targetShortOne', 'target') : osintT(lang, 'osint.targets', 'targets'))),
+      OsintH('span', { className: 'rt-osint-stats-sep', 'aria-hidden': 'true' }),
+      OsintH('span', null, OsintH('b', null, String(sourceCount)), ' ' + (sourceCount === 1 ? osintT(lang, 'osint.sourceShortOne', 'source') : osintT(lang, 'osint.sourcesShort', 'sources'))),
+      latest ? OsintH('span', { className: 'rt-osint-stats-sep', 'aria-hidden': 'true' }) : null,
+      latest ? OsintH('span', null, osintT(lang, 'osint.updated', 'Updated') + ' ' + osintTimeText(latest)) : null
+    ) : null,
+    body
+  );
+};
+
+RT.osintModel = {
+  collect: osintCollect,
+  inferKind: osintInferKind,
+  normalizeItem: osintNormalizeItem,
+  relations: osintRelations,
+  reputation: osintReputationEntries,
+  kinds: OSINT_KINDS
+};
 
 /* ===== 50-api.js ===== */
 /* Red Team sidebar — API inventory drawer (spec/GraphQL discovery and fuzz results). */
@@ -10657,6 +12513,8 @@ RT.TabBody = function (props) {
   var engagement = snapshot.engagement || {}
   var phases = snapshot.phases || []
   var pending = (snapshot.approvals || []).filter(function (item) { return item.status === 'pending' })
+  var osintModel = RT.osintModel && typeof RT.osintModel.collect === 'function' ? RT.osintModel.collect(snapshot) : null
+  var osintCount = osintModel && osintModel.items ? osintModel.items.length : 0
 
   RT.lang = lang
 
@@ -10706,6 +12564,7 @@ RT.TabBody = function (props) {
     { id: 'activity', label: t('tab.activity'), icon: 'list', count: (snapshot.toolRuns || []).length },
     { id: 'findings', label: t('tab.findings'), icon: 'shield', count: (snapshot.findings || []).length },
     { id: 'assets', label: t('tab.assets'), icon: 'globe', count: (snapshot.assets || []).length },
+    { id: 'osint', label: t('tab.osint'), icon: 'globe', count: osintCount },
     { id: 'report', label: t('tab.report'), icon: 'file' },
     { id: 'team', label: t('tab.team'), icon: 'users', count: rtTeamTaskCount(snapshot) },
     { id: 'audit', label: t('tab.audit'), icon: 'book' },
@@ -10765,6 +12624,21 @@ RT.TabBody = function (props) {
     if (tab === 'assets') {
       return h90(RT.components.Assets, { snapshot: snapshot, lang: lang, onScope: function () { setDrawer('scope') } })
     }
+    if (tab === 'osint') {
+      return h90(RT.components.OsintResults, {
+        snapshot: snapshot,
+        lang: lang,
+        onOpenServices: function () { setDrawer('osint') },
+        onOpenNode: function (id) {
+          setSelectedId(id)
+          setTab('flow')
+        },
+        onReload: function () { live.reload() },
+        onReport: function () {
+          actWithToast('osintReport', {}, 'OSINT report generated.').catch(function () {})
+        },
+      })
+    }
     if (tab === 'report') {
       return h90(RT.components.ReportPanel, {
         snapshot: snapshot, lang: lang, sessionId: sessionId, t: t,
@@ -10801,6 +12675,7 @@ RT.TabBody = function (props) {
         node: (snapshot.nodes || []).filter(function (node) { return node.id === selectedId })[0],
         snapshot: snapshot,
         lang: lang,
+        onNavigate: function (id) { setSelectedId(id) },
         onClose: function () { setSelectedId(null) },
       }) : null,
     )

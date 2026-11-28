@@ -1192,6 +1192,8 @@ RT.components.ScopeDrawer = function (props) {
   var s = props.snapshot || {}
   var engagement = s.engagement || {}
   var started = Boolean(engagement.startedAt)
+  var stopped = engagement.status === 'stopped'
+  var completed = engagement.status === 'completed'
   var scope = engagement.scope || {}
   var roe = engagement.roe || {}
   var nameHook = RT.React.useState(engagement.name || '')
@@ -1234,6 +1236,104 @@ RT.components.ScopeDrawer = function (props) {
   var aiInfoHook = RT.React.useState(null)
   var aiInfo = aiInfoHook[0]
   var setAiInfo = aiInfoHook[1]
+  var stopHook = RT.React.useState(false)
+  var stopConfirm = stopHook[0]
+  var setStopConfirm = stopHook[1]
+  var restartHook = RT.React.useState(false)
+  var restartConfirm = restartHook[0]
+  var setRestartConfirm = restartHook[1]
+  var expansion = engagement.scopeExpansion && typeof engagement.scopeExpansion === 'object' ? engagement.scopeExpansion : {}
+  var expansionEntries = Array.isArray(expansion.entries) ? expansion.entries : []
+  var pendingExpansions = expansionEntries.filter(function (entry) { return entry && entry.status === 'proposed' })
+  var appliedExpansions = expansionEntries.filter(function (entry) { return entry && entry.status === 'applied' }).slice(-8).reverse()
+  var rejectedExpansions = expansionEntries.filter(function (entry) { return entry && entry.status === 'rejected' }).slice(-5).reverse()
+  var resolveHook = RT.React.useState('')
+  var resolvingId = resolveHook[0]
+  var setResolvingId = resolveHook[1]
+  var dirtyHook = RT.React.useState(false)
+  var scopeDirty = dirtyHook[0]
+  var setScopeDirty = dirtyHook[1]
+  var uiRu = String(props.lang || 'en').toLowerCase().indexOf('ru') === 0
+
+  // Keep an untouched manual form in sync with server-side auto-applied targets,
+  // but never overwrite edits the operator is making right now.
+  RT.React.useEffect(function () {
+    if (scopeDirty) return
+    var live = engagement.scope || {}
+    setTargets((live.targets || []).join('\n'))
+    setCidrs((live.cidrs || []).join('\n'))
+    setDomains((live.domains || []).join('\n'))
+    setExclusions((live.exclusions || []).join('\n'))
+  }, [engagement.scope, scopeDirty])
+
+  function scopeText(en, ru) {
+    return uiRu ? ru : en
+  }
+
+  function expansionStatusLabel(status) {
+    if (status === 'applied') return scopeText('applied', 'применено')
+    if (status === 'rejected') return scopeText('rejected', 'отклонено')
+    return scopeText('proposed', 'предложено')
+  }
+
+  function expansionSourceText(entry) {
+    var source = entry.source && typeof entry.source === 'object' ? entry.source : {}
+    var factId = source.factId || entry.factId
+    var evidenceId = source.evidenceId || entry.evidenceId
+    var note = source.note || entry.note
+    var bits = []
+    if (factId) bits.push('fact ' + factId)
+    if (evidenceId) bits.push('evidence ' + evidenceId)
+    if (note) bits.push(String(note))
+    return bits.length ? bits.join(' · ') : scopeText('no source recorded', 'источник не записан')
+  }
+
+  function expansionTime(entry) {
+    return entry.resolvedAt || entry.appliedAt || entry.rejectedAt || entry.proposedAt || entry.updatedAt || ''
+  }
+
+  function expansionRow(entry) {
+    var status = entry.status || 'proposed'
+    return h30('div', { className: 'rt-item', key: entry.id, style: { marginTop: 6 } },
+      h30('div', { className: 'rt-row', style: { gap: 6, flexWrap: 'wrap', alignItems: 'center' } },
+        h30('span', { className: 'rt-chip', 'data-rt-scope-status': status }, expansionStatusLabel(status)),
+        h30('span', { className: 'rt-mono', style: { fontSize: 11.5, wordBreak: 'break-all' } }, String(entry.target || '')),
+        typeof entry.confidence === 'number' ? h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, Math.round(entry.confidence * 100) + '%') : null,
+        entry.root ? h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, '← ' + String(entry.root)) : null,
+      ),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11 } }, expansionSourceText(entry)),
+      entry.reason ? h30('div', { style: { fontSize: 11.5, marginTop: 2 } }, String(entry.reason)) : null,
+      h30('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 2 } }, RT.fmt.time(expansionTime(entry))),
+      status === 'proposed' ? h30('div', { className: 'rt-row', style: { gap: 6, marginTop: 5 } },
+        h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy || Boolean(resolvingId), onClick: function () { resolveExpansion(entry, 'approve') } }, resolvingId === entry.id ? scopeText('Saving…', 'Сохранение…') : scopeText('Approve', 'Одобрить')),
+        h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy || Boolean(resolvingId), onClick: function () { resolveExpansion(entry, 'reject') } }, scopeText('Reject', 'Отклонить')),
+      ) : null,
+    )
+  }
+
+  function resolveExpansion(entry, decision) {
+    if (resolvingId) return
+    setError('')
+    setResolvingId(entry.id)
+    props.act('scopeProposalResolve', {
+      id: entry.id,
+      decision: decision,
+      reason: decision === 'approve'
+        ? scopeText('Approved in Scope & RoE', 'Одобрено в Scope & RoE')
+        : scopeText('Rejected in Scope & RoE', 'Отклонено в Scope & RoE'),
+    }).then(function (response) {
+      setResolvingId('')
+      var value = response && response.result
+      if (value && value.ok === false) {
+        setError(value.error || value.reason || props.t('common.error'))
+        return
+      }
+      if (props.onSaved) props.onSaved()
+    }).catch(function (err) {
+      setResolvingId('')
+      setError(String(err && err.message || err))
+    })
+  }
 
   function buildWithAI() {
     if (!aiPrompt.trim() || aiBusy) return
@@ -1249,6 +1349,7 @@ RT.components.ScopeDrawer = function (props) {
       }
       if (value.name && !name.trim()) setName(value.name)
       if (value.client && !client.trim()) setClient(value.client)
+      setScopeDirty(true)
       setTargets((value.scope.targets || []).join('\n'))
       setCidrs((value.scope.cidrs || []).join('\n'))
       setDomains((value.scope.domains || []).join('\n'))
@@ -1273,11 +1374,64 @@ RT.components.ScopeDrawer = function (props) {
     }
   }
 
+  function launchIfAuthorized() {
+    return props.act('launchAgent', {}).then(function (response) {
+      var value = response && response.result
+      if (value && value.ok === false) {
+        setError(value.warning || value.error || 'Agent launch failed.')
+        return false
+      }
+      return true
+    }).catch(function (err) { setError(String(err.message || err)); return false })
+  }
+
   function saveScope() {
     setError('')
+    if (!roe.accepted) {
+      setError(props.t('roe.required'))
+      return
+    }
     var payload = scopePayload()
-    var request = started ? props.act('updateScope', payload) : props.act('startEngagement', payload)
-    request.then(function () { props.onSaved && props.onSaved() }).catch(function (err) { setError(String(err.message || err)) })
+    var wasStarted = started
+    var request = wasStarted ? props.act('updateScope', payload) : props.act('startEngagement', payload)
+    request.then(function () {
+      setScopeDirty(false)
+      // Starting the engagement is not the same as authorizing it. Only launch
+      // the native agent when an RoE is already accepted; otherwise the RoE
+      // button below performs the launch after acceptance.
+      if (!roe.accepted || wasStarted) {
+        if (props.onSaved) props.onSaved()
+        return
+      }
+      return launchIfAuthorized().then(function (launched) {
+        if (launched && props.onSaved) props.onSaved()
+      })
+    }).catch(function (err) { setError(String(err.message || err)) })
+  }
+
+  function stopNow() {
+    setError('')
+    props.act('stopEngagement', {}).then(function (response) {
+      var value = response && response.result
+      var warnings = value && Array.isArray(value.warnings) ? value.warnings : []
+      if (warnings.length) setError(warnings.join(' '))
+      setStopConfirm(false)
+      if (props.onSaved) props.onSaved()
+    }).catch(function (err) { setError(String(err.message || err)) })
+  }
+
+  function restartNow() {
+    setError('')
+    props.act('restartEngagement', {}).then(function (response) {
+      var value = response && response.result
+      var warnings = value && Array.isArray(value.warnings) ? value.warnings : []
+      if (warnings.length) setError(warnings.join(' '))
+      return launchIfAuthorized().then(function (launched) {
+        if (!launched) return
+        setRestartConfirm(false)
+        if (props.onSaved) props.onSaved()
+      })
+    }).catch(function (err) { setError(String(err.message || err)) })
   }
 
   function accept() {
@@ -1291,7 +1445,15 @@ RT.components.ScopeDrawer = function (props) {
       client: client.trim(),
       contact: contact.trim(),
       notes: notes.trim(),
-    }).then(function () { props.onSaved && props.onSaved() }).catch(function (err) { setError(String(err.message || err)) })
+    }).then(function () {
+      if (!started) {
+        if (props.onSaved) props.onSaved()
+        return null
+      }
+      return launchIfAuthorized().then(function (launched) {
+        if (launched && props.onSaved) props.onSaved()
+      })
+    }).catch(function (err) { setError(String(err.message || err)) })
   }
 
   return h30(RT.Drawer, { title: props.t('scope.title'), icon: 'shield', onClose: props.onClose },
@@ -1326,12 +1488,58 @@ RT.components.ScopeDrawer = function (props) {
       ) : null,
     ),
     h30('div', { className: 'rt-grid2' },
-      h30(RT.Field, { label: props.t('scope.targets') }, h30(RT.Textarea, { value: targets, placeholder: props.t('scope.placeholder'), onChange: function (event) { setTargets(event.target.value) } })),
-      h30(RT.Field, { label: props.t('scope.exclusions') }, h30(RT.Textarea, { value: exclusions, placeholder: props.t('scope.placeholder'), onChange: function (event) { setExclusions(event.target.value) } })),
-      h30(RT.Field, { label: props.t('scope.cidrs') }, h30(RT.Textarea, { value: cidrs, placeholder: '10.0.0.0/24', onChange: function (event) { setCidrs(event.target.value) }, style: { minHeight: 48 } })),
-      h30(RT.Field, { label: props.t('scope.domains') }, h30(RT.Textarea, { value: domains, placeholder: 'example.com', onChange: function (event) { setDomains(event.target.value) }, style: { minHeight: 48 } })),
+      h30(RT.Field, { label: props.t('scope.targets') }, h30(RT.Textarea, { value: targets, placeholder: props.t('scope.placeholder'), onChange: function (event) { setScopeDirty(true); setTargets(event.target.value) } })),
+      h30(RT.Field, { label: props.t('scope.exclusions') }, h30(RT.Textarea, { value: exclusions, placeholder: props.t('scope.placeholder'), onChange: function (event) { setScopeDirty(true); setExclusions(event.target.value) } })),
+      h30(RT.Field, { label: props.t('scope.cidrs') }, h30(RT.Textarea, { value: cidrs, placeholder: '10.0.0.0/24', onChange: function (event) { setScopeDirty(true); setCidrs(event.target.value) }, style: { minHeight: 48 } })),
+      h30(RT.Field, { label: props.t('scope.domains') }, h30(RT.Textarea, { value: domains, placeholder: 'example.com', onChange: function (event) { setScopeDirty(true); setDomains(event.target.value) }, style: { minHeight: 48 } })),
     ),
     h30(RT.Btn, { size: 'sm', variant: roe.accepted ? 'primary' : 'default', disabled: busy, onClick: saveScope }, started ? props.t('scope.save') : props.t('start.button')),
+    h30('div', { className: 'rt-section', 'data-rt-scope-expansion': 'controls' },
+      h30('div', { className: 'rt-section-title' }, scopeText('Scope expansion', 'Расширение скоупа')),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, scopeText(
+        'Agent discoveries inside an authorized root are applied automatically with their source fact. Targets outside every root wait here for your approval; exclusions and metadata endpoints are always refused.',
+        'Находки агента внутри авторизованного корня применяются автоматически с указанием факта-источника. Цели вне всех корней ждут здесь вашего одобрения; исключения и metadata-эндпоинты отклоняются всегда.',
+      )),
+      expansionEntries.length === 0
+        ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 6 } }, scopeText('No discovered targets yet.', 'Обнаруженных целей пока нет.'))
+        : null,
+      pendingExpansions.length ? h30('div', { style: { marginTop: 8 } },
+        h30('div', { className: 'rt-section-title' }, scopeText('Pending approval', 'Ожидают одобрения') + ' · ' + pendingExpansions.length),
+        pendingExpansions.slice(-8).reverse().map(expansionRow),
+      ) : null,
+      appliedExpansions.length ? h30('div', { style: { marginTop: 8 } },
+        h30('div', { className: 'rt-section-title' }, scopeText('Applied', 'Применено') + ' · ' + appliedExpansions.length),
+        appliedExpansions.map(expansionRow),
+      ) : null,
+      rejectedExpansions.length ? h30('div', { style: { marginTop: 8 } },
+        h30('div', { className: 'rt-section-title' }, scopeText('Rejected', 'Отклонено') + ' · ' + rejectedExpansions.length),
+        rejectedExpansions.map(expansionRow),
+      ) : null,
+      appliedExpansions.length ? h30('div', { className: 'rt-dim', style: { fontSize: 10.5, marginTop: 6 } }, scopeText('Applied targets are already in the engagement scope; your manual edits above are left untouched.', 'Применённые цели уже в скоупе работ; ваши ручные правки выше не изменяются.')) : null,
+    ),
+    started ? h30('div', { className: 'rt-section', 'data-rt-lifecycle': 'controls' },
+      h30('div', { className: 'rt-section-title' }, props.t('scope.lifecycle')),
+      stopConfirm
+        ? h30('div', { className: 'rt-banner error', role: 'alert' },
+          h30('div', null, props.t('scope.stopConfirm')),
+          h30('div', { className: 'rt-row', style: { marginTop: 6 } },
+            h30(RT.Btn, { size: 'sm', variant: 'danger', onClick: stopNow }, props.t('scope.stop')),
+            h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setStopConfirm(false) } }, props.t('common.cancel')),
+          ),
+        )
+        : h30('div', { className: 'rt-row', style: { gap: 6, flexWrap: 'wrap' } },
+          !stopped && !completed ? h30(RT.Btn, { size: 'sm', variant: 'danger', disabled: busy, onClick: function () { setStopConfirm(true) } }, props.t('scope.stop')) : null,
+          roe.accepted ? h30(RT.Btn, { size: 'sm', disabled: busy, onClick: function () { setRestartConfirm(true) } }, props.t('scope.restart')) : null,
+        ),
+      restartConfirm && roe.accepted
+        ? h30('div', { className: 'rt-banner error', role: 'alert', style: { marginTop: 6 } },
+          h30('div', null, props.t('scope.restartConfirm')),
+          h30('div', { className: 'rt-row', style: { marginTop: 6 } },
+            h30(RT.Btn, { size: 'sm', variant: 'danger', onClick: restartNow }, props.t('scope.restart')),
+            h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setRestartConfirm(false) } }, props.t('common.cancel')),
+          ),
+        ) : null,
+    ) : null,
     h30('div', { className: 'rt-divider' }),
     h30('div', { className: 'rt-section-title' }, props.t('roe.title')),
     roe.accepted

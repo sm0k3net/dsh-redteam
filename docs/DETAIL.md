@@ -37,12 +37,25 @@ change, finding and approval the agent performs appears live in the sidebar.
 - **Wordlists** — bundled compact lists for directories, DNS, passwords, usernames, LFI, SQLi,
   XSS and API endpoints, plus operator uploads. The agent resolves a category to the path the
   active runtime can use (`pentest_resolve_wordlist`).
-- **OSINT** — 36 connectors across recon, exposure, identity, vulnerabilities, exploits,
+- **OSINT** — 39 connectors across recon, exposure, identity, vulnerabilities, exploits,
   breach/leak and dark-web groups (Shodan, VirusTotal, crt.sh, NVD, HIBP/Pwned Passwords,
-  SecurityTrails, DeHashed, LeakCheck, LeakIX, Ahmia, urlscan, Wayback, RDAP and more). Results
-  become fact nodes; keys are stored by the Host credential service and never returned to the
-  page. Leak lookups need explicit approval, the allowlist and hourly budgets bound usage, onion
-  fetch is opt-in and loopback-only, and illegal categories are refused locally.
+  SecurityTrails, DeHashed, LeakCheck, LeakIX, Ahmia, urlscan, Wayback, RDAP, Team Cymru,
+  Spamhaus ZEN, URLhaus and more). Results become fact nodes; keys are stored by the Host
+  credential service and never returned to the page. Leak lookups need explicit approval, the
+  allowlist and hourly budgets bound usage, onion fetch is opt-in and loopback-only, and illegal
+  categories are refused locally.
+- **OSINT results board** — an OSINT tab rendering only recorded intelligence: IP, CIDR, domain
+  and hostname rows with identity (ASN, country, ISP/organisation, reverse DNS), reputation and
+  blacklist signals, per-source records, a source/confidence badge, graph connections and a
+  kind filter. It reads facts and `snapshot.osint.results`; absent data stays absent and an empty
+  engagement shows the empty state instead of a template.
+- **Passive enrichment** — `pentest_osint_enrich` turns one in-scope IP, CIDR, domain or hostname
+  into a report-ready model (ASN/prefix, country/city, ISP, PTR, observed hostnames, related
+  domains, certificate/subdomain data, third-party port observations, reputation, `fieldSources`,
+  heuristic confidence and limitations) without scanning or connecting to the target. It refuses
+  out-of-scope targets, caps CIDR samples (16 by default, 256 hard cap) and refuses IPv6 blocks
+  wider than /120. `pentest_osint_report` renders that evidence as a standalone Markdown, HTML or
+  JSON deliverable (`lib/host/osint-report.js`), secret-scrubbed and deterministic.
 - **Offensive skills** — 20 auditable playbooks with phase, objective, steps, tools, evidence
   requirements, stop conditions and validated ATT&CK/WSTG references, exposed to the agent as
   `pentest_skills` (list/get/recommend). The library never executes a tool.
@@ -255,17 +268,17 @@ returned to the browser and never appear in tool output or the audit trail.
 `pentest_methodology`, `pentest_report`, `pentest_update_engagement`,
 `pentest_complete_engagement`, `pentest_approvals`, `pentest_audit`, `pentest_verify`,
 `pentest_identity`, `pentest_oob`, `pentest_sarif`, `pentest_retest`, `pentest_plan`,
-`pentest_team`
+`pentest_team`, `pentest_exploitation`, `pentest_osint_enrich`, `pentest_osint_report`
 
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
 ## Verification
 
-Version 1.2.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
-baseline and the 1.2 test suite is the automated evidence for this release:
+Version 1.3.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.3 test suite is the automated evidence for this release:
 
-- installation and activation, all 48 `pentest_*` tools registered and reachable;
+- installation and activation, all 51 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
@@ -292,9 +305,20 @@ redaction in the snapshot/audit, SARIF 2.1.0 export and its presence in the bund
 and evaluation that never changes a finding to `exploited`, and a plan/team board with delegation
 prompt, focus, reassign and handoff.
 
-Automated checks: `node --test test/*.test.mjs` runs 632 cases (631 pass; one environment-dependent
-skip: the opt-in live Docker test), and CI rebuilds `client.js` from `src-client/` and fails if the committed artifact
-drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
+The 1.3 automated suite additionally exercises the OSINT expansion: `OSINT_CATALOG` has 39
+entries with unique ids, the three DNS/HTTP reputation connectors (Team Cymru, Spamhaus ZEN,
+URLhaus) parse their real answer shapes and degrade to `not-configured`/error without inventing
+values, passive enrichment refuses an out-of-scope target and caps CIDR sampling, the standalone
+OSINT report is deterministic and scrubs secrets, the scope-expansion planner auto-applies an
+in-scope discovery while an outside target becomes a pending operator proposal that the agent
+cannot resolve, the exploitation loop caps rounds and attempts per candidate and classifies real
+tool output, and the OSINT results board renders snapshot facts with empty states and no
+invented fields.
+
+Automated checks: `node --test test/*.test.mjs` runs 714 cases (712 pass; two environment-dependent
+skips: the opt-in live Docker check, and the optional browser demo run whose external demo target
+is unreachable from this host), and CI rebuilds `client.js` from `src-client/` and fails if the
+committed artifact drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
 `systemd` and `setfacl`.
 
 ## Limitations

@@ -103,6 +103,9 @@ export function apply(ctx, config = {}) {
       osintAllowlist: Array.isArray(config.osint?.osintAllowlist) ? config.osint.osintAllowlist.map(String).slice(0, 200) : [],
       leakBudgetPerHour: Math.min(Math.max(Number(config.osint?.leakBudgetPerHour) || 20, 0), 500),
       darkwebBudgetPerHour: Math.min(Math.max(Number(config.osint?.darkwebBudgetPerHour) || 10, 0), 200),
+      // Passive enrichment keeps its own gates: a mandatory scope and a delay between calls.
+      enforceOsintScope: config.osint?.enforceOsintScope === true,
+      enrichmentDelayMs: Math.min(Math.max(Number.isFinite(Number(config.osint?.enrichmentDelayMs)) ? Number(config.osint.enrichmentDelayMs) : 50, 0), 10000),
     },
   }
   const log = message => {
@@ -405,6 +408,40 @@ export function apply(ctx, config = {}) {
     },
   )
 
+  async function launchRedTeamAgent(sessionId, prompt, options = {}) {
+    const agents = ctx.get?.('agents') ?? ctx.agents
+    const subagents = ctx.get?.('subagents') ?? ctx.subagents
+    const agent = agents && typeof agents.get === 'function' ? agents.get(sessionId) : undefined
+    if (!agent) throw new Error('No live agent is attached to this session. Send a message to the assistant once, then click Launch again.')
+    if (!subagents || typeof subagents.startActivation !== 'function') throw new Error('Sub-agent service is unavailable.')
+    const provider = typeof subagents.getProvider === 'function' ? subagents.getProvider('spawn') : undefined
+    if (!provider) throw new Error('The native spawn sub-agent provider is not available.')
+    if (options.dryRun === true) return { available: true, provider: 'spawn' }
+    const started = await subagents.startActivation({
+      provider: 'spawn',
+      label: 'Red Team engagement agent',
+      name: `redteam-${Date.now().toString(36)}`,
+      parent: agent,
+      prompt: [{ type: 'text', text: prompt }],
+      signal: new AbortController().signal,
+      delivery: 'parent',
+    })
+    return { childId: started.childId, name: started.name, messageId: started.messageId }
+  }
+
+  async function stopRedTeamAgent(sessionId, childId) {
+    const agents = ctx.get?.('agents') ?? ctx.agents
+    const subagents = ctx.get?.('subagents') ?? ctx.subagents
+    const parent = agents && typeof agents.get === 'function' ? agents.get(sessionId) : undefined
+    if (!parent || !subagents || typeof subagents.interrupt !== 'function' || !childId) return false
+    try {
+      subagents.interrupt(childId, { kind: 'ancestor', agent: parent })
+      return true
+    } catch {
+      return false
+    }
+  }
+
   const engine = createEngine({
     store,
     config: settings,
@@ -418,6 +455,8 @@ export function apply(ctx, config = {}) {
     apiFuzz,
     evidence,
     scopeAI,
+    launchAgent: launchRedTeamAgent,
+    stopAgent: stopRedTeamAgent,
     skills,
     osint,
     reports,

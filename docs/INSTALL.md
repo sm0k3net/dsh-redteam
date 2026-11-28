@@ -77,8 +77,8 @@ extracted directory:
 
 ```bash
 sha256sum -c SHA256SUMS
-tar -xzf dsh-redteam-v1.2.0.tar.gz
-dsh plugin --profile web add "$PWD/dsh-redteam-v1.2.0"
+tar -xzf dsh-redteam-v1.3.0.tar.gz
+dsh plugin --profile web add "$PWD/dsh-redteam-v1.3.0"
 ```
 
 The directory you add must be the plugin root — the one containing `package.json` with the
@@ -94,7 +94,7 @@ Five checks, in the order they fail:
 
 | Check | Expected result |
 |---|---|
-| Tab registered | The right sidebar's **+** menu lists **Red Team**; the panel opens with its seven tabs. |
+| Tab registered | The right sidebar's **+** menu lists **Red Team**; the panel opens with its eight tabs. |
 | Health route | `GET /dsh-redteam/health` answers `ok: true` with the plugin version and route list. |
 | Composed row | `dsh --profile web --dump-config` shows a `dsh-redteam` layer with no `disabled: true`. |
 | Tool Manager | The drawer shows a `DOCKER` badge and an `installed / 47` catalogue counter. |
@@ -352,7 +352,7 @@ regardless.
 ## Next steps
 
 - [USER-GUIDE.md](USER-GUIDE.md) — every tab and drawer.
-- [TOOLS.md](TOOLS.md) — the 48 `pentest_*` tools.
+- [TOOLS.md](TOOLS.md) — the 51 `pentest_*` tools.
 - [CONFIGURATION.md](CONFIGURATION.md) — Host row fields and defaults.
 - [SAFETY.md](SAFETY.md) — modes, approvals, scope and audit.
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — symptoms and fixes.

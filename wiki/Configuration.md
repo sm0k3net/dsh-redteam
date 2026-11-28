@@ -91,6 +91,8 @@ Consumed only at creation; recreating requires `recreate`, which refuses anythin
 | `osint.enableOnionFetch` | boolean | `false` | Allow one explicit `.onion` fetch through a loopback Tor proxy. |
 | `osint.leakBudgetPerHour` | integer | `20` | Hourly leak-lookup budget, clamped `0..500`. |
 | `osint.darkwebBudgetPerHour` | integer | `10` | Hourly dark-web lookup budget, clamped `0..200`. |
+| `osint.enforceOsintScope` | boolean | `false` | Require a scope for every passive enrichment call; without one the call fails `scope-required`. |
+| `osint.enrichmentDelayMs` | integer | `50` | Pacing between enrichment provider calls, clamped `0..10000` (`0` disables it). |
 
 ## Evidence and reports
 

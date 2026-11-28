@@ -155,6 +155,8 @@ used at all; they are read by `lib/host/osint.js` and reported in its status pay
 | `osint.enableOnionFetch` | boolean | `false` | Allows one explicit `.onion` URL fetch through a loopback Tor SOCKS proxy. Off by default; never triggered by a passive refresh. |
 | `osint.leakBudgetPerHour` | integer | `20` | Hourly leak-lookup budget per session, clamped to `0..500`. |
 | `osint.darkwebBudgetPerHour` | integer | `10` | Hourly dark-web lookup budget, clamped to `0..200`. |
+| `osint.enforceOsintScope` | boolean | `false` | Makes a scope mandatory for `pentest_osint_enrich`: without `{targets,cidrs,domains,exclusions}` the call fails with `scope-required`. Exclusions always win. |
+| `osint.enrichmentDelayMs` | integer | `50` | Delay between enrichment provider calls, clamped to `0..10000`, so one enrichment cannot burst every provider at once. |
 
 Additional OSINT variables are read from the environment: `OSINT_HASH_SALT` salts the subject hash
 written to the audit trail (default `dsh-redteam-osint`), and `TOR_SOCKS` selects the loopback Tor

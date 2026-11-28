@@ -36,8 +36,8 @@ Releases attach `dsh-redteam-<tag>.tar.gz` and a `SHA256SUMS` file. Download bot
 
 ```bash
 sha256sum -c SHA256SUMS
-tar -xzf dsh-redteam-v1.2.0.tar.gz
-dsh plugin --profile web add "$PWD/dsh-redteam-v1.2.0"
+tar -xzf dsh-redteam-v1.3.0.tar.gz
+dsh plugin --profile web add "$PWD/dsh-redteam-v1.3.0"
 ```
 
 The directory you add must contain `package.json`, `cordis.patch.yml` and `index.js`; no npm release.
@@ -46,7 +46,7 @@ The directory you add must contain `package.json`, `cordis.patch.yml` and `index
 
 | Check | Expected result |
 |---|---|
-| Tab registered | The **+** menu lists **Red Team**; the panel opens with its seven tabs. |
+| Tab registered | The **+** menu lists **Red Team**; the panel opens with its eight tabs. |
 | Health route | `GET /dsh-redteam/health` answers `ok: true` with the plugin version and route list. |
 | Agent tools | The agent can call `pentest_state`; a first engagement starts from it. |
 

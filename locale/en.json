@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Red Team",
-    "description": "PTES engagement control panel in the right sidebar: live Goal–Intent–Fact–Finding–Asset graph, tool activity, Kali tool lifecycle, wordlists, OSINT, Safe-mode approvals, deterministic verification, identity matrix, OOB canaries, retest, SARIF export, a planner, a nine-role team board and report generation.",
+    "description": "PTES engagement control panel in the right sidebar: live Goal–Intent–Fact–Finding–Asset graph, tool activity, Kali tool lifecycle, wordlists, OSINT lookups with passive enrichment and a standalone OSINT report, safe scope expansion, a bounded exploitation loop, Safe-mode approvals, deterministic verification, identity matrix, OOB canaries, retest, SARIF export, a planner, a nine-role team board, an auditable stop/restart lifecycle and report generation.",
     "detail": "docs/DETAIL.md"
   }
 }

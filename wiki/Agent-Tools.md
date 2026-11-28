@@ -1,6 +1,6 @@
 # Agent tools
 
-All 48 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+All 51 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
 group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
@@ -23,10 +23,13 @@ Expected failures return `{ ok: false, error, detail }` rather than throwing. A 
 not an invitation to retry: approval loops are unsupported, and the operator resolves the card in the
 panel.
 
-## Engagement and graph (RoE; `pentest_scope` is operator-only)
+## Engagement and graph (RoE; scope replacement is operator-only)
 
 - `pentest_start_engagement` — create and start the engagement for this session (scope required).
-- `pentest_scope` — replace the scope. **Operator-only**; the agent is refused.
+- `pentest_scope` — replace the scope (**operator-only**, the agent is refused) or safely expand it
+  with `target`: applied automatically inside an authorized target/CIDR/domain root with its
+  discovering fact/evidence, and a pending operator proposal outside every root. Exclusions and
+  metadata endpoints never expand.
 - `pentest_state` — read phase, progress, mode, scope, approvals and the next gate reason.
 - `pentest_graph` — return nodes and labelled edges, filtered by type and bounded by `limit`.
 - `pentest_add_goal` — add the outcome the engagement proves.
@@ -84,8 +87,14 @@ panel.
 
 - `pentest_skills` — list, inspect or get context-aware recommendations from the 20-playbook
   offensive-security library (phase, steps, tools, evidence requirements, ATT&CK/WSTG references).
-- `pentest_osint` — one lookup across 36 connectors; results become facts, keys never surface.
+- `pentest_osint` — one lookup across 39 connectors; results become facts, keys never surface.
   Leak lookups need explicit approval, dark-web fetch is opt-in and illegal categories are refused.
+- `pentest_osint_enrich` — passive enrichment for one in-scope IP, CIDR, domain or hostname: ASN,
+  country/ISP, PTR, hostnames, related domains, certificate subdomains, third-party ports,
+  reputation, per-source records and confidence. Never scans or connects; refuses an out-of-scope
+  target and caps CIDR sampling.
+- `pentest_osint_report` — write the standalone OSINT deliverable (`md`, `html`, `json`) from the
+  recorded data; deterministic, secret-scrubbed and never overwrites an existing file.
 - `pentest_methodology` — query PTES, WSTG, OWASP, CWE, ATT&CK or NIST, or recommend tests for an
   asset type.
 - `pentest_report` — render a draft in `md`, `html`, `json`, `pdf`, `slides` or `docx`, English or
@@ -108,6 +117,10 @@ panel.
 - `pentest_retest` — `plan` a replay from stored raw-HTTP/`curl` evidence, then `run` one
   GET/HEAD/POST with `confirm: true` against an in-scope URL. Verdicts `fixed`/`still-vulnerable`/
   `inconclusive`; the finding is never set to `exploited`.
+- `pentest_exploitation` — bounded exploitation loop: `plan` candidates (searchsploit/Exploit-DB,
+  CVE/NVD, Metasploit, nuclei, NSE, sqlmap, custom), `record` each real observation so it is
+  classified and the next action returned, `delegate` the researcher/operator/verifier roles, or
+  `status`. Caps: 6 rounds default (12 max), 3 attempts per candidate (5 max), 20 candidates.
 
 ## Planning and team (no engagement gate)
 

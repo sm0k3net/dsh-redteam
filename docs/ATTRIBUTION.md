@@ -113,12 +113,12 @@ to each upstream project; consult the package page in Kali or the project reposi
 
 ## External OSINT services
 
-The 36 OSINT connectors call public or commercial APIs operated by third parties (Shodan,
+The 39 OSINT connectors call public or commercial APIs operated by third parties (Shodan,
 VirusTotal, crt.sh, ipinfo, NIST NVD, Hunter, HIBP/Pwned Passwords, AbuseIPDB, OTX,
 SecurityTrails, Censys, FOFA, ZoomEye, GreyNoise, EmailRep, DeHashed, LeakCheck, Intelligence X,
 Snusbase, LeakIX, BreachDirectory, GitHub Advisories, Exploit-DB, Ahmia and others, plus
-keyless RDAP, Wayback, urlscan and Gravatar lookups). Their terms of service, quotas and
-data-handling rules apply to every lookup. API keys are
+keyless RDAP, Wayback, urlscan, Gravatar, Team Cymru, Spamhaus ZEN and URLhaus lookups). Their
+terms of service, quotas and data-handling rules apply to every lookup. API keys are
 supplied by the operator and are never bundled.
 
 ## Changes and corrections

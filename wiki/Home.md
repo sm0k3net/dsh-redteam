@@ -1,7 +1,7 @@
 # dsh-redteam
 
 `dsh-redteam` is a Red Team workbench for [DeepSeek Harness](https://github.com/deepseek-ai/dsh). It
-gives the agent 48 `pentest_*` tools and gives you a native right-sidebar panel that shows the
+gives the agent 51 `pentest_*` tools and gives you a native right-sidebar panel that shows the
 engagement as it happens — PTES phases, findings, command output, approvals, evidence and the final
 report. Both halves read and write the same store, so nothing the agent does is invisible and
 nothing you approve is unrecorded.
@@ -42,8 +42,8 @@ exclusions winning, and every evidence capture is hashed and written once.
 | **Engagement and methodology** | PTES engine over nine phases with one-step-forward gating and free backtracking; scope and RoE gate; live `Goal → Intent → Fact → Finding → Asset` graph with an inspector down to the tool run; methodology knowledge base with 97 OWASP WSTG tests, OWASP Top 10 for Web/API/LLM/Mobile, 62 CWE entries, 57 ATT&CK techniques and NIST SP 800-115; 20 offensive-security skill playbooks with evidence and stop conditions. |
 | **Execution** | Plugin-owned hardened `dsh-redteam-kali` container with a curated catalogue of 47 tools plus `apt-cache` search, install and remove; degraded host mode when Docker is unreachable; isolated Chromium sessions; bounded HTTP web assessment; API discovery, single authenticated requests, controlled fuzzing for nine payload categories and scoped Nuclei template scans. |
 | **Assurance and team** | Deterministic evidence-only verification for ten CWE families; identity/access matrix with coverage gaps; local OOB canary for SSRF/XXE/blind callbacks; SARIF 2.1.0 export (also inside every bundle); bounded retest replay; a budgeted planner with a deterministic critic; a nine-role team board with delegation prompts and optional native Agent Teams publish. |
-| **Knowledge and artifacts** | Eight bundled wordlist categories plus operator uploads and AI-enhanced adaptive lists; 36 OSINT connectors that turn results into facts; immutable evidence vault with SHA-256 per record, a vault ZIP and a full project bundle; reports in Markdown, HTML (with embedded screenshots), JSON, PDF, DOCX and slide outline, in English and Russian. |
-| **Panel** | Seven tabs (Flow, Activity, Findings, Assets, Report, Team, Audit) and eight drawers (Scope & RoE, Tool manager, Wordlists, OSINT, Web test, API test, Evidence, Approvals); light, dark and system appearance from Host tokens; per-session layout memory; error boundaries per tab. |
+| **Knowledge and artifacts** | Eight bundled wordlist categories plus operator uploads and AI-enhanced adaptive lists; 39 OSINT connectors with passive enrichment and a standalone OSINT report that turn results into facts; immutable evidence vault with SHA-256 per record, a vault ZIP and a full project bundle; reports in Markdown, HTML (with embedded screenshots), JSON, PDF, DOCX and slide outline, in English and Russian. |
+| **Panel** | Eight tabs (Flow, Activity, Findings, Assets, OSINT, Report, Team, Audit) and eight drawers (Scope & RoE, Tool manager, Wordlists, OSINT, Web test, API test, Evidence, Approvals); light, dark and system appearance from Host tokens; per-session layout memory; error boundaries per tab. |
 
 ## Install
 
@@ -78,11 +78,11 @@ Chromium or Playwright optional (browser drawers only). No npm dependencies, no 
   uninstall and backup.
 - [Quick start](Quick-Start) — a ten-minute first engagement against a lab target, with the exact
   agent prompt and tool calls.
-- [Panel tour](Panel-Tour) — the header, phase rail, seven tabs and eight drawers with screenshots.
+- [Panel tour](Panel-Tour) — the header, phase rail, eight tabs and eight drawers with screenshots.
 
 ## Reference
 
-- [Agent tools](Agent-Tools) — all 48 tools by area, their gates and worked call sequences.
+- [Agent tools](Agent-Tools) — all 51 tools by area, their gates and worked call sequences.
 - [Engagement and graph](Engagement-and-Graph) — node types, edges, phase order, progress and
   closure.
 - [Scope and safety](Scope-and-Safety) — modes, approvals, scope rules, audit, evidence and data
@@ -91,10 +91,13 @@ Chromium or Playwright optional (browser drawers only). No npm dependencies, no 
 - [Architecture](Architecture) — modules, store layout, HTTP bridge and security invariants.
 - [Kali toolbox](Kali-Toolbox) — the container, the catalogue and degraded host mode.
 - [Wordlists](Wordlists) — bundled, uploaded and AI-generated lists.
-- [OSINT](OSINT) — the 36 connectors and how keys are resolved.
+- [OSINT](OSINT) — the 39 connectors, passive enrichment, the standalone report and how keys are
+  resolved.
 - [Web and API testing](Web-and-API-Testing) — browser sessions, assessments, discovery and fuzzing.
 - [Evidence and reports](Evidence-and-Reports) — hashing, the vault, packages, bundles and the six
-  report formats.
+  report formats plus the standalone OSINT report.
+- [Exploitation loop](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/EXPLOITATION.md) — the
+  bounded, evidence-driven exploitation methodology reference.
 
 ## Operations
 
@@ -106,7 +109,10 @@ Chromium or Playwright optional (browser drawers only). No npm dependencies, no 
 
 - [Contributing](Contributing) — build, tests, review expectations.
 - [Roadmap](Roadmap) — what is planned and what is explicitly out of scope.
-- [Release notes 1.2.0](Release-Notes-1.2.0) — what shipped in this release.
+- [Release notes 1.3.0](Release-Notes-1.3.0) — what shipped in this release: 39 OSINT connectors,
+  passive enrichment and the OSINT tab, safe scope expansion, the exploitation loop and the
+  engagement lifecycle.
+- [Release notes 1.2.0](Release-Notes-1.2.0) — assurance, team board, SARIF, verifier, canaries.
 - [Release notes 1.1.1](Release-Notes-1.1.1) — report reuse, evidence-id validation and DOCX fixes.
 - [Release notes 1.0.0](Release-Notes-1.0.0) — what shipped in the first release.
 - [CHANGELOG](https://github.com/sm0k3net/dsh-redteam/blob/main/CHANGELOG.md) — release history.
@@ -119,4 +125,4 @@ MIT — see [LICENSE](https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE)
 compact derivatives of SecLists (MIT); the methodology data cites OWASP, NIST, MITRE and the PTES
 project. See [ATTRIBUTION](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ATTRIBUTION.md).
 
-Version 1.2.0 · 48 agent tools · 632 `node:test` cases (631 passing, 1 environment-dependent skip) · CI on Node 20 and 22.
+Version 1.3.0 · 51 agent tools · 39 OSINT connectors · 714 `node:test` cases (712 passing, 2 environment-dependent skips) · CI on Node 20 and 22.

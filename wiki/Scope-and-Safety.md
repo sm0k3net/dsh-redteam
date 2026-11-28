@@ -12,7 +12,7 @@ what the operator owns and where the line sits; the authoritative text is
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (48 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch mode, resolve its own approvals, change scope |
+| **Agent** (51 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope, approve its own proposal |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -69,6 +69,23 @@ check the base URL, and OSINT requires an accepted RoE.
 5. **An empty scope means no active testing**, and **a target with a port matches only that port**.
 6. Top-level `Document` requests are intercepted, so a redirect cannot leave scope; blocked attempts
    are logged and subresources still load so real pages render.
+7. **Expansion never widens authority by itself.** An agent may propose a discovered host with
+   `pentest_scope` + `target`: inside an authorized target/CIDR/domain root it is applied and audited
+   with its discovering fact/evidence, outside every root it is a `proposed` entry that only the
+   operator resolves in Scope & RoE. Exclusions and metadata endpoints are never expandable, and the
+   RoE acceptance survives.
+8. **Enrichment is passive and scope-checked.** `pentest_osint_enrich` never scans or connects to the
+   target; it refuses an out-of-scope target (`out-of-scope`) unless `allowOutOfScope` is explicit,
+   requires a scope when `osint.enforceOsintScope` is on (`scope-required`), and caps CIDR sampling.
+
+## Engagement lifecycle
+
+- **Stop** kills active tool runs, interrupts tracked native agents, blocks the running phase and
+  denies pending approvals; findings, evidence and the audit trail stay.
+- **Restart from scratch** archives the previous state and artifacts under
+  `$DSH_HOME/redteam/archives/<session>/<engagement>-<timestamp>/`, keeps the scope, client and
+  accepted RoE, and starts a new engagement id with no findings, tool runs, reports, plan or team
+  board. Both actions are operator-only and audited.
 
 ## Assurance surfaces
 
@@ -120,7 +137,8 @@ never rewritten; redaction is text-only and the record says which.
 | Path | Leaves the machine? | Control |
 |---|---|---|
 | Your target, during testing | Yes, by definition | Scope and RoE |
-| OSINT lookups | The query goes to the third-party service | Configured keys; nothing else attached |
+| OSINT lookups | The query goes to the third-party service | Configured keys; nothing else attached; `osintAllowlist`, leak approval and hourly budgets bound sensitive connectors |
+| Passive enrichment | The target goes to the OSINT connectors and to keyless DNS (PTR/NS/MX/TXT/RDAP/crt.sh) | Only the target; no scan or connection to it; the scope guard runs first, CIDR samples are capped and `osint.enrichmentDelayMs` paces the providers |
 | OOB canary hit | Inbound only: the target calls the canary URL | Unguessable token, TTL, rate limit, body cap; token redacted in state and bundles |
 | AI wordlist generation | Prompt to the Host's model route | Category and instruction only by default; engagement context needs explicit consent, and secrets are redacted first |
 | Telemetry | **No telemetry exists** | — |

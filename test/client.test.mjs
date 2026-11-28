@@ -80,7 +80,7 @@ test('client build order keeps core primitives before the shell that consumes th
   const files = readdirSync(sourceDir).filter(name => name.endsWith('.js')).sort()
   assert.deepEqual(files, [
     '00-core.js', '10-flow.js', '20-ui.js', '30-drawers.js', '40-browser.js',
-    '40-team.js', '50-api.js', '60-evidence.js', '70-topology.js', '90-app.js', '99-register.js',
+    '40-team.js', '45-osint.js', '50-api.js', '60-evidence.js', '70-topology.js', '90-app.js', '99-register.js',
   ])
   const build = readFileSync(join(root, 'scripts', 'build-client.mjs'), 'utf8')
   assert.match(build, /readdirSync\(sourceDir\)[\s\S]{0,120}\.sort\(\)/, 'build must concatenate sorted fragments')
