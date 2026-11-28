@@ -1,19 +1,34 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-27",
-  "generator": "dsh-redteam 1.1.0",
+  "generatedAt": "2026-11-28",
+  "generator": "dsh-redteam 1.3.0",
+  "reportDate": "2026-11-27",
   "engagement": {
     "id": "RT-20261127-F11C",
     "name": "DEFAULT mode — exploit/privesc/lateral/post",
     "client": "Local training range",
     "mode": "default",
+    "status": "completed",
     "date": "2026-11-27",
     "targets": [
       "http://192.168.100.101:8081/"
     ]
   },
-  "sanitization": "Produced against an isolated, synthetic local lab. No client data, production host, real organization, domain, third-party personal data or credential is present. Filenames normalized for stable links; bytes unchanged.",
-  "totalBytes": 1800982,
+  "formats": [
+    "markdown",
+    "html",
+    "pdf",
+    "docx",
+    "json"
+  ],
+  "locales": [
+    "en",
+    "ru"
+  ],
+  "artefacts": 11,
+  "provenance": "Rendered by dsh-redteam 1.3.0 on 2026-11-28 from the stored engagement state of session a93ebf0e-4a90-4823-b624-fe71293485ab (engagement RT-20261127-F11C, completed 2026-11-27T15:09:57.866Z). English and Russian sets were rendered by the same generator from the same state; nothing was hand-written or edited after rendering.",
+  "sanitization": "Produced against an isolated, synthetic local lab. No client data, production host, real organization, domain, e-mail address, third-party personal data or credential is present. The bundle’s internal audit trail (state/engagement.json, state/audit.jsonl and process/engagement-process.md) necessarily records the maintainer’s own build paths from the recorded report-generation events; that is the local build machine, not client data. Report artefacts themselves contain no local paths. Filenames normalized for stable links; bytes unchanged.",
+  "totalBytes": 1811736,
   "files": [
     {
       "path": "reports/rt-20261127-f11c/report.md",
@@ -21,9 +36,9 @@
       "format": "markdown",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 19039,
-      "sha256": "22f338ce600dae5aecd02fbc6f6c1de36932183747c4923d4a5a9a3607ce5361",
-      "description": "Client-facing engagement report, Markdown source."
+      "bytes": 18664,
+      "sha256": "29d056dab8a45831107327a7692a1c6d66ea848ed02a2057db4853a5e600958f",
+      "description": "Client-facing engagement report, Markdown source rendered from the stored state (findings-first brief)."
     },
     {
       "path": "reports/rt-20261127-f11c/report.html",
@@ -31,9 +46,9 @@
       "format": "html",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 106091,
-      "sha256": "22917bacba1b1afb0fe463abbf14f5904ab3cbd5a2f17824ee042d3aecf0cf38",
-      "description": "Self-contained HTML report with inline styles and print/theme controls."
+      "bytes": 106933,
+      "sha256": "411bafd5669b59716b2b2dec7078b292a7c2fa3a39337cdd63c9017ebe0afb25",
+      "description": "Self-contained HTML report: findings-first brief with verdict panel, severity mix, F-01 anchors, evidence register and print/theme controls."
     },
     {
       "path": "reports/rt-20261127-f11c/report.pdf",
@@ -41,9 +56,9 @@
       "format": "pdf",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 436269,
-      "sha256": "fbaf2f949b3c4dbc2e4e50c50c95509930701e2e73f192d7623c14788037f94a",
-      "description": "Print-ready PDF exported by the plugin."
+      "bytes": 435915,
+      "sha256": "75a571cc5b5ff46ec0945d492260e4db6b20051e2e02c4ec9d4736f1c1a8bfca",
+      "description": "Print-ready PDF exported by the plugin (embedded DejaVuSans, nine pages)."
     },
     {
       "path": "reports/rt-20261127-f11c/report.docx",
@@ -51,8 +66,8 @@
       "format": "docx",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 19063,
-      "sha256": "ec45cdc5a6029c941a318ad46b5aefdb8ac9eebe457381546da285aa96da4ee0",
+      "bytes": 18706,
+      "sha256": "86036c3c34954e7fe00ea486384c24b8dde248005fcd98ceed4e088a3f5956c4",
       "description": "Editable Word report exported by the plugin."
     },
     {
@@ -61,8 +76,8 @@
       "format": "json",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 57500,
-      "sha256": "75a136bd8e31b6ae50b4ddf2de08724827289a7c33299266a04143716c23350a",
+      "bytes": 59953,
+      "sha256": "4ccfaf52b0d7f70c2d17e0e1c2bb9d61df582b6b788b86e768a2b235cef7c9b8",
       "description": "Machine-readable report model (schema 1.0.0)."
     },
     {
@@ -71,8 +86,8 @@
       "format": "markdown",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 25935,
-      "sha256": "850ca69086fb0b7562abdee1fbefe84dc047f9f0b4a04b15fe64f7642335a390",
+      "bytes": 25996,
+      "sha256": "e0cdca33f9a4fcb1c75295758c99c88d453fb6be4f78373d93d57c0307cdf363",
       "description": "Russian rendition of the same engagement report, Markdown source."
     },
     {
@@ -81,8 +96,8 @@
       "format": "html",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 122763,
-      "sha256": "e1f1cd589a0079a263c0a038c3ba4f6632e7f690aa7deca866f52dcb0350b037",
+      "bytes": 123565,
+      "sha256": "2475e7fad3499ea1f6658e9b1afaf03b9d84cb119a99a531e326ae7c2ed62ce2",
       "description": "Russian rendition, self-contained HTML."
     },
     {
@@ -91,8 +106,8 @@
       "format": "pdf",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 438486,
-      "sha256": "e612c899e4fb15438cfc6b40f9681a2e39fa421a809c96cd33a557d85429f9df",
+      "bytes": 438262,
+      "sha256": "3bf4bcd141f375a2ede0820227bde44a35d5b2a1fc1858378df87fb0c20a09fa",
       "description": "Russian rendition, print-ready PDF."
     },
     {
@@ -101,8 +116,8 @@
       "format": "docx",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 21861,
-      "sha256": "94117e72bca64ef3e45e89c4d9cb3d5641683aae92a6d75cf3ceab8ba5d549fb",
+      "bytes": 21520,
+      "sha256": "229d183b0f781b635fd0d5154653c687233a16def059a6280f560b8f106e2887",
       "description": "Russian rendition, editable Word document."
     },
     {
@@ -111,8 +126,8 @@
       "format": "json",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 62894,
-      "sha256": "693fd9f162a4c24a9fb831d65ea6323a8b7556be0d0ea9587ab85cad4c0a45d9",
+      "bytes": 64049,
+      "sha256": "fc243dcebe670eb89bd83cc3ec6dd50c3a308149d32bf5c31b8c32a26e7cff6b",
       "description": "Russian rendition, machine-readable report model."
     },
     {
@@ -121,18 +136,20 @@
       "format": "zip",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 491081,
-      "sha256": "836ce7d747ad657b19e138599d8394a7de55e23c7dbd0d6932d306b9bbdc6d6b",
-      "description": "Deterministic export bundle: 24 entries, reports, evidence, findings, state, audit, commands, manifest and checksums."
+      "bytes": 498173,
+      "sha256": "95ed65e5b56b05fd4d3f4b5958621e22e196b47c1f0028238453c34878aeb206",
+      "description": "Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF, state with the full audit trail, process record, manifest and checksums."
     }
   ],
   "bundle": {
     "path": "bundle/rt-20261127-f11c.zip",
-    "entries": 24,
-    "uncompressedBytes": 745629,
+    "entries": 26,
+    "uncompressedBytes": 789981,
     "reports": 5,
     "evidence": 10,
     "findings": 3,
+    "sarifResults": 3,
+    "auditEntries": 85,
     "toolRuns": 9
   }
 }

@@ -39,17 +39,17 @@
   "includeInternal": false,
   "branding": {
     "logo": "[COMPANY LOGO]",
-    "companyName": "[COMPANY NAME]",
-    "preparedBy": "[PREPARED BY]",
-    "reviewedBy": "[REVIEWED BY]",
-    "contact": "[CONTACT]",
-    "website": "[WEBSITE]",
-    "reportVersion": "[REPORT VERSION]",
-    "classification": "[CLASSIFICATION]",
-    "distribution": "[DISTRIBUTION]",
-    "clientSignOff": "[CLIENT SIGN-OFF]",
-    "authorizationDate": "[AUTHORIZATION DATE]",
-    "reportId": "[REPORT ID]",
+    "companyName": "DSH Red Team",
+    "preparedBy": "DSH Red Team",
+    "reviewedBy": "Independent QA review",
+    "contact": "Not recorded",
+    "website": "Not recorded",
+    "reportVersion": "1.0",
+    "classification": "КОНФИДЕНЦИАЛЬНО",
+    "distribution": "Только для уполномоченного распространения.",
+    "clientSignOff": "Local training range authorized representative",
+    "authorizationDate": "2026-11-27",
+    "reportId": "RT-20261127-F11C",
     "configured": {
       "logo": false,
       "companyName": false,
@@ -76,67 +76,67 @@
       {
         "key": "companyName",
         "token": "[COMPANY NAME]",
-        "value": "[COMPANY NAME]",
+        "value": "DSH Red Team",
         "configured": false
       },
       {
         "key": "preparedBy",
         "token": "[PREPARED BY]",
-        "value": "[PREPARED BY]",
+        "value": "DSH Red Team",
         "configured": false
       },
       {
         "key": "reviewedBy",
         "token": "[REVIEWED BY]",
-        "value": "[REVIEWED BY]",
+        "value": "Independent QA review",
         "configured": false
       },
       {
         "key": "contact",
         "token": "[CONTACT]",
-        "value": "[CONTACT]",
+        "value": "Not recorded",
         "configured": false
       },
       {
         "key": "website",
         "token": "[WEBSITE]",
-        "value": "[WEBSITE]",
+        "value": "Not recorded",
         "configured": false
       },
       {
         "key": "reportVersion",
         "token": "[REPORT VERSION]",
-        "value": "[REPORT VERSION]",
+        "value": "1.0",
         "configured": false
       },
       {
         "key": "classification",
         "token": "[CLASSIFICATION]",
-        "value": "[CLASSIFICATION]",
+        "value": "КОНФИДЕНЦИАЛЬНО",
         "configured": false
       },
       {
         "key": "distribution",
         "token": "[DISTRIBUTION]",
-        "value": "[DISTRIBUTION]",
+        "value": "Только для уполномоченного распространения.",
         "configured": false
       },
       {
         "key": "clientSignOff",
         "token": "[CLIENT SIGN-OFF]",
-        "value": "[CLIENT SIGN-OFF]",
+        "value": "Local training range authorized representative",
         "configured": false
       },
       {
         "key": "authorizationDate",
         "token": "[AUTHORIZATION DATE]",
-        "value": "[AUTHORIZATION DATE]",
+        "value": "2026-11-27",
         "configured": false
       },
       {
         "key": "reportId",
         "token": "[REPORT ID]",
-        "value": "[REPORT ID]",
+        "value": "RT-20261127-F11C",
         "configured": false
       }
     ]
@@ -216,6 +216,7 @@
       {
         "id": "nd_mwyze8zm0faaxk",
         "displayId": "F-01",
+        "anchorId": "finding-F-01",
         "title": "OS command injection in /ping?host= (unauthenticated RCE)",
         "severity": "critical",
         "severityLabel": "Критическая",
@@ -230,6 +231,7 @@
       {
         "id": "nd_mwyzfk7s06tu9p",
         "displayId": "F-02",
+        "anchorId": "finding-F-02",
         "title": "Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)",
         "severity": "high",
         "severityLabel": "Высокая",
@@ -244,6 +246,7 @@
       {
         "id": "nd_mwyzg3be176uvu",
         "displayId": "F-03",
+        "anchorId": "finding-F-03",
         "title": "Internal service exposure via command-injection pivot to internal:8080",
         "severity": "medium",
         "severityLabel": "Средняя",
@@ -293,13 +296,13 @@
         "total": 3
       }
     },
-    "coverageLine": "Этапов завершено: 9 из 9 (100%). Проверок WSTG: 3. Находок с доказательствами: 3 из 3 (100%).",
+    "coverageLine": "Этапов учтено: 9 из 9 (100%): выполнено 9, пропущено по скоупу 0. Проверок WSTG: 3. Находок с доказательствами: 3 из 3 (100%).",
     "limitations": "",
     "signoff": {
-      "preparedBy": "[PREPARED BY]",
-      "reviewedBy": "[REVIEWED BY]",
-      "clientSignOff": "[CLIENT SIGN-OFF]",
-      "line": "Подготовил: [PREPARED BY] · Проверил: [REVIEWED BY] · Согласование заказчика: [CLIENT SIGN-OFF]"
+      "preparedBy": "DSH Red Team",
+      "reviewedBy": "Independent QA review",
+      "clientSignOff": "Local training range authorized representative",
+      "line": "Подготовил: DSH Red Team · Проверил: Independent QA review · Согласование заказчика: Local training range authorized representative"
     }
   },
   "metrics": {
@@ -1088,6 +1091,7 @@
         "startedAt": "2026-11-27T12:51:51.505Z",
         "endedAt": "2026-11-27T12:51:51.752Z"
       },
+      "validation": null,
       "references": [
         {
           "title": "CWE-78 — MITRE Common Weakness Enumeration",
@@ -1117,7 +1121,7 @@
       "createdAt": "2026-11-27T12:52:26.242Z",
       "updatedAt": "2026-11-27T12:52:26.242Z",
       "displayId": "F-01",
-      "anchorId": "finding-nd_mwyze8zm0faaxk",
+      "anchorId": "finding-F-01",
       "evidenceIds": [
         "ev_mwyzeqe4_m9ok1l39c6",
         "ev_mwyzdidl_3sfs8voo83"
@@ -1215,6 +1219,7 @@
         "startedAt": "2026-11-27T12:53:17.177Z",
         "endedAt": "2026-11-27T12:53:17.435Z"
       },
+      "validation": null,
       "references": [
         {
           "title": "CWE-250 — MITRE Common Weakness Enumeration",
@@ -1244,7 +1249,7 @@
       "createdAt": "2026-11-27T12:53:27.448Z",
       "updatedAt": "2026-11-27T12:53:27.448Z",
       "displayId": "F-02",
-      "anchorId": "finding-nd_mwyzfk7s06tu9p",
+      "anchorId": "finding-F-02",
       "evidenceIds": [
         "ev_mwyzfcho_mwoo5m09lq"
       ]
@@ -1341,6 +1346,7 @@
         "startedAt": "2026-11-27T12:53:33.282Z",
         "endedAt": "2026-11-27T12:53:33.536Z"
       },
+      "validation": null,
       "references": [
         {
           "title": "CWE-441 — MITRE Common Weakness Enumeration",
@@ -1370,7 +1376,7 @@
       "createdAt": "2026-11-27T12:53:52.202Z",
       "updatedAt": "2026-11-27T12:53:52.202Z",
       "displayId": "F-03",
-      "anchorId": "finding-nd_mwyzg3be176uvu",
+      "anchorId": "finding-F-03",
       "evidenceIds": [
         "ev_mwyzfoww_tmhv9hae4u"
       ]
@@ -1613,7 +1619,8 @@
           "nd_mwz0qays7huu5k"
         ],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": []
       },
       {
         "id": "ev_mwyzg3ir_zfjgnv51rv",
@@ -1639,7 +1646,8 @@
           "nd_mwyzg3iqwtonpd"
         ],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": []
       },
       {
         "id": "ev_mwyzfoww_tmhv9hae4u",
@@ -1670,7 +1678,13 @@
           "nd_mwyzg3be176uvu"
         ],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": [
+          {
+            "id": "F-03",
+            "anchorId": "finding-F-03"
+          }
+        ]
       },
       {
         "id": "ev_mwyzfcho_mwoo5m09lq",
@@ -1701,7 +1715,13 @@
           "nd_mwyzfk7s06tu9p"
         ],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": [
+          {
+            "id": "F-02",
+            "anchorId": "finding-F-02"
+          }
+        ]
       },
       {
         "id": "ev_mwyzewt4_eesba50qgr",
@@ -1727,7 +1747,8 @@
           "nd_mwyzewt31c8txq"
         ],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": []
       },
       {
         "id": "ev_mwyzeqe4_m9ok1l39c6",
@@ -1758,7 +1779,13 @@
           "nd_mwyze8zm0faaxk"
         ],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": [
+          {
+            "id": "F-01",
+            "anchorId": "finding-F-01"
+          }
+        ]
       },
       {
         "id": "ev_mwyze1c2_e1j2e6cnd3",
@@ -1784,7 +1811,8 @@
           "nd_mwyze1c1tsy6sr"
         ],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": []
       },
       {
         "id": "ev_mwyzdidl_3sfs8voo83",
@@ -1815,7 +1843,13 @@
           "nd_mwyze8zm0faaxk"
         ],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": [
+          {
+            "id": "F-01",
+            "anchorId": "finding-F-01"
+          }
+        ]
       },
       {
         "id": "ev_mwyzdael_440vwsirpg",
@@ -1841,7 +1875,8 @@
           "nd_mwyzdaek3hd9sv"
         ],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": []
       },
       {
         "id": "ev_mwyzd2gu_lx0t4snwej",
@@ -1860,7 +1895,8 @@
         "links": [],
         "linkIds": [],
         "redacted": false,
-        "sensitive": false
+        "sensitive": false,
+        "findingLinks": []
       }
     ]
   },

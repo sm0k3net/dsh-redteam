@@ -9,6 +9,11 @@ They exist so that a visitor can open the actual output of `dsh-redteam` instead
 looking at screenshots of it: the report the agent produced, the PDF/DOCX the plugin
 exported, the checksums, the evidence register and the bundle a client would receive.
 
+The set is **current output, not an archive**: it was re-rendered on 2026-11-28 by
+`dsh-redteam` 1.3.0 from the stored engagement state, so it shows the 1.3.0
+findings-first HTML brief with `F-01`-style display ids, the evidence register, the
+audit trail and `findings/findings.sarif`.
+
 ## Layout
 
 ```
@@ -31,7 +36,7 @@ website/samples/
 │       ├── report-ru.docx
 │       └── report-ru.json
 └── bundle/
-    └── rt-20261127-f11c.zip       # deterministic export bundle (24 entries)
+    └── rt-20261127-f11c.zip       # deterministic export bundle (26 entries)
 ```
 
 Filenames are normalized (`report.*`, `report-ru.*`) so links never change when a
@@ -45,9 +50,10 @@ plugin's output; do not edit them.
 | Engagement | `RT-20261127-F11C` — “DEFAULT mode — exploit/privesc/lateral/post” |
 | Client field | `Local training range` |
 | Mode | DEFAULT (Standard) |
-| Date | 2026-11-27 |
+| Date | 2026-11-27 (engagement) |
+| Rendered | 2026-11-28 by `dsh-redteam` 1.3.0 |
 | Target | `http://192.168.100.101:8081/` on a private lab network |
-| Plugin | `dsh-redteam` v1.1.0 |
+| Plugin | `dsh-redteam` 1.3.0 |
 | Findings | 3 — 1 critical, 1 high, 1 medium |
 | Evidence | 10 records, 10 KB |
 
@@ -57,7 +63,7 @@ flag layout under `/home/support` and `/root`; the engagement used only syntheti
 flags. No production system was touched.
 
 The Russian set was rendered by the same plugin from the same stored engagement
-state in its `ru` locale on 2026-11-27. It is not a hand translation and was not
+state in its `ru` locale on 2026-11-28. It is not a hand translation and was not
 edited after rendering.
 
 ## Sanitization
@@ -104,9 +110,11 @@ pdftotext -layout reports/rt-20261127-f11c/report-ru.pdf - | grep -iE 'forbidden
   address, public IP, real username or credential hash.
 - Reject any candidate with live secrets. The reports should already redact them;
   confirm rather than assume.
-- The bundle's `state/engagement.json` records the build machine's local paths in
-  its audit entries. That is the maintainer's own build path, not client data; the
-  reports themselves contain no local paths. Do not add client paths to it.
+- The bundle's internal audit trail — `state/engagement.json`, `state/audit.jsonl`
+  and `process/engagement-process.md` — records the build machine's local paths from
+  the five recorded `final_report_generated` events. That is the maintainer's own
+  build path, not client data; the report artefacts and the SARIF log contain no
+  local paths. Do not add client paths to it.
 
 ## Regenerate or replace the sample set
 

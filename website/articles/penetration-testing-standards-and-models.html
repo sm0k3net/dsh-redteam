@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Penetration testing standards, models and severity</title>
+<meta name="description" content="The standards answer different questions, the box model sets what a tester can see, and a finding is only as good as the evidence and classification behind it.">
+<meta name="author" content="Uladzislau Murashka">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="dsh-redteam">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Penetration testing standards, models and severity">
+<meta property="og:description" content="The standards answer different questions, the box model sets what a tester can see, and a finding is only as good as the evidence and classification behind it.">
+<meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html">
+<meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Penetration testing standards, models and severity — dsh-redteam field note on methodology.">
+<meta property="article:published_time" content="2026-11-28T00:00:00Z">
+<meta property="article:modified_time" content="2026-11-28T00:00:00Z">
+<meta property="article:author" content="https://www.sm0k3.net">
+<meta property="article:section" content="Methodology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Penetration testing standards, models and severity">
+<meta name="twitter:description" content="The standards answer different questions, the box model sets what a tester can see, and a finding is only as good as the evidence and classification behind it.">
+<meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
+<meta name="twitter:image:alt" content="Penetration testing standards, models and severity — dsh-redteam field note on methodology.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="https://sm0k3net.github.io/dsh-redteam/sitemap.xml">
+<link rel="alternate" type="application/atom+xml" title="dsh-redteam — articles" href="https://sm0k3net.github.io/dsh-redteam/feed.xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/article.css">
+<script>
+  (() => {
+    try {
+      const saved = localStorage.getItem('dsh-redteam-theme');
+      const theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch { /* default dark */ }
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#website",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "name": "dsh-redteam",
+      "description": "Red Team workbench for DeepSeek Harness: PTES engagements, attack graph, Kali toolbox, evidence vault and reports.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/#organization",
+      "name": "dsh-redteam",
+      "url": "https://sm0k3net.github.io/dsh-redteam/",
+      "description": "Open-source Red Team workbench plugin for DeepSeek Harness, MIT licensed.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/sm0k3net/dsh-redteam"
+      ],
+      "founder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sm0k3.net/#person",
+      "name": "Uladzislau Murashka",
+      "url": "https://www.sm0k3.net",
+      "jobTitle": "Offensive security engineer",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/author.jpg",
+        "width": 853,
+        "height": 1280
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/sm0k3/",
+        "https://github.com/sm0k3net"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html#webpage",
+      "url": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html",
+      "name": "Penetration testing standards, models and severity",
+      "description": "The standards answer different questions, the box model sets what a tester can see, and a finding is only as good as the evidence and classification behind it.",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-11-28",
+      "breadcrumb": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html#article"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html#article",
+      "headline": "Penetration testing standards, models and severity",
+      "description": "The standards answer different questions, the box model sets what a tester can see, and a finding is only as good as the evidence and classification behind it.",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "author": {
+        "@id": "https://www.sm0k3.net/#person"
+      },
+      "publisher": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#organization"
+      },
+      "mainEntityOfPage": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sm0k3net.github.io/dsh-redteam/assets/img/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "articleSection": "Methodology",
+      "keywords": [
+        "penetration testing",
+        "PTES",
+        "OWASP WSTG",
+        "OWASP ASVS",
+        "CVSS",
+        "CWE",
+        "PCI DSS"
+      ],
+      "wordCount": 2300,
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
+      },
+      "isAccessibleForFree": true,
+      "copyrightHolder": {
+        "@id": "https://www.sm0k3.net/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "dsh-redteam",
+          "item": "https://sm0k3net.github.io/dsh-redteam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://sm0k3net.github.io/dsh-redteam/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Penetration testing standards, models and severity",
+          "item": "https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- header: one canonical shell, identical on every page except the home prefix
+     and aria-current. The Library group is a native <details> disclosure, so it
+     opens by keyboard and touch without JavaScript. -->
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="dsh-redteam home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>dsh-redteam</span>
+    </a>
+
+    <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
+      <div class="nav-product" role="group" aria-label="Product">
+        <a href="../#capabilities">Capabilities</a>
+        <a href="../#workflow">Workflow</a>
+        <a href="../#panel">Panel</a>
+        <a href="../#safety">Safety</a>
+      </div>
+      <details class="nav-library" data-nav-library>
+        <summary>
+          <span>Library</span>
+          <svg class="nav-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="nav-panel">
+          <a href="../docs.html"><span class="np-t">Docs</span><span class="np-d">Install, configuration and safety</span></a>
+          <a href="../guides/"><span class="np-t">Guides</span><span class="np-d">The twelve-chapter field manual</span></a>
+          <a href="../articles/" aria-current="page"><span class="np-t">Articles</span><span class="np-d">Design notes and field notes</span></a>
+          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">145 curated tools and sources</span></a>
+          <a href="../samples/"><span class="np-t">Samples</span><span class="np-d">Reports and the export bundle</span></a>
+          <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener"><span class="np-t">Wiki<span class="np-ext" aria-hidden="true">↗</span></span><span class="np-d">Task guides and quick start</span></a>
+        </div>
+      </details>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+      </a>
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.3.0 source release">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="header-cta-label">Download v1.3.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.3.0</span>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
+</header>
+
+<main id="main">
+  <div class="article-progress" aria-hidden="true"><i data-article-progress></i></div>
+
+  <header class="article-head">
+    <div class="wrap article-head-inner">
+      <p class="eyebrow"><a href="index.html">Methodology</a></p>
+      <h1>Penetration testing standards, models and severity</h1>
+      <p class="article-deck">The standards answer different questions, the box model sets what a tester can see, and a finding is only as good as the evidence and classification behind it.</p>
+      <div class="article-meta">
+        <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
+        <span class="dot" aria-hidden="true"></span>
+        <time datetime="2026-11-28">28 November 2026</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>13 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <aside class="article-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#map">The standards map</a></li>
+        <li><a href="#box-models">Black, gray and white box</a></li>
+        <li><a href="#external-internal">External versus internal</a></li>
+        <li><a href="#validation">From observation to finding</a></li>
+        <li><a href="#classification">Scoring and classification</a></li>
+        <li><a href="#plugin">How dsh-redteam enforces it</a></li>
+        <li><a href="#takeaways">Key takeaways</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p>A penetration test is three decisions wearing one deliverable: which document governs it, what the tester is allowed to know, and how an observation becomes a severity. Most methodology arguments are disagreements about one of the three.</p>
+
+      <h2 id="map">The standards map</h2>
+      <p><strong>PTES is the engagement method.</strong> Seven sections — pre-engagement, intelligence gathering, threat modeling, vulnerability analysis, exploitation, post exploitation, reporting — from first contact to final report. It began in 2009, still calls itself v1.0, and the copy linked here is an <a href="https://github.com/pentest-standard/docs" rel="noopener">unofficial GFDL 1.2 mirror</a>; use it for phase gates, not technique.</p>
+      <p><strong>The WSTG is a test catalogue; ASVS is a requirements standard.</strong> The WSTG's stable release is <a href="https://wstg.owasp.org/v4.2/" rel="noopener">v4.2</a> (3 December 2020): 97 tests in 12 categories, each with an objective, procedure and references. <a href="https://asvs.owasp.org/" rel="noopener">ASVS 5.0.0</a> (30 May 2025) is 17 chapters of verifiable requirements at three levels. ASVS says what must be true, the WSTG how to check it, and ASVS supplies the pass criterion the WSTG omits.</p>
+      <p><strong>The OWASP Top 10 is an awareness document.</strong> The <a href="https://owasp.org/Top10/2025/" rel="noopener">2025 edition</a> is current, and its categories are risk labels rather than tests: Injection is A05 now, A03 in 2021. It explains priorities to non-testers, not coverage.</p>
+      <p><strong>NIST SP 800-115 is an assessment method.</strong> <a href="https://csrc.nist.gov/pubs/sp/800/115/final" rel="noopener">Published in September 2008</a>, it separates planning, execution and post-execution, and describes four penetration-testing phases with a loop from attack back to discovery. <strong>OSSTMM is a measurement manual.</strong> Version 3.02 (<a href="https://www.isecom.org/OSSTMM.3.pdf" rel="noopener">14 December 2010</a>) covers human, physical and network channels, and outputs an attack-surface metric (rav) and a STAR report for comparing exposure over time.</p>
+      <p><strong>ATT&amp;CK is a behaviour knowledge base.</strong> <a href="https://attack.mitre.org/" rel="noopener">Version 20.1</a> describes tactics, techniques and procedures, updated twice a year. It does not say what to test; it lets a finding state what the weakness would let an adversary do in the language detection teams use.</p>
+      <p><strong>PCI DSS is a compliance regime, not a test method.</strong> The current standard is v4.0.1 (June 2024), and penetration testing sits in <a href="https://www.pcisecuritystandards.org/document_library/" rel="noopener">Requirement 11.4</a>, renumbered from 11.3. 11.4.1 demands a documented methodology: industry-accepted approach, CDE perimeter coverage, testing inside and outside, segmentation validation, application-layer and network-layer testing, a 12-month threat review and 12-month retention. 11.4.2 and 11.4.3 require internal and external tests every 12 months and after significant change; 11.4.4 correction and retest; 11.4.5 segmentation. It borrows a method, so PCI work still needs a PTES-shaped plan.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Artefact</th><th>Scope</th><th>Output</th><th>Licence</th><th>Who uses it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PTES</strong></td><td>Any pen test</td><td>Phase artefacts</td><td>GFDL 1.2</td><td>Providers, procurement</td></tr>
+            <tr><td><strong>WSTG v4.2</strong></td><td>Web apps and APIs</td><td>97 test procedures</td><td>CC BY-SA 4.0</td><td>Web testers, AppSec</td></tr>
+            <tr><td><strong>ASVS 5.0.0</strong></td><td>Web apps and services</td><td>Requirements, L1–L3</td><td>CC BY-SA 4.0</td><td>Architects, auditors</td></tr>
+            <tr><td><strong>Top 10:2025</strong></td><td>Web application risk</td><td>Ten awareness categories</td><td>CC BY 3.0</td><td>Developers, executives</td></tr>
+            <tr><td><strong>NIST 800-115</strong></td><td>Systems and networks</td><td>Phases, vocabulary</td><td>U.S. Gov work</td><td>Government, regulated</td></tr>
+            <tr><td><strong>OSSTMM 3.02</strong></td><td>Human, physical, network</td><td>rav, STAR</td><td>CC BY-NC-ND 3.0</td><td>Measurement programmes</td></tr>
+            <tr><td><strong>ATT&amp;CK v20.1</strong></td><td>Adversary behaviour</td><td>Tactic/technique IDs</td><td>MITRE terms</td><td>Detection, threat intel</td></tr>
+            <tr><td><strong>PCI DSS v4.0.1</strong></td><td>Cardholder data environment</td><td>Requirement 11.4 evidence</td><td>PCI SSC licence</td><td>Merchants, QSAs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="box-models">Black, gray and white box</h2>
+      <p>Box colour describes how much the tester is told, not how hard the test is: more knowledge buys depth and costs realism.</p>
+      <ul>
+        <li><strong>Black box</strong> — no credentials, source or diagrams; an outsider's view, honest about the internet attacker, slowest to depth.</li>
+        <li><strong>Gray box</strong> — one or two accounts and partial documentation; the usual application test, because expensive web findings need a session.</li>
+        <li><strong>White box</strong> — source, design, admin credentials and logs; deepest and least realistic, and it can miss the deployed configuration.</li>
+      </ul>
+      <p>Black-box depth is expensive because every step is also discovery; gray box usually buys the best coverage per hour; white box is the only model that can review authorization logic before it is reachable. Internet reach calls for external black box, role enforcement for gray box with real accounts, code trust for white box, and quarter-on-quarter comparison for the same model twice.</p>
+      <p>Write the model into scope as facts: which accounts and roles, whether source is provided, from which network position, what is withheld. Gray box with a global administrator is not comparable with gray box with a read-only user.</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 442" role="img" aria-labelledby="fig1-title fig1-desc">
+          <title id="fig1-title">What a tester is given in black-box, gray-box and white-box testing</title>
+          <desc id="fig1-desc">Three columns compare the knowledge, simulated adversary, cost and coverage, and appropriate use of black-box, gray-box and white-box testing. Black box gives no credentials or source and simulates an internet attacker. Gray box gives one or two accounts and partial documentation and simulates an authenticated user. White box gives source, design documents, admin credentials and logs and simulates an insider or auditor.</desc>
+          <text class="sub" x="16" y="14">WHAT THE TESTER IS GIVEN</text>
+
+          <rect class="box" x="16" y="26" width="236" height="356" rx="8"/>
+          <text class="lbl" x="30" y="50">Black box</text>
+          <text class="sub" x="30" y="66">outsider's view</text>
+          <line class="edge" x1="16" y1="78" x2="252" y2="78"/>
+          <text class="sub" x="30" y="100">KNOWS</text>
+          <text class="sub" x="30" y="118">no credentials</text>
+          <text class="sub" x="30" y="134">no source, no diagrams</text>
+          <text class="sub" x="30" y="150">only what responses reveal</text>
+          <text class="sub" x="30" y="176">SIMULATES</text>
+          <text class="sub" x="30" y="194">internet attacker</text>
+          <text class="sub" x="30" y="210">with no prior access</text>
+          <text class="sub" x="30" y="236">COST / COVERAGE</text>
+          <text class="sub" x="30" y="254">cheapest per asset</text>
+          <text class="sub" x="30" y="270">broad but shallow</text>
+          <text class="sub" x="30" y="286">slow to reach depth</text>
+          <text class="sub" x="30" y="312">USE WHEN</text>
+          <text class="sub" x="30" y="330">perimeter and</text>
+          <text class="sub" x="30" y="346">compliance tests</text>
+          <text class="sub" x="30" y="362">external-only scope</text>
+
+          <rect class="box box-accent" x="262" y="26" width="236" height="356" rx="8"/>
+          <text class="lbl" x="276" y="50">Gray box</text>
+          <text class="sub" x="276" y="66">the working default</text>
+          <line class="edge" x1="262" y1="78" x2="498" y2="78"/>
+          <text class="sub" x="276" y="100">KNOWS</text>
+          <text class="sub" x="276" y="118">one or two accounts</text>
+          <text class="sub" x="276" y="134">partial documentation</text>
+          <text class="sub" x="276" y="150">roles, not internals</text>
+          <text class="sub" x="276" y="176">SIMULATES</text>
+          <text class="sub" x="276" y="194">authenticated user</text>
+          <text class="sub" x="276" y="210">or partner</text>
+          <text class="sub" x="276" y="236">COST / COVERAGE</text>
+          <text class="sub" x="276" y="254">best coverage per hour</text>
+          <text class="sub" x="276" y="270">for web and API</text>
+          <text class="sub" x="276" y="286">needs account hygiene</text>
+          <text class="sub" x="276" y="312">USE WHEN</text>
+          <text class="sub" x="276" y="330">application assurance</text>
+          <text class="sub" x="276" y="346">with real roles</text>
+          <text class="sub" x="276" y="362">most web engagements</text>
+
+          <rect class="box" x="508" y="26" width="236" height="356" rx="8"/>
+          <text class="lbl" x="522" y="50">White box</text>
+          <text class="sub" x="522" y="66">full context</text>
+          <line class="edge" x1="508" y1="78" x2="744" y2="78"/>
+          <text class="sub" x="522" y="100">KNOWS</text>
+          <text class="sub" x="522" y="118">source and design docs</text>
+          <text class="sub" x="522" y="134">admin credentials</text>
+          <text class="sub" x="522" y="150">logs and network map</text>
+          <text class="sub" x="522" y="176">SIMULATES</text>
+          <text class="sub" x="522" y="194">insider or auditor</text>
+          <text class="sub" x="522" y="210">with full context</text>
+          <text class="sub" x="522" y="236">COST / COVERAGE</text>
+          <text class="sub" x="522" y="254">deepest, most expensive</text>
+          <text class="sub" x="522" y="270">may miss deployment</text>
+          <text class="sub" x="522" y="286">state and config drift</text>
+          <text class="sub" x="522" y="312">USE WHEN</text>
+          <text class="sub" x="522" y="330">code and SDLC review</text>
+          <text class="sub" x="522" y="346">crypto or authz logic</text>
+          <text class="sub" x="522" y="362">remediation validation</text>
+
+          <text class="sub" x="16" y="406">Knowledge is the variable, not difficulty. Two "gray box" tests are comparable only with the same accounts.</text>
+          <text class="sub" x="16" y="424">The most realistic model is the least informed; the most informed is the least realistic.</text>
+        </svg>
+        <figcaption><b>Figure 1.</b> Three box models compared by what the tester knows, not by tooling. The model belongs in the scope document, because it changes what the result means.</figcaption>
+      </figure>
+
+      <h2 id="external-internal">External versus internal</h2>
+      <p>External testing starts where an attacker with no foothold starts: DNS, certificate transparency, edge services. The threat model runs from opportunistic scanning to targeted intrusion; findings are exposed admin interfaces, TLS and authentication flaws, unpatched edge appliances, public storage. Tooling is discovery-heavy, and the constraints are the WAF and CDN, rate limits, and no internal context.</p>
+      <p>Internal testing starts on the network, or a VPN that behaves like it, often with one domain account. The threat model is an insider, a compromised workstation, or ransomware with a foothold; findings cluster in Active Directory — weak delegation, missing SMB signing, credentials in shares, flat segmentation. Tooling is BloodHound, Impacket, Responder and LDAP enumeration; constraints are EDR, change windows and fragile production systems.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>External</th><th>Internal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Starting position</strong></td><td>Internet, no credentials</td><td>On-network or VPN, often a domain account</td></tr>
+            <tr><td><strong>Threat model</strong></td><td>Opportunistic scanning to targeted intrusion</td><td>Insider, compromised workstation, ransomware</td></tr>
+            <tr><td><strong>Typical findings</strong></td><td>Exposed admin panels, TLS and auth flaws, unpatched edge services</td><td>AD misconfiguration, SMB signing, delegation, flat segmentation</td></tr>
+            <tr><td><strong>Tooling</strong></td><td>OSINT, port scanning, TLS probes, proxy, nuclei</td><td>BloodHound, Impacket, Responder, nmap, LDAP</td></tr>
+            <tr><td><strong>Constraints</strong></td><td>WAF and CDN behaviour, rate limits, no context</td><td>EDR, change windows, fragile production systems</td></tr>
+            <tr><td><strong>Reporting emphasis</strong></td><td>What an internet attacker reaches</td><td>Blast radius and the path to tier 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The same configuration error matters differently on each side. An unpatched SMB service on an internet-facing host is a perimeter emergency; inside a flat network it is a lateral path that may end at the backup server. Default credentials on an edge appliance are a one-request compromise; on an internal console they are a step in a chain that first needs a foothold. Severity follows the path, not the CVE.</p>
+
+      <h2 id="validation">From observation to finding</h2>
+      <p>An observation becomes a finding through five gates; one that skips a gate is a rumour with a screenshot. Reproduction comes first: clean state, second account, twice, independent path. If it worked once and never again, it is an observation.</p>
+      <p>Then capture the exact request and response, or command and output, with timestamp, source address, account and a SHA-256. Redact cookies and tokens but keep the header names.</p>
+      <p>Ruling out artefacts is the step most often skipped. Caching can serve another user's object from a CDN: check <code>Cache-Control</code>, <code>Vary</code> and the cache key, and repeat with a unique parameter and a second account. A WAF block page can look like a successful injection; a load balancer can hide a broken node; seeded test data can make an access-control failure look real; a CDN can serve a different configuration in another region.</p>
+      <p>State exploitability and prerequisites — authentication level, network position, configuration, user interaction, a race window — and write the business impact: what data, how much, whose, whether a tenant boundary was crossed. Then record it, unverified until the evidence exists.</p>
+      <p>A verbose stack trace that reveals a framework version is confidentiality-only: 5.3 Medium, CWE-209, WSTG-ERRH-01. SQL injection behind a login needs an account, so PR:L, but reads and writes every tenant's rows: 8.1 High. The same injection reachable without an account is 9.8 Critical. Those numbers encode a precondition change, not inflation; inflation is claiming the 8.1 without a captured request.</p>
+
+      <figure>
+        <svg class="dgm" viewBox="0 0 760 336" role="img" aria-labelledby="fig2-title fig2-desc">
+          <title id="fig2-title">The finding lifecycle from observation to report</title>
+          <desc id="fig2-desc">Five stages run left to right: observation, reproduction, classification, evidence and report. Two panels below show what is rejected at a gate and what is accepted into the report. A rejected item stays an observation with unverified status; an accepted item is reproducible, has captured evidence and stated preconditions, and carries a written impact.</desc>
+          <text class="sub" x="16" y="16">FROM OBSERVATION TO ACCEPTED FINDING</text>
+
+          <rect class="box" x="16" y="30" width="130" height="82" rx="8"/>
+          <text class="lbl" x="26" y="52">Observation</text>
+          <text class="sub" x="26" y="70">a response that</text>
+          <text class="sub" x="26" y="84">looks wrong</text>
+
+          <rect class="box" x="164" y="30" width="130" height="82" rx="8"/>
+          <text class="lbl" x="174" y="52">Reproduce</text>
+          <text class="sub" x="174" y="70">clean state, twice,</text>
+          <text class="sub" x="174" y="84">second account</text>
+
+          <rect class="box box-accent" x="312" y="30" width="130" height="82" rx="8"/>
+          <text class="lbl" x="322" y="52">Classify</text>
+          <text class="sub" x="322" y="70">CVSS, CWE,</text>
+          <text class="sub" x="322" y="84">OWASP, WSTG</text>
+
+          <rect class="box" x="460" y="30" width="130" height="82" rx="8"/>
+          <text class="lbl" x="470" y="52">Evidence</text>
+          <text class="sub" x="470" y="70">request/response,</text>
+          <text class="sub" x="470" y="84">hash, timestamp</text>
+
+          <rect class="box" x="608" y="30" width="130" height="82" rx="8"/>
+          <text class="lbl" x="618" y="52">Report</text>
+          <text class="sub" x="618" y="70">finding, impact,</text>
+          <text class="sub" x="618" y="84">SARIF log</text>
+
+          <line class="edge" x1="146" y1="71" x2="158" y2="71"/>
+          <path class="glyph" d="M158 67 L164 71 L158 75 Z"/>
+          <line class="edge" x1="294" y1="71" x2="306" y2="71"/>
+          <path class="glyph" d="M306 67 L312 71 L306 75 Z"/>
+          <line class="edge" x1="442" y1="71" x2="454" y2="71"/>
+          <path class="glyph" d="M454 67 L460 71 L454 75 Z"/>
+          <line class="edge" x1="590" y1="71" x2="602" y2="71"/>
+          <path class="glyph" d="M602 67 L608 71 L602 75 Z"/>
+
+          <line class="edge" x1="16" y1="132" x2="744" y2="132"/>
+          <text class="sub" x="16" y="150">Every gate can send the item back: a failed reproduction returns it to observation.</text>
+
+          <rect class="box" x="16" y="164" width="356" height="126" rx="8"/>
+          <text class="sub" x="30" y="186">REJECTED AT A GATE</text>
+          <text class="sub" x="30" y="206">not reproducible</text>
+          <text class="sub" x="30" y="222">only a scanner banner</text>
+          <text class="sub" x="30" y="238">cache, WAF or CDN artefact</text>
+          <text class="sub" x="30" y="254">no captured request or output</text>
+          <text class="sub" x="30" y="276">stays an observation, status unverified</text>
+
+          <rect class="box box-accent" x="388" y="164" width="356" height="126" rx="8"/>
+          <text class="sub" x="402" y="186">ACCEPTED INTO THE REPORT</text>
+          <text class="sub" x="402" y="206">reproduced from a clean state</text>
+          <text class="sub" x="402" y="222">exact request/response captured and hashed</text>
+          <text class="sub" x="402" y="238">preconditions and position stated</text>
+          <text class="sub" x="402" y="254">impact written in business terms</text>
+          <text class="sub" x="402" y="276">verified finding, traceable to evidence</text>
+
+          <text class="sub" x="16" y="314">The lifecycle is a filter, not a conveyor belt: classification without evidence ruins credibility.</text>
+        </svg>
+        <figcaption><b>Figure 2.</b> Five gates between an observation and an accepted finding. The rejected panel is not hypothetical — most scanner output stops at the first gate.</figcaption>
+      </figure>
+
+      <div class="callout warn">
+        <span class="k">Severity is not a marketing budget</span>
+        <p>An unverified finding is a hypothesis, and a critical label on a hypothesis destroys trust faster than a low-severity finding ever will. Record what was proven, from which position, with which account. If the only evidence is a tool's guess, say so in the finding.</p>
+      </div>
+
+      <h2 id="classification">Scoring and classification</h2>
+      <p>CVSS v3.1's base group has eight metrics and assumes a reasonable worst case. For the authenticated export injection: <strong>AV:N</strong> (HTTP), <strong>AC:L</strong>, <strong>PR:L</strong> (an account), <strong>UI:N</strong>, <strong>S:U</strong> (application and database only), <strong>C:H</strong> and <strong>I:H</strong> (every tenant's rows are read and modified), <strong>A:N</strong>. Result: <strong>8.1 High</strong> — <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N</code>.</p>
+      <p>The vector is the audit trail: prefix, mandatory base metrics, optional temporal and environmental metrics. Publish both, because a score without its vector cannot be checked.</p>
+      <p>CVSS v4.0 has been current since <a href="https://www.first.org/newsroom/releases/20231101" rel="noopener">1 November 2023</a> (<a href="https://www.first.org/cvss/v4.0/specification-document" rel="noopener">specification</a> v1.2, June 2024). It keeps four groups but replaces Scope with separate impact metrics for vulnerable and subsequent systems, adds Attack Requirements, and scores through MacroVectors. The same vulnerability need not receive the same number; FIRST's FAQ explains why. Pick one version per programme and never compare the two as if they shared a scale; <a href="https://nvd.nist.gov/vuln-metrics/cvss" rel="noopener">NVD</a> publishes the CVSS version and vector alongside a CVE.</p>
+      <p>The base score is not the severity of the engagement. Environmental metrics reflect compensating controls and asset criticality, threat metrics reflect exploitation, and business context sits outside CVSS. A public 9.8 on an isolated lab host can matter less than an 8.1 on the system that moves money. PCI DSS agrees: 11.4.4 ties correction to the entity's own risk assessment.</p>
+      <p>Three identifiers answer three questions, and a fourth names the instance. <strong>CWE</strong> names the weakness class (CWE-89); the <strong>OWASP Top 10</strong> the risk category (A05:2025 Injection); the <strong>WSTG</strong> the test (WSTG-INPV-05). A <strong>CVE</strong> names a specific disclosed vulnerability in a specific product. <a href="https://cwe.mitre.org/about/faq.html" rel="noopener">One CWE can be the root cause of many CVE records</a>, so a pentest finding usually has a CWE and only sometimes a CVE.</p>
+      <p>Use the Top 10 as OWASP describes it: awareness and prioritisation. Its categories mix root causes, its CWE mappings are approximate, and it defines no tests or pass criteria, so "A01 covered" says nothing about what was done. The plugin's bundled knowledge base still ships the 2021 Top 10 while 2025 is current, so a finding should record the edition it was classified against.</p>
+      <p>Worked example, illustrative: "Authenticated SQL injection in report export", 8.1 High, CWE-89, A05:2025, WSTG-INPV-05. The impact statement is what a business reader acts on: <em>any authenticated user with the reporting role can read and modify every tenant's invoice history by changing the id parameter; names, addresses and tax identifiers are exposed, and no administrative privilege is required.</em></p>
+
+      <div class="callout ok">
+        <span class="k">Four coordinates, one sentence</span>
+        <p>A usable finding names the weakness (CWE), the risk category (OWASP Top 10), the test that found it (WSTG) and the severity with its vector (CVSS) — plus evidence and an impact statement. Remove any one and the reader can reproduce it or prioritise it, but not both.</p>
+      </div>
+
+      <h2 id="plugin">How dsh-redteam enforces it</h2>
+      <p><code>pentest_add_finding</code> accepts <code>cvss</code>, <code>cvssVector</code>, <code>cwe</code>, <code>owasp</code> and <code>wstgIds</code> alongside evidence. With <code>severity</code> omitted it derives from the score: 9.0+ critical, 7.0–8.9 high, 4.0–6.9 medium, 0.1–3.9 low, 0 info. A finding recorded as <code>verified</code> or <code>exploited</code> without evidence, a tool run, linked ids or a validation record is stored <code>unverified</code>: an assertion cannot outrun its proof.</p>
+      <p><code>pentest_verify</code> is deterministic and evidence-only. Ten CWEs — 78, 79, 89, 22, 352, 319, 693, 200, 918, 601 — map to rules requiring specific signals; CWE-89 needs an injection payload plus a database error, union result or time-delay signature. It returns <code>confirmed</code>, <code>refuted</code> or <code>inconclusive</code> with named checks, sends no request, and with <code>apply:true</code> lifts a finding only from <code>unverified</code> to <code>verified</code> on a confirmed verdict. It never sets <code>exploited</code>.</p>
+      <p><code>pentest_sarif</code> exports SARIF 2.1.0: one rule per CWE with OWASP and WSTG tags, CVSS score and vector in result properties, severity mapped to <code>error</code>/<code>warning</code>/<code>note</code>, and a stable <code>dshFinding/v1</code> fingerprint. Bodies, headers and tool output are never exported. The report's CVSS breakdown renders 3.x vectors only, so a v4.0 vector is stored but not decomposed.</p>
+
+      <pre><code><span class="cmt"># the identifiers the report and SARIF log will consume</span>
+pentest_add_finding {
+  "title": "Authenticated SQL injection in report export",
+  "cvss": 8.1, "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+  "cwe": "CWE-89", "owasp": "A05:2025", "wstgIds": ["WSTG-INPV-05"],
+  "evidence": "req/resp 0412: id=1' UNION SELECT ... -> 200, 12 rows"
+}</code></pre>
+
+      <figure>
+        <img src="../assets/img/findings-light.png" width="820" height="1000" alt="dsh-redteam Findings panel showing a verified critical 9.8 OS command injection (CWE-78, A03:2021, WSTG-INPV-12), a verified high 7.8 sudo misconfiguration (CWE-250, A05:2021, WSTG-ATHN-02) and a verified medium 4.9 internal-service exposure (CWE-441, A01:2021, WSTG-CONF-01)." title="Verified findings in the dsh-redteam Findings panel" loading="eager" decoding="async">
+        <figcaption><b>Figure 3.</b> A 1.2-build lab capture of the Findings panel: a critical 9.8 OS command injection, a high 7.8 sudo misconfiguration and a medium 4.9 internal-service exposure, each with its CVSS v3.1 score, CWE, OWASP Top 10 (2021) category and WSTG test. The OWASP identifiers are from the 2021 edition because that is the mapping the bundled dataset carries — the edition is part of the claim.</figcaption>
+      </figure>
+
+      <p>The fields the reviewer reads are the fields the report and the SARIF log consume, so a classification decided badly at record time propagates into every deliverable.</p>
+
+      <div class="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>Standards compose: PTES governs the engagement, the WSTG lists tests, ASVS states requirements, the Top 10 frames awareness, NIST supplies vocabulary, OSSTMM measures, ATT&amp;CK describes behaviour, and PCI DSS is a compliance regime.</li>
+          <li>Box colour is knowledge, not difficulty: record the accounts, documents and network position, or the result is not comparable.</li>
+          <li>External and internal tests differ in starting position and reporting emphasis; the same misconfiguration can be a perimeter emergency outside and a lateral step inside.</li>
+          <li>A finding needs reproduction, evidence, false-positive elimination, preconditions and impact before it earns a severity. CVSS v3.1 and v4.0 are different scales.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2 id="sources">Sources</h2>
+        <ol>
+          <li><a href="https://github.com/pentest-standard/docs" rel="noopener">PTES documentation mirror</a></li>
+          <li><a href="https://github.com/pentest-standard/docs/blob/master/faq.rst" rel="noopener">PTES FAQ</a></li>
+          <li><a href="https://wstg.owasp.org/v4.2/" rel="noopener">OWASP WSTG v4.2</a></li>
+          <li><a href="https://owasp.org/www-project-web-security-testing-guide/" rel="noopener">WSTG project page</a></li>
+          <li><a href="https://asvs.owasp.org/" rel="noopener">OWASP ASVS 5.0.0</a></li>
+          <li><a href="https://owasp.org/Top10/2025/" rel="noopener">OWASP Top 10:2025</a></li>
+          <li><a href="https://csrc.nist.gov/pubs/sp/800/115/final" rel="noopener">NIST SP 800-115</a></li>
+          <li><a href="https://www.isecom.org/OSSTMM.3.pdf" rel="noopener">OSSTMM 3.02 — ISECOM</a></li>
+          <li><a href="https://attack.mitre.org/" rel="noopener">MITRE ATT&amp;CK</a></li>
+          <li><a href="https://attack.mitre.org/resources/versions/" rel="noopener">ATT&amp;CK version history</a></li>
+          <li><a href="https://www.first.org/cvss/v3.1/specification-document" rel="noopener">CVSS v3.1 specification</a></li>
+          <li><a href="https://www.first.org/cvss/v4.0/specification-document" rel="noopener">CVSS v4.0 specification</a></li>
+          <li><a href="https://www.first.org/newsroom/releases/20231101" rel="noopener">FIRST CVSS v4.0 release</a></li>
+          <li><a href="https://nvd.nist.gov/vuln-metrics/cvss" rel="noopener">NVD CVSS documentation</a></li>
+          <li><a href="https://cwe.mitre.org/" rel="noopener">CWE — MITRE</a></li>
+          <li><a href="https://cwe.mitre.org/about/faq.html" rel="noopener">CWE FAQ: CWE and CVE</a></li>
+          <li><a href="https://www.pcisecuritystandards.org/document_library/" rel="noopener">PCI SSC document library</a></li>
+          <li><a href="https://docs-prv.pcisecuritystandards.org/PCI%20DSS/Standard/PCI-DSS-v4_0_1.pdf" rel="noopener">PCI DSS v4.0.1, Requirement 11.4</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_add_finding" rel="noopener">dsh-redteam: pentest_add_finding</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/REPORT-DESIGN.md" rel="noopener">dsh-redteam: report design</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md" rel="noopener">dsh-redteam: safety model</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/lib/host/verifiers.js" rel="noopener">dsh-redteam: verifiers.js</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/lib/host/sarif.js" rel="noopener">dsh-redteam: sarif.js</a></li>
+        </ol>
+      </div>
+
+      <div class="article-footer">
+        <div class="article-author">
+          <img src="../assets/img/author.jpg" width="52" height="52" alt="Portrait of Uladzislau Murashka" loading="lazy" decoding="async">
+          <div class="who">
+            <b>Uladzislau Murashka</b>
+            <span>Offensive security · AI &amp; automation engineering · <a href="https://www.sm0k3.net" rel="noopener">sm0k3.net</a></span>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.3.0</a>
+          <a class="btn btn--ghost btn--sm" href="../guides/">Read the guides</a>
+          <a class="btn btn--ghost btn--sm" href="../samples/">See samples</a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="More articles">
+        <a class="prev" href="osint-for-authorized-engagements.html">
+          <span class="dir">Previous</span>
+          <span class="ttl">OSINT for authorized engagements</span>
+        </a>
+        <a class="next" href="top-open-source-pentest-tools.html">
+          <span class="dir">Next</span>
+          <span class="ttl">Ten open-source pentest tools worth mastering</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<!-- footer: the same four-block shell on every page; only the prefix changes. -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="dsh-redteam home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <path d="M16 2.5 28 7v9.2c0 6.4-4.6 11.4-12 13.3-7.4-1.9-12-6.9-12-13.3V7l12-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 10.5v8M12 14.5h8" stroke="#d92d33" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          dsh-redteam
+        </a>
+        <p>Red Team workbench for DeepSeek Harness: PTES engagements, OSINT enrichment, hashed evidence and six report formats — MIT licensed, built in the open by Uladzislau Murashka.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Product">
+        <h2>Product</h2>
+        <a href="../#capabilities">Capabilities</a>
+        <a href="../guides/">Guides</a>
+        <a href="../articles/">Articles</a>
+        <a href="../resources.html">Resources</a>
+        <a href="../samples/">Samples</a>
+        <a href="../docs.html">Docs</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Project">
+        <h2>Project</h2>
+        <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">Licence</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Developer">
+        <h2>Developer</h2>
+        <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
+        <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
+      <p class="footer-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></p>
+      <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

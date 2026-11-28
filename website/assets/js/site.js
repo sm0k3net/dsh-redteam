@@ -63,45 +63,118 @@
     applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
   });
 
-  /* ---------------------------------------------------------------- header + nav */
+  /* ---------------------------------------------------------------- header + nav
+     The Library group is a <details> disclosure, so it already opens by click,
+     Enter/Space and touch without JavaScript. This adds the conventions a
+     disclosure does not get for free: Escape and outside-click close it, focus
+     leaving the group closes it, and the open mobile menu keeps Tab inside the
+     header. */
   const header = document.querySelector('[data-header]');
   const navToggle = document.querySelector('[data-nav-toggle]');
   const nav = document.querySelector('[data-nav]');
+  const library = document.querySelector('[data-nav-library]');
+  const navOpen = () => !!nav && nav.classList.contains('open');
+
+  function setLibrary(open, returnFocus) {
+    if (!library || library.open === open) return;
+    library.open = open;
+    if (!open && returnFocus) {
+      const summary = library.querySelector('summary');
+      if (summary) summary.focus();
+    }
+  }
 
   function closeNav(returnFocus) {
     if (!nav) return;
     nav.classList.remove('open');
     document.body.classList.remove('nav-open');
-    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open menu');
+    }
     if (returnFocus && navToggle) navToggle.focus();
+  }
+
+  function openNav() {
+    if (!nav) return;
+    nav.classList.add('open');
+    document.body.classList.add('nav-open');
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', 'true');
+      navToggle.setAttribute('aria-label', 'Close menu');
+    }
+    setLibrary(true, false);
+    const first = nav.querySelector('a');
+    if (first) first.focus();
   }
 
   if (navToggle && nav) {
     navToggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', String(open));
-      document.body.classList.toggle('nav-open', open);
-      if (open) {
-        /* The nav precedes the toggle in DOM order, so hand focus to its first
-           link; otherwise Tab would leave the menu entirely. */
-        const first = nav.querySelector('a');
-        if (first) first.focus();
-      }
+      if (navOpen()) closeNav(false);
+      else openNav();
     });
     nav.addEventListener('click', (event) => {
       if (event.target.closest('a')) closeNav(false);
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.classList.contains('open')) closeNav(true);
+      if (event.key !== 'Escape' || !navOpen()) return;
+      event.preventDefault();
+      closeNav(true);
     });
     document.addEventListener('click', (event) => {
-      if (!nav.classList.contains('open')) return;
+      if (!navOpen()) return;
       if (nav.contains(event.target) || navToggle.contains(event.target)) return;
       closeNav(false);
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1180 && nav.classList.contains('open')) closeNav(false);
+      if (window.innerWidth > 1180 && navOpen()) {
+        closeNav(false);
+        setLibrary(false, false);
+      }
     }, { passive: true });
+
+    /* While the menu is open the page behind the scrim is inert to the pointer,
+       so it is inert to Tab too: cycle within the header controls. */
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || !navOpen() || !header) return;
+      const items = [...header.querySelectorAll('a[href], button:not([disabled])')]
+        .filter((node) => node.getClientRects().length > 0);
+      if (items.length < 2) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!header.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      }
+    });
+  }
+
+  if (library) {
+    library.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !library.open) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setLibrary(false, true);
+    });
+    document.addEventListener('click', (event) => {
+      if (!library.open || library.contains(event.target)) return;
+      if (navOpen() && navToggle && navToggle.contains(event.target)) return;
+      setLibrary(false, false);
+    });
+    library.addEventListener('focusout', (event) => {
+      if (!library.open || !event.relatedTarget) return;
+      if (library.contains(event.relatedTarget)) return;
+      setLibrary(false, false);
+    });
+    for (const link of library.querySelectorAll('a')) {
+      link.addEventListener('click', () => setLibrary(false, false));
+    }
   }
 
   /* ---------------------------------------------------------------- copy buttons */
@@ -478,10 +551,22 @@
      One rAF per frame does the progress bar, the header shadow, the active section
      on the homepage and the docs table of contents, so nothing double-triggers. */
   const progressBar = document.querySelector('[data-progress]');
-  const sectionPairs = [...document.querySelectorAll('[data-nav] a[href^="#"]')]
+  const sectionPairs = [...document.querySelectorAll('[data-nav] a[href*="#"]')]
+    .map((link) => {
+      const url = new URL(link.getAttribute('href'), window.location.href);
+      if (url.pathname !== window.location.pathname || url.hash.length < 2) return null;
+      return { link, section: document.getElementById(decodeURIComponent(url.hash.slice(1))) };
+    })
+    .filter((pair) => pair && pair.section);
+  const docNavLinks = [...document.querySelectorAll('.doc-nav a[href^="#"]')]
     .map((link) => ({ link, section: document.getElementById(link.getAttribute('href').slice(1)) }))
     .filter((pair) => pair.section);
-  const docNavLinks = [...document.querySelectorAll('.doc-nav a[href^="#"]')]
+
+  /* Long-form reading: the article/guide TOC follows the section in view and the
+     fixed progress hairline tracks the whole document. One implementation for
+     both articles and guides, driven by the shared paintScroll pass. */
+  const articleBar = document.querySelector('[data-article-progress]');
+  const tocPairs = [...document.querySelectorAll('.article-toc a[href^="#"]')]
     .map((link) => ({ link, section: document.getElementById(link.getAttribute('href').slice(1)) }))
     .filter((pair) => pair.section);
 
@@ -504,6 +589,7 @@
 
   let currentNav = null;
   let currentDoc = null;
+  let currentToc = null;
 
   function paintScroll() {
     const y = window.scrollY;
@@ -542,6 +628,25 @@
         currentDoc = link;
         if (currentDoc) currentDoc.setAttribute('aria-current', 'location');
       }
+    }
+
+    if (tocPairs.length) {
+      const probe = y + (header ? header.offsetHeight : 66) + 96;
+      let current = null;
+      for (const pair of tocPairs) {
+        if (pair.section.getBoundingClientRect().top + y <= probe) current = pair;
+      }
+      const link = current ? current.link : null;
+      if (link !== currentToc) {
+        if (currentToc) currentToc.removeAttribute('aria-current');
+        currentToc = link;
+        if (currentToc) currentToc.setAttribute('aria-current', 'true');
+      }
+    }
+
+    if (articleBar) {
+      const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      articleBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
     keepTocVisible();

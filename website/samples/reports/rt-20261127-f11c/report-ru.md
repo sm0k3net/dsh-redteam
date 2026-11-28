@@ -10,17 +10,16 @@
 | Проект | DEFAULT mode — exploit/privesc/lateral/post |
 | Заказчик | Local training range |
 | Дата отчёта | 2026-11-27 |
-| Сессия | a93ebf0e-4a90-4823-b624-fe71293485ab |
 | Статус | completed |
 | Режим | Стандартный |
 | Готовность | 100% |
 | Классификация | КОНФИДЕНЦИАЛЬНО |
-| Версия отчёта | [REPORT VERSION] |
-| Подготовил | [PREPARED BY] |
-| Проверил | [REVIEWED BY] |
-| Согласование заказчика | [CLIENT SIGN-OFF] |
+| Версия отчёта | 1.0 |
+| Подготовил | DSH Red Team |
+| Проверил | Independent QA review |
+| Согласование заказчика | Local training range authorized representative |
 | Распространение | Только для уполномоченного распространения. |
-| Идентификатор отчёта | [REPORT ID] |
+| Идентификатор отчёта | RT-20261127-F11C |
 | Сформировано | DSH Red Team |
 
 ## Краткое резюме
@@ -51,13 +50,13 @@
 
 ### Покрытие и ограничения
 
-Этапов завершено: 9 из 9 (100%). Проверок WSTG: 3. Находок с доказательствами: 3 из 3 (100%).
+Этапов учтено: 9 из 9 (100%): выполнено 9, пропущено по скоупу 0. Проверок WSTG: 3. Находок с доказательствами: 3 из 3 (100%).
 
 **Ограничения и допущения:** _Ограничения для этого проекта не зафиксированы._
 
 ### Согласование
 
-_Подготовил: \[PREPARED BY\] · Проверил: \[REVIEWED BY\] · Согласование заказчика: \[CLIENT SIGN-OFF\]_
+_Подготовил: DSH Red Team · Проверил: Independent QA review · Согласование заказчика: Local training range authorized representative_
 
 Зафиксировано находок: 3, в том числе критических — 1, высоких — 1, средних — 1, низких — 0, информационных — 0.
 
@@ -182,7 +181,7 @@ _Исключения не проверялись ни инструментам�
 
 | Показатель | Значение |
 | --- | --- |
-| Этапы завершены | 9 из 9 (100%) |
+| Этапов учтено | 9 из 9 (100%) |
 | Проверки WSTG | 3 · 3% |
 | Находки с доказательствами | 3 из 3 находок |
 | Записи доказательств | 10 |
@@ -345,7 +344,7 @@ Segment the lab/production network so DMZ entry hosts cannot initiate arbitrary 
 | A09 | Сбои мониторинга безопасности и журналирования | 0 | not-tested | Нет |
 | A10 | Подделка запросов на стороне сервера (SSRF) | 0 | not-tested | Нет |
 
-Категории без находок показаны с нулевым значением.
+Категория отмечается как проверенная только при наличии покрытия или находки; нулевое значение само по себе этого не означает.
 
 ### PCI DSS v4.0 / ISO/IEC 27001:2022
 
@@ -361,15 +360,15 @@ _На находках не зафиксировано меток контрол
 
 | Идентификатор | Тип | Название | Цель | Собрано | Размер | SHA-256 | Связанные находки | Файл |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ev_mwz0qays_wbj4lgy03h | Вывод инструмента | nuclei on http://192.168.100.101:8081/ (exit 0) | http://192.168.100.101:8081/ | 2026-11-27 13:29Z | 2 KB | c3cb42939e01282c4659803b1026687e297baaa8a8c59fdba9f7816b0762717b | nd_mwz0qays7huu5k | nuclei-on-http-192-168-100-101-8081-exit-0.txt |
-| ev_mwyzg3ir_zfjgnv51rv | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:53Z | 399 B | 7d03c6a9460ee9c9b7b7cb0ad9fb167098d06d47ef8001f5d95c77f226eafca7 | nd_mwyzg3iqwtonpd | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
-| ev_mwyzfoww_tmhv9hae4u | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:53Z | 301 B | a6d0a42e3ee0a8e4a35863d4dfe2ed4ba00f4f1d847601501482e15ec18e50d1 | nd_mwyzfowwolqx09, F-03 | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
-| ev_mwyzfcho_mwoo5m09lq | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:53Z | 455 B | a8c8721b39a445b5acda19690170d4dc24c8dd82d97051a70e8d74e8b885bd56 | nd_mwyzfchonu7tzg, F-02 | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
-| ev_mwyzewt4_eesba50qgr | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:52Z | 571 B | 2a39802dfe97cba8fdbf1bff8a90bc9d59bf2e260e56a4523a6f3f3954e82110 | nd_mwyzewt31c8txq | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
-| ev_mwyzeqe4_m9ok1l39c6 | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:52Z | 333 B | 8f4f3dc60872fe28894c472053db2bf40930aa2257d428c0dab5673346ac9c27 | nd_mwyzeqe3zchsne, F-01 | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
-| ev_mwyze1c2_e1j2e6cnd3 | Вывод инструмента | curl on http://192.168.100.101:8081/ (exit 0) | http://192.168.100.101:8081/ | 2026-11-27 12:52Z | 514 B | 4a71175663546869143bf7a4a7796da46d7575f7146942d0b31143db5885908a | nd_mwyze1c1tsy6sr | curl-on-http-192-168-100-101-8081-exit-0.txt |
-| ev_mwyzdidl_3sfs8voo83 | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:51Z | 291 B | 8c46fa58f7a60296ce03f129523dd82908225d1a9b107e48441588e9228be910 | nd_mwyzdidljebkdf, F-01 | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
-| ev_mwyzdael_440vwsirpg | Вывод инструмента | curl on http://192.168.100.101:8081/ (exit 0) | http://192.168.100.101:8081/ | 2026-11-27 12:51Z | 668 B | 14b22ccca6dc5df9e8483d192f01098547c66aa9db7d732a585037c91bc884f6 | nd_mwyzdaek3hd9sv | curl-on-http-192-168-100-101-8081-exit-0.txt |
+| ev_mwz0qays_wbj4lgy03h | Вывод инструмента | nuclei on http://192.168.100.101:8081/ (exit 0) | http://192.168.100.101:8081/ | 2026-11-27 13:29Z | 2 KB | c3cb42939e01282c4659803b1026687e297baaa8a8c59fdba9f7816b0762717b | Нет | nuclei-on-http-192-168-100-101-8081-exit-0.txt |
+| ev_mwyzg3ir_zfjgnv51rv | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:53Z | 399 B | 7d03c6a9460ee9c9b7b7cb0ad9fb167098d06d47ef8001f5d95c77f226eafca7 | Нет | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
+| ev_mwyzfoww_tmhv9hae4u | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:53Z | 301 B | a6d0a42e3ee0a8e4a35863d4dfe2ed4ba00f4f1d847601501482e15ec18e50d1 | F-03 | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
+| ev_mwyzfcho_mwoo5m09lq | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:53Z | 455 B | a8c8721b39a445b5acda19690170d4dc24c8dd82d97051a70e8d74e8b885bd56 | F-02 | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
+| ev_mwyzewt4_eesba50qgr | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:52Z | 571 B | 2a39802dfe97cba8fdbf1bff8a90bc9d59bf2e260e56a4523a6f3f3954e82110 | Нет | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
+| ev_mwyzeqe4_m9ok1l39c6 | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:52Z | 333 B | 8f4f3dc60872fe28894c472053db2bf40930aa2257d428c0dab5673346ac9c27 | F-01 | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
+| ev_mwyze1c2_e1j2e6cnd3 | Вывод инструмента | curl on http://192.168.100.101:8081/ (exit 0) | http://192.168.100.101:8081/ | 2026-11-27 12:52Z | 514 B | 4a71175663546869143bf7a4a7796da46d7575f7146942d0b31143db5885908a | Нет | curl-on-http-192-168-100-101-8081-exit-0.txt |
+| ev_mwyzdidl_3sfs8voo83 | Вывод инструмента | curl on http://192.168.100.101:8081/ping (exit 0) | http://192.168.100.101:8081/ping | 2026-11-27 12:51Z | 291 B | 8c46fa58f7a60296ce03f129523dd82908225d1a9b107e48441588e9228be910 | F-01 | curl-on-http-192-168-100-101-8081-ping-exit-0.txt |
+| ev_mwyzdael_440vwsirpg | Вывод инструмента | curl on http://192.168.100.101:8081/ (exit 0) | http://192.168.100.101:8081/ | 2026-11-27 12:51Z | 668 B | 14b22ccca6dc5df9e8483d192f01098547c66aa9db7d732a585037c91bc884f6 | Нет | curl-on-http-192-168-100-101-8081-exit-0.txt |
 
 #### Захваченные данные (1)
 

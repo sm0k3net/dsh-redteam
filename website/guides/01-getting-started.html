@@ -175,7 +175,10 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
+<!-- header: one canonical shell, identical on every page except the home prefix
+     and aria-current. The Library group is a native <details> disclosure, so it
+     opens by keyboard and touch without JavaScript. -->
+<header class="site-header" data-header>
   <div class="header-inner">
     <a class="brand" href="../" aria-label="dsh-redteam home">
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
@@ -184,31 +187,55 @@
       </svg>
       <span>dsh-redteam</span>
     </a>
+
     <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
-      <a href="../index.html#capabilities">Capabilities</a>
-      <a href="../index.html#workflow">Workflow</a>
-      <a href="../index.html#panel">Panel</a>
-      <a href="../index.html#safety">Safety</a>
-      <span class="nav-div" aria-hidden="true"></span>
-      <a href="../resources.html">Resources</a>
-      <a href="../docs.html">Docs</a>
-      <a href="../articles/">Articles</a>
-      <a href="../guides/" aria-current="page">Guides</a>
-      <a href="../samples/">Samples</a>
-      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+      <div class="nav-product" role="group" aria-label="Product">
+        <a href="../#capabilities">Capabilities</a>
+        <a href="../#workflow">Workflow</a>
+        <a href="../#panel">Panel</a>
+        <a href="../#safety">Safety</a>
+      </div>
+      <details class="nav-library" data-nav-library>
+        <summary>
+          <span>Library</span>
+          <svg class="nav-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="nav-panel">
+          <a href="../docs.html"><span class="np-t">Docs</span><span class="np-d">Install, configuration and safety</span></a>
+          <a href="../guides/" aria-current="page"><span class="np-t">Guides</span><span class="np-d">The twelve-chapter field manual</span></a>
+          <a href="../articles/"><span class="np-t">Articles</span><span class="np-d">Design notes and field notes</span></a>
+          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">145 curated tools and sources</span></a>
+          <a href="../samples/"><span class="np-t">Samples</span><span class="np-d">Reports and the export bundle</span></a>
+          <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener"><span class="np-t">Wiki<span class="np-ext" aria-hidden="true">↗</span></span><span class="np-d">Task guides and quick start</span></a>
+        </div>
+      </details>
     </nav>
+
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
       </button>
-      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.3.0 source release">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="header-cta-label">Download v1.3.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.3.0</span>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
 </header>
 
 <main id="main">
@@ -240,7 +267,7 @@
         <li><a href="#health-check">The health check</a></li>
         <li><a href="#first-engagement">Your first engagement</a></li>
       </ol>
-      <h2 style="margin-top:18px">Chapters</h2>
+      <h2 class="toc-sub">Chapters</h2>
       <ol>
         <li><a href="01-getting-started.html" aria-current="true">Getting started</a></li>
         <li><a href="02-interface.html">The panel</a></li>
@@ -248,6 +275,12 @@
         <li><a href="04-running-the-engagement.html">Running</a></li>
         <li><a href="05-toolbox-and-intel.html">Toolbox and intel</a></li>
         <li><a href="06-web-and-api-testing.html">Web and API</a></li>
+        <li><a href="07-exploitation-and-paths.html">Exploitation</a></li>
+        <li><a href="08-evidence-and-findings.html">Evidence</a></li>
+        <li><a href="09-reports.html">Reports</a></li>
+        <li><a href="10-export-bundle.html">Export bundle</a></li>
+        <li><a href="11-team-mode.html">Team mode</a></li>
+        <li><a href="12-troubleshooting.html">Troubleshooting</a></li>
       </ol>
     </aside>
 
@@ -303,8 +336,8 @@ docker info --format '{{.Server.Version}}'</code></pre>
         <li><strong>Create an engagement</strong> from <strong>Scope &amp; RoE</strong>, or let the agent start one; the panel opens itself once per session when an engagement becomes live.</li>
       </ol>
       <figure>
-        <img src="../assets/img/flow-light.png" width="820" height="1000" alt="Red Team panel in the DSH right sidebar showing the SAFE mode badge, engagement id, runtime badge, eight drawers, nine-phase rail and the Flow graph" decoding="async">
-        <figcaption><b>What a live engagement looks like.</b> Header: panel name, mode badge, engagement id and language toggle. Status line: client and scope summary, RoE state, session id, current phase, runtime badge and progress. Below it the drawer row, the constraint banner, the nine-phase rail and the selected tab. This capture ran in SAFE mode; a fresh install starts in DEFAULT.</figcaption>
+        <img src="../assets/img/flow-light.png" width="820" height="1000" alt="Red Team panel in the DSH right sidebar showing the DEFAULT mode badge, engagement id, runtime badge, findings and evidence counters, the action row and the nine-phase rail above the Flow board" decoding="async">
+        <figcaption><b>What a live engagement looks like.</b> Header: panel name, mode badge, engagement id and language toggle. Status line: client and scope summary, RoE state, session id, findings and evidence counters, runtime badge and progress. Below it the action row — at 820 px the drawers collapse into <strong>More</strong> — the constraint banner, the nine-phase rail and the selected tab. Captured on the 1.2 build (27 November 2026), so the strip holds six tabs and the mode is DEFAULT; 1.3.0 adds <strong>OSINT</strong> as the eighth tab.</figcaption>
       </figure>
 
       <h2 id="health-check">The health check</h2>
@@ -419,9 +452,10 @@ and assets, and stop before exploitation.</code></pre>
   </div>
 </main>
 
+<!-- footer: the same four-block shell on every page; only the prefix changes. -->
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid footer-grid--five">
+    <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="../" aria-label="dsh-redteam home">
           <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
@@ -430,41 +464,42 @@ and assets, and stop before exploitation.</code></pre>
           </svg>
           dsh-redteam
         </a>
-        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+        <p>Red Team workbench for DeepSeek Harness: PTES engagements, OSINT enrichment, hashed evidence and six report formats — MIT licensed, built in the open by Uladzislau Murashka.</p>
       </div>
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="../index.html#capabilities">Capabilities</a>
-        <a href="../index.html#workflow">Workflow</a>
-        <a href="../index.html#panel">Panel</a>
-        <a href="../index.html#safety">Safety</a>
-      </div>
-      <div class="footer-col">
-        <h4>Learn</h4>
-        <a href="../resources.html">Resources</a>
-        <a href="../docs.html">Docs</a>
-        <a href="../articles/">Articles</a>
+
+      <nav class="footer-col" aria-label="Product">
+        <h2>Product</h2>
+        <a href="../#capabilities">Capabilities</a>
         <a href="../guides/">Guides</a>
+        <a href="../articles/">Articles</a>
+        <a href="../resources.html">Resources</a>
         <a href="../samples/">Samples</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
-      </div>
-      <div class="footer-col">
-        <h4>Project</h4>
+        <a href="../docs.html">Docs</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Project">
+        <h2>Project</h2>
         <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
-      </div>
-      <div class="footer-col">
-        <h4>Developer</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">Licence</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Developer">
+        <h2>Developer</h2>
         <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
         <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
         <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
-      </div>
+      </nav>
     </div>
+
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
-      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
+      <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
+      <p class="footer-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></p>
+      <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>
   </div>
 </footer>

@@ -189,6 +189,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- header: one canonical shell, identical on every page except the home prefix
+     and aria-current. The Library group is a native <details> disclosure, so it
+     opens by keyboard and touch without JavaScript. -->
 <header class="site-header" data-header>
   <div class="header-inner">
     <a class="brand" href="./" aria-label="dsh-redteam home">
@@ -200,42 +203,49 @@
     </a>
 
     <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
-      <a href="#capabilities">Capabilities</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#panel">Panel</a>
-      <a href="#safety">Safety</a>
-      <span class="nav-div" aria-hidden="true"></span>
-      <a href="resources.html">Resources</a>
-      <a href="docs.html">Docs</a>
-      <a href="articles/">Articles</a>
-      <a href="guides/">Guides</a>
-      <a href="samples/">Samples</a>
-      <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener" data-nav-secondary>Wiki</a>
+      <div class="nav-product" role="group" aria-label="Product">
+        <a href="./#capabilities">Capabilities</a>
+        <a href="./#workflow">Workflow</a>
+        <a href="./#panel">Panel</a>
+        <a href="./#safety">Safety</a>
+      </div>
+      <details class="nav-library" data-nav-library>
+        <summary>
+          <span>Library</span>
+          <svg class="nav-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="nav-panel">
+          <a href="./docs.html"><span class="np-t">Docs</span><span class="np-d">Install, configuration and safety</span></a>
+          <a href="./guides/"><span class="np-t">Guides</span><span class="np-d">The twelve-chapter field manual</span></a>
+          <a href="./articles/"><span class="np-t">Articles</span><span class="np-d">Design notes and field notes</span></a>
+          <a href="./resources.html"><span class="np-t">Resources</span><span class="np-d">145 curated tools and sources</span></a>
+          <a href="./samples/"><span class="np-t">Samples</span><span class="np-d">Reports and the export bundle</span></a>
+          <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener"><span class="np-t">Wiki<span class="np-ext" aria-hidden="true">↗</span></span><span class="np-d">Task guides and quick start</span></a>
+        </div>
+      </details>
     </nav>
 
     <div class="header-actions">
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path class="icon-moon" d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <g class="icon-sun" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.1"/>
-            <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>
-          </g>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
         </svg>
       </button>
-      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/>
-        </svg>
+      <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
       <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.3.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="header-cta-label">Download v1.3.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.3.0</span>
       </a>
-      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
@@ -300,10 +310,10 @@
           </div>
           <img class="shot-dark" src="assets/img/flow-dark.png" width="820" height="1000"
                loading="lazy" decoding="async" fetchpriority="high"
-               alt="Red Team panel: PTES phase rail on the left, live Goal–Intent–Fact–Finding–Asset graph in the centre, with the engagement header and security mode badge.">
+               alt="Red Team panel: PTES phase rail on the left, the live Goal–Intent–Fact–Finding–Asset board in the centre, and the engagement header with mode badge, findings and evidence counters.">
           <img class="shot-light" src="assets/img/flow-light.png" width="820" height="1000"
                loading="lazy" decoding="async" fetchpriority="high"
-               alt="Red Team panel: PTES phase rail on the left, live Goal–Intent–Fact–Finding–Asset graph in the centre, with the engagement header and security mode badge.">
+               alt="Red Team panel: PTES phase rail on the left, the live Goal–Intent–Fact–Finding–Asset board in the centre, and the engagement header with mode badge, findings and evidence counters.">
           <script>
             (() => {
               const active = document.querySelector(document.documentElement.dataset.theme === 'light' ? '.shot-light' : '.shot-dark');
@@ -326,7 +336,7 @@
 
   <!-- ---------------------------------------------------------------- trust -->
   <section class="trust" aria-label="At a glance">
-    <div class="wrap" style="padding-inline:0">
+    <div class="wrap trust-wrap">
       <div class="trust-inner">
         <div class="trust-item reveal"><div class="n" data-count="51">51</div><div class="l">agent tools, one policy pipeline</div></div>
         <div class="trust-item reveal"><div class="n" data-count="47">47</div><div class="l">curated tools in the Kali toolbox</div></div>
@@ -686,12 +696,14 @@
       <div class="section-head reveal">
         <p class="eyebrow">The panel</p>
         <h2 class="h2">Eight tabs, eight drawers, one session.</h2>
-        <p class="lede">It docks like any other sidebar tab: drag, split, float, fullscreen, resize — with light, dark and system appearance, English and Russian. Since 1.2 the strip carries <strong>Team</strong> (plan, roles, budgets and QC); since 1.3 it also carries <strong>OSINT</strong>, the read-only board for enrichment results and the standalone report. The screenshots below remain the 1.0 captures and predate the OSINT tab; the guides cover the newer surfaces.</p>
+        <p class="lede">It docks like any other sidebar tab: drag, split, float, fullscreen, resize — with light, dark and system appearance, English and Russian. Since 1.2 the strip carries <strong>Team</strong> (plan, roles, budgets and QC); since 1.3 it also carries <strong>OSINT</strong>, the read-only board for enrichment results and the standalone report. The Flow, OSINT and Assets captures below were taken on the 1.2 and 1.3.0 builds; the drawer captures — Tool manager, Evidence, API test, Approval and Wordlists — are older 1.0/1.1 images kept until a safe newer capture exists. Each caption says which build it shows.</p>
       </div>
 
       <div data-tabs>
         <div class="tabs" role="tablist" aria-label="Panel screenshots">
           <button class="tab" role="tab" type="button" id="tab-flow" aria-controls="pane-flow" aria-selected="true" tabindex="0">Flow</button>
+          <button class="tab" role="tab" type="button" id="tab-osint" aria-controls="pane-osint" aria-selected="false" tabindex="-1">OSINT</button>
+          <button class="tab" role="tab" type="button" id="tab-assets" aria-controls="pane-assets" aria-selected="false" tabindex="-1">Assets</button>
           <button class="tab" role="tab" type="button" id="tab-tools" aria-controls="pane-tools" aria-selected="false" tabindex="-1">Tool manager</button>
           <button class="tab" role="tab" type="button" id="tab-evidence" aria-controls="pane-evidence" aria-selected="false" tabindex="-1">Evidence</button>
           <button class="tab" role="tab" type="button" id="tab-api" aria-controls="pane-api" aria-selected="false" tabindex="-1">API test</button>
@@ -700,28 +712,36 @@
         </div>
 
         <figure class="tabpanel shot" id="pane-flow" role="tabpanel" aria-labelledby="tab-flow">
-          <img src="assets/img/flow-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Flow tab with the PTES phase rail and the live engagement graph.">
-          <figcaption>The engagement graph: goals, intents, facts, findings and assets, with the inspector behind every node. This 1.0 capture is a SAFE-mode session; DEFAULT is the install default.</figcaption>
+          <img src="assets/img/flow-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Flow tab with the PTES phase rail, the mode banner and the Goal, Intent, Fact, Finding and Asset columns at 70 percent zoom.">
+          <figcaption>The engagement graph: goals, intents, facts, findings and assets, with the inspector behind every node. Captured on the 1.2 build (27 November 2026) — the strip shows six tabs because <strong>OSINT</strong> arrived with 1.3, whose stacked dark board is the hero image when the site is in dark mode.</figcaption>
+        </figure>
+        <figure class="tabpanel shot" id="pane-osint" role="tabpanel" aria-labelledby="tab-osint" hidden>
+          <img src="assets/img/osint-tab-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="OSINT results tab with kind filters, a search field and IP and domain result cards carrying confidence, reputation, sources and timestamps.">
+          <figcaption><strong>OSINT</strong> (1.3.0 capture): the eighth tab is a read-only board over the stored enrichment results — IP, CIDR, domain and hostname cards with identity fields, reputation, source count, confidence and the graph nodes they connect to. <em>OSINT report</em> writes the standalone brief. The session is an <code>example.com</code> test; the rows are demo fixtures.</figcaption>
+        </figure>
+        <figure class="tabpanel shot" id="pane-assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
+          <img src="assets/img/topology-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Assets tab with the target topology: an engagement node, two target nodes and findings coloured by severity.">
+          <figcaption>Assets (1.2 capture): hosts, URLs, services, accounts and cloud resources, plus the target-topology view — clusters, severity colours, dimmed unrelated paths, Fit, Center and Legend over a lab range.</figcaption>
         </figure>
         <figure class="tabpanel shot" id="pane-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
           <img src="assets/img/tools-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Tool manager drawer showing the Docker runtime, catalogue and installed state.">
-          <figcaption>Tool manager: the curated catalogue, apt search, install and remove inside the plugin's container.</figcaption>
+          <figcaption>Tool manager (1.0 capture): the curated catalogue, apt search, install and remove inside the plugin's container; the current catalogue ships 47 tools.</figcaption>
         </figure>
         <figure class="tabpanel shot" id="pane-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
           <img src="assets/img/evidence-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Evidence drawer with hashed captures, previews and the package download.">
-          <figcaption>Evidence vault: hashes, previews, links to findings and a one-click ZIP package with checksums.</figcaption>
+          <figcaption>Evidence vault (1.0 capture): hashes, previews, links to findings and a one-click ZIP package with checksums.</figcaption>
         </figure>
         <figure class="tabpanel shot" id="pane-api" role="tabpanel" aria-labelledby="tab-api" hidden>
           <img src="assets/img/api-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="API test drawer with endpoint inventory, sources and fuzzing anomalies.">
-          <figcaption>API test: endpoint inventory from specs, traffic, bundles and probes, plus controlled fuzzing.</figcaption>
+          <figcaption>API test (1.0 capture): endpoint inventory from specs, traffic, bundles and probes, plus controlled fuzzing.</figcaption>
         </figure>
         <figure class="tabpanel shot" id="pane-approval" role="tabpanel" aria-labelledby="tab-approval" hidden>
           <img src="assets/img/approval-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Safe-mode approval card with the exact command, target and decisions.">
-          <figcaption>SAFE mode (opt-in): approve once, approve for the phase, or deny — with the exact command in front of you.</figcaption>
+          <figcaption>SAFE mode, opt-in (1.0 capture): approve once, approve for the phase, or deny — with the exact command in front of you.</figcaption>
         </figure>
         <figure class="tabpanel shot" id="pane-wordlists" role="tabpanel" aria-labelledby="tab-wordlists" hidden>
           <img src="assets/img/wordlists-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="Wordlists drawer with bundled lists and AI enhancement.">
-          <figcaption>Wordlists: bundled, custom and AI-generated lists, resolved to the path the active runtime can use.</figcaption>
+          <figcaption>Wordlists (1.0 capture): bundled, custom and AI-generated lists, resolved to the path the active runtime can use.</figcaption>
         </figure>
       </div>
     </div>
@@ -895,7 +915,7 @@
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/INSTALL.md"><span class="k">Start</span><h3>Installation</h3><p>Requirements, install, Docker access, upgrade, uninstall and backup.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/CONFIGURATION.md"><span class="k">Setup</span><h3>Configuration</h3><p>Every key, its default, validation range and environment variable — nothing has to be set.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md"><span class="k">Guide</span><h3>User guide</h3><p>Every tab and drawer, the approval lifecycle, and four end-to-end workflows.</p></a>
-        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md"><span class="k">Reference</span><h3>Agent tools</h3><p>All 51 tools with parameters, gates and side effects.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md"><span class="k">Reference</span><h3>Agent tools</h3><p>All 53 tools with parameters, gates and side effects.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md"><span class="k">Security</span><h3>Safety model</h3><p>Modes, approvals, scope rules, audit, evidence integrity and egress.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md"><span class="k">Internals</span><h3>Architecture</h3><p>Host and client halves, data model, HTTP bridge and the nine invariants.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md"><span class="k">Doctrine</span><h3>Offensive skills</h3><p>The 20 playbooks, their phases, evidence requirements and ATT&amp;CK/WSTG references.</p></a>
@@ -917,7 +937,7 @@
           <img src="assets/img/author.jpg" width="168" height="168" loading="lazy" decoding="async" alt="Portrait of Uladzislau Murashka">
         </div>
         <div>
-          <p class="eyebrow" style="margin-bottom:10px">Developer</p>
+          <p class="eyebrow">Developer</p>
           <h2>Uladzislau Murashka</h2>
           <p class="role">Offensive security · AI &amp; automation engineering</p>
           <p class="bio">
@@ -946,9 +966,10 @@
   </section>
 </main>
 
+<!-- footer: the same four-block shell on every page; only the prefix changes. -->
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid footer-grid--five">
+    <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="./" aria-label="dsh-redteam home">
           <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
@@ -957,42 +978,42 @@
           </svg>
           dsh-redteam
         </a>
-        <p>Red Team workbench for DeepSeek Harness. MIT licensed, built in the open by Uladzislau Murashka.</p>
+        <p>Red Team workbench for DeepSeek Harness: PTES engagements, OSINT enrichment, hashed evidence and six report formats — MIT licensed, built in the open by Uladzislau Murashka.</p>
       </div>
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#panel">Panel</a>
-        <a href="#safety">Safety</a>
-      </div>
-      <div class="footer-col">
-        <h4>Learn</h4>
-        <a href="resources.html">Resources</a>
-        <a href="docs.html">Docs</a>
-        <a href="articles/">Articles</a>
-        <a href="guides/">Guides</a>
-        <a href="samples/">Samples</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
-      </div>
-      <div class="footer-col">
-        <h4>Project</h4>
+
+      <nav class="footer-col" aria-label="Product">
+        <h2>Product</h2>
+        <a href="./#capabilities">Capabilities</a>
+        <a href="./guides/">Guides</a>
+        <a href="./articles/">Articles</a>
+        <a href="./resources.html">Resources</a>
+        <a href="./samples/">Samples</a>
+        <a href="./docs.html">Docs</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Project">
+        <h2>Project</h2>
         <a href="https://github.com/sm0k3net/dsh-redteam" rel="noopener">GitHub</a>
-        <a href="https://github.com/sm0k3net/dsh-redteam/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">Wiki</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
         <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md" rel="noopener">Security policy</a>
-      </div>
-      <div class="footer-col">
-        <h4>Developer</h4>
+        <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">Licence</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Developer">
+        <h2>Developer</h2>
         <a href="https://www.sm0k3.net" rel="noopener">www.sm0k3.net</a>
         <a href="https://www.linkedin.com/in/sm0k3/" rel="noopener">LinkedIn</a>
         <a href="https://github.com/sm0k3net" rel="noopener">GitHub</a>
-      </div>
+      </nav>
     </div>
+
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Uladzislau Murashka · MIT · <span class="site-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></span></span>
-      <span class="disclaimer">Use only against systems you are authorized to test. The authors accept no liability for misuse.</span>
-      <a class="to-top" href="#main">Back to top ↑</a>
+      <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
+      <p class="footer-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></p>
+      <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>
   </div>
 </footer>

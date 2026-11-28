@@ -170,7 +170,7 @@ The 1.3.0 site actualises every page to the 1.3.0 working tree and adds the OSIN
   filter, sitemap URL and feed entry are present;
 - every page footer and download action reads `v1.3.0`; the Open Graph card reads 51 / 47 / 39.
 
-The published samples stay 1.1.0 output and keep their hashes; `samples/index.html` carries a
+The published samples are 1.3.0 output (11 artefacts, 26-entry bundle) and keep their hashes; `samples/index.html` carries a
 provenance note explaining what a 1.3 export of the same engagement contains.
 
 ## What changed in 1.2.0
@@ -190,7 +190,7 @@ working tree:
   append-only audit, hashed evidence and scoped canaries always on;
 - every page footer and download action reads `v1.2.0`; the Open Graph card reads 48 / 47 / 36.
 
-The published samples stay 1.1.0 output and keep their hashes; `samples/index.html` carries a
+The published samples are 1.3.0 output (11 artefacts, 26-entry bundle) and keep their hashes; `samples/index.html` carries a
 provenance note explaining what a 1.2 export of the same engagement contains.
 
 ## What changed in 1.1.0

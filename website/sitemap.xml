@@ -91,6 +91,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://sm0k3net.github.io/dsh-redteam/guides/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
