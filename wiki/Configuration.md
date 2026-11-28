@@ -4,6 +4,9 @@
 before they reach Docker or a process, and container settings apply only at creation. Full rationale:
 [docs/CONFIGURATION.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/CONFIGURATION.md).
 
+On this page: the loader row · engagement · Kali container · hardening · execution · browser · AI ·
+OSINT gates · evidence · credentials · example profiles · verification.
+
 ## Where the row lives
 
 `cordis.patch.yml` inserts one row into the profile. Edit it in the profile's
@@ -17,7 +20,7 @@ before they reach Docker or a process, and container settings apply only at crea
         defaultMode: default
 ```
 
-## Engagement behaviour
+## Engagement behavior
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
@@ -29,14 +32,14 @@ before they reach Docker or a process, and container settings apply only at crea
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `dockerBin` | string | `docker` | Docker command and optional prefix (for example `sudo docker`). Passed as argv, never through a shell. |
-| `containerName` | string | `dsh-redteam-kali` | Plugin-owned container name, labelled `dsh.redteam=1`. |
+| `containerName` | string | `dsh-redteam-kali` | Plugin-owned container name, labeled `dsh.redteam=1`. |
 | `image` | string | `kalilinux/kali-rolling` | Image used at creation and pull time. |
 | `containerWordlistDir` | string | `/opt/redteam/wordlists` | Directory inside the container that lists are synced into. |
 | `allowHostFallback` | boolean | `true` | Run tools already on the host `PATH` when Docker is unavailable. Install and remove never fall back. |
 
 ## Hardening and resource limits
 
-Consumed only at creation; recreating requires `recreate`, which refuses anything unlabelled.
+Consumed only at creation; recreating requires `recreate`, which refuses anything unlabeled.
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
@@ -117,7 +120,7 @@ reach the page, tool output, the audit trail or a report; set them from the OSIN
 | `REDTEAM_DOCKER_TEST` | `1` enables the opt-in live Docker test. |
 | `OSINT_HASH_SALT` | Salt for subject hashes in OSINT audit records. |
 | `TOR_SOCKS` | Loopback SOCKS endpoint for explicit onion fetches. |
-| `SHODAN_API_KEY`, `VT_API_KEY`, `IPINFO_TOKEN`, `NVD_API_KEY`, `HUNTER_API_KEY`, `HIBP_API_KEY`, `ABUSEIPDB_API_KEY`, `OTX_API_KEY`, `SECURITYTRAILS_API_KEY`, `CENSYS_API_ID`, `CENSYS_API_SECRET`, `FOFA_EMAIL`, `FOFA_API_KEY`, `ZOOMEYE_API_KEY`, `GREYNOISE_API_KEY`, `EMAILREP_API_KEY`, `DEHASHED_EMAIL`, `DEHASHED_API_KEY`, `LEAKCHECK_API_KEY`, `INTELX_API_KEY`, `SNUSBASE_API_KEY`, `LEAKIX_API_KEY`, `BREACHDIRECTORY_API_KEY`, `URLSCAN_API_KEY`, `GITHUB_TOKEN` | OSINT credentials when the credential service is not used. |
+| `SHODAN_API_KEY`, `VT_API_KEY`, `IPINFO_TOKEN`, `NVD_API_KEY`, `HUNTER_API_KEY`, `HIBP_API_KEY`, `ABUSEIPDB_API_KEY`, `OTX_API_KEY`, `SECURITYTRAILS_API_KEY`, `CENSYS_API_ID`, `CENSYS_API_SECRET`, `FOFA_EMAIL`, `FOFA_API_KEY`, `ZOOMEYE_API_KEY`, `GREYNOISE_API_KEY`, `EMAILREP_API_KEY`, `DEHASHED_API_KEY`, `LEAKCHECK_API_KEY`, `INTELX_API_KEY`, `SNUSBASE_API_KEY`, `LEAKIX_API_KEY`, `BREACHDIRECTORY_API_KEY`, `URLSCAN_API_KEY`, `GITHUB_TOKEN` | OSINT credentials when the credential service is not used. |
 
 ## Three example profiles
 
@@ -153,5 +156,10 @@ curl -s http://127.0.0.1:3080/dsh-redteam/health | jq
 The payload reports `ok`, `version`, `revision`, routes and the effective `defaultMode`,
 `containerName`, `image`, `allowHostFallback` and phase ids; each run reports its actual runtime.
 
-Related: [Kali toolbox](Kali-Toolbox), [OSINT](OSINT), [Wordlists](Wordlists), and
-[scope and safety](Scope-and-Safety).
+## Related
+
+- [Kali toolbox](Kali-Toolbox) — container defaults in practice
+- [OSINT](OSINT) — key resolution and safety gates
+- [Wordlists](Wordlists) — AI generation limits
+- [Scope and safety](Scope-and-Safety) — modes and approvals
+- [docs/CONFIGURATION.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/CONFIGURATION.md)

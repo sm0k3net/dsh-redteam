@@ -18,6 +18,8 @@
 - [Wordlists](Wordlists)
 - [OSINT](OSINT)
 - [Web and API testing](Web-and-API-Testing)
+- [Exploitation loop](Exploitation)
+- [Team and planning](Team-and-Planning)
 - [Evidence and reports](Evidence-and-Reports)
 - [Scope and safety](Scope-and-Safety)
 - [Resources](Resources)

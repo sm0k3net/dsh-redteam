@@ -1,211 +1,161 @@
 # OSINT
 
-39 connectors turn a domain, IP, CVE, email, username or organisation into normalised facts in
-the engagement graph, and passive enrichment turns those facts into a report-ready intelligence
-model. Free services work without a key, keyed services fail with an explicit
-"not configured" result instead of guessing, and credential values never reach the page, a tool
-result, the audit trail or a report.
+`dsh-redteam` ships 39 OSINT connectors that turn a domain, IP, CVE, email, username or organization
+into normalized facts in the engagement graph. Passive enrichment and a standalone report turn those
+lookups into a report-ready intelligence model. Keyless services work without a key, keyed services
+return an explicit "not configured" result instead of guessing, and credential values never reach
+the page, tool output, the audit trail or a report.
 
-![OSINT drawer with configured services, key source and last error](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/osint-light.png)
+## The catalog
 
-## Core connectors
+Nine categories: exposure (5), recon (8), threat intelligence (6), vulnerabilities (2), identity (4),
+breach/leak (9), exploits (1), dark web (3) and reference (1). "Required" refuses without a key;
+"optional" works keyless at a lower rate and uses the key when present.
 
-"Required" means the connector refuses without a key; "optional" works keyless, usually with a
-lower rate limit, and uses the key when present.
-
-| Id | Answers | Key environment variable | Key |
+| Id | Category | Answers | Key |
 |---|---|---|---|
-| `shodan` | What is exposed on this IP or domain: ports, banners, services | `SHODAN_API_KEY` | required |
-| `virustotal` | Reputation and detection ratio for a domain or IP | `VT_API_KEY` | required |
-| `crtsh` | Which subdomains appear in certificate transparency logs | — | keyless |
-| `ipinfo` | Geolocation, ASN and organisation for an IP | `IPINFO_TOKEN` | optional |
-| `nvd` | CVE details, CVSS and affected products | `NVD_API_KEY` | optional |
-| `hunter` | Which email addresses and contacts belong to a domain | `HUNTER_API_KEY` | required |
-| `hibp` | Whether an email appears in known breaches | `HIBP_API_KEY` | required |
-| `abuseipdb` | Abuse reports and confidence for an IP | `ABUSEIPDB_API_KEY` | required |
-| `otx` | Threat-intel pulses for an IP, domain, URL or hash | `OTX_API_KEY` | optional |
-| `securitytrails` | DNS history and subdomains for a domain | `SECURITYTRAILS_API_KEY` | required |
-| `censys` | Hosts and certificates matching an IP or domain | `CENSYS_API_ID` + `CENSYS_API_SECRET` | required |
-| `fofa` | Internet assets matching a product or host query | `FOFA_EMAIL` + `FOFA_API_KEY` | required |
-| `zoomeye` | Internet asset search for a host or service | `ZOOMEYE_API_KEY` | required |
-| `greynoise` | Whether an IP is internet background noise or a known scanner | `GREYNOISE_API_KEY` | optional |
-| `emailrep` | Reputation and profile signals for an email address | `EMAILREP_API_KEY` | optional |
-| `dehashed` | Breach and credential-leak records for an email or domain | `DEHASHED_EMAIL` + `DEHASHED_API_KEY` | required |
-| `leakcheck` | Breach exposure for an email, domain or username | `LEAKCHECK_API_KEY` | required |
-| `github-advisories` | GHSA and CVE advisories for a package, CVE or keyword | `GITHUB_TOKEN` | optional |
-| `exploitdb` | Local exploit records for a product or CVE | — | keyless |
+| `shodan` | exposure | Ports, banners and services for an IP or domain | `SHODAN_API_KEY` — required |
+| `censys` | exposure | Hosts and certificates for an IP or domain | `CENSYS_API_ID` + `CENSYS_API_SECRET` — required |
+| `fofa` | exposure | Internet assets matching a product or host query | `FOFA_EMAIL` + `FOFA_API_KEY` — required |
+| `zoomeye` | exposure | Internet asset search for a host or service | `ZOOMEYE_API_KEY` — required |
+| `shodan-internetdb` | exposure | Keyless Shodan host summary | keyless |
+| `crtsh` | recon | Subdomains in certificate transparency logs | keyless |
+| `ipinfo` | recon | Geolocation, ASN and organization for an IP | `IPINFO_TOKEN` — optional |
+| `securitytrails` | recon | DNS history and subdomains for a domain | `SECURITYTRAILS_API_KEY` — required |
+| `urlscan` | recon | Public URL scans, DOM and request metadata | `URLSCAN_API_KEY` — optional |
+| `wayback` | recon | Historical URLs from the Wayback CDX index | keyless |
+| `github-code` | recon | Public GitHub code search | `GITHUB_TOKEN` — required |
+| `rdap` | recon | Registration data for a domain, IP or ASN | keyless |
+| `team-cymru` | recon | Origin AS and announced prefix (DNS TXT) | keyless |
+| `virustotal` | threat intelligence | Reputation and detection ratio for a domain or IP | `VT_API_KEY` — required |
+| `abuseipdb` | threat intelligence | Abuse reports and confidence for an IP | `ABUSEIPDB_API_KEY` — required |
+| `otx` | threat intelligence | Threat-intel pulses for an IP, domain, URL or hash | `OTX_API_KEY` — optional |
+| `greynoise` | threat intelligence | Scanner or internet background noise | `GREYNOISE_API_KEY` — optional |
+| `spamhaus` | threat intelligence | DNSBL reputation for an IP or domain | keyless (DNS) |
+| `urlhaus` | threat intelligence | Whether a URL or host is in the URLhaus corpus | keyless |
+| `nvd` | vulnerabilities | CVE details, CVSS and affected products | `NVD_API_KEY` — optional |
+| `github-advisories` | vulnerabilities | GHSA and CVE advisories | `GITHUB_TOKEN` — optional |
+| `exploitdb` | exploits | Local `searchsploit` records for a product or CVE | keyless |
+| `hunter` | identity | Email addresses and contacts for a domain | `HUNTER_API_KEY` — required |
+| `emailrep` | identity | Reputation and profile signals for an email | `EMAILREP_API_KEY` — optional |
+| `gravatar` | identity | Public profile presence for an email hash | keyless |
+| `sherlock` | identity | Username presence across public sites | keyless |
+| `hibp` | breach | Whether an email appears in known breaches | `HIBP_API_KEY` — required |
+| `pwnedpasswords` | breach | Password in HIBP's Pwned Passwords corpus | keyless (k-anonymity) |
+| `hibp-domain` | breach | Accounts and breaches associated with a domain | `HIBP_API_KEY` — required |
+| `dehashed` | breach | Breach and credential-leak records for an email or domain | `DEHASHED_API_KEY` — required |
+| `leakcheck` | breach | Breach exposure for an email, domain or username | `LEAKCHECK_API_KEY` — optional |
+| `intelx` | breach | Leak and document search across Intelligence X | `INTELX_API_KEY` — required |
+| `snusbase` | breach | Breach database search for an identifier | `SNUSBASE_API_KEY` — required |
+| `leakix` | breach | Exposed services and leak indexes | `LEAKIX_API_KEY` — optional |
+| `breachdirectory` | breach | Breach metadata for an email or username | `BREACHDIRECTORY_API_KEY` — required |
+| `ahmia` | dark web | Clearnet index of `.onion` addresses (never fetches them) | keyless |
+| `tor` | dark web | Local Tor SOCKS proxy availability (loopback only) | keyless |
+| `onion` | dark web | One explicit `.onion` fetch through the local Tor proxy | keyless (opt-in) |
+| `osint-framework` | reference | Offline reference to the OSINT Framework catalog | keyless |
 
-## Added in 1.3
+A missing DNS answer means "not observed here", never "clean": Spamhaus via a public resolver often
+answers `127.255.255.x`, and URLhaus "no result" only means "not in URLhaus". ExploitDB shells out
+to `searchsploit` in the Kali container and returns `tool-missing` when either is absent.
 
-Three keyless connectors join the catalogue (39 total), plus the enrichment pipelines and the
-standalone OSINT report:
+## Passive enrichment
 
-| Id | Answers | Key | Group |
-|---|---|---|---|
-| `team-cymru` | Origin AS and announced prefix for an IP (DNS TXT) | — (DNS) | recon |
-| `spamhaus` | DNSBL reputation for an IP or domain | — (DNS) | threat-intel |
-| `urlhaus` | Whether a URL or host appears in the URLhaus malware corpus | — | threat-intel |
+`pentest_osint_enrich` combines the connectors into one model for a single in-scope IP, CIDR, domain
+or hostname:
 
-A missing DNS answer means "not observed here", never "clean"; public resolvers are often blocked
-by Spamhaus and answer `127.255.255.x`. URLhaus "no result" only means "not in URLhaus".
-
-### Passive enrichment
-
-`pentest_osint_enrich` (Host: `enrich()`, `enrichIp()`, `enrichCidr()`, `enrichDomain()`) combines
-the connectors above into one model for a single in-scope IP, CIDR, domain or hostname:
-
-- **IP / CIDR** — ASN, announced prefix, country/city, ISP/organisation, PTR, observed hostnames,
+- **IP / CIDR** — ASN, announced prefix, country/city, ISP/organization, PTR, observed hostnames,
   related domains, third-party port observations, CVE ids and reputation (AbuseIPDB, VirusTotal,
   OTX, Spamhaus, URLhaus, GreyNoise, Shodan/InternetDB, Censys, ipinfo, RDAP). A CIDR is sampled
-  (16 addresses by default, 256 hard cap; network/broadcast excluded for prefixes <= /30) and
-  marked `sampled` when larger; IPv6 blocks wider than /120 are refused with `cidr-too-large`.
-- **Domain** — A/AAAA (bounded to four addresses), origin ASN, MX, NS, TXT/SPF, `_dmarc` (report
-  addresses redacted), crt.sh subdomains, SecurityTrails samples, urlscan domains/IPs, OTX and
-  VirusTotal reputation, RDAP registration dates.
+  (16 by default, 256 hard cap; network/broadcast excluded for prefixes ≤ /30) and marked `sampled`
+  when larger; IPv6 blocks wider than /120 are refused with `cidr-too-large`.
+- **Domain** — A/AAAA (bounded to four), origin ASN, MX, NS, TXT/SPF, `_dmarc` (report addresses
+  redacted), crt.sh subdomains, SecurityTrails samples, urlscan domains/IPs, OTX and VirusTotal
+  reputation, RDAP registration dates.
 - **Provenance** — every value carries a per-source record (`id`, `ok`, `at`, `error`, `detail`), a
-  `fieldSources` map, a heuristic `confidence` (`score`/`label`/`basis`) and a `limitations` array.
+  `fieldSources` map, a heuristic `confidence` (`score`/`label`/`basis`) and `limitations`.
 - **Safety** — it never scans or connects to the target, refuses an out-of-scope target
   (`out-of-scope`) unless `allowOutOfScope: true` is explicit, and `osint.enforceOsintScope: true`
-  makes a scope mandatory (`scope-required`). Exclusions cannot be overridden.
+  makes a scope mandatory (`scope-required`). Exclusions cannot be overridden, and
+  `osint.enrichmentDelayMs` (default 50) paces the providers.
 
-### Standalone OSINT report
+## Report and OSINT tab
 
 `pentest_osint_report` renders stored facts and enrichment results as Markdown, HTML or JSON
-(`lib/host/osint-report.js`) — no network or DNS call, no evidence-vault read. Sections: scope and
-authorisation, summary, IP/CIDR table, domains and hostnames, certificates, relationships,
+(`lib/host/osint-report.js`) with no network or DNS call and no evidence-vault read. Sections: scope
+and authorization, summary, IP/CIDR table, domains and hostnames, certificates, relationships,
 confidence basis, sources and timestamps, lookup history, observations and limitations. Output is
 deterministic, escaped per format, secret-scrubbed and never overwrites an existing file.
 
-## Added in 1.1
+The OSINT tab is the read-only board; lookups start in the OSINT drawer. One row per IP, CIDR, domain
+or hostname carries identity fields (ASN, country, ISP/organization, reverse DNS), reputation and
+blacklist signals, sources and timestamps, graph connections and confidence. A kind filter switches
+between All, IP, CIDR, Domain and Hostname with counts. A field no source returned stays absent, and
+an empty engagement shows the next action. The **OSINT report** button in the tab writes the report.
 
-The 1.1 cycle widened the layer from 19 to 36 services and split them into explicit groups:
-recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web.
+## Safety gates
 
-| Id | Answers | Key | Group |
-|---|---|---|---|
-| `pwnedpasswords` | Whether a password appears in HIBP's Pwned Passwords corpus | — (k-anonymity range) | breach/leak |
-| `hibp-domain` | Which accounts/breaches are associated with a domain | `HIBP_API_KEY` | breach/leak |
-| `intelx` | Leak and document search across Intelligence X collections | `INTELX_API_KEY` | breach/leak |
-| `snusbase` | Breach database search for an identifier | `SNUSBASE_API_KEY` | breach/leak |
-| `leakix` | Exposed services and leak indexes | `LEAKIX_API_KEY` | breach/leak |
-| `breachdirectory` | Breach metadata for an email/username | `BREACHDIRECTORY_API_KEY` | breach/leak |
-| `ahmia` | Clearnet index of `.onion` addresses (never fetches them) | — | dark-web |
-| `tor` | Local Tor SOCKS proxy availability (loopback only) | — | dark-web |
-| `onion` | One explicit `.onion` fetch through the local Tor proxy | — (opt-in) | dark-web |
-| `urlscan` | Public URL scans, DOM and request metadata | `URLSCAN_API_KEY` | exposure |
-| `wayback` | Historical URLs from the Wayback CDX index | — | recon |
-| `gravatar` | Public profile presence for an email hash | — | identity |
-| `osint-framework` | Offline reference to the OSINT Framework catalogue | — | recon |
-| `github-code` | Public GitHub code search for an organisation/keyword | `GITHUB_TOKEN` | recon |
-| `rdap` | Registration data for a domain, IP or ASN | — | recon |
-| `shodan-internetdb` | Keyless Shodan host summary | — | exposure |
-| `sherlock` | Username presence across public sites | — | identity |
-
-Breach/leak connectors are blocked until `osint.approveLeakLookups: true`, keep metadata only
-(counts, source/database names, non-credential field names) and are bounded by
-`leakBudgetPerHour` (default 20). Dark-web lookups use `darkwebBudgetPerHour` (default 10);
-`ahmia` only returns links, and an actual onion fetch needs `osint.enableOnionFetch: true`, a
-loopback Tor proxy (`TOR_SOCKS`, default `127.0.0.1:9050` then `9055`) and one explicit URL per
-lookup. Illegal query categories are refused locally with `policy-blocked` before any request.
-Audit records use a salted subject hash (`OSINT_HASH_SALT`), not the raw query.
-
-## Leak approval and budgets
-
-- `osint.osintAllowlist` — when non-empty, only matching domains, IPs/e-mail domains can be queried.
-- `osint.approveLeakLookups` — explicit approval for breach/leak connectors.
-- `osint.leakBudgetPerHour` / `osint.darkwebBudgetPerHour` — local hourly caps.
-- `osint.enableOnionFetch` — explicit onion fetch; off by default and loopback-only.
-
-Two-credential connectors (Censys, FOFA, DeHashed) accept `first:second` in the drawer's single
-field, for example `id:secret`. ExploitDB shells out to `searchsploit` inside the Kali container
-and returns `tool-missing` when the container or the package is absent.
+- `osint.osintAllowlist` — when non-empty, only matching domains, IPs and e-mail domains can be
+  queried.
+- `osint.approveLeakLookups` — breach/leak connectors stay blocked until this is `true`; results keep
+  metadata only (counts, source names, non-credential field names).
+- `osint.leakBudgetPerHour` / `osint.darkwebBudgetPerHour` — local hourly caps, 20 and 10 by default.
+- `osint.enableOnionFetch` — explicit onion fetch, off by default and loopback-only (`TOR_SOCKS`,
+  default `127.0.0.1:9050` then `9055`); `ahmia` only returns links.
+- Illegal query categories are refused locally with `policy-blocked` before any request; audit
+  records use a salted subject hash (`OSINT_HASH_SALT`), not the raw query.
 
 ## Key resolution
 
-Order, first hit wins, evaluated for every lookup:
-
-1. the DSH credential service (`ctx.credentials`, used by the drawer when available);
-2. the process environment;
-3. `$DSH_HOME/osint-keys.env` (dotenv syntax, written `0600`);
-4. the plugin's `keys` object in the loader row.
+Order, first hit wins, evaluated for every lookup: the DSH credential service (`ctx.credentials`,
+used by the drawer when available), then the process environment, then `$DSH_HOME/osint-keys.env`
+(dotenv syntax, written `0600`), then the plugin's `keys` object in the loader row.
 
 `describe()` exposes only `configured` and the source (`credentials`, `env`, `file`, `config`), so
-the drawer can show where a key came from without showing the value. Saving from the drawer writes
-through the credential service and falls back to the env file if the provider refuses. Clearing
-removes all layers. Values are validated as single-line strings of at most 8 KiB.
+the drawer shows where a key came from without showing the value. Saving writes through the
+credential service and falls back to the env file; clearing removes all layers. Values are validated
+as single-line strings of at most 8 KiB.
 
 ## What a lookup returns
 
-A successful lookup returns the connector id, the query, a normalised `data` object, and up to
-**12 fact nodes**. Each fact carries a short title, a bounded detail and a small JSON `data` map;
-the engine writes them into the graph and captures the result as evidence, so a report can cite
-what was observed rather than what was remembered. Keys, request headers and upstream auth
-failures are redacted before anything is stored.
-
-Handling of upstream errors is deliberate:
+A lookup returns the connector id, the query, a normalized `data` object and up to **12 fact nodes**.
+Each fact carries a short title, a bounded detail and a small JSON `data` map; the engine writes them
+into the graph and captures the result as evidence. Keys, headers and upstream auth failures are
+redacted before anything is stored.
 
 | Upstream | Result |
 |---|---|
 | HTTP 401 | `unauthorized` — the provider rejected the credential |
 | HTTP 403 | `forbidden`, or `rate-limited` when the remaining quota is zero |
-| HTTP 429 | `rate-limited` with `retryAfter`, `remaining` and `resetAt` when the provider sends them |
+| HTTP 429 | `rate-limited` with `retryAfter`, `remaining` and `resetAt` when sent |
 | HTTP 404 | `not-found` — no data for that query, not a plugin failure |
 | Non-JSON body | `bad-response` |
 | Network error | one retry, then `network-error` |
 | 15 s without a response | `timeout` |
 
-## Quotas and rate limits
+## Quotas and data egress
 
-The plugin does not invent quotas; it reports what the provider says and adds local bounds:
+The plugin reports the provider's quota and adds local bounds: a 15 s timeout per request with one
+retry on network errors, a 60 s cache per `service|query` (200 entries), a 1 MB response cap, a
+512-character single-line query cap, and a usage counter and last error per service in the drawer.
+Provider quotas surface as metadata: Shodan plan credits, VirusTotal 4 req/min free, NVD 5 req/30 s
+without a key, AbuseIPDB 1000 checks/day, Hunter ~25 searches/month, GitHub 60 req/hour
+unauthenticated. Your keys, your quota: the plugin will not retry a `429`.
 
-- 15 s timeout per request and one retry on network errors only;
-- 60 s result cache per `service|query`, bounded to 200 entries;
-- 1 MiB response cap per request, 512-character query cap, single-line queries only;
-- an in-memory usage counter and last error per service, shown in the drawer;
-- provider quotas surfaced as metadata: Shodan plan credits, VirusTotal free tier 4 req/min,
-  NVD 5 req/30 s without a key, AbuseIPDB 1000 checks/day, Hunter free tier ~25 searches/month,
-  GitHub 60 req/hour unauthenticated, and the paid plans for the rest.
+- **RoE first.** OSINT requires an accepted Rules of Engagement; the query is about a target and does
+  not send traffic to it.
+- **What leaves:** the query and your credential go to the chosen provider over HTTPS. No engagement
+  state, graph or other keys are attached.
+- **What does not leave:** keys never reach the browser, tool output, evidence text, audit records or
+  reports, even from upstream error bodies.
+- **Third-party terms.** Breach and contact services return personal data; query only identifiers you
+  are authorized to investigate and treat the facts as confidential client data.
+- **No telemetry.** The only outbound calls are the lookups you or the agent request.
 
-Your keys, your quota: a loop of lookups can exhaust a free tier, and the plugin will not retry a
-`429` for you.
+## Related
 
-## When a service is not configured
-
-A connector without its required key returns:
-
-```json
-{ "ok": false, "error": "not-configured", "detail": "missing SHODAN_API_KEY (set the key in DSH credentials or $DSH_HOME/osint-keys.env)" }
-```
-
-Nothing is fabricated and no partially keyed request is sent. The drawer row shows
-`configured: false`, the environment variable it wants, and the last error. Optional-key
-connectors stay usable keyless; if the key is absent they simply run at the lower public rate.
-
-## Safe usage and data egress
-
-- **RoE first.** OSINT requires an accepted Rules of Engagement. The query is about a target; it
-  does not send traffic to the target.
-- **What leaves the machine:** the query string and your credential go to the provider you chose,
-  over HTTPS. Nothing else is attached — no engagement state, no graph, no other keys.
-- **What does not leave:** keys never reach the browser, tool output, evidence text, audit records
-  or reports. Values are redacted even from upstream error bodies.
-- **Third-party terms.** Breach and contact services return personal data. Only query identifiers
-  you are authorized to investigate, respect the provider's terms, and handle the resulting facts
-  as confidential client data.
-- **No telemetry.** There is no analytics or phone-home path in the plugin; the only outbound
-  calls are the lookups you or the agent request.
-
-## Using it
-
-```text
-pentest_osint { service: "crtsh", query: "example.com" }
-pentest_osint { service: "shodan", query: "203.0.113.10" }
-pentest_osint { service: "nvd", query: "CVE-2024-3094" }
-```
-
-Aliases such as `shodan-host`, `virustotal-domain` and `hunter-domain` are accepted. The drawer
-offers the same services with a key field, a "probe" action that validates a key with a harmless
-request, and the last error per row.
-
-Related: [Configuration](Configuration), [Evidence and reports](Evidence-and-Reports), and the
-[scope and safety](Scope-and-Safety) page.
+- [Configuration](Configuration) — every OSINT key, default and safety gate
+- [Scope and safety](Scope-and-Safety) — scope, approval and data egress
+- [Evidence and reports](Evidence-and-Reports) — the standalone report and its formats
+- [Panel tour](Panel-Tour) — the OSINT tab and drawer
+- [docs/OSINT.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/OSINT.md)
+- [Field manual: toolbox and intel](https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html)

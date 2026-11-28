@@ -5,6 +5,9 @@ state and every side effect, and a Web client that renders one snapshot and post
 actions. There is no second copy of the truth and no privileged side channel. Long form:
 [docs/ARCHITECTURE.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md).
 
+On this page: process model · module map · state directory · data model · HTTP bridge · client build ·
+security invariants · testing.
+
 ## Two halves, one process model
 
 ```text
@@ -35,16 +38,16 @@ sessions and timers.
 | `store.js`, `domain.js` | Per-session JSON, atomic writes, append-only JSONL, plus node/edge/phase vocabulary. |
 | `engine.js` | Snapshot assembly, phase gates, node/edge operations, approvals, execution, evidence capture, reports, completion checklist. |
 | `scope.js` | Host, domain, CIDR and exclusion matching; blocked schemes and metadata addresses. |
-| `tools.js` | The 48 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
+| `tools.js` | The 51 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
 | `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
-| `kali.js` | Docker lifecycle, argv-only exec, catalogue, apt search/install, host fallback, process tracking. |
+| `kali.js` | Docker lifecycle, argv-only exec, catalog, apt search/install, host fallback, process tracking. |
 | `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
 | `skills.js` | 20 offensive-security playbooks with validated ATT&CK/WSTG references and deterministic list/get/recommend selectors; never executes a tool. |
 | `scope-ai.js` | Strict-JSON scope/RoE draft through the Host model route; local validation, metadata refusal, redaction; never writes the store. |
 | `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception; JS dialogs are dismissed and timed-out snapshots retry once. |
 | `web-audit.js` | Bounded fetch assessment: headers, cookies, forms, technology, endpoints, safe probes. |
 | `api-pentest.js`, `api-fuzz.js` | OpenAPI/GraphQL discovery, JS mining, scoped requests, nine-category fuzzing with anomaly detection. |
-| `osint.js` / `keys.js` | 39 connectors (recon, exposure, identity, vulnerabilities, exploits, breach/leak, dark-web, reference) plus the passive enrichment pipelines, and the four-layer credential chain, with a scope guard, CIDR sampling caps, allowlist, leak approval, budgets and loopback-only Tor. |
+| `osint.js` / `keys.js` | 39 connectors (recon, exposure, threat intelligence, identity, vulnerabilities, exploits, breach/leak, dark-web, reference) plus the passive enrichment pipelines, and the four-layer credential chain, with a scope guard, CIDR sampling caps, allowlist, leak approval, budgets and loopback-only Tor. |
 | `osint-report.js` | Standalone OSINT deliverable (Markdown/HTML/JSON) from stored facts: deterministic, escaped, secret-scrubbed, no network or evidence access. |
 | `methodology.js` | Query layer over `lib/host/knowledge/*.json`. |
 | `evidence.js` | Write-once vault, SHA-256, manifests, redaction, path guards, ZIP packaging and the shared deterministic `buildZip`. |
@@ -62,7 +65,7 @@ sessions and timers.
 
 Everything lives under `$DSH_HOME/redteam/` with `0700` directories and `0600` files; JSON writes
 go through a temporary file and `rename`, the audit file is append-only, and session ids are
-sanitised into one path segment.
+sanitized into one path segment.
 
 ```text
 redteam/
@@ -94,7 +97,7 @@ redteam/
 ```
 
 Node types: `goal`, `intent`, `fact`, `finding`, `asset`. Edge kinds: `spawns` (dashed), `yields`
-(solid), `derived_from` (dotted), `proves` (bold), `parent` (grey). The nine phases, in fixed order:
+(solid), `derived_from` (dotted), `proves` (bold), `parent` (gray). The nine phases, in fixed order:
 pre-engagement, recon, enumeration, vulnerability-analysis, exploitation, privilege-escalation,
 lateral-movement, post-exploitation, reporting. A phase advances at most one step forward and may be
 revisited; completion needs every non-reporting phase `done` or `skipped` with a reason.
@@ -160,9 +163,17 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
 `node --test test/*.test.mjs` runs 714 cases (712 passing, 0 failing, 2 environment-dependent skips)
 with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
-normalisation with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
+normalization with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
 report format including DOCX structure and the PDF text layer, the deterministic bundle, topology
 layout, client components under a React shim, and browser flows that skip when Chromium is absent.
 Tests never touch the network or a real container; the opt-in live Docker check
 (`test/docker-live.test.mjs`) runs only with `REDTEAM_DOCKER_TEST=1`. CI runs on Node 20
 and 22, rebuilds the client artifact, fails on drift, and syntax-checks both entries.
+
+## Related
+
+- [Agent tools](Agent-Tools) — the 51 tools by area
+- [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges
+- [Team and planning](Team-and-Planning) — plan, roles and the critic
+- [Exploitation loop](Exploitation) — the bounded loop and its caps
+- [docs/ARCHITECTURE.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md)

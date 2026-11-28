@@ -46,7 +46,7 @@ for `apt-get update`, and removes the container afterwards. It never touches the
 | `index.js` | Host entry: composition, lifecycle, doctrine section. |
 | `client.js` | Generated client artifact; never edit by hand. |
 | `src-client/` | Concatenated client sources, ordered by filename. |
-| `lib/host/` | Store, engine, Kali, wordlists, OSINT, browser, web/API testing, evidence, reports, PDF, i18n, and the 1.2 assurance modules (`verifiers`, `identity`, `oob`, `planner`, `team`, `sarif`, `retest`). |
+| `lib/host/` | Store, engine, Kali, wordlists, OSINT, browser, web/API testing, evidence, reports, PDF, i18n, and the assurance modules (`verifiers`, `identity`, `oob`, `planner`, `team`, `sarif`, `retest`). |
 | `lib/host/knowledge/` | Citation data: PTES, WSTG, OWASP, CWE, ATT&CK, NIST. |
 | `wordlists/` | Bundled lists and `manifest.json`. |
 | `test/` | `node:test` suites, fixtures and the opt-in Docker test. |
@@ -97,7 +97,7 @@ A change is rejected regardless of code quality if it:
 
 Gate changes are product decisions: open a feature request and get maintainer agreement before
 writing the patch. Any accepted gate change needs a regression test proving the gate still denies
-the unapproved path. The nine invariants are listed in [Architecture](Architecture).
+the unapproved path. The sixteen invariants are listed in [Architecture](Architecture).
 
 ## Coding standards worth repeating
 
@@ -131,11 +131,18 @@ the unapproved path. The nine invariants are listed in [Architecture](Architectu
 7. Install from the release tarball once to confirm the artifact works.
 8. Never move or delete a published tag; ship a patch release instead.
 
+## Related
+
+- [Architecture](Architecture) — module map and security invariants
+- [Release notes 1.3.0](Release-Notes-1.3.0) — what changed in this release
+- [Roadmap](Roadmap) — candidate work and explicit non-goals
+- [CONTRIBUTING.md](https://github.com/sm0k3net/dsh-redteam/blob/main/CONTRIBUTING.md)
+
 ## Third-party data
 
 Wordlists and methodology data carry attribution requirements. If you change
 `wordlists/manifest.json`, `lib/host/knowledge/*.json` or anything derived from an upstream corpus,
 update `wordlists/README.md` and
 [docs/ATTRIBUTION.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ATTRIBUTION.md) and
-keep the licence MIT-compatible. Do not add a full breach dump. Design questions belong in an
+keep the license MIT-compatible. Do not add a full breach dump. Design questions belong in an
 issue; there is no Discussions forum.

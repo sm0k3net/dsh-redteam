@@ -38,9 +38,10 @@ pentest_start_engagement { name: "Local lab", client: "Self", targets: ["127.0.0
 pentest_state
 ```
 
-`pentest_start_engagement` creates the engagement in `draft`, seeds the nine PTES phases and requires at
-least one of `targets`, `cidrs` or `domains`. `pentest_state` returns the phase, progress, pending
-approvals and the gate reason on the next phase. The panel opens itself once per session per page load.
+`pentest_start_engagement` activates the engagement (`status: active`), starts pre-engagement, seeds
+the nine PTES phases and requires at least one of `targets`, `cidrs` or `domains`. `pentest_state`
+returns the phase, progress, pending approvals and the gate reason on the next phase. The panel opens
+itself once per session per page load.
 
 ## 3. Accept the Rules of Engagement
 
@@ -52,9 +53,10 @@ This is the operator's step; the agent has no tool that can do it.
 3. Fill the RoE fields — emergency contact and the rules or constraints you are working under — then
    tick the confirmation box and press **Accept and start**.
 
-Acceptance is recorded in the audit trail and in the report. It unlocks gated phases, the tool drawers
-and the **Switch to DEFAULT** control. Scope can be edited later; acceptance survives an edit and both
-changes are audited.
+Acceptance is recorded in the audit trail and in the report. It unlocks the gated phases and the
+mode switch: this engagement already runs in DEFAULT, so the header button offers **SAFE**, and
+switching back to DEFAULT is what the RoE gates. Scope can be edited later; acceptance survives an
+edit and both changes are audited.
 
 ## 4. Run recon
 
@@ -98,7 +100,7 @@ draft — closing is a separate, gated step described in [Engagement and graph](
 
 ## What good looks like
 
-- The header shows a `SAFE` badge and an engagement id in the `RT-20261127-1A2B` form.
+- The header shows a `DEFAULT` badge and an engagement id in the `RT-20261127-1A2B` form.
 - The status line reads RoE accepted, the current phase and a progress percentage.
 - Facts cite the tool run they came from, and findings cite a fact; no node is hand-waved.
 - Assets are typed (`service`, `host`, `url`, …) and carry port or technology where it is known.
@@ -116,5 +118,14 @@ draft — closing is a separate, gated step described in [Engagement and graph](
   install and remove do not. See [Kali toolbox](Kali-Toolbox).
 - **A command is refused as out of scope** — a scope entry with a port matches only that port, so
   `127.0.0.1:8899` does not authorize `127.0.0.1`. See [Scope and safety](Scope-and-Safety).
-- **An approval expired, or the mode switch is greyed out** — approvals time out after five minutes,
-  and the switch needs an accepted RoE. See [FAQ](FAQ) and [Troubleshooting](Troubleshooting).
+- **An approval expired, or switching to DEFAULT is refused** — approvals time out after five
+  minutes, and DEFAULT needs an accepted RoE (SAFE does not). See [FAQ](FAQ) and
+  [Troubleshooting](Troubleshooting).
+
+## Related
+
+- [Installation](Installation) — install routes and verification
+- [Panel tour](Panel-Tour) — every tab and drawer
+- [Engagement and graph](Engagement-and-Graph) — phases, edges and closure
+- [Scope and safety](Scope-and-Safety) — modes and approvals
+- [Field manual: getting started](https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html)

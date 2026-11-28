@@ -1,8 +1,11 @@
 # Web and API testing
 
-Two drawers and three fidelity levels: a bounded HTTP assessment, a real isolated Chromium session,
-and an API inventory with requests and controlled fuzzing. All three require an accepted RoE and
-validate the target against scope before the first byte is sent.
+Two drawers cover web and API work across three fidelity levels: a bounded HTTP assessment, a real
+isolated Chromium session, and an API inventory with single requests and controlled fuzzing. All
+three require an accepted RoE and validate the target against scope before the first byte is sent.
+
+On this page: web assessment · browser sessions · API discovery · single requests · fuzzing · Nuclei ·
+OOB canaries · retest replay.
 
 ## Web assessment
 
@@ -22,7 +25,7 @@ validate the target against scope before the first byte is sent.
 Findings are capped at 40 and checks at 80; each finding carries severity, WSTG id, OWASP category,
 the exact excerpt as evidence and a recommendation. The engine records a fact and evidence.
 
-![Web test drawer: HTTP assessment results and browser session status](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/browser-light.png)
+![Web test drawer: a live browser session with screenshot and counters](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/browser-light.png)
 
 ## Browser sessions
 
@@ -50,14 +53,11 @@ A new session needs `action:"launch"` with a URL; every later call takes `browse
 
 ### Scope interception
 
-Launch and navigation accept only `http:`/`https:` URLs whose host matches a target, a domain
-(including subdomains) or an IPv4 CIDR. Exclusions win; metadata addresses (`169.254.169.254`,
-`100.100.100.200`, `metadata.google.internal`, `metadata.google.com`) are always refused, as are
-`file:`, `data:`, `javascript:`, `chrome:`, `devtools:` and `view-source:`.
-
-Top-level `Document` requests are intercepted through `Fetch.requestPaused`, so a server-side
-redirect cannot escape scope; subresources still load. Blocked attempts are logged and counted, and
-an empty scope means no active testing rather than "everything allowed".
+Launch and navigation accept only `http:`/`https:` URLs inside scope; exclusions win, metadata
+addresses and non-HTTP schemes are refused, and an empty scope means no active testing. Top-level
+`Document` requests are intercepted through `Fetch.requestPaused`, so a server-side redirect cannot
+escape scope while subresources still load; blocked attempts are logged and counted. The full rule
+set is in [Scope and safety](Scope-and-Safety).
 
 Blocking JavaScript dialogs (`alert`, `confirm`, `prompt`, `beforeunload`) are dismissed
 automatically so they cannot wedge `snapshot` or `eval`; a timed-out snapshot is retried once after
@@ -119,17 +119,18 @@ matching content type. An anomaly is any of:
 
 - **status change** — a different HTTP status;
 - **length delta** — more than `max(50 bytes, 10%)` from the baseline body size;
-- **duration spike** — over three times the baseline (time-based injection);
+- **duration spike** — more than twice the baseline and at least 100 ms above it (time-based
+  injection);
 - **reflection** — the payload appears in the response (first 128 KiB inspected);
 - **error signature** — a database, stack-trace or framework error marker appears.
 
-The run stops after five consecutive transport errors, caps anomalies at 100 and results at 200,
+The run stops after five consecutive network errors, caps anomalies at 100 and results at 200,
 and reports requests, anomalies, errors, duration and truncation. You choose the rate and volume.
 
 ## Nuclei template scans
 
 `pentest_nuclei` runs Nuclei against one in-scope URL with a fixed request budget: JSONL output,
-no colour, update checks disabled, one retry, 10 s timeout and a rate limit of 5–150 requests per
+no color, update checks disabled, one retry, 10 s timeout and a rate limit of 5–150 requests per
 second (default 50). `severity` and `tags` narrow the template set; `templates` points at a
 template file or directory inside the container. Matches are parsed into a fact plus structured
 rows (template id, name, severity, matched URL, matcher, extracted values); invalid filters are
@@ -151,7 +152,7 @@ pentest_api_fuzz     { url: "https://app.example/api/v1/items?id=1", location: "
 ```
 
 Read the inventory first: undocumented endpoints and endpoints that answer without auth are the
-interesting ones. Then confirm behaviour with one authenticated request, and only then fuzz one
+interesting ones. Then confirm behavior with one authenticated request, and only then fuzz one
 parameter with a small budget. Every exchange is already in the evidence vault.
 
 ## OOB canaries
@@ -194,4 +195,12 @@ the stored request headers; the lifecycle record redacts credential header value
 is never changed to `exploited`. The response is captured as JSON evidence and a lifecycle record
 is added to `state.retests`.
 
-Related: [Scope and safety](Scope-and-Safety) and [Evidence and reports](Evidence-and-Reports).
+## Related
+
+- [Scope and safety](Scope-and-Safety) — scope interception and approvals
+- [Evidence and reports](Evidence-and-Reports) — HTTP exchanges and screenshots
+- [Exploitation loop](Exploitation) — retest and proof discipline
+- [OSINT](OSINT) — passive enrichment before active testing
+- [Panel tour](Panel-Tour) — the Web test and API test drawers
+- [docs/USER-GUIDE.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md)
+- [Field manual: web and API testing](https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html)

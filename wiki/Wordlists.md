@@ -8,7 +8,7 @@ agent never hard-codes a container path that does not exist on the host.
 
 ## Bundled lists
 
-`wordlists/manifest.json` is the machine-readable catalogue: 12 lists, nine categories, about 30 KB.
+`wordlists/manifest.json` is the machine-readable catalog: 12 lists, nine categories, about 30 KB.
 They are compact derivatives of SecLists (MIT), not the multi-million-line originals.
 
 | Id | Category | Lines | Source |
@@ -92,7 +92,7 @@ nothing to copy, and the call returns a note instead of an error.
   context are treated as data. Credential-looking values are redacted before anything leaves the
   host.
 - **Parsing and validation:** the first balanced JSON object or array is extracted; each candidate
-  is normalised for its category — directory entries are relative (no leading slash, no `..`, no
+  is normalized for its category — directory entries are relative (no leading slash, no `..`, no
   spaces, at most 200 characters), DNS entries are lowercase host names (at most 253, valid
   labels), usernames and AD accounts reject whitespace and URL punctuation, passwords are
   printable ASCII (at most 128), API/SQLi/XSS/LFI entries are single bounded lines. Control
@@ -136,4 +136,10 @@ candidate preview.
 - Password and payload lists are for authorized testing only; rate and scope limits belong to the
   engagement rules, not the list. The host directory is authoritative; the container copy is derived.
 
-Related: [Kali toolbox](Kali-Toolbox), [Configuration](Configuration) and [agent tools](Agent-Tools).
+## Related
+
+- [Kali toolbox](Kali-Toolbox) — how lists reach the container
+- [Configuration](Configuration) — AI limits and consent
+- [Agent tools](Agent-Tools) — the five wordlist tools
+- [docs/USER-GUIDE.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md)
+- [Field manual: toolbox, wordlists and OSINT](https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html)

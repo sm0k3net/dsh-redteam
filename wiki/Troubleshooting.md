@@ -6,6 +6,9 @@ page maps symptoms to causes and fixes by area. The repository document has the 
 longer code-path explanations:
 [docs/TROUBLESHOOTING.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TROUBLESHOOTING.md).
 
+On this page: reading a failure · install · panel · Docker · approvals · browser · OSINT keys · AI
+wordlists · reports · state and permissions · assurance and team · diagnostics.
+
 ## How to read a failure
 
 - Every plugin log line starts with `[dsh-redteam]`; the startup line is
@@ -48,7 +51,7 @@ longer code-path explanations:
 | `container-create-failed` | Invalid Docker arguments or a name collision | The detail carries Docker's first stderr line; inspect with `docker ps -a`, remove a stale container. |
 | `apt-get` errors in the container | No egress, broken mirror, full disk or a `dpkg` lock | `docker exec -i dsh-redteam-kali apt-get update`; check `df -h /`; avoid parallel installs (the plugin serialises its own). |
 | Install fails with a permission hint | Missing apt/dpkg capabilities | Ensure `capAdd` includes `CHOWN`, `DAC_OVERRIDE`, `FOWNER`, `FSETID`, `SETGID`, `SETUID`, `MKNOD` (the defaults). |
-| Tool exits `126` / `127` | Binary absent in the active runtime, or the catalogue name maps elsewhere | `pentest_tool_inventory`; install the package; remember `metasploit-framework` runs `msfconsole`. |
+| Tool exits `126` / `127` | Binary absent in the active runtime, or the catalog name maps elsewhere | `pentest_tool_inventory`; install the package; remember `metasploit-framework` runs `msfconsole`. |
 | Run hangs | Long scan, no per-call timeout | Activity tab **kill**, or pass a smaller `timeoutMs`; the hard ceiling is one hour. |
 | `docker-unavailable` with host fallback off | `allowHostFallback: false` | Re-enable Docker access, or set the option back to `true` knowingly. |
 
@@ -98,7 +101,7 @@ longer code-path explanations:
 | `no-model` | A route exists but no provider/model selected | Select a default model, or set `aiEnhancement.provider` and `.model`. |
 | `consent-required` | The call would send target/technology/path context without consent | Pass `consent: true`, tick the drawer box, or set `allowRemoteContext: true`. |
 | `invalid-model-output` / `no-candidates` | The model returned prose or only duplicates | Retry with a clearer instruction; lower the count. |
-| `invalid-category` | Unknown category for the base list | Use `dir`, `dns`, `passwords`, `usernames`, `lfi`, `sqli`, `xss` or `api`, or pass a valid `listId`. |
+| `invalid-category` | Unknown category for the base list | Use `dir`, `dns`, `passwords`, `usernames`, `lfi`, `sqli`, `xss`, `api` or `ad`, or pass a valid `listId`. |
 | `no-input` on adapt | No hits, observed paths, tool output or base list | Supply `toolOutput` from gobuster/ffuf/nmap, or `hits`. |
 | Generated list is short | Dedupe removed overlap with the base and existing AI lists | Expected; the response reports `overlap`. |
 
@@ -130,7 +133,7 @@ longer code-path explanations:
 | Team tab empty, **Plan team** does nothing | No plan yet, or the guarded planner failed | Create the plan via `pentest_plan`/`pentest_team`; if the log says `Planner is unavailable`, restart and read the import error. |
 | `publish: true` warns "Agent Teams unavailable" | Native Team mode is off or the service is not registered | The local board is saved; enable Agent Teams or keep the local plan. |
 | OOB canary never fires | Target cannot reach DSH, wrong origin, closed/expired canary, or the token was not embedded | Set `publicBaseUrl` to a target-reachable origin, create a new canary, keep the token out of logs and reports. |
-| `pentest_verify` always `inconclusive` | No recognised CWE, or no probative stored evidence | Record the CWE and the evidence, then re-run; the verifier does not guess from a title. |
+| `pentest_verify` always `inconclusive` | No recognized CWE, or no probative stored evidence | Record the CWE and the evidence, then re-run; the verifier does not guess from a title. |
 | `pentest_retest` refuses to run | No replayable HTTP/curl evidence, unsupported method, destructive path, out-of-scope URL or missing `confirm` | Read the `plan` result; fix evidence/scope and pass `confirm: true` only after review. |
 | SARIF export is empty or truncated | No findings, or more than 1000 results | The log records `truncated: true`; use the bundle for the full finding set. |
 
@@ -157,4 +160,12 @@ Redact target hostnames, client names, API keys and anything from the evidence v
 posting. Security problems go through [SECURITY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md),
 not a public issue.
 
-Related: [Installation](Installation), [Configuration](Configuration), and [FAQ](FAQ).
+## Related
+
+- [Installation](Installation) — install, verify and upgrade
+- [Configuration](Configuration) — defaults behind every symptom
+- [Kali toolbox](Kali-Toolbox) — runtime selection and Docker access
+- [OSINT](OSINT) — connector states and enrichment errors
+- [FAQ](FAQ) — short answers
+- [docs/TROUBLESHOOTING.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TROUBLESHOOTING.md)
+- [Field manual: troubleshooting and limits](https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html)

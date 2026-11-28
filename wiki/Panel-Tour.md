@@ -9,7 +9,8 @@ audit tail. Open it from **+**, or let the agent start an engagement and it open
   the **EN / RU** toggle.
 - **Status line** — client and scope summary, RoE state, shortened session id, current phase and the
   progress percentage over a thin bar.
-- **Action row** — the drawer buttons and the mode switch (**Switch to SAFE** / **Switch to DEFAULT**), disabled until the RoE is accepted.
+- **Action row** — the drawer buttons and the mode button (`SAFE` when DEFAULT is active, `DEFAULT`
+  when SAFE is active). Switching to DEFAULT requires an accepted RoE; switching to SAFE does not.
 - **Banner** — the current constraint: SAFE mode active, acceptance required, or a degraded runtime.
 - **Phase rail** — the nine PTES phases with status and timer, **Set done** for the running phase, and
   **Show all phases** below 820 px.
@@ -20,7 +21,7 @@ audit tail. Open it from **+**, or let the agent start an engagement and it open
 
 ### Flow
 
-The graph is the engagement: `Goal → Intent → Fact → Finding → Asset`, with labelled edges, zoom, fit,
+The graph is the engagement: `Goal → Intent → Fact → Finding → Asset`, with labeled edges, zoom, fit,
 legend and a phase filter. Click a node for the inspector: detail, references, the tool run behind it
 and the edges in and out.
 
@@ -34,7 +35,7 @@ One row per invocation: command, target, category, runtime, exit code, duration 
 ### Findings
 
 A sortable table: title, severity, CVSS, CWE, OWASP, WSTG, asset and status (`unverified`, `verified`,
-`exploited`). Selecting a finding shows its evidence and remediation.
+`exploited` or `reported`). Selecting a finding shows its evidence and remediation.
 
 ### Assets
 
@@ -45,7 +46,7 @@ stores and LLM endpoints, with metadata.
 ### OSINT
 
 The read-only intelligence board: one row per IP, CIDR, domain or hostname with identity fields
-(ASN, country, ISP/organisation, reverse DNS), reputation and blacklist signals, the sources that
+(ASN, country, ISP/organization, reverse DNS), reputation and blacklist signals, the sources that
 answered with timestamps, graph connections and a confidence indicator. A kind filter switches
 between All/IP/CIDR/Domain/Hostname. Nothing is invented: a field no source returned stays absent,
 and an engagement with no OSINT data shows the empty state and the next action (run a lookup or
@@ -66,7 +67,7 @@ reports, evidence, findings and state with a manifest and SHA-256 sums.
 
 The delegation board: the plan objective and steps, `maxParallel`, role list, status-grouped task
 cards (owner, focus agents, priority, dependencies, write scopes and budgets), the independent
-critic verdict with its checks, and task actions — update, focus, reassign, hand off, mark done.
+critic verdict with its checks, and task actions — update, focus, reassign, hand off (with a note), mark done.
 **Plan team** fills an empty board; select a task to copy or download its complete native
 `subagent` prompt. When DSH Agent Teams is enabled, publishing creates the matching native tasks in
 dependency order.
@@ -84,7 +85,7 @@ constraints and the confirmation box. **Accept and start** records acceptance an
 **Build scope with AI** (optional) drafts names, targets, CIDRs, domains and exclusions from one
 description; review the fields, then save — nothing is applied automatically.
 
-**Scope proposals** lists what the agent discovered and asked to add: the target, `pending`/
+**Scope proposals** lists what the agent discovered and asked to add: the target, `proposed`/
 `applied`/`rejected` status, the matched root (or the reason it missed), the discovering fact and
 evidence ids, confidence and time. In-root expansions are already `applied`; everything else waits
 for **Approve**/**Reject**. Exclusions and metadata endpoints are never expandable.
@@ -98,10 +99,10 @@ engagement with the same scope, client and RoE.
 
 ### Tool manager
 
-Runtime badge with the container name (`DOCKER`, `HOST`, `UNAVAILABLE`), the curated catalogue, install
-and remove, package search and **Set up Kali container**.
+Runtime badge (`DOCKER`, `HOST`, `UNAVAILABLE`), the curated catalog, install and remove, package
+search and **Set up Kali container**.
 
-![Tool manager: runtime badge, curated catalogue and install state](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/tool-manager-light.png)
+![Tool manager: runtime badge, curated catalog and install state](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/tool-manager-light.png)
 
 ### Wordlists
 
@@ -114,23 +115,20 @@ category, candidate count, instruction and a consent tick. Hit and miss feedback
 
 39 services with configured state, key source, quota where reported and last error. A key set
 here goes through the credential service when available and is never displayed again. Lookups run
-from here; the OSINT tab is where the collected results are read. Passive enrichment accepts one
-in-scope IP, CIDR, domain or hostname and never scans or connects to it.
+from here; the OSINT tab is where the collected results are read. Passive enrichment is started by
+the agent (`pentest_osint_enrich`) and lands in the same tab.
 
 ![OSINT drawer: connector state, key source and quota](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/osint-light.png)
 
 ### Web test
 
-The HTTP assessment from `pentest_web_assess`: security headers, cookie flags, CSRF heuristics,
-technology and endpoint extraction, and safe probes for `/.git/HEAD`, `/.env` and `/server-status` —
-one of the two views in this drawer.
+Chromium sessions: live URL and title, last action, action log, screenshot preview, network and
+console counters and **Close session**. The agent launches a session; you observe and close it. The
+HTTP assessment (`pentest_web_assess`) is recorded as a fact plus JSON evidence, so its headers,
+cookies, forms, technology hints and exposure probes are read in the Flow inspector and the Evidence
+drawer rather than in this drawer.
 
-### Browser
-
-Chromium sessions, the drawer's other view: live URL and title, last action, action log, screenshot
-preview, network and console counters and **Close session**. The agent launches; you observe and close.
-
-![Browser sessions: a live session with screenshot and counters](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/browser-light.png)
+![Web test drawer: a live browser session with screenshot and counters](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/browser-light.png)
 
 ### API test
 
@@ -153,6 +151,12 @@ impact, with **Approve once**, **Approve for phase** and **Deny**. Cards expire 
 
 ![Approvals drawer: the command, target, rationale and impact of a gated call](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/approval-light.png)
 
-[Agent tools](Agent-Tools) · [Engagement and graph](Engagement-and-Graph) ·
-[Scope and safety](Scope-and-Safety) · [Web and API testing](Web-and-API-Testing) ·
-[User guide](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md)
+## Related
+
+- [Agent tools](Agent-Tools) — the tools behind each tab and drawer
+- [Engagement and graph](Engagement-and-Graph) — what the Flow tab renders
+- [OSINT](OSINT) — the OSINT tab and drawer
+- [Web and API testing](Web-and-API-Testing) — the Web test and API test drawers
+- [Team and planning](Team-and-Planning) — the Team tab
+- [User guide](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md)
+- [Field manual: understanding the panel](https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html)

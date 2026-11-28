@@ -5,6 +5,10 @@ capture is written once, hashed with SHA-256, indexed in a manifest and packaged
 Reports are rendered from the same store, never from model memory, and a report generated before
 closure is marked as a draft.
 
+On this page: evidence kinds · automatic capture · hashing and immutability · redaction · the ZIP
+package · the project bundle · report formats · the OSINT report · validation and retest · draft
+versus final · hand-off · limits.
+
 ![Evidence vault with filters, hashes and per-record download](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/evidence-light.png)
 
 ## Evidence kinds
@@ -25,7 +29,7 @@ Most evidence is created by the engine; `pentest_evidence_add` stores the kind y
 | `pentest_api_request` exchange | `http` with credentials redacted |
 | API discovery inventory and fuzz summary | `json` |
 | `pentest_web_assess` result | `json` assessment plus a fact |
-| `pentest_osint` result | `json` with the normalised facts |
+| `pentest_osint` result | `json` with the normalized facts |
 | `pentest_retest { action: "run" }` | `json` retest lifecycle record (verdict, response summary, hash) |
 
 A record can be linked to a finding, fact or asset with `pentest_attach_evidence`; linking is
@@ -115,7 +119,7 @@ the UI language.
 
 Separate from the six engagement formats, `pentest_osint_report` writes a Markdown, HTML or JSON
 intelligence deliverable (`lib/host/osint-report.js`) from stored facts and enrichment results:
-scope and authorisation, summary, IP/CIDR table (ASN, country/city, ISP, rDNS, observed ports,
+scope and authorization, summary, IP/CIDR table (ASN, country/city, ISP, rDNS, observed ports,
 reputation, confidence, sources), domains/hostnames (resolved IPs, NS/MX, SPF/DMARC), certificates,
 relationships, confidence basis, sources and timestamps, lookup history, observations and
 limitations. It is deterministic, escaped per format, scrubbed of secrets, writes no network call,
@@ -184,4 +188,14 @@ sha256sum bundle-*.zip               # compare with the hash returned at export 
 
 Evidence and reports are client data: store them encrypted, delete them when the engagement ends,
 and remember that screenshots and HTTP exchanges can contain personal data and production secrets.
-Related: [Configuration](Configuration) and [Web and API testing](Web-and-API-Testing).
+
+## Related
+
+- [Configuration](Configuration) — evidence caps and report font path
+- [OSINT](OSINT) — the standalone OSINT report
+- [Exploitation loop](Exploitation) — retest and verifier discipline
+- [Web and API testing](Web-and-API-Testing) — automatic HTTP evidence
+- [docs/REPORT-DESIGN.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/REPORT-DESIGN.md)
+- [Field manual: evidence and verification](https://sm0k3net.github.io/dsh-redteam/guides/08-evidence-and-findings.html)
+- [Field manual: building the report](https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html)
+- [Field manual: the export bundle](https://sm0k3net.github.io/dsh-redteam/guides/10-export-bundle.html)

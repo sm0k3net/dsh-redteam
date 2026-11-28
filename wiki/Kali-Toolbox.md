@@ -5,7 +5,7 @@ The toolbox is a plugin-owned Docker container, `dsh-redteam-kali`, built from
 it; the host is never modified with `apt`. Without Docker the executor uses tools already on the
 host `PATH` and the panel marks the degraded mode. The drawer is described in the [panel tour](Panel-Tour).
 
-![Tool manager drawer with runtime badge, curated catalogue and Kali package search](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/tool-manager-light.png)
+![Tool manager drawer with runtime badge, curated catalog and Kali package search](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/tool-manager-light.png)
 
 ## Choosing a runtime
 
@@ -44,20 +44,20 @@ docker run -d --name dsh-redteam-kali --hostname dsh-redteam-kali \
 | `--memory`, `--cpus`, `--tmpfs` | Added only when configured; see [Configuration](Configuration). |
 
 The container is never `--privileged`. It is never recreated implicitly: only the explicit
-**recreate** action (`ensure({ recreate: true })`) replaces a labelled container, and that discards
+**recreate** action (`ensure({ recreate: true })`) replaces a labeled container, and that discards
 installed tools, not engagement state, which never lives in the container.
 
-## Curated catalogue
+## Curated catalog
 
-The catalogue is a planning aid, not an allowlist: any Kali package can be installed. It has **47
+The catalog is a planning aid, not an allowlist: any Kali package can be installed. It has **47
 entries**. `pentest_tool_inventory` reports each entry's installed state against the running
-container, so a catalogue miss is visible rather than silent.
+container, so a catalog miss is visible rather than silent.
 
 | Category | Tools |
 |---|---|
 | Scanning | `nmap`, `masscan`, `nuclei`, `naabu` |
 | Recon | `amass`, `subfinder`, `httpx`, `dnsx`, `katana`, `gau`, `gospider`, `hakrawler` |
-| Web | `whatweb`, `zaproxy`, `nikto`, `wpscan` |
+| Web | `whatweb`, `zaproxy`, `nikto`, `wpscan`, `mitmproxy` |
 | Exploitation | `sqlmap`, `metasploit-framework`, `searchsploit` |
 | Fuzzing | `gobuster`, `ffuf`, `wfuzz`, `feroxbuster` |
 | Active Directory | `crackmapexec`, `impacket`, `responder`, `certipy`, `bloodhound-python`, `enum4linux-ng`, `evil-winrm`, `ldapsearch`, `smbclient`, `rpcclient` |
@@ -65,9 +65,9 @@ container, so a catalogue miss is visible rather than silent.
 | Tunneling | `chisel`, `ligolo-ng` |
 | Utilities | `netcat-openbsd`, `socat`, `curl`, `wget`, `jq` |
 | API | `arjun`, `paramspider` |
-| Network / interception | `mitmproxy`, `bettercap` |
+| Network | `bettercap` |
 
-Catalogue names are not always binary names; the executor maps them before spawning, so
+Catalog names are not always binary names; the executor maps them before spawning, so
 `metasploit-framework` runs `msfconsole`, `searchsploit` comes from the `exploitdb` package,
 `httpx` from `httpx-toolkit`, `crackmapexec` from `netexec` (`nxc`), `impacket` from
 `python3-impacket` (`impacket-secretsdump`), `ligolo-ng` from `ligolo-proxy`, `gau` from the
@@ -87,10 +87,10 @@ entry. Nuclei ships no templates in the apt package: run `nuclei -update-templat
   wordlists. Installing the first tool does the same automatically.
 - **Search** uses `apt-cache search` inside the container (60 s, at most 50 rows, 200-character
   query cap). It needs the container; in host mode it returns an empty result with a note.
-- **Install and remove** are serialised through one promise chain, because concurrent `apt-get`
+- **Install and remove** are serialized through one promise chain, because concurrent `apt-get`
   runs would fight over the `dpkg` lock. Each mutation runs `apt-get install|remove -y` (up to 30
   minutes), then `apt-get clean`, deletes `/var/lib/apt/lists` and refreshes the inventory. Remove
-  checks `apt-cache rdepends --installed` first and warns about dependent catalogue tools.
+  checks `apt-cache rdepends --installed` first and warns about dependent catalog tools.
 - Package names must match `^[a-z0-9][a-z0-9+.-]+$`; a permission failure returns a hint naming the
   seven apt capabilities. Nothing here touches the host, and install/remove still require Docker.
 
@@ -139,7 +139,15 @@ Kali container**. That discards installed tools; sessions, evidence and reports 
 - Badge `UNAVAILABLE` or `HOST`: check `docker info` as the DSH user and the socket permissions.
 - Setup stalls: pre-pull `kalilinux/kali-rolling`; the pull budget is 900 s.
 - `apt-get` errors: no container egress, a full disk or a stale mirror; run `apt-get update` manually.
-- `126`/`127`: install the package, or check which binary the catalogue name maps to. A permission
+- `126`/`127`: install the package, or check which binary the catalog name maps to. A permission
   hint on install means the seven apt/dpkg capabilities are missing from `capAdd`.
 
 See [Troubleshooting](Troubleshooting) for the full symptom-to-fix list.
+
+## Related
+
+- [Configuration](Configuration) — Docker binary, caps and resource limits
+- [Wordlists](Wordlists) — container sync and paths
+- [Agent tools](Agent-Tools) — the six toolbox tools
+- [docs/INSTALL.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/INSTALL.md)
+- [Field manual: toolbox and intel](https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html)

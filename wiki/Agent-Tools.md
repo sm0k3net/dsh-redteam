@@ -5,6 +5,10 @@ group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
 
+On this page: how a call is governed · engagement and graph · execution and toolbox · wordlists ·
+web and API testing · evidence · knowledge and reporting · assurance · planning and team · worked
+sequences.
+
 ## How a call is governed
 
 Every tool passes the same pipeline: resolve the engagement from the calling session, require the
@@ -28,10 +32,10 @@ panel.
 - `pentest_start_engagement` — create and start the engagement for this session (scope required).
 - `pentest_scope` — replace the scope (**operator-only**, the agent is refused) or safely expand it
   with `target`: applied automatically inside an authorized target/CIDR/domain root with its
-  discovering fact/evidence, and a pending operator proposal outside every root. Exclusions and
+  discovering fact/evidence, and a `proposed` entry outside every root. Exclusions and
   metadata endpoints never expand.
 - `pentest_state` — read phase, progress, mode, scope, approvals and the next gate reason.
-- `pentest_graph` — return nodes and labelled edges, filtered by type and bounded by `limit`.
+- `pentest_graph` — return nodes and labeled edges, filtered by type and bounded by `limit`.
 - `pentest_add_goal` — add the outcome the engagement proves.
 - `pentest_add_intent` — add a test under a goal, with WSTG ids for coverage.
 - `pentest_add_fact` — record one real observation, linked to the run that produced it. Never guess.
@@ -48,7 +52,7 @@ panel.
 - `pentest_setup_toolbox` — create and start the Kali container, run `apt-get update`, sync wordlists.
 - `pentest_tool_inventory` — installed state, versions and the active runtime per tool.
 - `pentest_install_tool` — install one Kali package inside the container, never on the host.
-- `pentest_remove_tool` — remove a package, refusing when another catalogue tool depends on it.
+- `pentest_remove_tool` — remove a package, refusing when another catalog tool depends on it.
 - `pentest_tool_search` — search the Kali package index for installable tools.
 
 ## Wordlists (no engagement gate)
@@ -83,7 +87,7 @@ panel.
   and SARIF, state, audit and tool runs.
 - `pentest_attach_evidence` — link an existing record to a finding, fact or asset.
 
-## Knowledge and governance (RoE for OSINT and reports)
+## Knowledge and reporting (RoE for OSINT)
 
 - `pentest_skills` — list, inspect or get context-aware recommendations from the 20-playbook
   offensive-security library (phase, steps, tools, evidence requirements, ATT&CK/WSTG references).
@@ -128,7 +132,7 @@ panel.
   budgets; `status`, `update`, `consume`, `critic` and `close`. The critic is deterministic and
   returns `pass`/`warn`/`block` with checks and a score.
 - `pentest_team` — plan a nine-role team, add/update tasks, focus read-only helpers, reassign or
-  hand off with a reason, and build the native `subagent` prompt. `publish: true` creates real DSH
+  hand off with a note, and build the native `subagent` prompt. `publish: true` creates real DSH
   Agent Teams tasks when enabled; otherwise the local board is saved with a warning.
 
 ## Worked sequences
@@ -163,8 +167,12 @@ count) → close or skip each open non-reporting phase with a note → `pentest_
 as a last draft → `pentest_complete_engagement { formats: ["md", "html", "pdf", "docx", "json"],
 lang: "en" }` → `pentest_export_bundle` and hand over the archive.
 
-## Going deeper
+## Related
 
-[Engagement and graph](Engagement-and-Graph) · [Scope and safety](Scope-and-Safety) ·
-[docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md) ·
-[Web and API testing](Web-and-API-Testing)
+- [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges
+- [Scope and safety](Scope-and-Safety) — gates, approvals and OOB canaries
+- [Exploitation loop](Exploitation) — `pentest_exploitation` in depth
+- [Team and planning](Team-and-Planning) — `pentest_plan` and `pentest_team`
+- [Web and API testing](Web-and-API-Testing) — browser, assessment, discovery and fuzzing
+- [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md)
+- [Field manual: running the engagement](https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html)

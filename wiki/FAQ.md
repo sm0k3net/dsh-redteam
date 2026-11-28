@@ -6,8 +6,8 @@ grounded in the plugin's code or the repository docs; environment-dependent clai
 ### Is it legal to use this?
 
 Only against systems you own or have explicit written authorization to test. Unauthorized access is
-a criminal offence in most jurisdictions. Scope, RoE and approvals keep authorized work inside its
-authorization; they are not a licence.
+a criminal offense in most jurisdictions. Scope, RoE and approvals keep authorized work inside its
+authorization; they are not a license.
 
 ### Which versions does it need?
 
@@ -22,11 +22,11 @@ never touches the host.
 
 ### Are findings verified automatically?
 
-Not implicitly. A finding's status (`unverified`, `verified`, `exploited`, `reported`) is set from
-stored evidence, never inferred from a banner or model output. `pentest_verify` adds an explicit
-deterministic check for ten CWE families: it reads already-captured evidence, returns
-`confirmed`/`refuted`/`inconclusive` with named checks, and may lift `unverified → verified` — never
-to `exploited`.
+Not implicitly. A finding's status (`unverified`, `verified`, `exploited` or `reported`) comes from
+stored evidence or an explicit operator action, never from a banner or model output.
+`pentest_verify` adds an explicit deterministic check for ten CWE families: it reads already-captured
+evidence, returns `confirmed`/`refuted`/`inconclusive` with named checks, and may lift `unverified →
+verified` — never to `exploited`.
 
 ### What is the Team tab?
 
@@ -64,22 +64,19 @@ categories create a card showing the command, target, phase, rationale and impac
 The operator approves once, approves for the phase, or denies; no answer within
 `approvalTimeoutMs` (5 min) expires the request and the call returns a denial.
 
-### Can the agent approve its own action?
+### What can the agent not do?
 
-No. Approval resolution, RoE acceptance and mode switching are operator actions in the HTTP bridge;
-the engine rejects them for any other actor, and the agent's tools have no equivalent call.
-
-### What else can the agent not do?
-
-It cannot change scope, accept the RoE, lower a tool's category to dodge a gate, redirect out of
-scope, or act before an engagement exists. The doctrine also refuses worm-like behaviour,
-unapproved persistence and exfiltration beyond the approved scope.
+It cannot approve its own action, accept the RoE, switch modes or change scope — those are operator
+actions in the HTTP bridge, and the engine rejects them for any other actor. It also cannot lower a
+tool's category to dodge a gate, redirect out of scope, or act before an engagement exists. The
+doctrine refuses worm-like behavior, unapproved persistence and exfiltration beyond scope.
 
 ### Where is everything stored?
 
 Under `$DSH_HOME/redteam/` (default `~/.dsh/redteam`): `sessions/`, `audit/`, `reports/`,
-`evidence/`, `artifacts/`, `wordlists/` and `keys/`. Directories are `0700`, files `0600`, JSON is
-written atomically and the audit file is append-only.
+`evidence/`, `artifacts/`, `wordlists/`, `bundles/` and `archives/`. OSINT keys live outside it in
+`$DSH_HOME/osint-keys.env` (`0600`). Directories are `0700`, files `0600`, JSON is written atomically
+and the audit file is append-only.
 
 ### Is state per session or global?
 
@@ -101,9 +98,10 @@ consent. There is no telemetry and no phone-home path.
 
 ### Are API keys mandatory?
 
-No. The plugin installs and runs without keys. Keys are needed only for connectors that declare
-them (Shodan, VirusTotal, Hunter, HIBP, AbuseIPDB, SecurityTrails, Censys, FOFA, ZoomEye, DeHashed,
-LeakCheck); others work keyless or at a lower rate. AI wordlists need a model route, not a key.
+No. The plugin installs and runs without keys. A key is required by Shodan, VirusTotal, Hunter,
+HIBP, AbuseIPDB, SecurityTrails, Censys, FOFA, ZoomEye, DeHashed, Intelligence X, Snusbase,
+BreachDirectory and GitHub code search; the rest work keyless or at a lower rate. AI wordlists need a
+model route, not a key.
 
 ### How are secrets stored?
 
@@ -156,11 +154,15 @@ Code, comments and docs are English.
 
 ### How do I reset an engagement?
 
-There is no reset control. State is one JSON document per session under `redteam/sessions/`, plus a
-separate audit file and evidence/report directories. With DSH stopped you can remove that session's
-file (and optionally its directories) to start clean; prefer a new session for a new client.
+**Restart from scratch** in Scope & RoE is the operator control. It archives the current state and
+artifacts under `$DSH_HOME/redteam/archives/<session>/<engagement>-<timestamp>/`, keeps the scope,
+client and accepted RoE, and starts a new engagement id with no findings, runs, reports, plan or team
+board. **Stop** is the softer option: it kills active runs, blocks the running phase and denies
+pending approvals but keeps findings and evidence. To erase a session completely, stop DSH and remove
+`redteam/sessions/<session>.json` plus its optional directories; prefer a new session for a new
+client.
 
-### What licence applies?
+### What license applies?
 
 MIT. Bundled wordlists are compact derivatives of SecLists (MIT) and its upstream corpora; the
 methodology data cites OWASP, NIST, MITRE and the PTES project. See
@@ -175,4 +177,10 @@ Security problems — scope bypass, approval bypass, audit tampering, credential
 traversal — go privately through
 [SECURITY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md).
 
-Related: [Configuration](Configuration), [Troubleshooting](Troubleshooting) and [scope and safety](Scope-and-Safety).
+## Related
+
+- [Configuration](Configuration) — defaults and environment variables
+- [Scope and safety](Scope-and-Safety) — modes, approvals and lifecycle
+- [Troubleshooting](Troubleshooting) — symptoms and fixes
+- [Team and planning](Team-and-Planning) — the Team tab
+- [Exploitation loop](Exploitation) — the bounded loop

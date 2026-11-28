@@ -9,9 +9,9 @@ nothing you approve is unrecorded.
 ![Red Team panel: PTES phase rail, live Goal–Intent–Fact–Finding–Asset graph and inspector in the DSH right sidebar](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/flow-light.png)
 
 > **Authorization required.** Use `dsh-redteam` only against systems you own or have written
-> permission to test. Unauthorized access to computer systems is a criminal offence in most
+> permission to test. Unauthorized access to computer systems is a criminal offense in most
 > jurisdictions. The security mode, the scope checks and the approval queue keep authorized work
-> inside its authorization — they are not a licence. Read [Scope and safety](Scope-and-Safety) and the
+> inside its authorization — they are not a license. Read [Scope and safety](Scope-and-Safety) and the
 > [security policy](https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md) before the first
 > engagement.
 
@@ -40,9 +40,9 @@ exclusions winning, and every evidence capture is hashed and written once.
 | Area | What you get |
 |---|---|
 | **Engagement and methodology** | PTES engine over nine phases with one-step-forward gating and free backtracking; scope and RoE gate; live `Goal → Intent → Fact → Finding → Asset` graph with an inspector down to the tool run; methodology knowledge base with 97 OWASP WSTG tests, OWASP Top 10 for Web/API/LLM/Mobile, 62 CWE entries, 57 ATT&CK techniques and NIST SP 800-115; 20 offensive-security skill playbooks with evidence and stop conditions. |
-| **Execution** | Plugin-owned hardened `dsh-redteam-kali` container with a curated catalogue of 47 tools plus `apt-cache` search, install and remove; degraded host mode when Docker is unreachable; isolated Chromium sessions; bounded HTTP web assessment; API discovery, single authenticated requests, controlled fuzzing for nine payload categories and scoped Nuclei template scans. |
+| **Execution** | Plugin-owned hardened `dsh-redteam-kali` container with a curated catalog of 47 tools plus `apt-cache` search, install and remove; degraded host mode when Docker is unreachable; isolated Chromium sessions; bounded HTTP web assessment; API discovery, single authenticated requests, controlled fuzzing for nine payload categories and scoped Nuclei template scans. |
 | **Assurance and team** | Deterministic evidence-only verification for ten CWE families; identity/access matrix with coverage gaps; local OOB canary for SSRF/XXE/blind callbacks; SARIF 2.1.0 export (also inside every bundle); bounded retest replay; a budgeted planner with a deterministic critic; a nine-role team board with delegation prompts and optional native Agent Teams publish. |
-| **Knowledge and artifacts** | Eight bundled wordlist categories plus operator uploads and AI-enhanced adaptive lists; 39 OSINT connectors with passive enrichment and a standalone OSINT report that turn results into facts; immutable evidence vault with SHA-256 per record, a vault ZIP and a full project bundle; reports in Markdown, HTML (with embedded screenshots), JSON, PDF, DOCX and slide outline, in English and Russian. |
+| **Knowledge and artifacts** | Nine bundled wordlist categories plus operator uploads and AI-enhanced adaptive lists; 39 OSINT connectors with passive enrichment and a standalone OSINT report that turn results into facts; immutable evidence vault with SHA-256 per record, a vault ZIP and a full project bundle; reports in Markdown, HTML (with embedded screenshots), JSON, PDF, DOCX and slide outline, in English and Russian. |
 | **Panel** | Eight tabs (Flow, Activity, Findings, Assets, OSINT, Report, Team, Audit) and eight drawers (Scope & RoE, Tool manager, Wordlists, OSINT, Web test, API test, Evidence, Approvals); light, dark and system appearance from Host tokens; per-session layout memory; error boundaries per tab. |
 
 ## Install
@@ -69,8 +69,8 @@ Full requirements, the release-tarball route, verification and uninstall are in
 
 ## Requirements
 
-DeepSeek Harness `0.2.2-rc.3` or newer · Node.js 20+ (22 for the browser) · Docker Engine optional (Kali toolbox only) ·
-Chromium or Playwright optional (browser drawers only). No npm dependencies, no runtime build step.
+DeepSeek Harness `0.2.2-rc.3` or newer · Node.js 20+ (21+ for the browser drawer, 22 recommended) · Docker
+Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser drawer only). No npm dependencies, no runtime build step.
 
 ## Start here
 
@@ -89,15 +89,19 @@ Chromium or Playwright optional (browser drawers only). No npm dependencies, no 
   egress.
 - [Configuration](Configuration) — every Host-row key, default and environment variable.
 - [Architecture](Architecture) — modules, store layout, HTTP bridge and security invariants.
-- [Kali toolbox](Kali-Toolbox) — the container, the catalogue and degraded host mode.
+- [Kali toolbox](Kali-Toolbox) — the container, the catalog and degraded host mode.
 - [Wordlists](Wordlists) — bundled, uploaded and AI-generated lists.
 - [OSINT](OSINT) — the 39 connectors, passive enrichment, the standalone report and how keys are
   resolved.
 - [Web and API testing](Web-and-API-Testing) — browser sessions, assessments, discovery and fuzzing.
 - [Evidence and reports](Evidence-and-Reports) — hashing, the vault, packages, bundles and the six
   report formats plus the standalone OSINT report.
-- [Exploitation loop](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/EXPLOITATION.md) — the
-  bounded, evidence-driven exploitation methodology reference.
+- [Exploitation loop](Exploitation) — the bounded, evidence-driven loop, its caps and the verifier and
+  retest discipline around it.
+- [Team and planning](Team-and-Planning) — the plan, the nine roles, task board, critic and native
+  Agent Teams publishing.
+- [Exploitation methodology](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/EXPLOITATION.md) —
+  the long-form reference behind the loop.
 
 ## Operations
 

@@ -60,8 +60,9 @@ unauthenticated calls are rejected and a foreign `Origin` is refused.
 
 ## Docker access for the Kali toolbox
 
-The Tool manager and the four toolbox tools need a Docker daemon the DSH process can reach; when the
-probe fails, the snapshot reports `docker.available: false` and execution falls back to host tools.
+The Tool manager and the toolbox lifecycle (setup, install, remove and package search) need a Docker
+daemon the DSH process can reach; when the probe fails, the snapshot reports `docker.available: false`
+and execution falls back to host tools.
 
 ```bash
 sudo ./scripts/enable-docker-access.sh "$USER"
@@ -116,5 +117,12 @@ chmod -R go-rwx "${DSH_HOME:-$HOME/.dsh}/redteam"
 chmod 600 "${DSH_HOME:-$HOME/.dsh}/osint-keys.env"
 ```
 
-State is written as the user running DSH, with `0700` directories and `0600` files. Next:
-[Quick start](Quick-Start) · [Panel tour](Panel-Tour)
+State is written as the user running DSH, with `0700` directories and `0600` files.
+
+## Related
+
+- [Quick start](Quick-Start) — the first ten-minute engagement
+- [Panel tour](Panel-Tour) — tabs, drawers and the header
+- [Configuration](Configuration) — loader row, defaults and environment
+- [Troubleshooting](Troubleshooting) — a missing tab, Docker access and logs
+- [Field manual: getting started](https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html)

@@ -67,10 +67,10 @@ Ideas worth exploring, not planned work.
 ## Explicitly not planned
 
 - Autonomous exploitation, credential attacks or lateral movement without an operator decision.
-- Any worm-like behaviour, persistence outside the container, or exfiltration path.
+- Any worm-like behavior, persistence outside the container, or exfiltration path.
 - Weakening scope checks, approval gates, the audit trail or evidence immutability for convenience.
 - Telemetry, analytics or remote logging that is not documented and opt-in (there is none today).
-- Shipping full breach corpora or wordlists whose licence forbids redistribution.
+- Shipping full breach corpora or wordlists whose license forbids redistribution.
 
 ## How to influence it
 

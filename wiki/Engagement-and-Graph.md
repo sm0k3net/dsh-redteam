@@ -18,7 +18,7 @@ nothing has to be remembered or retold.
 ## Edge kinds
 
 Edges are created from the ids you pass, and each has a visual style in the Flow tab: `spawns`
-(dashed), `yields` (solid), `derived_from` (dotted), `proves` (bold) and `parent` (grey). The four the
+(dashed), `yields` (solid), `derived_from` (dotted), `proves` (bold) and `parent` (gray). The four the
 `add_*` tools create are:
 
 | Edge | Between | Created when |
@@ -73,8 +73,8 @@ Goal          what the engagement is meant to establish
 A finding is only as strong as its `evidence` and `factId`: the inspector shows the exact command,
 exit code and output excerpt behind the fact, and the report cites the same evidence id. Severity is
 derived from the CVSS v3.1 base score when it is omitted; supply `cvssVector` so a reader can
-reproduce it. Statuses are `unverified`, `verified` and `exploited`; an unverified finding is allowed,
-and the report says so.
+reproduce it. Statuses are `unverified`, `verified`, `exploited` and `reported` (promoted into the
+report); an unverified finding is allowed, and the report says so.
 
 ## Worked example: a web target
 
@@ -106,7 +106,11 @@ are `0700` and files `0600`. The snapshot carries `rev`, `sessionId`, `engagemen
 `edges`, `toolRuns`, `findings`, `assets`, `approvals`, `toolState`, wordlist/OSINT/browser/API
 sections, `progress`, `report`, `audit`, `evidence` and `coverage` — and never a secret.
 
-## Going deeper
+## Related
 
-[Agent tools](Agent-Tools) · [Scope and safety](Scope-and-Safety) · [Architecture](Architecture) ·
-[Evidence and reports](Evidence-and-Reports)
+- [Agent tools](Agent-Tools) — the calls that add nodes and move phases
+- [Scope and safety](Scope-and-Safety) — scope checks and the RoE gate
+- [Architecture](Architecture) — store layout and the snapshot contract
+- [Team and planning](Team-and-Planning) — plan steps and the team board
+- [Evidence and reports](Evidence-and-Reports) — how the report reads the store
+- [Field manual: running the engagement](https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html)

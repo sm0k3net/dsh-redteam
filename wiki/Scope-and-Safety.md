@@ -5,8 +5,12 @@ what the operator owns and where the line sits; the authoritative text is
 [docs/SAFETY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md) and
 [SECURITY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md).
 
+On this page: three authorities · safe mode versus DEFAULT · approvals · gated categories · scope
+matching · lifecycle · assurance surfaces · audit trail · evidence integrity · secrets and egress ·
+operator responsibilities.
+
 > **Only test systems you own or have written permission to test.** Unauthorized access is a criminal
-> offence in most jurisdictions. The safeguards are not a licence.
+> offense in most jurisdictions. The safeguards are not a license.
 
 ## Three authorities
 
@@ -29,7 +33,7 @@ exist only as operator actions in the HTTP bridge, and the engine rejects every 
 | Who can switch | operator only | operator only |
 
 `defaultMode` seeds a new engagement and defaults to `default`; set `defaultMode: safe` to keep the
-1.0 approval gate. A stored engagement keeps its own mode, and every change is audited. Switching
+approval gate on for new engagements. A stored engagement keeps its own mode, and every change is audited. Switching
 to DEFAULT does not disable scope enforcement, audit or the report disclaimer.
 
 ## Approvals
@@ -44,12 +48,12 @@ command never reaches the queue. The card shows tool, command, target, phase, ra
 | **Deny** | The call returns a denial; the agent is told not to retry in a loop. |
 | **No answer** | Expires after `approvalTimeoutMs` (default 5 minutes) and returns a denial. |
 
-Approvals never persist across engagements, are never granted automatically, and a cancelled call expires.
+Approvals never persist across engagements, are never granted automatically, and a canceled call expires.
 
 ## Gated categories
 
-The effective category is the **more severe** of the catalogue category and any category the caller
-requested — a caller may raise it, never lower it, so an exploitation tool cannot be relabelled `recon`
+The effective category is the **more severe** of the catalog category and any category the caller
+requested — a caller may raise it, never lower it, so an exploitation tool cannot be relabeled `recon`
 to dodge the gate. Categories: `recon`, `enumeration`, `vulnerability`, `exploitation`, `privesc`,
 `lateral`, `exfiltration`, `credential`, `credential_dump`, `utility`. Safe mode gates `exploitation`,
 `privesc`, `lateral`, `exfiltration`, `credential` and `credential_dump`.
@@ -89,8 +93,8 @@ check the base URL, and OSINT requires an accepted RoE.
 
 ## Assurance surfaces
 
-The 1.2 assurance tools prove less, not more: they read stored state and never widen the
-authorization boundary.
+The assurance tools prove less, not more: they read stored state and never widen the authorization
+boundary.
 
 - **Verification** (`pentest_verify`) is evidence-only; it sends no request, does not consult a
   model and may only promote `unverified → verified` on a confirmed verdict.
@@ -107,7 +111,7 @@ authorization boundary.
 - **SARIF** (`pentest_sarif`) is metadata only: no bodies, headers, tool output or excerpts;
   credential-shaped query values are scrubbed and the log is capped at 1000 results.
 - **Planner and team** are advisory state. Budget accounting never changes approval, scope or audit
-  behaviour; the critic is deterministic and cannot approve anything.
+  behavior; the critic is deterministic and cannot approve anything.
 
 ## Audit trail
 
@@ -157,6 +161,12 @@ Report a scope bypass, approval bypass, audit-tampering path, credential leak or
 privately per [SECURITY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md), never in a
 public issue with a working exploit.
 
-[Agent tools](Agent-Tools) · [Engagement and graph](Engagement-and-Graph) · [OSINT](OSINT) ·
-[Evidence and reports](Evidence-and-Reports) ·
-[docs/SAFETY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md)
+## Related
+
+- [Agent tools](Agent-Tools) — every gate per tool
+- [Engagement and graph](Engagement-and-Graph) — phase order and completion
+- [OSINT](OSINT) — passive enrichment and data egress
+- [Exploitation loop](Exploitation) — approval-aware exploitation
+- [Evidence and reports](Evidence-and-Reports) — integrity and hand-off
+- [docs/SAFETY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md)
+- [Field manual: scope, RoE and security modes](https://sm0k3net.github.io/dsh-redteam/guides/03-scope-and-modes.html)

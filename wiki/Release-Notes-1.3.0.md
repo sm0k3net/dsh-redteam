@@ -11,7 +11,7 @@ as a findings-first brief.
   (`spamhaus`, DNSBL) and URLhaus (`urlhaus`) are keyless and cover origin AS/prefix plus two
   reputation corpora. Every entry keeps its category, key variables, quota and limitation.
 - **Passive enrichment — `pentest_osint_enrich`.** One in-scope IP, CIDR, domain or hostname
-  becomes a report-ready model: ASN and prefix, country/city, ISP/organisation, PTR, observed
+  becomes a report-ready model: ASN and prefix, country/city, ISP/organization, PTR, observed
   hostnames, related domains, certificate subdomains, third-party port observations, reputation
   and blacklist signals, per-source records, `fieldSources`, heuristic confidence and limits. No
   scan, no connection to the target, and an out-of-scope target is refused unless the override is
@@ -24,9 +24,9 @@ as a findings-first brief.
   an honest empty state when nothing was collected.
 - **Safe scope expansion.** `pentest_scope` with `target` applies a discovered host automatically
   when it sits inside an authorized target/CIDR/domain root (audited with its source), and turns
-  anything outside every root into a pending operator proposal. Exclusions and metadata endpoints
-  always win; the RoE acceptance is never reset. The Scope drawer lists pending, applied and
-  rejected entries with approve/reject.
+  anything outside every root into a `proposed` entry for the operator. Exclusions and metadata
+  endpoints always win; the RoE acceptance is never reset. The Scope drawer lists `proposed`,
+  `applied` and `rejected` entries with approve/reject.
 - **Bounded exploitation loop — `pentest_exploitation`.** `plan`/`status`/`record`/`delegate` over
   the ten-stage loop in `lib/host/exploitation.js`, with caps (6 rounds default, 12 max, 3
   attempts per candidate, 5 max, 20 candidates), deterministic attempt classification from real
@@ -58,8 +58,8 @@ as a findings-first brief.
 
 - Delegated and UI-launched agents keep the engagement root: `ctx.get('subagents')` replaces the
   inject-guarded property read that silently fell back to the caller's session.
-- Scope proposals can be resolved from the Scope drawer through a narrow bridge until the engine
-  action ships, then delegate to it.
+- Scope proposals are resolved from the Scope drawer through the operator-only
+  `scopeProposalResolve` action; the agent can propose but never approve its own discovery.
 - `snapshot.osint` is always shaped, so the OSINT tab renders an empty state instead of throwing.
 
 ## Verification
