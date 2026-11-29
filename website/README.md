@@ -292,8 +292,8 @@ Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 version also appears in the header/hero `Download v1.4.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
-stays; the `v1.1.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
-published artefacts and also stays.
+stays; the `v1.4.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
+published artefacts and stays.
 
 Release checklist for a version bump:
 
