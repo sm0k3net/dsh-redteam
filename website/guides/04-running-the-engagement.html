@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Running the engagement — dsh-redteam field manual",
       "description": "The nine phases, the plan, tool execution, approvals in the middle of a run and how to recover.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -204,7 +204,7 @@
           <a href="../docs.html"><span class="np-t">Docs</span><span class="np-d">Install, configuration and safety</span></a>
           <a href="../guides/" aria-current="page"><span class="np-t">Guides</span><span class="np-d">The twelve-chapter field manual</span></a>
           <a href="../articles/"><span class="np-t">Articles</span><span class="np-d">Design notes and field notes</span></a>
-          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">145 curated tools and sources</span></a>
+          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">160 curated tools and sources</span></a>
           <a href="../samples/"><span class="np-t">Samples</span><span class="np-d">Reports and the export bundle</span></a>
           <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener"><span class="np-t">Wiki<span class="np-ext" aria-hidden="true">↗</span></span><span class="np-d">Task guides and quick start</span></a>
         </div>
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.3.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.4.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.3.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.3.0</span>
+        <span class="header-cta-label">Download v1.4.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.4.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +251,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>10 min read</span>
+        <span>11 min read</span>
       </div>
     </div>
   </header>
@@ -265,6 +265,7 @@
         <li><a href="#planning">Planning and the team board</a></li>
         <li><a href="#exec">The pentest_exec contract</a></li>
         <li><a href="#approvals">Approvals in the middle of a run</a></li>
+        <li><a href="#post-exploitation">Post-exploitation gates and campaign rounds</a></li>
         <li><a href="#blocked">When a call blocks</a></li>
         <li><a href="#lifecycle">Stopping and restarting</a></li>
         <li><a href="#completion">Progress and completion</a></li>
@@ -411,6 +412,23 @@ pentest_set_phase({ phase: "exploitation", status: "skipped",
       </figure>
       <p>Approvals are never granted automatically, never persist across engagements, and are not a queue the agent can clear. A phase grant is the only decision with memory, and it is scoped to one category in one phase.</p>
 
+      <h2 id="post-exploitation">Post-exploitation gates and campaign rounds</h2>
+      <p>Privilege escalation, shells and exploit campaigns are workflows, not a new tab. Each is a planner that materialises a bounded plan and records real observations from <code>pentest_exec</code>: <code>pentest_privesc</code> requires the <strong>privilege-escalation</strong> phase, while <code>pentest_shell</code> and <code>pentest_exploit_campaign</code> require <strong>exploitation</strong>. All three expose <code>plan</code>, <code>status</code>, <code>record</code> and <code>delegate</code>, and none of them executes a command — the engine remains the only executor, so every proposed command still passes scope, category and (in SAFE) approval.</p>
+      <p>A campaign is the clearest example of the round model. <code>plan</code> schedules two to eight lanes — research, fuzzing and PoC build, run/attempt, then an independent verifier — with one writer per write scope and no duplicate candidate or command. <code>record</code> takes one real observation per round: exit code, stdout/stderr, timeout and the run classification. It returns the next decision: <code>attempt</code>, <code>retry</code>, <code>pivot</code>, <code>confirm</code>, <code>install-tool</code> or <code>stop</code>. Exactly one variable changes per retry, an identical command is refused, and a success without an evidence id is classified <code>inconclusive</code> rather than promoted.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Decision</th><th>Meaning</th><th>What must exist</th></tr></thead>
+          <tbody>
+            <tr><td><code>retry</code></td><td>One variable changed; same candidate</td><td>The previous real command and its classification</td></tr>
+            <tr><td><code>pivot</code></td><td>Signal exhausted; move to the next candidate or lane</td><td>A named stop condition for the old attempt</td></tr>
+            <tr><td><code>confirm</code></td><td>Second run of the least-impact proof</td><td>A second evidence id and the same proof</td></tr>
+            <tr><td><code>stop</code></td><td>Denial, detection, instability, scope drift or budget</td><td>The terminal reason recorded, not retried around</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Cleanup is part of the plan.</strong> A privilege-escalation path cannot close until <code>cleanupDone</code> is true; a shell plan always carries six steps — close sessions, stop the listener, remove artifacts, restore the target, restore the terminal, verify no persistence; a campaign keeps every lane inside its artifact root and its write scope. The operator sees the plan, the step history and the summary through the tool’s <code>status</code> action and in <strong>Activity</strong> and <strong>Audit</strong>, not in a new panel surface.</p>
+      <p>Full references: <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/PRIVESC.md">PRIVESC.md</a>, <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SHELLS.md">SHELLS.md</a> and <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/EXPLOIT-OPS.md">EXPLOIT-OPS.md</a>; the operator view is in <a href="../docs.html">the documentation</a>.</p>
+
       <h2 id="blocked">When a call blocks</h2>
       <p>A blocked call is a normal result, not an error to route around. Read the queue with <code>pentest_approvals</code> (it lists pending requests for this engagement), then decide in the Approvals drawer.</p>
       <div class="callout warn">
@@ -460,6 +478,8 @@ engagement_restarted</code></pre>
           <li>pentest_exec takes an argv array and validates the target against scope before any approval request exists.</li>
           <li>Category can be raised by the caller but never lowered, so an exploitation use of a recon tool still hits the SAFE gate.</li>
           <li>Approve once, approve for the phase, deny or let it expire — and never retry a blocked call in a loop.</li>
+          <li>Privesc, shells and campaigns are phase-bound planners: every command still runs through <code>pentest_exec</code>, and cleanup is recorded before the path closes.</li>
+          <li>Campaign rounds change one variable at a time; a confirmation is a second run with a second evidence id, and a denial or detection stops the loop.</li>
           <li>Completion needs every non-reporting phase closed and produces the only final report set; earlier reports are drafts.</li>
           <li>Stop and Restart are operator-only, audited and archive the record — restart begins a new engagement, it does not roll back.</li>
         </ul>
@@ -524,7 +544,7 @@ engagement_restarted</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></p>
+      <p class="footer-meta">dsh-redteam v1.4.0 · site updated <time datetime="2026-11-29">2026-11-29</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

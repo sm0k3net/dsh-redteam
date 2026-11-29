@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/05-toolbox-and-intel.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Toolbox, wordlists and OSINT — dsh-redteam field manual",
       "description": "The Kali catalogue, installs, wordlist resolution and AI expansion, 39 OSINT connectors and their gates.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -204,7 +204,7 @@
           <a href="../docs.html"><span class="np-t">Docs</span><span class="np-d">Install, configuration and safety</span></a>
           <a href="../guides/" aria-current="page"><span class="np-t">Guides</span><span class="np-d">The twelve-chapter field manual</span></a>
           <a href="../articles/"><span class="np-t">Articles</span><span class="np-d">Design notes and field notes</span></a>
-          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">145 curated tools and sources</span></a>
+          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">160 curated tools and sources</span></a>
           <a href="../samples/"><span class="np-t">Samples</span><span class="np-d">Reports and the export bundle</span></a>
           <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener"><span class="np-t">Wiki<span class="np-ext" aria-hidden="true">↗</span></span><span class="np-d">Task guides and quick start</span></a>
         </div>
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.3.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.4.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.3.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.3.0</span>
+        <span class="header-cta-label">Download v1.4.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.4.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +251,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>10 min read</span>
+        <span>11 min read</span>
       </div>
     </div>
   </header>
@@ -300,11 +300,12 @@
             <tr><td>Privilege escalation</td><td><code>no-new-privileges</code></td><td>Processes cannot gain privileges after start</td></tr>
             <tr><td>Init and PIDs</td><td><code>--init</code>, <code>--pids-limit 2048</code></td><td>Orphans are reaped; a fork bomb cannot exhaust the Host</td></tr>
             <tr><td>Limits</td><td>Memory and CPUs unset, extra tmpfs empty</td><td>Optional <code>memory</code>, <code>cpus</code> and <code>tmpfs</code> are validated before Docker sees them</td></tr>
-            <tr><td>Catalogue</td><td>47 entries</td><td>Operator name, apt package, real binary, version probe and category</td></tr>
+            <tr><td>Catalogue</td><td>62 entries</td><td>Operator name, apt package, real binary, version probe and category</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Those 47 entries were counted from <code>lib/host/kali.js</code> on 27 November 2026. The inventory reports installed state, version and the active runtime. A catalogue name is not always the binary name: <code>metasploit-framework</code> runs <code>msfconsole</code>, <code>searchsploit</code> comes from <code>exploitdb</code>, <code>certipy</code> is packaged as <code>certipy-ad</code>, and <code>rpcclient</code> ships inside <code>smbclient</code>.</p>
+      <p>Those 62 entries were counted from <code>lib/host/kali.js</code> on 29 November 2026; 15 of them arrived in 1.4.0 with the exploit-development toolchain. The inventory reports installed state, version and the active runtime. A catalogue name is not always the binary name: <code>metasploit-framework</code> runs <code>msfconsole</code>, <code>searchsploit</code> comes from <code>exploitdb</code>, <code>certipy</code> is packaged as <code>certipy-ad</code>, and <code>rpcclient</code> ships inside <code>smbclient</code>.</p>
+      <p>The new entries cover the whole lab-first build path: compilers and assemblers (<code>gcc</code>, <code>clang</code>, <code>make</code>, <code>nasm</code>, <code>mingw-w64</code>), debugging and validation (<code>gdb</code>, <code>valgrind</code>), exploit tooling (<code>pwntools</code>, <code>ROPgadget</code>, <code>checksec</code>, <code>afl++</code>), privilege-escalation and session helpers (<code>linux-exploit-suggester</code>, <code>penelope</code>, <code>rlwrap</code>) and <code>git</code> for a pinned, reproducible build. A catalogue entry is <em>installable</em>, not pre-installed: the container starts with the base image and nothing else, and <code>pentest_install_tool</code> runs <code>apt</code> only inside that container.</p>
       <pre><code>pentest_setup_toolbox()
 pentest_tool_inventory({ refresh: true })
 pentest_install_tool({ package: "nuclei" })
@@ -358,11 +359,11 @@ pentest_resolve_wordlist({
       <p>Leak results keep counts, source names and non-credential field names only: no plaintext passwords, hashes, tokens or leaked email addresses. Audit events use a salted subject hash rather than the query. A 404 or empty result is not proof of absence — HIBP can return 404 for an unverified domain, and each index covers only its own corpus.</p>
       <figure>
         <img src="../assets/img/tools-light.png" width="820" height="1000" alt="Tool manager drawer with Docker runtime badge, Kali package search, curated catalogue rows with versions, sizes and remove buttons" decoding="async">
-        <figcaption><b>Figure 1. The Tool Manager.</b> Runtime badge, package search and the curated catalogue with versions and sizes. This is a demo capture; the current catalogue ships 47 entries. Installs and removals happen inside <code>dsh-redteam-kali</code>, never on the host.</figcaption>
+        <figcaption><b>Figure 1. The Tool Manager.</b> Runtime badge, package search and the curated catalogue with versions and sizes. This is a demo capture; the current catalogue ships 62 entries, including the 1.4.0 exploit-development toolchain. Installs and removals happen inside <code>dsh-redteam-kali</code>, never on the host.</figcaption>
       </figure>
       <figure>
         <img src="../assets/img/osint-light.png" width="820" height="1000" alt="OSINT services drawer with category filters and connector cards for Shodan, VirusTotal, crt.sh, ipinfo.io and NIST NVD, each with configured state, quota, key field and lookup form" decoding="async">
-        <figcaption><b>Figure 2. The OSINT drawer</b> (1.2 capture, 27 November 2026). Category filters count the catalogue — 36 connectors at capture time, 39 in 1.3.0 — and each card shows configured state, the quota hint, a write-only key field and its lookup form. A key is written once and never displayed again; keyless services such as crt.sh, ipinfo.io and NIST NVD read <em>Configured</em> immediately. Leak and dark-web connectors stay gated until the operator changes the policy.</figcaption>
+        <figcaption><b>Figure 2. The OSINT drawer</b> (1.2 capture, 27 November 2026). Category filters count the catalogue — 36 connectors at capture time, 39 in 1.3.0 and later — and each card shows configured state, the quota hint, a write-only key field and its lookup form. A key is written once and never displayed again; keyless services such as crt.sh, ipinfo.io and NIST NVD read <em>Configured</em> immediately. Leak and dark-web connectors stay gated until the operator changes the policy.</figcaption>
       </figure>
       <div class="callout warn">
         <span class="k">Leak and dark-web lookups are legal decisions</span>
@@ -372,11 +373,11 @@ pentest_resolve_wordlist({
       <p><strong>The OSINT tab and the standalone report.</strong> The eighth tab is a read-only board over the stored results: one row per IP, CIDR, domain or hostname with its kind, identity fields, reputation, sources, timestamp, confidence and the graph nodes it connects to. It starts no lookup. From there or from the agent, <code>pentest_osint_report</code> writes a standalone Markdown, HTML or JSON brief (<code>formats</code>, <code>title</code>, <code>basename</code>) from stored facts and enrichment models only. It makes no network or DNS call, uses stored timestamps and sorted rows, escapes every dynamic value, scrubs keys and tokens, and never overwrites an existing file. It is separate from the six engagement report formats and is not embedded in the main report — write it beside the report, not instead of it.</p>
 
       <h2 id="skills">Playbooks</h2>
-      <p><code>pentest_skills</code> exposes 20 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&amp;CK. Each carries an objective, when to use it, prerequisites, bounded steps, tools, required evidence, stop conditions, ATT&amp;CK and WSTG references, validation and safety notes. The library is advisory: it never executes a tool, writes a finding or creates evidence.</p>
+      <p><code>pentest_skills</code> exposes 23 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&amp;CK. Each carries an objective, when to use it, prerequisites, bounded steps, tools, required evidence, stop conditions, ATT&amp;CK and WSTG references, validation and safety notes. The library is advisory: it never executes a tool, writes a finding or creates evidence.</p>
       <pre><code>pentest_skills({ action: "recommend" })
 pentest_skills({ action: "list", phase: "vulnerability-analysis", category: "api" })
 pentest_skills({ action: "get", id: "api-authorization-matrix" })</code></pre>
-      <p>The 20 were counted from the shipped registry on 27 November 2026. <code>recommend</code> ranks three to eight skills from the running or next phase, asset and API hints, findings and evidence; <code>list</code> filters by phase, category, tag, query or limit; <code>get</code> returns one full playbook. Use them to structure a phase, then run the real tools through <code>pentest_exec</code> so the evidence chain stays intact.</p>
+      <p>The 23 were counted from the shipped registry on 29 November 2026; 1.4.0 added <code>privesc-container-adcs</code>, <code>shells-listeners</code> and <code>shellcode-lab-safety</code>, and the Linux and Windows escalation playbooks now cite the enumeration tooling the catalogue ships. <code>recommend</code> ranks three to eight skills from the running or next phase, asset and API hints, findings and evidence; <code>list</code> filters by phase, category, tag, query or limit; <code>get</code> returns one full playbook. Use them to structure a phase, then run the real tools through <code>pentest_exec</code> so the evidence chain stays intact.</p>
       <p>Next: <a href="06-web-and-api-testing.html">web and API testing</a>. Deeper: <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/OSINT.md">OSINT.md</a>, <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md">SKILLS.md</a>, the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">tool reference</a> and the <a href="../resources.html">resource catalogue</a>.</p>
 
 
@@ -388,6 +389,8 @@ pentest_skills({ action: "get", id: "api-authorization-matrix" })</code></pre>
           <li>Resolve wordlists per runtime with pentest_resolve_wordlist; never hard-code a container or host path.</li>
           <li>AI wordlist context needs consent, and generated candidates are validated, deduplicated and saved as a new list before use.</li>
           <li>OSINT is one explicit query at a time; keys stay on the Host, leak and dark-web lookups are gated, and metadata-only results are the default.</li>
+          <li>The 62-entry catalogue includes a full exploit-development toolchain, but every new package is installed on demand — the container ships none of them.</li>
+          <li>Twenty-three playbooks cover the escalation and shell work as well as recon and web testing; they advise, they never execute.</li>
         </ul>
       </div>
 
@@ -450,7 +453,7 @@ pentest_skills({ action: "get", id: "api-authorization-matrix" })</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></p>
+      <p class="footer-meta">dsh-redteam v1.4.0 · site updated <time datetime="2026-11-29">2026-11-29</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

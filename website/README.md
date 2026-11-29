@@ -10,15 +10,16 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
   `resources/catalogue.json` by `scripts/build-resources.mjs`
 - `docs.html` — install, first engagement (DEFAULT default, SAFE opt-in), configuration, safety
   and contribution entry points, with links to `docs/SKILLS.md`, `docs/OSINT.md`,
-  `docs/EXPLOITATION.md` and `docs/REPORT-DESIGN.md`
+  `docs/EXPLOITATION.md`, `docs/PRIVESC.md`, `docs/SHELLS.md`, `docs/EXPLOIT-OPS.md` and
+  `docs/REPORT-DESIGN.md`
 - `404.html` — the GitHub Pages 404 page (absolute `/dsh-redteam/` links, as Pages requires)
-- `articles/` — ten long-form articles maintained alongside the site; linked from the primary
+- `articles/` — eleven long-form articles maintained alongside the site; linked from the primary
   navigation, the footer and the docs page
 - `guides/` — the **Usage guidelines** field manual: a hub and twelve chapters (`01-…` to `12-…`)
   covering install, scope and modes, running the engagement, the toolbox, web/API testing,
   exploitation, evidence and verification, reports, the export bundle, team mode and
   troubleshooting. Built from `scripts/guide-template.html`; see [Guides](#guides)
-- `samples/` — downloadable 1.1.0 deliverables from an authorized local lab engagement: the
+- `samples/` — downloadable 1.4.0 deliverables from an authorized local lab engagement: the
   English report in Markdown, HTML, PDF, DOCX and JSON, a Russian rendition, a per-file manifest
   and the deterministic export bundle (ZIP)
 - `assets/css/site.css` — the whole design system (tokens, light/dark, responsive, motion and the
@@ -49,7 +50,8 @@ report — are a `tablist`; the detail below is their `tabpanel`.
 - The status line and a polite live region announce manual changes; autoplay ticks are silent.
 - All seven detail panels share one grid cell, so the panel height is constant and selecting a
   step cannot shift the page. Each panel names the real `pentest_*` tools, the gate and what the
-  operator sees; step 5 shows the approve/deny branch back to phase planning.
+  operator sees; step 5 shows the approve/deny branch back to phase planning and names the
+  post-exploitation planners (`pentest_privesc`, `pentest_shell`, `pentest_exploit_campaign`).
 - Under `prefers-reduced-motion: reduce` the loop never starts, the packet is hidden, transitions
   collapse and the play control is removed; the steps stay selectable.
 - Without JavaScript all seven steps remain visible, the controls are hidden, step 1's detail is
@@ -75,7 +77,7 @@ markup serves all widths; only CSS and a few progressive-enhancement branches ch
 - **Workflow demo** — the rail turns vertical and each step is a 46–48 px row; the status line
   gets its own row above three 44 px controls. The seven detail panels still share one grid
   cell, so the measured panel height is identical across steps at every width.
-- **Gallery** — the six screenshot tabs become a 3×2 (2×3 under 421 px) grid of 44 px
+- **Gallery** — the eight screenshot tabs become a 4×2 (2×4 under 421 px) grid of 44 px
   buttons; screenshots keep their `width`/`height` and are never cropped.
 - **Samples** — the report frame steps down from 640/540/480 px and uses a viewport-relative
   height at 480 px and below, where a plain link to the standalone report also appears.
@@ -107,9 +109,9 @@ navigation falls back to a wrapped row because the menu button cannot open.
 ## Navigation and theme
 
 The primary navigation groups the four homepage sections, then
-**Resources · Docs · Articles · Guides · Samples** with the Wiki link (hidden between 1101 and
+**Docs · Guides · Articles · Resources · Samples** with the Wiki link (hidden between 1101 and
 1180 px, where the row would otherwise crowd, and always present in the footer). The order is
-identical on every page: Resources, Docs, Articles, Guides, Samples, Wiki. Below 1181 px the
+identical on every page: Docs, Guides, Articles, Resources, Samples, Wiki. Below 1181 px the
 navigation becomes the menu; the menu button reports `aria-expanded`, locks page scrolling,
 moves focus to its first link when it opens, closes on Escape, on an outside click, on a link
 and on resize, and returns focus to the toggle on Escape. A scrim catches the first tap outside
@@ -148,9 +150,42 @@ When adding a chapter: copy the template, fill the placeholders, add the card to
 add the next/previous links in the neighbouring chapters, add the URL to `sitemap.xml`, and bump
 the chapter count in this file and in the hub copy.
 
+## What changed in 1.4.0
+
+The 1.4.0 site actualises every page to the 1.4.0 working tree — measured from the code on
+29 November 2026 — and documents post-exploitation:
+
+- 54 agent tools, 62 curated Kali catalogue tools (15 of them new: the exploit-development
+  toolchain), 39 OSINT connectors, 23 skill playbooks, 807 tests (806 passing, 1 environment-gated
+  skip: the opt-in live Docker check) and six report formats (md, html, json, pdf, docx, slides);
+- new surfaces: `pentest_privesc` (six stages, 22 signals, mandatory cleanup),
+  `pentest_shell` (direction, transports, listeners, payload placeholders, stabilization and six
+  cleanup steps) and `pentest_exploit_campaign` (five lanes, fuzzing plan, lab-first PoC build and
+  run/adapt loop); the new reference docs are `docs/PRIVESC.md`, `docs/SHELLS.md` and
+  `docs/EXPLOIT-OPS.md`;
+- hardening reflected in the copy: argument-level scope validation, redaction-by-default in the
+  evidence vault and `A-01` asset display ids beside the `F-01` finding ids; the standalone OSINT
+  report now follows the engagement language;
+- the homepage adds two capability cards (post-exploitation, exploit-development toolchain),
+  regroups the tools into `Exploitation & post-exploitation` (4), and the safety section states
+  the new gates; the docs grid and docs page link the three new references;
+- the guides are updated in place with the same twelve chapters: ch. 04 adds post-exploitation
+  gates and campaign-round semantics, ch. 05 moves to 62 tools and 23 playbooks, ch. 07 adds
+  privilege escalation, shells and campaigns, ch. 08 documents redaction by default and ch. 09
+  adds `A-01` ids and the RU OSINT report; the TOC, figures, chapter chain and hub cards are
+  unchanged;
+- the resource catalogue regenerated at 160 entries (62 Kali tools, 39 connectors);
+- the published samples are 1.4.0 output (11 report artefacts, 26-entry bundle); `samples/index.html`
+  and its manifest carry the new hashes, and the report/sample captures are the 1.4.0 renders
+  `report-14-cover.png` and `report-14-finding.png`;
+- every page footer and download action reads `v1.4.0` and `site updated 2026-11-29`; the Open
+  Graph card reads **54 / 62 / 39**; `sitemap.xml` and `feed.xml` keep the same page set with
+  refreshed `lastmod`/`updated` dates.
+
 ## What changed in 1.3.0
 
-The 1.3.0 site actualises every page to the 1.3.0 working tree and adds the OSINT surface:
+At the 1.3.0 release the site actualised every page to the 1.3.0 working tree and added the OSINT
+surface:
 
 - 51 agent tools, 47 curated Kali catalogue tools, 39 OSINT connectors, 714 tests (712 passing,
   2 environment-dependent skips — the opt-in Docker check and the browser demo against an
@@ -168,10 +203,10 @@ The 1.3.0 site actualises every page to the 1.3.0 working tree and adds the OSIN
 - the new OSINT article (`articles/osint-for-authorized-engagements.html`) documents all 39
   connectors, the enrichment/report tools, the gates and query minimisation; its card, OSINT
   filter, sitemap URL and feed entry are present;
-- every page footer and download action reads `v1.3.0`; the Open Graph card reads 51 / 47 / 39.
+- every page footer and download action read `v1.3.0`; the Open Graph card read 51 / 47 / 39.
 
-The published samples are 1.3.0 output (11 artefacts, 26-entry bundle) and keep their hashes; `samples/index.html` carries a
-provenance note explaining what a 1.3 export of the same engagement contains.
+At 1.3.0 the published samples were 1.3.0 output (11 artefacts, 26-entry bundle) and kept their hashes; `samples/index.html` carried a
+provenance note explaining what a 1.3 export of the same engagement contained.
 
 ## What changed in 1.2.0
 
@@ -188,10 +223,10 @@ working tree:
   (`pentest_sarif`);
 - DEFAULT is the install default and SAFE is opt-in, with scope, operator-only RoE acceptance,
   append-only audit, hashed evidence and scoped canaries always on;
-- every page footer and download action reads `v1.2.0`; the Open Graph card reads 48 / 47 / 36.
+- every page footer and download action read `v1.2.0`; the Open Graph card read 48 / 47 / 36.
 
-The published samples are 1.3.0 output (11 artefacts, 26-entry bundle) and keep their hashes; `samples/index.html` carries a
-provenance note explaining what a 1.2 export of the same engagement contains.
+At 1.2.0 the published samples were 1.2.0 output (11 artefacts, 26-entry bundle) and kept their hashes; `samples/index.html` carried a
+provenance note explaining what a 1.2 export of the same engagement contained.
 
 ## What changed in 1.1.0
 
@@ -205,7 +240,7 @@ content was actualised to the 1.1.0 working tree:
   append-only audit and evidence hashing always on;
 - the catalogue now renders 142 entries (47 catalogue tools, 36 connectors), including the
   offensive-skills library, the new tools and the expanded OSINT set;
-- every page footer and download action reads `v1.1.0`, and the Open Graph card reads
+- every page footer and download action read `v1.1.0`, and the Open Graph card read
   41 / 47 / 36.
 
 ## Technical SEO, feed and per-article cards
@@ -217,11 +252,11 @@ on the home page, `TechArticle` + `BreadcrumbList` on articles, `CollectionPage`
 `ItemList` on the catalogue, articles index and samples). `404.html` is
 `noindex,follow` and is excluded from the sitemap.
 
-- `sitemap.xml` lists all 28 indexable URLs — the 15 original pages plus the guides hub
-  (`priority 0.8`) and the twelve chapters (`priority 0.6`) — with `lastmod 2026-11-28`,
+- `sitemap.xml` lists all 29 indexable URLs — the home page, the 15 section pages and articles, plus the guides hub
+  (`priority 0.8`) and the twelve chapters (`priority 0.6`) — with `lastmod 2026-11-29`,
   `changefreq` and `priority`. 404 is excluded; `samples/reports/**` are downloadable artefacts,
   not indexable pages.
-- `feed.xml` is an Atom feed for the ten articles; article pages and the articles
+- `feed.xml` is an Atom feed for the eleven articles; article pages and the articles
   index advertise it with `<link rel="alternate" type="application/atom+xml">`. The guides are
   not in the feed (they are a navigation path, not dated posts) and do not advertise it.
 - Every guide chapter carries the same per-page head as the articles; the hub and the chapters
@@ -249,12 +284,12 @@ The generated block lives between `BEGIN GENERATED RESOURCES` and `END GENERATED
 
 Every footer carries the released version and the site update date, both hard-coded:
 
-- `dsh-redteam v1.3.0`
-- `site updated 2026-11-28` (`<time datetime="2026-11-28">`)
+- `dsh-redteam v1.4.0`
+- `site updated 2026-11-29` (`<time datetime="2026-11-29">`)
 
 Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 `articles/*.html` and every `guides/*.html` footer in the same commit as the release. The
-version also appears in the header/hero `Download v1.3.0` actions, their `aria-label`s, and
+version also appears in the header/hero `Download v1.4.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
 stays; the `v1.1.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
@@ -262,8 +297,8 @@ published artefacts and also stays.
 
 Release checklist for a version bump:
 
-1. `grep -rn 'v1\.1\.1\|v1\.2\.0' website/ --include='*.html'` — expect no hits; the samples
-   provenance is `v1.1.0`, which is historical.
+1. `grep -rn 'v1\.1\.1\|v1\.2\.0' website/ --include='*.html'` — expect no hits. Older
+   `v1.3.0` strings are allowed only in historical capture/provenance sentences.
 2. Replace the old version in `index.html`, `docs.html`, `resources.html`, `404.html`,
    `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta).
 3. Update `"softwareVersion"` in the `index.html` JSON-LD.
@@ -300,5 +335,5 @@ chrome-headless-shell --headless --disable-gpu --hide-scrollbars \
 
 Keep the card's wording in sync with the page title and description. The hero headline
 ("Red team engagements, not chat logs.") is unchanged; re-render the card whenever a count on
-it changes. The 1.3.0 card reads **51 agent tools · 47 Kali tools · 39 OSINT**. The guides hub
+it changes. The 1.4.0 card reads **54 agent tools · 62 Kali tools · 39 OSINT**. The guides hub
 and every chapter reuse the same `og.png` (`og:image`), so one re-render covers them.

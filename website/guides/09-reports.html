@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Building the report — dsh-redteam field manual",
       "description": "Six formats, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -204,7 +204,7 @@
           <a href="../docs.html"><span class="np-t">Docs</span><span class="np-d">Install, configuration and safety</span></a>
           <a href="../guides/" aria-current="page"><span class="np-t">Guides</span><span class="np-d">The twelve-chapter field manual</span></a>
           <a href="../articles/"><span class="np-t">Articles</span><span class="np-d">Design notes and field notes</span></a>
-          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">145 curated tools and sources</span></a>
+          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">160 curated tools and sources</span></a>
           <a href="../samples/"><span class="np-t">Samples</span><span class="np-d">Reports and the export bundle</span></a>
           <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener"><span class="np-t">Wiki<span class="np-ext" aria-hidden="true">↗</span></span><span class="np-d">Task guides and quick start</span></a>
         </div>
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.3.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.4.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.3.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.3.0</span>
+        <span class="header-cta-label">Download v1.4.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.4.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -361,7 +361,7 @@
         <li><strong>Verdict and severity mix</strong> — the overall posture and the CVSS-derived bands, in text and colour.</li>
         <li><strong>Business issues</strong> — three prioritized statements, each deep-linking to the finding that proves it.</li>
         <li><strong>Findings as primary cards</strong> — severity, confidence, business impact and remediation visible; CVSS breakdown, CWE/OWASP/WSTG mappings, reproduction and references behind a per-finding expander.</li>
-        <li><strong>F-01-style display ids and absolute anchors</strong> — stable labels a client can quote, and in-report links that work from an exported copy.</li>
+        <li><strong>F-01 and A-01 display ids, absolute anchors</strong> — stable labels for findings and assets that a client can quote, and in-report links that work from an exported copy. A title that already contains its display id is not printed twice.</li>
         <li><strong>Supporting analysis collapsed</strong> — methodology, risk posture, compliance, the evidence register and the tool inventory sit behind native expanders on screen and open automatically for print.</li>
       </ul>
       <p>Coverage is worded honestly: “Phases accounted for” reports executed and skipped-by-scope counts rather than implying that every phase was exercised. The JSON model carries the same metrics, including <code>riskIndex</code>, while Markdown, PDF and DOCX print them as tables and prose.</p>
@@ -396,14 +396,14 @@
       </div>
 
       <h2 id="languages-and-rendering">English, Russian and the renderers</h2>
-      <p><code>lang</code> is independent of the UI language: <code>en</code> and <code>ru</code> both produce a complete report from the same state, and the sample set includes all five document formats in both. The PDF writer embeds DejaVuSans as a Type0 font with a ToUnicode map and full Cyrillic coverage; if the font is missing it fails loudly with the expected path and the advice to install <code>fonts-dejavu-core</code>. Set <code>fontPath</code> to another TrueType file if you need a brand font.</p>
+      <p><code>lang</code> is independent of the UI language: <code>en</code> and <code>ru</code> both produce a complete report from the same state, and the sample set includes all five document formats in both. The standalone OSINT brief follows the engagement language too — <code>pentest_osint_report</code> takes no <code>lang</code> parameter, so a Russian engagement gets a Russian brief with localized headings, labels and an <code>html lang="ru"</code>. The PDF writer embeds DejaVuSans as a Type0 font with a ToUnicode map and full Cyrillic coverage; if the font is missing it fails loudly with the expected path and the advice to install <code>fonts-dejavu-core</code>. Set <code>fontPath</code> to another TrueType file if you need a brand font.</p>
       <p>The PDF is a purpose-built writer, not a browser print: headings, paragraphs, lists, code, simple tables and page numbers are supported, complex HTML is flattened by design. The DOCX is A4 with real Word styles, a TOC field that Word populates on open, a PAGE/NUMPAGES footer and PNG evidence; both formats state that priorities and the risk index are recommendations, never client-agreed SLAs.</p>
 
       <h2 id="where-files-land">Where the files land</h2>
       <p>Reports go to <code>$DSH_HOME/redteam/reports/&lt;session&gt;/</code> as <code>&lt;ENGAGEMENT&gt;-&lt;timestamp&gt;.&lt;ext&gt;</code>, mode <code>0600</code>. The panel's Report tab lists generated files with format, size and time and offers a download per row; the completion card keeps the single final action. Nothing is emailed, uploaded or copied outside that directory — the bundle export is the only packaged route out.</p>
       <figure>
-        <img src="../assets/img/report-light.png" alt="Report tab showing the completion card with findings, verified findings and evidence counts, format buttons MD, HTML, PDF, DOCX, JSON and SLIDES, Generate report, Export bundle and the empty generated-files list" width="820" height="1000" loading="lazy">
-        <figcaption><b>Figure 9.2</b> — The Report tab (1.2 capture, 27 November 2026): the completion card at the top (5 findings, 13 evidence, all phases closed), one generation control per format including DOCX, <em>Export bundle (ZIP)</em>, and the generated-files list below. The state is early — no report had been generated in that session yet.</figcaption>
+        <img src="../assets/img/report-14-cover.png" alt="Cover page of the generated 1.4-era HTML report: a confidential lab brief with the engagement id, report date, mode, status, progress, authorized-entry count and classification, the collapsed document-control block and the contents, technical-detail, theme and print controls" width="820" height="1000" loading="lazy">
+        <figcaption><b>Figure 9.2</b> — The generated brief (rendered 29 November 2026 during the 1.4.0 QA round; synthetic <code>QA Round 3 Lab</code> data): the cover carries the engagement id <code>RT-20261127-7C10</code>, report date, mode, status, progress, authorized-entry count and classification, followed by the collapsed document-control block and the <em>Contents</em> / <em>Expand technical detail</em> / <em>Switch theme</em> / <em>Print</em> controls. Findings follow as primary cards with impact and remediation visible. The Report tab that produces this file keeps the completion card, the six format controls and the generated-files list.</figcaption>
       </figure>
 
       <h2 id="review-checklist">Reviewing a report before you hand it over</h2>
@@ -476,7 +476,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></p>
+      <p class="footer-meta">dsh-redteam v1.4.0 · site updated <time datetime="2026-11-29">2026-11-29</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

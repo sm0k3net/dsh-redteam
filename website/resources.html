@@ -104,7 +104,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/resources.html#breadcrumb"
       },
@@ -216,7 +216,7 @@
           <a href="./docs.html"><span class="np-t">Docs</span><span class="np-d">Install, configuration and safety</span></a>
           <a href="./guides/"><span class="np-t">Guides</span><span class="np-d">The twelve-chapter field manual</span></a>
           <a href="./articles/"><span class="np-t">Articles</span><span class="np-d">Design notes and field notes</span></a>
-          <a href="./resources.html" aria-current="page"><span class="np-t">Resources</span><span class="np-d">145 curated tools and sources</span></a>
+          <a href="./resources.html" aria-current="page"><span class="np-t">Resources</span><span class="np-d">160 curated tools and sources</span></a>
           <a href="./samples/"><span class="np-t">Samples</span><span class="np-d">Reports and the export bundle</span></a>
           <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener"><span class="np-t">Wiki<span class="np-ext" aria-hidden="true">↗</span></span><span class="np-d">Task guides and quick start</span></a>
         </div>
@@ -236,10 +236,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.3.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.4.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.3.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.3.0</span>
+        <span class="header-cta-label">Download v1.4.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.4.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -289,7 +289,7 @@
     <button class="chip" type="button" data-res-group="repositories" aria-pressed="false">Repositories and platform</button>
   </div>
 </div>
-<p class="count-line"><span data-res-count>145 resources</span> · catalogue updated 2026-11-28 · review interval 180 days</p>
+<p class="count-line"><span data-res-count>160 resources</span> · catalogue updated 2026-11-29 · review interval 180 days</p>
 <section class="res-group" data-res-group-block id="agent-skills">
   <h2>Agent skills and playbooks <small>13</small></h2>
   <p class="intro">What the agent can actually do in an engagement, and the rules it operates under.</p>
@@ -589,7 +589,7 @@
   </div>
 </section>
 <section class="res-group" data-res-group-block id="tools">
-  <h2>Tools <small>53</small></h2>
+  <h2>Tools <small>68</small></h2>
   <p class="intro">The curated Kali catalogue, installable from the Tool manager, plus candidates for the next revision.</p>
   <div class="res-table">
     <div class="res-row res-head" aria-hidden="true">
@@ -1051,6 +1051,141 @@
       <span class="res-use">Collects Active Directory relationships into BloodHound-compatible JSON.</span>
       <span><span class="tag tag--catalogue">Kali catalogue</span></span>
       <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="linux-exploit-suggester maps a linux kernel/build against public local-privilege-escalation candidates for triage only. gpl-2.0 catalogue kernel matches are candidates, never findings; validate any exploit in the lab.">
+      <span class="res-name">
+        <a href="https://github.com/mzet-/linux-exploit-suggester" rel="noopener">linux-exploit-suggester</a>
+        <span>Kernel matches are candidates, never findings; validate any exploit in the lab.</span>
+      </span>
+      <span class="res-use">Maps a Linux kernel/build against public local-privilege-escalation candidates for triage only.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="penelope shell handler that upgrades, logs and manages authorized sessions with per-session transcripts. mit catalogue bind explicitly to the approved lab address; close every session afterwards.">
+      <span class="res-name">
+        <a href="https://github.com/brightio/penelope" rel="noopener">Penelope</a>
+        <span>Bind explicitly to the approved lab address; close every session afterwards.</span>
+      </span>
+      <span class="res-use">Shell handler that upgrades, logs and manages authorized sessions with per-session transcripts.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="rlwrap gives a line editor and history to a raw netcat/pty shell during stabilization. gpl-2.0 catalogue catalogue name: rlwrap.">
+      <span class="res-name">
+        <a href="https://github.com/hanslub42/rlwrap" rel="noopener">rlwrap</a>
+        <span>Catalogue name: rlwrap.</span>
+      </span>
+      <span class="res-use">Gives a line editor and history to a raw netcat/PTY shell during stabilization.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="nasm assembles the minimal lab-first shellcode artifact and its bad-character check. bsd-2-clause catalogue lab-only until the artifact hash and behaviour are verified.">
+      <span class="res-name">
+        <a href="https://github.com/netwide-assembler/nasm" rel="noopener">NASM</a>
+        <span>Lab-only until the artifact hash and behaviour are verified.</span>
+      </span>
+      <span class="res-use">Assembles the minimal lab-first shellcode artifact and its bad-character check.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">BSD-2-Clause</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="gdb debugs the lab harness and proof-of-concept, confirming registers, control flow and crash state. gpl-3.0 catalogue catalogue name: gdb.">
+      <span class="res-name">
+        <a href="https://www.sourceware.org/gdb/" rel="noopener">GDB</a>
+        <span>Catalogue name: gdb.</span>
+      </span>
+      <span class="res-use">Debugs the lab harness and proof-of-concept, confirming registers, control flow and crash state.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="gcc compiles the reproducible proof-of-concept from source with the recorded mitigation flags. gpl-3.0 catalogue catalogue name: gcc.">
+      <span class="res-name">
+        <a href="https://gcc.gnu.org/" rel="noopener">GCC</a>
+        <span>Catalogue name: gcc.</span>
+      </span>
+      <span class="res-use">Compiles the reproducible proof-of-concept from source with the recorded mitigation flags.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="clang alternative c toolchain for building the poc with sanitizers or cross-target flags. apache-2.0 with llvm-exception catalogue catalogue name: clang.">
+      <span class="res-name">
+        <a href="https://github.com/llvm/llvm-project" rel="noopener">Clang</a>
+        <span>Catalogue name: clang.</span>
+      </span>
+      <span class="res-use">Alternative C toolchain for building the PoC with sanitizers or cross-target flags.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">Apache-2.0 WITH LLVM-exception</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="gnu make replays the poc build deterministically from the recorded makefile. gpl-3.0 catalogue catalogue name: make.">
+      <span class="res-name">
+        <a href="https://www.gnu.org/software/make/" rel="noopener">GNU Make</a>
+        <span>Catalogue name: make.</span>
+      </span>
+      <span class="res-use">Replays the PoC build deterministically from the recorded Makefile.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-3.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="git clones and pins the exact advisory/poc revision used for the lab build. gpl-2.0 catalogue catalogue name: git. pin a commit; never build from a floating branch.">
+      <span class="res-name">
+        <a href="https://github.com/git/git" rel="noopener">Git</a>
+        <span>Catalogue name: git. Pin a commit; never build from a floating branch.</span>
+      </span>
+      <span class="res-use">Clones and pins the exact advisory/PoC revision used for the lab build.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="valgrind detects memory errors and invalid reads/writes while validating the lab poc. gpl-2.0 catalogue catalogue name: valgrind.">
+      <span class="res-name">
+        <a href="https://valgrind.org/" rel="noopener">Valgrind</a>
+        <span>Catalogue name: valgrind.</span>
+      </span>
+      <span class="res-use">Detects memory errors and invalid reads/writes while validating the lab PoC.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">GPL-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="afl++ coverage-guided fuzzing of the in-scope parser inside the lab harness. apache-2.0 catalogue catalogue name: afl++ (binary afl-fuzz). rate and runtime are bounded by the fuzz plan.">
+      <span class="res-name">
+        <a href="https://github.com/AFLplusplus/AFLplusplus" rel="noopener">AFL++</a>
+        <span>Catalogue name: afl++ (binary afl-fuzz). Rate and runtime are bounded by the fuzz plan.</span>
+      </span>
+      <span class="res-use">Coverage-guided fuzzing of the in-scope parser inside the lab harness.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">Apache-2.0</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="pwntools writes the deterministic exploit harness: offsets, packing, rop chains and lab interaction. mit catalogue kali package python3-pwntools; imports as pwn.">
+      <span class="res-name">
+        <a href="https://github.com/Gallopsled/pwntools" rel="noopener">pwntools</a>
+        <span>Kali package python3-pwntools; imports as pwn.</span>
+      </span>
+      <span class="res-use">Writes the deterministic exploit harness: offsets, packing, ROP chains and lab interaction.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">MIT</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="ropgadget enumerates gadgets in the in-scope binary to build a rop chain in the lab. bsd-3-clause catalogue catalogue name: ropgadget.">
+      <span class="res-name">
+        <a href="https://github.com/JonathanSalwan/ROPgadget" rel="noopener">ROPgadget</a>
+        <span>Catalogue name: ropgadget.</span>
+      </span>
+      <span class="res-use">Enumerates gadgets in the in-scope binary to build a ROP chain in the lab.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">BSD-3-Clause</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="checksec reads nx, pie, canary, relro and fortify so the poc matches the real mitigations. bsd-3-clause catalogue catalogue name: checksec; feeds the build plan mitigation block.">
+      <span class="res-name">
+        <a href="https://github.com/slimm609/checksec.sh" rel="noopener">checksec</a>
+        <span>Catalogue name: checksec; feeds the build plan mitigation block.</span>
+      </span>
+      <span class="res-use">Reads NX, PIE, canary, RELRO and fortify so the PoC matches the real mitigations.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">BSD-3-Clause</span>
+    </div>
+    <div class="res-row" data-res-row data-group="tools" data-search="mingw-w64 cross-compiles windows pocs and payload stubs from the linux lab. zpl-2.1 catalogue catalogue name: mingw-w64 (binary x86_64-w64-mingw32-gcc).">
+      <span class="res-name">
+        <a href="https://github.com/mingw-w64/mingw-w64" rel="noopener">mingw-w64</a>
+        <span>Catalogue name: mingw-w64 (binary x86_64-w64-mingw32-gcc).</span>
+      </span>
+      <span class="res-use">Cross-compiles Windows PoCs and payload stubs from the Linux lab.</span>
+      <span><span class="tag tag--catalogue">Kali catalogue</span></span>
+      <span class="res-lic">ZPL-2.1</span>
     </div>
   </div>
 </section>
@@ -1713,7 +1848,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></p>
+      <p class="footer-meta">dsh-redteam v1.4.0 · site updated <time datetime="2026-11-29">2026-11-29</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

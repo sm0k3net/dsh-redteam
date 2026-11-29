@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/10-export-bundle.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "The archived export bundle — dsh-redteam field manual",
       "description": "What is inside the deterministic ZIP, how the manifest and checksums work, where it lands, how to verify it, and what it deliberately does not contain.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -204,7 +204,7 @@
           <a href="../docs.html"><span class="np-t">Docs</span><span class="np-d">Install, configuration and safety</span></a>
           <a href="../guides/" aria-current="page"><span class="np-t">Guides</span><span class="np-d">The twelve-chapter field manual</span></a>
           <a href="../articles/"><span class="np-t">Articles</span><span class="np-d">Design notes and field notes</span></a>
-          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">145 curated tools and sources</span></a>
+          <a href="../resources.html"><span class="np-t">Resources</span><span class="np-d">160 curated tools and sources</span></a>
           <a href="../samples/"><span class="np-t">Samples</span><span class="np-d">Reports and the export bundle</span></a>
           <a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener"><span class="np-t">Wiki<span class="np-ext" aria-hidden="true">↗</span></span><span class="np-d">Task guides and quick start</span></a>
         </div>
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.3.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.4.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.3.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.3.0</span>
+        <span class="header-cta-label">Download v1.4.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.4.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -291,7 +291,7 @@
 
       <h2 id="what-it-is">One archive, everything in it</h2>
       <p><code>pentest_export_bundle</code> requires an accepted Rules of Engagement and assembles the whole project into a single deterministic ZIP: narrative reports, evidence vault files, the findings table in CSV and JSON, engagement state, audit trail, tool runs, a process record, and a SARIF log. It then adds <code>manifest.json</code>, <code>README.txt</code> and <code>sha256sums.txt</code> so a recipient can verify what they received without trusting the narrative.</p>
-      <p>Three parameters only: <code>formats</code> (any of <code>md</code>, <code>html</code>, <code>json</code>, <code>pdf</code>, <code>slides</code>, <code>docx</code>), <code>lang</code> (<code>en</code> or <code>ru</code>) and a free-text <code>note</code> written into the README. With no <code>formats</code>, the engine exports <code>md</code>, <code>html</code>, <code>json</code>, <code>pdf</code> and <code>docx</code>. For the vault alone, <code>pentest_evidence_package</code> builds a smaller ZIP with <code>manifest.json</code>, <code>README.txt</code>, <code>sha256sums.txt</code> and the evidence under <code>files/</code>; the bundle is the full-project variant, not a replacement. The build measured on 28 November 2026 ships 51 agent tools, a 47-entry Kali catalogue and 39 OSINT connectors — the sources a bundle's tool inventory and findings come from.</p>
+      <p>Three parameters only: <code>formats</code> (any of <code>md</code>, <code>html</code>, <code>json</code>, <code>pdf</code>, <code>slides</code>, <code>docx</code>), <code>lang</code> (<code>en</code> or <code>ru</code>) and a free-text <code>note</code> written into the README. With no <code>formats</code>, the engine exports <code>md</code>, <code>html</code>, <code>json</code>, <code>pdf</code> and <code>docx</code>. For the vault alone, <code>pentest_evidence_package</code> builds a smaller ZIP with <code>manifest.json</code>, <code>README.txt</code>, <code>sha256sums.txt</code> and the evidence under <code>files/</code>; the bundle is the full-project variant, not a replacement. The build measured on 29 November 2026 ships 54 agent tools, a 62-entry Kali catalogue and 39 OSINT connectors — the sources a bundle's tool inventory and findings come from.</p>
       <p>Caps are enforced rather than warned about: 64 MiB per entry, 4000 entries, up to 1000 evidence records, and a SARIF log capped at 1000 results. Zero-byte entries are skipped, unreadable vault files are skipped and reported back in <code>skipped</code>, and duplicate names are suffixed (<code>-2</code>) instead of overwriting. A slides outline and a Markdown report both end in <code>.md</code>, which is why a bundled slides file is renamed <code>.slides.md</code>.</p>
 
       <h2 id="archive-layout">The archive layout</h2>
@@ -311,7 +311,7 @@
           </tbody>
         </table>
       </div>
-      <p>The sample set was produced by v1.3.0: it carries <code>findings/findings.sarif</code> (three results, three CWE rules) and the recorded audit trail; <code>state/report-model.json</code> is written only when an export supplies the model, which the default engine path does not. Evidence is grouped by kind — <code>tool-output/</code>, <code>json/</code>, <code>http/</code>, <code>screenshot/</code> — and each file is named <code>&lt;evidenceId&gt;-&lt;slug&gt;.&lt;ext&gt;</code>, so a register row can be matched to a file by id alone. <code>findings.csv</code> carries one row per finding with severity, CVSS, vector, CWE, OWASP, WSTG, asset, phase, status, the exploited flag, evidence refs, remediation and impact — the same columns a GRC import expects.</p>
+      <p>The published report set was produced by v1.3.0 and the bundle was rebuilt by v1.4.0 from the same stored state: it carries <code>findings/findings.sarif</code> (three results, three CWE rules) and the recorded audit trail; <code>state/report-model.json</code> is written only when an export supplies the model, which the default engine path does not. Evidence is grouped by kind — <code>tool-output/</code>, <code>json/</code>, <code>http/</code>, <code>screenshot/</code> — and each file is named <code>&lt;evidenceId&gt;-&lt;slug&gt;.&lt;ext&gt;</code>, so a register row can be matched to a file by id alone. <code>findings.csv</code> carries one row per finding with severity, CVSS, vector, CWE, OWASP, WSTG, asset, phase, status, the exploited flag, evidence refs, remediation and impact — the same columns a GRC import expects.</p>
       <figure>
         <svg class="dgm" viewBox="0 0 720 300" role="img" aria-labelledby="fig102t">
           <title id="fig102t">Bundle tree: metadata files at the root, then reports, evidence by kind, findings, state and process directories</title>
@@ -472,7 +472,7 @@ jq -r '.files[] | "\(.sha256)  \(.name)"' \
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.3.0 · site updated <time datetime="2026-11-28">2026-11-28</time></p>
+      <p class="footer-meta">dsh-redteam v1.4.0 · site updated <time datetime="2026-11-29">2026-11-29</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>
