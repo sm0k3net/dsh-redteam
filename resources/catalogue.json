@@ -86,7 +86,7 @@
           "id": "report-generation-skill",
           "name": "Report generation skill",
           "url": "https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md#report",
-          "usedFor": "Renders the deliverable from the stored graph, findings, approvals and audit trail — never from model memory — in six formats (md, html, json, pdf, docx, slides) and two languages.",
+          "usedFor": "Renders the deliverable from the stored graph, findings, approvals and audit trail \u2014 never from model memory \u2014 in six formats (md, html, json, pdf, docx, slides) and two languages.",
           "integration": "bundled",
           "license": "MIT (this repository)"
         },
@@ -140,7 +140,7 @@
           "id": "skills-library",
           "name": "Offensive-skills library",
           "url": "https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md",
-          "usedFor": "Supplies 20 auditable playbooks with phase, steps, tools and ATT&CK/WSTG references through pentest_skills.",
+          "usedFor": "Supplies 23 auditable playbooks with phase, steps, tools and ATT&CK/WSTG references through pentest_skills.",
           "integration": "doctrine",
           "license": "MIT (this repository)",
           "notes": "Playbooks inform the operator; they never execute a tool or create a finding."
@@ -328,7 +328,7 @@
           "url": "https://github.com/six2dez/OneListForAll",
           "usedFor": "Consolidated web-fuzzing dictionary ('rockyou for web fuzzing') for directory and parameter discovery.",
           "integration": "recommended",
-          "license": "Unclear — verify before bundling",
+          "license": "Unclear \u2014 verify before bundling",
           "repo": "six2dez/OneListForAll",
           "notes": "Repo ships no LICENSE file; ~418 category lists (~930 MB), 6 files omitted for size."
         },
@@ -364,7 +364,7 @@
           "url": "https://weakpass.com/",
           "usedFor": "Public password-wordlist and hash-lookup service offering large cracked-password collections for authorized cracking.",
           "integration": "recommended",
-          "license": "Unclear — site terms apply",
+          "license": "Unclear \u2014 site terms apply",
           "notes": "No open licence stated; service terms govern download and reuse."
         }
       ]
@@ -1664,7 +1664,7 @@
           "reviewedAt": "2026-11-27",
           "maintenance": "active",
           "id": "kb-ptes",
-          "name": "PTES — Penetration Testing Execution Standard",
+          "name": "PTES \u2014 Penetration Testing Execution Standard",
           "url": "https://github.com/pentest-standard/docs",
           "usedFor": "The nine-phase engagement model the plugin enforces, with objectives and deliverables per phase.",
           "integration": "knowledge",
@@ -1780,7 +1780,7 @@
           "url": "https://www.revshells.com/",
           "usedFor": "Online generator for reverse and bind shell one-liners across languages and encodings.",
           "integration": "recommended",
-          "license": "Unclear — web service, no licence stated",
+          "license": "Unclear \u2014 web service, no licence stated",
           "notes": "Client-side generator with no stated licence; treat output as untrusted."
         }
       ]

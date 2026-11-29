@@ -38,7 +38,7 @@ What the agent can actually do in an engagement, and the rules it operates under
 | [WSTG test selection](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_methodology) | Recommends WSTG v4.2 tests for an asset type or technology and links them to intents so coverage can be computed. | Knowledge | CC-BY-SA-4.0 (WSTG data) | active | 2026-11-27 |
 | [HexStrike AI](https://github.com/0x4m4/hexstrike-ai)<br><sub>Third-party project; review its prompts and shell permissions before use.</sub> | MCP server exposing security tooling to AI agents; reference pattern for agent-to-tool integration. | Recommended | MIT | active | 2026-11-27 |
 | [PentAGI](https://github.com/vxcontrol/pentagi)<br><sub>Third-party; run only in isolated infrastructure with explicit authorization.</sub> | Autonomous multi-agent penetration testing system; reference architecture for agent-run engagements. | Recommended | MIT | active | 2026-11-27 |
-| [Offensive-skills library](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md)<br><sub>Playbooks inform the operator; they never execute a tool or create a finding.</sub> | Supplies 20 auditable playbooks with phase, steps, tools and ATT&CK/WSTG references through pentest_skills. | Agent doctrine | MIT (this repository) | active | 2026-11-27 |
+| [Offensive-skills library](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md)<br><sub>Playbooks inform the operator; they never execute a tool or create a finding.</sub> | Supplies 23 auditable playbooks with phase, steps, tools and ATT&CK/WSTG references through pentest_skills. | Agent doctrine | MIT (this repository) | active | 2026-11-27 |
 
 ## Wordlists and dictionaries
 
