@@ -16,7 +16,7 @@ operator responsibilities.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (51 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope, approve its own proposal |
+| **Agent** (54 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope, approve its own proposal |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -39,7 +39,10 @@ to DEFAULT does not disable scope enforcement, audit or the report disclaimer.
 ## Approvals
 
 A gated call creates a request only after the target passed the scope check, so an out-of-scope
-command never reaches the queue. The card shows tool, command, target, phase, rationale and impact.
+command never reaches the queue. Since 1.4.0 that check also covers **tool arguments**: a
+target-shaped value inside `args` (`-u`, `--target`, `--flag=value`, `-h8.8.8.8`, a URL,
+`//host/share`, a bare IP/CIDR or domain) is validated the same way and audited as `scope_denied`,
+and indirect host files (`-iL`, `--input-file`, `--host-file`) are refused outright. The card shows tool, command, target, phase, rationale and impact.
 
 | Decision | Effect |
 |---|---|
@@ -91,6 +94,32 @@ check the base URL, and OSINT requires an accepted RoE.
   accepted RoE, and starts a new engagement id with no findings, tool runs, reports, plan or team
   board. Both actions are operator-only and audited.
 
+## Post-exploitation gates
+
+Privilege escalation, shells and exploit campaigns add checks rather than exceptions. All three
+require an accepted RoE and an active engagement, and every command they plan still runs through
+`pentest_exec`, so the scope, category and approval gates apply exactly as they do anywhere else.
+
+| Surface | Phase gate | Extra refusals |
+|---|---|---|
+| `pentest_privesc` | `privilege-escalation` only | Unknown OS family; metadata endpoints and CIDR literals as targets; persistence/destructive constraints; kernel paths without `maxRisk: 'high'` + `allowKernelExploits`; file writes, service restarts and credential access are opt-in |
+| `pentest_shell` | `exploitation` only | Wildcard listener bindings; a public listener without an explicit address **and** an operator actor; persistence, propagation, destructive or credential-theft objectives; custom shellcode without a lab evidence id |
+| `pentest_exploit_campaign` | `exploitation` only | Destructive/DoS/ransomware/propagation/exfiltration intent; `destructive`/`persistence` candidates; destructive command templates; fuzz paths outside `artifactRoot`; public lab endpoints; more than 20 candidates / 12 lanes / 5 attempts / 12 rounds; `autoExecute: true` |
+
+Each module runs its own safety flags before the engine's, and both must agree. `denied`,
+`approval-pending`, `out-of-scope`, `unstable`, `detected` and `timed-out` are terminal: the path
+stops and is recorded, never retried in a loop.
+
+**Cleanup is an obligation, not a suggestion.** A shell plan carries six mandatory cleanup steps
+(close sessions, stop the listener, remove artifacts, restore the target, restore the terminal,
+verify no persistence); a privilege-escalation plan ends in a cleanup stage with a post-state check
+and a no-artifact confirmation. A campaign's summary reports `cleanupDone` and the release criteria
+are a proven, reproduced proof plus a clean target.
+
+**Lab-first proof.** A campaign's PoC build plan is lab-first by construction: the harness target is
+restricted to loopback/private ranges, `labVerified` is only true with a lab evidence id, and custom
+shellcode is refused without one. Kernel exploitation and any unvalidated PoC stay lab-only.
+
 ## Assurance surfaces
 
 The assurance tools prove less, not more: they read stored state and never widen the authorization
@@ -126,6 +155,10 @@ and says `draft:true` until closure.
 - Each capture is written once under `$DSH_HOME/redteam/evidence/<session>/<id>/` with a per-record
   `meta.json` and a SHA-256 over the stored bytes.
 - Nothing overwrites a record; a session manifest and an append-only `manifest.jsonl` keep the index.
+- **Every kind is redacted by default** (1.4.0): plain-text, JSON, note and tool-output records are
+  scrubbed of authorization headers, `password`/`token`/`api_key`-style assignments, AWS keys,
+  private-key blocks and JWTs before they are written. No agent tool can disable it; `redact: false`
+  exists only on the vault's internal API. File bytes are copied verbatim.
   The ZIP package adds `manifest.json`, a `README.txt` disclaimer and `sha256sums.txt`, so a third
   party can verify the hand-off without trusting the report.
 - Paths accepted by the vault and the bridge are resolved and must stay inside `$DSH_HOME/redteam/`.
@@ -167,6 +200,9 @@ public issue with a working exploit.
 - [Engagement and graph](Engagement-and-Graph) — phase order and completion
 - [OSINT](OSINT) — passive enrichment and data egress
 - [Exploitation loop](Exploitation) — approval-aware exploitation
+- [Privilege escalation](Privilege-Escalation) — the phase gate and opt-in risk constraints
+- [Shells and listeners](Shells) — listener binding and the cleanup contract
+- [Exploit campaigns](Exploit-Campaigns) — lanes, caps and hard stops
 - [Evidence and reports](Evidence-and-Reports) — integrity and hand-off
 - [docs/SAFETY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md)
 - [Field manual: scope, RoE and security modes](https://sm0k3net.github.io/dsh-redteam/guides/03-scope-and-modes.html)

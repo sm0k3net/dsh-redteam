@@ -35,7 +35,7 @@ OSINT gates · evidence · credentials · example profiles · verification.
 | `containerName` | string | `dsh-redteam-kali` | Plugin-owned container name, labeled `dsh.redteam=1`. |
 | `image` | string | `kalilinux/kali-rolling` | Image used at creation and pull time. |
 | `containerWordlistDir` | string | `/opt/redteam/wordlists` | Directory inside the container that lists are synced into. |
-| `allowHostFallback` | boolean | `true` | Run tools already on the host `PATH` when Docker is unavailable. Install and remove never fall back. |
+| `allowHostFallback` | boolean | `true` | Run tools already on the host `PATH` when Docker is unavailable. Install and remove never fall back, and `pentest_exec` refuses an explicit `runtime: \"host\"` when this is `false` (since 1.4.0) instead of using the host executor. |
 
 ## Hardening and resource limits
 

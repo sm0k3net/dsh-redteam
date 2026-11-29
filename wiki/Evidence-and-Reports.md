@@ -51,14 +51,23 @@ If the manifest is corrupt or missing, the vault scans the record directories, r
 
 ## Redaction
 
-Text is redacted before it is written, not when it is displayed:
+Text is redacted before it is written, not when it is displayed — and since 1.4.0 **every kind** is
+redacted by default, not just HTTP captures:
 
 - header values for `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie` and `X-Api-Key`
   become `<redacted>`, with the header name kept;
 - query values whose name looks like token, `api_key`, `key` or `password` are masked;
+- `password`/`token`/`api_key`-style assignments, AWS keys, private-key blocks and JWTs are masked in
+  any text, JSON, note or tool-output record;
 - metadata strings pass through the same text redaction;
-- binary evidence, such as a screenshot, is never rewritten; the record says whether redaction was
-  applied (`redacted: true`) and `sensitive` is set when it was.
+- the opt-out (`redact: false`) exists only on the vault's internal API — no agent tool can disable
+  it — so an unredacted blob is always an operator-side decision;
+- binary evidence, such as a screenshot or a copied file, is never rewritten; the record says
+  whether redaction was applied (`redacted: true`) and `sensitive` is set when it was.
+
+The graph has the same boundary: a finding's title, detail, asset, evidence, impact and remediation
+are scrubbed of the same shapes before they are stored, so a secret pasted into `pentest_add_finding`
+does not reach the store, the report or a bundle.
 
 ## Manifest layout and the ZIP package
 

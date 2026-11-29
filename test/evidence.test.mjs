@@ -490,8 +490,8 @@ test('redacts HTTP header values and URL secrets in text, meta and target, never
   // Non-HTTP kinds are not redacted by default.
   const plain = vault.add({ sessionId: 's_redact', kind: 'text', title: 'Plain', text: raw });
   assert.equal(plain.ok, true);
-  assert.equal(plain.record.redacted, false);
-  assert.match(fs.readFileSync(path.join(vaultRoot, 's_redact', plain.record.file), 'utf8'), /supersecret/);
+  assert.equal(plain.record.redacted, true);
+  assert.doesNotMatch(fs.readFileSync(path.join(vaultRoot, 's_redact', plain.record.file), 'utf8'), /supersecret/);
 
   // File bytes are copied verbatim even when redaction is requested.
   const secretFile = path.join(artifactsDir, 'secret.txt');

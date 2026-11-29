@@ -17,7 +17,7 @@ DSH Host (Node)
     Engine     phases, graph, gates, approvals, exec, evidence, reports
     services   kali · wordlists · wordlist-ai · scope-ai · osint · keys · methodology
                browser · web-audit · api-pentest · api-fuzz · evidence · report/docx/pdf · bundle
-    tools.js   51 pentest_* tools
+    tools.js   54 pentest_* tools
     api.js     /dsh-redteam/* routes
         ▲  HTTP + SSE, same origin
 Browser (DSH Web UI)
@@ -38,11 +38,11 @@ sessions and timers.
 | `store.js`, `domain.js` | Per-session JSON, atomic writes, append-only JSONL, plus node/edge/phase vocabulary. |
 | `engine.js` | Snapshot assembly, phase gates, node/edge operations, approvals, execution, evidence capture, reports, completion checklist. |
 | `scope.js` | Host, domain, CIDR and exclusion matching; blocked schemes and metadata addresses. |
-| `tools.js` | The 51 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
+| `tools.js` | The 54 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
 | `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
 | `kali.js` | Docker lifecycle, argv-only exec, catalog, apt search/install, host fallback, process tracking. |
 | `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
-| `skills.js` | 20 offensive-security playbooks with validated ATT&CK/WSTG references and deterministic list/get/recommend selectors; never executes a tool. |
+| `skills.js` | 23 offensive-security playbooks with validated ATT&CK/WSTG references and deterministic list/get/recommend selectors; never executes a tool. |
 | `scope-ai.js` | Strict-JSON scope/RoE draft through the Host model route; local validation, metadata refusal, redaction; never writes the store. |
 | `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception; JS dialogs are dismissed and timed-out snapshots retry once. |
 | `web-audit.js` | Bounded fetch assessment: headers, cookies, forms, technology, endpoints, safe probes. |
@@ -58,6 +58,10 @@ sessions and timers.
 | `oob.js` | Local OOB canary state: unguessable tokens, TTL, hit dedupe and caps; the Host route feeds hits. |
 | `planner.js` | One plan with steps, dependencies, budgets and `maxParallel`, plus a deterministic critic. |
 | `team.js` | Nine-role team plan, dependency-ordered task board, focus/reassign/handoff and delegation prompts. |
+| `exploitation.js` | Bounded single-exploit loop: candidates, attempts, classification, adapt/pivot/confirm and role prompts. |
+| `privesc.js` | Privilege-escalation planner: 22 host signals, six enforced stages, read-only-first validation, a capped step machine, redacted summaries and two delegation roles. Pure: never executes, reads the clock or mutates input. |
+| `shells.js` | Authorized shell/listener planner: direction, five transports, four listener patterns, 20 placeholders-only payload patterns, stabilization, cleanup and classification. Pure; embeds no working shellcode. |
+| `exploit-ops.js` | Exploit campaign engine: five lanes, deterministic scheduler, fuzz plan, lab-first build plan, run/adapt loop, summary and six role tasks. Pure; never auto-executes. |
 | `sarif.js` | Pure SARIF 2.1.0 exporter with CWE rules, OWASP/WSTG tags, CVSS and stable fingerprints. |
 | `retest.js` | Offline replay planner/evaluator for GET/HEAD/POST over HTTP(S), with destructive-path refusal. |
 
@@ -134,7 +138,7 @@ The client registers a tab type (`dsh-redteam/panel`, kind `redteam`) through
 per page load when an engagement starts or an approval is pending. `useSnapshot` subscribes to
 `/stream` with polling fallback every five seconds; strings go through `RT.t(lang, key)`.
 
-## Sixteen security invariants
+## Nineteen security invariants
 
 1. No agent path to operator authority: RoE, mode and approvals are operator actions only.
 2. No execution without scope and an accepted RoE: every acting entry point checks first.
@@ -157,23 +161,33 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
 15. Identity data is not credential storage: only whitelisted fields persist and bundles never
     carry secrets.
 16. The plan is advisory and the critic deterministic; budget overruns are reported, never clamped.
+17. Tool arguments are scope: a target hidden in `args` is validated like `target`, an out-of-scope
+    address is refused and audited, and indirect host files (`-iL`, `--input-file`) are refused.
+18. Secrets are redacted at every store boundary — graph fields and every evidence kind — before
+    they are written; the vault opt-out never exists on an agent tool.
+19. Proof is reproduced before it is claimed: an exploitation round must be the next one, a
+    confirmation needs real vault evidence and a prior success, and a campaign lane changes exactly
+    one variable per retry.
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 714 cases (712 passing, 0 failing, 2 environment-dependent skips)
+`node --test test/*.test.mjs` runs 807 cases (806 passing, 0 failing, 1 environment-dependent skip)
 with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
 normalization with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
 report format including DOCX structure and the PDF text layer, the deterministic bundle, topology
 layout, client components under a React shim, and browser flows that skip when Chromium is absent.
 Tests never touch the network or a real container; the opt-in live Docker check
-(`test/docker-live.test.mjs`) runs only with `REDTEAM_DOCKER_TEST=1`. CI runs on Node 20
+(`test/docker-live.test.mjs`) runs only with `REDTEAM_DOCKER_TEST=1` and is the one skip. CI runs on Node 20
 and 22, rebuilds the client artifact, fails on drift, and syntax-checks both entries.
 
 ## Related
 
-- [Agent tools](Agent-Tools) — the 51 tools by area
+- [Agent tools](Agent-Tools) — the 54 tools by area
 - [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges
 - [Team and planning](Team-and-Planning) — plan, roles and the critic
 - [Exploitation loop](Exploitation) — the bounded loop and its caps
+- [Privilege escalation](Privilege-Escalation) — the six-stage escalation planner
+- [Shells and listeners](Shells) — shell, listener and shellcode planning
+- [Exploit campaigns](Exploit-Campaigns) — lanes, scheduler and the run/adapt loop
 - [docs/ARCHITECTURE.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md)

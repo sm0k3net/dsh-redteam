@@ -9,6 +9,8 @@ Everything the operator can do in the Red Team panel, in the order a real engage
 - [Drawers](#drawers)
 - [Assurance and verification](#assurance-and-verification)
 - [Workflows](#workflows)
+  (recon, web, API, [privilege escalation](#privilege-escalation-after-a-foothold),
+  [shells](#authorized-shell-for-proof), [campaigns](#parallel-exploit-campaign), closing)
 - [Appearance and languages](#appearance-and-languages)
 - [Known behaviours](#known-behaviours)
 
@@ -361,6 +363,21 @@ in result properties, stable fingerprints and evidence ids. Bodies, headers and 
 never exported, and credential-shaped query values are scrubbed. `write: false` returns the log
 without a file. Every bundle also carries `findings/findings.sarif`.
 
+### Post-exploitation workflows
+
+Privilege escalation, shells and exploit campaigns have **no dedicated tab** — they are agent
+workflows, and the panel keeps its eight tabs and eight drawers. What you get as the operator:
+
+- every planned command still arrives as a normal Safe-mode approval card (categories `privesc` and
+  `exploitation`) with tool, target, rationale and impact;
+- each recorded step lands in **Activity** and **Audit** as it happens, so the history is visible
+  while the engagement runs;
+- the plan, the step history and the summary are read with the tool's `status` action, which the
+  agent can call at any time and which you can ask for in plain language ("show the privilege
+  escalation status");
+- the evidence each step requires is collected through the usual vault (`pentest_evidence_add` or
+  auto-captured tool output), so it appears in the **Evidence** drawer and in the report.
+
 ### Plan and critic
 
 `pentest_plan` stores one plan with an objective, steps, dependencies and tool/token/minute
@@ -397,6 +414,53 @@ estimated token count; a hard overrun is reported, never silently clamped. The p
 4. `pentest_api_fuzz` one parameter at a time, respecting the target's tolerance: start with a
    small `maxRequests` and low `ratePerSecond`, read the anomalies, then widen.
 5. Record findings; the exchanges are already in Evidence.
+
+### Privilege escalation after a foothold
+
+1. The engagement must be in the `privilege-escalation` phase; move it there normally.
+2. Agent: `pentest_privesc { action: "plan", target, host: { os, osVersion, user, shell } }` — the
+   plan ranks 22 signals by priority, configuration before kernel, and defers anything above the
+   allowed risk.
+3. Enumerate first (PEASS/linpeas/winPEAS, `pspy`, GTFOBins) and record the real output; triage
+   picks the next signal.
+4. Validate with the signal's documented read-only check. The observation is classified
+   `confirmed`, `candidate`, `rejected` or `inconclusive`, and the tool returns the next step.
+5. Only then approve the exploit path — one least-impact technique, one variable at a time — and
+   reproduce the elevated proof once before the finding is called exploited.
+6. Clean up: remove tools/files, restore any changed unit or task, close the session, and record
+   the post-state check. `cleanupDone` is required before the path closes.
+
+File writes, service restarts, credential access and kernel exploits are opt-in constraints: they
+are refused unless the plan was created with them allowed, and kernel paths additionally need
+`maxRisk: "high"`, a lab proof and a separate approval.
+
+### Authorized shell for proof
+
+1. Engagement in the `exploitation` phase, with a shell explicitly authorized in the RoE.
+2. Agent: `pentest_shell { action: "plan", target, direction: "auto", transport: "tcp" }` — the
+   plan picks reverse or bind from the egress/inbound hints and builds the listener patterns.
+3. Review the listener: it must bind an explicit private address. A public listener needs your
+   explicit opt-in, and a wildcard binding is refused outright.
+4. Generate the payload in the lab, hash it, then deliver it. Custom shellcode is refused without
+   a lab evidence id.
+5. Record the result: `shell`, `partial`, `no-connection`, `filtered`, `unstable`, … The tool
+   returns the next action, and `unstable`/`detected`/`denied` stop the workflow.
+6. Stabilize only as needed, collect the minimum proof, then close every session, stop the
+   listener, remove artifacts and confirm no persistence. The plan carries all six steps.
+
+### Parallel exploit campaign
+
+1. Engagement in the `exploitation` phase; the objective must be a proof, not a data grab.
+2. Agent: `pentest_exploit_campaign { action: "plan", target, objective, candidates,
+   maxParallel: 3 }` — five lanes with a schedule that starts the read-only research lane first.
+3. Advance lanes as work completes (`record` each real run); the scheduler never exceeds
+   `maxParallel`, never runs two writers in one scope and never duplicates a candidate or command.
+4. The fuzz plan and the build plan are bounded and lab-first: the harness target is loopback or
+   private only, and the build is reproducible with a SHA-256 manifest.
+5. A run returns `attempt`, `retry` (one changed variable), `pivot`, `confirm`, `install-tool` or
+   `stop`; a denial, a WAF block, instability or a fabricated observation stops the campaign.
+6. Close with an evidenced, reproduced proof and a clean target; the summary reports
+   `proof-confirmed` and `cleanupDone`.
 
 ### Closing an engagement
 

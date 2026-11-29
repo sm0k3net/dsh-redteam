@@ -436,3 +436,16 @@ test('object-valued NS/MX records are extracted, not stringified', () => {
   assert.deepEqual(domain.mx, ['mail.example.com'])
   assert.ok(model.hostnames.includes('hera.ns.cloudflare.com'))
 })
+
+test('Russian OSINT report localizes headings and html lang', () => {
+  const model = buildOsintReportModel({ scope: { engagementId: 'T', targets: [], cidrs: [], domains: ['example.com'], exclusions: [] } }, { lang: 'ru' })
+  const html = renderOsintHtml(model)
+  assert.match(html, /<html lang="ru">/)
+  assert.match(html, /Область и авторизация/)
+  assert.match(html, /Домены и хосты/)
+  assert.match(html, /OSINT-отчёт/)
+  assert.match(html, /Поле/)
+  const md = renderOsintMarkdown(model)
+  assert.match(md, /Сводка/)
+  assert.match(md, /Ограничения/)
+})

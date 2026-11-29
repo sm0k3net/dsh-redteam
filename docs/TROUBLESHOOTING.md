@@ -318,6 +318,22 @@ the category and the instruction are sent. The non-AI wordlists keep working in 
 Reports are written once with create-exclusive semantics and never overwritten; a repeat
 generation creates a new file with a numeric suffix.
 
+## Post-exploitation workflows
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `A privilege-escalation plan requires the privilege-escalation phase` | Earlier phase | Move the engagement forward with `pentest_set_phase`; phases advance one step at a time. |
+| `unknown os family` | The host context named an OS the module does not normalize | Pass `os: "linux"` or `"windows"` (aliases such as `ubuntu`, `rhel`, `win` are accepted). |
+| `Expected round N; received M` | A step was recorded out of order | Record rounds sequentially or omit `round` and let the engine assign it. |
+| `constraint-blocked` after a confirmed signal | The exploit needs file writes, a service restart or credential access that the plan did not allow | Re-plan with the matching `constraints` key only if the RoE permits it; the confirmed misconfiguration stays recorded either way. |
+| `A shell plan requires the exploitation phase` | Same phase rule | Advance to `exploitation`; a shell workflow is exploitation-class. |
+| `A public listener requires operator approval` | An agent passed `allowPublicListener: true` | Keep the listener on loopback or an explicit private lab address; only the operator can opt in. |
+| `custom shellcode requires a verified lab run` | `shellcode: "custom"` without lab evidence | Run the artifact in the disposable lab and pass `shellcode: { verified: true, evidenceId }`. |
+| `An exploit campaign requires the exploitation phase` | Phase gate | Advance the phase; a campaign also needs a plan before a round. |
+| `The exploit campaign is stopped` | A round was denied or hit a hard stop | Start a new campaign; a denial is final. |
+| `outside the engagement scope` from `pentest_exec` | An address inside the tool's `args` is not in scope | Pass in-scope arguments or have the operator expand the scope deliberately; `-iL`/`--input-file` are refused by design. |
+| `Host runtime is disabled by configuration` | `allowHostFallback: false` | Start Docker and use the container, or set the key back to `true`. |
+
 ## State directory permissions
 
 **Symptom.** `EACCES` or `EPERM` when saving state, evidence or reports; the panel stops updating.

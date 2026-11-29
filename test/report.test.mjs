@@ -1453,3 +1453,4 @@ test('business impact uses the recorded field and a concise fallback, without in
   assert.ok(html.includes('Customer account takeover is possible.'))
   assert.ok(html.includes('<h4>Business impact</h4><p>Not recorded</p>'))
 })
+

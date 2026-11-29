@@ -36,6 +36,18 @@ The agent remains the lead: it creates the plan, publishes native tasks when Age
 spawns children and closes with the critic. Child agents' tool calls resolve to the root session,
 so the team shares one engagement and one store.
 
+### What are privilege escalation, shells and exploit campaigns?
+
+Three agent workflows, each with an operator gate and an audit trail, none of which executes a tool
+by itself. `pentest_privesc` plans a six-stage privilege-escalation path over 22 Linux/Windows
+signals, read-only validation first, with file writes, service restarts, credential access and
+kernel exploits as opt-in constraints. `pentest_shell` plans an authorized bind/reverse session —
+transport, listener, payload family, stabilization, cleanup — with explicit binding and lab-first
+custom shellcode. `pentest_exploit_campaign` runs five lanes in parallel (research, fuzzing, PoC
+build, attempt, verifier) under a deterministic scheduler, with a bounded fuzz plan, a reproducible
+build plan and one-variable run/adapt rounds. They are agent surfaces: the panel keeps its eight
+tabs, and plan/history/summary are read through each tool's `status` action and the audit trail.
+
 ### Can I retest a finding?
 
 Yes. `pentest_retest` plans a replay from stored raw-HTTP or `curl` evidence; `run` sends one
@@ -68,7 +80,9 @@ The operator approves once, approves for the phase, or denies; no answer within
 
 It cannot approve its own action, accept the RoE, switch modes or change scope — those are operator
 actions in the HTTP bridge, and the engine rejects them for any other actor. It also cannot lower a
-tool's category to dodge a gate, redirect out of scope, or act before an engagement exists. The
+tool's category to dodge a gate, redirect out of scope, or act before an engagement exists. An
+address hidden in a tool's `args` (or a host list passed with `-iL`/`--input-file`) is refused just
+like an out-of-scope `target`. The
 doctrine refuses worm-like behavior, unapproved persistence and exfiltration beyond scope.
 
 ### Where is everything stored?

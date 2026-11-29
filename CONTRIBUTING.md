@@ -28,7 +28,7 @@ git clone https://github.com/sm0k3net/dsh-redteam.git
 cd dsh-redteam
 node --version                 # 20.x or 22.x
 node scripts/build-client.mjs  # regenerate client.js from src-client/
-node --test test/*.test.mjs    # full suite: 714 cases (712 pass, 0 fail, 2 environment-dependent skips)
+node --test test/*.test.mjs    # full suite: 807 cases (806 pass, 0 fail, 1 environment-dependent skip)
 ```
 
 Useful variants:

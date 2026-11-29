@@ -6,15 +6,15 @@ the plugin uses or recommends, with licence, maintenance signal and review date.
 This file is generated from [`resources/catalogue.json`](../resources/catalogue.json) by
 `node scripts/build-resources.mjs`. Edit the JSON, not this page; CI fails when the two drift.
 
-**Snapshot:** 145 entries · last catalogue update 2026-11-28 · review interval 180 days.
+**Snapshot:** 160 entries · last catalogue update 2026-11-29 · review interval 180 days.
 
-**Composition:** Kali catalogue 47 · OSINT connector 39 · Recommended 21 · Bundled 18 · Knowledge 8 · Upstream 8 · Agent doctrine 4.
+**Composition:** Kali catalogue 62 · OSINT connector 39 · Recommended 21 · Bundled 18 · Knowledge 8 · Upstream 8 · Agent doctrine 4.
 
 | Group | Entries | What it covers |
 |---|---|---|
 | [Agent skills and playbooks](#agent-skills) | 13 | What the agent can actually do in an engagement, and the rules it operates under. |
 | [Wordlists and dictionaries](#wordlists) | 19 | Bundled compact lists plus the upstream dictionaries worth knowing. |
-| [Tools](#tools) | 53 | The curated Kali catalogue, installable from the Tool manager, plus candidates for the next revision. |
+| [Tools](#tools) | 68 | The curated Kali catalogue, installable from the Tool manager, plus candidates for the next revision. |
 | [OSINT sources](#osint) | 39 | The providers behind pentest_osint, with key handling and quota notes. |
 | [Methodology and knowledge](#methodology) | 10 | Standards data shipped with the plugin, plus reference material for the operator. |
 | [Payloads and exploit data](#payloads) | 5 | Collections used for controlled fuzzing and authorised exploitation. |
@@ -125,6 +125,21 @@ The curated Kali catalogue, installable from the Tool manager, plus candidates f
 | [rpcclient (Samba)](https://www.samba.org/)<br><sub>Ships in the Kali smbclient package.</sub> | Issues authenticated MS-RPC queries against in-scope SMB hosts. | Kali catalogue | GPL-3.0 | active | 2026-11-27 |
 | [bettercap](https://github.com/bettercap/bettercap)<br><sub>Catalogue name: bettercap.</sub> | Runs authorized network, Wi-Fi and MITM reconnaissance from the toolbox. | Kali catalogue | GPL-3.0 | active | 2026-11-27 |
 | [BloodHound.py](https://github.com/dirkjanm/BloodHound.py)<br><sub>Kali package bloodhound.py; Neo4j is a separate server.</sub> | Collects Active Directory relationships into BloodHound-compatible JSON. | Kali catalogue | MIT | active | 2026-11-27 |
+| [linux-exploit-suggester](https://github.com/mzet-/linux-exploit-suggester)<br><sub>Kernel matches are candidates, never findings; validate any exploit in the lab.</sub> | Maps a Linux kernel/build against public local-privilege-escalation candidates for triage only. | Kali catalogue | GPL-2.0 | active | 2026-11-29 |
+| [Penelope](https://github.com/brightio/penelope)<br><sub>Bind explicitly to the approved lab address; close every session afterwards.</sub> | Shell handler that upgrades, logs and manages authorized sessions with per-session transcripts. | Kali catalogue | MIT | active | 2026-11-29 |
+| [rlwrap](https://github.com/hanslub42/rlwrap)<br><sub>Catalogue name: rlwrap.</sub> | Gives a line editor and history to a raw netcat/PTY shell during stabilization. | Kali catalogue | GPL-2.0 | active | 2026-11-29 |
+| [NASM](https://github.com/netwide-assembler/nasm)<br><sub>Lab-only until the artifact hash and behaviour are verified.</sub> | Assembles the minimal lab-first shellcode artifact and its bad-character check. | Kali catalogue | BSD-2-Clause | active | 2026-11-29 |
+| [GDB](https://www.sourceware.org/gdb/)<br><sub>Catalogue name: gdb.</sub> | Debugs the lab harness and proof-of-concept, confirming registers, control flow and crash state. | Kali catalogue | GPL-3.0 | active | 2026-11-29 |
+| [GCC](https://gcc.gnu.org/)<br><sub>Catalogue name: gcc.</sub> | Compiles the reproducible proof-of-concept from source with the recorded mitigation flags. | Kali catalogue | GPL-3.0 | active | 2026-11-29 |
+| [Clang](https://github.com/llvm/llvm-project)<br><sub>Catalogue name: clang.</sub> | Alternative C toolchain for building the PoC with sanitizers or cross-target flags. | Kali catalogue | Apache-2.0 WITH LLVM-exception | active | 2026-11-29 |
+| [GNU Make](https://www.gnu.org/software/make/)<br><sub>Catalogue name: make.</sub> | Replays the PoC build deterministically from the recorded Makefile. | Kali catalogue | GPL-3.0 | active | 2026-11-29 |
+| [Git](https://github.com/git/git)<br><sub>Catalogue name: git. Pin a commit; never build from a floating branch.</sub> | Clones and pins the exact advisory/PoC revision used for the lab build. | Kali catalogue | GPL-2.0 | active | 2026-11-29 |
+| [Valgrind](https://valgrind.org/)<br><sub>Catalogue name: valgrind.</sub> | Detects memory errors and invalid reads/writes while validating the lab PoC. | Kali catalogue | GPL-2.0 | active | 2026-11-29 |
+| [AFL++](https://github.com/AFLplusplus/AFLplusplus)<br><sub>Catalogue name: afl++ (binary afl-fuzz). Rate and runtime are bounded by the fuzz plan.</sub> | Coverage-guided fuzzing of the in-scope parser inside the lab harness. | Kali catalogue | Apache-2.0 | active | 2026-11-29 |
+| [pwntools](https://github.com/Gallopsled/pwntools)<br><sub>Kali package python3-pwntools; imports as pwn.</sub> | Writes the deterministic exploit harness: offsets, packing, ROP chains and lab interaction. | Kali catalogue | MIT | active | 2026-11-29 |
+| [ROPgadget](https://github.com/JonathanSalwan/ROPgadget)<br><sub>Catalogue name: ropgadget.</sub> | Enumerates gadgets in the in-scope binary to build a ROP chain in the lab. | Kali catalogue | BSD-3-Clause | active | 2026-11-29 |
+| [checksec](https://github.com/slimm609/checksec.sh)<br><sub>Catalogue name: checksec; feeds the build plan mitigation block.</sub> | Reads NX, PIE, canary, RELRO and fortify so the PoC matches the real mitigations. | Kali catalogue | BSD-3-Clause | active | 2026-11-29 |
+| [mingw-w64](https://github.com/mingw-w64/mingw-w64)<br><sub>Catalogue name: mingw-w64 (binary x86_64-w64-mingw32-gcc).</sub> | Cross-compiles Windows PoCs and payload stubs from the Linux lab. | Kali catalogue | ZPL-2.1 | active | 2026-11-29 |
 
 ## OSINT sources
 

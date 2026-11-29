@@ -19,6 +19,9 @@
 - [OSINT](OSINT)
 - [Web and API testing](Web-and-API-Testing)
 - [Exploitation loop](Exploitation)
+- [Privilege escalation](Privilege-Escalation)
+- [Shells and listeners](Shells)
+- [Exploit campaigns](Exploit-Campaigns)
 - [Team and planning](Team-and-Planning)
 - [Evidence and reports](Evidence-and-Reports)
 - [Scope and safety](Scope-and-Safety)
@@ -32,6 +35,7 @@
 **Project**
 - [Contributing](Contributing)
 - [Roadmap](Roadmap)
+- [Release notes 1.4.0](Release-Notes-1.4.0)
 - [Release notes 1.3.0](Release-Notes-1.3.0)
 - [Release notes 1.2.0](Release-Notes-1.2.0)
 - [Release notes 1.1.1](Release-Notes-1.1.1)

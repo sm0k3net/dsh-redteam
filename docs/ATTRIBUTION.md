@@ -105,11 +105,36 @@ hashcat, impacket, responder, chisel, ligolo-ng, netcat-openbsd, socat, curl, wg
 jq, arjun, paramspider, nuclei
 ```
 
+Added in 1.4.0 (the exploit-development toolchain and shell utilities):
+
+```text
+linux-exploit-suggester, penelope, rlwrap, nasm, gdb, gcc, clang, make, git,
+valgrind, aflplusplus (afl++), pwntools (python3-pwntools), ropgadget
+(python3-ropgadget), checksec, mingw-w64
+```
+
+Their licenses are the upstream ones: GPL-2.0 for `linux-exploit-suggester`, `rlwrap`, `git`,
+`valgrind`; GPL-3.0 for `gdb`, `gcc`, `make`; Apache-2.0 (with the LLVM exception) for `clang` and
+Apache-2.0 for AFL++ (`aflplusplus`); BSD-2-Clause for `nasm`; BSD-3-Clause for `ROPgadget`
+(`ropgadget`) and `checksec`; MIT for `pwntools` and Penelope (`penelope`); ZPL-2.1 for
+`mingw-w64`. Each remains under its own terms; consult the package page or repository for the
+authoritative text. `linux-exploit-suggester` maps a kernel to public privilege-escalation
+candidates and is used for triage only — it does not grant any right to exploit them.
+
 Nuclei templates are downloaded by the operator with `nuclei -update-templates` and are not
 bundled; they remain under the nuclei-templates project's own terms.
 
 Kali Linux — <https://www.kali.org/>. The apt package metadata, version and license belong
 to each upstream project; consult the package page in Kali or the project repository.
+
+The capability and methodology references the 1.4.0 planners cite are public documentation, not
+bundled code: GTFOBins (<https://gtfobins.github.io/>) for SUID/sudo escape shapes, PEASS-ng
+(<https://github.com/peass-ng/PEASS-ng>, linpeas/winPEAS), `linux-exploit-suggester`,
+`pspy`, PowerUp/SharpUp, Seatbelt, PrivescCheck, Watson, BloodHound and Certipy for the checks
+each privilege-escalation signal points at, PayloadsAllTheThings/Reverse Shell Cheat Sheet
+topics for the shell patterns (the module ships placeholders only, never a payload), and
+MITRE ATT&CK for the technique ids on each signal and playbook. The plugin's own MIT license
+covers its code, not those projects' text.
 
 ## External OSINT services
 

@@ -45,19 +45,23 @@ docs/                     User, tool, configuration, safety, architecture and op
 | `lib/host/domain.js` | Phase, node, edge, category and status vocabulary plus the initial session state; dependency-free so everything can import it. |
 | `lib/host/store.js` | Durable per-session state: cached JSON documents, atomic writes, append-only audit JSONL, subscriptions. |
 | `lib/host/engine.js` | The engagement engine: phases and gates, graph mutations, execution with approvals, OSINT/browser/API/evidence orchestration, actions, snapshot. |
-| `lib/host/tools.js` | The 51 `pentest_*` tool definitions and their text output contract. |
+| `lib/host/tools.js` | The 54 `pentest_*` tool definitions and their text output contract. |
 | `lib/host/api.js` | The `/dsh-redteam` HTTP bridge: snapshot, actions, reports, wordlists, evidence and the SSE stream. |
 | `lib/host/kali.js` | Docker container lifecycle, catalogue, install/remove, executor with a strict host fallback. |
 | `lib/host/wordlists.js` | Bundled and custom lists, upload, resolve per runtime, preview, container sync. |
 | `lib/host/wordlist-ai.js` | AI wordlist generation through the Host model route, plus local adaptive variants and feedback. |
 | `lib/host/scope.js` | Scope matching for active testing (http(s) only, exclusions win, targets/domains/CIDRs) plus the pure expansion planner: classify a discovered target, auto-apply inside a root or emit an operator proposal, resolve a proposal, and reconcile the entry log. |
 | `lib/host/scope-ai.js` | One-prompt scope draft through the model route, with local validation and no store writes. |
-| `lib/host/skills.js` | 20 offensive-security playbooks with validated ATT&CK/WSTG references and deterministic selectors. |
+| `lib/host/skills.js` | 23 offensive-security playbooks with validated ATT&CK/WSTG references and deterministic selectors. |
 | `lib/host/browser.js` | Chromium discovery, one process per session, CDP driver, scope interception, screenshots. |
 | `lib/host/web-audit.js` | Bounded HTTP assessment: headers, cookies, forms, technology, safe probes. |
 | `lib/host/api-pentest.js` | API discovery: OpenAPI/Swagger, GraphQL introspection, JS mining, path probing, single requests. |
 | `lib/host/api-fuzz.js` | Parameter fuzzing with a baseline, anomaly detection, rate limits and bounded concurrency. |
-| `lib/host/evidence.js` | Immutable hashed evidence vault, redaction, linking, ZIP packaging. |
+| `lib/host/evidence.js` | Immutable hashed evidence vault, redaction (every kind by default), linking, ZIP packaging. |
+| `lib/host/exploitation.js` | Bounded single-exploit loop: candidates, attempts, classification, adapt/pivot/confirm. |
+| `lib/host/privesc.js` | Privilege-escalation planner: 22 signals, six stages, host normalization, classification, capped step machine, delegation. Pure. |
+| `lib/host/shells.js` | Shell/listener planner: direction, transports, listeners, payload patterns, stabilization, cleanup, delegation. Pure, no working shellcode. |
+| `lib/host/exploit-ops.js` | Campaign engine: five lanes, scheduler, fuzz plan, build plan, run/adapt loop, delegation. Pure, never auto-executes. |
 | `lib/host/verifiers.js` | Deterministic evidence-only CWE verifiers with checks, confidence and missing proof. |
 | `lib/host/identity.js` | Account/access matrix, coverage gaps and identity test records; no secrets. |
 | `lib/host/oob.js` | Local OOB canary tokens, TTL, deduped hits and caps. |
@@ -122,6 +126,11 @@ node --test test/*.test.mjs
 The package scripts wrap the same commands: `npm test`, `npm run test:docker` (which sets
 `REDTEAM_DOCKER_TEST=1`) and `npm run check` (both syntax checks plus the suite). No dependencies
 are installed for any of them.
+
+The suite currently holds **807 cases: 806 passing, 0 failing, 1 skipped** — the opt-in live Docker
+check. Browser flows are skipped automatically when Chromium or their external demo target is
+unavailable. A pure planner module gets its own `test/<module>.test.mjs` (as `privesc.js`,
+`shells.js` and `exploit-ops.js` did in 1.4.0) and is wired into the guarded factory in `index.js`.
 
 One opt-in suite needs a Docker daemon and creates a throwaway container named after the process
 (never `dsh-redteam-kali`):
@@ -306,8 +315,12 @@ the vault cannot be turned into a general file-copy primitive.
 
 ## Releasing
 
-1. Bump `version` in `package.json` and add a `CHANGELOG.md` entry with the date and the user
-   visible changes.
+1. Bump `version` in `package.json` **and** every mirrored string: `PLUGIN_VERSION` in
+   `lib/host/engine.js`, the health `version`/`revision` in `lib/host/api.js`,
+   `DEFAULT_TOOL_VERSION` in `lib/host/sarif.js`, the install examples in `docs/INSTALL.md` and
+   `wiki/Installation.md`, and the issue-template placeholder. Add a `CHANGELOG.md` entry with the
+   date and the user-visible changes, plus `RELEASE-NOTES-<version>.md` and
+   `wiki/Release-Notes-<version>.md`.
 2. Rebuild the client and confirm the committed artifact matches:
    `node scripts/build-client.mjs && git diff --exit-code -- client.js`.
 3. Run `node --test test/*.test.mjs`, and the live Docker test when Docker is available.

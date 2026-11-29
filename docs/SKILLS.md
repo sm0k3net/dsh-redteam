@@ -1,6 +1,6 @@
 # Offensive-security skills and playbooks
 
-`lib/host/skills.js` ships 20 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&CK.
+`lib/host/skills.js` ships 23 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&CK.
 They are advisory, not an execution engine: every step still runs through scoped tools, the
 DEFAULT/SAFE gate and evidence capture.
 
@@ -21,8 +21,8 @@ Each skill carries `objective`, `whenToUse`, `prerequisites`, bounded `steps`, `
 | pre-engagement/recon | scope & authorization, passive footprint, subdomain/DNS mapping, OSINT exposure |
 | enumeration | port/service, web/API inventory, AD/LDAP, cloud metadata |
 | vulnerability analysis | web/API testing, auth/session, injection, exposed secrets, template validation |
-| exploitation | proof-of-impact workflow, safe validation, evidence capture |
-| privilege escalation | Linux/Windows proof, AD certificate paths, cloud role escalation |
+| exploitation | proof-of-impact workflow, safe validation, evidence capture, authorized shells/listeners, shellcode lab safety |
+| privilege escalation | Linux/Windows proof, container/ADCS paths, AD certificate paths, cloud role escalation |
 | lateral movement | pivot/relay proof, session hygiene, scope checks |
 | post-exploitation | minimal-impact collection, detection observations, cleanup |
 | reporting/QC | evidence integrity, finding quality, coverage/limitations, retest |

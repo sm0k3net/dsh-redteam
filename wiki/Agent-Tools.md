@@ -1,13 +1,13 @@
 # Agent tools
 
-All 51 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+All 54 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
 group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
 
 On this page: how a call is governed · engagement and graph · execution and toolbox · wordlists ·
-web and API testing · evidence · knowledge and reporting · assurance · planning and team · worked
-sequences.
+web and API testing · evidence · knowledge and reporting · assurance · post-exploitation ·
+planning and team · worked sequences.
 
 ## How a call is governed
 
@@ -126,6 +126,22 @@ panel.
   classified and the next action returned, `delegate` the researcher/operator/verifier roles, or
   `status`. Caps: 6 rounds default (12 max), 3 attempts per candidate (5 max), 20 candidates.
 
+## Post-exploitation (RoE + scope + approval)
+
+- `pentest_privesc` — bounded privilege-escalation planning: `plan` (host context + signals),
+  `record` each real observation so it is classified and the next step returned, `delegate` the
+  researcher and independent verifier, or `status`. Six enforced stages, 22 signals (13 Linux,
+  9 Windows/AD), read-only validation first. Caps: 6–12 rounds, 1–4 attempts per signal, 32
+  signals. `privilege-escalation` phase only.
+- `pentest_shell` — authorized bind/reverse planning: `plan` (direction, transport, listener,
+  payload families, stabilization), `record` a real session observation, `delegate` or `status`.
+  Explicit listener binding; wildcard and public listeners refused without operator opt-in;
+  custom shellcode needs a lab evidence id. `exploitation` phase only.
+- `pentest_exploit_campaign` — parallel campaign orchestration: `plan` five lanes with a
+  deterministic schedule, fuzz plan and lab-first build plan, `record` one real run so the
+  run/adapt loop returns the next action, `delegate` six roles, or `status`. `maxParallel` 2–8;
+  it never auto-executes.
+
 ## Planning and team (no engagement gate)
 
 - `pentest_plan` — one plan with objective, steps, dependencies, `maxParallel` and tool/token/minute
@@ -172,6 +188,9 @@ lang: "en" }` → `pentest_export_bundle` and hand over the archive.
 - [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges
 - [Scope and safety](Scope-and-Safety) — gates, approvals and OOB canaries
 - [Exploitation loop](Exploitation) — `pentest_exploitation` in depth
+- [Privilege escalation](Privilege-Escalation) — `pentest_privesc` in depth
+- [Shells and listeners](Shells) — `pentest_shell` in depth
+- [Exploit campaigns](Exploit-Campaigns) — `pentest_exploit_campaign` in depth
 - [Team and planning](Team-and-Planning) — `pentest_plan` and `pentest_team`
 - [Web and API testing](Web-and-API-Testing) — browser, assessment, discovery and fuzzing
 - [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md)

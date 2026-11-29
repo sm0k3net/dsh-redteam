@@ -53,6 +53,14 @@ Not the authoritative scope, and never the mode.
   reset.
 - **Mode changes** are operator-only in every case.
 
+## Can a tool act outside the scope through its arguments?
+
+No, not since 1.4.0. `pentest_exec` parses every argument for target-shaped values (option
+arguments such as `-u`/`--target`, `--flag=value`, attached forms like `-h8.8.8.8`, URLs,
+`//host/share`, bare IP/CIDR and domains) and refuses an out-of-scope address before an approval
+exists, auditing it as `scope_denied`. Indirect host files (`-iL`, `--input-file`, `--host-file`)
+are refused outright, so a list cannot smuggle a target past the gate.
+
 ## Where is my data stored?
 
 Under `$DSH_HOME/redteam/` (default `~/.dsh/redteam/`): `sessions/` for engagement state,
@@ -194,6 +202,24 @@ Nothing stops. The agent keeps working, state stays on disk, and reopening the t
 live view from the store. One exception matters: a pending approval is still a pending approval,
 and it expires after `approvalTimeoutMs` (five minutes by default) whether or not the panel is
 open.
+
+## What are privilege escalation, shells and exploit campaigns?
+
+Three agent workflows, added in 1.4.0, each with an operator gate and an audit trail, and none of
+which executes a tool by itself:
+
+- `pentest_privesc` plans a six-stage privilege-escalation path over 22 Linux/Windows signals,
+  read-only validation first, with file writes, service restarts, credential access and kernel
+  exploits as opt-in constraints;
+- `pentest_shell` plans an authorized bind/reverse session — transport, listener, payload family,
+  stabilization, cleanup — with explicit binding and lab-first custom shellcode;
+- `pentest_exploit_campaign` runs five lanes in parallel (research, fuzzing, PoC build, attempt,
+  verifier) under a deterministic scheduler, with a bounded fuzz plan, a reproducible build plan
+  and one-variable run/adapt rounds.
+
+They are agent surfaces: the panel keeps its eight tabs, and plan/history/summary are read through
+each tool's `status` action and the audit trail. See
+[PRIVESC.md](PRIVESC.md), [SHELLS.md](SHELLS.md) and [EXPLOIT-OPS.md](EXPLOIT-OPS.md).
 
 ## Can I retest a finding?
 

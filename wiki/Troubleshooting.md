@@ -141,6 +141,21 @@ The callback route is intentionally unauthenticated — the token is the capabil
 canary URL like a credential. The verifier never sends a request, and a retest never changes a
 finding's status to `exploited`.
 
+## Post-exploitation workflows
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `A privilege-escalation plan requires the privilege-escalation phase` | The engagement is in an earlier phase | Move the engagement to `privilege-escalation` (`pentest_set_phase`); phases advance one step at a time. |
+| `unknown os family` on `pentest_privesc` | The host context named an OS the module does not normalize | Pass `os: "linux"`/`"windows"` (or a known alias such as `ubuntu`, `rhel`, `win`) plus an optional version. |
+| `Expected round N; received M` | A step was recorded out of order | Record `round` sequentially, or omit it and let the engine assign the next one. |
+| `A shell plan requires the exploitation phase` | Same phase rule as above | Advance to `exploitation`; a shell workflow is exploitation-class and needs the approval. |
+| `A public listener requires operator approval` | `allowPublicListener: true` came from an agent | The operator sets the listener policy; keep the listener on loopback or an explicit private lab address. |
+| `custom shellcode requires a verified lab run` | `shellcode: "custom"` without lab evidence | Run the artifact in the disposable lab, then pass `shellcode: { verified: true, evidenceId }`. |
+| `An exploit campaign requires the exploitation phase` | Phase gate | Advance the phase; campaign rounds also need a plan first. |
+| `The exploit campaign is stopped` | A previous round was denied or hit a hard stop | Start a new campaign; a denial is final and is never retried automatically. |
+| `outside the engagement scope` from `pentest_exec` | An address in the tool's arguments is not in scope | Pass an in-scope `target`/arguments, or have the operator expand the scope deliberately; host files are refused by design. |
+| `Host runtime is disabled by configuration` | `allowHostFallback: false` | Start Docker and use the container, or set `allowHostFallback: true`. |
+
 ## Collect diagnostics
 
 Attach these to an issue; they answer most questions without a round trip.

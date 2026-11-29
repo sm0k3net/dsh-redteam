@@ -1002,3 +1002,110 @@ test('scope expansion applies inside roots and proposes outside', () => {
   assert.equal(approved.ok, true)
   assert.ok(engine.stateOf(sessionId).engagement.scope.targets.includes('outside.example.net'))
 })
+
+test('privesc plan enforces phase and records a clean step', () => {
+  const sessionId = 'privesc-engine-session'
+  engine.startEngagement(sessionId, { name: 'Privesc', scope: { targets: ['127.0.0.1'] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  assert.throws(() => engine.privescPlan(sessionId, { target: '127.0.0.1', host: { os: 'linux', version: '22.04' }, signals: ['linux-sudo-rights'] }, 'agent'), /privilege-escalation phase/i)
+  for (const phase of ['enumeration', 'vulnerability-analysis', 'exploitation', 'privilege-escalation']) {
+    engine.setPhase(sessionId, phase, { status: 'done' }, 'operator')
+  }
+  const plan = engine.privescPlan(sessionId, { target: '127.0.0.1', host: { os: 'linux', version: '22.04' }, signals: ['linux-sudo-rights'] }, 'agent')
+  assert.equal(plan.ok, true)
+  assert.ok(plan.plan.signalCount >= 1)
+  const step = engine.privescRecord(sessionId, { stage: 'enumerate', outcome: 'inconclusive', excerpt: 'no sudo rights' }, 'agent')
+  assert.equal(step.ok, true)
+  assert.ok(step.next)
+})
+
+test('shell plan requires in-scope target and records a result', () => {
+  const sessionId = 'shell-engine-session'
+  engine.startEngagement(sessionId, { name: 'Shell', scope: { targets: ['127.0.0.1'], cidrs: [], domains: [], exclusions: [] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  engine.setPhase(sessionId, 'enumeration', { status: 'done' }, 'operator')
+  engine.setPhase(sessionId, 'vulnerability-analysis', { status: 'done' }, 'operator')
+  engine.setPhase(sessionId, 'exploitation', { status: 'done' }, 'operator')
+  const plan = engine.shellPlan(sessionId, { target: '127.0.0.1', direction: 'reverse', transport: 'tcp', platform: 'linux', arch: 'x64' }, 'agent')
+  assert.equal(plan.ok, true)
+  assert.equal(plan.plan.scopeChecked, true)
+  const result = engine.shellRecord(sessionId, { outcome: 'shell', excerpt: 'uid=0(root)' }, 'agent')
+  assert.equal(result.ok, true)
+  assert.equal(result.classification.outcome, 'shell')
+  assert.equal(result.summary.status, 'shell')
+})
+
+test('tool arguments cannot bypass the accepted scope', async () => {
+  const sessionId = 'arg-scope-session'
+  engine.startEngagement(sessionId, { name: 'Arg scope', scope: { targets: ['10.10.0.5'], cidrs: [], domains: [], exclusions: [] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  await assert.rejects(
+    () => engine.execute(sessionId, { tool: 'nmap', args: ['-Pn', '8.8.8.8'] }),
+    /outside|scope/i,
+  )
+})
+
+test('scope scanner catches --flag=value and refuses indirect host files', async () => {
+  const sessionId = 'arg-scope-variants'
+  engine.startEngagement(sessionId, { name: 'Arg scope variants', scope: { targets: ['10.10.0.5'], cidrs: [], domains: [], exclusions: [] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  await assert.rejects(() => engine.execute(sessionId, { tool: 'nmap', args: ['--target=8.8.8.8'] }), /outside|scope/i)
+  await assert.rejects(() => engine.execute(sessionId, { tool: 'nmap', args: ['-iL', '/tmp/hosts.txt'] }), /indirect|explicit/i)
+})
+
+test('scope scanner catches attached options and smb double-slash hosts', async () => {
+  const sessionId = 'arg-scope-attached'
+  engine.startEngagement(sessionId, { name: 'Arg scope attached', scope: { targets: ['10.10.0.5'], cidrs: [], domains: [], exclusions: [] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  await assert.rejects(() => engine.execute(sessionId, { tool: 'nmap', args: ['-h8.8.8.8'] }), /outside|scope/i)
+  await assert.rejects(() => engine.execute(sessionId, { tool: 'smbclient', args: ['//8.8.8.8/share'] }), /outside|scope/i)
+})
+
+test('sensitive values are redacted from finding title/detail/remediation/asset', () => {
+  const sessionId = 'secret-redaction-session'
+  engine.startEngagement(sessionId, { name: 'Redaction', scope: { targets: ['10.10.0.5'] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  const result = engine.addFinding(sessionId, {
+    title: 'Leak AKIAABCDEFGHIJKLMNOP',
+    detail: '{"password":"hunter2","token":"abcd1234","api_key":"SECRETKEY"}',
+    impact: 'password=IMPACTSECRET',
+    remediation: 'password=REMSECRET',
+    asset: 'https://x.test/?token=ASSETSECRET',
+    severity: 'low',
+  }, 'agent')
+  const node = engine.stateOf(sessionId).nodes.find(item => item.id === result.node.id)
+  const text = JSON.stringify(node)
+  for (const secret of ['hunter2', 'abcd1234', 'SECRETKEY', 'AKIAABCDEFGHIJKLMNOP', 'IMPACTSECRET', 'REMSECRET', 'ASSETSECRET']) {
+    assert.equal(text.includes(secret), false, `leaked ${secret}`)
+  }
+})
+
+test('exploitation cannot be confirmed with fabricated evidence or a failed confirmation', () => {
+  const sessionId = 'exploit-confirm-proof'
+  engine.startEngagement(sessionId, { name: 'Confirm proof', scope: { targets: ['127.0.0.1'] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  for (const phase of ['enumeration', 'vulnerability-analysis', 'exploitation']) engine.setPhase(sessionId, phase, { status: 'done' }, 'operator')
+  engine.exploitationPlan(sessionId, { target: '127.0.0.1', candidates: [{ source: 'manual', id: 'x' }], maxRounds: 3 }, 'agent')
+  engine.exploitationRecord(sessionId, { outcome: 'success', excerpt: 'session opened' }, 'agent')
+  const fake = engine.exploitationRecord(sessionId, { stage: 'confirm', actionName: 'confirm', confirmed: true, outcome: 'failed', excerpt: 'could not reproduce', evidenceIds: ['ev-DOES-NOT-EXIST'] }, 'agent')
+  assert.equal(fake.entry.confirmed, false)
+  assert.notEqual(fake.summary.status, 'exploited')
+  assert.ok(fake.missingEvidenceIds.includes('ev-DOES-NOT-EXIST'))
+})
+
+test('exploit campaign plans parallel lanes and records a real run', () => {
+  const sessionId = 'exploit-campaign-engine'
+  engine.startEngagement(sessionId, { name: 'Campaign', scope: { targets: ['127.0.0.1'], cidrs: [], domains: [], exclusions: [] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  for (const phase of ['enumeration', 'vulnerability-analysis', 'exploitation']) engine.setPhase(sessionId, phase, { status: 'done' }, 'operator')
+  const planned = engine.exploitCampaignPlan(sessionId, {
+    target: '127.0.0.1', objective: 'prove a local web RCE', vector: 'web',
+    candidates: [{ source: 'manual', id: 'lab-cmdi', title: 'Lab command injection' }], maxParallel: 2,
+  }, 'agent')
+  assert.equal(planned.ok, true)
+  assert.ok(planned.plan.lanes.length >= 4)
+  assert.ok(planned.schedule.startable.length <= 2)
+  const run = engine.exploitCampaignRecord(sessionId, { outcome: 'success', excerpt: 'uid=0(root)', evidenceIds: [] }, 'agent')
+  assert.equal(run.ok, true)
+  assert.ok(run.entry)
+})

@@ -51,7 +51,7 @@ plugin, or set the same values when the plugin is added. Defaults below match
 | `containerName` | string | `dsh-redteam-kali` | Name of the plugin-owned container. Containers are labelled `dsh.redteam=1`. |
 | `image` | string | `kalilinux/kali-rolling` | Image used when the container is created. |
 | `containerWordlistDir` | string | `/opt/redteam/wordlists` | Where bundled and custom lists are synced inside the container. |
-| `allowHostFallback` | boolean | `true` | When Docker is unavailable, run tools already present on the host `PATH` in a clearly marked degraded mode. Set `false` to refuse host execution entirely. Install and remove never fall back: `apt` is only ever run inside the container. |
+| `allowHostFallback` | boolean | `true` | When Docker is unavailable, run tools already present on the host `PATH` in a clearly marked degraded mode. Set `false` to refuse host execution entirely: the executor reports `docker-unavailable`, **and since 1.4.0 `pentest_exec` also refuses an explicit `runtime: "host"`** with a message naming this key, instead of silently using the host. Install and remove never fall back: `apt` is only ever run inside the container. |
 
 The container is created with `--restart unless-stopped` and a label. It is never recreated
 implicitly; only `ensure({ recreate: true })`, which the panel exposes as an explicit action, can

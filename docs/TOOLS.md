@@ -1,6 +1,6 @@
 # Agent tools
 
-All 51 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 54 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
@@ -14,6 +14,7 @@ reference the agent works from; the operator's equivalent controls are described
 - [Evidence](#evidence)
 - [Knowledge, reporting and governance](#knowledge-reporting-and-governance)
 - [Assurance, planning and team](#assurance-planning-and-team)
+- [Post-exploitation](#post-exploitation)
 
 ## How tools are governed
 
@@ -305,6 +306,14 @@ Execute one installed pentest tool with an argument array and wait for the real 
 
 - Arguments are passed as an argv array; there is no shell interpolation.
 - The target is validated against the scope before an approval request is created, so out-of-scope commands never enter the queue.
+- **Arguments are validated too.** Since 1.4.0 every argument is parsed for target-shaped values —
+  `-u`/`--url`/`--target`/`--rhost`-style options, `--flag=value`, attached forms such as
+  `-h8.8.8.8`, URLs, `//host/share`, bare IP/CIDR and domains — and an out-of-scope address refuses
+  the call with a `scope_denied` audit entry. Indirect host files (`-iL`, `--input-file`,
+  `--host-file`) are refused outright. Value options (`--wordlist`, `--output`, `--header`, …) are
+  skipped, so a path or a header never reads as a target.
+- `runtime: "host"` is refused when the operator set `allowHostFallback: false`; the error names the
+  configuration rather than silently using the host executor.
 - In Safe mode the gated categories (`exploitation`, `privesc`, `lateral`, `exfiltration`, `credential`, `credential_dump`) block until the operator decides; a denial is returned as a result, not an exception.
 - stdout/stderr are captured as evidence automatically, bounded to 200 KB each, with the exit code, duration and runtime.
 
@@ -382,7 +391,7 @@ Search the Kali package index for installable security tools.
 
 ## Toolset catalogue
 
-The Kali controller keeps a curated catalogue of 47 tools. Each entry maps an
+The Kali controller keeps a curated catalogue of 62 tools. Each entry maps an
 operator-facing name to the Debian/Kali package, the real binary and a safe
 version probe; `pentest_exec` accepts either the catalogue name or the binary
 and always resolves aliases before spawning. `pentest_tool_inventory` reports
@@ -411,6 +420,66 @@ Additional notes:
   inventory reports its package version (1.0.1-3).
 - `naabu`/`katana`/`gospider` print a ProjectDiscovery banner before the version;
   the parser keeps the `v1.8.0`/`v1.1.6` style token intact.
+
+
+### The full catalogue index (62 entries)
+
+`KALI_CATALOG` in `lib/host/kali.js` is the source of truth; the tables above document the entries
+added in 1.1 and 1.4.0 in detail. This is the complete list, by category:
+
+| Category | Entries | Catalogue names |
+|---|---:|---|
+| scanning | 4 | `nmap`, `masscan`, `naabu`, `nuclei` |
+| recon | 8 | `amass`, `subfinder`, `httpx`, `dnsx`, `katana`, `gau`, `gospider`, `hakrawler` |
+| web | 5 | `whatweb`, `wpscan`, `zaproxy`, `nikto`, `mitmproxy` |
+| exploitation | 14 | `sqlmap`, `metasploit-framework`, `searchsploit`, `linux-exploit-suggester`, `nasm`, `gdb`, `gcc`, `clang`, `make`, `valgrind`, `pwntools`, `ropgadget`, `checksec`, `mingw-w64` |
+| fuzzing | 5 | `gobuster`, `ffuf`, `wfuzz`, `feroxbuster`, `aflplusplus` |
+| ad | 10 | `crackmapexec`, `impacket`, `responder`, `certipy`, `bloodhound-python`, `enum4linux-ng`, `evil-winrm`, `ldapsearch`, `smbclient`, `rpcclient` |
+| passwords | 3 | `hydra`, `john`, `hashcat` |
+| tunneling | 2 | `chisel`, `ligolo-ng` |
+| utilities | 8 | `netcat-openbsd`, `penelope`, `rlwrap`, `git`, `socat`, `curl`, `wget`, `jq` |
+| api | 2 | `arjun`, `paramspider` |
+| network | 1 | `bettercap` |
+
+Every entry maps a catalogue name to an apt package, the real binary and a safe version probe.
+`pentest_tool_inventory` reports each one's installed state, version and source (`dpkg`, `path` or
+`catalog`) against the running container.
+
+### The exploit-development toolchain (1.4.0)
+
+Fifteen entries added in 1.4.0 (47 → 62) put the whole lab-first build path inside the container, so
+the [exploit campaign](EXPLOIT-OPS.md) build plan resolves to real inventory entries. Candidate
+versions were read from the container's Kali index on 2026-11-29 with `apt-cache policy`; run
+`pentest_tool_inventory` for installed state.
+
+| Catalogue | apt package | Binary | Version probe | Candidate | Purpose |
+|---|---|---|---|---|---|
+| `linux-exploit-suggester` | `linux-exploit-suggester` | `linux-exploit-suggester` | `-h` | 1.1-0kali2 | Maps the kernel/build against public local-privilege-escalation candidates. **Triage only** — validate any exploit in the lab. |
+| `penelope` | `penelope` | `penelope` | `-h` | 0.21.0-1 | Shell handler that upgrades, logs and manages authorized sessions per-session. |
+| `rlwrap` | `rlwrap` | `rlwrap` | `--version` | 0.47.1-0.1+b1 | Line editor/history for a raw netcat session during stabilization. |
+| `nasm` | `nasm` | `nasm` | `-v` | 3.01-1+b1 | Assembles the minimal lab shellcode artifact. |
+| `gdb` | `gdb` | `gdb` | `--version` | 18.1-3 | Debugs the lab harness and PoC: registers, control flow, crash state. |
+| `gcc` | `gcc` | `gcc` | `--version` | 4:16.2.0-1 | Compiles the reproducible PoC from source with the recorded flags. |
+| `clang` | `clang` | `clang` | `--version` | 1:21.1.8-74 | Alternative C toolchain, sanitizers and cross-target flags. |
+| `make` | `make` | `make` | `--version` | 4.4.1-3+b1 | Replays the build deterministically from the recorded Makefile. |
+| `git` | `git` | `git` | `--version` | 1:2.53.0-1 | Clones and pins the exact advisory/PoC revision; pin a commit. |
+| `valgrind` | `valgrind` | `valgrind` | `--version` | 1:3.27.1-0.2 | Memory-error detection while validating the PoC. |
+| `aflplusplus` | `afl++` | `afl-fuzz` | `--version` | 5.03c-1 | Coverage-guided fuzzing of the in-scope parser in the lab harness. |
+| `pwntools` | `python3-pwntools` | `python3` | `-c "import pwn; print(pwn.version)"` | 4.15.0-1 | Deterministic exploit harness: offsets, packing, ROP chains, lab interaction. |
+| `ropgadget` | `python3-ropgadget` | `ROPgadget` | `--version` | 7.7+dfsg-1 | Gadget enumeration for the lab ROP chain. |
+| `checksec` | `checksec` | `checksec` | `--version` | 2.6.0-2 | Reads NX/PIE/canary/RELRO/fortify — feeds the build plan mitigation block. |
+| `mingw-w64` | `mingw-w64` | `x86_64-w64-mingw32-gcc` | `--version` | 14.0.0-1 | Cross-compiles Windows PoCs and payload stubs from the Linux lab. |
+
+Notes:
+
+- `pwntools` is tracked through the interpreter: the probe imports `pwn` and the inventory reports
+  the `python3` package state. The catalogue name is what `pentest_exec` accepts.
+- `aflplusplus` is packaged as `afl++`; the binary the catalogue runs is `afl-fuzz`.
+- `checksec` feeds the campaign build plan (`nx`, `pie`, `canary`, `relro`, `fortify`), so a plan
+  cannot claim mitigations the binary does not have.
+- None of these are installed automatically. Install on demand with
+  `pentest_install_tool({ package: "gdb" })` and friends; install/remove only ever run `apt` inside
+  `dsh-redteam-kali`.
 
 ### Active Directory, SMB and interception additions
 
@@ -768,6 +837,10 @@ Add a text, JSON or note evidence item to the engagement vault. The vault comput
 **Notes**
 
 - Exactly one of `text`, `data` or a plugin artifact path. The vault computes SHA-256 and never overwrites.
+- **Every kind is redacted by default** since 1.4.0: authorization headers, `password`/`token`/
+  `api_key`-style assignments, AWS keys, private-key blocks and JWTs are masked before the record is
+  written, not only for `http`. No parameter can disable it — `redact: false` exists only on the
+  vault's internal API. File bytes are copied verbatim.
 
 ### `pentest_evidence_get`
 
@@ -912,6 +985,8 @@ Generate a DRAFT report from the stored graph, findings, approvals and audit tra
 **Notes**
 
 - Renders from the store only. A report generated before closure is marked `draft:true`.
+- `lang` defaults to the engagement's language (since 1.4.0), so a Russian engagement gets a Russian
+  document without passing it.
 - Formats: `md`, `html` (self-contained, with embedded screenshots), `json`, `pdf` (embedded font, Latin + Cyrillic), `slides` (Markdown outline), `docx` (Word with embedded PNG screenshots).
 
 ### `pentest_complete_engagement`
@@ -1190,7 +1265,7 @@ enabled.
   plan and team board.
 
 
-## `pentest_exploitation`
+### `pentest_exploitation`
 
 Bounded, evidence-driven exploitation loop.
 
@@ -1209,7 +1284,16 @@ Bounded, evidence-driven exploitation loop.
 
 `delegate` returns three specialist prompts/tasks: `exploit-researcher` (read-only), `exploit-operator` and independent `exploit-verifier`, with disjoint write scopes and logical blocked-by order. Use the native `subagent` tool and `team_task_*` to execute them.
 
-## `pentest_osint_enrich`
+Since 1.4.0 a round also has to be honest about its order and its proof:
+
+- `record` requires the `exploitation` phase, cannot follow a stopped or denied loop, and the round
+  must be the exact next one — `Expected round 3; received 5` otherwise (omit `round` to let the
+  engine assign it).
+- `confirmed: true` counts only when every `evidenceId` exists in the vault, the attempt outcome is
+  `success`, a previous round already succeeded and the action is `confirm`. Anything else stays
+  unconfirmed and the response lists `missingEvidenceIds`.
+
+### `pentest_osint_enrich`
 
 Passive IP/CIDR/domain/hostname enrichment.
 
@@ -1221,7 +1305,7 @@ Passive IP/CIDR/domain/hostname enrichment.
 
 Collects ASN/prefix, country/city, ISP/org, PTR, observed hostnames, related domains, certificates/subdomains, malware/blacklist reputation, sources, confidence, conflicts and limitations. It never scans or connects; ports are third-party observations only.
 
-## `pentest_osint_report`
+### `pentest_osint_report`
 
 Generate the standalone OSINT report.
 
@@ -1230,7 +1314,135 @@ Generate the standalone OSINT report.
 | `formats` | enum[] | no | `md`, `html`, `json`; defaults to all three. |
 | `title`, `basename` | string | no | Report title and file base name. |
 
-Writes a separate OSINT report beside the engagement reports. It is also available from the OSINT tab with the **OSINT report** button.
+Writes a separate OSINT report beside the engagement reports. It is also available from the OSINT tab with the **OSINT report** button. The language follows the engagement (since 1.4.0): a Russian engagement gets localized headings, labels and `<html lang="ru">`.
+
+
+## Post-exploitation
+
+These three tools are pure planners: each returns a plan, classifies a real observation and keeps a
+bounded history, and none of them executes a command. Every command they produce runs through
+`pentest_exec`, so the scope, category and approval gates apply exactly as they do for any other
+call. Methodology references: [PRIVESC.md](PRIVESC.md), [SHELLS.md](SHELLS.md),
+[EXPLOIT-OPS.md](EXPLOIT-OPS.md).
+
+### `pentest_privesc`
+
+Plan and record a bounded privilege-escalation assessment: Linux SUID/GTFOBins, sudo, capabilities, cron/systemd, PATH/wildcard, NFS, containers, kernel candidates; Windows service ACL/unquoted paths, tokens, tasks, UAC, ADCS. Read-only validation first, evidence and cleanup.
+
+**Gate:** RoE + scope + approval class; requires the `privilege-escalation` phase.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `action` | enum | yes | `plan`, `status`, `record`, `delegate`. |
+| `target` | string | for `plan` | In-scope host. Metadata/cloud-credential endpoints and CIDR literals are refused. |
+| `host` | object | for `plan` | Host context: `os` (family or alias — `linux`, `ubuntu`, `debian`, `rhel`, `kali`, `windows`, `win`, `windows server`), `osVersion`, `hostname`, `user` (`name`, `uid`, `gid`, `groups`, `privileges`), `shell`, `services`, `domain`, `constraints`. |
+| `signals` | array<object> | no | Signals to consider, as objects carrying an `id` (for example `[{ "id": "linux-sudo-rights" }]`); defaults to every signal for the OS. The module API also accepts bare ids. Sorted by priority then id. |
+| `candidates` | array<object> | no | Alias for `signals` (objects with `id`); `signals` wins when both are present. |
+| `maxRounds` | integer | no | 6–12, default 6. |
+| `maxAttemptsPerSignal` | integer | no | 1–4, default 2. |
+| `constraints` | object | no | Strict allow-list: `mode`, `maxRisk`, `allowKernelExploits`, `allowServiceRestart`, `allowFileWrite`, `allowCredentialAccess`. `allowPersistence`/`destructive` are rejected. |
+| `budget` | object | no | `{ tools, tokens, minutes }`, capped. |
+| `round` | integer | for `record` | Must be the exact next round. |
+| `stage` | string | for `record` | `enumerate`, `triage`, `validate`, `exploit-path`, `confirm`, `cleanup`. |
+| `signal` | string | no | Signal id or alias the observation belongs to. |
+| `outcome` | string | for `record` | The real classification (`confirmed`, `candidate`, `rejected`, `inconclusive`, `blocked`, `unsafe`, `error`). |
+| `evidenceIds` | array<string> | no | Proof for the step (max 20). |
+| `excerpt` | string | no | Redacted, bounded output (600 characters). |
+| `cleanupDone` | boolean | no | Required before a successful path can close. |
+| `maxParallel` | integer | no | Delegation parallelism. |
+| `artifactRoot` | string | no | Write scope root for delegated roles. |
+
+**Notes**
+
+- Six enforced stages, 22 signals (13 Linux, 9 Windows/AD), terminal reasons from
+  `privesc-proven` to `no-authorized-signal`. Safety flags (`denied`, `approvalPending`,
+  `outOfScope`, `unstable`, `detected`, `timedOut`, `destructive`, `persistence`, `metadata`,
+  `missingTool`) always win over the tool text.
+- Kernel paths need `maxRisk: "high"` + `allowKernelExploits: true` + a lab proof; a version
+  string is never a finding. Blocked exploit needs come back as `constraint-blocked` **after**
+  validation, so the confirmed misconfiguration is still recorded.
+- `delegate` returns `privesc-researcher` (read-only) and independent `privesc-verifier` task
+  payloads; neither role escalates.
+
+### `pentest_shell`
+
+Plan an authorized bind/reverse shell workflow in a lab or engagement: listener, transport, staged/stageless, architecture, encoder, stabilization, cleanup and evidence. Scope-bound; refuses persistence, worming, destructive objectives and public listeners without explicit binding.
+
+**Gate:** RoE + scope + approval class; requires the `exploitation` phase.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `action` | enum | yes | `plan`, `status`, `record`, `delegate`. |
+| `target` | string | for `plan` | In-scope target host. |
+| `direction` | enum | no | `auto` (default), `reverse`, `bind`. `auto` derives it from `egress`/`inbound` hints. |
+| `transport` | string | no | `tcp` (default), `tls`, `http`, `https`, `dns`. |
+| `listener` | string | no | `auto`, `nc`, `socat`, `msfconsole`, `http`. Coherence with the transport is enforced. |
+| `listenerHost` | string | no | Explicit binding address. Wildcards are refused; a public address needs operator opt-in. |
+| `listenerPort` | integer | no | 1–65535; defaults per transport. |
+| `targetPort` | integer | no | Bind port on the target. |
+| `platform` | string | no | `linux` (default) or `windows`. |
+| `arch` | string | no | `x64` (default), `x86`, `arm64`. |
+| `encoder` | string | no | Encoder hint; recorded with the “bad-character workaround, not AV evasion” caveat. |
+| `stage` | string | no | `stageless` or `staged`; default follows the transport. |
+| `objective` | string | no | What the session proves. Redacted and bounded. |
+| `allowPublicListener` | boolean | no | Explicit opt-in for a public listener; honoured only for an operator actor. |
+| `payloadSize` | integer | no | 1–4096 bytes; the plan records whether it is within budget. |
+| `shellcode` | object | no | `{ custom: true, verified: true, evidenceId }` for lab-validated custom shellcode; refused without the lab evidence. |
+| `outcome` | string | for `record` | The real result (`shell`, `partial`, `no-connection`, `closed`, `filtered`, `timeout`, `tls-error`, `protocol-mismatch`, `no-shell`, `unstable`, `denied`, `scope-blocked`, `detected`, `error`, `inconclusive`). |
+| `confidence` | number | no | Caller-supplied confidence for the observation. |
+| `stop` | boolean | no | Force the workflow to stop. |
+| `nextAction` | string | no | Override the suggested next action. |
+| `evidenceIds` | array<string> | no | Proof for the result (max 20). |
+| `excerpt` | string | no | Redacted, bounded output. |
+| `maxParallel` | integer | no | Delegation parallelism (capped at 4, default 2). |
+| `artifactRoot` | string | no | Write scope root for delegated roles. |
+
+**Notes**
+
+- Five transports, four listener patterns, 20 placeholders-only payload templates. A staged payload
+  with `nc`/`socat` is rejected; TLS needs `socat`; an `http` listener needs an HTTP(S) transport.
+- Every plan sets `cleanup.required: true` with six steps: close sessions, stop the listener, remove
+  artifacts, restore the target, restore the terminal, verify no persistence.
+- `delegate` returns `shell-operator` and `shell-verifier` task payloads.
+
+### `pentest_exploit_campaign`
+
+Plan and run a parallel exploit campaign: research/advisory, fuzzing, PoC build, run/attempt and independent verifier lanes, bounded by maxParallel. Includes fuzz plan, exploit development build plan, run adaptation loop and six sub-agent roles. Engine executes only real scoped tools; the module never auto-executes.
+
+**Gate:** RoE + scope + approval class; requires the `exploitation` phase.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `action` | enum | yes | `plan`, `status`, `record`, `delegate`. |
+| `target` | string | for `plan` | In-scope target. |
+| `objective` | string | for `plan` | What the campaign proves. Destructive/DoS/ransomware/propagation/exfiltration intent is rejected. |
+| `vector` | string | no | Vector hint (`web`, `api`, `network`, `host`, …). |
+| `candidates` | array<object> | no | `{ source, id, title, version, cve }`; max 20. `destructive`/`persistence` candidates are rejected. |
+| `maxParallel` | integer | no | 2–8, default 3. |
+| `maxRounds` | integer | no | 1–12. |
+| `budget` | object | no | `{ tools, tokens, minutes }`. |
+| `artifactRoot` | string | no | Root for `research/`, `fuzz/`, `build/`, `attempts/`, `verification/`. Fuzz and build paths must stay inside it. |
+| `taskId` | string | no | Task id recorded on the delegation payloads. |
+| `outcome` | string | for `record` | The real run/fuzz classification (`success`, `partial`, `no-effect`, `failed`, `crash`, `timeout`, `inconclusive`, `error`, `denied`, `approval-pending`, `blocked-scope`, `detected`, `unstable`, `missing-tool`). |
+| `exitCode` | integer | no | Real exit code of the run. |
+| `stdout` / `stderr` | string | no | Real output; bounded and redacted. |
+| `timedOut` | boolean | no | Whether the run timed out. |
+| `excerpt` | string | no | Redacted, bounded excerpt. |
+| `evidenceIds` | array<string> | for a proven round | A `success` without an evidence id is classified `inconclusive`. |
+| `command` | string | no | The command actually run; the loop refuses an identical repeat. |
+| `candidate` | object | no | The candidate the observation belongs to. |
+
+**Notes**
+
+- Five lanes with a deterministic scheduler: `research-advisory` → `fuzzing` ∥ `poc-build` →
+  `run-attempt` → `verifier`; one writer per write scope, no duplicate candidate or command,
+  cycles rejected.
+- The plan carries a bounded fuzz plan (10 mutation strategies, 20 req/s, 8 concurrent),
+  a lab-first build plan (5 toolchains, mitigation flags, reproducible SHA-256 manifest,
+  loopback/private-only lab target) and six delegation roles.
+- `record` returns the run/adapt decision (`attempt`, `retry`, `pivot`, `confirm`, `install-tool`,
+  `stop`) with exactly one changed variable per retry; `denied`, `detected`, `unstable`,
+  `blocked-scope` and fabricated observations stop the campaign.
 
 ## See also
 

@@ -268,17 +268,18 @@ returned to the browser and never appear in tool output or the audit trail.
 `pentest_methodology`, `pentest_report`, `pentest_update_engagement`,
 `pentest_complete_engagement`, `pentest_approvals`, `pentest_audit`, `pentest_verify`,
 `pentest_identity`, `pentest_oob`, `pentest_sarif`, `pentest_retest`, `pentest_plan`,
-`pentest_team`, `pentest_exploitation`, `pentest_osint_enrich`, `pentest_osint_report`
+`pentest_team`, `pentest_exploitation`, `pentest_osint_enrich`, `pentest_osint_report`,
+`pentest_privesc`, `pentest_shell`, `pentest_exploit_campaign`
 
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
 ## Verification
 
-Version 1.3.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
-baseline and the 1.3 test suite is the automated evidence for this release:
+Version 1.4.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.4 test suite is the automated evidence for this release:
 
-- installation and activation, all 51 `pentest_*` tools registered and reachable;
+- installation and activation, all 54 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
@@ -305,6 +306,18 @@ redaction in the snapshot/audit, SARIF 2.1.0 export and its presence in the bund
 and evaluation that never changes a finding to `exploited`, and a plan/team board with delegation
 prompt, focus, reassign and handoff.
 
+The 1.4 automated suite additionally exercises the post-exploitation planners: the
+privilege-escalation and shell matrices, host/transport normalization and refusal paths, the
+classification of confirmed/candidate/rejected/inconclusive observations, plan determinism and
+round/attempt caps, pivots, constraint and kernel gating, the campaign scheduler (parallel cap,
+single writer, duplicate suppression, cycles), the fuzz and lab-first build plans, the run/adapt
+loop's one-variable rule and hard stops, delegation scopes and dependencies, and the absence of any
+execution path in the three modules. It also pins the 1.4 hardening: a target hidden in
+`pentest_exec` arguments is refused (`--flag=value`, attached `-h8.8.8.8`, `//host/share`) and an
+indirect host file is rejected, secrets are scrubbed from finding fields and every evidence kind,
+an exploitation confirmation with fabricated or missing evidence does not count, the Russian OSINT
+report localizes, and the 54-tool surface and 62-entry catalogue match.
+
 The 1.3 automated suite additionally exercises the OSINT expansion: `OSINT_CATALOG` has 39
 entries with unique ids, the three DNS/HTTP reputation connectors (Team Cymru, Spamhaus ZEN,
 URLhaus) parse their real answer shapes and degrade to `not-configured`/error without inventing
@@ -315,9 +328,9 @@ cannot resolve, the exploitation loop caps rounds and attempts per candidate and
 tool output, and the OSINT results board renders snapshot facts with empty states and no
 invented fields.
 
-Automated checks: `node --test test/*.test.mjs` runs 714 cases (712 pass; two environment-dependent
-skips: the opt-in live Docker check, and the optional browser demo run whose external demo target
-is unreachable from this host), and CI rebuilds `client.js` from `src-client/` and fails if the
+Automated checks: `node --test test/*.test.mjs` runs **807 cases (806 passing, 0 failing, 1
+environment-dependent skip** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`; Chromium
+browser flows ran on this host), and CI rebuilds `client.js` from `src-client/` and fails if the
 committed artifact drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
 `systemd` and `setfacl`.
 
@@ -337,6 +350,12 @@ committed artifact drifts. macOS and Windows are untested; the Docker helper scr
   keeps it closed until reload.
 - **No worm/self-propagation, no unapproved persistence.** Those actions are refused by the
   operating doctrine and no tool implements them.
+- **The post-exploitation planners plan, they do not execute.** `pentest_privesc`,
+  `pentest_shell` and `pentest_exploit_campaign` produce plans, classifications and summaries;
+  every command runs through `pentest_exec` with the normal scope and approval gates.
+- **No panel surface for the three new workflows.** They are agent tools, not tabs: the panel keeps
+  its eight tabs and eight drawers, and plan/history/summary are read through each tool's `status`
+  action and the audit trail.
 
 ## What the test suite covers
 

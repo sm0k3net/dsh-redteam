@@ -451,7 +451,7 @@ test('docker exec failure modes stay readable and bounded', async (t) => {
 
 test('catalog entries match the verified Kali package and safe version flags', () => {
   const byName = new Map(KALI_CATALOG.map((entry) => [entry.name, entry]));
-  assert.equal(KALI_CATALOG.length, 47);
+  assert.equal(KALI_CATALOG.length, 62);
   assert.equal(byName.get('httpx').apt, 'httpx-toolkit');
   assert.equal(byName.get('httpx').bin, 'httpx-toolkit');
   assert.deepEqual(byName.get('httpx').versionArgs, ['--help']);

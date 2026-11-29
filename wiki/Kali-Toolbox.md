@@ -49,23 +49,46 @@ installed tools, not engagement state, which never lives in the container.
 
 ## Curated catalog
 
-The catalog is a planning aid, not an allowlist: any Kali package can be installed. It has **47
+The catalog is a planning aid, not an allowlist: any Kali package can be installed. It has **62
 entries**. `pentest_tool_inventory` reports each entry's installed state against the running
 container, so a catalog miss is visible rather than silent.
 
 | Category | Tools |
 |---|---|
-| Scanning | `nmap`, `masscan`, `nuclei`, `naabu` |
+| Scanning | `nmap`, `masscan`, `naabu`, `nuclei` |
 | Recon | `amass`, `subfinder`, `httpx`, `dnsx`, `katana`, `gau`, `gospider`, `hakrawler` |
 | Web | `whatweb`, `zaproxy`, `nikto`, `wpscan`, `mitmproxy` |
-| Exploitation | `sqlmap`, `metasploit-framework`, `searchsploit` |
-| Fuzzing | `gobuster`, `ffuf`, `wfuzz`, `feroxbuster` |
+| Exploitation | `sqlmap`, `metasploit-framework`, `searchsploit`, `linux-exploit-suggester`, `nasm`, `gdb`, `gcc`, `clang`, `make`, `valgrind`, `pwntools`, `ropgadget`, `checksec`, `mingw-w64` |
+| Fuzzing | `gobuster`, `ffuf`, `wfuzz`, `feroxbuster`, `aflplusplus` |
 | Active Directory | `crackmapexec`, `impacket`, `responder`, `certipy`, `bloodhound-python`, `enum4linux-ng`, `evil-winrm`, `ldapsearch`, `smbclient`, `rpcclient` |
 | Passwords | `hydra`, `john`, `hashcat` |
 | Tunneling | `chisel`, `ligolo-ng` |
-| Utilities | `netcat-openbsd`, `socat`, `curl`, `wget`, `jq` |
+| Utilities | `netcat-openbsd`, `penelope`, `rlwrap`, `git`, `socat`, `curl`, `wget`, `jq` |
 | API | `arjun`, `paramspider` |
 | Network | `bettercap` |
+
+### The exploit-development toolchain (1.4.0)
+
+The exploitation category is not only offensive tooling: it carries the build path the
+[exploit campaign](Exploit-Campaigns) plan names, so a lab-first PoC can be assembled, compiled,
+debugged, hardened-checked and cross-compiled without leaving the container:
+
+| Step | Tools |
+|---|---|
+| Assemble / compile | `nasm`, `gcc`, `clang`, `make`, `mingw-w64` (Windows cross-build) |
+| Debug and validate | `gdb`, `valgrind`, `pwntools`, `ROPgadget`, `checksec` |
+| Triage a host | `linux-exploit-suggester` (kernel-to-CVE candidates, triage only) |
+| Fuzz the harness | `aflplusplus` (binary `afl-fuzz`) |
+| Pin the source | `git` |
+| Stabilize the session | `penelope`, `rlwrap` |
+
+`checksec` feeds the build plan's mitigation block, `ROPgadget` the gadget triage,
+`linux-exploit-suggester` the privilege-escalation candidate list, and `pwntools` the deterministic
+harness. Every entry maps a package, the real binary and a safe version probe, and each package
+resolves in the container's Kali index, so `pentest_tool_inventory` reports real installed state
+instead of assuming the plan's tools exist.
+`pwntools` is tracked through `python3` (the probe imports `pwn`), so the inventory reports the
+interpreter's state.
 
 Catalog names are not always binary names; the executor maps them before spawning, so
 `metasploit-framework` runs `msfconsole`, `searchsploit` comes from the `exploitdb` package,

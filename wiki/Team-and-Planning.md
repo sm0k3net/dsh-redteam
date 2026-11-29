@@ -92,6 +92,23 @@ pentest_team { action: "prompt", id: "t-01" }
 - `prompt` returns a complete native `subagent` prompt plus the `team_task_create` payload: task id,
   scope, budget, deliverable and stop conditions, with the duty to claim and complete the task.
 
+## Delegation from the new workflows
+
+The privilege-escalation, shell and exploit-campaign tools each prepare their own roles with the
+same contract — read-only helper, disjoint write scope under `artifactRoot`, logical blocked-by
+order and a budget — and hand you the payloads for `pentest_team`:
+
+| Source tool | Roles prepared |
+|---|---|
+| `pentest_privesc` (`delegate`) | `privesc-researcher` (`privesc-ad`, read-only), independent `privesc-verifier` (`evidence-qc`, read-only) |
+| `pentest_shell` (`delegate`) | `shell-operator` (`<root>/attempts/`), `shell-verifier` (`<root>/verification/`, read-only) |
+| `pentest_exploit_campaign` (`delegate`) | coordinator, researcher, fuzzer, developer, operator, verifier — the six campaign roles |
+
+Create the native tasks with `pentest_team { action: "add", … }` (or publish the payloads) and
+resolve their `logical_blocked_by` keys to the real task ids before setting `blocked_by`. The lead
+runs the privileged step itself: none of the read-only roles escalates, executes a shell or approves
+its own run.
+
 ## Native publishing
 
 `publish: true` on `plan` or `prompt` creates matching native Agent Teams tasks in dependency order

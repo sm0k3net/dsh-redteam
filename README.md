@@ -8,8 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tools](https://img.shields.io/badge/agent%20tools-51-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-714%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tools](https://img.shields.io/badge/agent%20tools-54-2f855a.svg)](docs/TOOLS.md)
+[![Tests](https://img.shields.io/badge/tests-807%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 [![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
@@ -24,7 +24,7 @@
 ---
 
 `dsh-redteam` turns DeepSeek Harness into an operator-controlled penetration-testing
-workbench. The agent gets 51 `pentest_*` tools; you get a native right-sidebar panel that
+workbench. The agent gets 54 `pentest_*` tools; you get a native right-sidebar panel that
 shows the engagement as it happens — phases, findings, command output, approvals, evidence
 and the final report. Both halves read and write the same store, so nothing the agent does is
 invisible and nothing you approve is unrecorded.
@@ -43,7 +43,7 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
 | **The graph is the report** | Goals, intents, facts, findings and assets are recorded as the work happens; reports are generated from that store, never from model memory. |
 | **One store, two surfaces** | Every tool call, phase change, finding and approval appears live in the sidebar, and every operator action is visible to the agent. |
 | **Human authorization is structural** | The agent cannot accept the Rules of Engagement, switch the security mode, or resolve its own approval. Those three actions exist only in the operator's panel. |
-| **Scope is enforced, not documented** | Browser navigation, HTTP requests, API fuzzing, OSINT and tool execution validate the target against the engagement scope with exclusions winning. |
+| **Scope is enforced, not documented** | Browser navigation, HTTP requests, API fuzzing, OSINT and tool execution validate the target against the engagement scope with exclusions winning — including a target hidden in a tool's arguments, and indirect host lists are refused outright. |
 | **Evidence is immutable** | Every capture is hashed (SHA-256), stored write-once and packaged with a manifest and `sha256sums.txt`. |
 | **Standards come from data** | PTES, OWASP WSTG v4.2 (97 tests), OWASP Top 10 (Web/API/LLM/Mobile), NIST SP 800-115, CWE (62) and MITRE ATT&CK (57 techniques) ship as a queryable knowledge base, so the agent cites rather than recalls. |
 
@@ -75,8 +75,10 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
 
 - **Kali toolbox** — a plugin-owned `dsh-redteam-kali` container from `kalilinux/kali-rolling`,
   created hardened (all capabilities dropped, then only the apt/dpkg and raw-network ones added
-  back; `no-new-privileges`, `--init`, PID limit). Curated 47-tool catalogue plus
-  `apt-cache search`, install and remove.
+  back; `no-new-privileges`, `--init`, PID limit). Curated 62-tool catalogue plus
+  `apt-cache search`, install and remove, including the exploit-development toolchain
+  (`nasm`, `gcc`, `clang`, `gdb`, `valgrind`, `pwntools`, `ROPgadget`, `checksec`, `mingw-w64`,
+  `afl++`).
 - **Degraded host mode** — if Docker is unreachable the executor falls back to tools already on
   `PATH` and the panel says so; installation never touches the host with `apt`.
 - **Real browser** — isolated Chromium sessions per engagement: navigate, snapshot
@@ -94,6 +96,30 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   exit code and a redacted excerpt, classifies the outcome, adapts one variable or pivots, and
   caps the work (6 rounds default / 12 max, 3 attempts per candidate / 5 max, 20 candidates).
   The methodology reference is [docs/EXPLOITATION.md](docs/EXPLOITATION.md).
+
+### Post-exploitation
+
+- **Privilege escalation** — `pentest_privesc` plans a bounded, evidence-first escalation path over
+  six enforced stages (enumerate → triage → validate → exploit path → confirm → cleanup) and 22
+  Linux/Windows signals: sudo and GTFOBins, capabilities, cron/timers, writable units, PATH and
+  wildcard, `no_root_squash` NFS, docker/lxd groups, kernel candidates; service ACL and unquoted
+  paths, token privileges, scheduled tasks, AlwaysInstallElevated, UAC, ADCS and Kerberos. Read-only
+  validation first, one variable per retry, 6–12 rounds and 1–4 attempts per signal; file writes,
+  service restarts, credential access and kernel exploits are opt-in constraints, and persistence
+  and destructive intent are rejected before a plan exists. The reference is
+  [docs/PRIVESC.md](docs/PRIVESC.md).
+- **Authorized shells** — `pentest_shell` plans a bind/reverse session instead of firing one:
+  direction from the egress/inbound path, five transports, staged/stageless coherence, `nc` /
+  `socat` / `msfconsole` / HTTP listener patterns with explicit binding (wildcards refused, public
+  listeners need operator opt-in), 20 placeholders-only payload patterns, PTY stabilization, a
+  six-step cleanup and a 15-outcome classifier. Custom shellcode is refused without a lab evidence
+  id. The reference is [docs/SHELLS.md](docs/SHELLS.md).
+- **Exploit campaigns** — `pentest_exploit_campaign` runs five lanes (research/advisory, fuzzing,
+  PoC build, attempt, independent verifier) under a deterministic scheduler: 2–8 parallel, one
+  writer per scope, no duplicate candidate or command. It adds a bounded fuzz plan, a lab-first
+  reproducible build plan with a SHA-256 manifest and mitigation-derived flags, a run/adapt loop
+  that changes one variable per retry and stops on denial, WAF, instability or fabricated output,
+  and six delegation roles. The reference is [docs/EXPLOIT-OPS.md](docs/EXPLOIT-OPS.md).
 
 ### Assurance & team
 
@@ -140,6 +166,8 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   only from recorded data.
 - **Evidence vault** — hashed, write-once captures with a browser, filters, per-file download,
   a vault-only ZIP package and a full engagement bundle that adds reports, findings and state.
+  Every record is secret-scrubbed before it is written — authorization headers, password/token
+  assignments, AWS keys, private-key blocks and JWTs — and so is every finding field.
 - **Reports** — Markdown, self-contained HTML with embedded screenshots, JSON, PDF (embedded
   font, Latin and Cyrillic), DOCX (Word TOC, headers/footers, evidence images) and a Markdown
   slide outline; English and Russian; executive dashboard, CVSS breakdown, deterministic
@@ -237,9 +265,14 @@ like every other DSH sidebar tab: drag, split, float, fullscreen, resize, per-se
 memory. Light, dark and system appearance are inherited from the Host theme tokens; English and
 Russian are built in.
 
+Privilege escalation, shells and exploit campaigns are agent workflows, not extra tabs: the panel
+keeps its eight tabs and every planned step still passes the same approval and audit path. Their
+plan, history and summary are read through the tool's `status` action, and each step lands in the
+Activity and Audit trails as it happens.
+
 ## Agent tools
 
-51 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
+54 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
 `add_goal`, `add_intent`, `add_fact`, `add_asset`, `add_finding`, `set_phase`,
 `update_engagement`, `complete_engagement`), execution (`exec`, `setup_toolbox`,
 `tool_inventory`, `install_tool`, `remove_tool`, `tool_search`), wordlists (`wordlists`,
@@ -247,7 +280,7 @@ Russian are built in.
 (`browser`, `web_assess`, `api_discover`, `api_request`, `api_fuzz`, `nuclei`), evidence (`evidence_list`,
 `evidence_add`, `evidence_get`, `evidence_package`, `export_bundle`, `attach_evidence`), knowledge and
 governance (`skills`, `osint`, `osint_enrich`, `osint_report`, `methodology`, `report`, `approvals`, `audit`), assurance and team
-(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`, `exploitation`).
+(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`, `exploitation`, `privesc`, `shell`, `exploit_campaign`).
 
 Every tool: parameters, effects and safety class are documented in
 [docs/TOOLS.md](docs/TOOLS.md).
@@ -302,7 +335,7 @@ lib/host/             Store, engine, Kali, wordlists, OSINT, skills, methodology
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 714 node:test cases (712 pass, 2 environment-dependent skips)
+test/                 807 node:test cases (806 pass, 1 environment-dependent skip)
 ```
 
 The architecture, module contracts and data model are in
@@ -315,8 +348,11 @@ The architecture, module contracts and data model are in
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Requirements, install, upgrade, uninstall, Docker access |
 | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end |
-| [docs/TOOLS.md](docs/TOOLS.md) | The 51 agent tools with parameters and effects |
-| [docs/SKILLS.md](docs/SKILLS.md) | The 20 offensive-security playbooks behind `pentest_skills` |
+| [docs/TOOLS.md](docs/TOOLS.md) | The 54 agent tools with parameters and effects |
+| [docs/PRIVESC.md](docs/PRIVESC.md) | Privilege-escalation checks, tools, delegation and evidence |
+| [docs/SHELLS.md](docs/SHELLS.md) | Authorized shell, listener, shellcoding and cleanup planning |
+| [docs/EXPLOIT-OPS.md](docs/EXPLOIT-OPS.md) | Parallel exploit campaign, fuzzing, PoC build and run/adapt lanes |
+| [docs/SKILLS.md](docs/SKILLS.md) | The 23 offensive-security playbooks behind `pentest_skills` |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `cordis.patch.yml` fields, defaults, tuning |
 | [docs/SAFETY.md](docs/SAFETY.md) | Modes, approvals, scope, audit, legal use |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modules, store layout, HTTP bridge, data model |

@@ -1,20 +1,42 @@
 # Screenshots
 
-The 30 PNG files in `docs/images/` are panel captures from the 1.3.0 development cycle and
-from the 1.0/1.1 builds that no newer safe capture replaces. Every image is labelled below with
-the build it came from, because the strip, the action row and several counts changed between
-releases and a caption that asserts the wrong number is worse than no caption.
+The 35 PNG files in `docs/images/` are panel captures from the 1.3.0 development cycle, five
+report renders from the 1.4.0 cycle, and captures from the 1.0/1.1 builds that no newer safe
+capture replaces. Every image is labelled below with the build it came from, because the strip,
+the action row and several counts changed between releases and a caption that asserts the wrong
+number is worse than no caption.
 
 Captures are 1× PNGs at 820 × 1000 px unless the entry says otherwise, taken with the panel
-docked in the right sidebar. Two images are wider: the five-column Flow board at 1280 × 900 and
-the generated report brief at 1280 × 1600. The toolbar strip is 820 × 300.
+docked in the right sidebar. Wider entries are the five-column Flow board and the 1.4.0 report
+cover and findings register at 1280 × 900, and the generated 1.2 report brief at 1280 × 1600;
+the toolbar strip is 820 × 300 and the 1.4.0 print layout is 420 × 900.
 
-The panel in these images ran against a local lab engagement. Lab targets are
+The panel captures ran against a local lab engagement. Lab targets are
 `192.168.100.101` (and `:8081`), `172.17.0.1:8899`, `127.0.0.1:8899`, `acme.example` and
 `example.com`; findings, flags (`LAB{...}`), hashes, timestamps and tool output are synthetic.
-Captures of a real client engagement were rejected during selection — see
+The 1.4.0 report renders come from two synthetic lab states: `QA Round 3 Lab` (RT-20261127-7C10,
+client `QA Lab`) and the Acme sample (ENG-2026-0042, `Acme Corporation`). Captures of a real
+client engagement were rejected during selection — see
 [Safety and rejected captures](#safety-and-rejected-captures). No credentials, personal data or
 third-party targets appear in the published set.
+
+## 1.4.0 — 29 November 2026
+
+The publishable 1.4.0 captures are rendered report documents, not panel screenshots. The 1.4 QA
+round ran partly against a live client engagement whose panel captures are excluded (see below),
+and the only views from that round that could be cleared are the HTML briefs rendered from the two
+synthetic lab states. They show the report side of 1.4 — the document-control block, the contents
+rail and findings as primary cards — and the running print footer. They are not evidence that the
+1.4 panel itself was captured in a publishable session, so the 1.3.0 panel set below remains the
+current picture of the panel.
+
+| View | Screenshot | What it shows |
+|---|---|---|
+| Report cover with contents rail (1280 × 900) | ![Report cover with the contents rail, light theme](images/report-14-cover-1280.png) | The 1.4.0 QA-round brief for `QA Round 3 Lab — DEFAULT regression` (RT-20261127-7C10, client `QA Lab`): the nine-entry contents rail with `6. Findings` selected, `CONFIDENTIAL`, the `[COMPANY LOGO]` placeholder and the `RED TEAM ENGAGEMENT REPORT` label, the metadata grid (engagement id, report date 2026-11-27, mode `Standard`, status `completed`, progress `0%`, `2` authorized entries, classification), the collapsed `DOCUMENT CONTROL` disclosure, and the running header of the first section (`DSH Red Team · CONFIDENTIAL · REPORT VERSION: 1.0 · REPORT ID: RT-20261127-7C10`). Rendered during the 1.4.0 QA round on 29 November 2026. |
+| Findings as primary cards (1280 × 900) | ![Findings-first report cards with business impact and remediation](images/report-14-findings.png) | The findings register of the same brief with the contents rail on the left and `6. Findings` selected: `F-02 Passwordless sudo find grants root privilege escalation` (high, CVSS 7.8, confidence 70 %, priority P1, exploited) and `F-03 Flat internal network reachable from compromised entry host` (medium, CVSS 6.5, P2), each with `OBSERVATION` (`Not recorded`), `BUSINESS IMPACT`, `REMEDIATION`, the asset/confidence/linked-evidence/priority grid (`192.168.100.101 (entry)`, `http://internal:8080`) and a collapsed `Technical details` row. The impact and remediation text is visible without opening the finding, which is the 1.4 layout change; the data is synthetic. |
+| Finding open, technical details expanded | ![Open critical finding with expanded technical details and validation verdict](images/report-14-finding.png) | The full `F-01` card at 820 px: critical 9.8 unauthenticated OS command injection in `/ping?host=`, confidence 70 %, priority P1, exploited; `BUSINESS IMPACT` and `REMEDIATION` in the open; the asset (`http://192.168.100.101:8081/ping`), linked-evidence and priority grid; then the expanded technical block with asset, endpoint, phase `Exploitation`, status, priority, CWE-78, OWASP `A03`, WSTG-INPV-12, tool run (`Not recorded`), retest/closure `Open`, and the `DETERMINISTIC VALIDATION` verdict `confirmed (96%) · CWE-78` with its two checks and the `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` vector disclosure at the bottom. The card title carries the display id, so `F-01` is visible at the top. |
+| Print layout at 420 px | ![Report print layout at 420 px with the running report-id footer](images/report-14-print-420.png) | The same brief at 420 px, the width the print stylesheet and narrow phones use: the finding metadata stack reflows to labelled rows (`ASSET`, `CONFIDENCE`, `LINKED EVIDENCE`, `REMEDIATION PRIORITY`) instead of the four-column grid, and the page ends with the running print footer `RT-20261127-7C10 · Report ID: RT-20261127-7C10`. `F-02` follows the tail of `F-01`, so the capture also shows the card spacing a printed page gets. |
+| Russian report cover (draft) | ![Russian report cover marked as a draft](images/report-ru-14.png) | The Russian render (`lang: ru`) of the Acme sample report (`ENG-2026-0042`, `Acme Corporation`, 4 authorized entries, 78 %, mode `Безопасный`): `ОТЧЁТ О RED TEAM ПЕНТЕСТЕ`, the `КОНФИДЕНЦИАЛЬНО` label, and the amber `ЧЕРНОВИК` banner stating that the report is not the final document. The section controls below are localized too (`Содержание`, `Раскрыть технические детали`, `Сменить тему`, `Печать / сохранить в PDF`). Rendered during the 1.4.0 QA round; the engagement data is synthetic. |
 
 ## 1.3.0 — 28 November 2026
 
@@ -41,8 +63,8 @@ predates them, not that the view is missing today.
 |---|---|---|
 | Flow, light | ![Flow tab, light theme](images/flow-light.png) | `DEFAULT mode — exploit/privesc/lateral/post · 1 target` (RT-20261127-F11C): the `Fact 8+3` / `Finding 3` board at 70 % zoom with phase chips, `Advance → Reporting`, `Show all`, and lab facts on `http://192.168.100.101:8081/ping`. The canvas pans: the `Asset` column sits outside this viewport and the left chip marks the hidden columns. |
 | Findings | ![Findings tab, light theme](images/findings-light.png) | Three verified findings as recorded: critical 9.8 unauthenticated OS command injection (CWE-78, A03:2021, WSTG-INPV-12), high 7.8 `sudo` NOPASSWD `find` (CWE-250, A05:2021, WSTG-ATHN-02), medium 4.9 internal-service exposure (CWE-441, A01:2021, WSTG-CONF-01). The severity chips count `1 critical / 1 high / 1 medium`, and each row carries `Promote to report`. |
-| Report tab and completion card | ![Report tab with the completion card, light theme](images/report-light.png) | `Completion · Final` (5 findings, 5 verified, 13 evidence, 31.9 KB, all phases closed) followed by `Reports · Final`: MD, HTML, PDF, DOCX, JSON and slides, `Generate report`, `Export bundle (ZIP)`, and the generated-files list still empty. |
-| Generated report brief (1280 × 1600) | ![Generated HTML report brief](images/report-brief-light.png) | The rendered HTML brief for the public-demo engagement (RT-20261127-84C2, `QA (authorized public demos)`): cover, document control, one-page executive summary, overall risk, the top three business issues and the fix-first plan. This is the 1.2-cycle renderer; the 1.3 brief replaces the remaining tiles with a verdict panel and a severity mix. |
+| Report tab and completion card | ![Report tab with the completion card, light theme](images/report-light.png) | `Completion · Final` (5 findings, 5 verified, 13 evidence, 31.9 KB, all phases closed) followed by `Reports · Final`: MD, HTML, PDF, DOCX, JSON and slides, `Generate report`, `Export bundle (ZIP)`, and the generated-files list still empty. The tab is still how a report is generated, but no cleared 1.4 panel capture of it exists, so this 1.2 capture is kept and the 1.4 QA renders above show the output it produces. |
+| Generated report brief (1280 × 1600) | ![Generated HTML report brief](images/report-brief-light.png) | The rendered HTML brief for the public-demo engagement (RT-20261127-84C2, `QA (authorized public demos)`): cover, document control, one-page executive summary, overall risk, the top three business issues and the fix-first plan. This is the 1.2-cycle renderer; the 1.3 brief replaces the remaining tiles with a verdict panel and a severity mix, and the 1.4.0 renders at the top of this page show the later document-control and finding-card layout. |
 | Assets topology | ![Assets target topology, light theme](images/topology-light.png) | `Target topology 8 · 7`: engagement, targets on `192.168.100.101`, and findings coloured by severity (critical, high, medium, low) with zoom, Fit, Center, Reset and Legend. |
 | Toolbar and action row (820 × 300) | ![Toolbar and action row with overflow menu](images/toolbar-light.png) | The header, status line, action row with the overflow control at 820 px, the `DEFAULT MODE` banner, the top of the phase rail and the tab strip — the region the responsive toolbar reflows. |
 | OSINT services drawer | ![OSINT services drawer, light theme](images/osint-light.png) | The connector drawer with category filters (`exposure 5`, `threat-intel 4`, `recon 7`, `vulnerabilities 2`, `identity 4`, `breach 9`, `exploits 1`, `darkweb 3`, `reference 1` — 36 at capture time; 1.3.0 ships 39) and per-connector state, quota, key field and lookup form. Keyless connectors such as crt.sh, ipinfo.io and NIST NVD read `Configured`. |
@@ -72,9 +94,10 @@ tab strip held six tabs.
 ## Safety and rejected captures
 
 Every image was opened and read before it was copied, not just file-checked. Candidates were
-rejected when they showed the real client engagement used during the 1.3 cycle — hostnames
-`sber.by`, `sber-bank.by`, `bps-sberbank.by`, `l.sbbel.by`, the client organisation name, or
-addresses from `87.252.232.0/24`. The rejected files and their views:
+rejected when they showed the real client engagement used during the 1.3 and 1.4 cycles —
+hostnames `sber.by`, `sber-bank.by`, `bps-sberbank.by`, `l.sbbel.by`, the client organisation
+name, the engagement name `Пентest С — внешняя валидация периметра`, or addresses from
+`87.252.232.0/24`. The rejected files and their views:
 
 - `flow-real-820.png` / `flow-real-1280.png` (1.3 Flow, light) — `sber-bank.by`, `sber.by`,
   `bps-sberbank.by` fact cards and the client engagement name.
@@ -84,9 +107,49 @@ addresses from `87.252.232.0/24`. The rejected files and their views:
 - `report-final-top.png`, `report-final-find.png`, `completion.png` (1.2-era) — superseded by the
   public-demo captures above; kept out of the set because the report ones repeat the client
   engagement and the completion card is the older six-tab build.
+- `report-final.png` (ROUNDS-5, 29 November 2026) — byte-identical to the rejected
+  `report-html.png` above (same MD5), so it fails for the same reason.
 
-The replacements were chosen from lab sessions only: `QA Round 2 Lab` (RT-20261127-4EAE),
-`QA Round 2B Lab` (RT-20261127-AD7E), `DEFAULT mode — exploit/privesc/lateral/post`
-(RT-20261127-F11C), `QA (authorized public demos)` (RT-20261127-84C2) and the `example.com`
-OSINT test (RT-20261128-D08F). If a future capture cannot be cleared the same way, keep the old
-image and label it — an honest 1.0 image beats a leaked client one.
+The 1.4.0 QA round (29 November 2026) left a larger trail of rejected files. Its default panel
+fixture was the live client engagement, so every panel capture from that round carries the
+`Пентest С` engagement name, the `ООО «БПС-Сбербанк»` client field or the `87.252.232.0/24`
+scope, and was rejected even where the specific crop looked anonymous:
+
+- `scope-820.png`, `scope-1280.png`, `scope-420.png`, `scope-exp-820.png`,
+  `scope-exp-1280.png`, `scope-exp-420.png`, `lifecycle-820.png`, `lifecycle-1280.png`,
+  `lifecycle-420.png` — the Scope & engagement drawer with the client name, the `87.252.232.0/24`
+  CIDR range, `sber-bank.by` / `sber.by` / `bps-sberbank.by` domains and the `ООО «БПС-Сбербанк»`
+  field. The lifecycle files are the same frames as the scope ones.
+- `e-scope-820.png`, `e-scope-1280.png`, `e-scope-420.png`, `e-scope-exp-*.png`,
+  `e-lifecycle-*.png`, `recheck-scope-420.png` — the same drawer after the expansion section
+  scrolled into view, including a pending `api.sber.by` proposal and an applied
+  `87.252.232.190` discovery.
+- `e-flow-820.png`, `e-flow-1280.png`, `e-flow-420.png`, `flow-820.png`, `flow-1280.png`,
+  `flow-420.png`, `ru-flow-820.png`, `ru-flow-420.png` — Flow fact cards on `sber.by`,
+  `sber-bank.by` and `bps-sberbank.by`.
+- `report-820.png`, `report-1280.png`, `report-420.png`, `e-report-*.png`, `ru-report-820.png`,
+  `ru-report-420.png` — the Report tab on the client session: the `Пентest С` engagement name and
+  generated files under `/…/reports/pentest-s-r3/RT-20261127-1166-…`.
+- `e-osint-820.png`, `e-osint-1280.png`, `e-osint-420.png`, `e-osint-detail-*.png`,
+  `ru-osint-820.png`, `ru-osint-420.png` — `sber.by`, `www.sber.by`, `l.sbbel.by`,
+  `87.252.232.5`, `BPS-Sberbank`.
+- `osint-empty-820.png`, `osint-empty-420.png`, `osint-empty-1280.png` — despite the file name,
+  the board holds one `sber.by` domain result, and the header names the client engagement.
+- `e-osint-empty-820.png`, `e-osint-empty-420.png` — a genuinely empty OSINT board, but the
+  header still names the client engagement, so these were rejected rather than cropped.
+- `ru-scope-820.png`, `ru-scope-bottom-820.png`, `ru-scope-420.png` — the Russian scope drawer
+  with the same client fields.
+- `rep-print-820.png`, `rep-print-1280.png` — safe synthetic lab data, but the captured
+  `Remediation & retest plan` strip renders the pre-fix duplicate label `F-01 — F-01 …`, so the
+  frames were not published. The 420 crop above stops before that strip and was kept.
+- `ev_mx1eu1c3_z4r437u64s-cmdi-browser.png` / `br_mx1gjcwlatn7oz-1.png` (EXPLOIT-ROUNDS
+  browser evidence, 29 November 2026) — safe content (`127.0.0.1`, a `uid=1000(support)`
+  command-injection proof) but they are bare response pages, not panel views, so they add
+  nothing to a panel-screenshot set and were not published.
+
+The replacements were chosen from lab sessions and lab-rendered documents only: `QA Round 2 Lab`
+(RT-20261127-4EAE), `QA Round 2B Lab` (RT-20261127-AD7E), `DEFAULT mode —
+exploit/privesc/lateral/post` (RT-20261127-F11C), `QA (authorized public demos)`
+(RT-20261127-84C2), the `example.com` OSINT test (RT-20261128-D08F), `QA Round 3 Lab`
+(RT-20261127-7C10) and the Acme sample (ENG-2026-0042). If a future capture cannot be cleared
+the same way, keep the old image and label it — an honest 1.0 image beats a leaked client one.

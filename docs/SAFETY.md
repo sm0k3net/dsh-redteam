@@ -24,7 +24,7 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (51 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
+| **Agent** (54 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
 | **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
@@ -83,6 +83,12 @@ Scope is `{ targets, cidrs, domains, exclusions }` and is checked at the moment 
 
 - **Tool execution** — the target is resolved and checked before approval or `spawn`. Refusal is
   audited as `scope_denied`.
+- **Tool arguments** — since 1.4.0 every argument is also parsed for target-shaped values: the value
+  of `-u`/`--url`/`--host`/`--target`/`--rhost`-style options, `--flag=value`, attached forms such
+  as `-h8.8.8.8`, URLs, `//host/share`, bare IPv4/CIDR and domains. Each is validated with
+  `targetInScope` (exclusions win) and an out-of-scope address refuses the call before an approval
+  exists. Indirect host files (`-iL`, `--input-file`, `--host-file`) are refused outright, because a
+  list cannot be validated per entry without reading it — pass explicit targets instead.
 - **Browser** — launch and navigation accept only `http(s)` URLs whose host matches a target, a
   domain (including subdomains) or an IPv4 CIDR. Top-level `Document` requests are intercepted, so
   a redirect cannot escape scope; blocked attempts are logged in the session action log.
@@ -113,6 +119,50 @@ Rules:
    the discovering fact/evidence, outside every root it becomes a `proposed` entry that only the
    operator can resolve in Scope & RoE. Exclusions and metadata endpoints are never expandable, and
    the RoE acceptance survives an expansion.
+
+## Post-exploitation operations
+
+Privilege escalation, shells and exploit campaigns are the most consequential surfaces in the
+plugin, and each is bounded in code rather than by prompt. They share three rules: they never
+execute (the engine's `pentest_exec` does, with the normal gates), they require their PTES phase,
+and any safety flag is terminal.
+
+| Surface | Phase | Hard refusals |
+|---|---|---|
+| `pentest_privesc` | `privilege-escalation` | Unknown OS family; metadata/cloud-credential endpoints and CIDR literals as targets; `allowPersistence`/`destructive` constraints; kernel paths without `maxRisk: "high"` + `allowKernelExploits` + a lab proof; service restarts, file writes and credential access unless explicitly allowed |
+| `pentest_shell` | `exploitation` | Wildcard listener bindings; a public listener without an explicit address and operator opt-in; persistence, worming, destructive or credential-theft objectives; custom shellcode without a lab evidence id |
+| `pentest_exploit_campaign` | `exploitation` | Destructive/DoS/ransomware/propagation/exfiltration or mass-exploitation intent; `destructive`/`persistence` candidates; destructive command templates (`rm -rf /`, `mkfs`, `dd if=/dev/zero`, `shutdown`, `curl \| sh`, encoded PowerShell, `useradd`, crontab install, …); fuzz/build paths outside `artifactRoot`; public lab endpoints; more than 20 candidates, 12 lanes, 5 attempts per candidate or 12 rounds; `maxParallel` outside 2–8; `autoExecute: true` |
+
+**Lab-first proof.** A campaign build plan is lab-first by construction: the harness target is
+restricted to loopback and private ranges (`127/8`, `::1`, `10/8`, `172.16/12`, `192.168/16`,
+`localhost`, `.lab`, `.test`, `.local`), `labVerified` is only true with a lab evidence id, the
+compile is reproducible (a SHA-256 manifest over toolchain, arch, source, flags, seed, mitigations
+and harness) and the artifact is reviewed before it runs anywhere. Custom shellcode follows the same
+rule: refused without a lab run and its evidence id. Kernel exploitation is the last resort it
+should be — it needs high risk allowed, the kernel constraint enabled, a lab proof and a separate
+operator approval.
+
+**Cleanup obligations.** A plan is not finished until the target is back to its baseline:
+
+- a shell plan carries six mandatory steps — close every session, stop the listener/handler/staging
+  server and confirm the port is closed, remove payloads/stagers/certificates/FIFOs, restore any
+  changed service or config, restore the operator terminal, and verify no service, scheduled task,
+  cron entry or startup item remains;
+- a privilege-escalation plan ends in a cleanup stage with the exact commands, a post-state check
+  and a no-artifact confirmation; `cleanupDone` is required before a successful path closes;
+- a campaign summary reports `cleanupDone`, and `proven` requires an evidenced success that was
+  reproduced.
+
+**Evidence for these surfaces.** Minimum per step: exact argv (array, no shell string), real exit
+code, duration and a redacted excerpt; the classification and the marker that drove it; the evidence
+id and the finding it supports; for an exploit path, the before/after privilege or session state;
+for a credential, the key **name** and one redacted line — never the working secret; for a key,
+path/owner/mode/fingerprint — never the key material. A finding is not `exploited` until the proof
+is reproduced and independently verified.
+
+**Nothing is claimed from one attempt.** Denials, pending approvals, scope drift, instability,
+detection and timeouts are terminal: the path stops, is recorded, and is never retried in a loop.
+Fabricated or synthetic observations are rejected outright.
 
 ## Assurance operations
 
@@ -188,6 +238,11 @@ changes the approval, scope or audit rules.
   `sha256sums.txt`, so a third party can verify the hand-off without trusting the report. The
   full `pentest_export_bundle` archive adds the reports, findings CSV/JSON, state, audit trail and
   tool-run log under the same manifest-and-sums contract.
+- **Every evidence kind is redacted by default** (since 1.4.0): text, JSON, note, `tool-output` and
+  `scan` records are scrubbed of authorization headers, `password`/`token`/`api_key` assignments,
+  AWS keys, private-key blocks and JWTs before they are written. No agent tool can disable it; the
+  opt-out (`redact: false`) exists only on the vault's internal API. Finding fields are scrubbed by
+  the same rules before they reach the graph.
 - A finding recorded as `verified` or `exploited` needs evidence text, a tool run, evidence ids or
   a validation record; otherwise it is stored and reported as `unverified`. The report states the
   recorded status rather than upgrading an assertion.
@@ -202,6 +257,11 @@ changes the approval, scope or audit rules.
   from tool output, HTTP results and text evidence, keeping the header names visible.
 - Query values whose name looks like `token`, `api_key`, `key` or `password` are masked in stored
   targets.
+- Finding `title`, `detail`, `asset`, `evidence`, `impact` and `remediation` pass the same redactor
+  before they are stored, so a secret pasted into `pentest_add_finding` never reaches the store,
+  a report or a bundle.
+- `pentest_exec` honours `allowHostFallback`: when the operator set it to `false`, an explicit
+  `runtime: "host"` call is refused instead of silently running outside the container.
 - OOB tokens are bearer capabilities: they are redacted from snapshots, audit entries, state copies
   and bundles, and the SARIF/retest exporters never include request bodies or headers.
 - Binary evidence (screenshots) is never rewritten; redaction applies to text only, and the record

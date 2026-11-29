@@ -2191,17 +2191,37 @@ RT.Modal = function (props) {
 RT.Drawer = function (props) {
   var React = RT.React
   var closeRef = React.useRef(props.onClose)
+  var frameRef = React.useRef(null)
   closeRef.current = props.onClose
   React.useEffect(function () {
     if (typeof document === 'undefined') return undefined
-    function onKey(event) {
-      if (event.key === 'Escape' && closeRef.current) closeRef.current()
+    var previous = document.activeElement
+    function focusables() {
+      var root = frameRef.current
+      if (!root) return []
+      return Array.prototype.slice.call(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+        .filter(function (node) { return node.offsetParent !== null || node === document.activeElement })
     }
+    function onKey(event) {
+      if (event.key === 'Escape' && closeRef.current) { event.preventDefault(); closeRef.current(); return }
+      if (event.key !== 'Tab') return
+      var nodes = focusables()
+      if (!nodes.length) return
+      var first = nodes[0]
+      var last = nodes[nodes.length - 1]
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    }
+    var nodes = focusables()
+    if (nodes.length) { try { nodes[0].focus() } catch (e) { /* best effort */ } }
     document.addEventListener('keydown', onKey)
-    return function () { document.removeEventListener('keydown', onKey) }
+    return function () {
+      document.removeEventListener('keydown', onKey)
+      if (previous && typeof previous.focus === 'function') { try { previous.focus() } catch (e) { /* removed */ } }
+    }
   }, [])
   return React.createElement('div', { className: 'rt-overlay', onMouseDown: function (event) { if (event.target === event.currentTarget && props.onClose) props.onClose() } },
-    React.createElement('div', { className: 'rt-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': props.title },
+    React.createElement('div', { className: 'rt-drawer', ref: frameRef, role: 'dialog', 'aria-modal': 'true', 'aria-label': props.title },
       React.createElement('div', { className: 'rt-drawer-head' },
         props.icon ? React.createElement(RT.Icon, { name: props.icon, size: 16 }) : null,
         React.createElement('span', { className: 'rt-spacer' }, React.createElement('strong', null, props.title)),

@@ -53,7 +53,7 @@ function snapshot(phaseId, extra = {}) {
 test('registry is bounded, unique, and covers every category and phase', () => {
   const list = skills.list({ limit: 100 });
   assert.ok(Array.isArray(list));
-  assert.ok(list.length >= 14 && list.length <= 20, `expected 14-20 skills, got ${list.length}`);
+  assert.ok(list.length >= 14 && list.length <= 24, `expected 14-20 skills, got ${list.length}`);
 
   const ids = new Set();
   for (const entry of list) {
@@ -190,7 +190,7 @@ test('list filters by phase, category, tag, query, and limit', () => {
 
   assert.equal(skills.list({ limit: 2 }).length, 2);
   assert.equal(skills.list({ limit: 2 })[0].id, skills.list({ limit: 100 })[0].id);
-  assert.ok(skills.list({ limit: 1000 }).length <= 20);
+  assert.ok(skills.list({ limit: 1000 }).length <= 24);
 
   const combined = skills.list({ phase: 'vulnerability-analysis', category: 'injection', limit: 5 });
   assert.ok(combined.length >= 2);
