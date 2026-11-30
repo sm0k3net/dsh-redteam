@@ -1,6 +1,6 @@
 # Agent tools
 
-All 54 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+All 55 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
 group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
@@ -29,7 +29,12 @@ panel.
 
 ## Engagement and graph (RoE; scope replacement is operator-only)
 
-- `pentest_start_engagement` — create and start the engagement for this session (scope required).
+- `pentest_start_engagement` — create and start the engagement for this session. A payload scope
+  is optional: with none, the saved draft scope is used. Starting seeds a Goal, a recon Intent and
+  one `origin: scope` asset per entry, then the auto team board.
+- `pentest_save_scope` — save name/client/targets/CIDRs/domains/exclusions as a **draft** with a
+  version and an audit entry, without starting the engagement or launching the agent. The agent may
+  draft a scope but is refused on an active or stopped engagement.
 - `pentest_scope` — replace the scope (**operator-only**, the agent is refused) or safely expand it
   with `target`: applied automatically inside an authorized target/CIDR/domain root with its
   discovering fact/evidence, and a `proposed` entry outside every root. Exclusions and
@@ -38,9 +43,9 @@ panel.
 - `pentest_graph` — return nodes and labeled edges, filtered by type and bounded by `limit`.
 - `pentest_add_goal` — add the outcome the engagement proves.
 - `pentest_add_intent` — add a test under a goal, with WSTG ids for coverage.
-- `pentest_add_fact` — record one real observation, linked to the run that produced it. Never guess.
-- `pentest_add_asset` — record a typed host, service, URL, account or data store.
-- `pentest_add_finding` — record a finding with CVSS/CWE/OWASP/WSTG, evidence and remediation.
+- `pentest_add_fact` — record one real observation, linked to the run that produced it. Never guess. Without `intentId` it attaches to the open intent for its phase.
+- `pentest_add_asset` — record a typed host, service, URL, account or data store; origin and first/last-seen are recorded automatically.
+- `pentest_add_finding` — record a finding with CVSS/CWE/OWASP/WSTG, evidence and remediation. Verification, exploitability and exploitation are stored as three independent dimensions.
 - `pentest_set_phase` — move a phase or change its status, subject to PTES order and notes.
 - `pentest_update_engagement` — edit name, client, notes and RoE metadata; cannot accept the RoE.
 - `pentest_complete_engagement` — close the engagement and generate the final report set.
@@ -89,8 +94,9 @@ panel.
 
 ## Knowledge and reporting (RoE for OSINT)
 
-- `pentest_skills` — list, inspect or get context-aware recommendations from the 20-playbook
-  offensive-security library (phase, steps, tools, evidence requirements, ATT&CK/WSTG references).
+- `pentest_skills` — list, inspect or get context-aware recommendations from the 29-playbook
+  offensive-security library (phase, steps, tools, evidence requirements, ATT&CK/WSTG references),
+  including the five scan-coverage profiles and the six analysis/validation playbooks.
 - `pentest_osint` — one lookup across 39 connectors; results become facts, keys never surface.
   Leak lookups need explicit approval, dark-web fetch is opt-in and illegal categories are refused.
 - `pentest_osint_enrich` — passive enrichment for one in-scope IP, CIDR, domain or hostname: ASN,
@@ -147,9 +153,12 @@ panel.
 - `pentest_plan` — one plan with objective, steps, dependencies, `maxParallel` and tool/token/minute
   budgets; `status`, `update`, `consume`, `critic` and `close`. The critic is deterministic and
   returns `pass`/`warn`/`block` with checks and a score.
-- `pentest_team` — plan a nine-role team, add/update tasks, focus read-only helpers, reassign or
-  hand off with a note, and build the native `subagent` prompt. `publish: true` creates real DSH
-  Agent Teams tasks when enabled; otherwise the local board is saved with a warning.
+- `pentest_team` — auto-plan the 18-task engagement workflow across fifteen roles and parallel
+  recon lanes, or an explicit `roles`/`phases` board; add/update tasks, focus read-only helpers,
+  reassign or hand off with a note, and build the native `subagent` prompt. `status` exposes
+  `ready`/`next`, lanes, waves and per-result counts; result QC (`classifyResult`, `rerunRequest`)
+  is module-level in 1.5.0. `publish: true` creates real DSH Agent Teams tasks when enabled;
+  otherwise the local board is saved with a warning.
 
 ## Worked sequences
 

@@ -269,17 +269,17 @@ returned to the browser and never appear in tool output or the audit trail.
 `pentest_complete_engagement`, `pentest_approvals`, `pentest_audit`, `pentest_verify`,
 `pentest_identity`, `pentest_oob`, `pentest_sarif`, `pentest_retest`, `pentest_plan`,
 `pentest_team`, `pentest_exploitation`, `pentest_osint_enrich`, `pentest_osint_report`,
-`pentest_privesc`, `pentest_shell`, `pentest_exploit_campaign`
+`pentest_privesc`, `pentest_shell`, `pentest_exploit_campaign`, `pentest_save_scope`
 
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
-## Verification
+## Verification (1.5.0)
 
-Version 1.4.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
-baseline and the 1.4 test suite is the automated evidence for this release:
+Version 1.5.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.5 test suite is the automated evidence for this release:
 
-- installation and activation, all 54 `pentest_*` tools registered and reachable;
+- installation and activation, all 55 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
@@ -303,8 +303,15 @@ The 1.2 automated suite additionally exercises deterministic verification of a s
 (`pentest_verify`, confirmed verdict, checks and optional `unverified → verified` promotion), an
 identity matrix with a recorded test, an OOB canary hit through the local route with token
 redaction in the snapshot/audit, SARIF 2.1.0 export and its presence in the bundle, a retest plan
-and evaluation that never changes a finding to `exploited`, and a plan/team board with delegation
+and evaluation that never changes a finding to `exploited`, and a plan/team board with a delegation
 prompt, focus, reassign and handoff.
+
+The 1.5 automated suite adds the orchestration and analysis contract: a deterministic 18-task auto
+workflow with parallel recon lanes and a single-root DAG, fifteen roles with owners and intent
+links, lane coverage without duplicates, a stable `ready`/`next` schedule bounded by `maxParallel`,
+all six result classifications, exact-argv rerun requests with validator enforcement, the five scan
+profiles and six new playbooks, draft scope save followed by a start that bootstraps Goal/Intent
+assets and the team board, the three finding dimensions, and Activity deduplication.
 
 The 1.4 automated suite additionally exercises the post-exploitation planners: the
 privilege-escalation and shell matrices, host/transport normalization and refusal paths, the
@@ -316,7 +323,7 @@ execution path in the three modules. It also pins the 1.4 hardening: a target hi
 `pentest_exec` arguments is refused (`--flag=value`, attached `-h8.8.8.8`, `//host/share`) and an
 indirect host file is rejected, secrets are scrubbed from finding fields and every evidence kind,
 an exploitation confirmation with fabricated or missing evidence does not count, the Russian OSINT
-report localizes, and the 54-tool surface and 62-entry catalogue match.
+report localizes, and the 55-tool surface, 29 playbooks and 62-entry catalogue match.
 
 The 1.3 automated suite additionally exercises the OSINT expansion: `OSINT_CATALOG` has 39
 entries with unique ids, the three DNS/HTTP reputation connectors (Team Cymru, Spamhaus ZEN,
@@ -328,7 +335,7 @@ cannot resolve, the exploitation loop caps rounds and attempts per candidate and
 tool output, and the OSINT results board renders snapshot facts with empty states and no
 invented fields.
 
-Automated checks: `node --test test/*.test.mjs` runs **807 cases (806 passing, 0 failing, 1
+Automated checks: `node --test test/*.test.mjs` runs **819 cases (818 passing, 0 failing, 1
 environment-dependent skip** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`; Chromium
 browser flows ran on this host), and CI rebuilds `client.js` from `src-client/` and fails if the
 committed artifact drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with

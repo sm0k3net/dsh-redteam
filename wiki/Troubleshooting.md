@@ -136,10 +136,23 @@ wordlists · reports · state and permissions · assurance and team · diagnosti
 | `pentest_verify` always `inconclusive` | No recognized CWE, or no probative stored evidence | Record the CWE and the evidence, then re-run; the verifier does not guess from a title. |
 | `pentest_retest` refuses to run | No replayable HTTP/curl evidence, unsupported method, destructive path, out-of-scope URL or missing `confirm` | Read the `plan` result; fix evidence/scope and pass `confirm: true` only after review. |
 | SARIF export is empty or truncated | No findings, or more than 1000 results | The log records `truncated: true`; use the bundle for the full finding set. |
+| `pentest_team {action:"plan"}` says an active team plan exists | An auto board was seeded at start and is no longer pristine | Close the team first (`action: "close"`) if you want a different board, or update tasks in place. |
+| A lane never becomes ready | It is waiting on a dependency, or every free slot is `in_progress` | Read `status.ready`/`status.next`; finish or block a running task, and remember two active tasks cannot share an owner. |
+| Activity shows rows with no exit code | They are planned rows from the plan/team board, not executed runs | Nothing to fix: a planned row gains a command and exit code only when the tool runs. |
+| `pentest_save_scope` refused for the agent | The engagement is active or stopped | The operator updates the scope in Scope & RoE; an agent may only draft a scope before start. |
+| Saved scope but **Start** says a scope is required | The draft has no target, CIDR or domain | Add at least one entry, save again, then start. |
+| A finding shows an unexpected assessment badge | The dimension was derived from the stored status because no explicit value exists | Set the intended status; the panel never displays an unknown dimension value. |
 
 The callback route is intentionally unauthenticated — the token is the capability — so treat a
 canary URL like a credential. The verifier never sends a request, and a retest never changes a
 finding's status to `exploited`.
+
+A draft scope is saved but nothing started: that is by design — Save never starts the engagement.
+Press **Start** with an accepted RoE. If Start succeeds but the agent does not launch, accept the RoE
+and use Team → Launch agent.
+
+Result QC (`classifyResult`, `rerunRequest`) is module-level in 1.5.0; the engine action set and
+`pentest_team` do not accept a recorded result yet, so read the classification from the board state.
 
 ## Post-exploitation workflows
 

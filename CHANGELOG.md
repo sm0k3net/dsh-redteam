@@ -8,6 +8,142 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.5.0] — 2026-11-30
+
+The orchestration release: the team board becomes a deterministic 18-task workflow with
+parallel recon lanes and an explicit result-QC/rerun contract, vulnerability analysis gets its
+own coverage doctrine and five scan profiles, the scope can be saved as a draft before it is
+started, and findings carry three independent assessment dimensions. 55 agent tools, 29 skill
+playbooks, 62 Kali catalogue tools, 39 OSINT connectors, 819 automated cases.
+
+### Added
+
+- **Auto-planned team workflow (`lib/host/team.js`, `pentest_team`).** `plan()` now has two
+  deterministic modes. Without `roles`/`phases` (or with `auto: true`) it builds the exported
+  `AUTO_WORKFLOW`: 18 role-owned tasks in eight waves — scoping → two parallel recon lanes
+  (domains and IPs/CIDRs) → wave validator → web and API recon in parallel → validator →
+  enumeration → analysis → independent verifier → validator → exploit research → exploitation →
+  privesc/lateral → impact → evidence QC → reporting. Dependencies are converted from workflow
+  keys to `t-NN` ids, the budget is split evenly, `maxParallel` defaults to 4, and the blueprint
+  is a single-root DAG. An explicit `roles`/`phases` payload still builds the legacy one-task-
+  per-phase board (default `maxParallel` 3). A pristine auto-seeded board can be replaced; once a
+  task starts, has a result, a rerun or a handoff, `plan()` refuses and asks for a close first.
+- **Fifteen roles instead of nine (`lib/host/team.js`).** `TEAM_ROLES`/`TEAM_ROLE_IDS` add
+  `scoping`, `recon-domains`, `recon-ips`, `vuln-verifier`, `exploit-researcher` and
+  `result-validator` alongside `lead`, `recon`, `network`, `web-api`, `exploitation`,
+  `privesc-ad`, `cloud`, `evidence-qc` and `reporting`. Every role now carries task-level
+  `evidence` requirements, lane defaults and narrower write scopes
+  (`deliverables/recon/domains/`, `deliverables/enumeration/`, …); planned tasks always have an
+  owner (the role id by default).
+- **Parallel lanes and a scheduling view (`lib/host/team.js`).** `TEAM_LANES` names 17 lanes
+  (`scoping`, `domains`, `ips`, `cidrs`, `validation`, `web`, `apis`, `enumeration`, `analysis`,
+  `verification`, `research`, `exploitation`, `privesc`, `lateral`, `impact`, `qc`, `reporting`);
+  a task may contribute to several lanes (`recon-ips` owns `ips` and `cidrs`). `status()` adds
+  `parallel {current,max,slots}`, a deterministically sorted `ready` list, `next`/`nextTask`
+  limited by free slots, per-lane views and per-result counts, so the engine can spawn exactly as
+  many subagents as there are free slots.
+- **Result QC and rerun protocol (`lib/host/team.js`).** `RESULT_CLASSIFICATIONS` (six:
+  `complete`, `partial`, `failed`, `timed-out`, `missing-wordlist`, `error`), a deterministic
+  `classifyResult()` with a fixed precedence (timeout → missing input → crash → non-zero exit →
+  partial signal → explicit class → success), `evidenceComplete`/`needsRerun` derivation,
+  `rerunRequest()` which requires the exact argv (no generic "retry", bounded to 64 args) plus a
+  reason and evidence requirement, and `recordResult()`/`requestRerun()` on the team facade with
+  reviewer-role enforcement (`result-validator`, `evidence-qc`, `lead`). `QC_PROTOCOL` and
+  `RESULT_QC_PROTOCOL` expose the same text used in every delegation prompt.
+- **Intent discipline (`lib/host/team.js`).** `INTENT_RULES` and `intentDiscipline()` append the
+  mandatory Goal/Intent/Fact/Asset rule to every deliverable, so an auto-planned task cannot
+  produce orphan facts or an asset without a discovering fact.
+- **`pentest_save_scope` (`lib/host/tools.js`, `lib/host/engine.js`).** A new 55th tool and
+  `engine.saveScope()` store the engagement name, client and target/CIDR/domain/exclusion scope as
+  a **draft** without starting the engagement. Each save bumps `scopeVersion`, stamps
+  `scopeSavedAt`, reconciles pending scope expansions and writes a `scope_saved` audit entry. An
+  agent may draft a scope but is refused on an active or stopped engagement; the operator keeps
+  the review/start decision. The Scope drawer now has separate **Save** and **Start** actions
+  with version, timestamp, draft/active badge and explicit feedback.
+- **Engagement bootstrap (`lib/host/engine.js`).** `startEngagement()` seeds a Goal and a recon
+  Intent plus one asset per scope entry (marked `origin: scope`), then auto-seeds the team board
+  and mirrors it into the planner. A pre-existing active team or plan is left untouched. The
+  snapshot gains `plannedRuns` so the panel can show queued work before any tool runs.
+- **Three-dimensional finding assessment (`lib/host/engine.js`, Findings tab).**
+  Every finding now carries `verification` (`verified`/`unverified`), `exploitability`
+  (`exploitable`/`not-exploitable`/`unknown`) and `exploitation`
+  (`exploited`/`not-exploited`/`attempted`/`not-attempted`). The engine normalizes them from the
+  payload when supplied and otherwise derives them from the stored status, so existing findings
+  stay coherent; the panel renders them as badges with filters and a status legend.
+- **Asset provenance (`lib/host/engine.js`, Assets tab).** Assets record `origin`
+  (`scope`/`discovered`), `firstSeen` and `lastSeen`; the tab adds origin/kind filters, sorting,
+  scope and new badges, and source fact/evidence links.
+- **Scan coverage doctrine (`lib/host/skills.js`, `docs/VULN-ANALYSIS.md`).**
+  `SCAN_PROFILES` defines five defensive coverage profiles — `web`, `api`, `network`, `cloud`,
+  `ad` — each with tool/rate table, nuclei template set, safe-rate statement, evidence list,
+  completion criteria and sanity checks; `createSkills().coverage(assetType)` returns a defensive
+  copy with aliases (`http`→`web`, `s3`→`cloud`, `ldap`→`ad`, …).
+- **Six new skill playbooks (`lib/host/skills.js`, 23 → 29).** `web-scan-coverage`,
+  `api-scan-coverage`, `network-scan-coverage`, `second-opinion-verifier`,
+  `exploit-search-and-chaining` and `scan-rerun-quality-gate`, with two new categories
+  (`scan-quality`, `validation`), ATT&CK/WSTG references, evidence requirements, stop conditions
+  and validation text.
+- **Two public doctrine documents.** `docs/TEAM-WORKFLOW.md` (roles, task contract, auto plan,
+  lanes, result QC, rerun protocol, engine contract, bounds) and `docs/VULN-ANALYSIS.md` (scan
+  coverage, quality gate, finding taxonomy, second-opinion verification, exploit search and
+  chaining, severity mapping, checklists). Both are shipped in the package and linked from the
+  README and user guide.
+- **Activity run-state grouping (`src-client/20-ui.js`).** The Activity tab groups runs by state
+  (planned/running/completed/failed), can regroup by phase, target, tool or worker, filters by
+  state, and shows `plannedRuns` from the plan and team board as *not started* rows that
+  deduplicate against the team/plan mirrors.
+
+### Changed
+
+- **Team caps grow (`lib/host/team.js`).** Tasks 50 → 64, roles/focus 9 → 20, plus new bounds for
+  reruns (20), argv entries (64) and evidence items (12); write scopes stay workspace-relative and
+  secret-shaped keys/values are still rejected.
+- **`pentest_start_engagement` accepts a saved draft.** An empty payload now starts the
+  engagement from the stored scope instead of throwing `error.scope-required`, and the response
+  carries a `bootstrap` summary (goal, intent, asset ids). `pentest_update_engagement` bumps
+  `scopeVersion`/`scopeSavedAt` like a draft save.
+- **`pentest_add_fact` links a default intent.** Without `intentId`, a fact attaches to the open
+  intent for its phase, so the graph no longer gets orphan facts from quick notes.
+- **Agent doctrine for orchestration.** The engagement system prompt now tells the lead to claim
+  the scoping task, delegate disjoint recon lanes with `blocked_by` dependencies, require
+  Goal/Intent/Fact/Asset links, run a result-validator on every scan, separate verification from
+  exploitability, and use `pentest_exploit_campaign` for exploitation.
+- **Docs and counts.** README, TOOLS, USER-GUIDE, ARCHITECTURE, SAFETY, SKILLS, DETAIL, DEVELOPMENT
+  and the wiki move to 55 tools, 62 Kali entries, 39 OSINT connectors, 29 skills and 819 cases.
+- **Version metadata.** `package.json`, `PLUGIN_VERSION`, the SARIF default tool version, the
+  health endpoint (`1.5.0` / revision `2026-11-30.1`), the install examples, the issue-template
+  placeholder and the plugin-manager locale metadata (en/ru) move to 1.5.0 and describe the
+  fifteen-role workflow, draft scope save and three-dimensional findings.
+
+### Fixed
+
+- **Facts could be stored without a graph parent.** `pentest_add_fact` accepted a missing
+  `intentId`, producing the orphan facts the doctrine forbids; it now resolves the phase intent.
+- **The Activity tab double-counted queued work.** Explicit `plannedRuns` and the team/plan
+  mirrors were rendered side by side; the tab now prefers the explicit list and falls back to the
+  mirrors.
+- **Auto-seeded ownership is normalized.** The bootstrap assigns the role id as owner for any
+  planned task that lacks one before the board is saved, so `status()` never reports an unowned
+  task.
+
+### Tests
+
+- **819 `node:test` cases: 818 passing, 0 failing, 1 environment-dependent skip** — the opt-in
+  live Docker check (`REDTEAM_DOCKER_TEST=1`). Chromium browser flows ran on this host. The suite
+  grew from 807 cases.
+- `test/team.test.mjs` is rewritten around the new contract: fifteen roles, auto assignment
+  (owner, dependencies, scopes, budget, intent links), deterministic `ready`/`next` sets and the
+  two parallel recon waves, lane coverage without duplicates, explicit phase plans and pristine-
+  board replacement, all six classifications, exact-argv reruns, validator enforcement,
+  prompt/native payload determinism, caps/immutability/secret rejection and the workflow DAG.
+- `test/skills.test.mjs` adds the five scan profiles, alias resolution, the six new playbooks and
+  the quality-gate/second-opinion/chaining doctrine assertions.
+- `test/engine.test.mjs` adds draft-scope save then start with bootstrap assets/intents/team;
+  `test/completion-ui.test.mjs` asserts Activity deduplication; `test/tools.test.mjs` and
+  `test/plugin.test.mjs` assert the 55-tool surface.
+- `node scripts/build-client.mjs` remains deterministic and CI still fails on a drifted
+  `client.js`.
+
 ## [1.4.0] — 2026-11-29
 
 The post-exploitation release: privilege escalation, authorized shells and parallel exploit
@@ -128,7 +264,7 @@ catalogue entries.
 
 ### Tests
 
-- **807 `node:test` cases: 806 passing, 0 failing, 1 environment-dependent skip** — the opt-in
+- **819 `node:test` cases: 818 passing, 0 failing, 1 environment-dependent skip** — the opt-in
   live Docker check (`REDTEAM_DOCKER_TEST=1`). Chromium browser flows ran on this host. The suite
   grew from 714 cases.
 - New `test/privesc.test.mjs`, `test/shells.test.mjs` and `test/exploit-ops.test.mjs` cover the
@@ -626,7 +762,8 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.1.1...v1.2.0

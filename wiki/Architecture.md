@@ -17,7 +17,7 @@ DSH Host (Node)
     Engine     phases, graph, gates, approvals, exec, evidence, reports
     services   kali · wordlists · wordlist-ai · scope-ai · osint · keys · methodology
                browser · web-audit · api-pentest · api-fuzz · evidence · report/docx/pdf · bundle
-    tools.js   54 pentest_* tools
+    tools.js   55 pentest_* tools
     api.js     /dsh-redteam/* routes
         ▲  HTTP + SSE, same origin
 Browser (DSH Web UI)
@@ -38,11 +38,11 @@ sessions and timers.
 | `store.js`, `domain.js` | Per-session JSON, atomic writes, append-only JSONL, plus node/edge/phase vocabulary. |
 | `engine.js` | Snapshot assembly, phase gates, node/edge operations, approvals, execution, evidence capture, reports, completion checklist. |
 | `scope.js` | Host, domain, CIDR and exclusion matching; blocked schemes and metadata addresses. |
-| `tools.js` | The 54 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
+| `tools.js` | The 55 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
 | `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
 | `kali.js` | Docker lifecycle, argv-only exec, catalog, apt search/install, host fallback, process tracking. |
 | `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
-| `skills.js` | 23 offensive-security playbooks with validated ATT&CK/WSTG references and deterministic list/get/recommend selectors; never executes a tool. |
+| `skills.js` | 29 offensive-security playbooks with validated ATT&CK/WSTG references, five `SCAN_PROFILES` coverage profiles and deterministic list/get/recommend/coverage selectors; never executes a tool. |
 | `scope-ai.js` | Strict-JSON scope/RoE draft through the Host model route; local validation, metadata refusal, redaction; never writes the store. |
 | `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception; JS dialogs are dismissed and timed-out snapshots retry once. |
 | `web-audit.js` | Bounded fetch assessment: headers, cookies, forms, technology, endpoints, safe probes. |
@@ -57,7 +57,7 @@ sessions and timers.
 | `identity.js` | Accounts/roles/auth/MFA/access, account × asset matrix and coverage gaps; secrets are never stored. |
 | `oob.js` | Local OOB canary state: unguessable tokens, TTL, hit dedupe and caps; the Host route feeds hits. |
 | `planner.js` | One plan with steps, dependencies, budgets and `maxParallel`, plus a deterministic critic. |
-| `team.js` | Nine-role team plan, dependency-ordered task board, focus/reassign/handoff and delegation prompts. |
+| `team.js` | Fifteen-role team workflow: deterministic 18-task auto plan or explicit phase board, 17 lanes and a `ready`/`next` scheduling view, dependencies, focus/reassign/handoff, result classification and the exact-argv rerun protocol, intent discipline and delegation prompts. Pure state helper. |
 | `exploitation.js` | Bounded single-exploit loop: candidates, attempts, classification, adapt/pivot/confirm and role prompts. |
 | `privesc.js` | Privilege-escalation planner: 22 host signals, six enforced stages, read-only-first validation, a capped step machine, redacted summaries and two delegation roles. Pure: never executes, reads the clock or mutates input. |
 | `shells.js` | Authorized shell/listener planner: direction, five transports, four listener patterns, 20 placeholders-only payload patterns, stabilization, cleanup and classification. Pure; embeds no working shellcode. |
@@ -171,7 +171,7 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 807 cases (806 passing, 0 failing, 1 environment-dependent skip)
+`node --test test/*.test.mjs` runs 819 cases (818 passing, 0 failing, 1 environment-dependent skip)
 with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
 normalization with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
@@ -183,9 +183,10 @@ and 22, rebuilds the client artifact, fails on drift, and syntax-checks both ent
 
 ## Related
 
-- [Agent tools](Agent-Tools) — the 54 tools by area
+- [Agent tools](Agent-Tools) — the 55 tools by area
 - [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges
 - [Team and planning](Team-and-Planning) — plan, roles and the critic
+- [Team workflow](Team-Workflow) — the board contract, lanes and result QC
 - [Exploitation loop](Exploitation) — the bounded loop and its caps
 - [Privilege escalation](Privilege-Escalation) — the six-stage escalation planner
 - [Shells and listeners](Shells) — shell, listener and shellcode planning

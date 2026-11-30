@@ -30,18 +30,26 @@ and the edges in and out.
 ### Activity
 
 One row per invocation: command, target, category, runtime, exit code, duration and output excerpt. A
-**kill** control stops a runaway run; blocked, denied and expired runs appear here too.
+**kill** control stops a runaway run; blocked, denied and expired runs appear here too. Rows group by
+state (*Planned / not started*, *Running*, *Completed*, *Failed / denied / killed / partial*) and can
+be regrouped by phase, target, tool or worker. Queued plan and team work appears as *not started*
+rows before anything runs, deduplicated against the plan/team mirrors.
 
 ### Findings
 
 A sortable table: title, severity, CVSS, CWE, OWASP, WSTG, asset and status (`unverified`, `verified`,
-`exploited` or `reported`). Selecting a finding shows its evidence and remediation.
+`exploited` or `reported`), plus three assessment dimensions shown as badges — verification,
+exploitability and exploitation result. Each dimension has a filter, and a legend explains the
+values. Selecting a finding shows its evidence and remediation.
 
 ### Assets
 
 A target-topology map of targets, assets, services, findings and their edges (pan, zoom, fit,
 keyboard focus), followed by the asset list: hosts, URLs, services, accounts, cloud resources, data
-stores and LLM endpoints, with metadata.
+stores and LLM endpoints, with metadata. Every asset records its origin — **Initial scope** for an
+entry seeded at start, **Discovered** for anything a tool found — plus first/last-seen timestamps;
+origin and kind filters, sorting, scope/new badges and source fact/evidence links sit above the
+list.
 
 ### OSINT
 
@@ -81,9 +89,11 @@ The bounded tail of the trail, newest last; the full trail stays in `$DSH_HOME/r
 ### Scope & RoE
 
 Targets, CIDRs, domains and exclusions, plus the RoE form: client/owner, emergency contact, rules and
-constraints and the confirmation box. **Accept and start** records acceptance and unlocks gated phases.
-**Build scope with AI** (optional) drafts names, targets, CIDRs, domains and exclusions from one
-description; review the fields, then save — nothing is applied automatically.
+constraints and the confirmation box. **Save** stores the scope as a draft (version, timestamp,
+Draft/Active/Stopped/Completed badge) and never starts anything; **Start** begins the engagement and
+launches the agent once the RoE is accepted. **Accept and start** records acceptance and unlocks gated
+phases. **Build scope with AI** (optional) drafts names, targets, CIDRs, domains and exclusions from
+one description; review the fields, then save — nothing is applied automatically.
 
 **Scope proposals** lists what the agent discovered and asked to add: the target, `proposed`/
 `applied`/`rejected` status, the matched root (or the reason it missed), the discovering fact and

@@ -1217,3 +1217,9 @@ test('scope drawer exposes explicit Stop and Restart lifecycle actions', () => {
   assert.match(rawDrawers, /scope\.stopConfirm/, 'Stop needs an explicit confirmation')
   assert.match(rawDrawers, /scope\.restartConfirm/, 'Restart needs an explicit confirmation')
 })
+
+test('Activity deduplicates explicit plannedRuns against team/plan mirrors', () => {
+  assert.match(rawPhases, /var hasExplicit = explicit\.length > 0/)
+  assert.match(rawPhases, /if \(!hasExplicit\) rtTaskList\(snapshot\)/)
+  assert.match(rawPhases, /rtFirstTool\(item\.tools\)/)
+})

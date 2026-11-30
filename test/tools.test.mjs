@@ -157,7 +157,7 @@ function harness() {
 test('registers the documented pentest tool surface', () => {
   const { definitions } = harness()
   const expected = [
-    'pentest_start_engagement', 'pentest_scope', 'pentest_state', 'pentest_graph',
+    'pentest_save_scope', 'pentest_start_engagement', 'pentest_scope', 'pentest_state', 'pentest_graph',
     'pentest_add_goal', 'pentest_add_intent', 'pentest_add_fact', 'pentest_add_asset',
     'pentest_add_finding', 'pentest_set_phase', 'pentest_exec', 'pentest_setup_toolbox', 'pentest_tool_inventory',
     'pentest_install_tool', 'pentest_remove_tool', 'pentest_tool_search', 'pentest_wordlists',

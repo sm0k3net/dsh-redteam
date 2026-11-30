@@ -27,6 +27,13 @@ OSINT gates · evidence · credentials · example profiles · verification.
 | `defaultMode` | `safe` \| `default` | `default` | Seeds the mode of a new engagement. `default` runs the full PTES chain inside the accepted RoE; `safe` gates exploitation-class actions on approval. A stored engagement keeps its own mode. Any other value falls back to `default`. |
 | `publicBaseUrl` | string | `""` | Public origin used in OOB canary URLs. Empty uses the live Web origin; set `https://host:port` (or a path) when the target reaches DSH through a proxy or another hostname. |
 
+1.5.0 adds **no new Host keys**. The team fan-out and the scope revision are per-engagement payload
+data, not configuration: `maxParallel` is a `pentest_team`/`pentest_plan` payload (default 4 for the
+auto plan, 3 for an explicit board, clamped to 8), a task budget is `{tools, tokens, minutes}` in the
+same payload, and `scopeVersion`/`scopeSavedAt` are stored on the engagement by
+`pentest_save_scope`/`pentest_update_engagement`. The scan-coverage profiles are shipped data in
+`lib/host/skills.js`, read rather than configured.
+
 ## Kali container
 
 | Key | Type | Default | Meaning |

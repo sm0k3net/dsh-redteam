@@ -1254,6 +1254,67 @@ RT.components.ScopeDrawer = function (props) {
   var scopeDirty = dirtyHook[0]
   var setScopeDirty = dirtyHook[1]
   var uiRu = String(props.lang || 'en').toLowerCase().indexOf('ru') === 0
+  var savingHook = RT.React.useState(false)
+  var saving = savingHook[0]
+  var setSaving = savingHook[1]
+  var startingHook = RT.React.useState(false)
+  var starting = startingHook[0]
+  var setStarting = startingHook[1]
+  var feedbackHook = RT.React.useState(null)
+  var feedback = feedbackHook[0]
+  var setFeedback = feedbackHook[1]
+  var status = String(engagement.status || (started ? 'active' : 'draft'))
+  var active = status === 'active' && started
+  var scopeVersion = Math.max(0, Number(engagement.scopeVersion) || 0)
+  var scopeSavedAt = engagement.scopeSavedAt || ''
+
+  function scopeEntries(list) {
+    return RT.splitLines(list).length
+  }
+
+  function currentEntries() {
+    return scopeEntries(targets) + scopeEntries(cidrs) + scopeEntries(domains)
+  }
+
+  function hasScope() {
+    return currentEntries() > 0
+  }
+
+  function statusLabel() {
+    if (status === 'active') return props.t('scope.activeBadge')
+    if (status === 'stopped') return props.t('scope.stoppedBadge')
+    if (status === 'completed') return props.t('scope.completedBadge')
+    if (status === 'paused') return props.t('scope.pausedBadge')
+    return props.t('scope.draftBadge')
+  }
+
+  function statusHint() {
+    if (status === 'draft') return props.t('scope.saveHint')
+    if (status === 'stopped') return props.t('scope.stoppedHint')
+    if (status === 'completed') return props.t('scope.completedHint')
+    return props.t('scope.activeHint')
+  }
+
+  function showFeedback(kind, text) {
+    setFeedback({ kind: kind, text: text })
+  }
+
+  function feedbackBanner() {
+    if (!feedback) return null
+    var tone = feedback.kind === 'error' ? 'error' : feedback.kind === 'info' ? 'safe' : 'ok'
+    return h30('div', {
+      className: 'rt-banner ' + tone,
+      role: feedback.kind === 'error' ? 'alert' : 'status',
+      'data-rt-feedback': feedback.kind,
+    }, feedback.text)
+  }
+
+  function scopeCountBox(value, label) {
+    return h30('div', { className: 'rt-scope-count' },
+      h30('b', null, String(value)),
+      h30('span', null, label),
+    )
+  }
 
   // Keep an untouched manual form in sync with server-side auto-applied targets,
   // but never overwrite edits the operator is making right now.
@@ -1385,28 +1446,73 @@ RT.components.ScopeDrawer = function (props) {
     }).catch(function (err) { setError(String(err.message || err)); return false })
   }
 
-  function saveScope() {
+  // Save is a draft operation: it stores the scope without starting the
+  // engagement and without launching the agent, so it works before RoE.
+  function saveOnly() {
+    if (saving || starting || busy) return
     setError('')
-    if (!roe.accepted) {
-      setError(props.t('roe.required'))
-      return
-    }
-    var payload = scopePayload()
+    setFeedback(null)
+    setSaving(true)
     var wasStarted = started
-    var request = wasStarted ? props.act('updateScope', payload) : props.act('startEngagement', payload)
-    request.then(function () {
-      setScopeDirty(false)
-      // Starting the engagement is not the same as authorizing it. Only launch
-      // the native agent when an RoE is already accepted; otherwise the RoE
-      // button below performs the launch after acceptance.
-      if (!roe.accepted || wasStarted) {
-        if (props.onSaved) props.onSaved()
+    props.act('saveScope', scopePayload()).then(function (response) {
+      setSaving(false)
+      var value = response && response.result
+      if (value && value.ok === false) {
+        setError(value.error || value.message || props.t('common.error'))
         return
       }
+      setScopeDirty(false)
+      var nextEngagement = value && value.state && value.state.engagement
+        ? value.state.engagement
+        : (response && response.state && response.state.engagement ? response.state.engagement : null)
+      var savedAt = nextEngagement && nextEngagement.scopeSavedAt ? nextEngagement.scopeSavedAt : new Date().toISOString()
+      var version = nextEngagement && nextEngagement.scopeVersion ? nextEngagement.scopeVersion : scopeVersion
+      showFeedback('ok', (wasStarted ? props.t('scope.savedActive') : props.t('scope.savedDraft'))
+        + ' ' + props.t('scope.lastSaved') + ' ' + RT.fmt.time(savedAt)
+        + (version ? ' · ' + props.t('scope.version', { n: version }) : ''))
+    }).catch(function (err) {
+      setSaving(false)
+      setError(String(err && err.message || err))
+    })
+  }
+
+  // Start is the SoW action: it begins the engagement with the current form,
+  // then launches the native agent once the RoE is accepted.
+  function startNow() {
+    if (saving || starting || busy) return
+    setError('')
+    setFeedback(null)
+    if (!hasScope()) {
+      setError(props.t('scope.startNeedsScope'))
+      return
+    }
+    setStarting(true)
+    props.act('startEngagement', scopePayload()).then(function (response) {
+      var value = response && response.result
+      if (value && value.ok === false) {
+        setStarting(false)
+        setError(value.error || value.message || props.t('common.error'))
+        return null
+      }
+      setScopeDirty(false)
+      if (!roe.accepted) {
+        setStarting(false)
+        showFeedback('info', props.t('scope.startNoRoe'))
+        return null
+      }
       return launchIfAuthorized().then(function (launched) {
-        if (launched && props.onSaved) props.onSaved()
+        setStarting(false)
+        if (launched) {
+          showFeedback('ok', props.t('scope.startDone'))
+          if (props.onSaved) props.onSaved()
+        } else {
+          showFeedback('error', props.t('scope.startLaunchFailed'))
+        }
       })
-    }).catch(function (err) { setError(String(err.message || err)) })
+    }).catch(function (err) {
+      setStarting(false)
+      setError(String(err && err.message || err))
+    })
   }
 
   function stopNow() {
@@ -1440,26 +1546,75 @@ RT.components.ScopeDrawer = function (props) {
       return
     }
     setError('')
+    setFeedback(null)
     props.act('acceptRoe', {
       confirmed: true,
       client: client.trim(),
       contact: contact.trim(),
       notes: notes.trim(),
     }).then(function () {
+      showFeedback('ok', props.t('roe.accepted'))
       if (!started) {
         if (props.onSaved) props.onSaved()
         return null
       }
       return launchIfAuthorized().then(function (launched) {
-        if (launched && props.onSaved) props.onSaved()
+        if (launched) {
+          showFeedback('ok', props.t('scope.startDone'))
+          if (props.onSaved) props.onSaved()
+        }
       })
     }).catch(function (err) { setError(String(err.message || err)) })
   }
 
   return h30(RT.Drawer, { title: props.t('scope.title'), icon: 'shield', onClose: props.onClose },
-    error ? h30('div', { className: 'rt-banner error' }, error) : null,
-    h30(RT.Field, { label: props.t('start.name') }, h30(RT.Input, { value: name, onChange: function (event) { setName(event.target.value) } })),
-    h30(RT.Field, { label: props.t('start.client') }, h30(RT.Input, { value: client, onChange: function (event) { setClient(event.target.value) } })),
+    error ? h30('div', { className: 'rt-banner error', role: 'alert' }, error) : null,
+    feedbackBanner(),
+    h30('div', { className: 'rt-scope-status', 'data-state': status, 'data-rt-scope-state': status, 'aria-live': 'polite' },
+      h30('div', { className: 'rt-scope-status-head' },
+        h30(RT.Badge, { tone: status === 'draft' ? 'neutral' : status === 'stopped' ? 'danger' : status === 'completed' ? 'default' : 'safe' }, statusLabel()),
+        scopeDirty
+          ? h30('span', { className: 'rt-scope-dirty' }, props.t('scope.unsaved'))
+          : h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('scope.clean')),
+        h30('span', { className: 'rt-spacer' }),
+        h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, roe.accepted ? props.t('scope.roeReady') : props.t('scope.roeMissing')),
+      ),
+      h30('div', { className: 'rt-scope-status-meta' },
+        h30('span', null, props.t('scope.lastSaved') + ': ' + (scopeSavedAt ? RT.fmt.time(scopeSavedAt) : props.t('scope.notSaved'))),
+        scopeVersion ? h30('span', null, '· ' + props.t('scope.version', { n: scopeVersion })) : null,
+        h30('span', null, '· ' + props.t('scope.entries', { n: currentEntries() })),
+      ),
+      h30('div', { className: 'rt-scope-counts' },
+        scopeCountBox(scopeEntries(targets), props.t('scope.stat.targets')),
+        scopeCountBox(scopeEntries(cidrs), props.t('scope.stat.cidrs')),
+        scopeCountBox(scopeEntries(domains), props.t('scope.stat.domains')),
+        scopeCountBox(scopeEntries(exclusions), props.t('scope.stat.exclusions')),
+      ),
+      h30('div', { className: 'rt-scope-note' }, statusHint()),
+    ),
+    h30('div', { className: 'rt-scope-actions', role: 'group', 'aria-label': props.t('scope.actions') },
+      h30(RT.Btn, {
+        size: 'sm',
+        variant: 'default',
+        disabled: busy || saving || starting,
+        onClick: saveOnly,
+        title: props.t('scope.saveHint'),
+        ariaBusy: saving ? 'true' : undefined,
+        data: { 'data-rt-scope-action': 'save' },
+      }, saving ? props.t('scope.saving') : props.t('scope.save')),
+      !started ? h30(RT.Btn, {
+        size: 'sm',
+        variant: 'primary',
+        disabled: busy || saving || starting || !hasScope(),
+        onClick: startNow,
+        title: !hasScope() ? props.t('scope.startNeedsScope') : props.t('scope.startHint'),
+        ariaBusy: starting ? 'true' : undefined,
+        data: { 'data-rt-scope-action': 'start' },
+      }, starting ? props.t('start.starting') : props.t('start.button')) : null,
+    ),
+    !started && !hasScope() ? h30('div', { className: 'rt-scope-note' }, props.t('scope.startNeedsScope')) : null,
+    h30(RT.Field, { label: props.t('start.name') }, h30(RT.Input, { value: name, onChange: function (event) { setScopeDirty(true); setFeedback(null); setName(event.target.value) } })),
+    h30(RT.Field, { label: props.t('start.client') }, h30(RT.Input, { value: client, onChange: function (event) { setScopeDirty(true); setFeedback(null); setClient(event.target.value) } })),
     h30('div', { className: 'rt-ai-scope' },
       h30('div', { className: 'rt-section-title', style: { marginBottom: 4 } }, props.t('scope.ai.title')),
       h30(RT.Field, { label: props.t('scope.ai.prompt') },
@@ -1488,12 +1643,11 @@ RT.components.ScopeDrawer = function (props) {
       ) : null,
     ),
     h30('div', { className: 'rt-grid2' },
-      h30(RT.Field, { label: props.t('scope.targets') }, h30(RT.Textarea, { value: targets, placeholder: props.t('scope.placeholder'), onChange: function (event) { setScopeDirty(true); setTargets(event.target.value) } })),
-      h30(RT.Field, { label: props.t('scope.exclusions') }, h30(RT.Textarea, { value: exclusions, placeholder: props.t('scope.placeholder'), onChange: function (event) { setScopeDirty(true); setExclusions(event.target.value) } })),
-      h30(RT.Field, { label: props.t('scope.cidrs') }, h30(RT.Textarea, { value: cidrs, placeholder: '10.0.0.0/24', onChange: function (event) { setScopeDirty(true); setCidrs(event.target.value) }, style: { minHeight: 48 } })),
-      h30(RT.Field, { label: props.t('scope.domains') }, h30(RT.Textarea, { value: domains, placeholder: 'example.com', onChange: function (event) { setScopeDirty(true); setDomains(event.target.value) }, style: { minHeight: 48 } })),
+      h30(RT.Field, { label: props.t('scope.targets') }, h30(RT.Textarea, { value: targets, placeholder: props.t('scope.placeholder'), onChange: function (event) { setScopeDirty(true); setFeedback(null); setTargets(event.target.value) } })),
+      h30(RT.Field, { label: props.t('scope.exclusions') }, h30(RT.Textarea, { value: exclusions, placeholder: props.t('scope.placeholder'), onChange: function (event) { setScopeDirty(true); setFeedback(null); setExclusions(event.target.value) } })),
+      h30(RT.Field, { label: props.t('scope.cidrs') }, h30(RT.Textarea, { value: cidrs, placeholder: '10.0.0.0/24', onChange: function (event) { setScopeDirty(true); setFeedback(null); setCidrs(event.target.value) }, style: { minHeight: 48 } })),
+      h30(RT.Field, { label: props.t('scope.domains') }, h30(RT.Textarea, { value: domains, placeholder: 'example.com', onChange: function (event) { setScopeDirty(true); setFeedback(null); setDomains(event.target.value) }, style: { minHeight: 48 } })),
     ),
-    h30(RT.Btn, { size: 'sm', variant: roe.accepted ? 'primary' : 'default', disabled: busy, onClick: saveScope }, started ? props.t('scope.save') : props.t('start.button')),
     h30('div', { className: 'rt-section', 'data-rt-scope-expansion': 'controls' },
       h30('div', { className: 'rt-section-title' }, scopeText('Scope expansion', 'Расширение скоупа')),
       h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, scopeText(
@@ -1550,6 +1704,7 @@ RT.components.ScopeDrawer = function (props) {
       )
       : h30('div', { className: 'rt-col' },
         h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('roe.intro')),
+        started ? h30('div', { className: 'rt-warn', style: { fontSize: 11.5 } }, props.t('roe.launchHint')) : null,
         h30(RT.Field, { label: props.t('roe.contact') }, h30(RT.Input, { value: contact, onChange: function (event) { setContact(event.target.value) } })),
         h30(RT.Field, { label: props.t('roe.notes') }, h30(RT.Textarea, { value: notes, onChange: function (event) { setNotes(event.target.value) } })),
         h30('label', { className: 'rt-row', style: { alignItems: 'flex-start', gap: 7, fontSize: 11.5 } },

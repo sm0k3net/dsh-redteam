@@ -85,18 +85,46 @@ Every tool invocation as a row: command, target, category, runtime (`docker`/`ho
 exit code, duration, output excerpt with a truncation marker, and a **kill** control for a run
 that will not finish.
 
+- **Run state.** Rows group by state — *Planned / not started*, *Running*, *Completed* and
+  *Failed / denied / killed / partial* — with a count per group and a state filter.
+- **Regroup.** Group by phase, target, tool or worker, or keep the state-only view.
+- **Planned work.** Queued plan steps and team tasks appear as *not started* rows before anything
+  runs, so the tab shows what is coming, not only what already happened. The explicit
+  `plannedRuns` list wins over the plan/team mirrors, so a task is never listed twice.
+- **Queued vs executed.** A planned row names its source (plan step or team task) and its target;
+  it carries no exit code until a real run exists.
+
 Blocked, denied, expired and timed-out runs appear here too — that is how you see a gate working.
 
 ### Findings
 
 A sortable table: title, severity, CVSS, CWE, OWASP, WSTG, asset, status (`unverified`,
-`verified`, `exploited`). Selecting a finding shows the evidence and remediation, and promotes it
-into the report. Add findings from the agent side with `pentest_add_finding`, or record them here.
+`verified`, `exploited`) and the three assessment dimensions. Selecting a finding shows the
+evidence and remediation, and promotes it into the report. Add findings from the agent side with
+`pentest_add_finding`, or record them here.
+
+- **Three independent dimensions** are shown as badges on every row and in the inspector:
+  **Verification** (`verified` / `unverified`), **Exploitability** (`exploitable` /
+  `not-exploitable` / `unknown`) and **Exploitation** (`exploited` / `not-exploited` / `attempted`
+  / `not-attempted`). They are normalized by the engine — from the stored finding when present,
+  otherwise derived from the status — so no row shows an unknown value.
+- **Filters.** Each dimension has its own filter beside the severity filter, with a **Reset
+  filters** action and a filter-aware empty state.
+- **Legend.** A status legend explains what each value means; the hint states that the three
+  dimensions are independent, so "verified" and "exploited" are not the same claim.
 
 ### Assets
 
 Hosts, URLs, services, accounts, cloud resources, data stores, mobile apps and LLM endpoints, with
 port, service and technology metadata. API discovery adds endpoints here automatically.
+
+- **Provenance.** Every asset records an `origin` — **Initial scope** for an entry seeded when the
+  engagement started, **Discovered** for anything a tool, OSINT lookup or API discovery found —
+  plus `firstSeen` and `lastSeen` timestamps. A **New** badge marks recently discovered assets.
+- **Filters and sort.** Filter by origin and kind, sort by newest, oldest, name or kind, and reset
+  filters; the header shows totals split by initial scope, discovered and new.
+- **Source links.** Where the record exists, the row links the discovering fact and the evidence id
+  instead of showing an unexplained asset.
 
 ### OSINT
 
@@ -141,22 +169,41 @@ renders what is in the snapshot.
 
 The delegation board and the plan in one place. The tab badge counts team tasks.
 
-- **Empty state** offers one primary **Plan team** action: the agent (or the button) creates a
-  role/phase plan from the engagement, then mirrors it into the plan surface.
-- **Delegation plan** — objective, plan steps, `maxParallel`, budgets and the independent critic
-  verdict with its checks.
+- **Auto plan.** Starting an engagement seeds the deterministic 18-task workflow across fifteen
+  roles: scoping → two parallel recon lanes (domains and IPs/CIDRs) → validator → web and API
+  recon in parallel → validator → enumeration → analysis → independent verifier → validator →
+  exploit research → exploitation → privesc/lateral → impact → evidence QC → reporting. Every task
+  has an owner, dependencies, a lane, a wave and a budget slice. The empty state offers **Plan
+  team** when a board was not seeded.
+- **Delegation plan** — objective, plan steps, `maxParallel` (4 for the auto plan, 3 for an
+  explicit board), budgets and the independent critic verdict with its checks.
+- **Lanes and waves.** `status` exposes 17 lanes (`domains`, `ips`, `cidrs`, `web`, `apis`,
+  `validation`, `analysis`, `verification`, `research`, `exploitation`, `privesc`, `lateral`,
+  `impact`, `qc`, `reporting`, `scoping`, `enumeration`), a deterministic `ready` backlog, the
+  `next` tasks that fit the free slots, and per-lane progress. A task may contribute to two lanes
+  (`recon-ips` owns `ips` and `cidrs`).
 - **Roles and shared tasks** — grouped by status (`pending`, `in progress`, `review`, `blocked`,
   `done`), each card showing owner, focus agents, priority, phase, dependencies, write scopes and
   the task budget. A task is one owner and one artifact; focus agents stay read-only.
 - **Task editor** — update status, focus agents on a task, reassign, or hand off with a reason.
   **Mark done** and **Run critic** are the ordinary close-out actions.
+- **Result QC.** The board carries a normalized classification for a finished task — `complete`,
+  `partial`, `failed`, `timed-out`, `missing-wordlist` or `error` — plus whether the evidence is
+  complete and whether a rerun is needed. A rerun request must name the exact argv, the reason and
+  the evidence it must capture; only the `result-validator`, `evidence-qc` and `lead` roles may
+  request one, and a complete result without evidence still counts as needing a rerun. In 1.5.0 the
+  contract is implemented and tested in `lib/host/team.js`; the tool/engine action set does not yet
+  accept a recorded result, so read the classification from the board state.
 - **Delegation prompt** — select a task and copy or download the complete native `subagent`
-  prompt; it names the task id, scope, budget, deliverable, stop conditions and the duty to claim
-  and complete the task. With Agent Teams enabled, **publish** creates the matching native tasks
-  in dependency order.
+  prompt; it names the task id, scope, budget, deliverable, stop conditions, the evidence
+  requirements, the intent-discipline rule, the six result classifications and the QC protocol.
+  With Agent Teams enabled, **publish** creates the matching native tasks in dependency order.
 
-The agent is the lead: it plans the board, spawns the children and owns the final critic. The panel
-is where you check that the board is truthful and that independent QC ran.
+The agent is the lead: it claims the scoping task, spawns the children in the free lanes, collects
+every fact/asset back into the root graph and owns the final critic. The panel is where you check
+that the board is truthful and that independent QC ran. An explicit `roles`/`phases` plan replaces
+the auto board only while it is untouched — once a task has started, has a result or a rerun, the
+team must be closed first.
 
 ### Audit
 
@@ -176,6 +223,17 @@ report generation and evidence capture. The full trail lives in
 | Domains | Suffix matches, so `example.com` covers `app.example.com`. |
 | Exclusions | Always win, even against a matching target or CIDR overlap. |
 
+**Save** stores the name, client and scope as a **draft** and never starts the engagement or
+launches the agent, so it works before the RoE is accepted. Each save bumps the scope version,
+records the timestamp and writes a `scope_saved` audit entry; the drawer shows a Draft/Active/
+Stopped/Completed badge, the version (`v3`), the last-saved time and an unsaved-changes marker. The
+agent may draft a scope with `pentest_save_scope` but is refused on an active or stopped engagement.
+
+**Start** begins the engagement with the current scope. It needs at least one target, CIDR or
+domain and, once the RoE is accepted, launches the native Red Team agent; otherwise it starts the
+engagement and tells you to accept the RoE to launch. Starting seeds a Goal, a recon Intent and one
+*Initial scope* asset per entry, then the team board.
+
 **Accept and start** records the RoE (client, contact, start and end dates, notes) and is what
 unlocks gated phases and the mode switch. The agent cannot do this for you.
 
@@ -185,7 +243,9 @@ CIDRs, domains, exclusions, assumptions and a confidence score. The draft is val
 only fills the fields for review — nothing is saved or applied until you press **Save**. It needs
 a configured Host model route; the request contains only the text you typed.
 
-Scope can be edited later; acceptance survives a scope edit, and both changes are audited.
+Scope can be edited later; acceptance survives a scope edit, and both changes are audited. While
+the engagement is active, Save updates the authorized scope (bumping the version) instead of
+starting anything; while it is stopped or completed, restart from scratch to begin a new run.
 
 **Scope proposals** lists what an agent discovered and asked to add. Each entry shows the target,
 its status (`pending`, `applied`, `rejected`), the root it matched or missed, the discovering
@@ -461,6 +521,34 @@ are refused unless the plan was created with them allowed, and kernel paths addi
    `stop`; a denial, a WAF block, instability or a fabricated observation stops the campaign.
 6. Close with an evidenced, reproduced proof and a clean target; the summary reports
    `proof-confirmed` and `cleanupDone`.
+
+### Delegated team workflow
+
+The full contract is [TEAM-WORKFLOW.md](TEAM-WORKFLOW.md); this is the operator's sequence.
+
+1. **Scope first, in two steps.** Fill the Scope drawer and press **Save** to keep the draft, then
+   **Start** to begin (the native agent launches once the RoE is accepted). Starting seeds a Goal, a
+   recon Intent, one *Initial scope* asset per entry and the 18-task auto board.
+2. **Check the board before the first tool runs.** Team shows every task with its owner, lane,
+   wave, dependencies and budget slice. The auto plan is 18 tasks with `maxParallel` 4; the two
+   recon lanes (`domains`, `ips`/`cidrs`) are ready in parallel, and each wave ends at a
+   `result-validator`.
+3. **Let the lead delegate.** The agent claims `t-01` (scoping), then spawns the ready lanes with
+   disjoint write scopes and `blocked_by` dependencies. Every prompt carries the evidence
+   requirements, the intent-discipline rule, the six result classifications and the QC protocol.
+4. **Read the lanes, not just the status column.** `ready`/`next` show what can run now; a lane
+   with no ready task is waiting on a dependency, not idle by choice.
+5. **Review the QC gate.** A finished task carries a classification (`complete`, `partial`,
+   `failed`, `timed-out`, `missing-wordlist`, `error`), evidence completeness and a rerun flag. A
+   `partial` or evidence-less `complete` is not done; the validator requests an exact-argv rerun.
+6. **Facts come home.** The lead is the only writer of graph nodes: workers send facts/assets with
+   their evidence id and Goal/Intent link, and an orphan fact or asset is rejected.
+7. **Close the team** before planning a different board, then finish with the reporting tasks and
+   `pentest_complete_engagement`.
+
+For the analysis phase, the doctrine in [VULN-ANALYSIS.md](VULN-ANALYSIS.md) defines the coverage
+profiles, the scan quality gate, the second-opinion verifier and the chaining rules the
+`web-api`, `vuln-verifier` and `exploit-researcher` lanes follow.
 
 ### Closing an engagement
 

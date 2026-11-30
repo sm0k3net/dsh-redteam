@@ -16,7 +16,7 @@ operator responsibilities.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (54 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope, approve its own proposal |
+| **Agent** (55 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -85,6 +85,39 @@ check the base URL, and OSINT requires an accepted RoE.
    target; it refuses an out-of-scope target (`out-of-scope`) unless `allowOutOfScope` is explicit,
    requires a scope when `osint.enforceOsintScope` is on (`scope-required`), and caps CIDR sampling.
 
+## Draft scope versus an active scope
+
+Saving and starting are different authorities:
+
+- **Save** (`pentest_save_scope` or the Scope drawer) stores the name, client and scope with a
+  version (`scopeVersion`), a timestamp and a `scope_saved` audit entry. It never starts the
+  engagement, never launches the agent and never accepts the RoE, so it works before the RoE is
+  accepted. The agent may draft a scope only while the engagement is neither active nor stopped.
+- **Start** (`pentest_start_engagement` or the Scope drawer) begins a fresh engagement with the
+  payload scope or the saved draft, seeds a Goal, a recon Intent and one `origin: scope` asset per
+  entry, then the team board, and launches the native agent once the RoE is accepted. An agent may
+  start a new engagement; it cannot start over a stopped or completed one, and stop/restart stay
+  operator-only.
+- **Update** replaces the scope of an active engagement (operator) and bumps the version; acceptance
+  survives. **Restart from scratch** keeps the scope and RoE and begins a new engagement id.
+
+A saved draft is not authorization: the RoE gate, scope checks and phase gates are unchanged.
+
+## Team delegation limits
+
+The team board is a planning surface, not a second authority. It never executes a command, never
+grants an approval and never writes outside the workspace.
+
+- Tasks carry advisory write scopes, evidence requirements and budgets; there is no field for mode,
+  RoE acceptance, scope replacement or approval. Write scopes are workspace-relative; absolute paths
+  and `..` are rejected.
+- Caps: 64 tasks, 20 roles/focus, 8 parallel, 32 dependencies, 20 reruns, 64 argv entries, 12
+  evidence items; secret-shaped keys/values are rejected before state is stored.
+- A result is a classification, not proof: `complete` without a recorded command and an evidence id
+  still needs a rerun, and only `result-validator`, `evidence-qc` and `lead` may request one.
+- Delegation is advisory to the agent but binding on the record: the prompt tells the lead to spawn
+  a subagent, and the board records the plan, ownership, budgets and classification.
+
 ## Engagement lifecycle
 
 - **Stop** kills active tool runs, interrupts tracked native agents, blocks the running phase and
@@ -93,6 +126,14 @@ check the base URL, and OSINT requires an accepted RoE.
   `$DSH_HOME/redteam/archives/<session>/<engagement>-<timestamp>/`, keeps the scope, client and
   accepted RoE, and starts a new engagement id with no findings, tool runs, reports, plan or team
   board. Both actions are operator-only and audited.
+
+## Vulnerability-analysis gate
+
+[Vulnerability analysis](Vulnerability-Analysis) and the five `SCAN_PROFILES` are doctrine, not an
+execution engine: they do not run a tool, set a rate or promote a finding. Every step still passes
+the scope check, the DEFAULT/SAFE gate, the evidence vault and `pentest_verify`'s evidence-only rule.
+A scanner alert is a candidate; a failed, partial, blocked or zero-result scan is inconclusive, never
+clean; a second opinion is required at medium and above; and no CVE is invented.
 
 ## Post-exploitation gates
 

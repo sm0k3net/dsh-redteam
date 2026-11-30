@@ -3,6 +3,201 @@
 var h20 = RT.h
 var t20 = RT.t
 
+/* --------------------------- workflow helpers ---------------------------- */
+
+var RT_ACTIVITY_STATES = ['planned', 'running', 'completed', 'failed']
+var RT_FINDING_VERIFICATION = ['verified', 'unverified']
+var RT_FINDING_EXPLOITABILITY = ['exploitable', 'not-exploitable', 'unknown']
+var RT_FINDING_EXPLOITATION = ['exploited', 'not-exploited', 'attempted', 'not-attempted']
+
+/** A tool run falls into exactly one operator-facing state group. */
+function rtRunState(run) {
+  var status = String(run && run.status || '').toLowerCase()
+  if (status === 'running') return 'running'
+  if (status === 'pending' || status === 'queued' || status === 'scheduled') return 'planned'
+  if (status === 'ok' || status === 'success' || status === 'done' || status === 'completed') return 'completed'
+  return 'failed'
+}
+
+/** Clear label for a raw engine status, tolerant of statuses this UI predates. */
+function rtRunStatusLabel(lang, status) {
+  var key = 'activity.status.' + String(status || 'pending')
+  var label = t20(lang, key)
+  return label === key ? String(status || '') : label
+}
+
+function rtRunStateLabel(lang, state) {
+  return t20(lang, 'activity.state.' + state)
+}
+
+function rtFirstTool(tools) {
+  if (Array.isArray(tools) && tools.length) return String(tools[0] || '').trim()
+  var text = String(tools || '').trim()
+  return text
+}
+
+function rtTaskList(snapshot) {
+  var team = snapshot && (snapshot.teamStatus || snapshot.team)
+  var tasks = team && team.tasks
+  if (Array.isArray(tasks)) return tasks
+  if (tasks && typeof tasks === 'object') return Object.keys(tasks).map(function (key) { return tasks[key] })
+  return []
+}
+
+/**
+ * Work the plan or Team board has queued but no tool has run for yet. The
+ * snapshot contract is optional: `plannedRuns` wins, then plan steps and team
+ * tasks are adapted to the same row shape so Activity can show the full flow.
+ */
+function rtPlannedRuns(snapshot, lang) {
+  var out = []
+  var seen = {}
+  function push(entry) {
+    if (!entry || !entry.id || seen[entry.id]) return
+    seen[entry.id] = true
+    out.push(entry)
+  }
+  var explicit = snapshot && Array.isArray(snapshot.plannedRuns) ? snapshot.plannedRuns : []
+  var hasExplicit = explicit.length > 0
+  explicit.forEach(function (item, index) {
+    if (!item || typeof item !== 'object') return
+    push({
+      id: 'planned:' + String(item.id || index),
+      tool: String(item.tool || item.name || rtFirstTool(item.tools) || 'planned'),
+      command: String(item.command || item.detail || item.objective || item.title || ''),
+      phase: String(item.phase || ''),
+      target: String(item.target || ''),
+      workerId: String(item.workerId || item.owner || 'root'),
+      status: 'pending',
+      planned: true,
+      state: 'planned',
+      source: 'plannedRuns',
+      sourceLabel: t20(lang, 'activity.queued'),
+      queuedAt: item.createdAt || item.queuedAt || '',
+    })
+  })
+  var plan = snapshot && snapshot.plan
+  if (!hasExplicit && plan && Array.isArray(plan.steps) && plan.status !== 'closed') {
+    plan.steps.forEach(function (step) {
+      if (!step || step.status === 'done' || step.status === 'skipped' || step.status === 'blocked') return
+      push({
+        id: 'plan:' + String(step.id),
+        tool: rtFirstTool(step.tools) || '—',
+        command: String(step.objective || ''),
+        phase: String(step.phase || ''),
+        target: '',
+        workerId: String(step.owner || 'root'),
+        status: 'pending',
+        planned: true,
+        state: 'planned',
+        source: 'plan',
+        sourceLabel: t20(lang, 'activity.planStep'),
+        queuedAt: step.createdAt || '',
+      })
+    })
+  }
+  if (!hasExplicit) rtTaskList(snapshot).forEach(function (task, index) {
+    if (!task || typeof task !== 'object') return
+    var status = String(task.status || '').toLowerCase()
+    if (status === 'done' || status === 'completed' || status === 'closed' || status === 'cancelled' || status === 'skipped') return
+    var tool = rtFirstTool(task.tools || task.tool) || String(task.role || task.title || 'task')
+    push({
+      id: 'task:' + String(task.id || index),
+      tool: tool,
+      command: String(task.title || task.objective || task.description || ''),
+      phase: String(task.phase || ''),
+      target: String(task.target || ''),
+      workerId: String(task.owner || task.role || 'root'),
+      status: 'pending',
+      planned: true,
+      state: 'planned',
+      source: 'team',
+      sourceLabel: t20(lang, 'activity.teamTask'),
+      queuedAt: task.createdAt || '',
+    })
+  })
+  return out.slice(0, 80)
+}
+
+/** Activity rows in display order: planned work first, then newest real runs. */
+function rtActivityItems(snapshot, lang) {
+  var items = rtPlannedRuns(snapshot, lang)
+  var runs = Array.isArray(snapshot && snapshot.toolRuns) ? snapshot.toolRuns : []
+  runs.slice().reverse().forEach(function (run) {
+    if (!run) return
+    items.push(Object.assign({}, run, { state: rtRunState(run), planned: false }))
+  })
+  return items
+}
+
+function rtActivityGroupKey(item) {
+  if (item.state === 'planned') return 'planned'
+  return item.state || 'failed'
+}
+
+function rtActivitySubkey(item, dimension) {
+  if (!dimension || dimension === 'none') return ''
+  if (dimension === 'phase') return String(item.phase || '')
+  if (dimension === 'target') return String(item.target || '')
+  if (dimension === 'tool') return String(item.tool || '')
+  if (dimension === 'worker') return String(item.workerId || 'root')
+  return ''
+}
+
+/* Three independent finding dimensions. Underscore spellings are accepted so
+ * an engine that emits `not_exploitable` still renders without a code change. */
+function rtNormalizeDimension(value, allowed, fallback) {
+  var raw = String(value || '').trim().toLowerCase().replace(/_/g, '-')
+  return allowed.indexOf(raw) >= 0 ? raw : fallback
+}
+
+function rtFindingDims(node) {
+  var meta = node && node.meta && typeof node.meta === 'object' ? node.meta : {}
+  var status = String(node && node.status || '')
+  return {
+    verification: rtNormalizeDimension(
+      meta.verification,
+      RT_FINDING_VERIFICATION,
+      status === 'verified' || status === 'exploited' ? 'verified' : 'unverified',
+    ),
+    exploitability: rtNormalizeDimension(
+      meta.exploitability,
+      RT_FINDING_EXPLOITABILITY,
+      status === 'exploited' ? 'exploitable' : 'unknown',
+    ),
+    exploitation: rtNormalizeDimension(
+      meta.exploitation,
+      RT_FINDING_EXPLOITATION,
+      status === 'exploited' ? 'exploited' : 'not-attempted',
+    ),
+  }
+}
+
+function rtDimensionValues(dimension) {
+  if (dimension === 'verification') return RT_FINDING_VERIFICATION
+  if (dimension === 'exploitability') return RT_FINDING_EXPLOITABILITY
+  return RT_FINDING_EXPLOITATION
+}
+
+function rtDimensionBadge(lang, dimension, value) {
+  return h20('span', {
+    className: 'rt-dim-badge',
+    'data-dim': dimension,
+    'data-value': value,
+    title: t20(lang, 'findings.' + dimension) + ': ' + t20(lang, 'findings.' + dimension + '.' + value),
+  },
+    h20('span', { className: 'rt-dot', style: { background: rtDimensionColor(dimension, value) } }),
+    t20(lang, 'findings.' + dimension + '.' + value),
+  )
+}
+
+function rtDimensionColor(dimension, value) {
+  if (dimension === 'verification') return value === 'verified' ? 'var(--dsw-alias-state-success-primary,#2f9e6b)' : 'var(--dsw-alias-state-warn-primary,#e0a030)'
+  if (dimension === 'exploitability') return value === 'exploitable' ? 'var(--dsw-alias-state-error-primary,#e5484d)' : value === 'not-exploitable' ? 'var(--dsw-alias-state-success-primary,#2f9e6b)' : 'var(--dsw-alias-state-idle-primary,#6b7280)'
+  return value === 'exploited' ? 'var(--dsw-alias-state-error-primary,#e5484d)' : value === 'attempted' ? 'var(--dsw-alias-state-warn-primary,#e0a030)' : 'var(--dsw-alias-state-idle-primary,#6b7280)'
+}
+
+
 /* --------------------------------- status --------------------------------- */
 
 /**
@@ -136,6 +331,9 @@ RT.components.StatusBar = function (props) {
       h20('span', { className: 'rt-title' }, t20(props.lang, 'app.title')),
       h20(RT.Badge, { tone: mode === 'default' ? 'default' : 'safe', title: t20(props.lang, mode === 'default' ? 'mode.defaultDesc' : 'mode.safeDesc') }, t20(props.lang, mode === 'default' ? 'status.mode.default' : 'status.mode.safe')),
       started ? h20(RT.Badge, { tone: 'neutral', title: t20(props.lang, 'status.engagement') }, engagement.id) : null,
+      !started && (engagement.status === 'draft' || engagement.scopeSavedAt)
+        ? h20(RT.Badge, { tone: 'neutral', title: t20(props.lang, 'scope.draftBadge') }, t20(props.lang, 'scope.draftBadge'))
+        : null,
       pending ? h20('button', {
         type: 'button',
         className: 'rt-badge danger',
@@ -162,6 +360,10 @@ RT.components.StatusBar = function (props) {
           roe.accepted ? t20(props.lang, 'status.roeOk') : t20(props.lang, 'status.roeMissing'),
           ' · ',
           t20(props.lang, 'status.session') + ' ' + RT.fmt.shortId(s.sessionId || ''),
+          !started && engagement.scopeSavedAt
+            ? ' · ' + t20(props.lang, 'scope.lastSaved') + ' ' + RT.fmt.time(engagement.scopeSavedAt)
+              + (engagement.scopeVersion ? ' · ' + t20(props.lang, 'scope.version', { n: engagement.scopeVersion }) : '')
+            : '',
         ),
       ),
       h20('div', { className: 'rt-stats' },
@@ -336,80 +538,247 @@ RT.components.PhaseStepper = function (props) {
 
 RT.components.Activity = function (props) {
   var s = props.snapshot || {}
-  var runs = (s.toolRuns || []).slice().reverse()
+  var lang = props.lang
   var phaseFilter = props.phaseFilter
   var toolFilter = props.toolFilter || ''
   var workerFilter = props.workerFilter || ''
-  var visible = runs.filter(function (run) {
-    if (phaseFilter && run.phase !== phaseFilter) return false
-    if (toolFilter && run.tool !== toolFilter) return false
-    if (workerFilter && run.workerId !== workerFilter) return false
+  var stateHook = RT.React.useState('all')
+  var stateFilter = stateHook[0]
+  var setStateFilter = stateHook[1]
+  var groupHook = RT.React.useState('phase')
+  var groupBy = groupHook[0]
+  var setGroupBy = groupHook[1]
+  var collapsedHook = RT.React.useState({})
+  var collapsed = collapsedHook[0]
+  var setCollapsed = collapsedHook[1]
+  var allItems = rtActivityItems(s, lang)
+  var baseItems = allItems.filter(function (item) {
+    if (phaseFilter && item.phase !== phaseFilter) return false
+    if (toolFilter && item.tool !== toolFilter) return false
+    if (workerFilter && item.workerId !== workerFilter) return false
     return true
   })
+  var counts = { planned: 0, running: 0, completed: 0, failed: 0 }
+  baseItems.forEach(function (item) { counts[rtActivityGroupKey(item)] = (counts[rtActivityGroupKey(item)] || 0) + 1 })
+  var visible = stateFilter === 'all'
+    ? baseItems
+    : baseItems.filter(function (item) { return rtActivityGroupKey(item) === stateFilter })
+  var grouped = { planned: [], running: [], completed: [], failed: [] }
+  visible.forEach(function (item) {
+    var key = rtActivityGroupKey(item)
+    if (!grouped[key]) grouped[key] = []
+    grouped[key].push(item)
+  })
   var tools = []
-  runs.forEach(function (run) { if (tools.indexOf(run.tool) < 0) tools.push(run.tool) })
   var workers = []
-  runs.forEach(function (run) { if (run.workerId && workers.indexOf(run.workerId) < 0) workers.push(run.workerId) })
+  allItems.forEach(function (item) {
+    if (item.tool && tools.indexOf(item.tool) < 0) tools.push(item.tool)
+    if (item.workerId && workers.indexOf(item.workerId) < 0) workers.push(item.workerId)
+  })
+  var filtersActive = Boolean(phaseFilter || toolFilter || workerFilter || stateFilter !== 'all')
+
+  function toggleGroup(key) {
+    var next = Object.assign({}, collapsed)
+    next[key] = !next[key]
+    setCollapsed(next)
+  }
+
+  function clearFilters() {
+    if (typeof props.onPhaseFilter === 'function') props.onPhaseFilter(null)
+    if (typeof props.onToolFilter === 'function') props.onToolFilter('')
+    if (typeof props.onWorkerFilter === 'function') props.onWorkerFilter('')
+    setStateFilter('all')
+  }
+
+  function subgroupLabel(key) {
+    if (!key) return t20(lang, 'common.unknown')
+    if (groupBy === 'phase') return t20(lang, 'phase.' + key)
+    if (groupBy === 'worker') return key === 'root' ? t20(lang, 'activity.groupBy.worker') + ' · root' : RT.fmt.shortId(key)
+    return key
+  }
+
+  function renderRow(item) {
+    if (item.planned) {
+      return h20(RT.components.ActivityPlannedRow, { key: item.id, run: item, lang: lang })
+    }
+    return h20(RT.components.ActivityRow, {
+      key: item.id, run: item, s: s, lang: lang,
+      onKill: props.onKill, onSelectNode: props.onSelectNode,
+    })
+  }
+
+  function renderGroup(state) {
+    var list = grouped[state] || []
+    if (!list.length) return null
+    var isCollapsed = Boolean(collapsed[state])
+    var bodyId = 'rt-activity-group-' + state
+    var sub = {}
+    var order = []
+    list.forEach(function (item) {
+      var key = rtActivitySubkey(item, groupBy)
+      if (!Object.prototype.hasOwnProperty.call(sub, key)) { sub[key] = []; order.push(key) }
+      sub[key].push(item)
+    })
+    return h20('div', { key: state, className: 'rt-activity-group', 'data-state': state },
+      h20('button', {
+        type: 'button',
+        className: 'rt-activity-group-head',
+        'aria-expanded': !isCollapsed,
+        'aria-controls': bodyId,
+        title: t20(lang, isCollapsed ? 'activity.expandGroup' : 'activity.collapseGroup'),
+        onClick: function () { toggleGroup(state) },
+      },
+        h20('span', { className: 'rt-activity-state-dot ' + state }),
+        h20('strong', null, t20(lang, 'activity.group.' + state)),
+        h20('span', { className: 'rt-activity-group-count' }, String(list.length)),
+        h20('span', { className: 'rt-spacer' }),
+        h20('span', { className: 'rt-dim', style: { fontSize: 11, transform: isCollapsed ? 'none' : 'rotate(90deg)' } },
+          h20(RT.Icon, { name: 'chevron', size: 11 })),
+      ),
+      isCollapsed ? null : h20('div', { className: 'rt-activity-group-body', id: bodyId },
+        groupBy === 'none'
+          ? list.map(renderRow)
+          : order.map(function (key) {
+            return h20('div', { className: 'rt-activity-subgroup', key: key || 'none' },
+              h20('div', { className: 'rt-activity-subgroup-title' },
+                subgroupLabel(key),
+                h20('span', { className: 'rt-activity-group-count' }, String(sub[key].length)),
+              ),
+              sub[key].map(renderRow),
+            )
+          }),
+      ),
+    )
+  }
+
+  var toolbar = h20('div', { className: 'rt-activity-toolbar', role: 'group', 'aria-label': t20(lang, 'activity.title') },
+    h20('span', { className: 'rt-section-title', style: { margin: 0 } }, t20(lang, 'activity.title')),
+    h20('span', { className: 'rt-chip', title: t20(lang, 'activity.count', { n: visible.length }) },
+      t20(lang, 'activity.count', { n: visible.length })),
+    h20('span', { className: 'rt-spacer' }),
+    h20(RT.Select, {
+      value: phaseFilter || '',
+      onChange: function (event) { if (props.onPhaseFilter) props.onPhaseFilter(event.target.value || null) },
+      'aria-label': t20(lang, 'activity.filter.phase'),
+    }, h20('option', { value: '' }, t20(lang, 'activity.filter.phase') + ': ' + t20(lang, 'common.all')), (s.phases || []).map(function (phase) {
+      return h20('option', { key: phase.id, value: phase.id }, t20(lang, 'phase.' + phase.id))
+    })),
+    h20(RT.Select, {
+      value: toolFilter,
+      onChange: function (event) { if (props.onToolFilter) props.onToolFilter(event.target.value) },
+      'aria-label': t20(lang, 'activity.filter.tool'),
+    }, h20('option', { value: '' }, t20(lang, 'activity.filter.tool') + ': ' + t20(lang, 'common.all')), tools.map(function (tool) {
+      return h20('option', { key: tool, value: tool }, tool)
+    })),
+    h20(RT.Select, {
+      value: workerFilter,
+      onChange: function (event) { if (props.onWorkerFilter) props.onWorkerFilter(event.target.value) },
+      'aria-label': t20(lang, 'activity.filter.worker'),
+    }, h20('option', { value: '' }, t20(lang, 'activity.filter.worker') + ': ' + t20(lang, 'common.all')), workers.map(function (worker) {
+      return h20('option', { key: worker, value: worker }, RT.fmt.shortId(worker))
+    })),
+    h20(RT.Select, {
+      value: stateFilter,
+      onChange: function (event) { setStateFilter(event.target.value) },
+      'aria-label': t20(lang, 'activity.filter.state'),
+      title: t20(lang, 'activity.groups'),
+    },
+      h20('option', { value: 'all' }, t20(lang, 'activity.filter.allStates') + ' (' + baseItems.length + ')'),
+      RT_ACTIVITY_STATES.map(function (state) {
+        return h20('option', { key: state, value: state }, t20(lang, 'activity.state.' + state) + ' (' + (counts[state] || 0) + ')')
+      }),
+    ),
+    h20(RT.Select, {
+      value: groupBy,
+      onChange: function (event) { setGroupBy(event.target.value) },
+      'aria-label': t20(lang, 'activity.groupBy'),
+      title: t20(lang, 'activity.groupBy'),
+    },
+      h20('option', { value: 'none' }, t20(lang, 'activity.groupBy.none')),
+      h20('option', { value: 'phase' }, t20(lang, 'activity.groupBy.phase')),
+      h20('option', { value: 'target' }, t20(lang, 'activity.groupBy.target')),
+      h20('option', { value: 'tool' }, t20(lang, 'activity.groupBy.tool')),
+      h20('option', { value: 'worker' }, t20(lang, 'activity.groupBy.worker')),
+    ),
+    filtersActive ? h20(RT.Btn, {
+      size: 'sm', variant: 'ghost', onClick: clearFilters, title: t20(lang, 'activity.clearFilters'),
+    }, t20(lang, 'activity.clearFilters')) : null,
+  )
+
+  var countsLine = h20('div', {
+    className: 'rt-dim',
+    style: { padding: '6px 10px 0', fontSize: 11.5 },
+    'aria-live': 'polite',
+  }, t20(lang, 'activity.counts', {
+    planned: counts.planned || 0,
+    running: counts.running || 0,
+    completed: counts.completed || 0,
+    failed: counts.failed || 0,
+  }))
+
+  if (allItems.length === 0) {
+    return h20('div', null, toolbar, h20(RT.Empty, {
+      title: t20(lang, 'activity.empty'),
+      icon: 'list',
+      hint: t20(lang, 'activity.emptyHint'),
+    }))
+  }
+
+  if (visible.length === 0) {
+    return h20('div', null, toolbar, countsLine, h20(RT.Empty, {
+      title: t20(lang, 'activity.noItems'),
+      icon: 'list',
+      hint: t20(lang, 'activity.emptyHint'),
+      action: filtersActive ? { label: t20(lang, 'activity.clearFilters'), onClick: clearFilters } : null,
+    }))
+  }
 
   return h20('div', { className: 'rt-col', style: { gap: 0 } },
-    h20('div', { className: 'rt-section', style: { display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' } },
-      h20('span', { className: 'rt-section-title', style: { margin: 0 } }, t20(props.lang, 'activity.title')),
-      h20('span', { className: 'rt-spacer' }),
-      h20(RT.Select, {
-        value: phaseFilter || '',
-        onChange: function (event) { props.onPhaseFilter(event.target.value || null) },
-        style: { width: 'auto', fontSize: 11.5 },
-        'aria-label': t20(props.lang, 'activity.filter.phase'),
-      }, h20('option', { value: '' }, t20(props.lang, 'activity.filter.phase') + ': ' + t20(props.lang, 'common.all')), (s.phases || []).map(function (phase) {
-        return h20('option', { key: phase.id, value: phase.id }, t20(props.lang, 'phase.' + phase.id))
-      })),
-      h20(RT.Select, {
-        value: toolFilter,
-        onChange: function (event) { props.onToolFilter(event.target.value) },
-        style: { width: 'auto', fontSize: 11.5 },
-        'aria-label': t20(props.lang, 'activity.filter.tool'),
-      }, h20('option', { value: '' }, t20(props.lang, 'activity.filter.tool') + ': ' + t20(props.lang, 'common.all')), tools.map(function (tool) {
-        return h20('option', { key: tool, value: tool }, tool)
-      })),
-      h20(RT.Select, {
-        value: workerFilter,
-        onChange: function (event) { props.onWorkerFilter(event.target.value) },
-        style: { width: 'auto', fontSize: 11.5 },
-        'aria-label': t20(props.lang, 'activity.filter.worker'),
-      }, h20('option', { value: '' }, t20(props.lang, 'activity.filter.worker') + ': ' + t20(props.lang, 'common.all')), workers.map(function (worker) {
-        return h20('option', { key: worker, value: worker }, worker)
-      })),
+    toolbar,
+    countsLine,
+    h20('div', { className: 'rt-activity-groups' },
+      counts.planned > 0
+        ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(lang, 'activity.plannedHint'))
+        : null,
+      RT_ACTIVITY_STATES.map(renderGroup),
     ),
-    visible.length === 0
-      ? h20(RT.Empty, {
-        title: t20(props.lang, 'activity.empty'),
-        icon: 'list',
-        hint: t20(props.lang, 'activity.emptyHint'),
-        action: (phaseFilter || toolFilter || workerFilter)
-          ? { label: t20(props.lang, 'activity.clearFilters'), onClick: function () { props.onPhaseFilter(null); props.onToolFilter(''); props.onWorkerFilter('') } }
-          : null,
-      })
-      : h20('div', null, visible.map(function (run) {
-        return h20(RT.components.ActivityRow, { key: run.id, run: run, s: s, lang: props.lang, onKill: props.onKill, onSelectNode: props.onSelectNode })
-      })),
+  )
+}
+
+RT.components.ActivityPlannedRow = function (props) {
+  var lang = props.lang
+  var run = props.run
+  return h20('div', { className: 'rt-activity-row rt-activity-planned', 'data-state': 'planned' },
+    h20('div', { className: 'rt-row', style: { alignItems: 'baseline' } },
+      h20('span', { className: 'rt-mono', style: { fontWeight: 600 } }, run.tool),
+      run.phase ? h20('span', { className: 'rt-chip' }, t20(lang, 'phase.' + run.phase)) : null,
+      run.workerId && run.workerId !== 'root' ? h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.shortId(run.workerId)) : null,
+      h20('span', { className: 'rt-spacer' }),
+      h20('span', { className: 'rt-chip', title: t20(lang, 'activity.source') }, run.sourceLabel),
+      h20('span', { className: 'rt-warn', style: { fontSize: 11.5 } }, rtRunStateLabel(lang, 'planned')),
+    ),
+    run.command ? h20('div', { className: 'rt-dim', style: { marginTop: 3, fontSize: 11.5, overflowWrap: 'anywhere' } }, run.command) : null,
+    run.target ? h20('div', { className: 'rt-mono rt-dim', style: { marginTop: 2, fontSize: 11.5 } }, '→ ' + run.target) : null,
   )
 }
 
 RT.components.ActivityRow = function (props) {
   var run = props.run
+  var lang = props.lang
   var hook = RT.React.useState(false)
   var open = hook[0]
   var setOpen = hook[1]
-  var statusTone = run.status === 'fail' || run.status === 'failed' || run.status === 'denied' ? 'rt-err' : run.status === 'running' ? 'rt-warn' : run.status === 'ok' ? 'rt-ok' : 'rt-dim'
-  return h20('div', { className: 'rt-section', style: { padding: '7px 12px' } },
+  var state = run.state || rtRunState(run)
+  var statusTone = state === 'failed' ? 'rt-err' : state === 'running' ? 'rt-warn' : state === 'completed' ? 'rt-ok' : 'rt-dim'
+  return h20('div', { className: 'rt-activity-row', 'data-state': state },
     h20('div', { className: 'rt-row', style: { alignItems: 'baseline' } },
       h20('span', { className: 'rt-mono', style: { fontWeight: 600 } }, run.tool),
-      h20('span', { className: 'rt-chip' }, t20(props.lang, 'phase.' + run.phase)),
-      h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, run.workerId && run.workerId !== 'root' ? RT.fmt.shortId(run.workerId) : ''),
+      h20('span', { className: 'rt-chip' }, t20(lang, 'phase.' + run.phase)),
+      run.workerId && run.workerId !== 'root' ? h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.shortId(run.workerId)) : null,
       h20('span', { className: 'rt-spacer' }),
-      run.status === 'running' ? h20(RT.Btn, { size: 'sm', variant: 'danger', onClick: function () { props.onKill(run) }, title: t20(props.lang, 'activity.kill') }, h20(RT.Icon, { name: 'stop' })) : null,
-      h20('span', { className: statusTone, style: { fontSize: 11.5 } }, t20(props.lang, 'activity.status.' + run.status)),
-      run.exitCode !== null && run.exitCode !== undefined ? h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'activity.exit') + ' ' + run.exitCode) : null,
+      run.status === 'running' ? h20(RT.Btn, { size: 'sm', variant: 'danger', onClick: function () { props.onKill(run) }, title: t20(lang, 'activity.kill') }, h20(RT.Icon, { name: 'stop' })) : null,
+      h20('span', { className: statusTone, style: { fontSize: 11.5 } }, rtRunStatusLabel(lang, run.status)),
+      run.exitCode !== null && run.exitCode !== undefined ? h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(lang, 'activity.exit') + ' ' + run.exitCode) : null,
       run.durationMs ? h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.duration(run.durationMs)) : null,
     ),
     h20('div', { className: 'rt-mono', style: { marginTop: 3, wordBreak: 'break-word' } },
@@ -417,19 +786,19 @@ RT.components.ActivityRow = function (props) {
       run.target ? h20('span', { className: 'rt-dim' }, '  → ' + run.target) : null,
     ),
     run.runtime || run.truncated ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } },
-      run.runtime ? t20(props.lang, 'activity.runtime') + ': ' + run.runtime : '',
-      run.truncated ? (run.runtime ? ' · ' : '') + t20(props.lang, 'activity.truncated') : '',
+      run.runtime ? t20(lang, 'activity.runtime') + ': ' + run.runtime : '',
+      run.truncated ? (run.runtime ? ' · ' : '') + t20(lang, 'activity.truncated') : '',
     ) : null,
     h20('div', { style: { marginTop: 4 } },
       h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setOpen(!open) } },
-        open ? t20(props.lang, 'activity.collapse') : t20(props.lang, 'activity.expand'),
+        open ? t20(lang, 'activity.collapse') : t20(lang, 'activity.expand'),
       ),
     ),
     open ? h20('div', { style: { marginTop: 5, display: 'flex', flexDirection: 'column', gap: 4 } },
-      h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'activity.stdout')),
+      h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(lang, 'activity.stdout')),
       h20('pre', { className: 'rt-code' }, run.stdout || '—'),
       run.stderr ? h20('div', null,
-        h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'activity.stderr')),
+        h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(lang, 'activity.stderr')),
         h20('pre', { className: 'rt-code', style: { color: 'var(--dsw-alias-state-error-primary,#e5484d)' } }, run.stderr),
       ) : null,
     ) : null,
@@ -440,17 +809,43 @@ RT.components.ActivityRow = function (props) {
 
 RT.components.Findings = function (props) {
   var s = props.snapshot || {}
+  var lang = props.lang
   var filterHook = RT.React.useState('all')
   var filter = filterHook[0]
   var setFilter = filterHook[1]
+  var verificationHook = RT.React.useState('all')
+  var verificationFilter = verificationHook[0]
+  var setVerificationFilter = verificationHook[1]
+  var exploitabilityHook = RT.React.useState('all')
+  var exploitabilityFilter = exploitabilityHook[0]
+  var setExploitabilityFilter = exploitabilityHook[1]
+  var exploitationHook = RT.React.useState('all')
+  var exploitationFilter = exploitationHook[0]
+  var setExploitationFilter = exploitationHook[1]
   var findings = (s.findings || []).slice()
   var order = { critical: 5, high: 4, medium: 3, low: 2, info: 1 }
   findings.sort(function (a, b) { return (order[b.severity] || 0) - (order[a.severity] || 0) })
-  var visible = filter === 'all' ? findings : findings.filter(function (node) { return RT.fmt.severity(node) === filter })
+  var items = findings.map(function (node) { return { node: node, dims: rtFindingDims(node) } })
   var counts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 }
-  findings.forEach(function (node) {
-    var severity = RT.fmt.severity(node)
+  var dimCounts = {
+    verification: { verified: 0, unverified: 0 },
+    exploitability: { exploitable: 0, 'not-exploitable': 0, unknown: 0 },
+    exploitation: { exploited: 0, 'not-exploited': 0, attempted: 0, 'not-attempted': 0 },
+  }
+  items.forEach(function (item) {
+    var severity = RT.fmt.severity(item.node)
     counts[severity] = (counts[severity] || 0) + 1
+    dimCounts.verification[item.dims.verification] = (dimCounts.verification[item.dims.verification] || 0) + 1
+    dimCounts.exploitability[item.dims.exploitability] = (dimCounts.exploitability[item.dims.exploitability] || 0) + 1
+    dimCounts.exploitation[item.dims.exploitation] = (dimCounts.exploitation[item.dims.exploitation] || 0) + 1
+  })
+  var filtersActive = Boolean(filter !== 'all' || verificationFilter !== 'all' || exploitabilityFilter !== 'all' || exploitationFilter !== 'all')
+  var visible = items.filter(function (item) {
+    if (filter !== 'all' && RT.fmt.severity(item.node) !== filter) return false
+    if (verificationFilter !== 'all' && item.dims.verification !== verificationFilter) return false
+    if (exploitabilityFilter !== 'all' && item.dims.exploitability !== exploitabilityFilter) return false
+    if (exploitationFilter !== 'all' && item.dims.exploitation !== exploitationFilter) return false
+    return true
   })
   var summary = ['critical', 'high', 'medium', 'low', 'info'].filter(function (severity) {
     return counts[severity] > 0
@@ -458,57 +853,106 @@ RT.components.Findings = function (props) {
     return h20('span', {
       key: severity,
       className: 'rt-chip rt-sev-count',
-      title: t20(props.lang, 'severity.' + severity) + ': ' + counts[severity],
+      title: t20(lang, 'severity.' + severity) + ': ' + counts[severity],
     },
       h20('span', { className: 'rt-dot', style: { background: RT.severityVar(severity) } }),
       String(counts[severity]),
-      h20('span', { className: 'rt-dim' }, t20(props.lang, 'severity.' + severity)),
+      h20('span', { className: 'rt-dim' }, t20(lang, 'severity.' + severity)),
     )
   })
-  var head = h20('div', { className: 'rt-section', style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' } },
-    h20('h2', { className: 'rt-section-title', style: { margin: 0 } }, t20(props.lang, 'findings.title')),
-    h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(props.lang, 'findings.count', { n: findings.length })),
-    h20('span', { className: 'rt-spacer' }),
-    h20(RT.Select, {
-      value: filter,
-      onChange: function (event) { setFilter(event.target.value) },
-      style: { width: 'auto', fontSize: 11.5 },
-      'aria-label': t20(props.lang, 'findings.filter'),
+
+  function resetFilters() {
+    setFilter('all')
+    setVerificationFilter('all')
+    setExploitabilityFilter('all')
+    setExploitationFilter('all')
+  }
+
+  function dimensionSelect(dimension, value, onChange) {
+    return h20(RT.Select, {
+      value: value,
+      onChange: function (event) { onChange(event.target.value) },
+      'aria-label': t20(lang, 'findings.filter.' + dimension),
+      title: t20(lang, 'findings.' + dimension),
     },
-      h20('option', { value: 'all' }, t20(props.lang, 'common.all')),
-      ['critical', 'high', 'medium', 'low', 'info'].map(function (sev) {
-        return h20('option', { key: sev, value: sev }, t20(props.lang, 'severity.' + sev))
+      h20('option', { value: 'all' }, t20(lang, 'findings.filter.' + dimension) + ': ' + t20(lang, 'findings.filter.all') + ' (' + items.length + ')'),
+      rtDimensionValues(dimension).map(function (option) {
+        return h20('option', { key: option, value: option },
+          t20(lang, 'findings.' + dimension + '.' + option) + ' (' + (dimCounts[dimension][option] || 0) + ')')
       }),
+    )
+  }
+
+  var head = h20('div', { className: 'rt-section', style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' } },
+    h20('h2', { className: 'rt-section-title', style: { margin: 0 } }, t20(lang, 'findings.title')),
+    h20('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(lang, 'findings.count', { n: findings.length })),
+    h20('span', { className: 'rt-spacer' }),
+    h20('div', { className: 'rt-finding-filters', role: 'group', 'aria-label': t20(lang, 'findings.dimensions') },
+      h20(RT.Select, {
+        value: filter,
+        onChange: function (event) { setFilter(event.target.value) },
+        'aria-label': t20(lang, 'findings.filter'),
+      },
+        h20('option', { value: 'all' }, t20(lang, 'findings.filter') + ': ' + t20(lang, 'findings.filter.all')),
+        ['critical', 'high', 'medium', 'low', 'info'].map(function (sev) {
+          return h20('option', { key: sev, value: sev }, t20(lang, 'severity.' + sev) + ' (' + (counts[sev] || 0) + ')')
+        }),
+      ),
+      dimensionSelect('verification', verificationFilter, setVerificationFilter),
+      dimensionSelect('exploitability', exploitabilityFilter, setExploitabilityFilter),
+      dimensionSelect('exploitation', exploitationFilter, setExploitationFilter),
+      filtersActive ? h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: resetFilters, title: t20(lang, 'findings.filter.reset') }, t20(lang, 'findings.filter.reset')) : null,
     ),
     summary.length > 0 ? h20('div', { className: 'rt-row rt-sev-summary', style: { flexBasis: '100%', gap: 5 } }, summary) : null,
   )
+
+  var legend = h20('details', { className: 'rt-legend' },
+    h20('summary', null, t20(lang, 'findings.legend')),
+    h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, t20(lang, 'findings.legendHint')),
+    h20('div', { className: 'rt-legend-grid' },
+      ['verification', 'exploitability', 'exploitation'].map(function (dimension) {
+        return h20('div', { className: 'rt-legend-col', key: dimension },
+          h20('b', null, t20(lang, 'findings.' + dimension)),
+          rtDimensionValues(dimension).map(function (value) {
+            return h20('div', { className: 'rt-legend-row', key: value },
+              rtDimensionBadge(lang, dimension, value),
+              h20('span', null, t20(lang, 'findings.legend.' + dimension + '.' + value)),
+            )
+          }),
+        )
+      }),
+    ),
+  )
+
   if (findings.length === 0) {
-    return h20('div', null, head, h20(RT.Empty, {
-      title: t20(props.lang, 'findings.empty'),
+    return h20('div', null, head, legend, h20(RT.Empty, {
+      title: t20(lang, 'findings.empty'),
       icon: 'list',
-      hint: t20(props.lang, 'findings.emptyHint'),
-      action: props.onScope ? { label: t20(props.lang, 'status.settings'), onClick: props.onScope } : null,
+      hint: t20(lang, 'findings.emptyHint'),
+      action: props.onScope ? { label: t20(lang, 'status.settings'), onClick: props.onScope } : null,
     }))
   }
+
   if (visible.length === 0) {
-    return h20('div', null, head, h20(RT.Empty, {
-      title: t20(props.lang, 'findings.empty'),
+    return h20('div', null, head, legend, h20(RT.Empty, {
+      title: t20(lang, 'findings.empty'),
       icon: 'list',
-      hint: t20(props.lang, 'findings.filterEmpty'),
-      action: { label: t20(props.lang, 'findings.showAll'), onClick: function () { setFilter('all') } },
+      hint: t20(lang, 'findings.filter.empty'),
+      action: { label: t20(lang, 'findings.filter.reset'), onClick: resetFilters },
     }))
   }
-  return h20('div', null, head, h20('div', { className: 'rt-list', style: { padding: 10 } }, visible.map(function (node) {
+
+  return h20('div', null, head, legend, h20('div', { className: 'rt-list', style: { padding: 10 } }, visible.map(function (item) {
+    var node = item.node
     var severity = RT.fmt.severity(node)
     var meta = [
-      node.asset || t20(props.lang, 'common.unknown'),
-      t20(props.lang, 'phase.' + node.phase),
-      t20(props.lang, 'findings.status.' + node.status) || node.status,
+      node.asset || t20(lang, 'common.unknown'),
+      t20(lang, 'phase.' + node.phase),
     ].join(' · ')
     function open() { props.onOpen(node) }
     return h20('div', {
       key: node.id,
-      className: 'rt-item click',
+      className: 'rt-item click rt-finding-card',
       role: 'button',
       tabIndex: 0,
       'aria-label': node.title,
@@ -522,6 +966,11 @@ RT.components.Findings = function (props) {
         h20('strong', { style: { fontSize: 12.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: '1 1 auto' } }, node.title),
       ),
       h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-word' } }, meta),
+      h20('div', { className: 'rt-finding-dims', 'aria-label': t20(lang, 'findings.dimensions') },
+        rtDimensionBadge(lang, 'verification', item.dims.verification),
+        rtDimensionBadge(lang, 'exploitability', item.dims.exploitability),
+        rtDimensionBadge(lang, 'exploitation', item.dims.exploitation),
+      ),
       h20('div', { className: 'rt-row', style: { marginTop: 5, gap: 4, flexWrap: 'wrap' } },
         node.cwe ? h20('span', { className: 'rt-chip' }, node.cwe) : null,
         node.owasp ? h20('span', { className: 'rt-chip' }, node.owasp) : null,
@@ -532,7 +981,7 @@ RT.components.Findings = function (props) {
           variant: node.status === 'reported' ? 'ghost' : 'default',
           disabled: node.status === 'reported',
           onClick: function (event) { event.stopPropagation(); props.onPromote(node) },
-        }, node.status === 'reported' ? t20(props.lang, 'findings.promoted') : t20(props.lang, 'findings.promote')),
+        }, node.status === 'reported' ? t20(lang, 'findings.promoted') : t20(lang, 'findings.promote')),
       ),
     )
   })))
@@ -540,31 +989,41 @@ RT.components.Findings = function (props) {
 
 RT.components.FindingModal = function (props) {
   var node = props.node
+  var lang = props.lang
   var severity = RT.fmt.severity(node)
+  var dims = rtFindingDims(node)
   return h20(RT.Modal, {
-    title: t20(props.lang, 'findings.title'),
+    title: t20(lang, 'findings.title'),
     onClose: props.onClose,
     footer: [
-      h20(RT.Btn, { key: 'verify', size: 'sm', onClick: function () { props.onVerify(node) } }, t20(props.lang, 'findings.verify')),
-      h20(RT.Btn, { key: 'promote', size: 'sm', variant: 'primary', onClick: function () { props.onPromote(node) } }, t20(props.lang, 'findings.promote')),
-      h20(RT.Btn, { key: 'close', size: 'sm', variant: 'ghost', onClick: props.onClose }, t20(props.lang, 'common.close')),
+      h20(RT.Btn, { key: 'verify', size: 'sm', onClick: function () { props.onVerify(node) } }, t20(lang, 'findings.verify')),
+      h20(RT.Btn, { key: 'promote', size: 'sm', variant: 'primary', onClick: function () { props.onPromote(node) } }, t20(lang, 'findings.promote')),
+      h20(RT.Btn, { key: 'close', size: 'sm', variant: 'ghost', onClick: props.onClose }, t20(lang, 'common.close')),
     ],
   },
     h20('div', { className: 'rt-row' }, h20(RT.Sev, { severity: severity, score: node.cvss }), h20('strong', null, node.title)),
+    h20('div', { className: 'rt-finding-dims', 'aria-label': t20(lang, 'findings.dimensions') },
+      rtDimensionBadge(lang, 'verification', dims.verification),
+      rtDimensionBadge(lang, 'exploitability', dims.exploitability),
+      rtDimensionBadge(lang, 'exploitation', dims.exploitation),
+    ),
     h20(RT.KV, { rows: [
-      [t20(props.lang, 'findings.asset'), node.asset],
-      [t20(props.lang, 'findings.phase'), t20(props.lang, 'phase.' + node.phase)],
-      [t20(props.lang, 'findings.status'), t20(props.lang, 'findings.status.' + node.status)],
-      [t20(props.lang, 'findings.cvss'), node.cvss !== undefined ? String(node.cvss) : undefined],
-      [t20(props.lang, 'findings.vector'), node.cvssVector],
-      [t20(props.lang, 'findings.cwe'), node.cwe],
-      [t20(props.lang, 'findings.owasp'), node.owasp],
+      [t20(lang, 'findings.asset'), node.asset],
+      [t20(lang, 'findings.phase'), t20(lang, 'phase.' + node.phase)],
+      [t20(lang, 'findings.verification'), t20(lang, 'findings.verification.' + dims.verification)],
+      [t20(lang, 'findings.exploitability'), t20(lang, 'findings.exploitability.' + dims.exploitability)],
+      [t20(lang, 'findings.exploitation'), t20(lang, 'findings.exploitation.' + dims.exploitation)],
+      [t20(lang, 'findings.status'), t20(lang, 'findings.status.' + node.status)],
+      [t20(lang, 'findings.cvss'), node.cvss !== undefined ? String(node.cvss) : undefined],
+      [t20(lang, 'findings.vector'), node.cvssVector],
+      [t20(lang, 'findings.cwe'), node.cwe],
+      [t20(lang, 'findings.owasp'), node.owasp],
       ['WSTG', node.wstg && node.wstg.length ? node.wstg.join(', ') : undefined],
-      [t20(props.lang, 'inspector.created'), RT.fmt.time(node.createdAt)],
+      [t20(lang, 'inspector.created'), RT.fmt.time(node.createdAt)],
     ] }),
-    node.detail ? h20('div', null, h20('h3', { className: 'rt-section-title' }, t20(props.lang, 'findings.detail')), h20('div', null, node.detail)) : null,
-    node.evidence ? h20('div', null, h20('h3', { className: 'rt-section-title' }, t20(props.lang, 'findings.evidence')), h20('pre', { className: 'rt-code' }, node.evidence)) : null,
-    node.remediation ? h20('div', null, h20('h3', { className: 'rt-section-title' }, t20(props.lang, 'findings.remediation')), h20('div', null, node.remediation)) : null,
+    node.detail ? h20('div', null, h20('h3', { className: 'rt-section-title' }, t20(lang, 'findings.detail')), h20('div', null, node.detail)) : null,
+    node.evidence ? h20('div', null, h20('h3', { className: 'rt-section-title' }, t20(lang, 'findings.evidence')), h20('pre', { className: 'rt-code' }, node.evidence)) : null,
+    node.remediation ? h20('div', null, h20('h3', { className: 'rt-section-title' }, t20(lang, 'findings.remediation')), h20('div', null, node.remediation)) : null,
   )
 }
 
@@ -572,39 +1031,219 @@ RT.components.FindingModal = function (props) {
 
 RT.components.Assets = function (props) {
   var s = props.snapshot || {}
+  var lang = props.lang
   var assets = s.assets || []
+  var kindHook = RT.React.useState('all')
+  var kindFilter = kindHook[0]
+  var setKindFilter = kindHook[1]
+  var originHook = RT.React.useState('all')
+  var originFilter = originHook[0]
+  var setOriginFilter = originHook[1]
+  var sortHook = RT.React.useState('newest')
+  var sortBy = sortHook[0]
+  var setSortBy = sortHook[1]
+  var newHook = RT.React.useState({})
+  var newIds = newHook[0]
+  var setNewIds = newHook[1]
+  var previousRef = RT.React.useRef(null)
   var topology = RT.components.Topology
     ? h20(RT.components.Topology, {
         snapshot: s,
-        lang: props.lang,
-        t: function (key, vars) { return t20(props.lang, key, vars) },
+        lang: lang,
+        t: function (key, vars) { return t20(lang, key, vars) },
         onSelect: props.onSelect,
       })
     : null
+
+  // Track assets that appeared after the first snapshot so truly new
+  // discoveries stand out without a reload; explicit meta flags win.
+  RT.React.useEffect(function () {
+    var ids = {}
+    assets.forEach(function (node) { if (node && node.id) ids[node.id] = true })
+    var previous = previousRef.current
+    previousRef.current = ids
+    if (!previous) return
+    var fresh = Object.keys(ids).filter(function (id) { return !previous[id] })
+    if (!fresh.length) return
+    setNewIds(function (current) {
+      var next = Object.assign({}, current)
+      fresh.forEach(function (id) { next[id] = true })
+      return next
+    })
+  }, [s.assets])
+
+  function kindOf(node, meta) {
+    var kind = String(meta.kind || meta.type || node.kind || '').toLowerCase()
+    if (!kind || kind === 'asset') {
+      var value = String(node.asset || node.title || '')
+      if (value.indexOf('/') >= 0 && /^\d/.test(value)) kind = 'cidr'
+      else if (value.indexOf('://') >= 0) kind = 'url'
+      else kind = 'asset'
+    }
+    return kind
+  }
+
+  function sourceOf(node, meta) {
+    var bits = []
+    if (meta.factId) bits.push(t20(lang, 'assets.fact', { id: String(meta.factId) }))
+    if (meta.evidenceId) bits.push(t20(lang, 'assets.evidence', { id: String(meta.evidenceId) }))
+    if (meta.source && typeof meta.source === 'string') bits.push(String(meta.source))
+    if (node.factId) bits.push(t20(lang, 'assets.fact', { id: String(node.factId) }))
+    if (node.toolRunId) bits.push('run ' + RT.fmt.shortId(node.toolRunId))
+    return bits.length ? bits.join(' · ') : t20(lang, 'assets.noSource')
+  }
+
+  var now = Date.now()
+  var entries = assets.map(function (node) {
+    var meta = node.meta && typeof node.meta === 'object' ? node.meta : {}
+    var origin = meta.origin === 'scope' ? 'scope' : 'discovered'
+    var firstSeen = meta.firstSeen || node.createdAt || meta.discoveredAt || ''
+    var lastSeen = meta.lastSeen || firstSeen
+    var firstMs = Date.parse(firstSeen)
+    var recent = isFinite(firstMs) && (now - firstMs) >= 0 && (now - firstMs) < 30 * 60 * 1000
+    var isNew = Boolean(newIds[node.id] || meta.isNew === true || meta.new === true || (origin === 'discovered' && recent))
+    return {
+      node: node,
+      meta: meta,
+      origin: origin,
+      kind: kindOf(node, meta),
+      firstSeen: firstSeen,
+      lastSeen: lastSeen,
+      source: sourceOf(node, meta),
+      isNew: isNew,
+      stamp: Date.parse(lastSeen || firstSeen || '') || 0,
+    }
+  })
+  var counts = { total: entries.length, scope: 0, discovered: 0, new: 0 }
+  var kindCounts = {}
+  entries.forEach(function (entry) {
+    counts[entry.origin] = (counts[entry.origin] || 0) + 1
+    if (entry.isNew) counts.new += 1
+    kindCounts[entry.kind] = (kindCounts[entry.kind] || 0) + 1
+  })
+  var kinds = Object.keys(kindCounts).sort()
+  var filtered = entries.filter(function (entry) {
+    if (originFilter !== 'all' && entry.origin !== originFilter) return false
+    if (kindFilter !== 'all' && entry.kind !== kindFilter) return false
+    return true
+  })
+  filtered.sort(function (a, b) {
+    if (sortBy === 'name') return String(a.node.title || '').localeCompare(String(b.node.title || ''))
+    if (sortBy === 'kind') {
+      var byKind = a.kind.localeCompare(b.kind)
+      return byKind || String(a.node.title || '').localeCompare(String(b.node.title || ''))
+    }
+    if (sortBy === 'oldest') return a.stamp - b.stamp
+    return b.stamp - a.stamp
+  })
+  var filtersActive = originFilter !== 'all' || kindFilter !== 'all'
+
+  function resetFilters() {
+    setOriginFilter('all')
+    setKindFilter('all')
+  }
+
+  var head = h20('div', {
+    className: 'rt-section rt-asset-head',
+    'data-rt-assets-head': 'true',
+    style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
+  },
+    h20('h2', { className: 'rt-section-title', style: { margin: 0 } }, t20(lang, 'assets.title')),
+    h20('span', { className: 'rt-chip', 'aria-live': 'polite', title: t20(lang, 'assets.counts', counts) },
+      t20(lang, 'assets.counts', counts)),
+    h20('span', { className: 'rt-spacer' }),
+    h20(RT.Select, {
+      value: originFilter,
+      onChange: function (event) { setOriginFilter(event.target.value) },
+      'aria-label': t20(lang, 'assets.origin'),
+      title: t20(lang, 'assets.origin'),
+    },
+      h20('option', { value: 'all' }, t20(lang, 'assets.origin.all')),
+      h20('option', { value: 'scope' }, t20(lang, 'assets.origin.scope') + ' (' + counts.scope + ')'),
+      h20('option', { value: 'discovered' }, t20(lang, 'assets.origin.discovered') + ' (' + counts.discovered + ')'),
+    ),
+    h20(RT.Select, {
+      value: sortBy,
+      onChange: function (event) { setSortBy(event.target.value) },
+      'aria-label': t20(lang, 'assets.sort'),
+      title: t20(lang, 'assets.sort'),
+    },
+      h20('option', { value: 'newest' }, t20(lang, 'assets.sort.newest')),
+      h20('option', { value: 'oldest' }, t20(lang, 'assets.sort.oldest')),
+      h20('option', { value: 'name' }, t20(lang, 'assets.sort.name')),
+      h20('option', { value: 'kind' }, t20(lang, 'assets.sort.kind')),
+    ),
+    filtersActive ? h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: resetFilters, title: t20(lang, 'assets.reset') }, t20(lang, 'assets.reset')) : null,
+    h20('div', { className: 'rt-asset-filters', role: 'group', 'aria-label': t20(lang, 'assets.kindFilter') },
+      h20('button', {
+        type: 'button',
+        className: 'rt-kind-filter',
+        'aria-pressed': kindFilter === 'all',
+        onClick: function () { setKindFilter('all') },
+      }, t20(lang, 'assets.kindAll') + ' (' + entries.length + ')'),
+      kinds.map(function (kind) {
+        return h20('button', {
+          key: kind,
+          type: 'button',
+          className: 'rt-kind-filter',
+          'aria-pressed': kindFilter === kind,
+          onClick: function () { setKindFilter(kindFilter === kind ? 'all' : kind) },
+        }, kind + ' (' + kindCounts[kind] + ')')
+      }),
+    ),
+  )
+
   if (assets.length === 0) {
     return h20('div', { className: 'rt-list', style: { padding: 10 } },
       topology || h20(RT.Empty, {
-        title: t20(props.lang, 'assets.empty'),
+        title: t20(lang, 'assets.empty'),
         icon: 'globe',
-        hint: t20(props.lang, 'assets.emptyHint'),
-        action: props.onScope ? { label: t20(props.lang, 'status.settings'), onClick: props.onScope } : null,
+        hint: t20(lang, 'assets.emptyHint'),
+        action: props.onScope ? { label: t20(lang, 'status.settings'), onClick: props.onScope } : null,
       }),
     )
   }
-  return h20('div', { className: 'rt-list', style: { padding: 10 } }, topology, assets.map(function (node) {
-    var meta = node.meta || {}
-    return h20('div', { key: node.id, className: 'rt-item' },
-      h20('div', { className: 'rt-row' },
-        h20('span', { className: 'rt-dot', style: { background: RT.typeVar('asset') } }),
-        h20('strong', { style: { fontSize: 12.5 } }, node.title),
+
+  if (filtered.length === 0) {
+    return h20('div', null, head, h20(RT.Empty, {
+      title: t20(lang, 'assets.filterEmpty'),
+      icon: 'globe',
+      hint: t20(lang, 'assets.emptyHint'),
+      action: { label: t20(lang, 'assets.reset'), onClick: resetFilters },
+    }))
+  }
+
+  return h20('div', { className: 'rt-list', style: { padding: 10 } }, head, topology, filtered.map(function (entry) {
+    var node = entry.node
+    var meta = entry.meta
+    var port = meta.port ? ':' + meta.port : ''
+    return h20('div', {
+      key: node.id,
+      className: 'rt-item rt-asset-card',
+      'data-origin': entry.origin,
+      'data-new': entry.isNew ? 'true' : undefined,
+    },
+      h20('div', { className: 'rt-row', style: { alignItems: 'center' } },
+        h20('span', { className: 'rt-origin-badge', 'data-origin': entry.origin, title: t20(lang, 'assets.origin') },
+          t20(lang, 'assets.origin.' + entry.origin)),
+        entry.isNew ? h20('span', { className: 'rt-new-badge', title: t20(lang, 'assets.newHint') }, t20(lang, 'assets.newBadge')) : null,
+        h20('strong', { style: { fontSize: 12.5, overflowWrap: 'anywhere' } }, node.title),
         h20('span', { className: 'rt-spacer' }),
-        h20('span', { className: 'rt-chip' }, meta.kind || meta.type || 'asset'),
+        h20('span', { className: 'rt-chip' }, entry.kind),
       ),
       h20('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-all' } }, node.asset || ''),
       h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } },
-        t20(props.lang, 'phase.' + node.phase),
-        meta.service ? ' · ' + meta.service + (meta.port ? ':' + meta.port : '') : '',
+        t20(lang, 'phase.' + node.phase),
+        meta.service ? ' · ' + meta.service + port : (meta.port ? ' · ' + port : ''),
         meta.technology ? ' · ' + meta.technology : '',
+      ),
+      h20('div', { className: 'rt-asset-meta', style: { marginTop: 3 } },
+        h20('span', { title: t20(lang, 'assets.firstSeen') }, t20(lang, 'assets.firstSeen') + ': ' + (entry.firstSeen ? RT.fmt.time(entry.firstSeen) : '—')),
+        h20('span', null, '·'),
+        h20('span', { title: t20(lang, 'assets.lastSeen') }, t20(lang, 'assets.lastSeen') + ': ' + (entry.lastSeen ? RT.fmt.time(entry.lastSeen) : '—')),
+      ),
+      h20('div', { className: 'rt-asset-meta', style: { marginTop: 3 } },
+        h20('span', { className: 'rt-asset-source', title: t20(lang, 'assets.source') }, entry.source),
       ),
     )
   }))

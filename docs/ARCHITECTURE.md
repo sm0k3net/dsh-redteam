@@ -45,7 +45,7 @@ A DSH plugin has two halves that are loaded and executed separately:
 │    ├─ services     kali · wordlists · wordlist-ai · scope-ai · skills · osint    │
 │    │               methodology · browser · web-audit · api-pentest · api-fuzz    │
 │    │               evidence · report/docx/pdf · bundle                           │
-│    ├─ tools.js     registers 54 `pentest_*` tools on ctx.tools                   │
+│    ├─ tools.js     registers 55 `pentest_*` tools on ctx.tools                   │
 │    └─ api.js       registers `/dsh-redteam/*` routes on ctx.webServer            │
 └──────────────────────────────────────────────────────────────────────────────────┘
                                    ▲   HTTP + SSE (same origin)
@@ -110,7 +110,7 @@ programming errors throw.
 | `domain.js` | Vocabulary and rules: node types, edge kinds, the fixed phase order, statuses, transitions. |
 | `engine.js` | The heart: snapshot assembly, phase gates, node/edge operations, approval lifecycle, execution, evidence auto-capture, report orchestration, completion checklist. |
 | `scope.js` | `urlInScope` / `targetInScope`: host, domain (including subdomains), CIDR and exclusion matching, plus blocked schemes and metadata addresses. Also the pure scope-expansion planner: `classifyScopeTarget`, `planScopeExpansion`, `resolveScopeProposal`, `reconcileScopeExpansion` decide whether a discovered target is auto-applied or must wait as an operator proposal, and produce the audit record. |
-| `tools.js` | The 54 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
+| `tools.js` | The 55 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
 | `api.js` | The HTTP bridge (§7): routing, method allowlists, origin gate, body caps, error shaping, report download, SSE. |
 | `util.js` | Paths (`dshHome`, `redteamRoot`, `safeSessionId`), atomic JSON, bounded text, JSON response helpers. |
 | `i18n.js` | Host-side message dictionaries (en/ru). |
@@ -132,7 +132,7 @@ programming errors throw.
 
 | Module | Responsibility |
 |---|---|
-| `skills.js` | Offensive-security playbook library: 23 skills with phase, steps, tools, evidence requirements, stop conditions and validated ATT&CK/WSTG references; pure selectors for list/get/recommend. |
+| `skills.js` | Offensive-security playbook library: 29 skills with phase, steps, tools, evidence requirements, stop conditions and validated ATT&CK/WSTG references, plus the five `SCAN_PROFILES` coverage profiles (`web`, `api`, `network`, `cloud`, `ad`) and their alias-aware `coverage(assetType)` selector; pure selectors for list/get/recommend. |
 | `scope-ai.js` | One-prompt scope/RoE draft through the Host model route: strict JSON, local host/CIDR/domain validation, metadata-endpoint refusal, URL-origin reduction, secret redaction, bounded lists. Returns plain data; never writes the store. |
 | `osint.js` / `keys.js` | 39 connectors across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups, plus the passive enrichment pipelines (`enrichIp`/`enrichCidr`/`enrichDomain`) with per-source provenance, `fieldSources`, heuristic confidence and limitations; scope guard (`out-of-scope`/`scope-required`), CIDR sample caps, allowlist, explicit leak approval, hourly budgets, loopback-only Tor and metadata-only leak results; credential resolution chain (DSH credentials → env → `$DSH_HOME/osint-keys.env` → config); values never returned to the page. |
 | `osint-report.js` | Standalone OSINT deliverable: deterministic Markdown/HTML/JSON model from stored facts and enrichment results, per-source table, relationships, confidence basis, scrubbed secrets; no network, DNS or evidence read. |
@@ -149,7 +149,7 @@ programming errors throw.
 | `identity.js` | Accounts, roles, auth/MFA, privileges and per-asset access; account × asset matrix and deterministic coverage gaps. Whitelisted fields only; credential-shaped text is redacted. |
 | `oob.js` | Local OOB canary state: unguessable `rt-…` tokens, TTL, hit dedupe, caps and a derived active/expired/closed status. Never opens a socket; the Host route feeds it hit metadata. |
 | `planner.js` | One engagement plan with steps, dependencies, tool/token/minute budgets and `maxParallel`; validated transitions and a deterministic critic (pass/warn/block + score). Rejects credential-shaped input. |
-| `team.js` | Nine-role red-team team plan: dependency-ordered task board, owners/focus, write scopes, per-task budgets, focus/reassign/handoff, and deterministic delegation prompts + `team_task_create` payloads. |
+| `team.js` | Fifteen-role team workflow: a deterministic 18-task `AUTO_WORKFLOW` (scoping → parallel recon lanes → validators → analysis → independent verification → exploit research → impact → reporting) or an explicit phase board, 17 lanes and a `ready`/`next` scheduling view, owners/focus, workspace-relative write scopes, per-task budgets, result classification and the exact-argv rerun protocol, intent discipline, focus/reassign/handoff, and deterministic delegation prompts + `team_task_create` payloads. Pure state helper: every mutator clones and returns a new state. |
 | `sarif.js` | Pure SARIF 2.1.0 exporter: one rule per CWE, OWASP/WSTG tags, CVSS score/vector, severity-mapped level, stable `dshFinding/v1` fingerprints, evidence ids. Never exports bodies, headers or tool output. |
 | `retest.js` | Offline replay planner/evaluator: parses raw HTTP or curl evidence, allows GET/HEAD/POST over HTTP(S), refuses destructive paths, records fixed/still-vulnerable/inconclusive and a secret-free lifecycle record. |
 | `exploitation.js` | Pure bounded exploitation loop: candidate normalization (searchsploit/Exploit-DB, CVE, Metasploit, nuclei, NSE, sqlmap, custom), `buildExploitLoopPlan`, deterministic `classifyAttempt`/`nextAttempt` from real observations, redacted/bounded excerpts, round summary, and `buildExploitSubagentPrompt` for the researcher/operator/verifier roles. Never executes a tool. |
@@ -177,13 +177,16 @@ entries and the `pentest_exec` call; `tools.js` exposes `plan`/`status`/`record`
   rev, sessionId, lang,
   engagement: { id, name, client, status, createdAt, startedAt, finishedAt,
                 scope: { targets, cidrs, domains, exclusions },
+                scopeVersion, scopeSavedAt,        // draft-scope revisions
                 roe: { accepted, acceptedAt, client, contact, startDate, endDate, notes },
                 mode: 'safe'|'default', modeChangedAt },
   phases: [{ id, order, status, startedAt, endedAt, note, workers, tools }],
   nodes:  [{ id, type, title, detail, phase, status, confidence, asset, severity,
              cvss, cvssVector, cwe, owasp, wstg, remediation, evidence, toolRunId,
              parentId, phaseName, createdAt, updatedAt,
-             meta: { validation?, retest?, attack?, ... } }],
+             meta: { verification?, exploitability?, exploitation?,   // findings
+                     origin?, firstSeen?, lastSeen?,                   // assets
+                     validation?, retest?, attack?, ... } }],
   edges:  [{ id, from, to, kind, label, createdAt }],
   toolRuns: [{ id, tool, args, command, target, phase, category, startedAt, endedAt,
                durationMs, exitCode, status, stdout, stderr, truncated, approvalId, runtime }],
@@ -195,7 +198,8 @@ entries and the `pentest_exec` call; `tools.js` exposes `plan`/`status`/`record`
   bundle,
   // 1.2 surfaces (all derived from state, never a parallel cache)
   plan, planCritic,              // planner status + step detail + deterministic critic
-  teamStatus,                    // roles, task board, budgets, counts, critic
+  plannedRuns,                   // queued plan/team work as {id,title,phase,role,owner,status,target,tools}
+  teamStatus,                    // roles, lanes, waves, task board, ready/next, budgets, counts, results, critic
   identity, identityGaps,        // accounts and the deterministic gap list
   oob,                           // canaries with redacted tokens and hits
   retests,                       // last 200 retest lifecycle records
@@ -206,6 +210,27 @@ entries and the `pentest_exec` call; `tools.js` exposes `plan`/`status`/`record`
   exploitation                   // bounded loop plan, round history and summary
 }
 ```
+
+### Scope, team and analysis flow
+
+Three flows share the same store; none of them has a parallel cache.
+
+1. **Draft → start.** `saveScope` writes `engagement.name/client/scope`, bumps `scopeVersion`,
+   stamps `scopeSavedAt` and audits `scope_saved`; it never touches `startedAt` or the phase rail.
+   `startEngagement` normalizes the payload scope or falls back to the saved one, then
+   `bootstrapEngagement` writes a Goal, a recon Intent and one `origin: scope` asset per entry
+   (idempotent by asset value), and auto-seeds the team board unless an active one exists.
+2. **Plan → delegate → QC.** `team.plan` builds the task array from `AUTO_WORKFLOW` (keys become
+   `t-NN` ids) and splits the budget; `status` derives `ready`/`next` from dependencies, owner
+   uniqueness and `maxParallel` without mutating state; `promptFor` renders the delegation text from
+   the task and role only. `classifyResult`/`rerunRequest` normalize an observation into a
+   classification and a bounded rerun request; the engine currently reads the board rather than
+   writing results through a tool.
+3. **Analysis → finding.** `SCAN_PROFILES` and the six analysis playbooks are advisory data read by
+   `pentest_skills`; the verifier skill and `pentest_verify` operate on evidence that already
+   exists. A finding is promoted only through the evidence-backed path: `add_finding` normalizes
+   the three assessment dimensions, `pentest_verify` may lift `unverified → verified`, and nothing
+   sets `exploited` except a recorded, evidenced exploitation confirmation.
 
 Node types: `goal`, `intent`, `fact`, `finding`, `asset`.
 Edge kinds: `spawns` (dashed), `yields` (solid), `derived_from` (dotted), `proves` (bold),
@@ -356,10 +381,23 @@ These are the rules a pull request must not weaken, and each is covered by tests
     are opt-in and every plan ends in cleanup.
 24. **Restart archives, it does not erase.** A restart writes the previous state and artifacts
     under `$DSH_HOME/redteam/archives/` with `0600` files before a fresh engagement id is created.
+25. **Saving a scope is not starting it.** `saveScope` never sets `startedAt`, never launches the
+    agent and never accepts the RoE; it is available to the agent only while the engagement is a
+    draft, and every revision is versioned and audited. An agent may start a fresh engagement;
+    replacing the scope of an active engagement, stopping and restarting are operator-only.
+26. **The team board delegates work, never authority.** Team tasks carry advisory write scopes,
+    evidence requirements and budgets; they never grant an approval, change the mode, accept the
+    RoE, widen the scope or write outside the workspace. Planned tasks are workspace-relative,
+    secret-shaped input is rejected, and a task result is a classification, not a proof: a complete
+    result without evidence still requires a rerun.
+27. **Analysis doctrine is advisory, not enforcement.** `SCAN_PROFILES` and the analysis playbooks
+    describe coverage, quality gates and verification; they do not execute tools, rate-limit a run
+    or promote a finding. Every step still passes the scope check, the DEFAULT/SAFE gate, the
+    evidence vault and `pentest_verify`'s evidence-only rule.
 
 ## 10. Testing
 
-`node --test test/*.test.mjs` runs 807 cases (806 passing, 0 failing, 1 environment-dependent skip) with
+`node --test test/*.test.mjs` runs 819 cases (818 passing, 0 failing, 1 environment-dependent skip) with
 only Node builtins: store atomicity and audit tail, phase gates and engine policy, tool schemas,
 wordlist resolution and AI generation with a fake model route, scope-AI parsing and validation,
 the skills registry and its ATT&CK/WSTG references, OSINT normalization and safety gates with fake

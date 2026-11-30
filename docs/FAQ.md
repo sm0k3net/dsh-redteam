@@ -38,9 +38,17 @@ No. `acceptRoe` rejects any actor other than the operator, and there is no tool 
 The agent can start an engagement with a scope, but it cannot authorize itself. The same holds
 for resolving approvals and switching modes.
 
+## Can the agent save a scope without starting an engagement?
+
+Yes, and that is the point of `pentest_save_scope`: it stores the name, client and
+targets/CIDRs/domains/exclusions as a **draft** with a version and an audit entry, and never starts
+the engagement or launches the agent. The operator reviews the saved statement of work and presses
+**Start** (after accepting the RoE). An agent may draft a scope only while the engagement is
+neither active nor stopped — re-scoping an active or stopped run stays operator-only.
+
 ## Can the agent change the scope or the mode?
 
-Not the authoritative scope, and never the mode.
+Not the authoritative scope of a running engagement, and never the mode.
 
 - **Replacing the scope** stays operator-only: `pentest_scope` without `target` reaches
   `updateScope`, which rejects an agent actor and audits the attempt as `scope_denied`, and the
@@ -51,6 +59,9 @@ Not the authoritative scope, and never the mode.
   `proposed` entry that the agent cannot resolve — the operator approves or rejects it in
   Scope & RoE. Exclusions and cloud-metadata endpoints never expand, and the RoE acceptance is not
   reset.
+- **Drafting a scope** is allowed through `pentest_save_scope` while the engagement is a draft:
+  it saves name/client/scope with a version and an audit entry but does not start anything. On an
+  active or stopped engagement the same call is refused.
 - **Mode changes** are operator-only in every case.
 
 ## Can a tool act outside the scope through its arguments?
@@ -196,6 +207,24 @@ a finding into the report without a stored record behind it. `pentest_verify` ad
 deterministic check: it reads already-captured evidence, returns `confirmed`, `refuted` or
 `inconclusive` with named checks, and can lift `unverified` to `verified` — never to `exploited`.
 
+## What are the three finding dimensions?
+
+Verification, exploitability and exploitation result — three independent claims that used to be
+collapsed into one status. **Verification** is `verified`/`unverified` (was it reproduced and
+backed by evidence?); **exploitability** is `exploitable`/`not-exploitable`/`unknown` (is a path
+known?); **exploitation** is `exploited`/`not-exploited`/`attempted`/`not-attempted` (was an attempt
+made and what happened?). The engine normalizes them from the finding when present and otherwise
+derives them from the stored status, and the Findings tab filters on all three. A finding can be
+verified and not exploitable, which is a useful result rather than a contradiction.
+
+## Is a scan with zero results a clean target?
+
+No. A failed, partial, timed-out, rate-limited, blocked or zero-result scan is **inconclusive**
+until a completed rerun proves otherwise. [VULN-ANALYSIS.md](VULN-ANALYSIS.md) defines the scan
+quality gate and the exact-argv rerun protocol, and a report must list coverage gaps rather than
+say "no vulnerabilities were found". A scanner alert is likewise a candidate, not a finding, until
+it is reproduced and verified.
+
 ## What happens if I close the panel mid-engagement?
 
 Nothing stops. The agent keeps working, state stays on disk, and reopening the tab restores the
@@ -220,6 +249,27 @@ which executes a tool by itself:
 They are agent surfaces: the panel keeps its eight tabs, and plan/history/summary are read through
 each tool's `status` action and the audit trail. See
 [PRIVESC.md](PRIVESC.md), [SHELLS.md](SHELLS.md) and [EXPLOIT-OPS.md](EXPLOIT-OPS.md).
+
+## How does the team workflow work?
+
+`pentest_team` plans a board; it does not spawn agents itself. Starting an engagement auto-seeds a
+deterministic 18-task workflow across fifteen roles — scoping, two parallel recon lanes (domains and
+IPs/CIDRs), a validator after each wave, web/API analysis, an independent verifier, exploit
+research, exploitation, privesc/lateral, impact, evidence QC and reporting — with owners, lanes,
+`blocked_by` dependencies and a budget slice. The lead agent claims the scoping task, spawns the
+`ready` lanes (up to `maxParallel`, default 4) as native subagents with disjoint write scopes, and
+collects every fact/asset back into the root graph. Each finished task carries a classification
+(`complete`, `partial`, `failed`, `timed-out`, `missing-wordlist`, `error`) and an evidence check;
+an incomplete result is not marked done and a rerun must name the exact argv. See
+[TEAM-WORKFLOW.md](TEAM-WORKFLOW.md).
+
+## Why is a team board already planned when I start?
+
+Because `startEngagement` seeds the auto workflow and mirrors it into the planner, so the operator
+sees ownership and dependencies before the first tool runs. That auto board can be replaced by an
+explicit `roles`/`phases` plan only while it is untouched; once a task has started, has a result,
+a rerun or a handoff, close the team first. The same call also seeds a Goal, a recon Intent and one
+`origin: scope` asset per scope entry.
 
 ## Can I retest a finding?
 

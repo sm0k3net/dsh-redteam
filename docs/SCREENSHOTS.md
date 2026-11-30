@@ -1,24 +1,47 @@
 # Screenshots
 
-The 35 PNG files in `docs/images/` are panel captures from the 1.3.0 development cycle, five
-report renders from the 1.4.0 cycle, and captures from the 1.0/1.1 builds that no newer safe
-capture replaces. Every image is labelled below with the build it came from, because the strip,
-the action row and several counts changed between releases and a caption that asserts the wrong
-number is worse than no caption.
+The 39 PNG files in `docs/images/` are four 1.5.0 panel captures from 30 November 2026,
+panel captures from the 1.3.0 and 1.2 development cycles, five report renders from the 1.4.0
+cycle, and captures from the 1.0/1.1 builds that no newer safe capture replaces. Every image is
+labelled below with the build it came from, because the strip, the action row and several counts
+changed between releases and a caption that asserts the wrong number is worse than no caption.
 
 Captures are 1× PNGs at 820 × 1000 px unless the entry says otherwise, taken with the panel
 docked in the right sidebar. Wider entries are the five-column Flow board and the 1.4.0 report
 cover and findings register at 1280 × 900, and the generated 1.2 report brief at 1280 × 1600;
-the toolbar strip is 820 × 300 and the 1.4.0 print layout is 420 × 900.
+the toolbar strip is 820 × 300 and the 1.4.0 print layout is 420 × 900. The four 1.5.0 captures
+are 820 × 1150 full-panel frames — taller than the 820 × 1000 baseline because each one shows the
+whole tab or drawer.
 
 The panel captures ran against a local lab engagement. Lab targets are
 `192.168.100.101` (and `:8081`), `172.17.0.1:8899`, `127.0.0.1:8899`, `acme.example` and
 `example.com`; findings, flags (`LAB{...}`), hashes, timestamps and tool output are synthetic.
+The 1.5.0 captures use a separate synthetic fixture: engagement `Acme External Perimeter`
+(RT-ACME-1130, client `Acme Corp`, session `demo-session`) with hosts under the reserved
+`acme.test` domain and `203.0.113.0/24` (RFC 5737 TEST-NET-3) — no routable or client address.
 The 1.4.0 report renders come from two synthetic lab states: `QA Round 3 Lab` (RT-20261127-7C10,
 client `QA Lab`) and the Acme sample (ENG-2026-0042, `Acme Corporation`). Captures of a real
 client engagement were rejected during selection — see
 [Safety and rejected captures](#safety-and-rejected-captures). No credentials, personal data or
 third-party targets appear in the published set.
+
+## 1.5.0 — 30 November 2026
+
+These are the first publishable 1.5.0 panel captures. The 1.5 workflow harness mounted the real
+`client.js` against mocked `/dsh-redteam/*` responses and deterministic fixtures
+(`deliverables/WORKFLOW-2026-11-30/harness`), so no live engagement was open while they were
+taken and every value on screen is synthetic. They are dark-theme frames — the only theme the
+harness renders — and they show the 1.5 panel changes: a scope saved as a draft before it is
+started, origin badges on assets, three independent assessment dimensions on findings and tool
+activity grouped by state. No 1.5.0 light-theme capture exists, so the light entries below remain
+the light reference and keep the build labels they already carry.
+
+| View | Screenshot | What it shows |
+|---|---|---|
+| Activity: grouped tool runs (820 × 1150) | ![Activity tab with planned, running, completed and failed tool groups, dark theme](images/activity-15-dark.png) | The `Activity 7` tab on `Acme External Perimeter` (RT-ACME-1130, client `Acme Corp`, session `demo-session`, RoE accepted): `TOOL ACTIVITY · 14 run(s)` with phase, tool, worker and state filters, the summary `8 planned · 1 running · 1 completed · 4 failed`, and the four collapsible state groups with counts — `Planned / not started 8` (collapsed), `Running 1`, `Completed 1`, `Failed / denied / killed / partial 4`. Inside them: `nmap -sV -Pn -p- app.acme.test → app.acme.test` running under `RECON`; `gobuster dir -u https://app.acme.test -w common.txt → app.acme.test` completed with `ok exit 0 4.2s`; and under the failed group the visible runs are `nikto` (timed out), `nuclei` (`failed exit 1 8.1s`) and `ffuf` (`killed`). All runs, timings and exits are fixtures. |
+| Assets: topology, discovery origins and the inventory (820 × 1150) | ![Assets tab with the target topology, origin badges, kind chips and asset cards, dark theme](images/assets-15-dark.png) | The `Assets 6` tab: `6 total · 2 initial · 4 discovered · 3 new`, the origin and sort selects, kind chips (`domain 1`, `host 2`, `ip 1`, `service 1`, `url 1`) and the topology strip with the discovered `service` nodes (`https:443` nginx 1.25, `https:8443` Kong 3.6, `postgresql:5432`). Below it: `DISCOVERED` `NEW` `203.0.113.77` (ip, `Recon`, first/last seen and `evidence ev-204 · passive DNS`), `DISCOVERED` `NEW` `https://app.acme.test/admin` (url, `Enumeration`, `fact FACT-411`), `DISCOVERED` `NEW` `db.acme.test:5432` (service, `postgresql:5432 · PostgreSQL 16`), `DISCOVERED` `api.acme.test` (host, `Recon · https:8443 · Kong 3.6`) and `INITIAL SCOPE` `app.acme.test` (host, `https:443 · nginx 1.25`, `no source recorded`). The origin badge, the `New` accent and the first/last-seen plus source line are the 1.5 additions; the data is synthetic. |
+| Findings: verification, exploitability and exploitation (820 × 1150) | ![Findings tab with severity chips, three independent assessment badges per finding and the status legend, dark theme](images/findings-15-dark.png) | `Findings 5` with `1 critical / 1 high / 1 medium / 1 low / 1 info`, the severity, verification, exploitability and exploitation filters, and the open `STATUS LEGEND` that defines the three dimensions (`verified`/`unverified`; `exploitable`/`not exploitable`/`unknown`; `exploited`/`not exploited`/`attempted`/`not attempted`). The five cards: critical 9.8 `Unauthenticated admin console on app.acme.test` (`verified` `exploitable` `exploited`, CWE-306, A07:2021, WSTG-ATHN-01); high 8.1 `Broken object level authorization on /api/item` (`api.acme.test`, `verified` `exploitable` `attempted`, CWE-639, A01:2021, WSTG-ATHZ-01/02-04); medium 5.3 `Directory listing exposed on static CDN origin` (`cdn.acme.test`, `unverified` `not exploitable` `not attempted`, CWE-548, A05:2021); low 3.7 `TLS 1.0 still enabled on legacy portal` (`portal.acme.test`, `verified` `unknown` `not attempted`, CWE-326, A02:2021, `In report`); info 0.0 `Server banner discloses nginx build` (`app.acme.test`, `Recon`). The three independent badges are the 1.5 change; severity chips and `Promote to report` are unchanged. Synthetic lab data. |
+| Scope & engagement drawer: a saved draft (820 × 1150) | ![Scope and engagement drawer with a saved-draft banner, separate Save scope and Start engagement buttons and the discovery expansion, dark theme](images/scope-15-dark.png) | The drawer in `Draft` on `Acme External Perimeter` (`Acme Corp`, RoE not accepted): the success banner `Saved as a draft. No testing started. Last saved 30 Nov, 15:05:04 · v4`, the `Draft`/`Saved` chips, the four entries (`3` targets, `1` CIDRs, `2` domains, `1` exclusions) and the separate `Save scope` and `Start engagement` buttons. Under them the `Build scope with AI` prompt and its filled fields (`app.acme.test`, `api.acme.test`, `portal.acme.test`; exclusion `internal.acme.test`; CIDR `203.0.113.0/24`; domains `acme.test`, `www.acme.test`), then `SCOPE EXPANSION` with `PENDING APPROVAL · 1` (`proposed partner.acme.test 82%`, `FACT-311`, `Certificate SAN observed during passive DNS review`, `Approve`/`Reject`) and `APPLIED · 1` (`applied cdn.acme.test 94%`, `FACT-298`). Save-as-draft instead of start, the versioned timestamp and the inline approval are the 1.5 changes; the data is synthetic. |
 
 ## 1.4.0 — 29 November 2026
 
@@ -28,7 +51,8 @@ and the only views from that round that could be cleared are the HTML briefs ren
 synthetic lab states. They show the report side of 1.4 — the document-control block, the contents
 rail and findings as primary cards — and the running print footer. They are not evidence that the
 1.4 panel itself was captured in a publishable session, so the 1.3.0 panel set below remains the
-current picture of the panel.
+current picture of the 1.3/1.4 panel; the 1.5.0 captures above are the current picture of the 1.5
+panel.
 
 | View | Screenshot | What it shows |
 |---|---|---|
@@ -147,9 +171,21 @@ scope, and was rejected even where the specific crop looked anonymous:
   command-injection proof) but they are bare response pages, not panel views, so they add
   nothing to a panel-screenshot set and were not published.
 
+The 1.5.0 round (30 November 2026) had eight candidates: `scope`, `assets`, `activity` and
+`findings` at 820 px, and the same four at 420 px. All eight were opened and read, and all eight
+passed: they show only the synthetic harness fixture described above — `Acme External Perimeter` /
+`Acme Corp`, `RT-ACME-1130`, `demo-session`, targets under the reserved `acme.test` domain and
+`203.0.113.0/24` (RFC 5737 TEST-NET-3) — with no real client, organisation, public client IP,
+personal data, credential or build host. A scan of the PNG metadata found no text chunks and no
+occurrence of the client tokens listed above. Nothing was cropped to make a frame pass: the four
+820 px captures are published as delivered, and the four 420 px files were not published because
+they repeat the same four views at narrow width (the 1.0 `narrow-light.png` narrow-layout entry
+below is kept and still labelled 1.0).
+
 The replacements were chosen from lab sessions and lab-rendered documents only: `QA Round 2 Lab`
 (RT-20261127-4EAE), `QA Round 2B Lab` (RT-20261127-AD7E), `DEFAULT mode —
 exploit/privesc/lateral/post` (RT-20261127-F11C), `QA (authorized public demos)`
 (RT-20261127-84C2), the `example.com` OSINT test (RT-20261128-D08F), `QA Round 3 Lab`
-(RT-20261127-7C10) and the Acme sample (ENG-2026-0042). If a future capture cannot be cleared
+(RT-20261127-7C10), the Acme sample (ENG-2026-0042) and the 1.5.0 harness fixture
+(`Acme External Perimeter`, RT-ACME-1130). If a future capture cannot be cleared
 the same way, keep the old image and label it — an honest 1.0 image beats a leaked client one.

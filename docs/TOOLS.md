@@ -1,6 +1,6 @@
 # Agent tools
 
-All 54 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 55 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
@@ -72,9 +72,10 @@ Create and start a Red Team engagement for the current session. Requires an auth
 
 **Notes**
 
-- Call once per session before any other `pentest_*` tool. At least one of `targets`, `cidrs` or `domains` is required.
-- Creates the engagement in `draft`, seeds the nine PTES phases and writes an audit entry. The operator still has to accept the RoE.
-- A second call on an active engagement is refused; use `pentest_update_engagement` to edit it.
+- Call once per session before any other `pentest_*` tool. At least one of `targets`, `cidrs` or `domains` is required — either in the payload or already saved with `pentest_save_scope`.
+- Creates the engagement, seeds the nine PTES phases and writes an audit entry. The operator still has to accept the RoE.
+- Starting bootstraps the graph: a Goal, a recon Intent and one `origin: scope` asset per scope entry, then an auto-planned team board (18 tasks) mirrored into the planner. The response carries a `bootstrap` summary with the created ids. An existing active board or plan is left untouched.
+- A second call on an active engagement is refused; use `pentest_update_engagement` to edit it, or `pentest_save_scope` to revise the scope.
 
 ### `pentest_scope`
 
@@ -100,6 +101,37 @@ Scope tool with two modes. Without `target` it replaces the engagement scope and
 - Replacement replaces the whole scope object; it does not merge. Acceptance of the Rules of Engagement survives.
 - Expansion mode classifies the target against every authorized target/CIDR/domain root: inside a root it is applied and audited automatically with its `factId`/`evidenceId`; outside every root it becomes a `proposed` entry that only the operator can approve or reject in the Scope drawer.
 - Exclusions and cloud-metadata endpoints always win. Do not send `target` together with the scope arrays.
+
+### `pentest_save_scope`
+
+Save the engagement name, client and authorized scope as a **draft** without starting the engagement.
+The operator reviews the saved statement of work and starts it separately. An agent may draft a new
+scope, but cannot re-scope an active or stopped engagement.
+
+**Gate:** — (a save is not an authorization)
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `name` | string | yes | Engagement name, up to 200 characters. Defaults to the stored name or `Engagement`. |
+| `client` | string | no | Client or asset owner, up to 200 characters. |
+| `targets` | array<string> | no | In-scope hosts or URLs. |
+| `cidrs` | array<string> | no | In-scope CIDR ranges. |
+| `domains` | array<string> | no | In-scope domains. |
+| `exclusions` | array<string> | no | Out-of-scope hosts, ranges or domains (always win). |
+
+**Notes**
+
+- Save is deliberately separate from Start. It never starts the engagement, never launches the agent
+  and works before the Rules of Engagement are accepted; the operator decides when to start.
+- Each save bumps `scopeVersion`, stamps `scopeSavedAt`, reconciles pending scope expansions and
+  writes a `scope_saved` audit entry. A draft engagement stays `draft`; an active engagement keeps its
+  status and ID.
+- An agent call is refused when the engagement is active or stopped: `An active engagement scope can
+  only be changed by the operator.` The operator can still update the scope from the Scope drawer.
+- The saved scope is what `pentest_start_engagement` uses when called without a scope payload, and
+  starting bootstraps a Goal, a recon Intent and one asset per scope entry.
+- At least one of `targets`, `cidrs` or `domains` is required to start later; saving an empty scope is
+  allowed but Start will refuse it.
 
 ### `pentest_state`
 
@@ -186,6 +218,7 @@ Record an observed fact derived from real tool output or an OSINT result. Never 
 
 - Never invent a fact. `toolRunId` links to a real execution and `detail` carries the exact excerpt; the inspector shows both.
 - `confidence` is 0–1 and is displayed, not enforced: it is a note to the reader, not a score.
+- When `intentId` is omitted the fact attaches to the open Intent for its phase, so a quick note does not create an orphan fact. Pass an explicit `intentId` when the fact belongs elsewhere.
 
 ### `pentest_add_asset`
 
@@ -209,6 +242,7 @@ Record an asset discovered during recon or enumeration: host, URL, service, clou
 **Notes**
 
 - Assets are typed (`host`, `url`, `domain`, `ip`, `service`, `account`, `cloud`, `data`, `mobile`, `llm`) so the report can group them.
+- Provenance is recorded automatically: `origin` is `discovered` for a tool-found asset and `scope` for an entry seeded at engagement start, with `firstSeen`/`lastSeen` timestamps. The Assets tab filters on origin and kind and sorts by first seen, last seen, name or kind.
 - API discovery records endpoints as `api-endpoint` assets automatically.
 
 ### `pentest_add_finding`
@@ -240,6 +274,7 @@ Record a finding with CVSS v3.1 score/vector, CWE, OWASP category, affected asse
 - Severity is derived from the CVSS v3.1 base score when `severity` is omitted; supply `cvssVector` for reproducibility.
 - A finding is only as strong as its `evidence` and `factId`. Unverified findings are allowed but say so.
 - `status`: `unverified`, `verified`, `exploited`.
+- Three assessment dimensions are stored beside the status: `verification` (`verified`/`unverified`), `exploitability` (`exploitable`/`not-exploitable`/`unknown`) and `exploitation` (`exploited`/`not-exploited`/`attempted`/`not-attempted`). They are taken from the payload when supplied and otherwise derived from `status`, so a finding never displays an unknown value. The Findings tab filters on all three.
 
 ### `pentest_set_phase`
 
@@ -1253,10 +1288,25 @@ enabled.
 
 **Notes**
 
-- Nine roles: lead, recon, network, web-api, exploitation, privesc-ad, cloud, evidence-qc and
-  reporting; each carries a phase, objective, tool set, stop conditions and deliverable.
+- Fifteen roles: `lead`, `scoping`, `recon-domains`, `recon-ips`, `recon`, `network`, `web-api`,
+  `vuln-verifier`, `exploit-researcher`, `exploitation`, `privesc-ad`, `cloud`, `result-validator`,
+  `evidence-qc` and `reporting`; each carries a phase, objective, tool set, evidence requirements,
+  stop conditions, deliverable and a narrow write scope.
+- `plan` without `roles`/`phases` (or with `auto: true`) builds the deterministic 18-task
+  `AUTO_WORKFLOW` — scoping → domains ∥ IPs/CIDRs → validator → web ∥ APIs → validator → enumeration →
+  analysis → independent verifier → validator → exploit research → exploitation → privesc/lateral →
+  impact → evidence QC → reporting — split across eight waves with `maxParallel` 4. Supplying
+  `roles`/`phases` builds the legacy one-task-per-phase board with `maxParallel` 3.
+- A pristine auto-seeded board can be replaced by an explicit plan; once a task starts, has a result,
+  a rerun or a handoff, `plan` refuses and the team must be closed first.
+- Every planned task has an owner (its role id by default); lanes and waves are exposed by `status`,
+  together with a `ready` backlog, `next`/`nextTask` limited by free slots and per-lane progress.
 - The board enforces transitions (`pending → in_progress → review → done`), `blocked_by`
   dependencies, disjoint write scopes, `maxParallel`, per-task budgets and a handoff reason.
+- Result QC (`classifyResult`, `rerunRequest`, `recordResult`, `requestRerun`) and the six
+  classifications live in `lib/host/team.js`; the tool currently exposes plan/status/add/update/
+  focus/reassign/handoff/prompt/close, so a recorded result is read from the board state rather than
+  sent through this tool.
 - `prompt` returns a complete native `subagent` prompt plus the `team_task_create` payload; the
   plugin keeps the engagement-level plan and never runs the task itself.
 - `publish: true` creates real tasks with `blocked_by` and write scopes when DSH Agent Teams is

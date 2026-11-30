@@ -24,7 +24,7 @@ git clone https://github.com/sm0k3net/dsh-redteam.git
 cd dsh-redteam
 node --version                 # 20.x or 22.x
 node scripts/build-client.mjs  # regenerate client.js from src-client/
-node --test test/*.test.mjs    # full suite: 807 cases (806 pass, 0 fail, 1 environment-dependent skip)
+node --test test/*.test.mjs    # full suite: 819 cases (818 pass, 0 fail, 1 environment-dependent skip)
 ```
 
 Useful variants:
@@ -61,7 +61,7 @@ for `apt-get update`, and removes the container afterwards. It never touches the
 3. If the tool can act on a target, route it through the existing RoE and scope checks. If it is
    exploitation-class, it must go through the approval path with an honest rationale and impact.
 4. Add tests to `test/tools.test.mjs` for registration count, schema and refusal paths, and to the
-   engine suite for policy. The registration count is asserted (54 in 1.4.0), so update it when the
+   engine suite for policy. The registration count is asserted (55 in 1.5.0), so update it when the
    count changes. A new pure module gets its own `test/<module>.test.mjs` and is wired into the
    guarded factory in `index.js`.
 5. Document it in

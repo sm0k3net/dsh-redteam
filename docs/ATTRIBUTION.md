@@ -136,6 +136,30 @@ topics for the shell patterns (the module ships placeholders only, never a paylo
 MITRE ATT&CK for the technique ids on each signal and playbook. The plugin's own MIT license
 covers its code, not those projects' text.
 
+## 1.5.0 doctrine references
+
+The team workflow and the vulnerability-analysis doctrine cite public documentation only; no
+third-party text or code is bundled:
+
+- PTES — <http://www.pentest-standard.org/index.php/Main_Page> for the phase vocabulary and the
+  scoping/engagement structure the team roles follow.
+- OWASP WSTG v4.2 — <https://owasp.org/www-project-web-security-testing-guide/> for the test ids on
+  the coverage profiles and analysis playbooks; OWASP Top 10 2021
+  (<https://owasp.org/Top10/>), API Security Top 10 2023 (<https://owasp.org/API-Security/>),
+  LLM Top 10 and Mobile Top 10 for the mapping columns.
+- MITRE ATT&CK — <https://attack.mitre.org/> for the technique ids (`T1595`, `T1190`, `T1046`,
+  `T1078`, …) attached to the scan profiles and skills.
+- NVD/CVE (<https://nvd.nist.gov/>), CISA KEV
+  (<https://www.cisa.gov/known-exploited-vulnerabilities-catalog>), Exploit-DB/searchsploit
+  (<https://www.exploit-db.com/>) and Metasploit (<https://docs.metasploit.com/>) as the exploit
+  search sources the `exploit-search-and-chaining` skill names. The plugin embeds no exploit and
+  no CVE record.
+- CVSS v3.1 — <https://www.first.org/cvss/v3.1/specification-document> for the vectors and the
+  severity bands.
+
+`docs/TEAM-WORKFLOW.md` and `docs/VULN-ANALYSIS.md` are original text released under this plugin's
+MIT license; they summarize the public standards above and do not reproduce them.
+
 ## External OSINT services
 
 The 39 OSINT connectors call public or commercial APIs operated by third parties (Shodan,

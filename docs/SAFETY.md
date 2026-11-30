@@ -24,7 +24,7 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (54 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports | Accept the RoE, switch the mode, resolve its own approvals, change scope |
+| **Agent** (55 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
 | **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
@@ -119,6 +119,27 @@ Rules:
    the discovering fact/evidence, outside every root it becomes a `proposed` entry that only the
    operator can resolve in Scope & RoE. Exclusions and metadata endpoints are never expandable, and
    the RoE acceptance survives an expansion.
+
+### Draft scope, saved scope, active scope
+
+Saving and starting are separate authorities:
+
+| Action | Who | Effect |
+|---|---|---|
+| **Save** (`pentest_save_scope`, Scope drawer) | Agent or operator | Writes name/client/scope, bumps `scopeVersion`, stamps `scopeSavedAt`, audits `scope_saved`. Never starts the engagement, never launches the agent, never accepts the RoE. |
+| **Start** (`pentest_start_engagement`, Scope drawer) | Agent or operator, for a fresh engagement | Normalizes the payload or saved scope, starts the engagement, seeds the graph and the team board, then launches the native agent once the RoE is accepted. An agent cannot start over a stopped/completed run. |
+| **Stop / Restart** (Scope drawer) | Operator | Stop kills active runs and denies pending approvals; restart archives the previous state and begins a new engagement id. |
+| **Update** (`pentest_update_engagement`, `pentest_scope` replacement) | Operator | Replaces the scope and bumps the version; acceptance survives. |
+| **Expand** (`pentest_scope` with `target`) | Agent or operator | Applies only inside an authorized root; otherwise it waits as a proposal. |
+
+- An agent may draft a scope only while the engagement is still a draft; once it has started (and
+  for a stopped or completed run) the engine refuses with a message naming the operator as the only
+  actor who can re-scope it.
+- A saved draft is not authorization: the RoE gate, the scope checks and the phase gates are
+  unchanged, and Start still requires at least one target, CIDR or domain.
+- Every save and update is versioned and audited, so a later reader can tell which scope was in
+  force when a command ran. Starting seeds one `origin: scope` asset per entry, so the report can
+  distinguish the initial authorization from what recon discovered.
 
 ## Post-exploitation operations
 
@@ -215,6 +236,49 @@ The verdict never changes a finding to `exploited`.
 credential-shaped query values scrubbed, capped at 1000 results. The planner is advisory: budgets
 record what happened and the deterministic critic reports overruns or missing proof; neither
 changes the approval, scope or audit rules.
+
+### Team delegation limits
+
+The team board is a planning surface, not a second authority. `lib/host/team.js` is a pure state
+helper: it never executes a command, never grants an approval and never writes outside the
+workspace.
+
+- **Tasks cannot widen authority.** A task carries advisory write scopes, evidence requirements and
+  a budget; it has no field for mode, RoE acceptance, scope replacement or approval. Starting a
+  task never bypasses the scope check, the category gate or the phase order.
+- **Write scopes are workspace-relative.** Absolute paths and `..` are rejected, and the board
+  cannot authorize an edit outside the workspace.
+- **Caps bound the fan-out.** At most 64 tasks, 20 roles/focus entries, 8 parallel, 32 dependencies
+  per task, 20 reruns, 64 argv entries and 12 evidence items; budgets and priorities are clamped to
+  `TEAM_CAPS`, and secret-shaped keys/values are rejected before state is stored.
+- **A result is a classification, not proof.** `complete`, `partial`, `failed`, `timed-out`,
+  `missing-wordlist` and `error` describe a real observation. A complete result without a recorded
+  command and at least one evidence id still counts as `needsRerun`.
+- **Only QC roles request reruns.** `result-validator`, `evidence-qc` and `lead` may request one;
+  the request must name the exact argv (a generic "retry" is rejected), the reason and the evidence
+  to capture. Starting a task cannot exceed `maxParallel`, and two active tasks cannot share an
+  owner.
+- **Delegation is advisory to the agent, binding on the record.** The prompt tells the lead to
+  spawn a subagent; the engine does not spawn it. What the board guarantees is that the plan, the
+  ownership trail, the budgets and the classification are recorded, so an unreviewed wave is
+  visible.
+
+### Vulnerability-analysis gate
+
+`docs/VULN-ANALYSIS.md` and the five `SCAN_PROFILES` are doctrine, not an execution engine:
+
+- They do not run a tool, set a rate limit or block a claim. Every step still passes the scope
+  check, the DEFAULT/SAFE category gate and the evidence vault.
+- A scanner alert is a candidate. It becomes a finding only after evidence review and independent
+  reproduction; `pentest_verify` may lift `unverified → verified`, and nothing in the analysis
+  path can set `exploited`.
+- Medium severity and above require a second opinion, and the verifier lane is a different agent
+  from the first analyst where delegation is used. The verifier must not simply reread the first
+  conclusion.
+- A failed, partial, timed-out, blocked or zero-result scan is inconclusive, never clean. The
+  report must list the coverage gaps rather than say "no vulnerabilities were found".
+- No CVE is invented: an identifier must be verified against NVD, the vendor advisory or
+  Exploit-DB, and severity is recalculated from demonstrated impact rather than a scanner label.
 
 ## Audit trail
 

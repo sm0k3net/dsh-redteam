@@ -42,6 +42,11 @@ before filing an issue.
 | Verifier returns `inconclusive` | Finding has no recognised CWE, or nothing probative is stored | Record CWE/evidence, then re-run `pentest_verify`. |
 | Retest refuses to run | No replayable HTTP evidence, method not GET/HEAD/POST, destructive path, out-of-scope URL, or `confirm` missing | Fix the evidence/scope, pass `confirm: true` after reviewing the plan. |
 | Two identical plugin rows or two panels | Bundle selected twice, or a manual `insert` row | Remove the duplicate entry, restart. |
+| `pentest_team {action:"plan"}` says an active team plan exists | An auto board was seeded at start and is no longer pristine | Close the team (`action: "close"`) before planning a different board, or update tasks in place. |
+| `pentest_save_scope` is refused for the agent | The engagement is active or stopped | The operator updates the scope in Scope & RoE; an agent may only draft a scope before start. |
+| Scope saved but **Start** says a scope is required | The saved draft has no target, CIDR or domain | Add at least one entry and save again, then start. |
+| Activity lists rows with no exit code | They are planned rows from the plan/team board, not executed runs | Nothing to fix: a planned row gains a command and exit code only when the tool actually runs. |
+| A finding shows an unexpected assessment badge | The dimension was derived from the stored status because no explicit value exists | Set the intended status/values; the panel never displays an unknown dimension value. |
 
 ## The Red Team tab is missing after install
 
@@ -409,6 +414,31 @@ real import error in the `[dsh-redteam]` log.
 "Agent Teams mode is not enabled for this session" is not a failure of the local plan — the board,
 dependencies and budgets are saved regardless. Enable the Agent Teams feature or keep the local
 board.
+
+## The team board refuses a new plan, or a lane never becomes ready
+
+`plan()` refuses when an active team exists and is not a pristine auto board. "Pristine" means
+every task is still `pending`, with no result, no rerun, no handoff and the owner equal to the role
+id. Once any of that changes, close the team (`pentest_team {action: "close"}`) and plan again; the
+old board is not deleted, it is simply replaced by a new team id.
+
+A lane that never becomes ready is waiting on a dependency, not idle by choice. `status` returns
+`ready` (all dependencies `done`, team active) and `next` (the ready tasks that fit the free
+slots); when `next` is empty but `ready` is not, `maxParallel` tasks are already `in_progress`.
+Finish or block one before starting another, and remember that two active tasks cannot share an
+owner.
+
+Result QC is module-level in 1.5.0: `classifyResult` and `rerunRequest` are exported and tested, but
+the engine action set and `pentest_team` do not accept a recorded result yet. Read the board state
+for the classification and use the task's exact argv when you record the rerun yourself.
+
+## A draft scope is saved but nothing started
+
+By design. **Save** (`pentest_save_scope` or the Scope drawer) stores the name, client and scope
+with a version and an audit entry and never starts the engagement or launches the agent. Press
+**Start** — with an accepted RoE — to begin. If Start reports that a scope is required, the saved
+draft has no target, CIDR or domain; add one and save again. If Start succeeds but the agent does
+not launch, accept the RoE and use Team → Launch agent.
 
 ## An OOB canary never receives a hit
 

@@ -858,7 +858,6 @@ test('snapshot exposes plan, team, identity, OOB and retest surfaces', async () 
   engine.startEngagement(id, { name: 'Roadmap snapshot', targets: ['127.0.0.1'] }, 'agent')
   engine.acceptRoe(id, { confirmed: true }, 'operator')
   engine.planAction(id, { action: 'create', objective: 'Snapshot plan', steps: [{ id: 's1', objective: 'Recon', phase: 'recon' }] }, 'agent')
-  engine.teamAction(id, { action: 'plan', roles: ['recon'], phases: ['recon'] }, 'agent')
   engine.identityAction(id, { action: 'add', label: 'user', role: 'user', access: [{ asset: 'api', level: 'read' }] }, 'agent')
   engine.oobAction(id, { action: 'create', label: 'ssrf' }, 'agent')
   const snapshot = await engine.snapshot(id)
@@ -1108,4 +1107,20 @@ test('exploit campaign plans parallel lanes and records a real run', () => {
   const run = engine.exploitCampaignRecord(sessionId, { outcome: 'success', excerpt: 'uid=0(root)', evidenceIds: [] }, 'agent')
   assert.equal(run.ok, true)
   assert.ok(run.entry)
+})
+
+test('scope can be saved as draft and started separately with bootstrap assets/intents', async () => {
+  const sessionId = 'scope-save-draft'
+  engine.saveScope(sessionId, { name: 'Draft SoW', client: 'Acme', scope: { targets: ['10.0.0.5'], cidrs: ['10.0.0.0/24'], domains: ['example.com'], exclusions: [] } }, 'operator')
+  let state = engine.stateOf(sessionId)
+  assert.equal(state.engagement.status, 'draft')
+  assert.equal(state.engagement.startedAt, null)
+  assert.ok(state.engagement.scopeVersion >= 1)
+  state = engine.startEngagement(sessionId, {}, 'operator').state
+  assert.equal(state.engagement.status, 'active')
+  const assets = state.nodes.filter(node => node.type === 'asset')
+  assert.ok(assets.length >= 3)
+  assert.ok(assets.every(asset => asset.meta.origin === 'scope'))
+  assert.ok(state.nodes.some(node => node.type === 'intent' && node.phase === 'recon'))
+  assert.ok(state.team && state.team.tasks.length > 0)
 })

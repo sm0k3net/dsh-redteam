@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createSkills, SKILL_CATEGORIES } from '../lib/host/skills.js';
+import { createSkills, SCAN_PROFILES, SKILL_CATEGORIES } from '../lib/host/skills.js';
 import { PHASE_IDS } from '../lib/host/domain.js';
 import { createMethodology } from '../lib/host/methodology.js';
 
@@ -40,6 +40,18 @@ const FORBIDDEN = [
 
 const allSkills = skills.list().map((entry) => skills.get(entry.id));
 
+/** Skills added for vulnerability-analysis coverage and validation quality. */
+const VULN_QUALITY_SKILL_IDS = [
+  'web-scan-coverage',
+  'api-scan-coverage',
+  'network-scan-coverage',
+  'second-opinion-verifier',
+  'exploit-search-and-chaining',
+  'scan-rerun-quality-gate',
+];
+
+const EXPECTED_PROFILE_IDS = ['ad', 'api', 'cloud', 'network', 'web'];
+
 /** A minimal engagement snapshot for recommend(). */
 function snapshot(phaseId, extra = {}) {
   return {
@@ -53,7 +65,7 @@ function snapshot(phaseId, extra = {}) {
 test('registry is bounded, unique, and covers every category and phase', () => {
   const list = skills.list({ limit: 100 });
   assert.ok(Array.isArray(list));
-  assert.ok(list.length >= 14 && list.length <= 24, `expected 14-20 skills, got ${list.length}`);
+  assert.ok(list.length >= 26 && list.length <= 32, `expected 26-32 skills, got ${list.length}`);
 
   const ids = new Set();
   for (const entry of list) {
@@ -142,8 +154,110 @@ test('each skill states a proof requirement and safety boundary', () => {
   }
 });
 
+test('vulnerability-analysis quality skills exist with valid phase, category, and steps', () => {
+  assert.equal(VULN_QUALITY_SKILL_IDS.length, 6);
+  for (const id of VULN_QUALITY_SKILL_IDS) {
+    const skill = skills.get(id);
+    assert.ok(skill, `missing new skill ${id}`);
+    assert.ok(PHASE_IDS_SET.has(skill.phase), `${id} has an invalid phase ${skill.phase}`);
+    assert.ok(CATEGORY_SET.has(skill.category), `${id} has an invalid category ${skill.category}`);
+    assert.ok(skill.steps.length >= 4, `${id} needs at least four steps`);
+    assert.ok(skill.evidenceRequired.length >= 3, `${id} needs evidence requirements`);
+  }
+
+  assert.equal(skills.get('network-scan-coverage').phase, 'enumeration');
+  assert.equal(skills.get('exploit-search-and-chaining').phase, 'exploitation');
+  for (const id of VULN_QUALITY_SKILL_IDS.filter((entry) => !['network-scan-coverage', 'exploit-search-and-chaining'].includes(entry))) {
+    assert.equal(skills.get(id).phase, 'vulnerability-analysis', `${id} belongs to vulnerability analysis`);
+  }
+
+  assert.ok(skills.list({ phase: 'vulnerability-analysis' }).length >= 8);
+  assert.ok(skills.list({ category: 'scan-quality' }).length >= 2);
+  assert.ok(skills.list({ category: 'validation' }).length >= 2);
+});
+
+test('scan coverage profiles exist for web, API, network, cloud, and AD', () => {
+  assert.deepEqual(SCAN_PROFILES.map((profile) => profile.id).sort(), EXPECTED_PROFILE_IDS);
+
+  for (const profile of SCAN_PROFILES) {
+    assert.ok(profile.label.trim().length > 0, `${profile.id} needs a label`);
+    assert.ok(profile.assetTypes.length >= 2, `${profile.id} needs asset types`);
+    assert.ok(profile.phases.length >= 1, `${profile.id} needs phases`);
+    for (const phase of profile.phases) assert.ok(PHASE_IDS_SET.has(phase), `${profile.id} has a bad phase`);
+    assert.ok(profile.tools.length >= 5, `${profile.id} needs a defensible tool set`);
+    for (const entry of profile.tools) {
+      assert.equal(typeof entry.tool, 'string', `${profile.id} tool entry needs a tool`);
+      assert.ok(entry.tool.length <= 40, `${profile.id} tool name is too long`);
+      assert.equal(typeof entry.purpose, 'string');
+      assert.ok(entry.purpose.trim().length > 0);
+      assert.ok(entry.rate.trim().length > 0, `${profile.id}.${entry.tool} needs an explicit rate`);
+    }
+    assert.ok(profile.safeRate.length >= 40, `${profile.id} needs a safe-rate rule`);
+    assert.ok(profile.evidence.length >= 3, `${profile.id} needs expected evidence`);
+    assert.ok(profile.completion.length >= 2, `${profile.id} needs completion criteria`);
+    assert.ok(profile.sanity.length >= 2, `${profile.id} needs sanity checks`);
+    if (profile.nuclei !== null) {
+      assert.ok(profile.nuclei.tags.length >= 1, `${profile.id} nuclei needs tags`);
+      assert.ok(profile.nuclei.severities.length >= 1, `${profile.id} nuclei needs severities`);
+      assert.match(profile.nuclei.flags, /-rl \d+/, `${profile.id} nuclei needs a rate flag`);
+      assert.match(profile.nuclei.flags, /-jsonl/, `${profile.id} nuclei needs JSONL output`);
+    }
+  }
+
+  const network = SCAN_PROFILES.find((profile) => profile.id === 'network');
+  assert.ok(network.tools.some((entry) => entry.tool === 'nmap' && /-T3/.test(entry.rate)));
+  const web = SCAN_PROFILES.find((profile) => profile.id === 'web');
+  assert.ok(web.tools.some((entry) => entry.tool === 'nuclei'));
+  assert.ok(web.tools.some((entry) => entry.tool === 'nikto' || entry.tool === 'whatweb'));
+  assert.ok(web.tools.some((entry) => ['ffuf', 'gobuster'].includes(entry.tool)));
+  assert.ok(web.tools.some((entry) => entry.tool === 'sqlmap'));
+  assert.ok(web.tools.some((entry) => entry.tool === 'pentest_browser'));
+  const api = SCAN_PROFILES.find((profile) => profile.id === 'api');
+  assert.ok(api.tools.some((entry) => entry.tool === 'pentest_api_discover'));
+  assert.ok(api.tools.some((entry) => entry.tool === 'pentest_api_fuzz'));
+
+  assert.equal(skills.coverage('web').id, 'web');
+  assert.equal(skills.coverage('WEB').id, 'web');
+  assert.equal(skills.coverage('active directory').id, 'ad');
+  assert.equal(skills.coverage('s3').id, 'cloud');
+  assert.equal(skills.coverage('cidr').id, 'network');
+  assert.equal(skills.coverage('bogus-type'), undefined);
+  assert.equal(skills.coverage(undefined), undefined);
+  assert.equal(skills.coverage(42), undefined);
+
+  const copy = skills.coverage('web');
+  copy.tools[0].tool = 'mutated';
+  copy.evidence.push('mutated');
+  assert.notEqual(skills.coverage('web').tools[0].tool, 'mutated');
+  assert.ok(!skills.coverage('web').evidence.includes('mutated'));
+  assert.ok(Object.isFrozen(SCAN_PROFILES));
+  assert.ok(Object.isFrozen(SCAN_PROFILES[0].tools[0]));
+});
+
+test('quality gate, second-opinion, and chaining doctrine are encoded in skills', () => {
+  const rerun = JSON.stringify(skills.get('scan-rerun-quality-gate')).toLowerCase();
+  for (const term of ['partial', 'crashed', 'timed out', 'zero-result', 'wordlist', 'exit code', 'rerun', 'alternate-tool']) {
+    assert.ok(rerun.includes(term), `quality gate must mention ${term}`);
+  }
+
+  const verifier = JSON.stringify(skills.get('second-opinion-verifier')).toLowerCase();
+  for (const term of ['exploit-db', 'metasploit', 'nvd', 'cvss', 'cwe', 'false positive', 'exploitability', 'confidence', 'reproduce']) {
+    assert.ok(verifier.includes(term), `second-opinion verifier must mention ${term}`);
+  }
+
+  const chain = JSON.stringify(skills.get('exploit-search-and-chaining')).toLowerCase();
+  for (const term of ['chain', 'not-attempted', 'exploitability', 'reproduced', 'searchsploit']) {
+    assert.ok(chain.includes(term), `exploit chaining skill must mention ${term}`);
+  }
+
+  const webCoverage = JSON.stringify(skills.get('web-scan-coverage')).toLowerCase();
+  for (const term of ['nuclei', 'nikto', 'ffuf', 'sqlmap', 'browser', 'rate']) {
+    assert.ok(webCoverage.includes(term), `web coverage skill must mention ${term}`);
+  }
+});
+
 test('no forbidden offensive content and no fabricated CVE identifiers', () => {
-  const corpus = JSON.stringify(allSkills);
+  const corpus = JSON.stringify({ skills: allSkills, profiles: SCAN_PROFILES });
   for (const pattern of FORBIDDEN) {
     assert.doesNotMatch(corpus, pattern, `forbidden content matched ${pattern}`);
   }
@@ -190,7 +304,7 @@ test('list filters by phase, category, tag, query, and limit', () => {
 
   assert.equal(skills.list({ limit: 2 }).length, 2);
   assert.equal(skills.list({ limit: 2 })[0].id, skills.list({ limit: 100 })[0].id);
-  assert.ok(skills.list({ limit: 1000 }).length <= 24);
+  assert.ok(skills.list({ limit: 1000 }).length <= 32);
 
   const combined = skills.list({ phase: 'vulnerability-analysis', category: 'injection', limit: 5 });
   assert.ok(combined.length >= 2);

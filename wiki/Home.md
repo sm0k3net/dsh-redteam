@@ -1,7 +1,7 @@
 # dsh-redteam
 
 `dsh-redteam` is a Red Team workbench for [DeepSeek Harness](https://github.com/deepseek-ai/dsh). It
-gives the agent 54 `pentest_*` tools and gives you a native right-sidebar panel that shows the
+gives the agent 55 `pentest_*` tools and gives you a native right-sidebar panel that shows the
 engagement as it happens — PTES phases, findings, command output, approvals, evidence and the final
 report. Both halves read and write the same store, so nothing the agent does is invisible and
 nothing you approve is unrecorded.
@@ -39,12 +39,12 @@ exclusions winning, and every evidence capture is hashed and written once.
 
 | Area | What you get |
 |---|---|
-| **Engagement and methodology** | PTES engine over nine phases with one-step-forward gating and free backtracking; scope and RoE gate; live `Goal → Intent → Fact → Finding → Asset` graph with an inspector down to the tool run; methodology knowledge base with 97 OWASP WSTG tests, OWASP Top 10 for Web/API/LLM/Mobile, 62 CWE entries, 57 ATT&CK techniques and NIST SP 800-115; 23 offensive-security skill playbooks with evidence and stop conditions. |
+| **Engagement and methodology** | PTES engine over nine phases with one-step-forward gating and free backtracking; scope and RoE gate; live `Goal → Intent → Fact → Finding → Asset` graph with an inspector down to the tool run; methodology knowledge base with 97 OWASP WSTG tests, OWASP Top 10 for Web/API/LLM/Mobile, 62 CWE entries, 57 ATT&CK techniques and NIST SP 800-115; 29 offensive-security skill playbooks with evidence and stop conditions, plus five scan-coverage profiles. |
 | **Execution** | Plugin-owned hardened `dsh-redteam-kali` container with a curated catalog of 62 tools plus `apt-cache` search, install and remove; degraded host mode when Docker is unreachable; isolated Chromium sessions; bounded HTTP web assessment; API discovery, single authenticated requests, controlled fuzzing for nine payload categories and scoped Nuclei template scans. |
 | **Post-exploitation** | Privilege-escalation planning with 22 Linux/Windows signals, read-only validation first, opt-in risk constraints and a mandatory cleanup; authorized bind/reverse shell and listener planning with explicit binding, PTY stabilization and lab-first shellcode; parallel exploit campaigns with five lanes, a bounded scheduler, a fuzz plan, a reproducible build plan and one-variable run/adapt rounds. |
-| **Assurance and team** | Deterministic evidence-only verification for ten CWE families; identity/access matrix with coverage gaps; local OOB canary for SSRF/XXE/blind callbacks; SARIF 2.1.0 export (also inside every bundle); bounded retest replay; a budgeted planner with a deterministic critic; a nine-role team board with delegation prompts and optional native Agent Teams publish. |
+| **Assurance and team** | Deterministic evidence-only verification for ten CWE families; identity/access matrix with coverage gaps; local OOB canary for SSRF/XXE/blind callbacks; SARIF 2.1.0 export (also inside every bundle); bounded retest replay; a budgeted planner with a deterministic critic; a fifteen-role team workflow with a deterministic 18-task auto plan, parallel recon lanes, a result-QC/rerun contract, delegation prompts and optional native Agent Teams publish. |
 | **Knowledge and artifacts** | Nine bundled wordlist categories plus operator uploads and AI-enhanced adaptive lists; 39 OSINT connectors with passive enrichment and a standalone OSINT report that turn results into facts; immutable evidence vault with SHA-256 per record, a vault ZIP and a full project bundle; reports in Markdown, HTML (with embedded screenshots), JSON, PDF, DOCX and slide outline, in English and Russian. |
-| **Panel** | Eight tabs (Flow, Activity, Findings, Assets, OSINT, Report, Team, Audit) and eight drawers (Scope & RoE, Tool manager, Wordlists, OSINT, Web test, API test, Evidence, Approvals); light, dark and system appearance from Host tokens; per-session layout memory; error boundaries per tab. |
+| **Panel** | Eight tabs (Flow, Activity, Findings, Assets, OSINT, Report, Team, Audit) and eight drawers (Scope & RoE, Tool manager, Wordlists, OSINT, Web test, API test, Evidence, Approvals). Activity groups runs by state and shows queued plan/team work; Findings filters verification, exploitability and exploitation; Assets filters by origin (initial scope vs discovered); Scope & RoE separates Save (draft) from Start. Light, dark and system appearance from Host tokens; per-session layout memory; error boundaries per tab. |
 
 ## Install
 
@@ -83,7 +83,7 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 
 ## Reference
 
-- [Agent tools](Agent-Tools) — all 54 tools by area, their gates and worked call sequences.
+- [Agent tools](Agent-Tools) — all 55 tools by area, their gates and worked call sequences.
 - [Engagement and graph](Engagement-and-Graph) — node types, edges, phase order, progress and
   closure.
 - [Scope and safety](Scope-and-Safety) — modes, approvals, scope rules, audit, evidence and data
@@ -105,8 +105,12 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
   and the six-step cleanup.
 - [Exploit campaigns](Exploit-Campaigns) — the five lanes, the scheduler, the fuzz and build plans and
   the run/adapt loop.
-- [Team and planning](Team-and-Planning) — the plan, the nine roles, task board, critic and native
-  Agent Teams publishing.
+- [Team and planning](Team-and-Planning) — the plan, the fifteen roles, the auto board, lanes,
+  critic and native Agent Teams publishing.
+- [Team workflow](Team-Workflow) — the full orchestration contract: task fields, invariants, auto
+  plan, scheduling, intent discipline, result QC and reruns.
+- [Vulnerability analysis](Vulnerability-Analysis) — scan coverage profiles, the quality gate,
+  finding taxonomy, second-opinion verification and chaining doctrine.
 - [Exploitation methodology](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/EXPLOITATION.md) —
   the long-form reference behind the loop.
 
@@ -120,9 +124,12 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 
 - [Contributing](Contributing) — build, tests, review expectations.
 - [Roadmap](Roadmap) — what is planned and what is explicitly out of scope.
-- [Release notes 1.4.0](Release-Notes-1.4.0) — what shipped in this release: privilege-escalation
-  planning, authorized shells and listeners, parallel exploit campaigns, the 15-tool
-  exploit-development toolchain and the scope/secret/proof fixes.
+- [Release notes 1.5.0](Release-Notes-1.5.0) — what shipped in this release: the 18-task team
+  workflow across fifteen roles, draft scope saving, the vulnerability-analysis doctrine and five
+  scan profiles, six new playbooks and the three finding dimensions.
+- [Release notes 1.4.0](Release-Notes-1.4.0) — privilege-escalation planning, authorized shells and
+  listeners, parallel exploit campaigns, the 15-tool exploit-development toolchain and the
+  scope/secret/proof fixes.
 - [Release notes 1.3.0](Release-Notes-1.3.0) — 39 OSINT connectors, passive enrichment and the OSINT
   tab, safe scope expansion, the exploitation loop and the engagement lifecycle.
 - [Release notes 1.2.0](Release-Notes-1.2.0) — assurance, team board, SARIF, verifier, canaries.
@@ -138,4 +145,4 @@ MIT — see [LICENSE](https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE)
 compact derivatives of SecLists (MIT); the methodology data cites OWASP, NIST, MITRE and the PTES
 project. See [ATTRIBUTION](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ATTRIBUTION.md).
 
-Version 1.4.0 · 54 agent tools · 62 Kali catalogue tools · 23 skill playbooks · 39 OSINT connectors · 807 `node:test` cases (806 passing, 1 environment-dependent skip) · CI on Node 20 and 22.
+Version 1.5.0 · 55 agent tools · 62 Kali catalogue tools · 29 skill playbooks · 39 OSINT connectors · 819 `node:test` cases (818 passing, 1 environment-dependent skip) · CI on Node 20 and 22.

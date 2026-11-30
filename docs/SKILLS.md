@@ -1,6 +1,6 @@
 # Offensive-security skills and playbooks
 
-`lib/host/skills.js` ships 23 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&CK.
+`lib/host/skills.js` ships 29 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&CK.
 They are advisory, not an execution engine: every step still runs through scoped tools, the
 DEFAULT/SAFE gate and evidence capture.
 
@@ -20,12 +20,46 @@ Each skill carries `objective`, `whenToUse`, `prerequisites`, bounded `steps`, `
 |---|---|
 | pre-engagement/recon | scope & authorization, passive footprint, subdomain/DNS mapping, OSINT exposure |
 | enumeration | port/service, web/API inventory, AD/LDAP, cloud metadata |
-| vulnerability analysis | web/API testing, auth/session, injection, exposed secrets, template validation |
-| exploitation | proof-of-impact workflow, safe validation, evidence capture, authorized shells/listeners, shellcode lab safety |
+| vulnerability analysis | web/API testing, auth/session, injection, exposed secrets, template validation, scan coverage (`web-scan-coverage`, `api-scan-coverage`), second opinion (`second-opinion-verifier`), scan quality (`scan-rerun-quality-gate`) |
+| exploitation | proof-of-impact workflow, safe validation, evidence capture, exploit search and chaining (`exploit-search-and-chaining`), authorized shells/listeners, shellcode lab safety |
 | privilege escalation | Linux/Windows proof, container/ADCS paths, AD certificate paths, cloud role escalation |
 | lateral movement | pivot/relay proof, session hygiene, scope checks |
 | post-exploitation | minimal-impact collection, detection observations, cleanup |
 | reporting/QC | evidence integrity, finding quality, coverage/limitations, retest |
+
+Categories: `recon`, `osint`, `web`, `api`, `auth`, `injection`, `cloud`, `active-directory`,
+`exploitation`, `privilege-escalation`, `lateral-movement`, `post-exploitation`, `scan-quality`,
+`validation`, `evidence-qc`, `reporting`.
+
+## Scan coverage profiles
+
+`SCAN_PROFILES` is the machine-readable half of [VULN-ANALYSIS.md](VULN-ANALYSIS.md). Five
+profiles — `web`, `api`, `network`, `cloud`, `ad` — each define:
+
+- the minimum tool set with its rate-limiting flags and purpose (`httpx`, `whatweb`, `nikto`,
+  `nuclei`, `ffuf`, `gobuster`, `sqlmap`, `pentest_browser` for web; `pentest_api_discover`,
+  `pentest_api_request`, `pentest_api_fuzz` for API; `nmap`, `masscan`, `naabu`, `dig` for
+  network; `curl`, `jq`, `nuclei` for cloud; `enum4linux-ng`, `netexec`, `ldapsearch`, `kerbrute`,
+  `bloodhound-python` for AD);
+- the nuclei template set and tags, where templates apply;
+- a safe-rate statement, an evidence list, completion criteria and sanity checks.
+
+`pentest_skills` exposes the profiles through the module's `coverage(assetType)` selector, which
+accepts aliases (`http`/`https` → `web`, `rest`/`graphql` → `api`, `ip`/`cidr`/`host` → `network`,
+`aws`/`azure`/`gcp`/`s3` → `cloud`, `ldap`/`kerberos`/`active-directory` → `ad`) and returns a
+defensive copy. The profiles are advisory: they do not execute a tool, enforce a rate or promote a
+finding.
+
+## Playbooks added in 1.5.0 (23 → 29)
+
+| Skill | Phase | Purpose |
+|---|---|---|
+| `web-scan-coverage` | vulnerability-analysis | Full web profile: fingerprint, configuration, templates, content, injection and browser checks with a coverage table. |
+| `api-scan-coverage` | vulnerability-analysis | Spec/GraphQL inventory, role and tenant authorization, bounded fuzzing and coverage accounting. |
+| `network-scan-coverage` | enumeration | Bounded discovery, version detection, safe NSE and scan-completeness proof. |
+| `second-opinion-verifier` | vulnerability-analysis | Independent reproduction, alternative-explanation checks and a verdict record. |
+| `exploit-search-and-chaining` | exploitation | Exploit-DB/MSF/NVD matching by exact version and one-evidenced-edge-at-a-time chaining. |
+| `scan-rerun-quality-gate` | vulnerability-analysis | Classify every scan, rerun the exact argv and label gaps instead of claiming a clean target. |
 
 ## Safety rules
 

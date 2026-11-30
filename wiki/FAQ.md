@@ -31,10 +31,37 @@ verified` — never to `exploited`.
 ### What is the Team tab?
 
 The delegation board. It shows the engagement plan, `maxParallel`, step and task budgets, the
-nine roles, status-grouped tasks with owners/focus/dependencies and the independent critic verdict.
-The agent remains the lead: it creates the plan, publishes native tasks when Agent Teams is enabled,
-spawns children and closes with the critic. Child agents' tool calls resolve to the root session,
-so the team shares one engagement and one store.
+fifteen roles, status-grouped tasks with owners/focus/dependencies, the lanes and waves, and the
+independent critic verdict. Starting an engagement seeds a deterministic 18-task workflow: scoping,
+two parallel recon lanes (domains and IPs/CIDRs), a validator after each wave, web/API analysis, an
+independent verifier, exploit research, exploitation, privesc/lateral, impact, evidence QC and
+reporting. The agent remains the lead: it claims the scoping task, spawns children in the free lanes,
+publishes native tasks when Agent Teams is enabled and closes with the critic. Child agents' tool
+calls resolve to the root session, so the team shares one engagement and one store. See
+[Team workflow](Team-Workflow).
+
+### Can the agent save a scope without starting the engagement?
+
+Yes. `pentest_save_scope` stores the name, client and targets/CIDRs/domains/exclusions as a draft
+with a version and an audit entry, and never starts the engagement or launches the agent; the
+operator presses **Start** after accepting the RoE. An agent may draft a scope only while the
+engagement is neither active nor stopped — re-scoping an active run stays operator-only. See
+[Scope and safety](Scope-and-Safety).
+
+### What are the three finding dimensions?
+
+Verification (`verified`/`unverified`), exploitability (`exploitable`/`not-exploitable`/`unknown`)
+and exploitation result (`exploited`/`not-exploited`/`attempted`/`not-attempted`). They are
+independent claims: a finding can be verified and not exploitable. The engine normalizes them from
+the finding when present and otherwise derives them from the status, and the Findings tab filters on
+all three.
+
+### Is a scan with zero results a clean target?
+
+No. A failed, partial, timed-out, rate-limited, blocked or zero-result scan is inconclusive until a
+completed rerun proves otherwise. [Vulnerability analysis](Vulnerability-Analysis) defines the scan
+quality gate and the exact-argv rerun protocol; a report must list coverage gaps rather than say "no
+vulnerabilities were found".
 
 ### What are privilege escalation, shells and exploit campaigns?
 
