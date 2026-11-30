@@ -14,7 +14,7 @@
     <title>Penetration testing methodologies, compared</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-methodologies.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="Methodology"/>
     <summary>PTES, OWASP WSTG, NIST SP 800-115, OSSTMM and MITRE ATT&amp;CK: what each one is for, where they overlap, and how to pick a spine for an engagement.</summary>
@@ -24,7 +24,7 @@
     <title>What is OWASP, and why does it matter?</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="OWASP"/>
     <summary>An open, vendor-neutral foundation behind the Top 10, the Testing Guide, ASVS and the tooling ecosystem — and how practitioners actually use its output.</summary>
@@ -34,7 +34,7 @@
     <title>The OWASP Top 10: a history of the list that shaped AppSec</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/owasp-top-10-history.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="OWASP"/>
     <summary>From the 2003 first edition to the 2021 list: every revision, the categories that came and went, and what the changelog says about how web risk moves.</summary>
@@ -44,7 +44,7 @@
     <title>What is the OWASP Web Security Testing Guide?</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/what-is-owasp-wstg.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="OWASP"/>
     <summary>The WSTG is a test catalogue, not a checklist to tick blindly. How its 90-plus tests are structured, versioned and mapped onto a real engagement.</summary>
@@ -54,7 +54,7 @@
     <title>How to scan with Nmap, without breaking things</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/nmap-scanning-guide.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="Tooling"/>
     <summary>Host discovery, port states, service detection, NSE scripts and output formats: a practical Nmap sequence from first packet to report-ready inventory.</summary>
@@ -64,7 +64,7 @@
     <title>Ten open-source penetration testing tools worth mastering</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/top-open-source-pentest-tools.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="Tooling"/>
     <summary>Recon, web, credentials, Active Directory and exploitation: ten open-source tools that earn their place in a toolkit, with licences and honest trade-offs.</summary>
@@ -74,7 +74,7 @@
     <title>What is DeepSeek Harness?</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/what-is-deepseek-harness.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="DeepSeek Harness"/>
     <summary>A model has no tools, permissions, session state or interface. DeepSeek Harness is the runtime that supplies them, and the plugin system that extends it.</summary>
@@ -84,7 +84,7 @@
     <title>DeepSeek Harness in cybersecurity: real use cases</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/deepseek-harness-cybersecurity-use-cases.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="DeepSeek Harness"/>
     <summary>Agents help where work is repetitive, evidence-heavy and tool-mediated. Five security use cases, each with the control that keeps the authority human.</summary>
@@ -94,7 +94,7 @@
     <title>The dsh-redteam plugin: guidance and use cases</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html"/>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-29T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="DeepSeek Harness"/>
     <summary>Install the dsh-redteam plugin, scope an engagement, run PTES phases, survive the approval gate and hand over hashed evidence without breaking flow.</summary>
@@ -104,7 +104,7 @@
     <title>OSINT for authorized engagements: open sources to evidence</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/osint-for-authorized-engagements.html"/>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-11-28T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="OSINT"/>
     <summary>How 39 open-source connectors turn public records into dated, hashed engagement evidence — and where the legal, breach and dark-web gates sit.</summary>
@@ -114,7 +114,7 @@
     <title>Penetration testing standards, models and severity</title>
     <link rel="alternate" type="text/html" href="https://sm0k3net.github.io/dsh-redteam/articles/penetration-testing-standards-and-models.html"/>
     <published>2026-11-28T00:00:00Z</published>
-    <updated>2026-11-28T00:00:00Z</updated>
+    <updated>2026-11-30T00:00:00Z</updated>
     <author><name>Uladzislau Murashka</name><uri>https://www.sm0k3.net</uri></author>
     <category term="Methodology"/>
     <summary>The standards answer different questions, the box model sets what a tester can see, and a finding is only as good as the evidence and classification behind it.</summary>

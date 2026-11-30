@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "reviewIntervalDays": 180,
   "groups": [
     {
@@ -140,7 +140,7 @@
           "id": "skills-library",
           "name": "Offensive-skills library",
           "url": "https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md",
-          "usedFor": "Supplies 23 auditable playbooks with phase, steps, tools and ATT&CK/WSTG references through pentest_skills.",
+          "usedFor": "Supplies 29 auditable playbooks with phase, steps, tools and ATT&CK/WSTG references through pentest_skills.",
           "integration": "doctrine",
           "license": "MIT (this repository)",
           "notes": "Playbooks inform the operator; they never execute a tool or create a finding."

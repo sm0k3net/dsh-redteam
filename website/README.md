@@ -190,9 +190,10 @@ The 1.5.0 site actualises every page to the 1.5.0 working tree — measured from
   and five scan profiles, ch. 07 adds the analysis doctrine, ch. 10 and 12 refresh counts and the
   health revision, and ch. 11 is rewritten for fifteen roles, 18 tasks, lanes and result QC; the
   TOC, chapter chain and hub are unchanged apart from the new sections and reading times;
-- the resource catalogue remains at **160 entries** (62 Kali tools, 39 connectors); the
-  `resources/` data is out of scope for this site pass, so its playbook entry still reads 23 and
-  `build-resources.mjs --check` is expected to pass against the unchanged catalogue;
+- the resource catalogue remains at **160 entries** (62 Kali tools, 39 connectors). Its generated
+  block still records 23 playbooks and a `2026-11-29` catalogue date because `resources/catalogue.json`
+  is the source and was not part of this site pass; update that data and re-run
+  `build-resources.mjs` when the catalogue is refreshed. `--check` passes against the current data;
 - the published samples are 1.5.0 output (11 report artefacts, 26-entry bundle): the reports are
   byte-identical to the 1.4.0 renders, the bundle was rebuilt with new names and hash;
 - every page footer and download action reads `v1.5.0` and `site updated 2026-11-30`; the Open
