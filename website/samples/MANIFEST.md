@@ -2,11 +2,11 @@
 
 Artefacts published under `website/samples/` for the dsh-redteam sample page.
 
-> **Sanitization statement.** Every artefact below was produced by **dsh-redteam v1.4.0** on 2026-11-29 from the stored engagement state of `RT-20261127-F11C`, client “Local training range”, against `http://192.168.100.101:8081/` on an isolated, synthetic local lab. No real client, organization, production host, public domain, e-mail address, third-party personal data or credential appears in any file. Filenames were normalized to stable names for the website; the bytes of each report and the bundle are unchanged from the plugin output.
+> **Sanitization statement.** Every artefact below was produced by **dsh-redteam v1.5.0** on 2026-11-30 from the stored engagement state of `RT-20261127-F11C`, client “Local training range”, against `http://192.168.100.101:8081/` on an isolated, synthetic local lab. No real client, organization, production host, public domain, e-mail address, third-party personal data or credential appears in any file. Filenames were normalized to stable names for the website; the bytes of each report and the bundle are unchanged from the plugin output.
 
-The Russian set was rendered by the same plugin from the same stored engagement state in its `ru` locale; it is not a hand translation. The bundle is the plugin’s deterministic export from the same engagement. The set shows current 1.4.0 output: a findings-first HTML brief with `F-01`-style display ids and in-report anchors, the evidence register, the full audit trail in the bundle, and `findings/findings.sarif`. The ten report artefacts are byte-identical to the previous 1.3.0 set — the 1.4.0 report/DOCX changes do not alter this engagement’s rendering (no display-id title prefixes, no asset rows) — while the rebuilt bundle carries the new report file names and therefore a new archive hash.
+The Russian set was rendered by the same plugin from the same stored engagement state in its `ru` locale; it is not a hand translation. The bundle is the plugin’s deterministic export from the same engagement. The set shows current 1.5.0 output: a findings-first HTML brief with `F-01`-style display ids and in-report anchors, the evidence register, the full audit trail in the bundle, and `findings/findings.sarif` (SARIF 2.1.0, tool version 1.5.0). The ten report artefacts are byte-identical to the 1.4.0 set — the 1.5.0 changes are orchestration, scope and panel work and do not alter this engagement’s report rendering — while the rebuilt bundle carries new report file names and therefore a new archive hash.
 
-Total published artefact size: **1,811,732 bytes** (1769.3 KiB).
+Total published artefact size: **1,811,736 bytes** (1769.3 KiB).
 
 Formats: Markdown, HTML, PDF, DOCX and JSON in English and Russian, plus the ZIP export bundle (11 downloadable artefacts).
 
@@ -24,17 +24,17 @@ Formats: Markdown, HTML, PDF, DOCX and JSON in English and Russian, plus the ZIP
 | `reports/rt-20261127-f11c/report-ru.pdf` | Russian rendition, print-ready PDF. | `RT-20261127-F11C` | pdf (ru) | 438,262 | `3bf4bcd141f375a2ede0820227bde44a35d5b2a1fc1858378df87fb0c20a09fa` |
 | `reports/rt-20261127-f11c/report-ru.docx` | Russian rendition, editable Word document. | `RT-20261127-F11C` | docx (ru) | 21,520 | `229d183b0f781b635fd0d5154653c687233a16def059a6280f560b8f106e2887` |
 | `reports/rt-20261127-f11c/report-ru.json` | Russian rendition, machine-readable report model. | `RT-20261127-F11C` | json (ru) | 64,049 | `fc243dcebe670eb89bd83cc3ec6dd50c3a308149d32bf5c31b8c32a26e7cff6b` |
-| `bundle/rt-20261127-f11c.zip` | Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF, state with the full audit trail, process record, manifest and checksums. | `RT-20261127-F11C` | zip (en) | 498,169 | `cf32019272af2edf5b6f23a27c85b0b3a26d0e052707012b97c7ad0571119764` |
+| `bundle/rt-20261127-f11c.zip` | Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.5.0), state with the full audit trail, process record, manifest and checksums. | `RT-20261127-F11C` | zip (en) | 498,173 | `eaa7154caf6692b1351c27a26f796d67959830ddd094cfe10a47a77c8b50af3d` |
 
 ## Export bundle contents
 
-`bundle/rt-20261127-f11c.zip` — 26 entries, 799,121 bytes uncompressed in the archive (789,981 bytes of payload across the 23 files listed in its manifest), 498,169 bytes zipped. Matches the manifest checksums inside the archive (`sha256sum -c sha256sums.txt` passes for all 23 listed files).
+`bundle/rt-20261127-f11c.zip` — 26 entries, 799,121 bytes uncompressed in the archive (789,981 bytes of payload across the 23 files listed in its manifest), 498,173 bytes zipped. Matches the manifest checksums inside the archive (`sha256sum -c sha256sums.txt` passes for all 23 listed files).
 
 | Path | Files | Contents |
 | --- | ---: | --- |
 | `reports/` | 5 | md, html, pdf, docx, json renderings of the engagement report. |
 | `evidence/` | 10 | 9 tool-output captures (curl, nuclei) and 1 web-assessment JSON. |
-| `findings/` | 3 | `findings.csv` and `findings.json` (3 findings with `display_id`), plus `findings.sarif` (SARIF 2.1.0, tool version 1.4.0, 3 results, CWE/OWASP/WSTG ids and a stable fingerprint per finding). |
+| `findings/` | 3 | `findings.csv` and `findings.json` (3 findings with `display_id`), plus `findings.sarif` (SARIF 2.1.0, tool version 1.5.0, 3 results, CWE/OWASP/WSTG ids and a stable fingerprint per finding). |
 | `state/` | 4 | `engagement.json` (state with the bounded audit tail), `audit.jsonl` (full 85-entry audit trail), `tool-runs.json`, `commands.txt`. |
 | `process/` | 1 | `engagement-process.md` — phase timeline, tool runs, approvals and the audit-trail appendix. |
 | `manifest.json` | 1 | generator, counts, per-file SHA-256. |
@@ -48,7 +48,7 @@ Before publication every candidate was inspected in its original form: `unzip -l
 - The engagement is a lab engagement: private RFC 1918 target, fake `/home/support` and `/root` flags, synthetic `support` lab account, placeholder `[COMPANY NAME]` / `[PREPARED BY]` template fields.
 - The evidence register contains only lab-local HTTP captures and tool output.
 - A newer candidate set that named a real external bank client, its public domains and host ranges was rejected and is not published here. Its OSINT captures were rejected on the same rule.
-- The bundle’s internal audit trail (`state/engagement.json`, `state/audit.jsonl`, `process/engagement-process.md`) records the maintainer’s own build paths from five recorded `final_report_generated` events. That is the local build machine only — no client identity, credential or third-party personal data. The report artefacts and the SARIF log contain no local paths.
+- The bundle’s internal audit trail (`state/engagement.json`, `state/audit.jsonl`, `process/engagement-process.md`) records the maintainer’s own build paths from five recorded `final_report_generated` events. That is the local build machine only — no client identity, credential or third-party personal data. The report artefacts and the SARIF log contain no local paths; SARIF artifact locations are relative or URL values only.
 
 ## Verify
 

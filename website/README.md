@@ -9,9 +9,9 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
 - `resources.html` — the filterable resource catalogue; its body is generated from
   `resources/catalogue.json` by `scripts/build-resources.mjs`
 - `docs.html` — install, first engagement (DEFAULT default, SAFE opt-in), configuration, safety
-  and contribution entry points, with links to `docs/SKILLS.md`, `docs/OSINT.md`,
-  `docs/EXPLOITATION.md`, `docs/PRIVESC.md`, `docs/SHELLS.md`, `docs/EXPLOIT-OPS.md` and
-  `docs/REPORT-DESIGN.md`
+  and contribution entry points, with links to `docs/SKILLS.md`, `docs/TEAM-WORKFLOW.md`,
+  `docs/VULN-ANALYSIS.md`, `docs/OSINT.md`, `docs/EXPLOITATION.md`, `docs/PRIVESC.md`,
+  `docs/SHELLS.md`, `docs/EXPLOIT-OPS.md` and `docs/REPORT-DESIGN.md`
 - `404.html` — the GitHub Pages 404 page (absolute `/dsh-redteam/` links, as Pages requires)
 - `articles/` — eleven long-form articles maintained alongside the site; linked from the primary
   navigation, the footer and the docs page
@@ -19,7 +19,7 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
   covering install, scope and modes, running the engagement, the toolbox, web/API testing,
   exploitation, evidence and verification, reports, the export bundle, team mode and
   troubleshooting. Built from `scripts/guide-template.html`; see [Guides](#guides)
-- `samples/` — downloadable 1.4.0 deliverables from an authorized local lab engagement: the
+- `samples/` — downloadable 1.5.0 deliverables from an authorized local lab engagement: the
   English report in Markdown, HTML, PDF, DOCX and JSON, a Russian rendition, a per-file manifest
   and the deterministic export bundle (ZIP)
 - `assets/css/site.css` — the whole design system (tokens, light/dark, responsive, motion and the
@@ -150,6 +150,55 @@ When adding a chapter: copy the template, fill the placeholders, add the card to
 add the next/previous links in the neighbouring chapters, add the URL to `sitemap.xml`, and bump
 the chapter count in this file and in the hub copy.
 
+## What changed in 1.5.0
+
+The 1.5.0 site actualises every page to the 1.5.0 working tree — measured from the code on
+30 November 2026 — and documents orchestration, draft scoping and analysis doctrine:
+
+- **55 agent tools** (the new `pentest_save_scope`), 62 curated Kali catalogue tools (no binaries
+  added in 1.5), 39 OSINT connectors, **29 skill playbooks** (six new: `web-scan-coverage`,
+  `api-scan-coverage`, `network-scan-coverage`, `second-opinion-verifier`,
+  `exploit-search-and-chaining`, `scan-rerun-quality-gate`), **819 tests (818 passing, 1
+  environment-gated skip: the opt-in live Docker check)** and six report formats (md, html, json,
+  pdf, docx, slides); the panel keeps eight tabs and eight drawers;
+- **draft scope save.** `pentest_save_scope` and the Scope drawer's **Save** store the name,
+  client and four scope lists as a draft, bump `scopeVersion`, stamp `scopeSavedAt`, reconcile
+  pending expansions and audit `scope_saved`; **Start** is a separate action. An agent may draft
+  but is refused on an active or stopped engagement;
+- **engagement bootstrap and the auto team workflow.** Starting an engagement creates a Goal, a
+  recon Intent and one `origin: scope` asset per entry, then seeds the 18-task, eight-wave team
+  board across **fifteen roles** and **17 lanes**, `maxParallel` 4, with a QC/rerun protocol in
+  `lib/host/team.js`. The Team tab, the planner mirror and the delegation prompts follow;
+- **vulnerability-analysis doctrine.** `docs/VULN-ANALYSIS.md` is public; `SCAN_PROFILES` ships
+  five coverage profiles (web, api, network, cloud, ad), six playbooks encode the quality gate, a
+  second opinion is required at medium severity and above, and every finding carries verification,
+  exploitability and exploitation as three independent dimensions;
+- **panel behaviour in existing tabs.** Activity groups runs by state and lists queued plan/team
+  work as not-started rows; Assets records `origin`, `firstSeen` and `lastSeen` with filters and
+  source links; Findings renders the three dimensions with filters and a legend; Scope shows the
+  draft badge, version and save time;
+- new reference pages in docs: `docs/TEAM-WORKFLOW.md` and `docs/VULN-ANALYSIS.md`; the homepage
+  adds two capability cards (delegated team workflow, vulnerability-analysis doctrine), a
+  draft-vs-start and delegation-limits pair of safety items, and both docs cards;
+- the three new 1.5.0 panel captures are 820×1150 dark: `assets/img/assets-15-dark.png`,
+  `findings-15-dark.png` and `scope-15-dark.png` (synthetic `acme.test` / `TEST-NET` fixture).
+  They are used on the home page, guide ch. 02 and 03, and the standards and use-cases articles;
+  the earlier light captures they replaced are gone and are not referenced;
+- the guides are updated in place with the same twelve chapters: ch. 02 adds Activity grouping,
+  Assets provenance and the three finding dimensions, ch. 03 adds the versioned draft save and
+  Save-vs-Start, ch. 04 adds the auto plan and queued Activity rows, ch. 05 moves to 29 playbooks
+  and five scan profiles, ch. 07 adds the analysis doctrine, ch. 10 and 12 refresh counts and the
+  health revision, and ch. 11 is rewritten for fifteen roles, 18 tasks, lanes and result QC; the
+  TOC, chapter chain and hub are unchanged apart from the new sections and reading times;
+- the resource catalogue remains at **160 entries** (62 Kali tools, 39 connectors); the
+  `resources/` data is out of scope for this site pass, so its playbook entry still reads 23 and
+  `build-resources.mjs --check` is expected to pass against the unchanged catalogue;
+- the published samples are 1.5.0 output (11 report artefacts, 26-entry bundle): the reports are
+  byte-identical to the 1.4.0 renders, the bundle was rebuilt with new names and hash;
+- every page footer and download action reads `v1.5.0` and `site updated 2026-11-30`; the Open
+  Graph card reads **55 / 62 / 39**; `sitemap.xml` and `feed.xml` keep the same page set with
+  refreshed `lastmod`/`updated` dates for the changed pages.
+
 ## What changed in 1.4.0
 
 The 1.4.0 site actualises every page to the 1.4.0 working tree — measured from the code on
@@ -253,7 +302,7 @@ on the home page, `TechArticle` + `BreadcrumbList` on articles, `CollectionPage`
 `noindex,follow` and is excluded from the sitemap.
 
 - `sitemap.xml` lists all 29 indexable URLs — the home page, the 15 section pages and articles, plus the guides hub
-  (`priority 0.8`) and the twelve chapters (`priority 0.6`) — with `lastmod 2026-11-29`,
+  (`priority 0.8`) and the twelve chapters (`priority 0.6`) — with `lastmod 2026-11-30` on every touched page,
   `changefreq` and `priority`. 404 is excluded; `samples/reports/**` are downloadable artefacts,
   not indexable pages.
 - `feed.xml` is an Atom feed for the eleven articles; article pages and the articles
@@ -284,31 +333,35 @@ The generated block lives between `BEGIN GENERATED RESOURCES` and `END GENERATED
 
 Every footer carries the released version and the site update date, both hard-coded:
 
-- `dsh-redteam v1.4.0`
-- `site updated 2026-11-29` (`<time datetime="2026-11-29">`)
+- `dsh-redteam v1.5.0`
+- `site updated 2026-11-30` (`<time datetime="2026-11-30">`)
 
 Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 `articles/*.html` and every `guides/*.html` footer in the same commit as the release. The
-version also appears in the header/hero `Download v1.4.0` actions, their `aria-label`s, and
+version also appears in the header/hero `Download v1.5.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
-stays; the `v1.4.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
-published artefacts and stays.
+stays; the `1.4.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
+published artefacts and stays (the samples themselves are 1.5.0 renders).
 
 Release checklist for a version bump:
 
-1. `grep -rn 'v1\.1\.1\|v1\.2\.0' website/ --include='*.html'` — expect no hits. Older
-   `v1.3.0` strings are allowed only in historical capture/provenance sentences.
+1. `grep -rn 'v1\.4\.0\|v1\.3\.0' website/ --include='*.html'` — expect no hits except the
+   historical `1.4.0` provenance sentences on `samples/` and the article captions.
 2. Replace the old version in `index.html`, `docs.html`, `resources.html`, `404.html`,
-   `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta).
-3. Update `"softwareVersion"` in the `index.html` JSON-LD.
+   `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta); bump
+   `dateModified` in each page's JSON-LD and `article:modified_time` on a changed article.
+3. Update `"softwareVersion"` in the `index.html` JSON-LD and add a `featureList` entry for a
+   genuinely new capability.
 4. Update the fact counts in `index.html` (hero meta, trust strip, tools groups and heading,
    docs cards, JSON-LD `featureList`), `docs.html` (test count in the develop snippet),
    `articles/dsh-redteam-plugin-guide.html`, the guide chapters that state counts, the OSINT
-   article, and the "What changed in …" section here.
+   article, and the "What changed in …" section here. Keep the test line as `819 cases: 818 pass,
+   1 env-gated`.
 5. Re-render `assets/img/og.png` if a count on the card changed, and refresh `sitemap.xml`
-   `lastmod` for the pages you touched.
-6. Run `node scripts/build-resources.mjs --check` and `node --check assets/js/site.js`.
+   `lastmod` and `feed.xml` `updated` for the pages you touched.
+6. Run `node scripts/build-resources.mjs --check`, `node --check assets/js/site.js`, and the
+   crawler in [Verify](#verify).
 
 ## Preview
 
@@ -335,5 +388,5 @@ chrome-headless-shell --headless --disable-gpu --hide-scrollbars \
 
 Keep the card's wording in sync with the page title and description. The hero headline
 ("Red team engagements, not chat logs.") is unchanged; re-render the card whenever a count on
-it changes. The 1.4.0 card reads **54 agent tools · 62 Kali tools · 39 OSINT**. The guides hub
+it changes. The 1.5.0 card reads **55 agent tools · 62 Kali tools · 39 OSINT**. The guides hub
 and every chapter reuse the same `og.png` (`og:image`), so one re-render covers them.

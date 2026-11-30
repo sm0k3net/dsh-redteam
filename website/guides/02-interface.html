@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Understanding the panel — dsh-redteam field manual</title>
-<meta name="description" content="Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.">
+<meta name="description" content="Tabs, drawers, the phase rail, the flow graph, run grouping, asset provenance, the three finding dimensions and layout controls.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Understanding the panel — dsh-redteam field manual">
-<meta property="og:description" content="Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.">
+<meta property="og:description" content="Tabs, drawers, the phase rail, the flow graph, run grouping, asset provenance, the three finding dimensions and layout controls.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 02 of the dsh-redteam field manual: Understanding the panel">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Understanding the panel — dsh-redteam field manual">
-<meta name="twitter:description" content="Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.">
+<meta name="twitter:description" content="Tabs, drawers, the phase rail, the flow graph, run grouping, asset provenance, the three finding dimensions and layout controls.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 02 of the dsh-redteam field manual: Understanding the panel">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html",
       "name": "Understanding the panel — dsh-redteam field manual",
-      "description": "Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.",
+      "description": "Tabs, drawers, the phase rail, the flow graph, run grouping, asset provenance, the three finding dimensions and layout controls.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-11-30",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/02-interface.html#article",
       "headline": "Understanding the panel — dsh-redteam field manual",
-      "description": "Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.",
+      "description": "Tabs, drawers, the phase rail, the flow graph, run grouping, asset provenance, the three finding dimensions and layout controls.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-11-30",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.4.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.5.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.4.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.4.0</span>
+        <span class="header-cta-label">Download v1.5.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.5.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 02</a></p>
       <h1>Understanding the panel</h1>
-      <p class="article-deck">Tabs, drawers, the phase rail, the flow graph, the inspector, layout and language controls.</p>
+      <p class="article-deck">Tabs, drawers, the phase rail, the flow graph, run grouping, asset provenance, the three finding dimensions and layout controls.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>7 min read</span>
+        <span>8 min read</span>
       </div>
     </div>
   </header>
@@ -319,20 +319,22 @@
           </thead>
           <tbody>
             <tr><td>Flow</td><td>What do we know, and what proves it?</td><td>The live <code>Goal → Intent → Fact → Finding → Asset</code> graph and node inspector</td></tr>
-            <tr><td>Activity</td><td>What actually ran?</td><td>Every invocation with command, target, category, runtime, worker, exit code, duration and a kill control</td></tr>
-            <tr><td>Findings</td><td>What will we report?</td><td>Sortable findings with severity, CVSS, CWE, OWASP, WSTG, asset and status; promote to report</td></tr>
-            <tr><td>Assets</td><td>What is in front of us?</td><td>Hosts, URLs, services, accounts, cloud resources, data stores and API endpoints, plus a topology view</td></tr>
+            <tr><td>Activity</td><td>What actually ran, and what is queued?</td><td>Invocations grouped by run state — planned/not started, running, completed, failed — with command, target, category, runtime, worker, exit code, duration and a kill control; queued plan and team work appears as <em>not started</em> rows until a real run exists, deduplicated against the plan/team mirrors</td></tr>
+            <tr><td>Findings</td><td>What will we report?</td><td>Sortable findings with severity, CVSS, CWE, OWASP, WSTG, asset, status and the three 1.5 assessment dimensions — verification, exploitability and exploitation — each with its own filter and legend; promote to report</td></tr>
+            <tr><td>Assets</td><td>What is in front of us?</td><td>Hosts, URLs, services, accounts, cloud resources, data stores and API endpoints, plus a topology view; each asset records <code>origin</code> (initial scope or discovered), <code>firstSeen</code> and <code>lastSeen</code>, with origin/kind filters and links to the discovering fact or evidence</td></tr>
             <tr><td>OSINT</td><td>What did passive collection find?</td><td>IP/CIDR/domain/hostname rows with ASN, country/city, ISP, reverse DNS, reputation, sources, confidence, timestamps and graph links; generates the standalone Markdown/HTML/JSON report</td></tr>
             <tr><td>Report</td><td>What do we hand over?</td><td>Draft and final formats, language, downloads and the completion checklist</td></tr>
-            <tr><td>Team</td><td>Who is doing what?</td><td>The role and task board, task counts, and plan/handoff controls</td></tr>
+            <tr><td>Team</td><td>Who is doing what?</td><td>The 18-task auto workflow across fifteen roles, its eight waves, 17 lanes, the <code>ready</code>/<code>next</code> backlog, per-task result classification and the plan/handoff controls</td></tr>
             <tr><td>Audit</td><td>Who decided what, and when?</td><td>The bounded tail of the append-only audit trail, newest last</td></tr>
           </tbody>
         </table>
       </div>
       <figure>
-        <img src="../assets/img/findings-light.png" width="820" height="1000" alt="Findings tab showing three verified findings with severity chips: critical 9.8 command injection, high 7.8 sudo misconfiguration and medium 4.9 internal-service exposure, each with CWE, OWASP and WSTG identifiers and a Promote to report button" decoding="async">
-        <figcaption><b>Figure 2. Findings are a view of stored nodes, not a scratch list</b> (1.2 capture, 27 November 2026). Each row carries the identifiers the report will cite — here CWE-78/A03:2021/WSTG-INPV-12, CWE-250/A05:2021/WSTG-ATHN-02 and CWE-441/A01:2021/WSTG-CONF-01. "Promote to report" changes the finding's status; it does not invent evidence or move it between stores.</figcaption>
+        <img src="../assets/img/findings-15-dark.png" width="820" height="1150" alt="Findings tab in dark theme showing five findings from critical 9.8 to informational, each with a severity chip, CWE, OWASP and WSTG identifiers and three independent badges for verification, exploitability and exploitation" decoding="async">
+        <figcaption><b>Figure 2. Findings are a view of stored nodes, not a scratch list</b> (1.5.0 capture, 30 November 2026, dark theme). From 1.5 each finding carries three independent dimensions — verification, exploitability and exploitation — so <em>verified</em> no longer implies <em>exploitable</em>, and an attempt is recorded apart from both; the legend and the three filters above the cards explain the vocabulary. Each row still carries the identifiers the report will cite (CWE-306/A07:2021/WSTG-ATHN-01 and so on), and "Promote to report" changes the finding's status; it does not invent evidence or move it between stores. The Acme lab data is synthetic.</figcaption>
       </figure>
+
+      <p>The 1.5 panel work is inside these tabs rather than beside them. Activity answers “what is queued?” as well as “what ran?”, Assets answers “where did this come from?” with <code>origin</code> and first/last seen, Findings separates verification from exploitability, and the Scope drawer separates a saved draft from a started engagement. No tab gained an operator decision.</p>
 
       <h2 id="flow-graph">The flow graph and inspector</h2>
       <p>The graph is the engagement. Five node types and five edge kinds carry the whole argument: <code>spawns</code> (dashed), <code>yields</code> (solid), <code>derived_from</code> (dotted), <code>proves</code> (bold) and <code>parent</code> (grey). A finding with no incoming <code>proves</code> edge is an assertion; the graph makes that visible.</p>
@@ -347,7 +349,7 @@
             <tr><th>Drawer</th><th>Purpose</th><th>Gate or condition</th></tr>
           </thead>
           <tbody>
-            <tr><td>Scope &amp; RoE</td><td>Targets, CIDRs, domains, exclusions; client and contact; acceptance; optional AI draft</td><td>Acceptance is operator-only; scope edits are audited</td></tr>
+            <tr><td>Scope &amp; RoE</td><td>Targets, CIDRs, domains, exclusions; client and contact; a versioned draft save; acceptance; optional AI draft</td><td>Save stores a draft and starts nothing; Start and acceptance are operator-only; scope edits are audited</td></tr>
             <tr><td>Tool manager</td><td>Runtime badge, curated catalogue, install and remove, Kali package search, container setup</td><td>Install needs Docker; read-only in host mode</td></tr>
             <tr><td>Wordlists</td><td>Bundled and custom lists, preview, AI enhancement, hit/miss feedback</td><td>AI needs a model route; context needs consent</td></tr>
             <tr><td>OSINT</td><td>Connector state, key source, quota, last error, lookups</td><td>RoE accepted; leak and dark-web gates apply</td></tr>
@@ -445,7 +447,7 @@ localStorage.removeItem('dsh-redteam.lang');</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.4.0 · site updated <time datetime="2026-11-29">2026-11-29</time></p>
+      <p class="footer-meta">dsh-redteam v1.5.0 · site updated <time datetime="2026-11-30">2026-11-30</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

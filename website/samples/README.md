@@ -9,8 +9,8 @@ They exist so that a visitor can open the actual output of `dsh-redteam` instead
 looking at screenshots of it: the report the agent produced, the PDF/DOCX the plugin
 exported, the checksums, the evidence register and the bundle a client would receive.
 
-The set is **current output, not an archive**: it was re-rendered on 2026-11-29 by
-`dsh-redteam` 1.4.0 from the stored engagement state, so it shows the 1.4.0
+The set is **current output, not an archive**: it was re-rendered on 2026-11-30 by
+`dsh-redteam` 1.5.0 from the stored engagement state, so it shows the 1.5.0
 findings-first HTML brief with `F-01`-style display ids, the evidence register, the
 audit trail and `findings/findings.sarif`.
 
@@ -51,9 +51,9 @@ plugin's output; do not edit them.
 | Client field | `Local training range` |
 | Mode | DEFAULT (Standard) |
 | Date | 2026-11-27 (engagement) |
-| Rendered | 2026-11-29 by `dsh-redteam` 1.4.0 |
+| Rendered | 2026-11-30 by `dsh-redteam` 1.5.0 |
 | Target | `http://192.168.100.101:8081/` on a private lab network |
-| Plugin | `dsh-redteam` 1.4.0 |
+| Plugin | `dsh-redteam` 1.5.0 |
 | Findings | 3 — 1 critical, 1 high, 1 medium |
 | Evidence | 10 records, 10 KB |
 
@@ -63,7 +63,7 @@ flag layout under `/home/support` and `/root`; the engagement used only syntheti
 flags. No production system was touched.
 
 The Russian set was rendered by the same plugin from the same stored engagement
-state in its `ru` locale on 2026-11-29. It is not a hand translation and was not
+state in its `ru` locale on 2026-11-30. It is not a hand translation and was not
 edited after rendering.
 
 ## Sanitization

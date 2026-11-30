@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team mode and planning — dsh-redteam field manual</title>
-<meta name="description" content="The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.">
+<meta name="description" content="The 18-task auto workflow, fifteen roles, seventeen lanes, result QC and reruns, delegation limits, and what to do when an agent stalls.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Team mode and planning — dsh-redteam field manual">
-<meta property="og:description" content="The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.">
+<meta property="og:description" content="The 18-task auto workflow, fifteen roles, seventeen lanes, result QC and reruns, delegation limits, and what to do when an agent stalls.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 11 of the dsh-redteam field manual: Team mode and planning">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Team mode and planning — dsh-redteam field manual">
-<meta name="twitter:description" content="The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.">
+<meta name="twitter:description" content="The 18-task auto workflow, fifteen roles, seventeen lanes, result QC and reruns, delegation limits, and what to do when an agent stalls.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 11 of the dsh-redteam field manual: Team mode and planning">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html",
       "name": "Team mode and planning — dsh-redteam field manual",
-      "description": "The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.",
+      "description": "The 18-task auto workflow, fifteen roles, seventeen lanes, result QC and reruns, delegation limits, and what to do when an agent stalls.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-11-30",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/11-team-mode.html#article",
       "headline": "Team mode and planning — dsh-redteam field manual",
-      "description": "The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.",
+      "description": "The 18-task auto workflow, fifteen roles, seventeen lanes, result QC and reruns, delegation limits, and what to do when an agent stalls.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-11-30",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.4.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.5.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.4.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.4.0</span>
+        <span class="header-cta-label">Download v1.5.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.5.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 11</a></p>
       <h1>Team mode and planning</h1>
-      <p class="article-deck">The plan, the deterministic critic, role-based team tasks, blocked_by dependencies, write scopes, delegation prompts, and what to do when an agent stalls.</p>
+      <p class="article-deck">The 18-task auto workflow, fifteen roles, seventeen lanes, result QC and reruns, delegation limits, and what to do when an agent stalls.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>7 min read</span>
+        <span>12 min read</span>
       </div>
     </div>
   </header>
@@ -262,8 +262,11 @@
       <ol>
         <li><a href="#the-plan">The plan: objective, steps, budget</a></li>
         <li><a href="#the-critic">The critic: deterministic, six checks</a></li>
-        <li><a href="#roles">Nine roles, nine phases</a></li>
+        <li><a href="#auto-plan">The auto plan: eighteen tasks, eight waves</a></li>
+        <li><a href="#roles">Fifteen roles</a></li>
+        <li><a href="#lanes">Lanes, scheduling and the ready backlog</a></li>
         <li><a href="#team-tasks">Team tasks: statuses, dependencies, write scopes</a></li>
+        <li><a href="#qc">Result QC and the rerun protocol</a></li>
         <li><a href="#delegation">Delegation, without inventing a second truth</a></li>
         <li><a href="#when-an-agent-fails">When an agent fails or a task is blocked</a></li>
         <li><a href="#closing-the-team">Closing the plan and the team</a></li>
@@ -327,7 +330,7 @@
           <text class="num" x="12" y="84">1</text>
           <text class="sub" x="34" y="84">create objective + steps + maxParallel</text>
           <text class="num" x="12" y="108">2</text>
-          <text class="sub" x="34" y="108">plan roles/phases → tasks t-01…, dependencies, write scopes</text>
+          <text class="sub" x="34" y="108">auto plan (default): 18 tasks, 15 roles, lanes; or explicit roles/phases</text>
           <text class="num" x="12" y="132">3</text>
           <text class="sub" x="34" y="132">publish:true → native tasks in dependency order (blocked_by)</text>
           <text class="num" x="12" y="156">4</text>
@@ -349,28 +352,62 @@
         <figcaption><b>Figure 11.1</b> — Plan → tasks → delegation → critic. The critic runs before reporting, and its verdict is the last gate before the engagement is closed.</figcaption>
       </figure>
 
-      <h2 id="roles">Nine roles, nine phases</h2>
-      <p><code>pentest_team action: "plan"</code> builds tasks from the roles and phases you select; both default to the full set. A role supplies the objective, tools, stop conditions, deliverable and write scope that go into the delegation prompt.</p>
+      <h2 id="auto-plan">The auto plan: eighteen tasks, eight waves</h2>
+      <p>1.5 changes the default. <code>pentest_team action: "plan"</code> with no <code>roles</code> or <code>phases</code> payload now builds the exported <code>AUTO_WORKFLOW</code>: <strong>18 tasks</strong> in <strong>eight waves</strong>, across fifteen roles and a <strong>single root</strong>. Starting an engagement seeds it automatically and mirrors it into the planner; the Team tab opens on a real board instead of an empty one.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Role</th><th>Primary phase</th><th>Covers</th></tr></thead>
+          <thead><tr><th>Wave</th><th>Tasks</th><th>What the wave establishes</th></tr></thead>
           <tbody>
-            <tr><td><code>lead</code> — Engagement lead</td><td>pre-engagement</td><td>pre-engagement, reporting</td></tr>
-            <tr><td><code>recon</code> — Reconnaissance</td><td>recon</td><td>recon</td></tr>
-            <tr><td><code>network</code> — Service enumeration</td><td>enumeration</td><td>enumeration, lateral-movement</td></tr>
-            <tr><td><code>web-api</code> — Web and API tester</td><td>vulnerability-analysis</td><td>vulnerability-analysis, exploitation</td></tr>
-            <tr><td><code>exploitation</code> — Exploitation</td><td>exploitation</td><td>exploitation</td></tr>
-            <tr><td><code>privesc-ad</code> — Privilege escalation / AD</td><td>privilege-escalation</td><td>privilege-escalation, lateral-movement, post-exploitation</td></tr>
-            <tr><td><code>cloud</code> — Cloud / post-exploitation</td><td>post-exploitation</td><td>post-exploitation</td></tr>
-            <tr><td><code>evidence-qc</code> — Evidence reviewer</td><td>reporting</td><td>reporting</td></tr>
-            <tr><td><code>reporting</code> — Reporting</td><td>reporting</td><td>reporting</td></tr>
+            <tr><td><code>scope</code></td><td><code>t-01</code> scoping</td><td>Authorization, scope baseline, RoE, test window, rates and success criteria</td></tr>
+            <tr><td><code>recon-1</code></td><td><code>t-02</code> domains ∥ <code>t-03</code> IPs/CIDRs → <code>t-04</code> validator</td><td>Names, DNS, certificate transparency, ASN/netblocks and liveness, then a QC gate</td></tr>
+            <tr><td><code>recon-2</code></td><td><code>t-05</code> web ∥ <code>t-06</code> APIs → <code>t-07</code> validator</td><td>Live HTTP surface and API inventory, then a QC gate</td></tr>
+            <tr><td><code>enum</code></td><td><code>t-08</code> network</td><td>Services, versions, shares and directory data at a safe rate</td></tr>
+            <tr><td><code>analysis</code></td><td><code>t-09</code> analysis → <code>t-10</code> independent verifier → <code>t-11</code> validator</td><td>WSTG web/API analysis, a second opinion, then the QC gate</td></tr>
+            <tr><td><code>exploit</code></td><td><code>t-12</code> exploit research → <code>t-13</code> exploitation</td><td>Advisory/Exploit-DB matching and the minimum-impact authorized proof</td></tr>
+            <tr><td><code>impact</code></td><td><code>t-14</code> privesc → <code>t-15</code> lateral → <code>t-16</code> post-exploitation/cloud</td><td>Escalation, reach and impact, each with cleanup</td></tr>
+            <tr><td><code>report</code></td><td><code>t-17</code> evidence QC → <code>t-18</code> reporting</td><td>Independent evidence review, then the final report set</td></tr>
           </tbody>
         </table>
       </div>
-      <p>When <code>evidence-qc</code> and <code>reporting</code> are both selected, a QC task is inserted before the reporting task — an independent check that did not execute the work. The team defaults to safe mode, has at most 50 tasks, 9 roles and 8 parallel tasks, and distributes a default budget of 500 tools, 1,000,000 tokens and 480 minutes evenly across tasks.</p>
+      <p>The blueprint is exported as <code>AUTO_WORKFLOW</code>, its role list as <code>AUTO_ROLE_IDS</code>, and its dependencies are keys that <code>plan()</code> converts to <code>t-NN</code> ids. Every task carries a role, phase, lane, wave, owner, priority, budget slice, deliverable and evidence requirements; there is exactly one root (<code>t-01</code>) and no cycle. <code>maxParallel</code> defaults to <strong>4</strong>, and the board budget (default 500 tools, 1,000,000 tokens and 480 minutes) is split evenly across the tasks.</p>
+      <p>An explicit <code>roles</code>/<code>phases</code> plan still exists: it is one task per PTES phase, uses only the roles you select, inserts an evidence-QC task before reporting, and defaults to <code>maxParallel</code> 3. It can replace the auto board only while the board is <em>pristine</em> — once a task has started, has a result, a rerun or a handoff, <code>plan()</code> refuses and you must close the team first. That is what lets the engine seed a board at engagement start without taking away the operator's choice of a smaller explicit board.</p>
+
+      <h2 id="roles">Fifteen roles</h2>
+      <p><code>TEAM_ROLES</code> contains fifteen roles; each supplies the objective, tools, evidence requirements, stop conditions, deliverable and write scope that the delegation prompt reproduces. The six added in 1.5 are <code>scoping</code>, <code>recon-domains</code>, <code>recon-ips</code>, <code>vuln-verifier</code>, <code>exploit-researcher</code> and <code>result-validator</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Primary phase</th><th>Owns / purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>lead</code></td><td>pre-engagement</td><td>Engagement ownership, phase gates, blocker arbitration, final critic</td></tr>
+            <tr><td><code>scoping</code></td><td>pre-engagement</td><td>Authorization, scope baseline, exclusions, RoE, test window, contacts, rates, success criteria</td></tr>
+            <tr><td><code>recon-domains</code></td><td>recon</td><td>FQDNs, subdomains, DNS records, certificate transparency, WHOIS, related domains</td></tr>
+            <tr><td><code>recon-ips</code></td><td>recon</td><td>IPs, CIDRs, ASN/netblocks, reverse DNS, ownership, low-rate liveness; one task owns the <code>ips</code> and <code>cidrs</code> lanes</td></tr>
+            <tr><td><code>recon</code></td><td>recon</td><td>Web/HTTP surface: live endpoints, titles, servers and technologies</td></tr>
+            <tr><td><code>network</code></td><td>enumeration</td><td>Services, versions, shares and directory data at a safe rate</td></tr>
+            <tr><td><code>web-api</code></td><td>vulnerability-analysis</td><td>WSTG web/API analysis and API discovery</td></tr>
+            <tr><td><code>vuln-verifier</code></td><td>vulnerability-analysis</td><td>Independent second analysis, exploitability, chained findings, false-positive list</td></tr>
+            <tr><td><code>exploit-researcher</code></td><td>exploitation</td><td>CVE/advisory/KEV/Exploit-DB/Metasploit search, PoC selection, exact runnable plan</td></tr>
+            <tr><td><code>exploitation</code></td><td>exploitation</td><td>Minimum-impact authorized proof of verified findings</td></tr>
+            <tr><td><code>privesc-ad</code></td><td>privilege-escalation</td><td>Privilege escalation, Active Directory and lateral movement</td></tr>
+            <tr><td><code>cloud</code></td><td>post-exploitation</td><td>Post-exploitation and cloud impact, data classes, cleanup</td></tr>
+            <tr><td><code>result-validator</code></td><td>recon</td><td>QC gate after every recon/analysis wave: completion, quality, missing tools, crashes, rerun requests</td></tr>
+            <tr><td><code>evidence-qc</code></td><td>reporting</td><td>Last independent evidence, scope and mapping review before reporting</td></tr>
+            <tr><td><code>reporting</code></td><td>reporting</td><td>Final report set, evidence package and completion checklist</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A task stores the role <em>id</em>, never a copy of the role, so a definition change applies to every board. The owner defaults to the role id, which is why <code>status</code> never reports an unowned task; <code>reassign</code> and <code>handoff</code> replace the owner and keep an ownership trail. Roles are frozen, and the caps bound a board at 64 tasks, 20 roles and 8 parallel tasks.</p>
+
+      <h2 id="lanes">Lanes, scheduling and the ready backlog</h2>
+      <p>The auto plan uses <strong>17 lanes</strong>: <code>scoping</code>, <code>domains</code>, <code>ips</code>, <code>cidrs</code>, <code>validation</code>, <code>web</code>, <code>apis</code>, <code>enumeration</code>, <code>analysis</code>, <code>verification</code>, <code>research</code>, <code>exploitation</code>, <code>privesc</code>, <code>lateral</code>, <code>impact</code>, <code>qc</code> and <code>reporting</code>. A task contributes to one or two lanes — <code>recon-ips</code> appears in <code>ips</code> and <code>cidrs</code> — and a lane lists a task at most once.</p>
+      <p><code>status</code> is the scheduling view, not prose. It returns <code>parallel {current, max, slots}</code>, a deterministically sorted <code>ready</code> backlog (pending, all dependencies done, ordered by priority, phase and id), <code>next</code>/<code>nextTask</code> limited to the free slots, and per-lane progress and counts. The expected progression is the workflow itself: <code>t-01</code>; then <code>t-02, t-03</code> in parallel; <code>t-04</code>; <code>t-05, t-06</code>; <code>t-07</code>; then <code>t-08 → t-09 → t-10 → t-11 → t-12 → t-13 → t-14 → t-15 → t-16 → t-17 → t-18</code>. When no slot is free, <code>next</code> is empty even if tasks are ready.</p>
+      <div class="callout warn">
+        <span class="k">Lanes are advisory</span>
+        <p><code>ready</code> and <code>next</code> tell the lead what <em>can</em> run in parallel; nothing enforces that a subagent is actually spawned, and <code>maxParallel</code> caps started tasks, not processes. The board is truthful only if the lead starts, updates and closes tasks as the work happens.</p>
+      </div>
 
       <h2 id="team-tasks">Team tasks: statuses, dependencies, write scopes</h2>
-      <p><code>pentest_team</code> actions are <code>plan</code>, <code>status</code>, <code>add</code>, <code>update</code>, <code>focus</code>, <code>reassign</code>, <code>handoff</code>, <code>prompt</code> and <code>close</code>. A task carries <code>title</code>, <code>role</code>, <code>phase</code>, <code>status</code>, <code>dependencies</code>, <code>owner</code>, <code>focus</code>, <code>writeScopes</code>, <code>priority</code>, <code>budget</code>, <code>deliverable</code>, a generated <code>prompt</code> and a <code>handoffs</code> history.</p>
+      <p><code>pentest_team</code> actions are <code>plan</code>, <code>status</code>, <code>add</code>, <code>update</code>, <code>focus</code>, <code>reassign</code>, <code>handoff</code>, <code>prompt</code> and <code>close</code>. A task carries <code>title</code>, <code>role</code>, <code>phase</code>, <code>lane</code>/<code>lanes</code>, <code>wave</code>, <code>status</code>, <code>dependencies</code>, <code>owner</code>, <code>focus</code>, <code>writeScopes</code>, <code>priority</code>, <code>budget</code>, <code>deliverable</code>, <code>evidenceRequirements</code>, a normalized <code>result</code>, <code>reruns</code>, a generated <code>prompt</code> and a <code>handoffs</code> history.</p>
       <p>Task statuses are <code>pending</code>, <code>in_progress</code>, <code>review</code>, <code>done</code> and <code>blocked</code>, with a stricter graph than the plan: <code>pending</code> → <code>in_progress</code> or <code>blocked</code>; <code>in_progress</code> → <code>pending</code>, <code>review</code> or <code>blocked</code>; <code>review</code> → <code>in_progress</code>, <code>done</code> or <code>blocked</code>. New tasks must start <code>pending</code>. Entering <code>in_progress</code>, <code>review</code> or <code>done</code> requires every dependency to be <code>done</code> — a blocked upstream task therefore blocks its dependents, and that is visible in <code>status</code>'s <code>blockedReasons</code> and <code>ready</code> flags.</p>
       <p>Dependencies are validated against cycles and self-reference when the task is created or updated, and <code>maxParallel</code> is enforced on entry to <code>in_progress</code>. An active task needs an owner: if you start one without naming an owner, the role becomes the owner, and two active tasks cannot share an owner. Write scopes default to <code>deliverables/</code> for every role; up to 32 scopes of 200 characters each can be declared, and the doctrine is explicit that two agents may never hold the same scope at once. Order the dependent task after its blocker rather than hoping the scheduler is polite.</p>
 
@@ -408,8 +445,31 @@
         <figcaption><b>Figure 11.2</b> — Task statuses. <code>blocked</code> is reachable from the three active states and returns to <code>pending</code> or <code>in_progress</code>; dependents stay unready meanwhile.</figcaption>
       </figure>
 
+      <h2 id="qc">Result QC and the rerun protocol</h2>
+      <p>A finished task is classified before it is trusted. <code>RESULT_CLASSIFICATIONS</code> is frozen at six values — <code>complete</code>, <code>partial</code>, <code>failed</code>, <code>timed-out</code>, <code>missing-wordlist</code> and <code>error</code> — and <code>classifyResult</code> applies a fixed precedence: timeout, missing wordlist, crash/error, non-zero exit, explicit partial, then a valid explicit classification, exit zero, output without a completion signal (<code>partial</code>) and finally <code>failed</code>. The normalized result keeps <code>classification</code>, <code>complete</code>, <code>reasons</code>, <code>evidenceComplete</code>, <code>evidenceIds</code>, <code>command</code> and <code>needsRerun</code>; the raw output is not stored on the task.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Classification</th><th>Meaning</th><th>Next step</th></tr></thead>
+          <tbody>
+            <tr><td><code>complete</code></td><td>Succeeded, covered the deliverable and has evidence</td><td>Review, then <code>done</code></td></tr>
+            <tr><td><code>partial</code></td><td>Truncated, incomplete or not the full deliverable</td><td>Rerun or record the gap</td></tr>
+            <tr><td><code>failed</code></td><td>Non-zero exit or a negative completion signal</td><td>Diagnose, then rerun the exact argv</td></tr>
+            <tr><td><code>timed-out</code></td><td>Hit the timeout (exit 124 maps here)</td><td>Rerun with a justified budget change</td></tr>
+            <tr><td><code>missing-wordlist</code></td><td>Could not start or finish for a missing list</td><td>Resolve the list, then rerun</td></tr>
+            <tr><td><code>error</code></td><td>Crash, exception or non-normal tool error</td><td>Fix the cause before another run</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Evidence completeness is part of the verdict.</strong> <code>evidenceComplete</code> needs both a recorded command/argv and at least one evidence id, and a “complete” result without evidence still has <code>needsRerun</code> true. That closes the obvious cheat: a worker cannot mark a task done on a claim.</p>
+      <p><strong>Reruns are specific.</strong> A rerun request must carry the <em>exact</em> argv array (tool, arguments and target), a reason, a non-complete classification and the evidence the rerun must capture. A missing or empty argv, a generic “retry”/“try again”, control characters and a <code>complete</code> classification are all rejected. Only a task whose role is <code>result-validator</code>, <code>evidence-qc</code> or <code>lead</code> may request one, the request is appended to <code>task.reruns</code> (capped at 20), and the task returns to <code>in_progress</code> so the rerun can actually run. The protocol is exported as <code>QC_PROTOCOL</code> and repeated in every delegation prompt: review the deliverable against evidence, check completion, classify, pass only complete and evidence-backed work, otherwise request the exact rerun, and send facts/assets back to the root with their graph links.</p>
+      <div class="callout warn">
+        <span class="k">Implemented and tested, not yet wired to the tool surface</span>
+        <p><code>classifyResult</code>, <code>recordResult</code>, <code>rerunRequest</code> and <code>requestRerun</code> are exported and covered by the suite, and the task state stores the classification. The <code>pentest_team</code> action set does not yet accept a recorded result or a rerun request, so today the board shows the QC fields in state while the lead records the outcome through the task update path. The contract is ready for the engine actions to be connected without changing the team module.</p>
+      </div>
+
 <h2 id="delegation">Delegation, without inventing a second truth</h2>
-      <p>The doctrine's sequence is six steps: read the plan and team status; create each parallel-ready task with acceptance criteria, write scopes and <code>blocked_by</code> ids; start each agent with the generated role prompt naming its task id, scope, budget and deliverables; poll <code>team_task_list</code> and the critic rather than the agents' prose; require every agent to claim and complete through <code>team_task_update</code> and report facts and evidence ids; close with the critic verdict and <code>pentest_complete_engagement</code>.</p>
+      <p>The doctrine's sequence is six steps: read the plan and team status; create each parallel-ready task with acceptance criteria, write scopes and <code>blocked_by</code> ids — or let the auto plan create all eighteen; start each agent with the generated role prompt naming its task id, lane, scope, budget and deliverables; poll <code>team_task_list</code> and the critic rather than the agents' prose; require every agent to claim and complete through <code>team_task_update</code>, report facts and evidence ids, and keep the result classification honest; close with the critic verdict and <code>pentest_complete_engagement</code>. The auto plan's prompts each end with the intent-discipline rule, so a lane cannot hand back an orphan fact or an asset with no discovering fact.</p>
+      <p>Starting the engagement already seeded the board, so the usual call is <code>{ "action": "plan", "auto": true }</code> only when you want to re-derive it explicitly; the default <code>{}</code> builds the same eighteen tasks. The plan is mirrored into the planner, so the Team tab has a plan objective, steps, budgets and a critic from the first minute.</p>
       <p><code>action: "prompt"</code> returns the complete delegation prompt plus a payload for native task creation. With <code>publish: true</code> on <code>plan</code> or <code>prompt</code>, the plugin also creates native Agent Teams tasks in dependency order, maps <code>blockedBy</code> to the native ids and passes the write scopes — but only when Agent Teams is enabled for the session. Otherwise it returns a warning and keeps the local team plan, which is the authoritative board either way.</p>
       <pre><code>{ "action": "plan", "publish": true,
   "roles": ["lead", "recon", "web-api", "evidence-qc", "reporting"],
@@ -433,6 +493,9 @@
       <div class="takeaways">
         <h2>What good looks like</h2>
         <ul>
+          <li>The 18-task auto workflow is the default board: eight waves, fifteen roles, one root and <code>maxParallel</code> 4; an explicit roles/phases plan replaces it only while it is pristine.</li>
+          <li><code>ready</code>/<code>next</code> drive the fan-out: start only what the free slots can hold, and read per-lane progress instead of guessing.</li>
+          <li>A finished task is classified before it is trusted; only complete and evidence-backed work passes, and a rerun names the exact argv, the reason and the evidence it must capture.</li>
           <li>A plan with an objective, ordered steps, real owners, a parallel limit and a budget you actually consume against.</li>
           <li>One task per step, one accountable owner, dependencies declared as <code>blocked_by</code> instead of assumed.</li>
           <li>Write scopes that do not overlap while two agents are active.</li>
@@ -494,7 +557,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.4.0 · site updated <time datetime="2026-11-29">2026-11-29</time></p>
+      <p class="footer-meta">dsh-redteam v1.5.0 · site updated <time datetime="2026-11-30">2026-11-30</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

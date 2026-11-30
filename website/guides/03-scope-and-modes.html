@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scope, RoE and security modes — dsh-redteam field manual</title>
-<meta name="description" content="Targets, exclusions, the Rules of Engagement gate, the AI scope draft, DEFAULT versus SAFE.">
+<meta name="description" content="Targets, exclusions, the versioned draft save versus Start, the Rules of Engagement gate, the AI scope draft and DEFAULT versus SAFE.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/03-scope-and-modes.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Scope, RoE and security modes — dsh-redteam field manual">
-<meta property="og:description" content="Targets, exclusions, the Rules of Engagement gate, the AI scope draft, DEFAULT versus SAFE.">
+<meta property="og:description" content="Targets, exclusions, the versioned draft save versus Start, the Rules of Engagement gate, the AI scope draft and DEFAULT versus SAFE.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/03-scope-and-modes.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 03 of the dsh-redteam field manual: Scope, RoE and security modes">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scope, RoE and security modes — dsh-redteam field manual">
-<meta name="twitter:description" content="Targets, exclusions, the Rules of Engagement gate, the AI scope draft, DEFAULT versus SAFE.">
+<meta name="twitter:description" content="Targets, exclusions, the versioned draft save versus Start, the Rules of Engagement gate, the AI scope draft and DEFAULT versus SAFE.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 03 of the dsh-redteam field manual: Scope, RoE and security modes">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/03-scope-and-modes.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/03-scope-and-modes.html",
       "name": "Scope, RoE and security modes — dsh-redteam field manual",
-      "description": "Targets, exclusions, the Rules of Engagement gate, the AI scope draft, DEFAULT versus SAFE.",
+      "description": "Targets, exclusions, the versioned draft save versus Start, the Rules of Engagement gate, the AI scope draft and DEFAULT versus SAFE.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-11-30",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/03-scope-and-modes.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/03-scope-and-modes.html#article",
       "headline": "Scope, RoE and security modes — dsh-redteam field manual",
-      "description": "Targets, exclusions, the Rules of Engagement gate, the AI scope draft, DEFAULT versus SAFE.",
+      "description": "Targets, exclusions, the versioned draft save versus Start, the Rules of Engagement gate, the AI scope draft and DEFAULT versus SAFE.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-11-30",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.4.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.5.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.4.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.4.0</span>
+        <span class="header-cta-label">Download v1.5.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.5.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 03</a></p>
       <h1>Scope, RoE and security modes</h1>
-      <p class="article-deck">Targets, exclusions, the Rules of Engagement gate, the AI scope draft, DEFAULT versus SAFE.</p>
+      <p class="article-deck">Targets, exclusions, the versioned draft save versus Start, the Rules of Engagement gate, the AI scope draft and DEFAULT versus SAFE.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>9 min read</span>
+        <span>10 min read</span>
       </div>
     </div>
   </header>
@@ -261,6 +261,7 @@
       <h2>On this page</h2>
       <ol>
         <li><a href="#scope-fields">Scope fields and matching</a></li>
+        <li><a href="#draft-save">Saving a draft, then starting</a></li>
         <li><a href="#roe">The Rules of Engagement</a></li>
         <li><a href="#expansion">Scope expansion after a discovery</a></li>
         <li><a href="#ai-draft">The AI scope draft</a></li>
@@ -304,11 +305,32 @@
         </table>
       </div>
       <p>Five rules decide the edge cases. An empty scope means no active testing, not "everything allowed". The four cloud metadata addresses (<code>169.254.169.254</code>, <code>100.100.100.200</code>, <code>metadata.google.internal</code>, <code>metadata.google.com</code>) are refused even if someone puts them in scope. Only <code>http:</code> and <code>https:</code> reach the browser and HTTP client; <code>file:</code>, <code>data:</code>, <code>javascript:</code>, <code>chrome:</code>, <code>devtools:</code> and <code>view-source:</code> are refused. When the runtime is Docker, a tool target of <code>localhost</code>, <code>127.0.0.0/8</code> or <code>::1</code> is refused before execution, because inside the container it would address the container rather than the Host. And exclusions are not a hint: a range that merely touches an excluded range is out.</p>
-      <p>Scope can be supplied when the engagement is created — <code>pentest_start_engagement</code> takes <code>targets</code>, <code>cidrs</code>, <code>domains</code> and <code>exclusions</code> — but after that, replacing it is operator-only. An agent call to <code>pentest_scope</code> without <code>target</code> is refused by design, and the rejection is audited. A scope save replaces the whole object rather than merging, so review all four fields before you press save. The one agent path that can change the boundary is a discovery expansion, described next.</p>
+      <p>Scope can be supplied when the engagement is created — <code>pentest_start_engagement</code> takes <code>targets</code>, <code>cidrs</code>, <code>domains</code> and <code>exclusions</code> — and it can be prepared before that with <code>pentest_save_scope</code>, described next. Once the engagement is live, replacing the boundary is operator-only: an agent call to <code>pentest_scope</code> without <code>target</code> is refused by design, and the rejection is audited. A replacement replaces the whole object rather than merging, so review all four fields before you press save. The one agent path that can change an active boundary is a discovery expansion, described later in this chapter.</p>
       <figure>
-        <img src="../assets/img/scope-light.png" width="820" height="1000" alt="Scope and RoE drawer with the engagement name, client, the Build scope with AI prompt and its four filled scope fields, Save scope, the applied scope-expansion records and the engagement controls" decoding="async">
-        <figcaption><b>Figure 1. The Scope &amp; RoE drawer</b> (1.3.0 capture, 28 November 2026). <strong>Build scope with AI</strong> fills the four fields from one prompt but applies nothing: you still review targets, exclusions, CIDR ranges and domains and press <strong>Save scope</strong>. Below them the discovery-expansion record shows what the agent proposed and what was applied inside an authorized root, with provenance; <strong>Accept and start</strong> — the authorization checkbox — is the control that records acceptance, which this session had already given (the header reads <em>RoE accepted</em>). Acceptance unlocks the mode switch and gated phases and survives a later scope edit.</figcaption>
+        <img src="../assets/img/scope-15-dark.png" width="820" height="1150" alt="Scope and engagement drawer in dark theme with the engagement name, client, the Build scope with AI prompt and its four filled scope fields, separate Save scope and Start engagement buttons, and the pending and applied discovery expansions" decoding="async">
+        <figcaption><b>Figure 1. The Scope &amp; engagement drawer</b> (1.5.0 capture, 30 November 2026, dark theme). <strong>Build scope with AI</strong> fills the four fields from one prompt but applies nothing: you still review targets, exclusions, CIDR ranges and domains. 1.5 separates the two operator actions — <strong>Save scope</strong> stores a draft and starts nothing (the green banner and the <em>Draft</em> chip record the timestamp and the scope version, <code>v4</code> here), while <strong>Start engagement</strong> begins the engagement. Below the fields the discovery-expansion record shows what the agent proposed and what was applied inside an authorized root, with provenance and confidence: one <code>partner.acme.test</code> proposal still waits for approval and one <code>cdn.acme.test</code> discovery was applied. Acceptance unlocks the mode switch and gated phases and survives a later scope edit, but it is not the same action as saving the scope. The Acme lab data is synthetic.</figcaption>
       </figure>
+
+      <h2 id="draft-save">Saving a draft, then starting</h2>
+      <p>1.5 splits the two actions that used to be one. <strong>Save scope</strong> stores the engagement name, client and the four scope lists as a <em>draft</em>: it does not start the engagement, does not launch the agent and does not require the RoE to be accepted first. That makes it usable for preparing a statement of work, or for reviewing a target list with someone else, before any testing begins. <strong>Start engagement</strong> is the separate action that begins the run; it needs at least one target, CIDR or domain and, once the RoE is accepted, launches the native Red Team agent.</p>
+      <p>The same contract is available to the agent as the 55th tool, <code>pentest_save_scope</code>, with the engagement <code>name</code> required and optional <code>client</code>, <code>targets</code>, <code>cidrs</code>, <code>domains</code> and <code>exclusions</code>. An agent may draft a new scope; it is refused on an active or stopped engagement, so the review-and-start decision stays with the operator. Every save:</p>
+      <ul>
+        <li>bumps <code>scopeVersion</code> and stamps <code>scopeSavedAt</code>;</li>
+        <li>reconciles pending scope expansions against the new boundary;</li>
+        <li>writes a <code>scope_saved</code> audit entry with the actor and time.</li>
+      </ul>
+      <p>The drawer reflects that state directly: a <em>Draft</em>, <em>Active</em>, <em>Stopped</em> or <em>Completed</em> badge, the saved timestamp and the scope version, an unsaved-changes marker, and the explicit feedback “Saved as a draft. No testing started.” While the engagement is active, Save updates the authorized scope and bumps the version instead of starting anything; while it is stopped or completed, edit the scope and restart from scratch to begin a new run. Figure 1 above shows the result: a draft at <code>v4</code>, a saved timestamp and a separate Start.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Action</th><th>Who</th><th>What it changes</th><th>What it never does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Save scope</strong> / <code>pentest_save_scope</code></td><td>Operator or agent, with an actor recorded</td><td>Stores the draft, bumps <code>scopeVersion</code>, stamps <code>scopeSavedAt</code>, reconciles expansions, audits <code>scope_saved</code></td><td>Start the engagement, launch the agent, accept the RoE or re-scope a stopped/active engagement from the agent</td></tr>
+            <tr><td><strong>Start engagement</strong></td><td>Operator only</td><td>Begins the engagement, seeds a Goal, a recon Intent, one <code>origin: scope</code> asset per entry and the 18-task team board</td><td>Accept the RoE — that is a separate attestation</td></tr>
+            <tr><td><code>pentest_scope</code> without <code>target</code></td><td>Operator only</td><td>Replaces the live scope object</td><td>Run for the agent — the call is refused and audited</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The distinction matters for the audit trail: a draft is a statement of work, not an authorization, and the trail shows the saves that led to the boundary that was actually tested. A scope proposal is reconciled on save — an entry that no longer fits the new scope is dropped, and the proposal list keeps its history instead of silently applying an old decision.</p>
 
       <h2 id="roe">The Rules of Engagement</h2>
       <p>Acceptance records the client, an emergency contact, the start and end dates, free-text constraints, a timestamp and an actor. It is per engagement, never inherited, and it is the switch that unlocks gated phases and the mode control. Three actions exist only in the operator bridge — accepting the RoE, switching the mode and resolving an approval — and the engine refuses them for any other actor. The agent's tool set contains no equivalent call.</p>
@@ -339,7 +361,7 @@
       <h2 id="ai-draft">The AI scope draft</h2>
       <p><strong>Build scope with AI</strong> turns one plain-language description into a draft: name, client, summary, targets, CIDRs, domains, exclusions, assumptions and a confidence score. It reuses the Host model route, or the explicit <code>scopeAI.provider</code> and <code>scopeAI.model</code> when set. If no route is configured, the action is unavailable and the fields remain manual.</p>
       <p>The privacy boundary is narrow and worth stating precisely: the only text sent to the model is the description you typed plus a static instruction. No engagement document, target list, graph node or credential is attached. The reply is treated as untrusted data and re-validated locally. Metadata endpoints and CIDRs covering them are removed, URLs are reduced to their origin, hostnames and CIDRs are parsed and deduplicated, lists are capped at 200 entries, assumptions at 30, and credential-looking strings are redacted before anything is shown back to you.</p>
-      <p>A draft is plain data. It fills the fields for review; nothing is saved or applied until you press <strong>Save scope</strong>, and the audit records the draft event rather than a scope change. The save is the change. No consent checkbox is needed for the prompt because it is your own text; <code>scopeAI.allowRemoteContext</code> is reported for parity with the wordlist feature, but a draft never attaches engagement data either way.</p>
+      <p>A draft is plain data. It fills the fields for review; nothing is written to the engagement until you press <strong>Save scope</strong>, which stores the versioned draft (or updates the live scope) and writes its audit entry. The save records the statement; <strong>Start</strong> is what begins testing. No consent checkbox is needed for the prompt because it is your own text; <code>scopeAI.allowRemoteContext</code> is reported for parity with the wordlist feature, but a draft never attaches engagement data either way.</p>
       <figure>
         <svg class="dgm" viewBox="0 0 760 260" role="img" aria-labelledby="fig2-title fig2-desc">
           <title id="fig2-title">How a scope draft becomes an enforced boundary</title>
@@ -380,7 +402,7 @@
           <text class="lbl" x="36" y="202">Scope check at the moment of action</text>
           <text class="sub" x="36" y="222">tool execution · browser launch and document redirects · HTTP, API discovery, requests and fuzzing · OSINT queries</text>
         </svg>
-        <figcaption><b>Figure 2.</b> The model proposes; the validator disposes. A draft that never reaches Save changes nothing, and enforcement always reads the saved scope rather than the form.</figcaption>
+        <figcaption><b>Figure 2.</b> The model proposes; the validator disposes. A draft that never reaches Save changes nothing, Save writes the versioned boundary, and enforcement always reads the saved scope rather than the form.</figcaption>
       </figure>
 
       <h2 id="modes">DEFAULT versus SAFE</h2>
@@ -434,7 +456,8 @@
         <h2>What good looks like</h2>
         <ul>
           <li>Scope has four lists; exclusions win, metadata hosts are always blocked, and an empty scope means no active testing.</li>
-          <li>The agent may supply scope when it creates the engagement, but later scope edits are operator-only and a save replaces the whole object.</li>
+          <li>Save stores a versioned, timestamped draft and starts nothing; Start is a separate operator action, and an agent save is refused on an active or stopped engagement.</li>
+          <li>The agent may supply scope when it creates the engagement, but once it is live later replacement is operator-only and a save replaces the whole object.</li>
           <li>RoE acceptance is an operator attestation that unlocks gated phases and the mode switch; it survives scope edits but is always audited.</li>
           <li>The AI scope draft sends only your typed description, validates the reply locally, and changes nothing until you press Save scope.</li>
           <li>DEFAULT is the install default; SAFE only adds approvals for intrusive categories. Both modes enforce scope, audit and evidence.</li>
@@ -500,7 +523,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.4.0 · site updated <time datetime="2026-11-29">2026-11-29</time></p>
+      <p class="footer-meta">dsh-redteam v1.5.0 · site updated <time datetime="2026-11-30">2026-11-30</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

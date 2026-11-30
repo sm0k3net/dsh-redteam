@@ -110,7 +110,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-11-30",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/articles/deepseek-harness-cybersecurity-use-cases.html#breadcrumb"
       },
@@ -130,7 +130,7 @@
       "headline": "DeepSeek Harness in cybersecurity: real use cases",
       "description": "Agents help where work is repetitive, evidence-heavy and tool-mediated. Five security use cases, each with the control that keeps the authority human.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-11-30",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -242,10 +242,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.4.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.5.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.4.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.4.0</span>
+        <span class="header-cta-label">Download v1.5.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.5.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -437,8 +437,8 @@
       <p>It is worth being precise about what the harness itself guarantees. Its sandbox bounds filesystem effects, with a deliberate <code>danger-full-access</code> mode that bypasses confinement; it does not bound network reach or process visibility. So "the agent runs sandboxed" is not a security claim on its own. The boundary is the operating-system account, the container and the network policy, and the plugin's own scope logic on top.</p>
 
       <figure>
-        <img src="../assets/img/scope-light.png" width="820" height="1000" alt="Scope and Rules of Engagement drawer with the AI scope draft, the four scope fields, the applied discovery-expansion records and the engagement controls" loading="lazy" decoding="async">
-        <figcaption><b>Scope as an object, not a paragraph.</b> Targets, CIDRs, domains and exclusions are separate fields; acceptance is a recorded operator action that unlocks gated phases, and the 1.3 drawer also shows the discoveries the agent proposed and the ones applied inside an authorized root, each with its source fact. The Rules of Engagement text is what the report later cites as authorisation.</figcaption>
+        <img src="../assets/img/scope-15-dark.png" width="820" height="1150" alt="Scope and Rules of Engagement drawer in dark theme with the AI scope draft, the four separate scope fields, separate Save scope and Start engagement actions, and the pending and applied discovery expansions" loading="lazy" decoding="async">
+        <figcaption><b>Scope as an object, not a paragraph.</b> Targets, CIDRs, domains and exclusions are separate fields, and the 1.5.0 drawer (30 November 2026, dark theme) separates saving a draft scope from starting the engagement: <em>Save scope</em> stores the draft and its version without launching anything, and the discoveries the agent proposed — one still pending approval — and the ones applied inside an authorized root appear with their source fact and confidence. Acceptance is a recorded operator action that unlocks gated phases, and the Rules of Engagement text is what the report later cites as authorisation. The Acme lab data is synthetic.</figcaption>
       </figure>
 
       <p>One more property deserves attention: <strong>authority must be unavailable to the agent, not merely discouraged.</strong> If a tool exists that can accept authorisation, switch a security mode or resolve an approval, a sufficiently creative model will eventually be talked into calling it. The robust design keeps those operations outside the agent's tool set entirely and rejects them at the engine for any actor that is not the operator. That is what <a href="dsh-redteam-plugin-guide.html">dsh-redteam</a> does with its Rules of Engagement, mode switch and approval resolution — and it is the pattern to copy, whether or not you use that plugin.</p>
@@ -496,7 +496,7 @@
 
         <div class="cta-row">
           <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
-          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.4.0</a>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.5.0</a>
           <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
         </div>
       </div>
@@ -560,7 +560,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.4.0 · site updated <time datetime="2026-11-29">2026-11-29</time></p>
+      <p class="footer-meta">dsh-redteam v1.5.0 · site updated <time datetime="2026-11-30">2026-11-30</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

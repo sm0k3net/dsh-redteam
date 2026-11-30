@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-29",
-  "generator": "dsh-redteam 1.4.0",
+  "generatedAt": "2026-11-30",
+  "generator": "dsh-redteam 1.5.0",
   "reportDate": "2026-11-27",
   "engagement": {
     "id": "RT-20261127-F11C",
@@ -26,9 +26,9 @@
     "ru"
   ],
   "artefacts": 11,
-  "provenance": "Rendered by dsh-redteam 1.4.0 on 2026-11-29 from the stored engagement state of session a93ebf0e-4a90-4823-b624-fe71293485ab (engagement RT-20261127-F11C, completed 2026-11-27T15:09:57.866Z), with draft:false and the client-facing section set. English and Russian sets were rendered by the same generator from the same state; nothing was hand-written or edited after rendering. The ten report artefacts are byte-identical to the previous 1.3.0 set because the 1.4.0 report/DOCX changes only affect findings whose title embeds a display id and asset rows, and this engagement has neither; the export bundle was rebuilt, so the report file names it carries are new.",
-  "sanitization": "Produced against an isolated, synthetic local lab. No client data, production host, real organization, domain, e-mail address, third-party personal data or credential is present. The bundle’s internal audit trail (state/engagement.json, state/audit.jsonl and process/engagement-process.md) necessarily records the maintainer’s own build paths from the recorded report-generation events; that is the local build machine, not client data. Report artefacts themselves contain no local paths. Filenames normalized for stable links; bytes unchanged.",
-  "totalBytes": 1811732,
+  "provenance": "Re-rendered by dsh-redteam 1.5.0 on 2026-11-30 from the stored engagement state of session a93ebf0e-4a90-4823-b624-fe71293485ab (engagement RT-20261127-F11C, completed 2026-11-27T15:09:57.866Z), with draft:false and the client-facing section set. English and Russian sets were rendered by the same generator from the same state; nothing was hand-written or edited after rendering. The ten report artefacts are byte-identical to the 1.4.0 set because the 1.5.0 changes are orchestration, scope and panel work and do not alter this engagement’s report rendering; the export bundle was rebuilt, so its report file names and SARIF tool version are new.",
+  "sanitization": "Produced against an isolated, synthetic local lab. No client data, production host, real organization, domain, e-mail address, third-party personal data or credential is present. The bundle’s internal audit trail (state/engagement.json, state/audit.jsonl and process/engagement-process.md) necessarily records the maintainer’s own build paths from the recorded report-generation events; that is the local build machine, not client data. Report artefacts themselves contain no local paths, and the SARIF log carries relative or URL artifact locations only. Filenames normalized for stable links; bytes unchanged.",
+  "totalBytes": 1811736,
   "files": [
     {
       "path": "reports/rt-20261127-f11c/report.md",
@@ -136,15 +136,15 @@
       "format": "zip",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 498169,
-      "sha256": "cf32019272af2edf5b6f23a27c85b0b3a26d0e052707012b97c7ad0571119764",
-      "description": "Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF, state with the full audit trail, process record, manifest and checksums."
+      "bytes": 498173,
+      "sha256": "eaa7154caf6692b1351c27a26f796d67959830ddd094cfe10a47a77c8b50af3d",
+      "description": "Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.5.0), state with the full audit trail, process record, manifest and checksums."
     }
   ],
   "bundle": {
     "path": "bundle/rt-20261127-f11c.zip",
     "entries": 26,
-    "zippedBytes": 498169,
+    "zippedBytes": 498173,
     "uncompressedBytes": 799121,
     "payloadBytes": 789981,
     "reports": 5,
@@ -152,6 +152,7 @@
     "findings": 3,
     "sarifResults": 3,
     "sarifVersion": "2.1.0",
+    "sarifToolVersion": "1.5.0",
     "auditEntries": 85,
     "toolRuns": 9
   }
