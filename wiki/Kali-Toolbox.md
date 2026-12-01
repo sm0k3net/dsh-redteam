@@ -67,6 +67,19 @@ container, so a catalog miss is visible rather than silent.
 | API | `arjun`, `paramspider` |
 | Network | `bettercap` |
 
+### What the composite tools expect (1.6.0)
+
+The catalogue is unchanged at 62 entries; the new tools use entries that were already there:
+
+- `pentest_passive_recon` needs `subfinder` (Recon).
+- `pentest_scan` resolves the profile's tools per run: `whatweb`, `nuclei`, `nikto` (Web),
+  `gobuster` (Fuzzing), `nmap` (Scanning) and `sqlmap` (Exploitation, and only when the URL carries
+  a parameter). A missing binary fails that run as `incomplete` and the rest of the profile continues.
+- `pentest_scope_enrich` and `pentest_api_spec` need no binary: enrichment uses the OSINT connectors,
+  and the spec builder reads stored discovery data.
+- Nuclei templates still need the one-time `nuclei -update-templates`; without them every nuclei run
+  returns empty and is recorded `unverified` rather than clean.
+
 ### The exploit-development toolchain (1.4.0)
 
 The exploitation category is not only offensive tooling: it carries the build path the

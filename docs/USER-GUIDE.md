@@ -142,6 +142,9 @@ renders what is in the snapshot.
   template.
 - **OSINT report** — generates the standalone Markdown/HTML/JSON intelligence report from the
   recorded data.
+- **Recent lookups** — the last eight lookups with the service that answered, the target and the
+  number of records it returned (or the error). A scope enrichment appears here as `scope-enrich`
+  with the number of candidates it considered.
 
 ### Report
 
@@ -232,7 +235,9 @@ agent may draft a scope with `pentest_save_scope` but is refused on an active or
 **Start** begins the engagement with the current scope. It needs at least one target, CIDR or
 domain and, once the RoE is accepted, launches the native Red Team agent; otherwise it starts the
 engagement and tells you to accept the RoE to launch. Starting seeds a Goal, a recon Intent and one
-*Initial scope* asset per entry, then the team board.
+*Initial scope* asset per entry, then the team board. After a successful start the drawer also fires
+`pentest_scope_enrich` for up to five authorized domains in the background: the discoveries land in
+the Assets and OSINT tabs as they arrive, and a failure is silent — the start is never blocked.
 
 **Accept and start** records the RoE (client, contact, start and end dates, notes) and is what
 unlocks gated phases and the mode switch. The agent cannot do this for you.
@@ -249,7 +254,9 @@ starting anything; while it is stopped or completed, restart from scratch to beg
 
 **Scope proposals** lists what an agent discovered and asked to add. Each entry shows the target,
 its status (`pending`, `applied`, `rejected`), the root it matched or missed, the discovering
-source (fact id, evidence id, note), confidence, reason and time. An expansion that sits inside an
+source (fact id, evidence id, note), confidence, reason and time. `pentest_scope_enrich` and
+`pentest_passive_recon` feed this list: enrichment applies in-root discoveries and proposes
+outside-root ones, passive recon appends in-root subdomains to the scope directly. An expansion that sits inside an
 authorized target/CIDR/domain root is applied automatically and appears as `applied`; anything
 outside every root waits as `pending` until you press **Approve** or **Reject**. Exclusions and
 cloud-metadata endpoints are never expandable, and the RoE acceptance is not reset.
@@ -451,29 +458,50 @@ estimated token count; a hard overrun is reported, never silently clamped. The p
 ### Recon-only engagement
 
 1. Operator: create the engagement (or ask the agent), fill scope, accept the RoE.
-2. Agent: `pentest_set_phase` → `recon`; `pentest_exec` nmap/httpx; `pentest_add_fact` per real
+2. Agent: `pentest_scope_enrich` on each authorized domain, then `pentest_passive_recon` for the
+   subdomain estate — both work before any active probe and both record what they added.
+3. Agent: `pentest_set_phase` → `recon`; `pentest_exec` nmap/httpx; `pentest_add_fact` per real
    observation; `pentest_add_asset` per host or service.
-3. Agent: `pentest_set_phase` → `enumeration`; content discovery with a resolved wordlist.
-4. Operator: review Flow and Activity; promote nothing yet.
-5. Agent: skip exploitation with a note; `pentest_complete_engagement` with `md` and `pdf`.
+4. Agent: `pentest_set_phase` → `enumeration`; content discovery with a resolved wordlist.
+5. Operator: review Flow and Activity; promote nothing yet.
+6. Agent: skip exploitation with a note; `pentest_complete_engagement` with `md` and `pdf`.
+
+### Domain root to estate (composite recon)
+
+1. `pentest_scope_enrich` once per authorized domain. The response reports how many candidates it
+   considered and how many hosts it added; in-root hosts are now scope targets *and* assets.
+2. `pentest_passive_recon` for the same domain when you want the subfinder list explicitly (it also
+   works when the web service is down) — the response carries `runId` and `factId` for the run.
+3. Read the Assets tab: every new host shows `DISCOVERED`, its origin badge and its source. In the
+   Scope drawer the applied entries and any `pending` proposal are listed separately.
+4. Anything still `pending` is outside every authorized root — decide it before the agent tests it;
+   the agent cannot approve its own proposal.
 
 ### Web application assessment
 
-1. `pentest_web_assess` for the cheap wins (headers, cookies, CSRF, exposed files).
-2. `pentest_browser` → launch, snapshot, click, fill, screenshot for the parts that need a browser:
+1. `pentest_scan` with `profile: web` for the standard sweep (whatweb, nuclei, nikto, gobuster, and
+   sqlmap only when the URL has a parameter), or `profile: deep` to include the network and API
+   passes. Read the `incomplete` count before drawing conclusions: an empty nuclei/nikto run is
+   recorded `unverified`, not clean.
+2. `pentest_web_assess` for the cheap wins (headers, cookies, CSRF, exposed files).
+3. `pentest_browser` → launch, snapshot, click, fill, screenshot for the parts that need a browser:
    JavaScript-rendered content, authenticated flows, multi-step forms.
-3. Confirm scope-restricted redirects behave (blocked attempts appear in the session log).
-4. `pentest_add_finding` per issue with WSTG ids, evidence and remediation.
-5. Attach the screenshots from the Evidence drawer, then generate the report.
+4. Confirm scope-restricted redirects behave (blocked attempts appear in the session log).
+5. `pentest_add_finding` per issue with WSTG ids, evidence and remediation.
+6. Attach the screenshots from the Evidence drawer, then generate the report.
 
 ### API audit
 
-1. `pentest_api_discover` with the base URL, optionally passing a `browserId` to merge real traffic.
-2. Read the inventory: undocumented endpoints, auth-required vs open, parameters.
-3. `pentest_api_request` for authenticated checks; the result redacts credentials.
-4. `pentest_api_fuzz` one parameter at a time, respecting the target's tolerance: start with a
+1. `pentest_api_discover` with the base URL, optionally passing a `browserId` to merge real traffic
+   — or `pentest_scan` with `profile: api`, which runs the same discovery inside a bounded budget.
+2. `pentest_api_spec` when no upstream contract exists: the discovered endpoints become an
+   OpenAPI 3.0 document (path, method, conservative response, `x-dsh-source`) captured as JSON
+   evidence for the report and for endpoint fuzzing. An upstream spec is reused, not overwritten.
+3. Read the inventory: undocumented endpoints, auth-required vs open, parameters.
+4. `pentest_api_request` for authenticated checks; the result redacts credentials.
+5. `pentest_api_fuzz` one parameter at a time, respecting the target's tolerance: start with a
    small `maxRequests` and low `ratePerSecond`, read the anomalies, then widen.
-5. Record findings; the exchanges are already in Evidence.
+6. Record findings; the exchanges are already in Evidence.
 
 ### Privilege escalation after a foothold
 
@@ -586,3 +614,12 @@ profiles, the scan quality gate, the second-opinion verifier and the chaining ru
   formats ignore images by design.
 - **Long outputs are truncated** with a marker; the full run is in the evidence vault where it
   matters.
+- **Starting an engagement enriches domains in the background.** Up to five authorized domains are
+  sent through `pentest_scope_enrich` after a successful start; this is best effort and never blocks
+  or fails the start.
+- **A profile scan is one budget.** `pentest_scan` shares a single 30–300 s budget across its
+  profile and records runs with no budget left as skipped; it sends one reachability `GET` before
+  the profile starts, so a dead host returns `target-unreachable` early.
+- **Enrichment is discovery, not verification.** A host added by `pentest_scope_enrich` or
+  `pentest_passive_recon` has a source and a timestamp but has not been scanned or fingerprinted
+  until a tool run records that.

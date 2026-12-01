@@ -78,6 +78,13 @@ or hostname:
   makes a scope mandatory (`scope-required`). Exclusions cannot be overridden, and
   `osint.enrichmentDelayMs` (default 50) paces the providers.
 
+Since 1.6.0 `pentest_scope_enrich` uses the same pipeline to grow the engagement: it enriches an
+authorized domain root, filters the discovered FQDNs/hosts/IPs against the existing targets and
+assets, re-checks each with `targetInScope`, and applies in-root discoveries through the scope
+planner (outside-root discoveries stay proposals). It is still passive — no scan and no connection to
+the target — and the OSINT tab lists it as a `scope-enrich` lookup with its candidate count. Starting
+an engagement also fires it for up to five authorized domains in the background.
+
 ## Report and OSINT tab
 
 `pentest_osint_report` renders stored facts and enrichment results as Markdown, HTML or JSON

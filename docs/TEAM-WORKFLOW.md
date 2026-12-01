@@ -349,8 +349,11 @@ supported surface is:
 Lifecycle:
 
 1. `startEngagement()` seeds an automated board by calling `team.plan(state, {})`
-   inside its existing try/catch. If the board cannot be created, the engagement
-   still starts.
+   inside its existing try/catch, through the `seedTeamState` helper. If the board
+   cannot be created, the engagement still starts. Since 1.6.0 the same helper runs
+   on `saveScope()` (a draft save), so the operator and the lead see ownership and
+   dependencies before the start; a closed board or one that has been worked is
+   left untouched, and a draft save audits `team_planned`.
 2. The board is mirrored into the planner (`planner.create`) so the Team tab has
    a plan objective, steps, budgets and critic. A pre-existing plan is not
    overwritten.

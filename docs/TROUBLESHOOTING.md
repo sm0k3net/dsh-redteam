@@ -467,6 +467,53 @@ title.
 not GET/HEAD/POST, the path looks destructive, the URL is outside scope, or `confirm` is not
 `true`. Review the `plan` result first: it states the method, URL, risk and refusal reason.
 
+## `pentest_scan` returns `target-unreachable`
+
+The profile aborts before running its tools when the 8-second reachability preflight cannot get any
+answer over HTTPS or HTTP. Check the target from the runtime that will run the scan:
+
+- In `docker` mode the container needs a route to the target; `127.0.0.1`/`localhost` is refused by
+  design (it would address the container), so use the lab's routable address.
+- A TLS-only host with a self-signed certificate is treated as reachable with a `tlsWarning`; a
+  certificate that fails the handshake still reaches the profile.
+- A host that answers only on a non-standard port needs the port in the target (`host:8443`).
+- If the target is behind a firewall that drops the preflight, there is no bypass: the tool will not
+  spend the profile budget on a host it cannot reach.
+
+## `pentest_scan` reports runs as `incomplete` or `unverified`
+
+That is the honest result, not a bug. `incomplete` covers a non-zero exit, a timeout, a connection
+error or a run skipped because the shared budget ran out (`status: "skipped"`); `unverified` covers
+empty `nuclei`/`nikto` output, which means no coverage rather than a clean target.
+
+- Raise `timeoutMs` (up to 300 000) for slow targets; the budget is shared across the whole profile.
+- Install the profile's tools (Tool manager) — a missing binary fails that run and the rest of the
+  profile continues.
+- Install nuclei templates once (`pentest_exec { tool: "nuclei", args: ["-update-templates"] }`) or
+  every nuclei run returns empty.
+- In SAFE mode a gated step (usually `sqlmap`) waits for approval and is recorded as a denial if the
+  card expires; approve it or switch the profile.
+
+## Scope enrichment added nothing
+
+`pentest_scope_enrich` returns `added: []` when the passive sources returned only hosts that are
+already scope targets or assets, when every candidate fell outside the authorized roots (those
+become `proposed`, not added), or when no OSINT connector is configured for the target's kind.
+
+- Check the response's `candidates` count and the `result` object: a zero-candidate result names the
+  connectors that answered, and an unkeyed connector returns an explicit "not configured" result
+  rather than inventing data.
+- Run `pentest_osint_enrich` for the same target to read the provenance table; the Scope drawer lists
+  any `pending` proposal that needs your decision.
+- The call is capped at 200 candidates per invocation; a large estate needs several calls per root.
+
+## The OSINT tab shows a lookup with no target
+
+Older state files may carry a `lastLookups` entry without `query`/`service`. Since 1.6.0 both the
+success and failure paths write `service`, `query` and `facts`, and the normalizer falls back to the
+stored `target`. Trigger one new lookup (or a scope enrichment) and the list refreshes; no migration
+is needed.
+
 ## Collect diagnostics
 
 Attach these to an issue; they answer most questions without a round trip.

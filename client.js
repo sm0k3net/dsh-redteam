@@ -8028,6 +8028,12 @@ RT.components.ScopeDrawer = function (props) {
         showFeedback('info', props.t('scope.startNoRoe'))
         return null
       }
+      // A domain root authorizes its subdomains; enrich it in the background so
+      // the recon team and OSINT board see the real estate without waiting.
+      var startedScope = ((value && value.state) || {}).engagement || {}
+      ;((startedScope.scope || {}).domains || []).slice(0, 5).forEach(function (domain) {
+        props.act('scopeEnrich', { target: domain }).catch(function () { /* enrichment is best effort */ })
+      })
       return launchIfAuthorized().then(function (launched) {
         setStarting(false)
         if (launched) {

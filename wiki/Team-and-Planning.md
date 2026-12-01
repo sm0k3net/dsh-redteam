@@ -7,7 +7,9 @@ critic is deterministic and the board is what the panel's Team tab renders.
 
 Since 1.5.0 the board plans itself: starting an engagement seeds a deterministic 18-task workflow
 across fifteen roles and parallel recon lanes, with owners, dependencies, a budget slice and a
-result-QC/rerun contract. The full contract is [Team workflow](Team-Workflow) (source:
+result-QC/rerun contract. Since 1.6.0 the same auto plan is seeded when a **draft scope is saved**,
+so the operator and the lead see ownership and dependencies before the engagement starts; a closed
+or already-worked board is never overwritten. The full contract is [Team workflow](Team-Workflow) (source:
 [docs/TEAM-WORKFLOW.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TEAM-WORKFLOW.md)).
 
 ## On this page

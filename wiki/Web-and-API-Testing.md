@@ -1,11 +1,40 @@
 # Web and API testing
 
 Two drawers cover web and API work across three fidelity levels: a bounded HTTP assessment, a real
-isolated Chromium session, and an API inventory with single requests and controlled fuzzing. All
-three require an accepted RoE and validate the target against scope before the first byte is sent.
+isolated Chromium session, and an API inventory with single requests and controlled fuzzing — plus,
+since 1.6.0, a profile-driven bounded scan and an OpenAPI 3.0 builder. All of them require an
+accepted RoE and validate the target against scope before the first byte is sent.
 
-On this page: web assessment · browser sessions · API discovery · single requests · fuzzing · Nuclei ·
-OOB canaries · retest replay.
+On this page: profile scans · web assessment · browser sessions · API discovery · OpenAPI builder ·
+single requests · fuzzing · Nuclei · OOB canaries · retest replay.
+
+## Profile scans
+
+`pentest_scan` runs one bounded coverage profile instead of a hand-assembled tool chain:
+
+| Profile | Tools |
+|---|---|
+| `web` | `whatweb`, `nuclei` (JSONL, tech/exposure/misconfig/cve/default-login, rate-limit 10), `nikto`, `gobuster dir` with `dir-common`, `sqlmap --batch --level 2 --risk 1 --smart` only when the URL has a query string |
+| `network` | `nmap -sV -Pn -T3 --top-ports 200` |
+| `api` | the `pentest_api_discover` inventory inside the same budget |
+| `deep` | network, then web, then api |
+
+One 30–300 s budget (default 180 s) is shared across the profile; each tool's timeout is capped by
+what is left, and a run with less than 2 s left is recorded as `skipped`, not dropped. Every run is
+classified: a non-zero exit, a timeout, a connection error, or empty `nuclei`/`nikto` output is
+`incomplete` (empty output as `unverified`), and the response returns the runs, their exit codes,
+run/fact ids and the `incomplete` count. A WAF, `403` or `429` symptom triggers exactly one retry at
+a lower rate (`nuclei -rate-limit 2 -retries 0`, `gobuster -t 2`).
+
+A preflight `GET` (8 s) decides reachability first: a host that does not answer returns
+`target-unreachable` with an empty run list instead of consuming the budget. The preflight itself is
+not a scope-checked tool run, so pass only in-scope targets if your RoE treats any contact as
+testing. Because the profile's tools all run through `pentest_exec`, scope, argv scope, the
+DEFAULT/SAFE gate and the audit trail apply unchanged — `sqlmap` is exploitation-class and waits
+for the operator in SAFE mode.
+
+Read the `incomplete` count before writing a conclusion: a zero-result scan is inconclusive, never
+clean.
 
 ## Web assessment
 
@@ -91,6 +120,22 @@ status, parameters and whether auth appears required; spec title/version and Gra
 above it. Endpoints become `api-endpoint` assets plus a fact, and the result is captured as
 evidence. `maxRequests` bounds the budget (default 120).
 
+## OpenAPI builder
+
+`pentest_api_spec` turns the stored discovery inventory into an OpenAPI 3.0 document when the target
+ships no contract (or a partial one):
+
+- every endpoint (up to 500) becomes a path with its method, a bounded summary, a conservative
+  `default` response ("Observed during authorized discovery; schema unknown.") and `x-dsh-source`;
+- the document carries `openapi: 3.0.3`, an `info` block naming the engagement, a `servers` entry,
+  `x-dsh-generated`, `x-dsh-endpoints` and `x-dsh-methods`;
+- an upstream specification parsed during discovery is reused as-is, never replaced by the inferred
+  one;
+- the spec is stored in the API state and captured as JSON evidence, so endpoint fuzzing, review and
+  the report cite the same artifact.
+
+It sends no requests. With no endpoints and no upstream spec the call fails with a clear message.
+
 ## Single scoped requests
 
 `pentest_api_request` sends one request for authenticated testing: method, URL, headers, body,
@@ -147,6 +192,7 @@ An API audit looks like this:
 ```text
 pentest_api_discover { baseUrl: "https://app.example/api/", browserId: "br_…", probeLimit: 40, maxRequests: 80 }
 pentest_api_request  { method: "GET", url: "https://app.example/api/v1/me", headers: { "Authorization": "Bearer …" } }
+pentest_api_spec     { baseUrl: "https://app.example/api/" }
 pentest_api_fuzz     { url: "https://app.example/api/v1/items?id=1", location: "query", parameter: "id",
                        category: "sqli", maxRequests: 40, ratePerSecond: 5, concurrency: 2 }
 ```

@@ -37,6 +37,7 @@
 **Project**
 - [Contributing](Contributing)
 - [Roadmap](Roadmap)
+- [Release notes 1.6.0](Release-Notes-1.6.0)
 - [Release notes 1.5.0](Release-Notes-1.5.0)
 - [Release notes 1.4.0](Release-Notes-1.4.0)
 - [Release notes 1.3.0](Release-Notes-1.3.0)

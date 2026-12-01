@@ -1124,3 +1124,30 @@ test('scope can be saved as draft and started separately with bootstrap assets/i
   assert.ok(state.nodes.some(node => node.type === 'intent' && node.phase === 'recon'))
   assert.ok(state.team && state.team.tasks.length > 0)
 })
+
+test('API specification builds from discovered endpoints', () => {
+  const sessionId = 'api-spec-engine'
+  engine.startEngagement(sessionId, { name: 'API spec', scope: { targets: ['127.0.0.1'], domains: [] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'Acme' }, 'operator')
+  const state = engine.stateOf(sessionId)
+  state.api.endpoints = [{ path: '/api/items/{id}', method: 'get', source: 'openapi' }, { path: '/api/login', method: 'post' }]
+  const built = engine.apiSpec(sessionId, {}, 'agent')
+  assert.equal(built.ok, true)
+  assert.ok(built.spec.paths['/api/items/{id}'])
+  assert.ok(built.spec.paths['/api/login'].post)
+})
+
+test('scan profile refuses an out-of-scope target before any network contact', async () => {
+  engine.startEngagement(session, { name: 'Scope lab', targets: ['127.0.0.1'] }, 'operator')
+  const fresh = 'engine-scan-scope'
+  engine.startEngagement(fresh, { name: 'Scope lab', targets: ['127.0.0.1'] }, 'operator')
+  engine.acceptRoe(fresh, { confirmed: true }, 'operator')
+  const before = execCalls
+  await assert.rejects(
+    () => engine.scanProfile(fresh, { target: 'https://out-of-scope.example/', profile: 'web' }, {}, 'agent'),
+    /scope/i,
+  )
+  assert.equal(execCalls, before, 'no tool may run for a refused target')
+  const audit = store.get(fresh).audit ?? []
+  assert.ok(audit.some(entry => entry.type === 'scope_denied'), 'refusal is audited as scope_denied')
+})

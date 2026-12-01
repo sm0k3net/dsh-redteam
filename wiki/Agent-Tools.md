@@ -1,13 +1,13 @@
 # Agent tools
 
-All 55 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+All 59 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
 group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
 
-On this page: how a call is governed · engagement and graph · execution and toolbox · wordlists ·
-web and API testing · evidence · knowledge and reporting · assurance · post-exploitation ·
-planning and team · worked sequences.
+On this page: how a call is governed · engagement and graph · composite recon and scans · execution
+and toolbox · wordlists · web and API testing · evidence · knowledge and reporting · assurance ·
+post-exploitation · planning and team · worked sequences.
 
 ## How a call is governed
 
@@ -50,6 +50,28 @@ panel.
 - `pentest_update_engagement` — edit name, client, notes and RoE metadata; cannot accept the RoE.
 - `pentest_complete_engagement` — close the engagement and generate the final report set.
 
+## Composite recon and scans (RoE + active engagement + scope)
+
+Four orchestration tools that chain primitives instead of adding a new execution path: every command
+they run is a `pentest_exec` call, and every discovery goes through the same scope planner as
+`pentest_scope`.
+
+- `pentest_scope_enrich` — passively enrich an authorized domain root and apply in-root FQDNs, hosts
+  and resolved IPs as scope targets and discovered assets; outside-root discoveries stay operator
+  proposals. Up to 200 candidates per call, no scan and no connection to the target. The start
+  action fires this for up to five authorized domains in the background.
+- `pentest_passive_recon` — `subfinder -d <domain> -silent -all` through the scoped execution path;
+  in-root names are added to `scope.targets` (500 cap) and as assets tagged `source: subfinder`. It
+  still works when the web service is unreachable.
+- `pentest_scan` — one bounded profile: `web` (whatweb, nuclei, nikto, gobuster, sqlmap only with a
+  parameter), `network` (nmap `-sV -Pn -T3 --top-ports 200`), `api` (API discovery) or `deep` (all
+  three). One 30–300 s budget, every incomplete/empty run recorded, one lower-rate retry after a
+  WAF/403/429, and a `target-unreachable` early exit after a scope-checked 8-second preflight.
+- `pentest_api_spec` — build an OpenAPI 3.0 document from the discovery endpoints, store it in the
+  API state and capture it as JSON evidence; an upstream specification is reused, not overwritten.
+- `pentest_save_scope` — see [Engagement and graph](#engagement-and-graph-roe-scope-replacement-is-operator-only);
+  it is the draft half, these four operate on the started engagement.
+
 ## Execution and toolbox (RoE; `pentest_exec` adds scope and approval)
 
 - `pentest_exec` — run one tool with an argv array and wait for the real exit code. The target is
@@ -81,6 +103,8 @@ panel.
   anomaly detection.
 - `pentest_nuclei` — scoped, rate-limited Nuclei template scan; matches become a fact plus
   structured template results.
+- `pentest_api_spec` — turn the stored discovery inventory into an OpenAPI 3.0 document plus JSON
+  evidence (listed under composite recon above; the gate and notes are the same).
 
 ## Evidence (no engagement gate)
 
@@ -94,9 +118,10 @@ panel.
 
 ## Knowledge and reporting (RoE for OSINT)
 
-- `pentest_skills` — list, inspect or get context-aware recommendations from the 29-playbook
+- `pentest_skills` — list, inspect or get context-aware recommendations from the 30-playbook
   offensive-security library (phase, steps, tools, evidence requirements, ATT&CK/WSTG references),
-  including the five scan-coverage profiles and the six analysis/validation playbooks.
+  including the five scan-coverage profiles and the seven analysis/validation playbooks
+  (`anti-automation-verification` is the 1.6.0 addition).
 - `pentest_osint` — one lookup across 39 connectors; results become facts, keys never surface.
   Leak lookups need explicit approval, dark-web fetch is opt-in and illegal categories are refused.
 - `pentest_osint_enrich` — passive enrichment for one in-scope IP, CIDR, domain or hostname: ASN,
@@ -157,8 +182,9 @@ panel.
   recon lanes, or an explicit `roles`/`phases` board; add/update tasks, focus read-only helpers,
   reassign or hand off with a note, and build the native `subagent` prompt. `status` exposes
   `ready`/`next`, lanes, waves and per-result counts; result QC (`classifyResult`, `rerunRequest`)
-  is module-level in 1.5.0. `publish: true` creates real DSH Agent Teams tasks when enabled;
-  otherwise the local board is saved with a warning.
+  is module-level in 1.5.0. The board is also seeded when a draft scope is saved (1.6.0), not only
+  at start. `publish: true` creates real DSH Agent Teams tasks when enabled; otherwise the local
+  board is saved with a warning.
 
 ## Worked sequences
 

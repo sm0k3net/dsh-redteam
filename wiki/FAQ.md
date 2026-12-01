@@ -63,6 +63,33 @@ completed rerun proves otherwise. [Vulnerability analysis](Vulnerability-Analysi
 quality gate and the exact-argv rerun protocol; a report must list coverage gaps rather than say "no
 vulnerabilities were found".
 
+### Does scope enrichment test the target?
+
+No. `pentest_scope_enrich` is passive: it reads authorized OSINT connectors and pushes each
+discovered FQDN, host and resolved IP through the same expansion planner as `pentest_scope`. In-root
+discoveries become scope targets and assets; outside-root discoveries stay `pending` operator
+proposals and are never tested. `pentest_passive_recon` is the one that runs a tool (`subfinder`),
+through the normal scoped execution path. Starting an engagement also fires enrichment for up to five
+authorized domains in the background — best effort, and it only adds discoveries that are already
+inside an authorized root.
+
+### What does `pentest_scan` do, and why "incomplete"?
+
+It runs a bounded profile: `web` (whatweb, nuclei, nikto, gobuster, sqlmap only when the URL has a
+parameter), `network` (nmap `-sV -Pn -T3 --top-ports 200`), `api` (API discovery) or `deep` (all
+three), sharing one 30–300 s budget (default 180 s). A run counts as `incomplete` on a non-zero exit,
+a timeout, a connection error or a budget skip, and as `unverified` when nuclei/nikto produced no
+output — a profile with incomplete runs is inconclusive, never clean. One retry at a lower rate
+follows a WAF/403/429 symptom, and a host that does not answer at all returns `target-unreachable`
+after a single 8-second preflight `GET`. See [Web and API testing](Web-and-API-Testing).
+
+### What is `pentest_api_spec` for?
+
+It turns the endpoint inventory from `pentest_api_discover` into an OpenAPI 3.0 document (path,
+method, conservative response, `x-dsh-source`) and captures it as JSON evidence, so fuzzing, review
+and the report cite the same file. An upstream specification parsed during discovery is reused, not
+overwritten, and the tool sends no request.
+
 ### What are privilege escalation, shells and exploit campaigns?
 
 Three agent workflows, each with an operator gate and an audit trail, none of which executes a tool

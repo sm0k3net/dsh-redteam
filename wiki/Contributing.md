@@ -24,7 +24,7 @@ git clone https://github.com/sm0k3net/dsh-redteam.git
 cd dsh-redteam
 node --version                 # 20.x or 22.x
 node scripts/build-client.mjs  # regenerate client.js from src-client/
-node --test test/*.test.mjs    # full suite: 819 cases (818 pass, 0 fail, 1 environment-dependent skip)
+node --test test/*.test.mjs    # full suite: 821 cases (820 pass, 0 fail, 1 environment-dependent skip)
 ```
 
 Useful variants:
@@ -61,8 +61,9 @@ for `apt-get update`, and removes the container afterwards. It never touches the
 3. If the tool can act on a target, route it through the existing RoE and scope checks. If it is
    exploitation-class, it must go through the approval path with an honest rationale and impact.
 4. Add tests to `test/tools.test.mjs` for registration count, schema and refusal paths, and to the
-   engine suite for policy. The registration count is asserted (55 in 1.5.0), so update it when the
-   count changes. A new pure module gets its own `test/<module>.test.mjs` and is wired into the
+   engine suite for policy. The registration count is asserted (59 in 1.6.0), so update it when the
+   count changes. A composite tool that orchestrates existing engine functions needs no new execution
+   path — call the primitives from the engine handler and add one behavioural test. A new pure module gets its own `test/<module>.test.mjs` and is wired into the
    guarded factory in `index.js`.
 5. Document it in
    [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md) and in the
@@ -97,7 +98,7 @@ A change is rejected regardless of code quality if it:
 
 Gate changes are product decisions: open a feature request and get maintainer agreement before
 writing the patch. Any accepted gate change needs a regression test proving the gate still denies
-the unapproved path. The sixteen invariants are listed in [Architecture](Architecture).
+the unapproved path. The full set is listed in [Architecture](Architecture#security-invariants).
 
 ## Coding standards worth repeating
 
@@ -119,23 +120,30 @@ the unapproved path. The sixteen invariants are listed in [Architecture](Archite
 
 ## Release process for maintainers
 
-1. Bump `version` in `package.json` following semantic versioning.
-2. Update `CHANGELOG.md` with the date and user-visible changes.
-3. Rebuild `client.js` if client sources changed; run the full suite and, where possible, the
+1. Bump `version` in `package.json` following semantic versioning — and the other version strings
+   in the same commit: `PLUGIN_VERSION` (`lib/host/engine.js`), the health `version`/`revision`
+   (`lib/host/api.js`), `DEFAULT_TOOL_VERSION` (`lib/host/sarif.js`), the install examples, the
+   issue-template placeholder and the locale description.
+2. Update `CHANGELOG.md` with the date and user-visible changes, add `RELEASE-NOTES-X.Y.Z.md` and
+   this wiki's `Release-Notes-X.Y.Z.md`, and link the page from the sidebar and Home.
+3. Re-measure the counts (tools, playbooks, Kali catalogue, OSINT connectors, test totals) from the
+   code and a real test run, then update README, `docs/` and the wiki; check `npm pack --dry-run
+   --json` still ships `docs/` and excludes the internal design records and `website/`.
+4. Rebuild `client.js` if client sources changed; run the full suite and, where possible, the
    opt-in Docker test.
-4. Commit as `Release vX.Y.Z`.
-5. Create an annotated tag `vX.Y.Z`, push the branch and the tag.
-6. `release.yml` verifies tests, checks the tag against `package.json`, builds
+5. Commit as `Release vX.Y.Z`.
+6. Create an annotated tag `vX.Y.Z`, push the branch and the tag.
+7. `release.yml` verifies tests, checks the tag against `package.json`, builds
    `dsh-redteam-vX.Y.Z.tar.gz` with `git archive`, writes `SHA256SUMS` and attaches both to the
    GitHub Release.
-7. Install from the release tarball once to confirm the artifact works.
-8. Never move or delete a published tag; ship a patch release instead.
+8. Install from the release tarball once to confirm the artifact works.
+9. Never move or delete a published tag; ship a patch release instead.
 
 ## Related
 
 - [Architecture](Architecture) — module map and security invariants
-- [Release notes 1.4.0](Release-Notes-1.4.0) — what changed in this release
-- [Release notes 1.3.0](Release-Notes-1.3.0) — the previous release
+- [Release notes 1.6.0](Release-Notes-1.6.0) — what changed in this release
+- [Release notes 1.5.0](Release-Notes-1.5.0) — the previous release
 - [Roadmap](Roadmap) — candidate work and explicit non-goals
 - [CONTRIBUTING.md](https://github.com/sm0k3net/dsh-redteam/blob/main/CONTRIBUTING.md)
 

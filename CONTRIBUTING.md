@@ -28,7 +28,7 @@ git clone https://github.com/sm0k3net/dsh-redteam.git
 cd dsh-redteam
 node --version                 # 20.x or 22.x
 node scripts/build-client.mjs  # regenerate client.js from src-client/
-node --test test/*.test.mjs    # full suite: 819 cases (818 pass, 0 fail, 1 environment-dependent skip)
+node --test test/*.test.mjs    # full suite: 820 cases (819 pass, 0 fail, 1 environment-dependent skip)
 ```
 
 Useful variants:
@@ -204,11 +204,26 @@ Full schema and policy: [resources/README.md](resources/README.md).
 ## Release process (maintainers)
 
 1. Update `version` in `package.json` using semantic versioning.
-2. Update `CHANGELOG.md` with the release date and the user-visible changes.
-3. Regenerate `client.js` if client sources changed, then run the full suite and the opt-in
+2. Bump every other version string in the same commit: `PLUGIN_VERSION` in `lib/host/engine.js`, the
+   health `version` **and** `revision` in `lib/host/api.js`, `DEFAULT_TOOL_VERSION` in
+   `lib/host/sarif.js`, the install examples in `docs/INSTALL.md` and `wiki/Installation.md`, the
+   `.github/ISSUE_TEMPLATE/bug_report.yml` placeholder and the `locale/{en,ru}.json` description
+   when the release adds capabilities. `grep -rn "1\.[0-9]\.[0-9]" --exclude-dir=website` finds
+   the stragglers.
+3. Update `CHANGELOG.md` with the release date and the user-visible changes (Added/Changed/Fixed/
+   Tests, a fresh `## [Unreleased]` and the compare links), then add the client-readable
+   `RELEASE-NOTES-X.Y.Z.md` and the wiki `Release-Notes-X.Y.Z.md`, and link the wiki page from
+   `wiki/_Sidebar.md` and `wiki/Home.md`.
+4. Re-measure instead of trusting the previous release: the tool count
+   (`grep -c "name: 'pentest_" lib/host/tools.js`), `createSkills().list({limit:100}).length`,
+   `KALI_CATALOG.length`, `OSINT_CATALOG.length`, the tab/drawer/format counts and the test totals
+   from a real `node --test test/*.test.mjs` run. Update README, every affected `docs/` page and the
+   wiki, then check `npm pack --dry-run --json` still ships `docs/` and still excludes
+   `docs/CAPABILITY-REVIEW.md`, `docs/ROADMAP-MODULES.md` and `website/`.
+5. Regenerate `client.js` if client sources changed, then run the full suite and the opt-in
    Docker test where possible.
-4. Commit with `Release vX.Y.Z`.
-5. Create an annotated tag and push branch and tag:
+6. Commit with `Release vX.Y.Z`.
+7. Create an annotated tag and push branch and tag:
 
    ```bash
    git tag -a vX.Y.Z -m "dsh-redteam vX.Y.Z"
@@ -216,11 +231,11 @@ Full schema and policy: [resources/README.md](resources/README.md).
    git push origin vX.Y.Z
    ```
 
-6. The `release.yml` workflow verifies tests, checks that the tag matches
+8. The `release.yml` workflow verifies tests, checks that the tag matches
    `package.json`, builds `dsh-redteam-vX.Y.Z.tar.gz` with `git archive`, writes
    `SHA256SUMS`, and attaches both files to the GitHub Release.
-7. Install from the release tarball once to confirm the published artifact works.
-8. Never move or delete a published tag. Ship a new patch release instead.
+9. Install from the release tarball once to confirm the published artifact works.
+10. Never move or delete a published tag. Ship a new patch release instead.
 
 ## Third-party data
 

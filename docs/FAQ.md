@@ -314,3 +314,45 @@ Bugs and feature requests go to
 [TROUBLESHOOTING.md](TROUBLESHOOTING.md#collect-diagnostics). Security problems must not be filed
 publicly: follow [SECURITY.md](../SECURITY.md) and disclose privately. Redact target names, client
 names and keys either way.
+
+## Does `pentest_scope_enrich` test anything?
+
+No. It is purely passive: the OSINT connectors read third-party records, and every discovered FQDN,
+host and resolved IP is passed through the same expansion planner as `pentest_scope`. A discovery
+inside an authorized target/CIDR/domain root is applied and written as an asset; anything outside
+every root stays a `pending` operator proposal and is never tested. There is no scan, no connection
+to the target and no brute force. `pentest_passive_recon` is the one that executes a tool
+(`subfinder`), through the normal scoped execution path.
+
+Starting an engagement also fires enrichment for up to five authorized domains in the background, so
+the Assets and OSINT tabs fill in without the operator doing anything; it is best effort and never
+blocks the start.
+
+## What does a profile scan actually run, and why is it "incomplete"?
+
+`pentest_scan` takes a profile: `web` (whatweb, nuclei, nikto, gobuster, and sqlmap only when the
+URL carries a query string), `network` (nmap `-sV -Pn -T3 --top-ports 200`), `api` (API discovery) or
+`deep` (all three). It shares one 30–300 s budget across the profile (default 180 s), so a run that
+finds no budget left is recorded as `skipped` rather than dropped.
+
+`incomplete` counts the runs that did not produce usable coverage: a non-zero exit, a timeout, a
+connection error, or empty `nuclei`/`nikto` output (recorded `unverified`). A profile with
+incomplete runs is inconclusive, not clean. A WAF/403/429 symptom triggers exactly one retry at a
+lower rate. If the host does not answer at all, the preflight returns `target-unreachable` with an
+empty run list — that single preflight `GET` is the only request made in that case.
+
+## What is `pentest_api_spec` for?
+
+It turns the endpoint inventory from `pentest_api_discover` into an OpenAPI 3.0 document when the
+target ships no contract (or a partial one): each endpoint becomes a path with its method, a bounded
+summary and a conservative `default` response, plus `x-dsh-source`, `x-dsh-generated`,
+`x-dsh-endpoints` and `x-dsh-methods`. The document is stored in the API state **and** captured as
+JSON evidence, so fuzzing, review and the report cite the same file. An upstream specification
+parsed during discovery is reused rather than overwritten, and no request is sent.
+
+## Why do reports say `DEFAULT (full)` instead of `Standard`?
+
+Since 1.6.0 the mode labels state what the mode does. `DEFAULT (full)` is the full authorized chain
+inside the accepted RoE; `SAFE (gated)` means exploitation-class calls wait for the operator. The
+Russian report uses `DEFAULT (полный)` and `SAFE (с подтверждением)`. The underlying modes and
+gates are unchanged.

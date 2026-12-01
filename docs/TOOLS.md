@@ -1,12 +1,13 @@
 # Agent tools
 
-All 55 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 59 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
 - [How tools are governed](#how-tools-are-governed)
 - [Result and error contract](#result-and-error-contract)
 - [Engagement and graph](#engagement-and-graph)
+- [Composite recon and scans](#composite-recon-and-scans)
 - [Execution and toolbox](#execution-and-toolbox)
 - [Toolset catalogue](#toolset-catalogue)
 - [Wordlists](#wordlists)
@@ -315,6 +316,118 @@ Set the engagement name, client and notes, plus RoE client/contact/work-window m
 
 - Edits metadata only. It cannot accept the RoE, change scope or switch mode.
 
+
+## Composite recon and scans
+
+Three orchestration tools that chain primitives you already have. They add no new capability to the
+target: every command they run goes through `pentest_exec`, so scope, phase, category, approval and
+audit behaviour is the same as if the agent had called it directly. The fourth composite tool,
+`pentest_api_spec`, lives in [Web and API testing](#web-and-api-testing) next to the discovery it
+consumes.
+
+### `pentest_scope_enrich`
+
+Enrich an authorized domain root with passive OSINT and automatically add in-root subdomains, hosts
+and resolved IPs as discovered assets and scope targets. This is how one domain entry becomes the
+estate it describes; discoveries outside every authorized root stay operator proposals.
+
+**Gate:** RoE + active engagement + scope; the actor is recorded as `agent`
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `target` | string | yes | In-scope domain or host to enrich. `domain` is accepted as an alias at the engine level. |
+| `factId` | string | no | Fact that motivated the enrichment; stored on every applied expansion entry. |
+| `evidenceId` | string | no | Evidence vault record behind the discovery; stored on every applied expansion entry. |
+
+**Notes**
+
+- Passive only: the OSINT pipeline reads third-party records. No port scan, no connection to the target, no DNS brute force.
+- Candidates: `hostnames`, `domains`, `subdomains` and `resolvedIps` from the enrichment, capped at
+  200 per call. Each is de-duplicated against `scope.targets` and existing asset nodes and
+  re-checked with `targetInScope` before the planner sees it.
+- Each survivor goes through `planScopeExpansion`. Inside an authorized target/CIDR/domain root the
+  discovery is applied, the scope version moves and an asset node is written with `origin:
+  discovered`, `source: osint-scope-enrich` and the root domain; outside every root it becomes a
+  `proposed` entry for the operator.
+- The OSINT board receives the enrichment and a `scope-enrich` row in `lastLookups`; the audit gets
+  a `scope_enriched` record with the candidate and applied counts.
+- Response keys: `target`, `added` (the applied hosts), `candidates` (how many were considered) and
+  the raw `result`.
+- Store caps: 100 enrichments, 200 results, 50 lookup rows. Running it again for the same target
+  replaces that target's enrichment and result instead of appending.
+
+### `pentest_passive_recon`
+
+Run passive subdomain enumeration (`subfinder`) for an authorized domain and add in-root discovered
+hosts as scope targets and assets. It works when the web service itself is unreachable, and it
+performs no active scan or exploitation.
+
+**Gate:** RoE + active engagement + scope
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `domain` | string | yes* | Domain to enumerate; `target` is accepted as an alias. Must be in scope. |
+| `target` | string | yes* | Alias for `domain`. One of the two is required. |
+
+**Notes**
+
+- Runs `subfinder -d <domain> -silent -all` as a real tool run (`category: recon`, `phase: recon`),
+  so it appears in Activity and Audit, can be killed, and records the run and its fact like any
+  other execution.
+- Up to 500 stdout lines are parsed as names (a line must contain a dot). Names inside an authorized
+  root are appended to `scope.targets` (the list itself is capped at 500) and written as asset nodes
+  with `source: subfinder` and the root domain; names already in scope or already assets are
+  skipped.
+- Response keys: `domain`, `discovered` (names), `added` (new assets), `runId`, `factId`.
+- Passive enumeration still needs the tool installed; in container mode install `subfinder` from
+  the Tool manager, in degraded host mode it must be on `PATH`.
+
+### `pentest_scan`
+
+Run a bounded, profile-driven coverage scan: network (`nmap`), web (`whatweb`, `nuclei`, `nikto`,
+`gobuster`, `sqlmap` when a parameter is present) and API discovery. Returns every tool run and the
+incomplete count. SAFE mode still gates the exploitation-class calls inside the profile.
+
+**Gate:** RoE + active engagement + scope (per tool call); `sqlmap` is exploitation-class
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `target` | string | yes* | In-scope host, URL or domain. `url` is accepted as an alias. |
+| `url` | string | yes* | Alias for `target`. One of the two is required. |
+| `profile` | enum | no | `web` (default), `network`, `api`, `deep` (= network + web + api). |
+| `runtime` | enum | no | `auto` (default), `docker`, `host`. `host` needs `allowHostFallback`. |
+| `timeoutMs` | integer | no | Total budget for the profile, clamped to 30 000–300 000 ms; default 180 000. |
+
+**Profiles**
+
+| Profile | Commands |
+|---|---|
+| `web` | `whatweb -q <url>`; `nuclei -u <url> -jsonl -silent -nc -severity info,low,medium,high -tags tech,exposure,misconfig,cve,default-login -rate-limit 10 -retries 1`; `nikto -h <url> -Tuning 123 -maxtime 45s -nointeractive`; `gobuster dir -u <url> -w <dir-common> -t 5 --timeout 15s -q`; `sqlmap -u <url> --batch --level 2 --risk 1 --smart --threads 1 --timeout 10` only when the URL has a query string |
+| `network` | `nmap -sV -Pn -T3 --top-ports 200 <host>` |
+| `api` | API discovery on the URL (OpenAPI/Swagger, GraphQL, JS mining, bounded path probes) |
+| `deep` | network, then web, then api |
+
+**Notes**
+
+- **Preflight.** One `GET` with an 8-second timeout decides reachability; a target that does not
+  answer at all returns `ok: false, error: "target-unreachable"` with an empty `runs` list and a
+  `scan_unreachable` audit entry instead of spending the budget. A TLS/certificate error is treated
+  as reachable with a `tlsWarning`. The target is validated against the accepted scope **before**
+  the preflight, so an out-of-scope target receives no connection at all.
+- **One budget.** Each tool gets its own timeout capped by what is left of `timeoutMs`; a run with
+  less than 2 s left is recorded as `skipped` with `incomplete: true` rather than dropped.
+- **Incomplete classification.** A non-zero status, a non-zero exit code, a timeout/connection-error
+  line in the output, or empty `nuclei`/`nikto` output (recorded `unverified`) marks the run
+  incomplete. The response's `incomplete` count is the number of such runs.
+- **Adaptive retry.** A `waf`, `rate limit`, `too many requests`, `403` or `429` symptom in the
+  output triggers exactly one retry at a lower rate — `nuclei -rate-limit 2 -retries 0` or
+  `gobuster -t 2` — and both runs appear in `runs` with `adaptive: true` on the retry.
+- **No new privilege.** Everything runs through `pentest_exec`; in SAFE mode the `sqlmap` and
+  API-discovery steps can block on the operator approval card, and the profile records the denial.
+- Response keys: `profile`, `target`, `runs[]` (`tool`, `args`, `status`, `exitCode`, `runId`,
+  `factId`, `incomplete`, `adaptive`), `incomplete`, `coverage`.
+- The skills registry documents five coverage profiles (`web`, `api`, `network`, `cloud`, `ad`);
+  this tool executes four of them — `cloud` and `ad` remain doctrine.
 
 ## Execution and toolbox
 
@@ -762,6 +875,35 @@ Discover API endpoints for one in-scope base URL: parse OpenAPI/Swagger JSON, ru
 
 - Sources: OpenAPI/Swagger JSON, GraphQL introspection, browser-observed traffic (`browserId`), JS bundles and a bounded path probe.
 - Endpoints become `api-endpoint` assets plus an inventory fact; request budget is capped by `maxRequests`.
+
+### `pentest_api_spec`
+
+Build an OpenAPI 3.0 specification from authorized API discovery results and observed endpoints,
+then store it as evidence for endpoint scanning, fuzzing and reporting. Use it after
+`pentest_api_discover` when no upstream specification exists or when the upstream one is partial.
+
+**Gate:** RoE + active engagement; an explicit `baseUrl` is scope-checked
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `baseUrl` | string | no | In-scope base URL to record as the server and validate. Omit to use the discovered base URL or the first scope target. |
+
+**Notes**
+
+- Input is the stored `api.endpoints` inventory (maximum 500 endpoints), produced by
+  `pentest_api_discover` or by an explicit API test. With no endpoints and no upstream spec the call
+  fails with "No discovered API endpoints or source specification to build from."
+- Each endpoint becomes a path with its lower-case method, a summary (bounded to 300 characters), a
+  conservative `default` response ("Observed during authorized discovery; schema unknown.") and
+  `x-dsh-source`. Absolute endpoint URLs are reduced to their pathname; a missing leading `/` is
+  added.
+- The document carries `openapi: 3.0.3`, an `info` block naming the engagement, a `servers` entry,
+  `x-dsh-generated`, `x-dsh-endpoints` and `x-dsh-methods`.
+- An upstream specification parsed during discovery is reused as-is (`api.spec`) instead of being
+  rebuilt, so a real contract is never replaced by the inferred one.
+- The spec is stored in the API state and captured as an `application/json` evidence record, so
+  endpoint fuzzing, manual review and the report all cite the same artifact.
+- Response keys: `spec`, `paths` (path count), `endpoints` (endpoint count), `evidenceId`.
 
 ### `pentest_api_request`
 
@@ -1493,6 +1635,7 @@ Plan and run a parallel exploit campaign: research/advisory, fuzzing, PoC build,
 - `record` returns the run/adapt decision (`attempt`, `retry`, `pivot`, `confirm`, `install-tool`,
   `stop`) with exactly one changed variable per retry; `denied`, `detected`, `unstable`,
   `blocked-scope` and fabricated observations stop the campaign.
+
 
 ## See also
 

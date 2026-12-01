@@ -269,17 +269,18 @@ returned to the browser and never appear in tool output or the audit trail.
 `pentest_complete_engagement`, `pentest_approvals`, `pentest_audit`, `pentest_verify`,
 `pentest_identity`, `pentest_oob`, `pentest_sarif`, `pentest_retest`, `pentest_plan`,
 `pentest_team`, `pentest_exploitation`, `pentest_osint_enrich`, `pentest_osint_report`,
-`pentest_privesc`, `pentest_shell`, `pentest_exploit_campaign`, `pentest_save_scope`
+`pentest_privesc`, `pentest_shell`, `pentest_exploit_campaign`, `pentest_save_scope`,
+`pentest_scope_enrich`, `pentest_passive_recon`, `pentest_scan`, `pentest_api_spec`
 
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
-## Verification (1.5.0)
+## Verification (1.6.0)
 
-Version 1.5.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
-baseline and the 1.5 test suite is the automated evidence for this release:
+Version 1.6.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.6 test suite is the automated evidence for this release:
 
-- installation and activation, all 55 `pentest_*` tools registered and reachable;
+- installation and activation, all 59 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
@@ -306,6 +307,13 @@ redaction in the snapshot/audit, SARIF 2.1.0 export and its presence in the bund
 and evaluation that never changes a finding to `exploited`, and a plan/team board with a delegation
 prompt, focus, reassign and handoff.
 
+The 1.6 automated suite adds the composite surface: the OpenAPI builder turns two stored discovery
+endpoints into `/api/items/{id}` and `/api/login` with the method preserved per path, the 59-tool
+registration is asserted by `test/tools.test.mjs` and `test/plugin.test.mjs`, and the 30-playbook
+library, 62-entry Kali catalogue and 39-entry OSINT catalogue are measured by the suite. The three
+other composite handlers (`scopeEnrich`, `passiveRecon`, `scanProfile`) are covered by the
+registration/schema contract only; their behavioural tests are the next test wave.
+
 The 1.5 automated suite adds the orchestration and analysis contract: a deterministic 18-task auto
 workflow with parallel recon lanes and a single-root DAG, fifteen roles with owners and intent
 links, lane coverage without duplicates, a stable `ready`/`next` schedule bounded by `maxParallel`,
@@ -323,7 +331,8 @@ execution path in the three modules. It also pins the 1.4 hardening: a target hi
 `pentest_exec` arguments is refused (`--flag=value`, attached `-h8.8.8.8`, `//host/share`) and an
 indirect host file is rejected, secrets are scrubbed from finding fields and every evidence kind,
 an exploitation confirmation with fabricated or missing evidence does not count, the Russian OSINT
-report localizes, and the 55-tool surface, 29 playbooks and 62-entry catalogue match.
+report localizes, and the registered tool surface, the 30 playbooks and the 62-entry catalogue
+match.
 
 The 1.3 automated suite additionally exercises the OSINT expansion: `OSINT_CATALOG` has 39
 entries with unique ids, the three DNS/HTTP reputation connectors (Team Cymru, Spamhaus ZEN,
@@ -335,10 +344,11 @@ cannot resolve, the exploitation loop caps rounds and attempts per candidate and
 tool output, and the OSINT results board renders snapshot facts with empty states and no
 invented fields.
 
-Automated checks: `node --test test/*.test.mjs` runs **819 cases (818 passing, 0 failing, 1
-environment-dependent skip** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`; Chromium
-browser flows ran on this host), and CI rebuilds `client.js` from `src-client/` and fails if the
-committed artifact drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
+Automated checks: `node --test test/*.test.mjs` runs **821 cases (820 passing, 0 failing, 1
+environment-dependent skip** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`; the Chromium
+browser flow passed on the final run and skips instead when its external demo target is
+unreachable), and CI rebuilds
+`client.js` from `src-client/` and fails if the committed artifact drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
 `systemd` and `setfacl`.
 
 ## Limitations

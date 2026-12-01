@@ -42,7 +42,8 @@ sessions and timers.
 | `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
 | `kali.js` | Docker lifecycle, argv-only exec, catalog, apt search/install, host fallback, process tracking. |
 | `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
-| `skills.js` | 29 offensive-security playbooks with validated ATT&CK/WSTG references, five `SCAN_PROFILES` coverage profiles and deterministic list/get/recommend/coverage selectors; never executes a tool. |
+| `engine.js` orchestration | The four composite tools are thin orchestrators: `scopeEnrich` = `osint.enrich` → `planScopeExpansion` → asset nodes; `passiveRecon` = one scoped `subfinder` run → `scope.targets`/assets; `scanProfile` = scope check → preflight → ordered scoped runs → incomplete classification → at most one adaptive retry; `apiSpec` = stored endpoints → OpenAPI document → evidence. Every command still goes through `engine.execute`, so the §9 invariants hold unchanged. |
+| `skills.js` | 30 offensive-security playbooks with validated ATT&CK/WSTG references, five `SCAN_PROFILES` coverage profiles and deterministic list/get/recommend/coverage selectors; never executes a tool. |
 | `scope-ai.js` | Strict-JSON scope/RoE draft through the Host model route; local validation, metadata refusal, redaction; never writes the store. |
 | `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception; JS dialogs are dismissed and timed-out snapshots retry once. |
 | `web-audit.js` | Bounded fetch assessment: headers, cookies, forms, technology, endpoints, safe probes. |
@@ -138,7 +139,7 @@ The client registers a tab type (`dsh-redteam/panel`, kind `redteam`) through
 per page load when an engagement starts or an approval is pending. `useSnapshot` subscribes to
 `/stream` with polling fallback every five seconds; strings go through `RT.t(lang, key)`.
 
-## Nineteen security invariants
+## Security invariants
 
 1. No agent path to operator authority: RoE, mode and approvals are operator actions only.
 2. No execution without scope and an accepted RoE: every acting entry point checks first.
@@ -168,10 +169,24 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
 19. Proof is reproduced before it is claimed: an exploitation round must be the next one, a
     confirmation needs real vault evidence and a prior success, and a campaign lane changes exactly
     one variable per retry.
+20. Scope expansion cannot widen authority silently: an in-root discovery is applied and audited,
+    anything outside every root becomes a proposal only the operator resolves, and exclusions and
+    metadata endpoints are never expandable.
+21. Enrichment is passive and scope-checked: `pentest_osint_enrich` and `pentest_scope_enrich`
+    never scan or connect, refuse an out-of-scope target, and cap CIDR sampling and candidates.
+22. Composite tools inherit the gate, they do not bypass it: `scope_enrich`, `passive_recon`,
+    `scan` and `api_spec` call the same engine functions as the primitives, every command is a
+    scoped `pentest_exec` run, and nothing is added outside an authorized root.
+23. A profile scan is bounded and honest about itself: one clamped budget, budget-exhausted runs
+    recorded as skipped, incomplete/unverified classification, and at most one lower-rate retry.
+24. Saving a scope is not starting it: `saveScope` never starts, never launches and never accepts
+    the RoE; restart archives the previous state instead of erasing it.
+25. The team board delegates work, never authority: advisory write scopes and budgets, no approval
+    or scope field, and a result without evidence still needs a rerun.
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 819 cases (818 passing, 0 failing, 1 environment-dependent skip)
+`node --test test/*.test.mjs` runs 821 cases (820 passing, 0 failing, 1 environment-dependent skip)
 with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
 normalization with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
@@ -183,7 +198,7 @@ and 22, rebuilds the client artifact, fails on drift, and syntax-checks both ent
 
 ## Related
 
-- [Agent tools](Agent-Tools) — the 55 tools by area
+- [Agent tools](Agent-Tools) — the 59 tools by area
 - [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges
 - [Team and planning](Team-and-Planning) — plan, roles and the critic
 - [Team workflow](Team-Workflow) — the board contract, lanes and result QC

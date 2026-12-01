@@ -8,6 +8,127 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.6.0] — 2026-12-01
+
+The composite-workflow release: a saved domain root now becomes a real subdomain/IP estate instead
+of one apex entry, and the agent gets four orchestration tools that chain the existing primitives
+— passive scope enrichment, subfinder enumeration, profile-driven bounded scanning with an
+adaptive rate retry, and an OpenAPI 3.0 builder that turns discovery into a reusable specification
+and evidence. The playbook library reaches 30 with an anti-automation verification playbook, the
+doctrine makes DEFAULT the full professional chain and SAFE the gated one, and the team board is
+planned at scope-save time as well as at start. 59 agent tools, 30 skill playbooks, 62 Kali
+catalogue tools, 39 OSINT connectors, 821 automated cases.
+
+### Added
+
+- **Passive scope enrichment (`lib/host/engine.js`, `pentest_scope_enrich`).** Enriches an
+  authorized domain root through the existing passive OSINT pipeline and feeds every discovered
+  FQDN, host and resolved IP back into the scope. Candidates are de-duplicated against scope
+  targets and existing asset nodes, filtered by `targetInScope`, and passed one by one to
+  `planScopeExpansion`: a discovery inside an authorized domain/CIDR root is applied and written as
+  a discovered asset node, while an outside-root discovery stays an operator proposal and is never
+  tested. Capped at 200 candidates per call, 100 stored enrichments and 200 stored results; the
+  target must be in scope; the audit gets a `scope_enriched` record. It never scans or connects.
+- **Passive subdomain enumeration (`pentest_passive_recon`).** Runs `subfinder -d <domain> -silent
+  -all` through the normal `execute` path, so scope validation, the phase guard, the category gate,
+  approvals, the tool-run record and its fact all apply unchanged. Up to 500 returned names are
+  parsed, in-root names are added to `scope.targets` (500-entry cap) and as discovered asset nodes
+  with `source: subfinder` and the root domain, and the response carries `runId`/`factId`. This is
+  the tool that still works when the target web service does not answer.
+- **Profile-driven bounded scan (`pentest_scan`).** Four executable profiles — `web`, `network`,
+  `api`, `deep` (network + web + api). An 8-second reachability preflight aborts the profile with
+  `target-unreachable` instead of spending the whole budget on a dead host. `network` runs
+  `nmap -sV -Pn -T3 --top-ports 200`; `web` runs `whatweb`, `nuclei` (JSONL, tech/exposure/
+  misconfig/cve/default-login tags, rate-limit 10), `nikto`, `gobuster dir` with the bundled
+  `dir-common` list, and `sqlmap --batch --level 2 --risk 1 --smart` only when the URL carries a
+  query string; `api`/`deep` also run API discovery. Every run is bounded by a 30–300 s budget
+  (default 180 s) shared across the profile, a run that finds no budget left is recorded as
+  `skipped`/incomplete rather than silently dropped, and empty `nuclei`/`nikto` output counts as
+  `unverified`. A WAF, 403 or 429 symptom triggers exactly one adaptive retry at a lower rate
+  (`nuclei -rate-limit 2 -retries 0`, `gobuster -t 2`). Returns every run, its exit code, run/fact
+  ids and an `incomplete` count.
+- **OpenAPI 3.0 builder (`pentest_api_spec`).** Builds `paths`/`methods` from the stored API
+  discovery endpoints (500 cap), keeping the discovered method, a bounded summary, a conservative
+  default response and `x-dsh-source`, plus `x-dsh-generated`, `x-dsh-endpoints` and
+  `x-dsh-methods` on the document. An upstream specification parsed during discovery is reused
+  rather than overwritten. The document is stored in the API state and captured as a JSON evidence
+  record, so endpoint fuzzing, `pentest_nuclei`-style review and the report all reference the same
+  artifact. Requires an accepted RoE and an active engagement, and an explicit `baseUrl` is
+  scope-checked.
+- **Thirtieth playbook (`lib/host/skills.js`, `anti-automation-verification`).** A
+  vulnerability-analysis/validation playbook for captcha and anti-automation weaknesses: bounded
+  invalid-login sequences, captcha reuse/static-token/client-only/omission checks, username
+  enumeration and lockout drift, a screenshot plus request/response evidence requirement and an
+  agreed attempt cap. References WSTG-ATHN-03 and ATT&CK T1110.
+- **DEFAULT-is-full doctrine (`lib/host/doctrine.js`).** The embedded doctrine now states that
+  DEFAULT runs the complete authorized chain (recon → enumeration → vulnerability analysis →
+  exploitation → privesc/lateral → reporting), that `pentest_scan` with `profile: deep` is the
+  expected sweep, that each incomplete tool run is reviewed and rerun with corrected
+  argv/wordlists, and that SAFE is the gated mode. It also states that a domain root authorizes its
+  subdomains and that `pentest_scope_enrich` is the step that turns one domain into an estate.
+- **Health revision.** `/dsh-redteam/health` reports `1.6.0` with revision `2026-12-01.1`.
+
+### Changed
+
+- **The team board is planned when the scope is saved, not only when it is started
+  (`lib/host/engine.js`).** `seedTeamState` extracts the auto-plan that already ran at start, so a
+  draft save also produces the deterministic 18-task board with an owner on every task and a
+  `team_planned` audit record; the start path now calls the same helper, and a closed or
+  non-pristine board is left alone.
+- **Starting an engagement enriches its domains in the background
+  (`src-client/30-drawers.js`, `client.js`).** After a successful start the Scope drawer fires
+  `scopeEnrich` for up to five authorized domains, best effort and never blocking the start, so the
+  recon lanes and the OSINT board see the discovered estate immediately. The rebuilt `client.js`
+  carries the change.
+- **OSINT "Recent lookups" now names the service and counts the facts
+  (`lib/host/engine.js`).** Both the success and failure paths write `service`, `query` and `facts`
+  into `osint.lastLookups`, matching the normalizer the OSINT tab already had, and a re-run for the
+  same target replaces its earlier entry instead of duplicating it.
+- **Mode labels read as modes, not as adjectives (`lib/host/report-i18n.js`).** Reports and the
+  export now print `SAFE (gated)` / `DEFAULT (full)` and `SAFE (с подтверждением)` /
+  `DEFAULT (полный)`.
+- **Plugin-manager metadata (en/ru)** describes passive scope enrichment, the profile scans and
+  the OpenAPI builder.
+- **Version metadata.** `package.json`, `PLUGIN_VERSION`, the health revision, the SARIF default
+  tool version, the install examples in `docs/INSTALL.md` and `wiki/Installation.md` and the
+  issue-template placeholder move to 1.6.0; the changelog, README, docs and wiki move to 59 tools,
+  30 playbooks, 62 Kali entries, 39 OSINT connectors and 821 cases.
+
+### Fixed
+
+- **The documented tool count lagged the registry.** `test/plugin.test.mjs` and
+  `test/tools.test.mjs` had already been raised to the 59-tool surface while README, TOOLS, SAFETY,
+  ARCHITECTURE, DEVELOPMENT, DETAIL and the wiki still said 55 or 58, and `pentest_passive_recon`
+  had no entry at all; every count and the TOOLS catalogue now match the registry.
+- **The historical changelog was rewritten by the working tree.** The 1.5.0 and 1.4.0 entries had
+  been edited to 821 cases / 59 tools / 30 skills; they are restored to what those releases
+  actually shipped (819 cases, 818 passing, 1 skip; 55 tools, 29 skills) so the 1.6.0 numbers are
+  the only new ones.
+- **`pentest_scan`'s description overclaimed.** It promised "no external target execution beyond
+  scope" while its 8-second reachability preflight issues one bounded `GET` before the profile's
+  scoped tool runs. The description now names the preflight; the ordering itself (the preflight is
+  not a scope-checked tool call) is documented as a known limitation in the release notes and in
+  `docs/SAFETY.md`, and remains a code follow-up.
+- **A lookups list entry could show an empty target.** The enrichment failure path wrote only
+  `target`, which the OSINT normalizer reads as `query || target`; both paths now write the same
+  four fields.
+
+### Tests
+
+- **821 `node:test` cases: 820 passing, 0 failing, 1 environment-dependent skip** — the opt-in
+  live Docker check (`REDTEAM_DOCKER_TEST=1`). The Chromium browser flow passed on the final host
+  run; when its external demo target (`http://demo.testfire.net/`) is unreachable it skips
+  instead, which is why an earlier run of the same suite reported 818 passing / 2 skips. The suite
+  grew from 819 cases.
+- `test/engine.test.mjs` adds the OpenAPI build from discovered endpoints: two stored endpoints
+  produce `/api/items/{id}` and `/api/login`, with the method preserved per path.
+- `test/tools.test.mjs` asserts the 59-tool surface and its first four names; `test/plugin.test.mjs`
+  asserts 59 registered tools.
+- Not covered yet: `pentest_scope_enrich`, `pentest_passive_recon` and `pentest_scan` are covered
+  by the registration/schema contract only — their engine handlers have no behavioural test in
+  this release (see the release notes).
+- `node scripts/build-client.mjs` remains deterministic; CI still fails on a drifted `client.js`.
+
 ## [1.5.0] — 2026-11-30
 
 The orchestration release: the team board becomes a deterministic 18-task workflow with
@@ -762,7 +883,8 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.2.0...v1.3.0

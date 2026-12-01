@@ -8,8 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tools](https://img.shields.io/badge/agent%20tools-55-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-819%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tools](https://img.shields.io/badge/agent%20tools-59-2f855a.svg)](docs/TOOLS.md)
+[![Tests](https://img.shields.io/badge/tests-821%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 [![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
@@ -24,7 +24,7 @@
 ---
 
 `dsh-redteam` turns DeepSeek Harness into an operator-controlled penetration-testing
-workbench. The agent gets 55 `pentest_*` tools; you get a native right-sidebar panel that
+workbench. The agent gets 59 `pentest_*` tools; you get a native right-sidebar panel that
 shows the engagement as it happens — phases, findings, command output, approvals, evidence
 and the final report. Both halves read and write the same store, so nothing the agent does is
 invisible and nothing you approve is unrecorded.
@@ -62,7 +62,8 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   with its source fact/evidence, when it sits inside an authorized target/CIDR/domain root; a
   target outside every root becomes a pending proposal that only the operator can approve or
   reject in the Scope drawer. Exclusions and cloud-metadata endpoints always win, and the RoE
-  acceptance is never reset.
+  acceptance is never reset. `pentest_scope_enrich` runs that pipeline over a whole domain root in
+  one call.
 - **Live flow graph** — `Goal → Intent → Fact → Finding → Asset` with labelled `parent`,
   `yields`, `derived_from`, `proves` and `spawns` edges, type colours, zoom/pan/fit, phase
   filters and an inspector that shows the raw tool run behind any node.
@@ -96,6 +97,31 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   exit code and a redacted excerpt, classifies the outcome, adapts one variable or pivots, and
   caps the work (6 rounds default / 12 max, 3 attempts per candidate / 5 max, 20 candidates).
   The methodology reference is [docs/EXPLOITATION.md](docs/EXPLOITATION.md).
+
+### Composite workflows
+
+Four tools chain the primitives above so a single call covers a whole step of the engagement:
+
+- **Domain root → estate** — `pentest_scope_enrich` passively enriches an authorized domain and
+  feeds every discovered FQDN, host and resolved IP through the scope-expansion planner: in-root
+  discoveries become scope targets and discovered assets (source, timestamp, root domain), while
+  outside-root discoveries stay operator proposals. Starting an engagement also fires it for up to
+  five authorized domains in the background, and the OSINT recent-lookups list names the service
+  and counts the records.
+- **Subdomain enumeration** — `pentest_passive_recon` runs `subfinder` through the normal scoped
+  execution path, so scope, phase, approvals, the tool-run record and its fact all apply; it is
+  the recon call that still works when the web service does not answer.
+- **Profile scans** — `pentest_scan` runs a bounded `web`, `network`, `api` or `deep` profile
+  (whatweb, nuclei, nikto, gobuster, nmap, sqlmap when a parameter is present, plus API discovery)
+  under one 30–300 s budget, records every incomplete or empty result with its exit code and run
+  id, and retries once at a lower rate when it sees a WAF or 429.
+- **Discovery → specification** — `pentest_api_spec` builds an OpenAPI 3.0 document from the
+  endpoints discovery actually observed, stores it in the API state and captures it as JSON
+  evidence for endpoint fuzzing and the report.
+
+DEFAULT mode is the full authorized chain and `pentest_scan` with `profile: deep` is the expected
+sweep; SAFE mode still gates every exploitation-class call. The doctrine lives in
+[docs/SAFETY.md](docs/SAFETY.md) and [docs/TOOLS.md](docs/TOOLS.md).
 
 ### Post-exploitation
 
@@ -148,7 +174,7 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   engagement or launching the agent. The Scope drawer separates **Save** from **Start**.
 - **Vulnerability-analysis doctrine** — five scan-coverage profiles (web, API, network, cloud, AD),
   a scan quality gate with an exact-argv rerun protocol, a second-opinion verifier and an
-  exploit-search/chaining discipline; six dedicated playbooks and the public
+  exploit-search/chaining discipline; seven dedicated playbooks and the public
   [docs/VULN-ANALYSIS.md](docs/VULN-ANALYSIS.md).
 
 ### Knowledge & artifacts
@@ -274,7 +300,9 @@ queued plan/team work as *not started*; Findings filters the three assessment di
 (verification, exploitability, exploitation); Assets filters by origin (initial scope vs
 discovered); Scope & RoE separates **Save** (draft) from **Start**, shows the saved version and
 timestamp, includes the optional AI draft and pending scope proposals, and carries the
-**Stop**/**Restart from scratch** lifecycle actions. It docks
+**Stop**/**Restart from scratch** lifecycle actions; after a start it enriches the authorized
+domains in the background. The OSINT tab's recent-lookups list names the service and the number of
+records each lookup returned. It docks
 like every other DSH sidebar tab: drag, split, float, fullscreen, resize, per-session layout
 memory. Light, dark and system appearance are inherited from the Host theme tokens; English and
 Russian are built in.
@@ -286,7 +314,7 @@ Activity and Audit trails as it happens.
 
 ## Agent tools
 
-55 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
+59 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
 `add_goal`, `add_intent`, `add_fact`, `add_asset`, `add_finding`, `set_phase`,
 `update_engagement`, `complete_engagement`), execution (`exec`, `setup_toolbox`,
 `tool_inventory`, `install_tool`, `remove_tool`, `tool_search`), wordlists (`wordlists`,
@@ -294,7 +322,7 @@ Activity and Audit trails as it happens.
 (`browser`, `web_assess`, `api_discover`, `api_request`, `api_fuzz`, `nuclei`), evidence (`evidence_list`,
 `evidence_add`, `evidence_get`, `evidence_package`, `export_bundle`, `attach_evidence`), knowledge and
 governance (`skills`, `osint`, `osint_enrich`, `osint_report`, `methodology`, `report`, `approvals`, `audit`), assurance and team
-(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`, `exploitation`, `privesc`, `shell`, `exploit_campaign`, `save_scope`).
+(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`, `exploitation`, `privesc`, `shell`, `exploit_campaign`, `save_scope`, `scope_enrich`, `passive_recon`, `scan`, `api_spec`).
 
 Every tool: parameters, effects and safety class are documented in
 [docs/TOOLS.md](docs/TOOLS.md).
@@ -352,7 +380,7 @@ lib/host/             Store, engine, Kali, wordlists, OSINT, skills, methodology
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 819 node:test cases (818 pass, 1 environment-dependent skip)
+test/                 821 node:test cases (820 pass, 1 environment-dependent skip)
 ```
 
 The architecture, module contracts and data model are in
@@ -365,19 +393,19 @@ The architecture, module contracts and data model are in
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Requirements, install, upgrade, uninstall, Docker access |
 | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end |
-| [docs/TOOLS.md](docs/TOOLS.md) | The 55 agent tools with parameters and effects |
+| [docs/TOOLS.md](docs/TOOLS.md) | The 59 agent tools with parameters and effects |
 | [docs/PRIVESC.md](docs/PRIVESC.md) | Privilege-escalation checks, tools, delegation and evidence |
 | [docs/SHELLS.md](docs/SHELLS.md) | Authorized shell, listener, shellcoding and cleanup planning |
 | [docs/EXPLOIT-OPS.md](docs/EXPLOIT-OPS.md) | Parallel exploit campaign, fuzzing, PoC build and run/adapt lanes |
 | [docs/TEAM-WORKFLOW.md](docs/TEAM-WORKFLOW.md) | Scoping, parallel recon lanes, result validation and sub-agent delegation |
+| [docs/OSINT.md](docs/OSINT.md) | The 39 OSINT connectors, passive enrichment, the standalone report and the leak/dark-web gates |
 | [docs/VULN-ANALYSIS.md](docs/VULN-ANALYSIS.md) | Scan coverage, finding validation and exploitability analysis |
-| [docs/SKILLS.md](docs/SKILLS.md) | The 29 offensive-security playbooks behind `pentest_skills` |
+| [docs/SKILLS.md](docs/SKILLS.md) | The 30 offensive-security playbooks behind `pentest_skills` |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `cordis.patch.yml` fields, defaults, tuning |
 | [docs/SAFETY.md](docs/SAFETY.md) | Modes, approvals, scope, audit, legal use |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modules, store layout, HTTP bridge, data model |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Build, tests, extending the plugin |
 | [docs/REPORT-DESIGN.md](docs/REPORT-DESIGN.md) | Report structure, dashboard, evidence gallery and format design |
-| [docs/OSINT.md](docs/OSINT.md) | The 39 OSINT connectors, passive enrichment, the standalone report and the leak/dark-web gates |
 | [docs/EXPLOITATION.md](docs/EXPLOITATION.md) | The bounded exploitation loop, its caps, evidence contract and sub-agent roles |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Symptoms and fixes |
 | [docs/FAQ.md](docs/FAQ.md) | Short answers |

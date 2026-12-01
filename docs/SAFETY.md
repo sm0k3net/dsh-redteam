@@ -24,7 +24,7 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (55 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
+| **Agent** (59 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
 | **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
@@ -46,7 +46,9 @@ for any other actor. The agent's tool set contains no equivalent call.
 keeps its own mode, and every change is written to the audit log with the actor and timestamp.
 
 Switching to DEFAULT does not disable scope enforcement, the audit trail, or the authorization
-disclaimer that every report carries.
+disclaimer that every report carries. Reports print the two modes as `SAFE (gated)` and
+`DEFAULT (full)` (Russian: `SAFE (с подтверждением)`, `DEFAULT (полный)`) so a reader of the
+deliverable sees which gate was active.
 
 ## Approvals
 
@@ -131,6 +133,7 @@ Saving and starting are separate authorities:
 | **Stop / Restart** (Scope drawer) | Operator | Stop kills active runs and denies pending approvals; restart archives the previous state and begins a new engagement id. |
 | **Update** (`pentest_update_engagement`, `pentest_scope` replacement) | Operator | Replaces the scope and bumps the version; acceptance survives. |
 | **Expand** (`pentest_scope` with `target`) | Agent or operator | Applies only inside an authorized root; otherwise it waits as a proposal. |
+| **Enrich** (`pentest_scope_enrich`) | Agent or operator | Passive discovery for an in-scope domain; applies in-root discoveries through the same planner; outside-root discoveries wait as proposals. No scan, no connection. |
 
 - An agent may draft a scope only while the engagement is still a draft; once it has started (and
   for a stopped or completed run) the engine refuses with a message naming the operator as the only
@@ -140,6 +143,48 @@ Saving and starting are separate authorities:
 - Every save and update is versioned and audited, so a later reader can tell which scope was in
   force when a command ran. Starting seeds one `origin: scope` asset per entry, so the report can
   distinguish the initial authorization from what recon discovered.
+- Saving a draft now also seeds the team board (`seedTeamState`): the deterministic 18-task plan is
+  created with an owner on every task and a `team_planned` audit record, exactly as at start. The
+  board is advisory and grants no authority (§Team delegation limits).
+- Starting an engagement fires background `pentest_scope_enrich` calls for up to five authorized
+  domains. They are best effort, never block or fail the start, and obey every rule below.
+
+### Passive recon, scope enrichment and profile scans
+
+The three recon composites and the specification builder are orchestration, not privilege:
+
+| Tool | Contact with the target | Gate |
+|---|---|---|
+| `pentest_scope_enrich` | **None.** Reads authorized OSINT connectors and feeds discoveries through `planScopeExpansion`. | RoE + active engagement; target must be in scope; every candidate re-checked with `targetInScope`; outside-root discoveries become proposals. |
+| `pentest_passive_recon` | **One** `subfinder -d <domain> -silent -all` run, through `pentest_exec`. | RoE + active engagement; in-scope domain; phase/category/approval/audit chain unchanged; only in-root names are added. |
+| `pentest_scan` | A scope-checked preflight `GET`, then the profile's tools. | RoE + active engagement; target validated with `targetInScope` before the preflight; each tool call is a `pentest_exec` run with scope, argv-scope, category and approval checks; `sqlmap` is exploitation-class and blocks in SAFE. |
+| `pentest_api_spec` | **None.** Builds from already-stored discovery endpoints. | RoE + active engagement; an explicit `baseUrl` is scope-checked. |
+
+Rules that hold for all four:
+
+1. **No candidate is added unless it is already inside an authorized root.** Enrichment and passive
+   recon both call `targetInScope` per host before writing anything; enrichment additionally goes
+   through `planScopeExpansion`, so the applied/proposed split is the same as `pentest_scope`.
+2. **Passive means passive.** `pentest_scope_enrich` never scans, resolves by brute force or
+   connects to the target; `pentest_api_spec` never sends a request. The only network contact in
+   `pentest_passive_recon` is the subfinder query to its passive sources, and in `pentest_scan` the
+   preflight plus the profile commands.
+3. **The scan preflight is one request, and only to an in-scope target.** `pentest_scan` validates
+   the target against the accepted scope, then issues one bounded `GET` (8 s) to decide
+   reachability before the profile starts. An out-of-scope target is refused and audited as
+   `scope_denied` without any connection.
+4. **One budget, no spray.** A profile shares one clamped 30–300 s budget (default 180 s), caps each
+   tool's timeout by what is left, records budget-exhausted runs as `skipped`, and allows at most
+   one lower-rate retry after a WAF/403/429 symptom.
+5. **Empty is not clean.** Empty `nuclei`/`nikto` output is recorded `unverified`; a non-zero exit,
+   timeout or connection error is `incomplete`. The `incomplete` count must be read before the
+   report claims coverage.
+6. **Enrichment is discovery, not verification.** A host added by either recon composite is an
+   asset with `origin: discovered`, a source and a timestamp — it is not scanned, fingerprinted or
+   validated until a tool run records that fact.
+7. **Caps are real.** Enrichment considers at most 200 candidates per call; passive recon parses at
+   most 500 names and `scope.targets` stays capped at 500 entries. A large estate needs several
+   calls per root, which keeps each one auditable.
 
 ## Post-exploitation operations
 

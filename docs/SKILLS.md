@@ -1,6 +1,6 @@
 # Offensive-security skills and playbooks
 
-`lib/host/skills.js` ships 29 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&CK.
+`lib/host/skills.js` ships 30 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&CK.
 They are advisory, not an execution engine: every step still runs through scoped tools, the
 DEFAULT/SAFE gate and evidence capture.
 
@@ -20,7 +20,7 @@ Each skill carries `objective`, `whenToUse`, `prerequisites`, bounded `steps`, `
 |---|---|
 | pre-engagement/recon | scope & authorization, passive footprint, subdomain/DNS mapping, OSINT exposure |
 | enumeration | port/service, web/API inventory, AD/LDAP, cloud metadata |
-| vulnerability analysis | web/API testing, auth/session, injection, exposed secrets, template validation, scan coverage (`web-scan-coverage`, `api-scan-coverage`), second opinion (`second-opinion-verifier`), scan quality (`scan-rerun-quality-gate`) |
+| vulnerability analysis | web/API testing, auth/session, injection, exposed secrets, template validation, scan coverage (`web-scan-coverage`, `api-scan-coverage`), second opinion (`second-opinion-verifier`), scan quality (`scan-rerun-quality-gate`), anti-automation/captcha (`anti-automation-verification`) |
 | exploitation | proof-of-impact workflow, safe validation, evidence capture, exploit search and chaining (`exploit-search-and-chaining`), authorized shells/listeners, shellcode lab safety |
 | privilege escalation | Linux/Windows proof, container/ADCS paths, AD certificate paths, cloud role escalation |
 | lateral movement | pivot/relay proof, session hygiene, scope checks |
@@ -49,6 +49,18 @@ accepts aliases (`http`/`https` → `web`, `rest`/`graphql` → `api`, `ip`/`cid
 `aws`/`azure`/`gcp`/`s3` → `cloud`, `ldap`/`kerberos`/`active-directory` → `ad`) and returns a
 defensive copy. The profiles are advisory: they do not execute a tool, enforce a rate or promote a
 finding.
+
+Since 1.6.0 the executable counterpart exists for four of the five: `pentest_scan` runs the `web`,
+`network`, `api` and `deep` (network + web + api) profiles under one bounded budget, records
+incomplete runs instead of claiming coverage and retries once at a lower rate after a WAF/429
+symptom. `cloud` and `ad` remain doctrine — they describe the tools, rate and evidence a lane
+should use, not a command the engine will run for you. See [TOOLS.md](TOOLS.md#pentest_scan).
+
+## Playbooks added in 1.6.0 (29 → 30)
+
+| Skill | Phase | Purpose |
+|---|---|---|
+| `anti-automation-verification` | vulnerability-analysis | Verify a captcha or anti-automation weakness with bounded invalid-login sequences, captcha reuse/static-token/client-only/omission checks, username enumeration and lockout drift, a screenshot plus request/response evidence requirement and an agreed attempt cap. WSTG-ATHN-03, ATT&CK T1110. Stops on lockout, a WAF or any need for real customer credentials. |
 
 ## Playbooks added in 1.5.0 (23 → 29)
 

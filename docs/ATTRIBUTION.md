@@ -160,6 +160,28 @@ third-party text or code is bundled:
 `docs/TEAM-WORKFLOW.md` and `docs/VULN-ANALYSIS.md` are original text released under this plugin's
 MIT license; they summarize the public standards above and do not reproduce them.
 
+## 1.6.0 composite references
+
+The composite workflows and the thirtieth playbook cite public specifications and tools only; no
+third-party text or code is bundled:
+
+- **OpenAPI Specification 3.0.3** — <https://spec.openapis.org/oas/v3.0.3.html> (OpenAPI
+  Initiative, Apache-2.0) for the document shape `pentest_api_spec` emits. The document it builds is
+  generated from the operator's own discovery data; no upstream schema is redistributed.
+- **ProjectDiscovery subfinder** — <https://github.com/projectdiscovery/subfinder> (MIT) is the
+  binary `pentest_passive_recon` invokes; it is installed from Kali like every other catalogue tool
+  and is not bundled.
+- **Open Worldwide Application Security Project WSTG v4.2, `WSTG-ATHN-03`** —
+  <https://owasp.org/www-project-web-security-testing-guide/> for the anti-automation test the
+  `anti-automation-verification` playbook follows, and **MITRE ATT&CK `T1110`** —
+  <https://attack.mitre.org/techniques/T1110/> for its technique id.
+- The profile commands (`nmap`, `whatweb`, `nuclei`, `nikto`, `gobuster`, `sqlmap`) remain under
+  their own licenses as listed in the Kali Linux section above; the plugin only passes argv arrays
+  to installed binaries.
+
+`docs/TOOLS.md`, `docs/SAFETY.md` and `docs/USER-GUIDE.md` are original text under this plugin's MIT
+license and summarize the sources above without reproducing them.
+
 ## External OSINT services
 
 The 39 OSINT connectors call public or commercial APIs operated by third parties (Shodan,

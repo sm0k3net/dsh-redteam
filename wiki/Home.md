@@ -1,7 +1,7 @@
 # dsh-redteam
 
 `dsh-redteam` is a Red Team workbench for [DeepSeek Harness](https://github.com/deepseek-ai/dsh). It
-gives the agent 55 `pentest_*` tools and gives you a native right-sidebar panel that shows the
+gives the agent 59 `pentest_*` tools and gives you a native right-sidebar panel that shows the
 engagement as it happens — PTES phases, findings, command output, approvals, evidence and the final
 report. Both halves read and write the same store, so nothing the agent does is invisible and
 nothing you approve is unrecorded.
@@ -39,7 +39,8 @@ exclusions winning, and every evidence capture is hashed and written once.
 
 | Area | What you get |
 |---|---|
-| **Engagement and methodology** | PTES engine over nine phases with one-step-forward gating and free backtracking; scope and RoE gate; live `Goal → Intent → Fact → Finding → Asset` graph with an inspector down to the tool run; methodology knowledge base with 97 OWASP WSTG tests, OWASP Top 10 for Web/API/LLM/Mobile, 62 CWE entries, 57 ATT&CK techniques and NIST SP 800-115; 29 offensive-security skill playbooks with evidence and stop conditions, plus five scan-coverage profiles. |
+| **Engagement and methodology** | PTES engine over nine phases with one-step-forward gating and free backtracking; scope and RoE gate; live `Goal → Intent → Fact → Finding → Asset` graph with an inspector down to the tool run; methodology knowledge base with 97 OWASP WSTG tests, OWASP Top 10 for Web/API/LLM/Mobile, 62 CWE entries, 57 ATT&CK techniques and NIST SP 800-115; 30 offensive-security skill playbooks with evidence and stop conditions, plus five scan-coverage profiles. |
+| **Composite workflows** | `pentest_scope_enrich` turns an authorized domain root into its subdomain/IP estate through passive enrichment and the same scope planner; `pentest_passive_recon` enumerates subdomains even when the target is unreachable; `pentest_scan` runs a bounded `web`/`network`/`api`/`deep` profile under one budget with an adaptive retry; `pentest_api_spec` turns discovery into an OpenAPI 3.0 document and JSON evidence. |
 | **Execution** | Plugin-owned hardened `dsh-redteam-kali` container with a curated catalog of 62 tools plus `apt-cache` search, install and remove; degraded host mode when Docker is unreachable; isolated Chromium sessions; bounded HTTP web assessment; API discovery, single authenticated requests, controlled fuzzing for nine payload categories and scoped Nuclei template scans. |
 | **Post-exploitation** | Privilege-escalation planning with 22 Linux/Windows signals, read-only validation first, opt-in risk constraints and a mandatory cleanup; authorized bind/reverse shell and listener planning with explicit binding, PTY stabilization and lab-first shellcode; parallel exploit campaigns with five lanes, a bounded scheduler, a fuzz plan, a reproducible build plan and one-variable run/adapt rounds. |
 | **Assurance and team** | Deterministic evidence-only verification for ten CWE families; identity/access matrix with coverage gaps; local OOB canary for SSRF/XXE/blind callbacks; SARIF 2.1.0 export (also inside every bundle); bounded retest replay; a budgeted planner with a deterministic critic; a fifteen-role team workflow with a deterministic 18-task auto plan, parallel recon lanes, a result-QC/rerun contract, delegation prompts and optional native Agent Teams publish. |
@@ -83,7 +84,7 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 
 ## Reference
 
-- [Agent tools](Agent-Tools) — all 55 tools by area, their gates and worked call sequences.
+- [Agent tools](Agent-Tools) — all 59 tools by area, their gates and worked call sequences.
 - [Engagement and graph](Engagement-and-Graph) — node types, edges, phase order, progress and
   closure.
 - [Scope and safety](Scope-and-Safety) — modes, approvals, scope rules, audit, evidence and data
@@ -124,9 +125,12 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 
 - [Contributing](Contributing) — build, tests, review expectations.
 - [Roadmap](Roadmap) — what is planned and what is explicitly out of scope.
-- [Release notes 1.5.0](Release-Notes-1.5.0) — what shipped in this release: the 18-task team
-  workflow across fifteen roles, draft scope saving, the vulnerability-analysis doctrine and five
-  scan profiles, six new playbooks and the three finding dimensions.
+- [Release notes 1.6.0](Release-Notes-1.6.0) — what shipped in this release: passive scope
+  enrichment, subfinder enumeration, profile-driven bounded scans, the OpenAPI 3.0 builder, the
+  thirtieth playbook and the DEFAULT-is-full doctrine.
+- [Release notes 1.5.0](Release-Notes-1.5.0) — the 18-task team workflow across fifteen roles, draft
+  scope saving, the vulnerability-analysis doctrine and five scan profiles, six new playbooks and the
+  three finding dimensions.
 - [Release notes 1.4.0](Release-Notes-1.4.0) — privilege-escalation planning, authorized shells and
   listeners, parallel exploit campaigns, the 15-tool exploit-development toolchain and the
   scope/secret/proof fixes.
@@ -145,4 +149,4 @@ MIT — see [LICENSE](https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE)
 compact derivatives of SecLists (MIT); the methodology data cites OWASP, NIST, MITRE and the PTES
 project. See [ATTRIBUTION](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ATTRIBUTION.md).
 
-Version 1.5.0 · 55 agent tools · 62 Kali catalogue tools · 29 skill playbooks · 39 OSINT connectors · 819 `node:test` cases (818 passing, 1 environment-dependent skip) · CI on Node 20 and 22.
+Version 1.6.0 · 59 agent tools · 62 Kali catalogue tools · 30 skill playbooks · 39 OSINT connectors · 821 `node:test` cases (820 passing, 1 environment-dependent skip) · CI on Node 20 and 22.

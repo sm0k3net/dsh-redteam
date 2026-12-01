@@ -154,6 +154,17 @@ and use Team → Launch agent.
 Result QC (`classifyResult`, `rerunRequest`) is module-level in 1.5.0; the engine action set and
 `pentest_team` do not accept a recorded result yet, so read the classification from the board state.
 
+## Composite recon and scans
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `pentest_scan` returns `target-unreachable` | The 8-second preflight could not reach the host (route, port, loopback refusal in Docker) | Check the target from the active runtime; put the port in the target; in `docker` mode loopback is refused by design. |
+| `pentest_scan` runs are `incomplete`/`unverified` | Non-zero exit, timeout, connection error, budget skip, or empty nuclei/nikto output | Raise `timeoutMs` (max 300 000), install the missing tools, install nuclei templates, or approve the gated `sqlmap` step in SAFE mode. |
+| `pentest_scope_enrich` returns `added: []` | Only already-known/in-scope-skipped candidates, only outside-root candidates (they become proposals), or no connector for that target | Read `candidates` and `result`; run `pentest_osint_enrich` for provenance; resolve pending proposals in the Scope drawer. The call caps at 200 candidates. |
+| `pentest_passive_recon` finds nothing or fails | `subfinder` is not installed, or the domain is out of scope | Install `subfinder` from the Tool manager (or have it on `PATH` in host mode); the domain must be in scope. |
+| `pentest_api_spec` fails with "No discovered API endpoints" | Nothing was discovered and no upstream spec is stored | Run `pentest_api_discover` (or `pentest_scan { profile: "api" }`) first. |
+| An OSINT lookup row shows no target | Older `lastLookups` entry without `query`/`service` | Trigger one new lookup or enrichment; both paths now write `service`, `query` and `facts`. |
+
 ## Post-exploitation workflows
 
 | Symptom | Cause | Fix |

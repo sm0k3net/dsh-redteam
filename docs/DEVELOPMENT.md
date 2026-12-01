@@ -45,14 +45,14 @@ docs/                     User, tool, configuration, safety, architecture and op
 | `lib/host/domain.js` | Phase, node, edge, category and status vocabulary plus the initial session state; dependency-free so everything can import it. |
 | `lib/host/store.js` | Durable per-session state: cached JSON documents, atomic writes, append-only audit JSONL, subscriptions. |
 | `lib/host/engine.js` | The engagement engine: phases and gates, graph mutations, execution with approvals, OSINT/browser/API/evidence orchestration, actions, snapshot. |
-| `lib/host/tools.js` | The 55 `pentest_*` tool definitions and their text output contract. |
+| `lib/host/tools.js` | The 59 `pentest_*` tool definitions and their text output contract. |
 | `lib/host/api.js` | The `/dsh-redteam` HTTP bridge: snapshot, actions, reports, wordlists, evidence and the SSE stream. |
 | `lib/host/kali.js` | Docker container lifecycle, catalogue, install/remove, executor with a strict host fallback. |
 | `lib/host/wordlists.js` | Bundled and custom lists, upload, resolve per runtime, preview, container sync. |
 | `lib/host/wordlist-ai.js` | AI wordlist generation through the Host model route, plus local adaptive variants and feedback. |
 | `lib/host/scope.js` | Scope matching for active testing (http(s) only, exclusions win, targets/domains/CIDRs) plus the pure expansion planner: classify a discovered target, auto-apply inside a root or emit an operator proposal, resolve a proposal, and reconcile the entry log. |
 | `lib/host/scope-ai.js` | One-prompt scope draft through the model route, with local validation and no store writes. |
-| `lib/host/skills.js` | 29 offensive-security playbooks with validated ATT&CK/WSTG references, the five `SCAN_PROFILES` coverage profiles and deterministic selectors. |
+| `lib/host/skills.js` | 30 offensive-security playbooks with validated ATT&CK/WSTG references, the five `SCAN_PROFILES` coverage profiles and deterministic selectors. |
 | `lib/host/browser.js` | Chromium discovery, one process per session, CDP driver, scope interception, screenshots. |
 | `lib/host/web-audit.js` | Bounded HTTP assessment: headers, cookies, forms, technology, safe probes. |
 | `lib/host/api-pentest.js` | API discovery: OpenAPI/Swagger, GraphQL introspection, JS mining, path probing, single requests. |
@@ -127,10 +127,18 @@ The package scripts wrap the same commands: `npm test`, `npm run test:docker` (w
 `REDTEAM_DOCKER_TEST=1`) and `npm run check` (both syntax checks plus the suite). No dependencies
 are installed for any of them.
 
-The suite currently holds **819 cases: 818 passing, 0 failing, 1 skipped** — the opt-in live Docker
-check. Browser flows are skipped automatically when Chromium or their external demo target is
-unavailable. A pure planner module gets its own `test/<module>.test.mjs` (as `privesc.js`,
-`shells.js` and `exploit-ops.js` did in 1.4.0) and is wired into the guarded factory in `index.js`.
+The suite currently holds **821 cases: 820 passing, 0 failing, 1 skipped** — the opt-in live Docker
+check and the browser flow whose external demo target was unreachable from the verification host.
+Browser flows are skipped automatically when Chromium or their external demo target is unavailable.
+A pure planner module gets its own `test/<module>.test.mjs` (as `privesc.js`, `shells.js` and
+`exploit-ops.js` did in 1.4.0) and is wired into the guarded factory in `index.js`.
+
+A composite tool that orchestrates existing engine functions (as `pentest_scope_enrich`,
+`pentest_passive_recon`, `pentest_scan` and `pentest_api_spec` do since 1.6.0) is three pieces: the
+definition in `tools.js`, a handler in `engine.js` that calls the primitives (never a new execution
+path), and an engine test for the behaviour it adds. Registration and schema are covered by
+`test/tools.test.mjs`; only `pentest_api_spec` has a behavioural test today, so the other three are
+the first gap to close.
 
 One opt-in suite needs a Docker daemon and creates a throwaway container named after the process
 (never `dsh-redteam-kali`):
@@ -318,14 +326,20 @@ the vault cannot be turned into a general file-copy primitive.
 1. Bump `version` in `package.json` **and** every mirrored string: `PLUGIN_VERSION` in
    `lib/host/engine.js`, the health `version`/`revision` in `lib/host/api.js`,
    `DEFAULT_TOOL_VERSION` in `lib/host/sarif.js`, the install examples in `docs/INSTALL.md` and
-   `wiki/Installation.md`, and the issue-template placeholder. Add a `CHANGELOG.md` entry with the
-   date and the user-visible changes, plus `RELEASE-NOTES-<version>.md` and
-   `wiki/Release-Notes-<version>.md`.
-2. Rebuild the client and confirm the committed artifact matches:
+   `wiki/Installation.md`, the issue-template placeholder and the `locale/{en,ru}.json` description
+   when the release adds capabilities. Add a `CHANGELOG.md` entry with the date and the
+   user-visible changes, plus `RELEASE-NOTES-<version>.md` and
+   `wiki/Release-Notes-<version>.md`, and link the wiki page from `wiki/_Sidebar.md` and
+   `wiki/Home.md`.
+2. Re-measure the counts from the code and a real test run (tools, `createSkills().list()`,
+   `KALI_CATALOG`, `OSINT_CATALOG`, tests) and sweep README, `docs/` and the wiki; confirm
+   `npm pack --dry-run --json` still ships `docs/` and still excludes `docs/CAPABILITY-REVIEW.md`,
+   `docs/ROADMAP-MODULES.md` and `website/`.
+3. Rebuild the client and confirm the committed artifact matches:
    `node scripts/build-client.mjs && git diff --exit-code -- client.js`.
-3. Run `node --test test/*.test.mjs`, and the live Docker test when Docker is available.
-4. Commit, then tag the release `v<version>` and push the tag.
-5. `.github/workflows/release.yml` verifies the artifact, syntax and tests, refuses a tag that
+4. Run `node --test test/*.test.mjs`, and the live Docker test when Docker is available.
+5. Commit, then tag the release `v<version>` and push the tag.
+6. `.github/workflows/release.yml` verifies the artifact, syntax and tests, refuses a tag that
    does not match `package.json`, builds `dsh-redteam-<tag>.tar.gz` plus `SHA256SUMS`, and
    attaches both to the GitHub Release. Write the release notes yourself before or after the tag
    push; the workflow never overwrites them.

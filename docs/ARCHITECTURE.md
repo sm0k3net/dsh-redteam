@@ -45,7 +45,7 @@ A DSH plugin has two halves that are loaded and executed separately:
 │    ├─ services     kali · wordlists · wordlist-ai · scope-ai · skills · osint    │
 │    │               methodology · browser · web-audit · api-pentest · api-fuzz    │
 │    │               evidence · report/docx/pdf · bundle                           │
-│    ├─ tools.js     registers 55 `pentest_*` tools on ctx.tools                   │
+│    ├─ tools.js     registers 59 `pentest_*` tools on ctx.tools                   │
 │    └─ api.js       registers `/dsh-redteam/*` routes on ctx.webServer            │
 └──────────────────────────────────────────────────────────────────────────────────┘
                                    ▲   HTTP + SSE (same origin)
@@ -110,7 +110,7 @@ programming errors throw.
 | `domain.js` | Vocabulary and rules: node types, edge kinds, the fixed phase order, statuses, transitions. |
 | `engine.js` | The heart: snapshot assembly, phase gates, node/edge operations, approval lifecycle, execution, evidence auto-capture, report orchestration, completion checklist. |
 | `scope.js` | `urlInScope` / `targetInScope`: host, domain (including subdomains), CIDR and exclusion matching, plus blocked schemes and metadata addresses. Also the pure scope-expansion planner: `classifyScopeTarget`, `planScopeExpansion`, `resolveScopeProposal`, `reconcileScopeExpansion` decide whether a discovered target is auto-applied or must wait as an operator proposal, and produce the audit record. |
-| `tools.js` | The 55 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
+| `tools.js` | The 59 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
 | `api.js` | The HTTP bridge (§7): routing, method allowlists, origin gate, body caps, error shaping, report download, SSE. |
 | `util.js` | Paths (`dshHome`, `redteamRoot`, `safeSessionId`), atomic JSON, bounded text, JSON response helpers. |
 | `i18n.js` | Host-side message dictionaries (en/ru). |
@@ -132,7 +132,7 @@ programming errors throw.
 
 | Module | Responsibility |
 |---|---|
-| `skills.js` | Offensive-security playbook library: 29 skills with phase, steps, tools, evidence requirements, stop conditions and validated ATT&CK/WSTG references, plus the five `SCAN_PROFILES` coverage profiles (`web`, `api`, `network`, `cloud`, `ad`) and their alias-aware `coverage(assetType)` selector; pure selectors for list/get/recommend. |
+| `skills.js` | Offensive-security playbook library: 30 skills with phase, steps, tools, evidence requirements, stop conditions and validated ATT&CK/WSTG references, plus the five `SCAN_PROFILES` coverage profiles (`web`, `api`, `network`, `cloud`, `ad`) and their alias-aware `coverage(assetType)` selector; pure selectors for list/get/recommend. |
 | `scope-ai.js` | One-prompt scope/RoE draft through the Host model route: strict JSON, local host/CIDR/domain validation, metadata-endpoint refusal, URL-origin reduction, secret redaction, bounded lists. Returns plain data; never writes the store. |
 | `osint.js` / `keys.js` | 39 connectors across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups, plus the passive enrichment pipelines (`enrichIp`/`enrichCidr`/`enrichDomain`) with per-source provenance, `fieldSources`, heuristic confidence and limitations; scope guard (`out-of-scope`/`scope-required`), CIDR sample caps, allowlist, explicit leak approval, hourly budgets, loopback-only Tor and metadata-only leak results; credential resolution chain (DSH credentials → env → `$DSH_HOME/osint-keys.env` → config); values never returned to the page. |
 | `osint-report.js` | Standalone OSINT deliverable: deterministic Markdown/HTML/JSON model from stored facts and enrichment results, per-source table, relationships, confidence basis, scrubbed secrets; no network, DNS or evidence read. |
@@ -226,11 +226,21 @@ Three flows share the same store; none of them has a parallel cache.
    the task and role only. `classifyResult`/`rerunRequest` normalize an observation into a
    classification and a bounded rerun request; the engine currently reads the board rather than
    writing results through a tool.
-3. **Analysis → finding.** `SCAN_PROFILES` and the six analysis playbooks are advisory data read by
+3. **Analysis → finding.** `SCAN_PROFILES` and the seven analysis playbooks are advisory data read by
    `pentest_skills`; the verifier skill and `pentest_verify` operate on evidence that already
    exists. A finding is promoted only through the evidence-backed path: `add_finding` normalizes
    the three assessment dimensions, `pentest_verify` may lift `unverified → verified`, and nothing
    sets `exploited` except a recorded, evidenced exploitation confirmation.
+
+4. **Composite orchestration → primitives.** The four 1.6 tools are thin orchestrators; none of
+   them touches the store outside the functions they call. `scopeEnrich` = `osint.enrich` →
+   `planScopeExpansion` per candidate → `pushNode`/`scope` + an OSINT board row. `passiveRecon` =
+   one `engine.execute('subfinder', …)` → name parsing → `scope.targets` append + asset nodes.
+   `scanProfile` = a bounded preflight → an ordered `engine.execute` sequence selected by profile →
+   per-run incomplete classification → at most one adaptive retry → a `scan_profile` audit.
+   `apiSpec` = `api.endpoints` → an OpenAPI document → `captureEvidence`. Because every command still
+   goes through `engine.execute`, the invariants in §9 (scope, phase, category, approval, redaction)
+   hold for the orchestrated tools exactly as they do for a direct call.
 
 Node types: `goal`, `intent`, `fact`, `finding`, `asset`.
 Edge kinds: `spawns` (dashed), `yields` (solid), `derived_from` (dotted), `proves` (bold),
@@ -390,14 +400,25 @@ These are the rules a pull request must not weaken, and each is covered by tests
     RoE, widen the scope or write outside the workspace. Planned tasks are workspace-relative,
     secret-shaped input is rejected, and a task result is a classification, not a proof: a complete
     result without evidence still requires a rerun.
-27. **Analysis doctrine is advisory, not enforcement.** `SCAN_PROFILES` and the analysis playbooks
+27. **Composite tools inherit the gate, they do not bypass it.** `pentest_scope_enrich`,
+    `pentest_passive_recon`, `pentest_scan` and `pentest_api_spec` call the same engine functions as
+    the primitive tools: every command is a `pentest_exec` run with scope, phase, category, approval,
+    argv-scope and redaction applied, every discovery goes through `planScopeExpansion`, and neither
+    enrichment nor subdomain enumeration can append a target that is outside an authorized root.
+    Enrichment is passive; api-spec input is already-discovered data.
+28. **Analysis doctrine is advisory, not enforcement.** `SCAN_PROFILES` and the analysis playbooks
     describe coverage, quality gates and verification; they do not execute tools, rate-limit a run
     or promote a finding. Every step still passes the scope check, the DEFAULT/SAFE gate, the
     evidence vault and `pentest_verify`'s evidence-only rule.
+29. **A profile scan is bounded and honest about itself.** `pentest_scan` shares one clamped budget
+    (30–300 s, default 180 s) across its tools, records a run with no budget left as `skipped`
+    instead of dropping it, classifies a non-zero exit, a timeout, a connection error or empty
+    nuclei/nikto output as incomplete/unverified, and allows at most one lower-rate retry. It never
+    retries in a loop and never reports an empty scan as clean.
 
 ## 10. Testing
 
-`node --test test/*.test.mjs` runs 819 cases (818 passing, 0 failing, 1 environment-dependent skip) with
+`node --test test/*.test.mjs` runs 821 cases (820 passing, 0 failing, 1 environment-dependent skip) with
 only Node builtins: store atomicity and audit tail, phase gates and engine policy, tool schemas,
 wordlist resolution and AI generation with a fake model route, scope-AI parsing and validation,
 the skills registry and its ATT&CK/WSTG references, OSINT normalization and safety gates with fake
@@ -417,7 +438,10 @@ minimal React shim, and browser flows that skip gracefully when Chromium is abse
 Tests never touch the network or a real Kali container. The live Docker check
 (`test/docker-live.test.mjs`) runs only when `REDTEAM_DOCKER_TEST=1`; browser end-to-end cases skip
 when Chromium or their external demo target is unavailable. Skips are environment-dependent, not
-failures; the 1.4.0 release run has exactly one (the opt-in Docker check).
+failures; the 1.6.0 release run has one (the opt-in Docker check) — the browser flow skips instead
+only when its external demo target is unreachable. The 1.6.0 suite adds the OpenAPI build from discovered
+endpoints; the three other composite handlers are covered by the registration/schema contract only
+and are the first gap to close in the next test wave.
 
 ## 11. Extension points
 

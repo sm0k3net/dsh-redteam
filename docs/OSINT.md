@@ -46,6 +46,12 @@ started by a page refresh, a status poll or a probe of another service.
    `{targets,cidrs,domains,exclusions}` scope unless `allowOutOfScope: true` is
    passed explicitly, and `enforceOsintScope: true` requires a scope for every
    call. DNS answers never override the engine's RoE gate.
+8. **Enrichment can expand the scope, never widen it silently.** Since 1.6.0
+   `pentest_scope_enrich` runs `enrich()` for an authorized domain root and feeds the
+   discovered FQDNs, hosts and resolved IPs back through the scope-expansion planner:
+   in-root findings become scope targets and discovered assets, outside-root findings
+   become operator proposals, and every candidate is re-checked with `targetInScope`.
+   The OSINT board records the enrichment and a `scope-enrich` lookup row.
 
 ## Service matrix
 

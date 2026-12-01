@@ -6,8 +6,8 @@ what the operator owns and where the line sits; the authoritative text is
 [SECURITY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md).
 
 On this page: three authorities · safe mode versus DEFAULT · approvals · gated categories · scope
-matching · lifecycle · assurance surfaces · audit trail · evidence integrity · secrets and egress ·
-operator responsibilities.
+matching · passive recon and enrichment · lifecycle · assurance surfaces · audit trail · evidence
+integrity · secrets and egress · operator responsibilities.
 
 > **Only test systems you own or have written permission to test.** Unauthorized access is a criminal
 > offense in most jurisdictions. The safeguards are not a license.
@@ -16,7 +16,7 @@ operator responsibilities.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (55 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
+| **Agent** (59 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -85,6 +85,23 @@ check the base URL, and OSINT requires an accepted RoE.
    target; it refuses an out-of-scope target (`out-of-scope`) unless `allowOutOfScope` is explicit,
    requires a scope when `osint.enforceOsintScope` is on (`scope-required`), and caps CIDR sampling.
 
+## Passive recon and scope enrichment
+
+`pentest_scope_enrich` and `pentest_passive_recon` are how one authorized domain entry becomes the
+estate it describes. Neither widens authority on its own:
+
+| Tool | Contact | What it may add |
+|---|---|---|
+| `pentest_scope_enrich` | None — authorized OSINT connectors only | In-root FQDNs, hosts and resolved IPs, through the same planner as `pentest_scope`; outside-root discoveries become operator proposals |
+| `pentest_passive_recon` | One `subfinder` run through `pentest_exec` | In-root subdomains, appended to `scope.targets` (500 cap) and as discovered assets |
+| `pentest_scan` | One scope-checked 8-second preflight `GET`, then the profile's tools | Target validated with `targetInScope` before the preflight; every tool call then passes the normal scope, argv-scope, category and approval gates |
+| `pentest_api_spec` | None — stored discovery data only | Nothing to scope; an explicit `baseUrl` is scope-checked |
+
+Rules: enrichment considers at most 200 candidates per call and passive recon at most 500 names;
+every host is re-checked with `targetInScope` before it is written; the scan preflight is a single
+request that only an in-scope target receives, and your RoE may count it as contact; a discovered host is a discovery, not a validated
+target; and the background enrichment after **Start** follows exactly the same path.
+
 ## Draft scope versus an active scope
 
 Saving and starting are different authorities:
@@ -97,9 +114,14 @@ Saving and starting are different authorities:
   payload scope or the saved draft, seeds a Goal, a recon Intent and one `origin: scope` asset per
   entry, then the team board, and launches the native agent once the RoE is accepted. An agent may
   start a new engagement; it cannot start over a stopped or completed one, and stop/restart stay
-  operator-only.
+  operator-only. After a start the Scope drawer also fires `pentest_scope_enrich` for up to five
+  authorized domains in the background (best effort, never blocking).
+- **Save seeds the board.** A draft save also runs the deterministic 18-task auto plan with an owner
+  on every task and a `team_planned` audit record; the board grants no authority (see below).
 - **Update** replaces the scope of an active engagement (operator) and bumps the version; acceptance
   survives. **Restart from scratch** keeps the scope and RoE and begins a new engagement id.
+- **Enrich** (`pentest_scope_enrich`) applies in-root discoveries through the expansion planner and
+  queues outside-root ones as proposals; the agent never approves its own proposal.
 
 A saved draft is not authorization: the RoE gate, scope checks and phase gates are unchanged.
 

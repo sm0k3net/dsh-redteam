@@ -59,7 +59,9 @@ answered with timestamps, graph connections and a confidence indicator. A kind f
 between All/IP/CIDR/Domain/Hostname. Nothing is invented: a field no source returned stays absent,
 and an engagement with no OSINT data shows the empty state and the next action (run a lookup or
 configure a service). The **OSINT report** action writes the standalone Markdown/HTML/JSON
-deliverable. Lookups themselves are started from the OSINT drawer, not here.
+deliverable. Lookups themselves are started from the OSINT drawer, not here. Since 1.6.0 the
+**Recent lookups** list names the service that answered, the target and the number of records it
+returned (or the error), and a scope enrichment appears as `scope-enrich` with its candidate count.
 
 ### Report
 
@@ -90,8 +92,9 @@ The bounded tail of the trail, newest last; the full trail stays in `$DSH_HOME/r
 
 Targets, CIDRs, domains and exclusions, plus the RoE form: client/owner, emergency contact, rules and
 constraints and the confirmation box. **Save** stores the scope as a draft (version, timestamp,
-Draft/Active/Stopped/Completed badge) and never starts anything; **Start** begins the engagement and
-launches the agent once the RoE is accepted. **Accept and start** records acceptance and unlocks gated
+Draft/Active/Stopped/Completed badge) and never starts anything — it also seeds the 18-task team
+board; **Start** begins the engagement and launches the agent once the RoE is accepted, then
+enriches up to five authorized domains in the background with `pentest_scope_enrich`. **Accept and start** records acceptance and unlocks gated
 phases. **Build scope with AI** (optional) drafts names, targets, CIDRs, domains and exclusions from
 one description; review the fields, then save — nothing is applied automatically.
 

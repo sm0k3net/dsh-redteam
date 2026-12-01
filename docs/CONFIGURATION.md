@@ -43,7 +43,7 @@ plugin, or set the same values when the plugin is added. Defaults below match
 | `defaultMode` | `safe` \| `default` | `default` | First-install security mode for a new engagement. `default` runs the full PTES chain inside the accepted RoE; `safe` gates exploitation-class actions on operator approval. A stored engagement keeps its own mode; this only seeds new ones. Only `safe` and `default` are accepted — anything else falls back to `default`. |
 | `publicBaseUrl` | string | `''` | Public origin used in generated OOB canary URLs (`https://host:port`); an http(s) URL, a path or a `host:port` value. Empty uses the live Web server origin, with a relative-path fallback for headless hosts. Set it when the target must reach DSH through a proxy or a different hostname. |
 
-1.5.0 adds **no new Host keys**. The team fan-out and the scope revision are per-engagement payload
+1.6.0 adds **no new Host keys**. The composite workflows are per-call and per-engagement payload
 data, not configuration:
 
 - `maxParallel` is a `pentest_team`/`pentest_plan` payload (default 4 for the auto plan, 3 for an
@@ -51,8 +51,16 @@ data, not configuration:
   same payload.
 - The scope revision (`scopeVersion`, `scopeSavedAt`) is stored on the engagement by
   `pentest_save_scope`/`pentest_update_engagement`; there is no setting to pre-seed a scope.
-- The scan-coverage profiles are shipped data in `lib/host/skills.js`; they are read, not
+- `pentest_scan` takes `profile` (`web`, `network`, `api`, `deep`), an optional `runtime` and
+  `timeoutMs` per call (clamped to 30 000–300 000 ms, default 180 000). There is no global scan
+  budget, rate or profile switch to configure, and `runtime: "host"` still needs
+  `allowHostFallback: true`.
+- `pentest_scope_enrich` and `pentest_passive_recon` have no settings: the candidate caps (200 per
+  enrichment, 500 names and 500 scope targets) are fixed in code so every run stays bounded and
+  auditable. The five `SCAN_PROFILES` are shipped data in `lib/host/skills.js`; they are read, not
   configured.
+- The background enrichment after **Start** (up to five authorized domains) is part of the panel
+  start action; it adds no key and cannot be disabled without editing the client bundle.
 
 ## Kali container
 

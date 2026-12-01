@@ -10,6 +10,9 @@ vault.
 The machine-readable part lives in `lib/host/skills.js`:
 
 - `SCAN_PROFILES` — coverage profiles for `web`, `api`, `network`, `cloud` and `ad`.
+  `pentest_scan` executes four of them (`web`, `network`, `api`, `deep` = network + web + api) under one
+  bounded budget with per-run incomplete classification and one adaptive retry; `cloud` and `ad` stay
+  doctrine.
 - `createSkills().coverage(assetType)` — a defensive copy of one profile.
 - Skills `web-scan-coverage`, `api-scan-coverage`, `network-scan-coverage`,
   `second-opinion-verifier`, `exploit-search-and-chaining`,
