@@ -11,7 +11,7 @@
 | Client | Local training range |
 | Report date | 2026-11-27 |
 | Status | completed |
-| Mode | Standard |
+| Mode | DEFAULT (full) |
 | Progress | 100% |
 | Classification | CONFIDENTIAL |
 | Report version | 1.0 |
@@ -24,7 +24,7 @@
 
 ## Executive Summary
 
-This report covers engagement DEFAULT mode — exploit/privesc/lateral/post for Local training range. Testing ran from 2026-11-27 to 2026-11-27 in Standard mode against 1 authorized scope entries. It was generated from the recorded engagement state only.
+This report covers engagement DEFAULT mode — exploit/privesc/lateral/post for Local training range. Testing ran from 2026-11-27 to 2026-11-27 in DEFAULT (full) mode against 1 authorized scope entries. It was generated from the recorded engagement state only.
 
 ### Objective
 

@@ -19,7 +19,7 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
   covering install, scope and modes, running the engagement, the toolbox, web/API testing,
   exploitation, evidence and verification, reports, the export bundle, team mode and
   troubleshooting. Built from `scripts/guide-template.html`; see [Guides](#guides)
-- `samples/` — downloadable 1.5.0 deliverables from an authorized local lab engagement: the
+- `samples/` — downloadable 1.6.0 deliverables from an authorized local lab engagement: the
   English report in Markdown, HTML, PDF, DOCX and JSON, a Russian rendition, a per-file manifest
   and the deterministic export bundle (ZIP)
 - `assets/css/site.css` — the whole design system (tokens, light/dark, responsive, motion and the
@@ -149,6 +149,58 @@ the plugin-guide article.
 When adding a chapter: copy the template, fill the placeholders, add the card to the hub grid,
 add the next/previous links in the neighbouring chapters, add the URL to `sitemap.xml`, and bump
 the chapter count in this file and in the hub copy.
+
+## What changed in 1.6.0
+
+The 1.6.0 site actualises every page to the 1.6.0 working tree — every fact below was measured
+from the code on **1 December 2026** (tool, skill, Kali, OSINT and test counts read from the
+registries and `node --test`) — and documents composite scope enrichment, profile scans and the
+OpenAPI builder:
+
+- **59 agent tools** (the four new ones: `pentest_scope_enrich`, `pentest_passive_recon`,
+  `pentest_scan`, `pentest_api_spec`), **62** curated Kali catalogue tools (none added in 1.6),
+  **39** OSINT connectors, **30 skill playbooks** (new: `anti-automation-verification`),
+  **821 tests (820 passing, 1 environment-gated skip: the opt-in live Docker check)**, six report
+  formats, eight tabs and eight drawers, version 1.6.0;
+- **one call to a scoped estate.** `pentest_scope_enrich` runs the passive OSINT pipeline for an
+  in-scope domain, keeps up to 200 candidates, de-duplicates them and re-checks each with
+  `targetInScope`; in-root discoveries are applied through `planScopeExpansion` as scope entries
+  and `DISCOVERED` assets, outside-root discoveries stay operator proposals.
+  `pentest_passive_recon` runs `subfinder -d <domain> -silent -all` through the normal executor
+  (up to 500 names, `runId`/`factId` returned) and works when the web service does not answer;
+- **profile scans.** `pentest_scan` runs `web`/`network`/`api`/`deep` under one clamped
+  30–300 s budget with an 8-second, scope-checked reachability preflight, one lower-rate retry
+  after a WAF/403/429 symptom, and an explicit `incomplete` count. **OpenAPI builder.**
+  `pentest_api_spec` turns stored discovery endpoints into an OpenAPI 3.0.3 document captured as
+  JSON evidence, reusing an upstream contract instead of overwriting it;
+- **background enrichment after Start.** Starting an engagement fires enrichment for up to five
+  authorized domains, best effort and non-blocking, so the recon lanes and the OSINT board see the
+  estate immediately; OSINT recent-lookup rows now carry service, query and fact count; report and
+  export mode labels read `DEFAULT (full)` / `SAFE (gated)` and `DEFAULT (полный)` /
+  `SAFE (с подтверждением)`;
+- the homepage adds the estate, profile-scan, API-spec and scope-first-preflight stories: two new
+  capability cards, a rewritten tool grouping (**59 tools, nine groups**; engagement/scope/graph
+  16, web/API/scanning 8), new workflow-demo tool names and a new safety item for the scope-first
+  preflight guarantee; the docs page adds composite-workflow bullets, the OpenAPI run snippet and
+  two known-behaviour notes;
+- the guides are updated in place with the same twelve chapters and the same TOC/chapter chain:
+  ch. 03 adds "Passive recon and estate enrichment", ch. 04 adds "Composite shorthand: estate,
+  sweep, spec" and the background enrichment after Start, ch. 05 documents the enrichment pipeline
+  and moves to **30** playbooks and the executable scan profiles, ch. 06 adds "Profile scans" and
+  "From discovery to a specification", ch. 09/10 print the new mode labels, ch. 12 refreshes the
+  health revision and adds scan-result troubleshooting, and ch. 01 states 59/62/39/30/821 measured
+  on 1 December 2026; reading times were adjusted on 01, 03, 04, 05, 06, 09 and 12;
+- the published samples are 1.6.0 output (11 report artefacts, 26-entry bundle) rendered on
+  2026-12-01 from the same stored `RT-20261127-F11C` state; every bytes differ from the 1.5.0 set
+  because the mode label changed, and `samples/README.md`, `MANIFEST.md` and `manifest.json`
+  record the 1.6.0 provenance;
+- every page footer and download action reads `v1.6.0` and `site updated 2026-12-01`; the Open
+  Graph card was re-rendered and reads **59 / 62 / 39**; `sitemap.xml` keeps the same 29 URLs with
+  `lastmod 2026-12-01` on the changed pages, and `feed.xml` keeps its eleven entries;
+- the generated resource catalogue block still records 29 playbooks because
+  `resources/catalogue.json` is its source and was outside this website pass; `--check` passes
+  against the current data. Refresh the data and re-run `build-resources.mjs` when the catalogue
+  is next regenerated.
 
 ## What changed in 1.5.0
 
@@ -302,10 +354,10 @@ on the home page, `TechArticle` + `BreadcrumbList` on articles, `CollectionPage`
 `ItemList` on the catalogue, articles index and samples). `404.html` is
 `noindex,follow` and is excluded from the sitemap.
 
-- `sitemap.xml` lists all 29 indexable URLs — the home page, the 15 section pages and articles, plus the guides hub
-  (`priority 0.8`) and the twelve chapters (`priority 0.6`) — with `lastmod 2026-11-30` on every touched page,
-  `changefreq` and `priority`. 404 is excluded; `samples/reports/**` are downloadable artefacts,
-  not indexable pages.
+- `sitemap.xml` lists all 29 indexable URLs — the home page, the docs, resources, articles, samples
+  and guides hubs, the eleven articles and the twelve chapters — with `lastmod 2026-12-01` on the
+  changed pages, `changefreq` and `priority` (guides hub `0.8`, chapters `0.6`). 404 is
+  excluded; `samples/reports/**` are downloadable artefacts, not indexable pages.
 - `feed.xml` is an Atom feed for the eleven articles; article pages and the articles
   index advertise it with `<link rel="alternate" type="application/atom+xml">`. The guides are
   not in the feed (they are a navigation path, not dated posts) and do not advertise it.
@@ -334,21 +386,22 @@ The generated block lives between `BEGIN GENERATED RESOURCES` and `END GENERATED
 
 Every footer carries the released version and the site update date, both hard-coded:
 
-- `dsh-redteam v1.5.0`
-- `site updated 2026-11-30` (`<time datetime="2026-11-30">`)
+- `dsh-redteam v1.6.0`
+- `site updated 2026-12-01` (`<time datetime="2026-12-01">`)
 
 Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 `articles/*.html` and every `guides/*.html` footer in the same commit as the release. The
-version also appears in the header/hero `Download v1.5.0` actions, their `aria-label`s, and
+version also appears in the header/hero `Download v1.6.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
 stays; the `1.4.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
-published artefacts and stays (the samples themselves are 1.5.0 renders).
+published artefacts and stays (the samples themselves are 1.6.0 renders).
 
 Release checklist for a version bump:
 
-1. `grep -rn 'v1\.4\.0\|v1\.3\.0' website/ --include='*.html'` — expect no hits except the
-   historical `1.4.0` provenance sentences on `samples/` and the article captions.
+1. `grep -rn 'v1\.6\.0' website/ --include='*.html'` — expect the current version on every page;
+   `grep -rn 'v1\.5\.0\|v1\.4\.0\|v1\.3\.0'` should return only historical provenance sentences,
+   article captions and the "What changed" history.
 2. Replace the old version in `index.html`, `docs.html`, `resources.html`, `404.html`,
    `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta); bump
    `dateModified` in each page's JSON-LD and `article:modified_time` on a changed article.
@@ -357,7 +410,7 @@ Release checklist for a version bump:
 4. Update the fact counts in `index.html` (hero meta, trust strip, tools groups and heading,
    docs cards, JSON-LD `featureList`), `docs.html` (test count in the develop snippet),
    `articles/dsh-redteam-plugin-guide.html`, the guide chapters that state counts, the OSINT
-   article, and the "What changed in …" section here. Keep the test line as `819 cases: 818 pass,
+   article, and the "What changed in …" section here. Keep the test line as `821 cases: 820 pass,
    1 env-gated`.
 5. Re-render `assets/img/og.png` if a count on the card changed, and refresh `sitemap.xml`
    `lastmod` and `feed.xml` `updated` for the pages you touched.
@@ -389,5 +442,5 @@ chrome-headless-shell --headless --disable-gpu --hide-scrollbars \
 
 Keep the card's wording in sync with the page title and description. The hero headline
 ("Red team engagements, not chat logs.") is unchanged; re-render the card whenever a count on
-it changes. The 1.5.0 card reads **55 agent tools · 62 Kali tools · 39 OSINT**. The guides hub
+it changes. The 1.6.0 card reads **59 agent tools · 62 Kali tools · 39 OSINT**. The guides hub
 and every chapter reuse the same `og.png` (`og:image`), so one re-render covers them.

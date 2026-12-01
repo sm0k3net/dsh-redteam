@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The dsh-redteam plugin: guidance and use cases — dsh-redteam field note on DeepSeek Harness.">
 <meta property="article:published_time" content="2026-11-27T00:00:00Z">
-<meta property="article:modified_time" content="2026-11-30T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-01T00:00:00Z">
 <meta property="article:author" content="https://www.sm0k3.net">
 <meta property="article:section" content="DeepSeek Harness">
 <meta name="twitter:card" content="summary_large_image">
@@ -110,7 +110,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-01",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/articles/dsh-redteam-plugin-guide.html#breadcrumb"
       },
@@ -130,7 +130,7 @@
       "headline": "The dsh-redteam plugin: guidance and use cases",
       "description": "Install the dsh-redteam plugin, scope an engagement, run PTES phases, survive the approval gate and hand over hashed evidence without breaking flow.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-01",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -242,10 +242,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.5.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.6.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.5.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.5.0</span>
+        <span class="header-cta-label">Download v1.6.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.6.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -288,8 +288,8 @@
 
     <article class="prose">
       <h2 id="what-it-is">What it is, and what it is not</h2>
-      <p>dsh-redteam is a DeepSeek Harness bundle that turns the sidebar into a penetration-testing workbench. It has two halves that share one store: a Host plugin that registers 55 <code>pentest_*</code> tools, a PTES phase engine, a Kali executor, an evidence vault and a report writer; and a browser client that registers a native right-sidebar panel with eight tabs and eight drawers. The agent works the engagement; the operator watches, authorises and intervenes.</p>
-      <p>The shape is deliberately conventional: nine PTES-derived phases, a <code>Goal → Intent → Fact → Finding → Asset</code> graph, scope with exclusions, and artifacts generated from the store rather than from model memory. The bundle is MIT licensed, has no npm dependencies, and runs unchanged on a checkout; the documented suite is 819 <code>node:test</code> cases: 818 passing and 1 environment-dependent skip (the opt-in live Docker check, which creates and removes a real container).</p>
+      <p>dsh-redteam is a DeepSeek Harness bundle that turns the sidebar into a penetration-testing workbench. It has two halves that share one store: a Host plugin that registers 59 <code>pentest_*</code> tools, a PTES phase engine, a Kali executor, an evidence vault and a report writer; and a browser client that registers a native right-sidebar panel with eight tabs and eight drawers. The agent works the engagement; the operator watches, authorises and intervenes.</p>
+      <p>The shape is deliberately conventional: nine PTES-derived phases, a <code>Goal → Intent → Fact → Finding → Asset</code> graph, scope with exclusions, and artifacts generated from the store rather than from model memory. The bundle is MIT licensed, has no npm dependencies, and runs unchanged on a checkout; the documented suite is 821 <code>node:test</code> cases: 820 passing and 1 environment-dependent skip (the opt-in live Docker check, which creates and removes a real container).</p>
       <p>It is equally important to say what it is not. It is <strong>not a scanner</strong>: no discovery engine decides what to attack; it runs the tools you authorise, through a scope check, and records what happened. It is <strong>not a hosted service</strong>: state lives under <code>$DSH_HOME/redteam/</code>, and the panel talks to the local Host over same-origin HTTP and SSE. It is <strong>not self-propagating</strong>: no worm, no persistence outside the DSH profile, no exfiltration path. And it is <strong>not an authorisation authority</strong>: it records the Rules of Engagement and enforces the scope you enter, but it cannot verify that you were permitted to test the target.</p>
 
       <h2 id="install">Install and first run</h2>
@@ -335,12 +335,13 @@ and stop before exploitation.</code></pre>
       </figure>
 
       <p>The drawers are the operator's controls: <strong>Scope &amp; RoE</strong> (targets, CIDRs, domains, exclusions, acceptance, and an AI scope draft you review field by field), <strong>Tool manager</strong> (the curated Kali catalogue, install and remove), <strong>Wordlists</strong> (12 bundled lists plus uploads and AI-generated lists), <strong>OSINT</strong> (39 connectors and their key state), <strong>Web test</strong> (browser sessions and HTTP assessment results), <strong>API test</strong> (discovery inventory and fuzzing), <strong>Evidence</strong> (hash-stamped captures and the ZIP package) and <strong>Approvals</strong> (pending decisions). The <strong>Assets</strong> tab adds a target-topology view of hosts, services, findings and the edges between them.</p>
-      <p>The 1.1 release widened the hand-off surface without changing that shape. <code>pentest_report</code> writes DOCX as well as Markdown, HTML, JSON, PDF and slides; HTML and DOCX embed the evidence screenshots with their ids, targets and SHA-256 values. <code>pentest_export_bundle</code> packages every report, the vault, findings CSV/JSON, state, audit trail and tool runs into one deterministic ZIP with a manifest and checksums. <code>pentest_nuclei</code> runs scoped, rate-limited template scans; <code>pentest_skills</code> exposes the auditable playbook library (29 today); and the Report tab was rebuilt around a risk dashboard, coverage and a retest register.</p>
+      <p>The 1.1 release widened the hand-off surface without changing that shape. <code>pentest_report</code> writes DOCX as well as Markdown, HTML, JSON, PDF and slides; HTML and DOCX embed the evidence screenshots with their ids, targets and SHA-256 values. <code>pentest_export_bundle</code> packages every report, the vault, findings CSV/JSON, state, audit trail and tool runs into one deterministic ZIP with a manifest and checksums. <code>pentest_nuclei</code> runs scoped, rate-limited template scans; <code>pentest_skills</code> exposes the auditable playbook library (30 today); and the Report tab was rebuilt around a risk dashboard, coverage and a retest register.</p>
       <p>The 1.2 release adds the parts that decide whether a finding survives review. <code>pentest_plan</code> keeps a budgeted step plan (tools, tokens, minutes, parallelism) and runs a deterministic critic that blocks on hard conditions only — an exploited finding with no evidence, a hard budget overrun, an unsafe risk flag — and reports an overrun instead of clamping it. <code>pentest_team</code> turns selected roles into per-phase tasks with dependencies and write scopes, produces the delegation prompt for each, and optionally publishes native Agent Teams tasks; both surface in the new <strong>Team</strong> tab. <code>pentest_identity</code> records accounts, auth method and privileges, builds the account × asset access matrix, lists coverage and privilege gaps and records identity tests — secrets are never stored, only whitelisted fields with credential-shaped text redacted. <code>pentest_oob</code> mints unguessable canary tokens for blind SSRF and XXE callbacks and records bounded, deduplicated hits, but it opens no listener and sends no traffic; a target attached to a canary must be inside the accepted scope. <code>pentest_verify</code> is evidence-only: it reads what the engagement already captured and returns confirmed, refuted or inconclusive against a CWE rule, and the same input always produces the same verdict. <code>pentest_retest</code> turns a stored HTTP proof into a replay plan — GET, HEAD or POST only, destructive paths refused — and only replays after you review it, then closes the finding as fixed, still vulnerable or inconclusive. <code>pentest_sarif</code> writes SARIF 2.1.0 with CWE, OWASP and WSTG ids, CVSS and a stable fingerprint for triage tools, and the report bundle carries the same log as <code>findings/findings.sarif</code>.</p>
       <p>The 1.3 release turns the OSINT layer into an evidence pipeline and gives the engagement a lifecycle. <code>pentest_osint_enrich</code> builds a passive, sourced intelligence model for one in-scope IP, CIDR, domain or hostname — ASN, geography, PTR, hostnames, certificate subdomains, third-party ports, reputation, provenance and confidence — without scanning or connecting to the target. <code>pentest_osint_report</code> writes a standalone Markdown, HTML or JSON brief from stored facts, and the new <strong>OSINT</strong> tab renders only what was actually collected. <code>pentest_scope</code> can now expand the boundary from a discovery: automatic inside an authorized root, a pending operator proposal everywhere else. <code>pentest_exploitation</code> runs a bounded, evidenced exploitation loop with hard caps, <strong>Stop</strong> and <strong>Restart from scratch</strong> manage the engagement lifecycle without deleting the record, and the HTML report is rebuilt as a findings-first brief.</p>
       <p>The 1.4 release takes the hardest part of the engagement and makes it a documented workflow. <code>pentest_privesc</code> ranks 22 Linux and Windows/AD signals, validates one read-only check at a time and cannot close without recorded cleanup; <code>pentest_shell</code> plans an authorized bind/reverse session — five transports, four listener patterns, 20 placeholder payloads, stabilization and six mandatory cleanup steps — and never fires it; <code>pentest_exploit_campaign</code> schedules five lanes with a bounded fuzzing plan and a lab-first PoC build, then adapts one variable per retry. The Kali catalogue grows from 47 to 62 entries with a full exploit-development toolchain (compilers, debuggers, pwntools, ROPgadget, checksec, mingw-w64, afl++ and helpers), installed on demand rather than shipped. Three hardening changes follow: every target-shaped tool argument is scope-checked before an approval exists, evidence redaction is on by default for every kind, and reports carry <code>A-01</code> asset display ids beside the <code>F-01</code> finding ids.</p>
 
       <p>The 1.5 release is about orchestration and analysis rather than new surface. <code>pentest_save_scope</code> makes scope a <em>draft</em> first: Save stores the name, client and four scope lists, bumps a scope version, records the time and starts nothing, while Start remains a separate operator action. Starting an engagement now bootstraps the graph — a Goal, a recon Intent and one <em>initial scope</em> asset per entry — and seeds an 18-task team board across fifteen roles, in eight waves and seventeen lanes, with two recon lanes in parallel, a validator after each wave, an independent vulnerability verifier, a QC rerun protocol and a deterministic <code>ready</code>/<code>next</code> backlog. On the analysis side, five scan-coverage profiles and six new playbooks define what “coverage” must record, a second opinion is required at medium severity and above, and every finding carries verification, exploitability and exploitation as three independent dimensions. The panel reflects it in existing tabs: Activity groups runs by state and lists queued work, Assets records origin plus first and last seen, and Scope separates Save from Start.</p>
+      <p>The 1.6 release makes a saved domain root mean the estate it describes. <code>pentest_scope_enrich</code> runs the passive OSINT pipeline and feeds up to 200 candidates back through <code>planScopeExpansion</code>, so in-root subdomains, hosts and resolved IPs become scope entries and discovered assets while everything outside every root stays an operator proposal; <code>pentest_passive_recon</code> adds the subfinder list through the normal executor, which means it still works when the web service does not answer. <code>pentest_scan</code> turns a coverage profile into one bounded call — web, network, api or deep — with a scope-checked 8-second preflight, a single 30–300 s budget shared by the profile, exactly one lower-rate retry after a WAF/403/429 symptom, and an explicit incomplete count instead of a coverage claim. <code>pentest_api_spec</code> turns what discovery stored into an OpenAPI 3.0.3 document captured as JSON evidence. The playbook library reaches 30 with <code>anti-automation-verification</code>, and the embedded doctrine now states that DEFAULT is the full authorized chain with <code>profile: deep</code> as the expected sweep, and SAFE the gated mode.</p>
 
       <figure>
         <img src="../assets/img/tools-light.png" width="820" height="1000" alt="Tool manager drawer with Docker connected, curated Kali catalogue, package versions, sizes and per-tool remove controls" loading="lazy" decoding="async">
@@ -462,13 +463,14 @@ and stop before exploitation.</code></pre>
       <div class="takeaways">
         <h2>Key takeaways</h2>
         <ul>
-          <li>dsh-redteam is an MIT-licensed DSH bundle: 55 agent tools and a native sidebar panel over one engagement store, with no npm dependencies.</li>
+          <li>dsh-redteam is an MIT-licensed DSH bundle: 59 agent tools and a native sidebar panel over one engagement store, with no npm dependencies.</li>
           <li>Install is three commands into the profile that serves your Web UI; verify with the health route and <code>--dump-config</code> before opening the panel.</li>
           <li>The operator accepts the RoE, switches the mode and resolves approvals; none of those actions exists in the agent's tool set.</li>
           <li>DEFAULT is the install default; in optional SAFE mode, exploitation, privesc, lateral, exfiltration and credential categories block on approve-once, approve-for-phase or deny, with a five-minute default expiry.</li>
           <li>Out-of-scope targets are refused before approval, evidence is write-once and hashed, skipped phases need a reason, and reports stay drafts until completion.</li>
           <li>1.2 adds plan and team mode, an identity and access matrix, inert OOB canaries, evidence-only verifiers, a scoped retest lifecycle and SARIF 2.1.0 export — all tied to the engagement, and none of them bypasses the mode switch or the approval gate.</li>
           <li>1.3 adds passive OSINT enrichment with a standalone report and an OSINT tab, safe scope expansion from a discovery, a bounded exploitation loop, stop/restart lifecycle management and a findings-first HTML brief.</li>
+          <li>1.5 makes the team board a deterministic workflow and findings three-dimensional; 1.6 adds four composite tools that turn one authorized domain into a scoped estate, sweep it under one budget and turn discovery into an OpenAPI document.</li>
         </ul>
       </div>
 
@@ -480,7 +482,7 @@ and stop before exploitation.</code></pre>
           <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md" rel="noopener">User guide — tabs, drawers and workflows — dsh-redteam docs</a></li>
           <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md" rel="noopener">Safety model — modes, approvals, scope, audit and evidence — dsh-redteam docs</a></li>
           <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md" rel="noopener">Architecture — Host/Client split, data model and security invariants</a></li>
-          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md" rel="noopener">Agent tools reference — all 55 tools with parameters and gates</a></li>
+          <li><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md" rel="noopener">Agent tools reference — all 59 tools with parameters and gates</a></li>
           <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/approval.md" rel="noopener">DeepSeek Harness approval subsystem — the seam the panel builds on</a></li>
           <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md" rel="noopener">DeepSeek Harness architecture — profiles, bundles and composition</a></li>
           <li><a href="https://github.com/sm0k3net/dsh-redteam/wiki" rel="noopener">dsh-redteam wiki — task-oriented guides and recipes</a></li>
@@ -502,7 +504,7 @@ and stop before exploitation.</code></pre>
 
         <div class="cta-row">
           <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, an evidence vault and reports into the DeepSeek Harness sidebar. MIT licensed.</p>
-          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.5.0</a>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.6.0</a>
           <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
         </div>
       </div>
@@ -566,7 +568,7 @@ and stop before exploitation.</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.5.0 · site updated <time datetime="2026-11-30">2026-11-30</time></p>
+      <p class="footer-meta">dsh-redteam v1.6.0 · site updated <time datetime="2026-12-01">2026-12-01</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

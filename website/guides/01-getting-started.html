@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-01",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/01-getting-started.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Getting started — dsh-redteam field manual",
       "description": "Requirements, the three install commands, Docker access, the health check and your first panel.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-01",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.5.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.6.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.5.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.5.0</span>
+        <span class="header-cta-label">Download v1.6.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.6.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -314,8 +314,8 @@ dsh plugin --profile web add "$PWD"</code></pre>
       <p>Because the package declares <code>dsh.bundle.patch</code>, that last command links the checkout <em>and</em> selects the bundle. The profile records a local link and appends <code>dsh-redteam</code> to its bundle list. Nothing is copied: the files that load are the files in this directory, so moving or deleting the checkout breaks the plugin until you add it again from the new path.</p>
       <p>For a release tarball, verify it first, then add the extracted directory that contains <code>package.json</code>, <code>cordis.patch.yml</code> and <code>index.js</code>:</p>
       <pre><code>sha256sum -c SHA256SUMS
-tar -xzf dsh-redteam-v1.5.0.tar.gz
-dsh plugin --profile web add "$PWD/dsh-redteam-v1.5.0"</code></pre>
+tar -xzf dsh-redteam-v1.6.0.tar.gz
+dsh plugin --profile web add "$PWD/dsh-redteam-v1.6.0"</code></pre>
       <div class="callout warn">
         <span class="k">Do not move the checkout</span>
         <p>The install is a link, not a copy. If you keep engagements running while you reorganise directories, re-add the plugin from the new location and restart the Host before the next tool call. State under <code>$DSH_HOME/redteam/</code> is unaffected by the move.</p>
@@ -369,7 +369,7 @@ dsh --profile web --dump-config | grep -n "dsh-redteam"</code></pre>
       </ul>
 
       <h2 id="first-engagement">Your first engagement</h2>
-      <p>This build registers 55 <code>pentest_*</code> tools, a 62-entry Kali catalogue, 39 OSINT connectors and 29 skill playbooks, measured from the shipped code on 30 November 2026. The suite reports 819 cases: 818 passing and 1 environment-dependent skip (the opt-in live Docker check). You do not need any of them for the first three steps.</p>
+      <p>This build registers 59 <code>pentest_*</code> tools, a 62-entry Kali catalogue, 39 OSINT connectors and 30 skill playbooks, measured from the shipped code on 1 December 2026. The suite reports 821 cases: 820 passing and 1 environment-dependent skip (the opt-in live Docker check). You do not need any of them for the first three steps.</p>
       <ol>
         <li><strong>Describe the authorization.</strong> In <strong>Scope &amp; RoE</strong>, enter the targets, CIDRs, domains and exclusions exactly as the written permission states them. Add the client, contact and work window.</li>
         <li><strong>Accept the Rules of Engagement.</strong> Tick the confirmation and press <strong>Accept and start</strong>. This is operator-only: the agent has no tool that can do it. Acceptance unlocks gated phases and the mode switch, and is written to the audit trail.</li>
@@ -497,7 +497,7 @@ and assets, and stop before exploitation.</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.5.0 · site updated <time datetime="2026-11-30">2026-11-30</time></p>
+      <p class="footer-meta">dsh-redteam v1.6.0 · site updated <time datetime="2026-12-01">2026-12-01</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>
