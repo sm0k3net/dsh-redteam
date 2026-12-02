@@ -242,10 +242,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.6.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.6.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.6.0</span>
+        <span class="header-cta-label">Download v1.7.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -293,7 +293,7 @@
 
     <article class="prose">
       <p>OSINT has a marketing problem: the label covers everything from reading a certificate log to buying a breach dump, and the second is not open-source anything. In an authorized engagement the useful definition is narrower: information that is already public, or that a third party has published, collected to answer an in-scope question, with a record of where it came from. None of it requires touching the target, and none of it suspends the rules that govern the rest of the test.</p>
-      <p>This article covers the OSINT layer in dsh-redteam: 39 connectors, explicit lookups plus a passive enrichment pipeline, results normalised into facts on the engagement graph. Counts, gates and file names were checked against the code on 28 November 2026. Claims about a provider or a law carry a link, because "a scanner showed it" is not a source either.</p>
+      <p>This article covers the OSINT layer in dsh-redteam: 40 connectors, explicit lookups plus a passive enrichment pipeline, results normalised into facts on the engagement graph. Counts, gates and file names were checked against the code on 2 December 2026. Claims about a provider or a law carry a link, because "a scanner showed it" is not a source either.</p>
 
       <h2 id="what">What OSINT is, and what it is not</h2>
       <p>The distinction that matters is passive versus active. Passive collection reads what someone else already recorded: certificate transparency logs, registration data, scan indexes, web archives. Active collection sends traffic to the target: a port scan, a DNS brute force, an HTTP probe. <a href="https://attack.mitre.org/tactics/TA0043/" rel="noopener">MITRE ATT&amp;CK</a> draws the same line, separating Search Open Technical Databases (T1596) from Active Scanning (T1595), and the <a href="https://wstg.owasp.org/latest/05-Information_Gathering/01-Conduct_Search_Engine_Reconnaissance_for_Information_Leakage" rel="noopener">WSTG's information-gathering chapter</a> starts with search-engine reconnaissance before it touches the application. Most connectors are passive; an onion fetch is the exception and is off by default.</p>
@@ -432,7 +432,7 @@
       </figure>
 
       <h2 id="catalogue">The catalogue, measured</h2>
-      <p>Measured against the code rather than the prose: <code>OSINT_CATALOG.length</code> is <strong>39</strong> connectors as of 28 November 2026, and the README, <code>docs/TOOLS.md</code> and the tool description now agree with the array. Check it with the command below. The groups are recon (8), exposure (5), threat intelligence (6), vulnerabilities (2), identity (4), breach/leak (9), exploits (1), dark web (3) and reference (1).</p>
+      <p>Measured against the code rather than the prose: <code>OSINT_CATALOG.length</code> is <strong>40</strong> connectors as of 2 December 2026, and the README, <code>docs/TOOLS.md</code> and the tool description now agree with the array. Check it with the command below. The groups are recon (9), exposure (5), threat intelligence (6), vulnerabilities (2), identity (4), breach/leak (9), exploits (1), dark web (3) and reference (1).</p>
 
       <div class="table-wrap">
         <table>
@@ -442,7 +442,7 @@
           <tbody>
             <tr>
               <td><strong>Attack surface and registration</strong></td>
-              <td><code>crtsh</code>, <code>rdap</code>, <code>securitytrails</code>, <code>urlscan</code>, <code>wayback</code>, <code>github-code</code></td>
+              <td><code>crtsh</code>, <code>certspotter</code>, <code>rdap</code>, <code>securitytrails</code>, <code>urlscan</code>, <code>wayback</code>, <code>github-code</code></td>
               <td>Which names, hosts and registrations exist, and what did they look like before?</td>
               <td>none, optional or key by service</td>
               <td>allowlist; provider rate limits</td>
@@ -493,7 +493,7 @@
         </table>
       </div>
 
-      <p>A map, not a checklist. RDAP is registry data, crt.sh republishes CT logs; Shodan and Censys are commercial indexes with plan quotas; HIBP knows only breaches it has ingested; Ahmia is partial by design. "No result" means "not in this corpus", not "does not exist".</p>
+      <p>A map, not a checklist. RDAP is registry data, crt.sh republishes CT logs; <strong>Cert Spotter</strong> is the keyless CT mirror that joined the recon group as the 40th connector in 1.7.0, and it also serves as the fallback when crt.sh fails — the lookup retries the wildcard URL, tries the plain URL, then asks Cert Spotter, recording which mirror answered. A 502/503/504 is reported as <code>upstream-unavailable</code> rather than “no certificates”. Shodan and Censys are commercial indexes with plan quotas; HIBP knows only breaches it has ingested; Ahmia is partial by design. "No result" means "not in this corpus", not "does not exist".</p>
 
       <h2 id="enrichment">From a lookup to an enrichment model and a report</h2>
       <p><code>pentest_osint</code> answers one question through one connector. 1.3 adds a second layer over the same catalogue: <code>pentest_osint_enrich</code> takes one in-scope <code>target</code> — IP, CIDR, domain or hostname — plus an optional <code>maxHosts</code> and <code>phase</code>, and combines the connectors into a single report-ready model. For an IP or CIDR that means ASN and announced prefix, country/city, ISP/organisation, reverse DNS, observed hostnames, related domains, third-party port observations, CVE ids, reputation signals and the source that returned each value. For a domain it adds A/AAAA, MX, NS, SPF and DMARC, certificate-transparency subdomains, SecurityTrails and urlscan samples, OTX/VirusTotal reputation and RDAP registration dates.</p>
@@ -577,7 +577,7 @@ fact[3] Latest certificate — 2026-11-19</code></pre>
         <ul>
           <li>OSINT is public or already-published data used to answer an in-scope question; it is not permission to scrape, touch breach data or skip authorization.</li>
           <li>Passive collection reads someone else's record; active collection touches the target. ATT&amp;CK and the WSTG draw the same line.</li>
-          <li>The catalogue measures 39 connectors as of 28 November 2026, and the docs and tool descriptions agree.</li>
+          <li>The catalogue measures 40 connectors as of 2 December 2026, and the docs and tool descriptions agree; Cert Spotter is the keyless CT mirror and crt.sh fallback.</li>
           <li>Two gates are closed by default: breach lookups need <code>approveLeakLookups</code> plus written approval; onion fetch needs <code>enableOnionFetch</code> plus loopback Tor.</li>
           <li>Enrichment is passive and bounded: one in-scope target, third-party and DNS data only, no scan, CIDR samples capped, results stored with per-field provenance and a confidence basis.</li>
           <li>The standalone OSINT report is a separate Markdown/HTML/JSON deliverable built from stored data; it is not one of the six engagement formats.</li>
@@ -624,7 +624,7 @@ fact[3] Latest certificate — 2026-11-19</code></pre>
 
         <div class="cta-row">
           <p><b>dsh-redteam</b> brings PTES engagements, scope and approval gates, the OSINT tab and drawer, passive enrichment, an evidence vault and reports into the DeepSeek Harness sidebar. Continue with the <a href="../guides/06-web-and-api-testing.html">web and API testing guide</a> or steal the structure from the <a href="../samples/">sample engagements</a>.</p>
-          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.6.0</a>
+          <a class="btn btn--primary btn--sm" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">Download v1.7.0</a>
           <a class="btn btn--ghost btn--sm" href="../index.html">Explore the plugin</a>
         </div>
       </div>
@@ -688,7 +688,7 @@ fact[3] Latest certificate — 2026-11-19</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.6.0 · site updated <time datetime="2026-12-01">2026-12-01</time></p>
+      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

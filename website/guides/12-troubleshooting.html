@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-02",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Troubleshooting and limits — dsh-redteam field manual",
       "description": "Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-02",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.6.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.6.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.6.0</span>
+        <span class="header-cta-label">Download v1.7.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +251,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>8 min read</span>
+        <span>10 min read</span>
       </div>
     </div>
   </header>
@@ -267,6 +267,8 @@
         <li><a href="#approvals">Approvals that expire, or never appear</a></li>
         <li><a href="#scope-refusals">Out-of-scope refusals</a></li>
         <li><a href="#scan-results">A scan that reports nothing</a></li>
+        <li><a href="#auth-trouble">Auth profile, login and import</a></li>
+        <li><a href="#campaign-trouble">A deep campaign that is queued or incomplete</a></li>
         <li><a href="#osint-keys">OSINT: missing key, blocked leak lookup</a></li>
         <li><a href="#model-route">Model route unavailable</a></li>
         <li><a href="#reports-and-documents">Report, DOCX and PDF failures</a></li>
@@ -301,8 +303,8 @@
       <p>The bridge exposes a health route:</p>
       <pre><code>BASE=http://127.0.0.1:&lt;port&gt;
 curl -s "$BASE/dsh-redteam/health" | jq .
-# { "ok": true, "version": "1.6.0",
-#   "revision": "2026-12-01.1",
+# { "ok": true, "version": "1.7.0",
+#   "revision": "2026-12-02.1",
 #   "routes": [...],
 #   "config": { "defaultMode": "default",
 #     "allowHostFallback": true, ... } }</code></pre>
@@ -346,6 +348,33 @@ docker rm -f "$C"   # state lives outside</code></pre>
         </table>
       </div>
       <p>A preflight is one bounded request, not a scoped tool run: if your RoE treats any contact as testing, that is the request to account for. The profile's own commands all pass the normal <code>pentest_exec</code> gates.</p>
+
+      <h2 id="auth-trouble">Auth profile, login and import</h2>
+      <p>An auth profile that will not save, a login that returns no session and an import that rejects a document are three different failures; read the error before changing anything.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Result</th><th>What it means</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td><code>secret-write-failed</code></td><td>The Host credential seam could not store the full profile; the redacted copy is not treated as usable.</td><td>Check the credential service or the 0600 key file and retry. The state keeps the previous profile.</td></tr>
+            <tr><td><code>login-rejected</code></td><td>The credentials, the MFA code or the success check failed. Exactly one request was sent.</td><td>Fix the profile or the code and retry deliberately. There is no lockout bypass, no spray and no retry loop.</td></tr>
+            <tr><td><code>login-without-session</code></td><td>The success check passed but no <code>Set-Cookie</code> was captured.</td><td>Check the success check and whether the app sets the session on a different host or in a JSON body; a captured browser cookie can be stored as a <code>cookie</code> profile.</td></tr>
+            <tr><td><code>mfa-required</code></td><td>A form profile has an MFA field but the call did not supply a code (the dry-run planner refuses it).</td><td>Pass the one-time code for that run only; it is never written back.</td></tr>
+            <tr><td>Saved badge reads <code>expired</code></td><td>The JWT <code>exp</code> or a cookie expiry has passed.</td><td>Set the profile again or replay the form login.</td></tr>
+            <tr><td><code>unrecognized-document</code> / <code>parse-failed</code></td><td>The import did not recognise OpenAPI 3.x, Swagger 2 or Postman v2.1, or the JSON/YAML is malformed.</td><td>Fix the document; the tool returns a reason rather than a partial inventory. Check the 4 MB cap.</td></tr>
+            <tr><td>Operations listed <code>out</code> and skipped</td><td>The absolute URL resolves outside the engagement scope.</td><td>Add the host to scope deliberately, or select only the in-scope operations. Nothing is stored for <code>out</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Import preview sends no request; only a commit writes endpoints. If a preview “finds nothing”, confirm the document actually has paths and operations — a Swagger 2 document with only definitions parses but yields no endpoints.</p>
+
+      <h2 id="campaign-trouble">A deep campaign that is queued or incomplete</h2>
+      <p><code>pentest_deep_campaign</code> queues by default and returns a <code>jobId</code>; a second concurrent call is refused with <code>deep-campaign-running</code>. Poll <code>pentest_state</code> and read <code>deepCampaign</code> rather than assuming a finished call. A campaign that ends with <code>incomplete</code> above zero is not a clean estate: failed, timed-out or unknown stages stay in the ledger with their exit code and run id.</p>
+      <ul>
+        <li><strong>Nothing discovered.</strong> Check that the root is in scope and that passive sources answer; rDNS or resolver failures on the Host show up as an empty discovery stage, not as “no assets”.</li>
+        <li><strong>Budget exhausted.</strong> The run aborts itself at budget + 2 s and stops starting tools under 3 s remaining. Raise <code>budgetMs</code> (120 s–40 min) or run targeted <code>pentest_scan</code> calls on the hosts it did find.</li>
+        <li><strong>API or injection stages skipped.</strong> Coverage is sampled by design: 8 live URLs for API discovery/spec, 3 fuzzed endpoints, 10 injection URLs. A larger estate needs more calls; the skip is recorded, not hidden.</li>
+        <li><strong>A host appeared after discovery.</strong> In-root discoveries are queued into the same campaign through the expansion planner; outside-root discoveries stay operator proposals.</li>
+      </ul>
 
       <h2 id="osint-keys">OSINT: missing key, blocked leak lookup</h2>
       <p><code>not-configured</code> means the key was not found in any layer: the DSH credential service, the process environment, <code>$DSH_HOME/osint-keys.env</code>, then the row's <code>keys</code> object. The drawer shows which layer answered. Services that need two credentials (Censys, FOFA, DeHashed) need both.</p>
@@ -511,7 +540,7 @@ chmod -R go-rwx "${DSH_HOME:-$HOME/.dsh}/redteam"</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.6.0 · site updated <time datetime="2026-12-01">2026-12-01</time></p>
+      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

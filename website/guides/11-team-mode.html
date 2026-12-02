@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.6.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.6.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.6.0</span>
+        <span class="header-cta-label">Download v1.7.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -445,6 +445,11 @@
         <figcaption><b>Figure 11.2</b> — Task statuses. <code>blocked</code> is reachable from the three active states and returns to <code>pending</code> or <code>in_progress</code>; dependents stay unready meanwhile.</figcaption>
       </figure>
 
+      <figure>
+        <img src="../assets/img/team-17-dark.png" width="820" height="1615" loading="lazy" decoding="async" alt="Team tab in dark theme showing the board summary (five tasks, two ready, one running, one blocked, one done), the wave and lane groups, a needs-attention list naming the blocking dependency, the delegation plan and budget bars, three role cards, task cards grouped by status, and the independent QC verdict with its three checks">
+        <figcaption><b>Figure 11.3</b> — The Team board (1.7.0 capture, dark theme; synthetic <code>app.test</code> fixture). The <em>Board summary</em> counts <code>5</code> tasks as <code>2 ready · 1 running · 1 blocked · 1 done</code>; <em>Waves &amp; lanes</em> group them into Wave 1 (<code>Scoping</code>, <code>Subdomain enumeration</code>) and Wave 2 (<code>Service fingerprinting</code>, <code>Validate HSTS finding</code>, <code>Scoping follow-up</code>); <em>Needs attention</em> states the concrete blocker — “Blocked by t-05 — Scoping follow-up (status: Pending); complete it first” — and lists what is ready to start. Below it the delegation plan (<code>6</code> steps, <code>3</code> done, <code>1</code> in progress, <code>0</code> blocked, 40 %), the tool/token/minute budgets, the role cards, and the task cards under <code>PENDING · 2</code>, <code>IN PROGRESS · 1</code>, <code>DONE · 1</code> and <code>BLOCKED · 1</code> — each card carrying its role, status, owner, focus and dependency health. <em>Independent QC</em> shows <code>Verdict: Warn</code> with the three checks (<code>pass</code>, one <code>warn</code> for a task that lacks evidence while blocked, <code>pass</code>) and the inline <em>What does Run critic do?</em> help. All values are fixtures.</figcaption>
+      </figure>
+
       <h2 id="qc">Result QC and the rerun protocol</h2>
       <p>A finished task is classified before it is trusted. <code>RESULT_CLASSIFICATIONS</code> is frozen at six values — <code>complete</code>, <code>partial</code>, <code>failed</code>, <code>timed-out</code>, <code>missing-wordlist</code> and <code>error</code> — and <code>classifyResult</code> applies a fixed precedence: timeout, missing wordlist, crash/error, non-zero exit, explicit partial, then a valid explicit classification, exit zero, output without a completion signal (<code>partial</code>) and finally <code>failed</code>. The normalized result keeps <code>classification</code>, <code>complete</code>, <code>reasons</code>, <code>evidenceComplete</code>, <code>evidenceIds</code>, <code>command</code> and <code>needsRerun</code>; the raw output is not stored on the task.</p>
       <div class="table-wrap">
@@ -557,7 +562,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.6.0 · site updated <time datetime="2026-12-01">2026-12-01</time></p>
+      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web and API testing — dsh-redteam field manual</title>
-<meta name="description" content="Profile scans, assessment passes, browser sessions, OpenAPI/GraphQL discovery, the OpenAPI builder, scoped requests, fuzzing and Nuclei.">
+<meta name="description" content="Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Web and API testing — dsh-redteam field manual">
-<meta property="og:description" content="Profile scans, assessment passes, browser sessions, OpenAPI/GraphQL discovery, the OpenAPI builder, scoped requests, fuzzing and Nuclei.">
+<meta property="og:description" content="Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 06 of the dsh-redteam field manual: Web and API testing">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Web and API testing — dsh-redteam field manual">
-<meta name="twitter:description" content="Profile scans, assessment passes, browser sessions, OpenAPI/GraphQL discovery, the OpenAPI builder, scoped requests, fuzzing and Nuclei.">
+<meta name="twitter:description" content="Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 06 of the dsh-redteam field manual: Web and API testing">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html",
       "name": "Web and API testing — dsh-redteam field manual",
-      "description": "Profile scans, assessment passes, browser sessions, OpenAPI/GraphQL discovery, the OpenAPI builder, scoped requests, fuzzing and Nuclei.",
+      "description": "Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-02",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#article",
       "headline": "Web and API testing — dsh-redteam field manual",
-      "description": "Profile scans, assessment passes, browser sessions, OpenAPI/GraphQL discovery, the OpenAPI builder, scoped requests, fuzzing and Nuclei.",
+      "description": "Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-02",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.6.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.6.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.6.0</span>
+        <span class="header-cta-label">Download v1.7.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 06</a></p>
       <h1>Web and API testing</h1>
-      <p class="article-deck">Profile scans, assessment passes, browser sessions, OpenAPI/GraphQL discovery, the OpenAPI builder, scoped requests, fuzzing and Nuclei.</p>
+      <p class="article-deck">Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>13 min read</span>
+        <span>18 min read</span>
       </div>
     </div>
   </header>
@@ -261,9 +261,12 @@
       <h2>On this page</h2>
       <ol>
         <li><a href="#profile-scan">Profile scans</a></li>
+        <li><a href="#deep-campaign">The deep campaign</a></li>
         <li><a href="#web-assess">The bounded web assessment</a></li>
         <li><a href="#browser">Browser sessions</a></li>
+        <li><a href="#auth">Test behind the login</a></li>
         <li><a href="#api-discovery">API discovery</a></li>
+        <li><a href="#api-import">Import a document, add an endpoint</a></li>
         <li><a href="#api-spec">From discovery to a specification</a></li>
         <li><a href="#api-request">Single scoped requests</a></li>
         <li><a href="#api-fuzz">Parameter fuzzing</a></li>
@@ -288,7 +291,7 @@
 
     <article class="prose">
 
-      <p class="lede-inline">Four levels of fidelity, one boundary. A bounded profile sweep for coverage, a fetch-only assessment for the cheap checks, a real Chromium session for what needs a browser, and an API inventory with controlled requests, fuzzing and a generated OpenAPI contract. All of them check RoE and scope before the first byte.</p>
+      <p class="lede-inline">One boundary, several levels of fidelity. A bounded profile sweep for coverage, a deep campaign that carries a domain root through every stage, a fetch-only assessment for the cheap checks, a real Chromium session for what needs a browser, an auth profile that gets you behind the login, and an API inventory with imported documents, manual endpoints, controlled requests, fuzzing and a generated OpenAPI contract. All of them check RoE and scope before the first byte.</p>
 
       <h2 id="profile-scan">Profile scans</h2>
       <p><code>pentest_scan</code> is the composite sweep: one call runs an ordered set of catalogue tools for a coverage profile, under one time budget, and returns every run it made. It is not a new executor — each command goes through <code>pentest_exec</code> with the same scope, argv, category and approval checks — so an Activity row and a fact exist for every step.</p>
@@ -315,6 +318,31 @@
       <p><strong>One budget.</strong> <code>timeoutMs</code> is clamped to 30 000–300 000 ms and defaults to 180 000. Each tool gets its own timeout capped by whatever is left; a run that finds less than two seconds is recorded as <code>skipped</code> with <code>incomplete: true</code> rather than silently dropped from the list.</p>
       <p><strong>Honest incompleteness.</strong> A non-zero status, a non-zero exit code, a timeout or connection-error line in the output, or empty <code>nuclei</code>/<code>nikto</code> output (recorded <code>unverified</code>) marks the run <code>incomplete</code>. The response returns every run with its exit code, run id and fact id, plus the <code>incomplete</code> count — read it before the report claims coverage. The category gate still applies inside the profile: <code>sqlmap</code> is exploitation-class and blocks in SAFE mode like any other approval.</p>
       <p><strong>One adaptive retry.</strong> A WAF page, a 403 or a 429 symptom triggers exactly one retry at a lower rate — <code>nuclei -rate-limit 2 -retries 0</code>, <code>gobuster -t 2</code> — and the retry is recorded as <code>adaptive</code>. There is no loop: a second refusal is the answer.</p>
+
+      <h2 id="deep-campaign">The deep campaign over a domain root</h2>
+      <p><code>pentest_deep_campaign</code> is the composite sweep the DEFAULT doctrine now asks for. One call takes an in-scope domain root and runs the whole staged path, because a domain root authorizes the estate beneath it:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Stage</th><th>Work</th><th>Bound</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Discovery</td><td><code>subfinder</code>; <code>amass</code> when the budget is at least 5 minutes; <code>crt.sh</code> and Cert Spotter. Every new in-root host goes through the existing expansion planner into scope and assets.</td><td>Within the campaign budget</td></tr>
+            <tr><td>2. Probing</td><td><code>httpx</code> for each host, then <code>pentest_web_assess</code> on every live web target</td><td>Discovered hosts</td></tr>
+            <tr><td>3. Web testing</td><td><code>gobuster</code>, <code>nuclei</code> (cve/exposure/misconfig/tech/default-login/takeover), <code>nikto</code>, <code>katana</code> crawl</td><td>Live web targets</td></tr>
+            <tr><td>4. Network</td><td><code>nmap -sV -Pn -T3 --top-ports 200</code> while the network budget allows</td><td>First 200 ports</td></tr>
+            <tr><td>5. API</td><td>Discovery plus the OpenAPI build for up to 8 live URLs; bounded SQLi fuzzing on up to 3 parameterised endpoints</td><td>8 URLs / 3 endpoints</td></tr>
+            <tr><td>6. Injection</td><td><code>sqlmap</code>/<code>ffuf</code> on up to 10 parameterised URLs found by the crawl</td><td>10 URLs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Bounded and background.</strong> <code>maxAssets</code> is 3–60 (default 25) and <code>budgetMs</code> 120 s–40 min (default 15 min); the run aborts itself at budget + 2 s and stops starting tools when less than 3 s remain. It queues, returns a <code>jobId</code> and allows one campaign per session — a second concurrent call is refused with <code>deep-campaign-running</code>. Poll <code>pentest_state</code> and read <code>deepCampaign</code> for <code>status</code>, <code>coverage</code> and the step ledger.</p>
+      <pre><code>pentest_deep_campaign({
+  domain: "shop.example.com",
+  maxAssets: 25,
+  budgetMs: 900000
+})</code></pre>
+      <p><strong>Honest.</strong> Every step carries a status, exit code, run id and fact id; coverage counts hosts, web, network, API, crawls and injections; a failed, timed-out or unknown run increments <code>incomplete</code> instead of disappearing. A host discovered mid-run is queued into the same campaign rather than requiring a second call. Read every incomplete step before treating the campaign as coverage — rerun the specific tool with corrected argv or wordlists.</p>
 
       <h2 id="web-assess">The bounded web assessment</h2>
       <p><code>pentest_web_assess</code> takes one in-scope <code>url</code> and one bounded <code>fetch</code> pass. It is not a browser: no JavaScript runs, no session is created, and redirects are followed manually so a redirect to a non-HTTP scheme is never fetched. The response body is capped at 2 MB, headers at 100, and set-cookies at 20; cookie values are never echoed back.</p>
@@ -370,6 +398,40 @@ pentest_add_finding({
   status: "unverified"
 })</code></pre>
 
+      <h2 id="auth">Test behind the login</h2>
+      <p>An engagement rarely stops at the login form. 1.7 adds three tools and the same editor in the <strong>API test</strong> drawer: <code>pentest_auth_set</code> saves a profile, <code>pentest_auth_login</code> replays the form login once and keeps the session, and <code>pentest_auth_clear</code> removes both. The profile is data, not authority: the RoE must be accepted to set one, the engagement must be active to log in, and the login URL must pass <code>targetInScope</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Kind</th><th>Fields</th><th>Use it for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>none</code></td><td>—</td><td>An explicitly unauthenticated surface</td></tr>
+            <tr><td><code>basic</code></td><td>username, password</td><td>HTTP Basic / pre-emptive auth</td></tr>
+            <tr><td><code>bearer</code></td><td>token</td><td>JWT or opaque bearer token; a JWT <code>exp</code> marks the profile expired</td></tr>
+            <tr><td><code>header</code></td><td>header name and value</td><td>API key or vendor header</td></tr>
+            <tr><td><code>cookie</code></td><td>cookie string</td><td>A session captured by the browser</td></tr>
+            <tr><td><code>form</code></td><td>login URL and method, username/password field names, optional MFA field, success check, extra headers</td><td>A real form login, replayed once</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Secrets never reach the page.</strong> The full profile is written to the Host credential seam under <code>AUTH_PROFILE_&lt;id&gt;</code>; the state, snapshot, audit and tool result carry only <code>redactProfile</code> output. Password, token, header value, cookie value and MFA code read <code>[redacted]</code>, credential-shaped query parameters in the login URL are masked, and <code>authorization</code>/<code>cookie</code>/<code>set-cookie</code>/<code>x-api-key</code>-shaped extra headers are masked. A secret can also be a reference — <code>env:NAME</code>, <code>secret:path</code>, <code>vault:path</code>, <code>keychain:NAME</code> or <code>ref:name</code> — resolved only when the profile is used, so you can see where the secret comes from without seeing its value.</p>
+      <p><strong>One login, one result.</strong> <code>pentest_auth_login</code> rebuilds the form body from the stored profile, sends exactly one request with a 20-second timeout and manual redirects, captures <code>Set-Cookie</code> and accepts the login only when the configured success check passes and at least one cookie is captured. The success check is a status list, a URL fragment and a body fragment (default any 2xx/3xx). An MFA field means the call takes the one-time code for that run only, never written back. <code>login-without-session</code> and <code>login-rejected</code> are reported separately, and neither triggers another request. There is no brute force, no credential spray and no retry loop.</p>
+      <pre><code>pentest_auth_set({
+  kind: "form",
+  label: "Shop portal",
+  username: "qa+engagement@example.com",
+  password: "env:SHOP_QA_PASSWORD",
+  loginUrl: "https://shop.example.com/login",
+  usernameField: "email",
+  passwordField: "password",
+  mfaField: "otp",
+  success: { status: [200, 302], urlContains: "/dashboard" }
+})
+
+pentest_auth_login({ mfaCode: "&lt;one-time code&gt;" })</code></pre>
+      <p>The saved badge in the drawer reads <code>none</code>, <code>saved</code> or <code>expired</code>; the drawer shows only redacted values, and <strong>Clear</strong> removes the profile and its session cookies. A form profile can be prepared while the engagement is still a draft, but the login itself needs an active engagement and an in-scope login URL.</p>
+
       <h2 id="api-discovery">API discovery</h2>
       <p><code>pentest_api_discover</code> takes an in-scope <code>baseUrl</code> and merges five sources into one inventory. <code>probeLimit</code> caps common-path probes (0–100, default 60) and <code>maxRequests</code> caps the total request budget (1–200, default 120). The run is same-origin, no-redirect for discovery, rate-limited and bounded at 300 endpoints.</p>
       <div class="table-wrap">
@@ -393,6 +455,31 @@ pentest_add_finding({
   maxRequests: 80
 })</code></pre>
       <p>Endpoints become <code>api-endpoint</code> assets plus an inventory fact, so the API surface appears in the Assets tab and the report without a second recording step.</p>
+
+      <h2 id="api-import">Import a document, add an endpoint</h2>
+      <p><code>pentest_api_import</code> turns the documentation you already have into an inventory without sending a request. It accepts <strong>OpenAPI 3.x, Swagger 2 and Postman v2.1</strong>, as JSON or YAML, up to 4 MB, in two phases:</p>
+      <ul>
+        <li><strong>Preview</strong> (no <code>endpoints</code> argument) parses the document and returns its title and counts, every operation with a scope verdict — <code>in</code>, <code>out</code> or <code>unknown</code> — and what was skipped and why. Nothing is sent while previewing.</li>
+        <li><strong>Commit</strong> (with the selected <code>endpoints</code>) stores only the in-scope, valid operations. An absolute URL outside the engagement scope is classified <code>out</code>, shown as skipped and never stored. Duplicate method+path pairs are ignored, so a re-import after an edit does not double the inventory.</li>
+      </ul>
+      <p>Caps are 500 paths, 300 endpoints, 30 parameters per endpoint, 100 skipped entries and 25 warnings. Embedded URL credentials are stripped and credential-shaped query values are redacted before anything is stored. An unknown or malformed document returns <code>unrecognized-document</code> or <code>parse-failed</code> with a reason rather than a partial inventory.</p>
+      <p><code>pentest_api_endpoints</code> covers the endpoints no document describes: a <code>METHOD /path</code> or an absolute URL, with an optional summary. The Host validates the method and path shape, resolves a relative path against the supplied base URL, the recorded API base URL or the first scope target, rejects an out-of-scope absolute URL and deduplicates — returning per-entry rejections instead of failing the whole batch. In the drawer you can add one at a time or paste a list with one entry per line.</p>
+      <pre><code>pentest_api_import({
+  filename: "openapi.yaml",
+  text: "&lt;the document&gt;"
+})   // preview: title, counts, per-operation scope verdict
+
+pentest_api_import({
+  filename: "openapi.yaml",
+  text: "&lt;the document&gt;",
+  endpoints: [{ method: "GET", path: "/api/v1/orders" }]
+})
+
+pentest_api_endpoints({
+  baseUrl: "https://shop.example.com/",
+  endpoints: [{ method: "GET", path: "/api/v1/health", summary: "Liveness" }]
+})</code></pre>
+      <p>Both tools write <code>api-endpoint</code> assets, so the imported inventory appears in the Assets tab and the report without a second recording step, and the same entries feed <code>pentest_api_spec</code>, requests and fuzzing.</p>
 
       <h2 id="api-spec">From discovery to a specification</h2>
       <p><code>pentest_api_spec</code> builds an OpenAPI 3.0.3 document from what discovery actually stored, rather than from what you remember it finding. Input is the <code>api.endpoints</code> inventory produced by <code>pentest_api_discover</code> (or by an explicit API test), capped at 500 endpoints. With no endpoints and no upstream specification the call fails with <em>“No discovered API endpoints or source specification to build from.”</em></p>
@@ -482,6 +569,9 @@ pentest_nuclei({
         <h2>What good looks like</h2>
         <ul>
           <li>pentest_web_assess is fetch-only: headers, cookies, forms, technology, endpoints and three safe HEAD probes, all bounded.</li>
+          <li>pentest_deep_campaign stages discovery, probing, web, network, API and injection over one authorized domain root and reports coverage with an explicit incomplete count.</li>
+          <li>Auth profiles live in the Host credential seam; the page sees redaction, MFA is one-time, and the login is exactly one request.</li>
+          <li>Document preview is offline and commit stores only in-scope operations; manual endpoints are validated per entry.</li>
           <li>Browser navigation is scope-intercepted at the document level; a redirect cannot leave scope, and blocked attempts are logged.</li>
           <li>API discovery merges observed traffic, OpenAPI/GraphQL, JavaScript mining and a bounded path probe into asset nodes.</li>
           <li>Requests redact credentials in the result; fuzzing compares against a baseline and stops on repeated transport errors.</li>
@@ -548,7 +638,7 @@ pentest_nuclei({
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.6.0 · site updated <time datetime="2026-12-01">2026-12-01</time></p>
+      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

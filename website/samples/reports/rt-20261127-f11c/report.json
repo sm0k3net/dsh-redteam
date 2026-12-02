@@ -998,6 +998,217 @@
     "highestLabel": "Critical",
     "assets": []
   },
+  "topology": {
+    "schemaVersion": "1.0.0",
+    "title": "Attack surface topology",
+    "description": "Network view of the assets in scope. Columns are scope zones; the node stripe and badge show the highest linked finding severity and the number of findings.",
+    "lang": "en",
+    "generatedAt": "2026-11-27T15:09:57.866Z",
+    "engagement": {
+      "id": "RT-20261127-F11C",
+      "name": "DEFAULT mode — exploit/privesc/lateral/post"
+    },
+    "empty": false,
+    "truncated": 0,
+    "maxNodes": 48,
+    "maxEdges": 80,
+    "counts": {
+      "nodes": 1,
+      "edges": 0,
+      "findings": 0,
+      "assets": 0,
+      "scope": 1,
+      "severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "none": 0
+      }
+    },
+    "labels": {
+      "title": "Attack surface topology",
+      "description": "Network view of the assets in scope. Columns are scope zones; the node stripe and badge show the highest linked finding severity and the number of findings.",
+      "empty": "No assets were recorded for this engagement, so no topology could be drawn.",
+      "emptyHint": "Assets appear after discovery in the recon and enumeration phases.",
+      "caption": "Figure — Attack surface topology. Nodes are grouped by scope tier; the left stripe and badge show the highest linked finding severity and the number of linked findings. The SVG and PNG exports are delivered alongside this report.",
+      "counts": "{nodes} nodes · {edges} relationships · {findings} findings",
+      "countsOne": "{nodes} node · {edges} relationship · {findings} finding",
+      "truncated": "{count} lower-priority nodes were omitted to keep the diagram readable (limit {limit}).",
+      "severity": "Severity",
+      "relationships": "Relationships",
+      "zones": "Zones",
+      "none": "No findings",
+      "legendHint": "Solid = scope, dashed = evidence path. Labels wrap inside the node.",
+      "generated": "dsh-redteam · deterministic layout",
+      "scopeRoot": "scope root",
+      "relations": {
+        "in_scope": "In scope",
+        "derived": "Derived from evidence",
+        "proves": "Proven by finding",
+        "flow": "Execution flow",
+        "contains": "Contains",
+        "related": "Related"
+      },
+      "zoneLabels": {
+        "external": "External",
+        "web": "Web tier",
+        "api": "API tier",
+        "mail": "Mail",
+        "dns": "DNS",
+        "internal": "Internal"
+      },
+      "severityLabels": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low",
+        "info": "Info",
+        "none": "No findings"
+      },
+      "heading": "Attack surface topology",
+      "download": "Download topology (PNG)",
+      "exportsNote": "The topology is also exported next to this report as SVG and PNG."
+    },
+    "zones": [
+      {
+        "id": "external",
+        "order": 0,
+        "label": "External",
+        "color": "#475569",
+        "tint": "#eef2f6",
+        "count": 1,
+        "findings": 0
+      },
+      {
+        "id": "web",
+        "order": 1,
+        "label": "Web tier",
+        "color": "#0b5cad",
+        "tint": "#e8f1fb",
+        "count": 0,
+        "findings": 0
+      },
+      {
+        "id": "api",
+        "order": 2,
+        "label": "API tier",
+        "color": "#0f766e",
+        "tint": "#e6f5f2",
+        "count": 0,
+        "findings": 0
+      },
+      {
+        "id": "mail",
+        "order": 3,
+        "label": "Mail",
+        "color": "#7c3aed",
+        "tint": "#f1ebfd",
+        "count": 0,
+        "findings": 0
+      },
+      {
+        "id": "dns",
+        "order": 4,
+        "label": "DNS",
+        "color": "#0891b2",
+        "tint": "#e6f6fa",
+        "count": 0,
+        "findings": 0
+      },
+      {
+        "id": "internal",
+        "order": 5,
+        "label": "Internal",
+        "color": "#334155",
+        "tint": "#edf0f4",
+        "count": 0,
+        "findings": 0
+      }
+    ],
+    "nodes": [
+      {
+        "id": "scope:http://192.168.100.101:8081/",
+        "sourceId": "http://192.168.100.101:8081/",
+        "shape": "scope",
+        "kind": "target",
+        "zone": "external",
+        "label": "http://192.168.100.101:8081/",
+        "subtitle": "scope root",
+        "detail": "",
+        "ports": [],
+        "services": [],
+        "technologies": [],
+        "severity": "none",
+        "findings": [],
+        "findingCount": 0,
+        "displayFindings": [],
+        "criticalCount": 0
+      }
+    ],
+    "edges": [],
+    "legend": {
+      "severity": [
+        {
+          "key": "critical",
+          "label": "Critical",
+          "color": "#a4161a",
+          "bg": "#fde8e8",
+          "count": 0
+        },
+        {
+          "key": "high",
+          "label": "High",
+          "color": "#c2410c",
+          "bg": "#ffedd5",
+          "count": 0
+        },
+        {
+          "key": "medium",
+          "label": "Medium",
+          "color": "#7c5200",
+          "bg": "#fef3c7",
+          "count": 0
+        },
+        {
+          "key": "low",
+          "label": "Low",
+          "color": "#1d4ed8",
+          "bg": "#dbeafe",
+          "count": 0
+        },
+        {
+          "key": "info",
+          "label": "Info",
+          "color": "#4b5563",
+          "bg": "#e5e7eb",
+          "count": 0
+        },
+        {
+          "key": "none",
+          "label": "No findings",
+          "color": "#94a3b8",
+          "bg": "#f1f5f9",
+          "count": 0
+        }
+      ],
+      "zones": [
+        {
+          "id": "external",
+          "order": 0,
+          "label": "External",
+          "color": "#475569",
+          "tint": "#eef2f6",
+          "count": 1,
+          "findings": 0
+        }
+      ],
+      "relations": []
+    },
+    "width": 1920,
+    "height": 816
+  },
   "findings": [
     {
       "id": "nd_mwyze8zm0faaxk",

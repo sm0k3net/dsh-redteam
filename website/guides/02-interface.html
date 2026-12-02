@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.6.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.6.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.6.0</span>
+        <span class="header-cta-label">Download v1.7.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +251,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>8 min read</span>
+        <span>10 min read</span>
       </div>
     </div>
   </header>
@@ -319,13 +319,13 @@
           </thead>
           <tbody>
             <tr><td>Flow</td><td>What do we know, and what proves it?</td><td>The live <code>Goal → Intent → Fact → Finding → Asset</code> graph and node inspector</td></tr>
-            <tr><td>Activity</td><td>What actually ran, and what is queued?</td><td>Invocations grouped by run state — planned/not started, running, completed, failed — with command, target, category, runtime, worker, exit code, duration and a kill control; queued plan and team work appears as <em>not started</em> rows until a real run exists, deduplicated against the plan/team mirrors</td></tr>
+            <tr><td>Activity</td><td>What actually ran, and what is queued?</td><td>Invocations grouped by run state — planned/not started, running, completed, failed — with command, target, category, runtime, worker, exit code, duration and a kill control; queued plan and team work appears as <em>not started</em> rows until a real run exists, deduplicated against the plan/team mirrors. In 1.7 groups start collapsed unless something is running, the newest entry stays visible behind <em>Show all N</em>, and queued work picked up by a worker counts as active</td></tr>
             <tr><td>Findings</td><td>What will we report?</td><td>Sortable findings with severity, CVSS, CWE, OWASP, WSTG, asset, status and the three 1.5 assessment dimensions — verification, exploitability and exploitation — each with its own filter and legend; promote to report</td></tr>
-            <tr><td>Assets</td><td>What is in front of us?</td><td>Hosts, URLs, services, accounts, cloud resources, data stores and API endpoints, plus a topology view; each asset records <code>origin</code> (initial scope or discovered), <code>firstSeen</code> and <code>lastSeen</code>, with origin/kind filters and links to the discovering fact or evidence</td></tr>
+            <tr><td>Assets</td><td>What is in front of us?</td><td>Hosts, URLs, services, accounts, cloud resources, data stores and API endpoints, plus a topology view; each asset records <code>origin</code> (initial scope or discovered), <code>firstSeen</code> and <code>lastSeen</code>, with origin/kind filters and links to the discovering fact or evidence. 1.7 adds a detail modal with the value, metadata, linked facts/findings/evidence and a copy action</td></tr>
             <tr><td>OSINT</td><td>What did passive collection find?</td><td>IP/CIDR/domain/hostname rows with ASN, country/city, ISP, reverse DNS, reputation, sources, confidence, timestamps and graph links; generates the standalone Markdown/HTML/JSON report</td></tr>
             <tr><td>Report</td><td>What do we hand over?</td><td>Draft and final formats, language, downloads and the completion checklist</td></tr>
-            <tr><td>Team</td><td>Who is doing what?</td><td>The 18-task auto workflow across fifteen roles, its eight waves, 17 lanes, the <code>ready</code>/<code>next</code> backlog, per-task result classification and the plan/handoff controls</td></tr>
-            <tr><td>Audit</td><td>Who decided what, and when?</td><td>The bounded tail of the append-only audit trail, newest last</td></tr>
+            <tr><td>Team</td><td>Who is doing what?</td><td>The 18-task auto workflow across fifteen roles, its eight waves, 17 lanes, the <code>ready</code>/<code>next</code> backlog, per-task result classification and the plan/handoff controls. 1.7 adds a board summary, wave or lane grouping, dependency health on each card and a <em>needs attention</em> list that names the concrete blocking dependency</td></tr>
+            <tr><td>Audit</td><td>Who decided what, and when?</td><td>The bounded tail of the append-only audit trail, newest last. 1.7 adds search, type and phase filters, grouping by phase/type/actor, per-entry details and a full-trail JSON/CSV export that writes every record, not only the visible rows</td></tr>
           </tbody>
         </table>
       </div>
@@ -334,7 +334,27 @@
         <figcaption><b>Figure 2. Findings are a view of stored nodes, not a scratch list</b> (1.5.0 capture, 30 November 2026, dark theme). From 1.5 each finding carries three independent dimensions — verification, exploitability and exploitation — so <em>verified</em> no longer implies <em>exploitable</em>, and an attempt is recorded apart from both; the legend and the three filters above the cards explain the vocabulary. Each row still carries the identifiers the report will cite (CWE-306/A07:2021/WSTG-ATHN-01 and so on), and "Promote to report" changes the finding's status; it does not invent evidence or move it between stores. The Acme lab data is synthetic.</figcaption>
       </figure>
 
-      <p>The 1.5 panel work is inside these tabs rather than beside them. Activity answers “what is queued?” as well as “what ran?”, Assets answers “where did this come from?” with <code>origin</code> and first/last seen, Findings separates verification from exploitability, and the Scope drawer separates a saved draft from a started engagement. No tab gained an operator decision.</p>
+      <p>The panel work is inside these tabs rather than beside them. Activity answers “what is queued?” as well as “what ran?”, Assets answers “where did this come from?” with <code>origin</code>, first/last seen and a detail modal, Findings separates verification from exploitability, and the Scope drawer separates a saved draft from a started engagement. The 1.7 quality pass touches Activity, Audit, Team, Report and Assets without adding an operator decision: a reading tab still cannot accept the RoE, switch the mode or resolve an approval.</p>
+
+      <figure>
+        <img src="../assets/img/activity-17-dark.png" width="820" height="752" alt="Activity tab in dark theme: grouped run states with counts, a newest entry and a Show all N control, rows carrying command, target, category, runtime, exit code and duration" loading="lazy" decoding="async">
+        <figcaption><b>Figure 3. Activity, 1.7.0</b> (2 December 2026, dark theme, synthetic fixture). Collapsed groups unless a run is active, the newest row kept visible, a per-state count and the same command/target/category/runtime/exit-code columns. Filtering or regrouping never changes the run record, only the view.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../assets/img/audit-17-dark.png" width="820" height="493" alt="Audit tab in dark theme with search, type and phase filters, grouping controls and a selected audit entry showing its full details" loading="lazy" decoding="async">
+        <figcaption><b>Figure 4. Audit, 1.7.0</b> (2 December 2026). Search, type and phase filters, grouping and per-entry detail sit on top of the same append-only trail. The export writes every record in the trail — the visible rows are a view, not the record.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../assets/img/team-17-dark.png" width="820" height="1615" alt="Team tab in dark theme: board summary counts, wave grouping and task cards with owners, dependencies, priority, phase and a needs-attention list" loading="lazy" decoding="async">
+        <figcaption><b>Figure 5. Team, 1.7.0</b> (2 December 2026). Total/ready/running/blocked/done at the top, wave or lane grouping, dependency health on each card, and a <em>needs attention</em> list that names the blocking dependency instead of only colouring the task.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../assets/img/assets-17-dark.png" width="820" height="578" alt="Assets tab in dark theme: provenance summary, kind chips with counts and asset cards carrying origin, first and last seen and a Details control" loading="lazy" decoding="async">
+        <figcaption><b>Figure 6. Assets, 1.7.0</b> (2 December 2026). The origin summary and kind chips lead, each card carries <em>Initial scope</em> or <em>Discovered</em>, first/last seen and the discovering fact or evidence, and <em>Details</em> opens the new asset modal with metadata, linked nodes and copy.</figcaption>
+      </figure>
 
       <h2 id="flow-graph">The flow graph and inspector</h2>
       <p>The graph is the engagement. Five node types and five edge kinds carry the whole argument: <code>spawns</code> (dashed), <code>yields</code> (solid), <code>derived_from</code> (dotted), <code>proves</code> (bold) and <code>parent</code> (grey). A finding with no incoming <code>proves</code> edge is an assertion; the graph makes that visible.</p>
@@ -447,7 +467,7 @@ localStorage.removeItem('dsh-redteam.lang');</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.6.0 · site updated <time datetime="2026-12-01">2026-12-01</time></p>
+      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

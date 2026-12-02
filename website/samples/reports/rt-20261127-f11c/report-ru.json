@@ -998,6 +998,217 @@
     "highestLabel": "Критическая",
     "assets": []
   },
+  "topology": {
+    "schemaVersion": "1.0.0",
+    "title": "Топология поверхности атаки",
+    "description": "Сетевое представление активов в области работ. Колонки — зоны области работ; полоса и счётчик на узле показывают максимальную критичность связанных находок и их число.",
+    "lang": "ru",
+    "generatedAt": "2026-11-27T15:09:57.866Z",
+    "engagement": {
+      "id": "RT-20261127-F11C",
+      "name": "DEFAULT mode — exploit/privesc/lateral/post"
+    },
+    "empty": false,
+    "truncated": 0,
+    "maxNodes": 48,
+    "maxEdges": 80,
+    "counts": {
+      "nodes": 1,
+      "edges": 0,
+      "findings": 0,
+      "assets": 0,
+      "scope": 1,
+      "severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "none": 0
+      }
+    },
+    "labels": {
+      "title": "Топология поверхности атаки",
+      "description": "Сетевое представление активов в области работ. Колонки — зоны области работ; полоса и счётчик на узле показывают максимальную критичность связанных находок и их число.",
+      "empty": "В ходе работ активы не зафиксированы, поэтому топология не построена.",
+      "emptyHint": "Активы появляются после разведки и перечисления.",
+      "caption": "Рисунок — топология поверхности атаки. Узлы сгруппированы по уровню области работ; левая полоса и счётчик показывают максимальную критичность связанных находок и их число. Экспорты SVG и PNG поставляются вместе с отчётом.",
+      "counts": "{nodes} узлов · {edges} связей · {findings} находок",
+      "countsOne": "{nodes} node · {edges} relationship · {findings} finding",
+      "truncated": "Для читаемости скрыто узлов с меньшим приоритетом: {count} (лимит {limit}).",
+      "severity": "Критичность",
+      "relationships": "Связи",
+      "zones": "Зоны",
+      "none": "Находок нет",
+      "legendHint": "Solid = scope, dashed = evidence path. Labels wrap inside the node.",
+      "generated": "dsh-redteam · детерминированная раскладка",
+      "scopeRoot": "корень области работ",
+      "relations": {
+        "in_scope": "В области работ",
+        "derived": "Получено из свидетельств",
+        "proves": "Подтверждено находкой",
+        "flow": "Ход выполнения",
+        "contains": "Содержит",
+        "related": "Связано"
+      },
+      "zoneLabels": {
+        "external": "Внешний периметр",
+        "web": "Веб-уровень",
+        "api": "Уровень API",
+        "mail": "Почта",
+        "dns": "DNS",
+        "internal": "Внутренняя сеть"
+      },
+      "severityLabels": {
+        "critical": "Критическая",
+        "high": "Высокая",
+        "medium": "Средняя",
+        "low": "Низкая",
+        "info": "Информационная",
+        "none": "Находок нет"
+      },
+      "heading": "Топология поверхности атаки",
+      "download": "Скачать топологию (PNG)",
+      "exportsNote": "Топология также экспортируется рядом с отчётом в форматах SVG и PNG."
+    },
+    "zones": [
+      {
+        "id": "external",
+        "order": 0,
+        "label": "Внешний периметр",
+        "color": "#475569",
+        "tint": "#eef2f6",
+        "count": 1,
+        "findings": 0
+      },
+      {
+        "id": "web",
+        "order": 1,
+        "label": "Веб-уровень",
+        "color": "#0b5cad",
+        "tint": "#e8f1fb",
+        "count": 0,
+        "findings": 0
+      },
+      {
+        "id": "api",
+        "order": 2,
+        "label": "Уровень API",
+        "color": "#0f766e",
+        "tint": "#e6f5f2",
+        "count": 0,
+        "findings": 0
+      },
+      {
+        "id": "mail",
+        "order": 3,
+        "label": "Почта",
+        "color": "#7c3aed",
+        "tint": "#f1ebfd",
+        "count": 0,
+        "findings": 0
+      },
+      {
+        "id": "dns",
+        "order": 4,
+        "label": "DNS",
+        "color": "#0891b2",
+        "tint": "#e6f6fa",
+        "count": 0,
+        "findings": 0
+      },
+      {
+        "id": "internal",
+        "order": 5,
+        "label": "Внутренняя сеть",
+        "color": "#334155",
+        "tint": "#edf0f4",
+        "count": 0,
+        "findings": 0
+      }
+    ],
+    "nodes": [
+      {
+        "id": "scope:http://192.168.100.101:8081/",
+        "sourceId": "http://192.168.100.101:8081/",
+        "shape": "scope",
+        "kind": "target",
+        "zone": "external",
+        "label": "http://192.168.100.101:8081/",
+        "subtitle": "корень области работ",
+        "detail": "",
+        "ports": [],
+        "services": [],
+        "technologies": [],
+        "severity": "none",
+        "findings": [],
+        "findingCount": 0,
+        "displayFindings": [],
+        "criticalCount": 0
+      }
+    ],
+    "edges": [],
+    "legend": {
+      "severity": [
+        {
+          "key": "critical",
+          "label": "Критическая",
+          "color": "#a4161a",
+          "bg": "#fde8e8",
+          "count": 0
+        },
+        {
+          "key": "high",
+          "label": "Высокая",
+          "color": "#c2410c",
+          "bg": "#ffedd5",
+          "count": 0
+        },
+        {
+          "key": "medium",
+          "label": "Средняя",
+          "color": "#7c5200",
+          "bg": "#fef3c7",
+          "count": 0
+        },
+        {
+          "key": "low",
+          "label": "Низкая",
+          "color": "#1d4ed8",
+          "bg": "#dbeafe",
+          "count": 0
+        },
+        {
+          "key": "info",
+          "label": "Информационная",
+          "color": "#4b5563",
+          "bg": "#e5e7eb",
+          "count": 0
+        },
+        {
+          "key": "none",
+          "label": "Находок нет",
+          "color": "#94a3b8",
+          "bg": "#f1f5f9",
+          "count": 0
+        }
+      ],
+      "zones": [
+        {
+          "id": "external",
+          "order": 0,
+          "label": "Внешний периметр",
+          "color": "#475569",
+          "tint": "#eef2f6",
+          "count": 1,
+          "findings": 0
+        }
+      ],
+      "relations": []
+    },
+    "width": 1920,
+    "height": 816
+  },
   "findings": [
     {
       "id": "nd_mwyze8zm0faaxk",

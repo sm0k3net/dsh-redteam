@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-01",
-  "generator": "dsh-redteam 1.6.0",
+  "generatedAt": "2026-12-02",
+  "generator": "dsh-redteam 1.7.0",
   "reportDate": "2026-11-27",
   "engagement": {
     "id": "RT-20261127-F11C",
@@ -26,9 +26,9 @@
     "ru"
   ],
   "artefacts": 11,
-  "provenance": "Re-rendered by dsh-redteam 1.6.0 on 2026-12-01 from the stored engagement state of session a93ebf0e-4a90-4823-b624-fe71293485ab (engagement RT-20261127-F11C, completed 2026-11-27T15:09:57.866Z), with draft:false and the client-facing section set. English and Russian sets were rendered by the same generator from the same state; nothing was hand-written or edited after rendering. 1.6.0 relabels the engagement mode (Standard → DEFAULT (full)), so the ten report files and the rebuilt bundle differ from the 1.5.0 set while keeping the same layout and section set; the SARIF tool version and the bundle report file names are new.",
-  "sanitization": "Produced against an isolated, synthetic local lab. No client data, production host, real organization, domain, e-mail address, third-party personal data or credential is present. The bundle’s internal audit trail (state/engagement.json, state/audit.jsonl and process/engagement-process.md) necessarily records the maintainer’s own build paths from the recorded report-generation events; that is the local build machine, not client data. Report artefacts themselves contain no local paths, and the SARIF log carries relative or URL artifact locations only. Filenames normalized for stable links; bytes unchanged.",
-  "totalBytes": 1811790,
+  "provenance": "Re-rendered by dsh-redteam 1.7.0 on 2026-12-02 from the stored engagement state of session a93ebf0e-4a90-4823-b624-fe71293485ab (engagement RT-20261127-F11C, completed 2026-11-27T15:09:57.866Z), with draft:false and the client-facing section set. English and Russian sets were rendered by the same generator from the same state; nothing was hand-written or edited after rendering. 1.7.0 adds the deterministic attack-surface topology to every report format (inline SVG plus an embedded PNG in HTML/PDF/DOCX, and a raster download link in the HTML), so all ten report files and the rebuilt bundle differ from the 1.6.0 set while the engagement, section set and three findings are unchanged. The SARIF tool version is 1.7.0.",
+  "sanitization": "Produced against an isolated, synthetic local lab. No client data, production host, real organization, domain, e-mail address, third-party personal data or credential is present. The bundle’s internal state and audit trail (state/engagement.json, state/audit.jsonl and process/engagement-process.md) necessarily record the maintainer’s own build paths from the recorded report-generation events; that is the local build machine, not client data. Report artefacts themselves contain no local paths, and the SARIF log carries relative or URL artifact locations only. Filenames normalized for stable links; bytes unchanged.",
+  "totalBytes": 2369773,
   "files": [
     {
       "path": "reports/rt-20261127-f11c/report.md",
@@ -36,9 +36,9 @@
       "format": "markdown",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 18676,
-      "sha256": "23421b62768025a8f73480e0ad9f1c26dec4151426ab107985e85cf954b2da8a",
-      "description": "Client-facing engagement report, Markdown source rendered from the stored state (findings-first brief)."
+      "bytes": 19177,
+      "sha256": "cb7457ddac7277ac77190f29f48889142e0d3c488811d38a166174c002b6745d",
+      "description": "Client-facing engagement report: Markdown source rendered from the stored state (findings-first brief with the attack-surface topology)."
     },
     {
       "path": "reports/rt-20261127-f11c/report.html",
@@ -46,9 +46,9 @@
       "format": "html",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 106945,
-      "sha256": "874d1e49ad14e854fec8bebb1c22d6f5d6bf855c4c90d8eb53265d6f978dd3da",
-      "description": "Self-contained HTML report: findings-first brief with verdict panel, severity mix, F-01 anchors, evidence register and print/theme controls."
+      "bytes": 186437,
+      "sha256": "0f0b71ef5367becc9ee4cb0454d50fb821e19fd6ef52bb9264bd3e3b7cf8c5da",
+      "description": "Self-contained HTML report: verdict panel, severity mix, F-01 anchors, attack-surface topology (inline SVG plus embedded PNG), evidence register and print/theme controls."
     },
     {
       "path": "reports/rt-20261127-f11c/report.pdf",
@@ -56,9 +56,9 @@
       "format": "pdf",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 435923,
-      "sha256": "fdd3f65461a5566835129b6d16130d84b1dc0d13da85b39afe537f33d274aefa",
-      "description": "Print-ready PDF exported by the plugin (embedded DejaVuSans, nine pages)."
+      "bytes": 491953,
+      "sha256": "9de34f1ef998e4a0310c5078f2620dc4b4025e3f1e477bb98d13fc9f2bef854a",
+      "description": "Print-ready PDF exported by the plugin (embedded DejaVuSans, nine A4 pages; topology figure embedded)."
     },
     {
       "path": "reports/rt-20261127-f11c/report.docx",
@@ -66,9 +66,9 @@
       "format": "docx",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 18711,
-      "sha256": "6c31849f8f5616adb86de4b2caf971fdb1f3f47b6acfdeb22653602b2f89c05d",
-      "description": "Editable Word report exported by the plugin."
+      "bytes": 67484,
+      "sha256": "8d0f0fbc5bdf11fbcf1b851d5c8722d23bfabbe31a0bfb026efa155aa55a3ba5",
+      "description": "Editable Word report exported by the plugin (topology figure embedded)."
     },
     {
       "path": "reports/rt-20261127-f11c/report.json",
@@ -76,9 +76,9 @@
       "format": "json",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 59959,
-      "sha256": "ba8a626608d3c1b842a819f6f2f8e771a7059177a65b45a0bc3a823309e207bd",
-      "description": "Machine-readable report model (schema 1.0.0)."
+      "bytes": 65769,
+      "sha256": "7c8e98554c8c6568c3a477a84e10d5a001382b000760b0cc6f0950c777280ea8",
+      "description": "Machine-readable report model (schema 1.0.0, including the attack-surface topology model)."
     },
     {
       "path": "reports/rt-20261127-f11c/report-ru.md",
@@ -86,9 +86,9 @@
       "format": "markdown",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 25996,
-      "sha256": "fbbf4c9159eefb9a4666ab50142e7bde712f7c17aabb53d1712a8cd90e45613b",
-      "description": "Russian rendition of the same engagement report, Markdown source."
+      "bytes": 26834,
+      "sha256": "2a472d6407240d52e3c770ed2a07882feed76c1ccbc155a6f1ffb14124c09a4e",
+      "description": "Russian rendition of the same engagement report, Markdown source (topology section included)."
     },
     {
       "path": "reports/rt-20261127-f11c/report-ru.html",
@@ -96,9 +96,9 @@
       "format": "html",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 123565,
-      "sha256": "7f1df3c31728fe8eb36deb87b25e4db4e1cae5f1c0f6aca0495af116eeb43040",
-      "description": "Russian rendition, self-contained HTML."
+      "bytes": 212227,
+      "sha256": "97636685eed8a81c94c08045b0640ebce90725ff163777cd426268faead5e497",
+      "description": "Russian rendition, self-contained HTML with the inline topology figure and embedded PNG."
     },
     {
       "path": "reports/rt-20261127-f11c/report-ru.pdf",
@@ -106,9 +106,9 @@
       "format": "pdf",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 438265,
-      "sha256": "42e9e4935f8aac397c098a9be0e48e26562029ddae561d98446befef25cc139e",
-      "description": "Russian rendition, print-ready PDF."
+      "bytes": 501545,
+      "sha256": "8e17910b254892aaf1ecbf8e146d5d132e3c310804c4b898ec6f5758ee18dec2",
+      "description": "Russian rendition, print-ready PDF (ten A4 pages; topology figure embedded)."
     },
     {
       "path": "reports/rt-20261127-f11c/report-ru.docx",
@@ -116,9 +116,9 @@
       "format": "docx",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 21517,
-      "sha256": "e8ec1abce5bf0a39d07e01f6caae8accf77fc134a8f81a9d7dafa8008b5078b8",
-      "description": "Russian rendition, editable Word document."
+      "bytes": 76102,
+      "sha256": "8c26456d8caef634c18f7c560823d5dec781479e5c147e879641c3888cabd41e",
+      "description": "Russian rendition, editable Word document (topology figure embedded)."
     },
     {
       "path": "reports/rt-20261127-f11c/report-ru.json",
@@ -126,9 +126,9 @@
       "format": "json",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 64049,
-      "sha256": "270b6ada0193b193dd0e3be5bd7503987e458c87112b7887af6764628ef069cd",
-      "description": "Russian rendition, machine-readable report model."
+      "bytes": 71145,
+      "sha256": "07cc65c50148466d3679bf5c2ae7c0b14165cd073f68518ee189606f626a122a",
+      "description": "Russian rendition, machine-readable report model (including the topology model)."
     },
     {
       "path": "bundle/rt-20261127-f11c.zip",
@@ -136,23 +136,23 @@
       "format": "zip",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 498184,
-      "sha256": "31426054b73fac4c5c97d85188bc249ff043e900106f82c887f34e353f1b6d02",
-      "description": "Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.6.0), state with the full audit trail, process record, manifest and checksums."
+      "bytes": 651100,
+      "sha256": "38a064501f7b97e600d14353ea4d072f0f405b03d5ff7d50d778cadd1ec26467",
+      "description": "Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.7.0), state with the full audit trail, process record, manifest and checksums."
     }
   ],
   "bundle": {
     "path": "bundle/rt-20261127-f11c.zip",
     "entries": 26,
-    "zippedBytes": 498184,
-    "uncompressedBytes": 799164,
-    "payloadBytes": 790024,
+    "zippedBytes": 651100,
+    "uncompressedBytes": 989782,
+    "payloadBytes": 980630,
     "reports": 5,
     "evidence": 10,
     "findings": 3,
     "sarifResults": 3,
     "sarifVersion": "2.1.0",
-    "sarifToolVersion": "1.6.0",
+    "sarifToolVersion": "1.7.0",
     "auditEntries": 85,
     "toolRuns": 9
   }

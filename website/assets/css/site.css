@@ -2838,7 +2838,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .doc-nav .grp { display: none; }
   .doc-nav a { flex: none; white-space: nowrap; font-size: 14.5px; }
 
-  /* Six tabs: a 3×2 grid of thumb-sized buttons instead of a ragged wrap. */
+  /* Screenshot tabs: a 3-column grid of thumb-sized buttons instead of a ragged wrap. */
   .tabs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

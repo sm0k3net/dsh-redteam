@@ -9,10 +9,10 @@ They exist so that a visitor can open the actual output of `dsh-redteam` instead
 looking at screenshots of it: the report the agent produced, the PDF/DOCX the plugin
 exported, the checksums, the evidence register and the bundle a client would receive.
 
-The set is **current output, not an archive**: it was re-rendered on 2026-12-01 by
-`dsh-redteam` 1.6.0 from the stored engagement state, so it shows the 1.6.0
-findings-first HTML brief with `F-01`-style display ids, the evidence register, the
-audit trail and `findings/findings.sarif`.
+The set is **current output, not an archive**: it was re-rendered on 2026-12-02 by
+`dsh-redteam` 1.7.0 from the stored engagement state, so it shows the 1.7.0
+findings-first HTML brief with `F-01`-style display ids, the attack-surface topology
+figure, the evidence register, the audit trail and `findings/findings.sarif`.
 
 ## Layout
 
@@ -41,7 +41,9 @@ website/samples/
 
 Filenames are normalized (`report.*`, `report-ru.*`) so links never change when a
 new engagement is published. The bytes inside each report and inside the ZIP are the
-plugin's output; do not edit them.
+plugin's output; do not edit them. 1.7.0 also writes `-topology.svg` / `-topology.png`
+companions into its report directory; this published set keeps the five report
+formats per locale and embeds the figure in the HTML, PDF and DOCX instead.
 
 ## Provenance
 
@@ -51,9 +53,9 @@ plugin's output; do not edit them.
 | Client field | `Local training range` |
 | Mode | DEFAULT (full) |
 | Date | 2026-11-27 (engagement) |
-| Rendered | 2026-12-01 by `dsh-redteam` 1.6.0 |
+| Rendered | 2026-12-02 by `dsh-redteam` 1.7.0 |
 | Target | `http://192.168.100.101:8081/` on a private lab network |
-| Plugin | `dsh-redteam` 1.6.0 |
+| Plugin | `dsh-redteam` 1.7.0 |
 | Findings | 3 — 1 critical, 1 high, 1 medium |
 | Evidence | 10 records, 10 KB |
 
@@ -63,7 +65,7 @@ flag layout under `/home/support` and `/root`; the engagement used only syntheti
 flags. No production system was touched.
 
 The Russian set was rendered by the same plugin from the same stored engagement
-state in its `ru` locale on 2026-12-01. It is not a hand translation and was not
+state in its `ru` locale on 2026-12-02. It is not a hand translation and was not
 edited after rendering.
 
 ## Sanitization

@@ -199,6 +199,18 @@ _Priorities are recommended targets derived from recorded severity, not client-a
 
 Average CVSS score: 7.5. Assets observed: 0.
 
+### Attack surface topology
+
+Figure — Attack surface topology. Nodes are grouped by scope tier; the left stripe and badge show the highest linked finding severity and the number of linked findings. The SVG and PNG exports are delivered alongside this report.
+
+1 nodes · 0 relationships · 0 findings
+
+| Zones | Title | Severity | Findings |
+| --- | --- | --- | --- |
+| External | http://192.168.100.101:8081/ | Unknown | None |
+
+_The topology is also exported next to this report as SVG and PNG._
+
 ## Findings
 
 3 findings were recorded, of which 0 include exploitation evidence.

@@ -19,7 +19,7 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
   covering install, scope and modes, running the engagement, the toolbox, web/API testing,
   exploitation, evidence and verification, reports, the export bundle, team mode and
   troubleshooting. Built from `scripts/guide-template.html`; see [Guides](#guides)
-- `samples/` — downloadable 1.6.0 deliverables from an authorized local lab engagement: the
+- `samples/` — downloadable 1.7.0 deliverables from an authorized local lab engagement: the
   English report in Markdown, HTML, PDF, DOCX and JSON, a Russian rendition, a per-file manifest
   and the deterministic export bundle (ZIP)
 - `assets/css/site.css` — the whole design system (tokens, light/dark, responsive, motion and the
@@ -77,7 +77,7 @@ markup serves all widths; only CSS and a few progressive-enhancement branches ch
 - **Workflow demo** — the rail turns vertical and each step is a 46–48 px row; the status line
   gets its own row above three 44 px controls. The seven detail panels still share one grid
   cell, so the measured panel height is identical across steps at every width.
-- **Gallery** — the eight screenshot tabs become a 4×2 (2×4 under 421 px) grid of 44 px
+- **Gallery** — the ten screenshot tabs become a 4×3 (2×5 under 421 px) grid of 44 px
   buttons; screenshots keep their `width`/`height` and are never cropped.
 - **Samples** — the report frame steps down from 640/540/480 px and uses a viewport-relative
   height at 480 px and below, where a plain link to the standalone report also appears.
@@ -149,6 +149,84 @@ the plugin-guide article.
 When adding a chapter: copy the template, fill the placeholders, add the card to the hub grid,
 add the next/previous links in the neighbouring chapters, add the URL to `sitemap.xml`, and bump
 the chapter count in this file and in the hub copy.
+
+## What changed in 1.7.0
+
+The 1.7.0 site actualises every page to the 1.7.0 working tree — every fact below was measured from
+the code on **2 December 2026** (`pentest_*` names from `lib/host/tools.js` and the client
+sources, `KALI_CATALOG` from `lib/host/kali.js`, `OSINT_CATALOG` from `lib/host/osint.js`,
+`createSkills().list()` from `lib/host/skills.js`, and `node --test test/*.test.mjs`) — and
+documents authenticated testing, API import and the deep campaign:
+
+- **65 agent tools** (the six new ones: `pentest_auth_set`, `pentest_auth_login`,
+  `pentest_auth_clear`, `pentest_api_import`, `pentest_api_endpoints`, `pentest_deep_campaign`),
+  **62** curated Kali catalogue tools (none added in 1.7), **40** OSINT connectors (new:
+  `certspotter`, recon, keyless and also the crt.sh fallback), **31 skill playbooks** (new:
+  `business-logic-web`), **879 tests (878 passing, 1 environment-gated skip: the opt-in live
+  Docker check)**, six report formats, eight tabs and eight drawers, version 1.7.0;
+- **authenticated testing.** `pentest_auth_set` normalises and saves a `none`/`basic`/`bearer`/
+  `header`/`cookie`/`form` profile, stores the full copy in the Host credential seam
+  (`AUTH_PROFILE_<id>`) and keeps only `redactProfile` output — password, token, header value,
+  cookie value and MFA code read `[redacted]`, credential-shaped query parameters and sensitive
+  extra headers are masked. `pentest_auth_login` sends exactly one form login (20 s timeout,
+  manual redirects), takes the MFA code for that run only, captures `Set-Cookie`, verifies the
+  configured success check and reports `login-without-session` separately from `login-rejected`.
+  `pentest_auth_clear` removes the seam entry and the session. The API drawer has the same
+  editor;
+- **documents become endpoints.** `pentest_api_import` accepts OpenAPI 3.x, Swagger 2 and
+  Postman v2.1 (JSON or YAML, 4 MB) in two phases: an offline preview that lists every operation
+  with its `in`/`out`/`unknown` scope verdict, then a commit that stores only the selected
+  in-scope entries. `pentest_api_endpoints` adds `METHOD /path` entries validated on the Host,
+  with per-entry rejections. Caps: 500 paths, 300 endpoints, 30 parameters per endpoint;
+  duplicate method+path pairs are ignored;
+- **one bounded deep campaign.** `pentest_deep_campaign` runs discovery (subfinder, amass when
+  the budget allows, crt.sh and Cert Spotter) with automatic scope feedback, httpx probing, web
+  assessment, gobuster/nuclei/nikto/katana, nmap `-sV -Pn -T3 --top-ports 200`, API discovery and
+  spec for up to 8 URLs, and bounded injection attempts on up to 10 parameterised URLs. It queues
+  in the background (`jobId`), allows one campaign per session, caps `maxAssets` at 3–60 and
+  `budgetMs` at 120 s–40 min, and returns a step ledger with coverage and an explicit
+  `incomplete` count;
+- **the attack surface in every report.** Reports gain a deterministic topology — inline SVG in
+  HTML, an embedded PNG in PDF and DOCX, the model in JSON and `<stem>-topology.svg`/`.png` beside
+  the file. The rasterizer in `lib/host/topology.js` decodes composite TrueType glyphs, so
+  **Cyrillic labels in a Russian PDF/DOCX are correct instead of question marks**. The homepage
+  states the fix in the report card and the report workflow step, docs.html links the auth and
+  deep-campaign safety anchors, and guide ch. 09 documents the figure;
+- the homepage adds three capability cards (authenticated testing, document import plus manual
+  endpoints, the deep campaign), rewrites the tool grouping to **65 tools, nine groups**
+  (engagement/scope/graph 17, web/API/scanning 13), names `pentest_deep_campaign`,
+  `pentest_api_import`, `pentest_api_endpoints` and the auth tools in the workflow demo, adds the
+  credential-handling safety item, and adds the 1.7.0 Activity and Audit captures to the panel
+  gallery (ten screenshot tabs);
+- the docs page gains three first-engagement bullets, three composite-workflow bullets, a
+  credential section and three known-behaviour notes, with links to
+  `USER-GUIDE.md#api-test`, `SAFETY.md#authenticated-testing-imports-and-the-deep-campaign` and
+  `USER-GUIDE.md#deep-campaign-over-a-domain-root`; its develop snippet reads **879 cases: 878
+  pass, 1 env-gated**;
+- the guides are updated in place with the same twelve chapters, TOC and chapter chain: ch. 02
+  adds the 1.7.0 Activity, Audit, Assets and Team captures and the quality-pass notes, ch. 04 adds
+  the deep campaign to the composite shorthand, ch. 05 moves to **40** connectors with Cert
+  Spotter and **31** playbooks with `business-logic-web`, ch. 06 adds "Test behind the login",
+  "Import a document, add an endpoint" and "The deep campaign over a domain root", ch. 09 adds
+  the attack-surface topology and the Cyrillic renderer fix, and ch. 12 adds auth/import/campaign
+  troubleshooting. Reading times were adjusted on 02, 04, 05, 06, 09 and 12;
+- the published samples are **1.7.0 output** — 10 report artefacts plus the topology companions
+  embedded in HTML/PDF/DOCX (2.26 MiB total in `samples/`) and the 26-entry deterministic bundle
+  (651 100 bytes, **635.8 KB**) — rendered on 2026-12-02 from the same stored
+  `RT-20261127-F11C` state; `samples/README.md`, `MANIFEST.md` and `manifest.json` record the
+  1.7.0 provenance and every hash changed because the topology section is new;
+- the 1.7.0 panel captures are 820 px wide derivatives of the shipped images:
+  `assets/img/assets-17-dark.png`, `activity-17-dark.png`, `audit-17-dark.png`,
+  `team-17-dark.png` and `assets-modal-17-dark.png` (the originals stay in `docs/images/`); the
+  Team capture is used in guide ch. 02, the others on the home page and ch. 02;
+- every page footer and download action reads `v1.7.0` and `site updated 2026-12-02`; the Open
+  Graph card was re-rendered and reads **65 agent tools · 62 Kali tools · 40 OSINT**;
+  `sitemap.xml` keeps the same 29 URLs with `lastmod 2026-12-02` on the changed pages, and
+  `feed.xml` keeps its eleven entries with a refreshed top-level `updated`;
+- the generated resource catalogue block still records 30 playbooks because
+  `resources/catalogue.json` is its source and was outside this website pass; `--check` passes
+  against the current data. Refresh the data and re-run `build-resources.mjs` when the catalogue
+  is next regenerated.
 
 ## What changed in 1.6.0
 
@@ -355,7 +433,7 @@ on the home page, `TechArticle` + `BreadcrumbList` on articles, `CollectionPage`
 `noindex,follow` and is excluded from the sitemap.
 
 - `sitemap.xml` lists all 29 indexable URLs — the home page, the docs, resources, articles, samples
-  and guides hubs, the eleven articles and the twelve chapters — with `lastmod 2026-12-01` on the
+  and guides hubs, the eleven articles and the twelve chapters — with `lastmod 2026-12-02` on the
   changed pages, `changefreq` and `priority` (guides hub `0.8`, chapters `0.6`). 404 is
   excluded; `samples/reports/**` are downloadable artefacts, not indexable pages.
 - `feed.xml` is an Atom feed for the eleven articles; article pages and the articles
@@ -386,21 +464,21 @@ The generated block lives between `BEGIN GENERATED RESOURCES` and `END GENERATED
 
 Every footer carries the released version and the site update date, both hard-coded:
 
-- `dsh-redteam v1.6.0`
-- `site updated 2026-12-01` (`<time datetime="2026-12-01">`)
+- `dsh-redteam v1.7.0`
+- `site updated 2026-12-02` (`<time datetime="2026-12-02">`)
 
 Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 `articles/*.html` and every `guides/*.html` footer in the same commit as the release. The
-version also appears in the header/hero `Download v1.6.0` actions, their `aria-label`s, and
+version also appears in the header/hero `Download v1.7.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
 stays; the `1.4.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
-published artefacts and stays (the samples themselves are 1.6.0 renders).
+published artefacts and stays (the samples themselves are 1.7.0 renders).
 
 Release checklist for a version bump:
 
-1. `grep -rn 'v1\.6\.0' website/ --include='*.html'` — expect the current version on every page;
-   `grep -rn 'v1\.5\.0\|v1\.4\.0\|v1\.3\.0'` should return only historical provenance sentences,
+1. `grep -rn 'v1\.7\.0' website/ --include='*.html'` — expect the current version on every page;
+   `grep -rn 'v1\.6\.0\|v1\.5\.0\|v1\.4\.0\|v1\.3\.0'` should return only historical provenance sentences,
    article captions and the "What changed" history.
 2. Replace the old version in `index.html`, `docs.html`, `resources.html`, `404.html`,
    `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta); bump
@@ -410,7 +488,7 @@ Release checklist for a version bump:
 4. Update the fact counts in `index.html` (hero meta, trust strip, tools groups and heading,
    docs cards, JSON-LD `featureList`), `docs.html` (test count in the develop snippet),
    `articles/dsh-redteam-plugin-guide.html`, the guide chapters that state counts, the OSINT
-   article, and the "What changed in …" section here. Keep the test line as `821 cases: 820 pass,
+   article, and the "What changed in …" section here. Keep the test line as `879 cases: 878 pass,
    1 env-gated`.
 5. Re-render `assets/img/og.png` if a count on the card changed, and refresh `sitemap.xml`
    `lastmod` and `feed.xml` `updated` for the pages you touched.
@@ -442,5 +520,5 @@ chrome-headless-shell --headless --disable-gpu --hide-scrollbars \
 
 Keep the card's wording in sync with the page title and description. The hero headline
 ("Red team engagements, not chat logs.") is unchanged; re-render the card whenever a count on
-it changes. The 1.6.0 card reads **59 agent tools · 62 Kali tools · 39 OSINT**. The guides hub
+it changes. The 1.7.0 card reads **65 agent tools · 62 Kali tools · 40 OSINT**. The guides hub
 and every chapter reuse the same `og.png` (`og:image`), so one re-render covers them.
