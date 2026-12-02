@@ -19,7 +19,7 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
   covering install, scope and modes, running the engagement, the toolbox, web/API testing,
   exploitation, evidence and verification, reports, the export bundle, team mode and
   troubleshooting. Built from `scripts/guide-template.html`; see [Guides](#guides)
-- `samples/` — downloadable 1.7.0 deliverables from an authorized local lab engagement: the
+- `samples/` — downloadable 1.8.0 deliverables from an authorized local lab engagement: the
   English report in Markdown, HTML, PDF, DOCX and JSON, a Russian rendition, a per-file manifest
   and the deterministic export bundle (ZIP)
 - `assets/css/site.css` — the whole design system (tokens, light/dark, responsive, motion and the
@@ -149,6 +149,59 @@ the plugin-guide article.
 When adding a chapter: copy the template, fill the placeholders, add the card to the hub grid,
 add the next/previous links in the neighbouring chapters, add the URL to `sitemap.xml`, and bump
 the chapter count in this file and in the hub copy.
+
+## What changed in 1.8.0
+
+The 1.8.0 site actualises every page to the 1.8.0 working tree — every fact below was measured from
+the code on **2 December 2026** (`pentest_*` names from `lib/host/tools.js`, `KALI_CATALOG` from
+`lib/host/kali.js`, `OSINT_CATALOG` from `lib/host/osint.js`, `createSkills().list()` from
+`lib/host/skills.js`, and `node --test test/*.test.mjs`: 882 cases, 881 passing, 0 failing, 1
+environment-gated skip) — and documents failed-run recovery, argv repair and scope-bound consent:
+
+- **66 agent tools** (the new `pentest_rerun_failed`), **62** Kali catalogue tools (unchanged),
+  **40** OSINT connectors (unchanged), **31** skill playbooks (unchanged), **882 tests (881
+  passing, 1 environment-gated skip: the opt-in live Docker check)**, six report formats, eight
+  tabs and eight drawers, version 1.8.0, health revision `2026-12-02.2`;
+- **failed-run recovery.** `pentest_rerun_failed` selects the newest
+  `failed`/`timeout`/`killed`/`cancelled` runs (or one named `runId`), repairs the dnsx/katana/httpx
+  argv, lowers pressure and doubles the timeout for a timeout (30 s floor, 5 min cap), and re-runs
+  up to five candidates through the ordinary scope, category, approval, evidence and audit path. The
+  original run and its evidence stay immutable; `tool_rerun` and `tool_args_corrected` are audited,
+  and both run ids are returned. `pentest_exec` applies the same repair before every run; the deep
+  campaign recovers up to two failed steps when budget remains (`autoRetry: false` opts out);
+- **consent bound to the boundary.** Accepting the RoE stores the scope version and a normalised
+  fingerprint. A save, start or update whose targets/CIDRs/domains/exclusions differ clears the
+  acceptance, keeps `previousAcceptedAt` and `previousClient`, audits `roe_invalidated` and refuses
+  gated work until the operator re-accepts; identical saves and automatic in-root expansions keep
+  it. Guide ch. 03 previously stated that acceptance survives a scope change — that was true before
+  1.8 and is rewritten;
+- **assessment findings and the OSINT board.** Each `pentest_web_assess` heuristic becomes a real,
+  deduplicated finding node (severity plus CVSS/CWE/OWASP where known, capped at 20, linked to the
+  assessment fact and evidence); the OSINT tab merges the engagement's asset nodes with a `NEW`
+  badge, four overview metrics, results-by-type bars and a compact discovery table;
+- the homepage adds two capability cards (failed-run recovery, consent bound to the boundary),
+  updates the OSINT and vulnerability-analysis cards, the workflow demo (steps 02, 04 and 06), the
+  tool grouping to **66 tools** with `rerun_failed` under execution (7), two safety items, the panel
+  copy and the docs cards; the docs page adds recovery and consent bullets, two composite-workflow
+  and two known-behaviour notes, and its develop snippet reads **882 cases: 881 pass, 1 env-gated**;
+- the guides keep the same twelve chapters, TOC and chapter chain: ch. 01 states 66/882 measured on
+  2 December 2026, ch. 02 documents the OSINT discovery board and the finding-node behaviour, ch. 03
+  rewrites the RoE section for consent invalidation, ch. 04 adds "Recovering a failed run" and the
+  executor argv repair, ch. 06 adds "Failed scans and reruns" and the assessment-finding behaviour,
+  ch. 10 updates the bundle provenance, and ch. 12 adds "A failed run, and the rerun" plus the
+  1.8.0 / `2026-12-02.2` health example. Reading times were adjusted on 02, 03, 04, 06 and 12;
+- the published samples are the **1.8.0 re-render** of the same stored `RT-20261127-F11C` state:
+  the ten report files are byte-identical to the 1.7.0 set because the renderer did not change, the
+  regenerated bundle is **651,092 bytes (635.8 KiB)** with SARIF tool version 1.8.0, and the total
+  published set is **2,369,765 bytes**; `samples/README.md`, `MANIFEST.md` and `manifest.json`
+  record the 1.8.0 provenance;
+- every page footer and download action reads `v1.8.0` and `site updated 2026-12-02`; the Open
+  Graph card was re-rendered and reads **66 agent tools · 62 Kali tools · 40 OSINT**; `sitemap.xml`
+  keeps the same 29 URLs with `lastmod 2026-12-02` on the changed pages, and `feed.xml` keeps its
+  eleven entries with a refreshed top-level `updated`;
+- the generated resource catalogue block still records 30 playbooks because
+  `resources/catalogue.json` is its source and was outside this website pass; `--check` passes
+  against the current data.
 
 ## What changed in 1.7.0
 
@@ -464,22 +517,22 @@ The generated block lives between `BEGIN GENERATED RESOURCES` and `END GENERATED
 
 Every footer carries the released version and the site update date, both hard-coded:
 
-- `dsh-redteam v1.7.0`
+- `dsh-redteam v1.8.0`
 - `site updated 2026-12-02` (`<time datetime="2026-12-02">`)
 
 Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 `articles/*.html` and every `guides/*.html` footer in the same commit as the release. The
-version also appears in the header/hero `Download v1.7.0` actions, their `aria-label`s, and
+version also appears in the header/hero `Download v1.8.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
 stays; the `1.4.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
-published artefacts and stays (the samples themselves are 1.7.0 renders).
+published artefacts and stays (the samples themselves are 1.8.0 renders).
 
 Release checklist for a version bump:
 
-1. `grep -rn 'v1\.7\.0' website/ --include='*.html'` — expect the current version on every page;
-   `grep -rn 'v1\.6\.0\|v1\.5\.0\|v1\.4\.0\|v1\.3\.0'` should return only historical provenance sentences,
-   article captions and the "What changed" history.
+1. `grep -rn 'v1\.8\.0' website/ --include='*.html'` — expect the current version on every page;
+   `grep -rn 'v1\.7\.0\|v1\.6\.0\|v1\.5\.0\|v1\.4\.0'` should return only historical provenance
+   sentences, figure captions and the "What changed" history.
 2. Replace the old version in `index.html`, `docs.html`, `resources.html`, `404.html`,
    `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta); bump
    `dateModified` in each page's JSON-LD and `article:modified_time` on a changed article.
@@ -488,7 +541,7 @@ Release checklist for a version bump:
 4. Update the fact counts in `index.html` (hero meta, trust strip, tools groups and heading,
    docs cards, JSON-LD `featureList`), `docs.html` (test count in the develop snippet),
    `articles/dsh-redteam-plugin-guide.html`, the guide chapters that state counts, the OSINT
-   article, and the "What changed in …" section here. Keep the test line as `879 cases: 878 pass,
+   article, and the "What changed in …" section here. Keep the test line as `882 cases: 881 pass,
    1 env-gated`.
 5. Re-render `assets/img/og.png` if a count on the card changed, and refresh `sitemap.xml`
    `lastmod` and `feed.xml` `updated` for the pages you touched.
@@ -520,5 +573,5 @@ chrome-headless-shell --headless --disable-gpu --hide-scrollbars \
 
 Keep the card's wording in sync with the page title and description. The hero headline
 ("Red team engagements, not chat logs.") is unchanged; re-render the card whenever a count on
-it changes. The 1.7.0 card reads **65 agent tools · 62 Kali tools · 40 OSINT**. The guides hub
+it changes. The 1.8.0 card reads **66 agent tools · 62 Kali tools · 40 OSINT**. The guides hub
 and every chapter reuse the same `og.png` (`og:image`), so one re-render covers them.

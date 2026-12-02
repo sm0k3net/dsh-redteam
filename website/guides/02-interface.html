@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.7.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
+        <span class="header-cta-label">Download v1.8.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +251,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>10 min read</span>
+        <span>11 min read</span>
       </div>
     </div>
   </header>
@@ -322,7 +322,7 @@
             <tr><td>Activity</td><td>What actually ran, and what is queued?</td><td>Invocations grouped by run state — planned/not started, running, completed, failed — with command, target, category, runtime, worker, exit code, duration and a kill control; queued plan and team work appears as <em>not started</em> rows until a real run exists, deduplicated against the plan/team mirrors. In 1.7 groups start collapsed unless something is running, the newest entry stays visible behind <em>Show all N</em>, and queued work picked up by a worker counts as active</td></tr>
             <tr><td>Findings</td><td>What will we report?</td><td>Sortable findings with severity, CVSS, CWE, OWASP, WSTG, asset, status and the three 1.5 assessment dimensions — verification, exploitability and exploitation — each with its own filter and legend; promote to report</td></tr>
             <tr><td>Assets</td><td>What is in front of us?</td><td>Hosts, URLs, services, accounts, cloud resources, data stores and API endpoints, plus a topology view; each asset records <code>origin</code> (initial scope or discovered), <code>firstSeen</code> and <code>lastSeen</code>, with origin/kind filters and links to the discovering fact or evidence. 1.7 adds a detail modal with the value, metadata, linked facts/findings/evidence and a copy action</td></tr>
-            <tr><td>OSINT</td><td>What did passive collection find?</td><td>IP/CIDR/domain/hostname rows with ASN, country/city, ISP, reverse DNS, reputation, sources, confidence, timestamps and graph links; generates the standalone Markdown/HTML/JSON report</td></tr>
+            <tr><td>OSINT</td><td>What did passive collection find?</td><td>IP/CIDR/domain/hostname rows with ASN, country/city, ISP, reverse DNS, reputation, sources, confidence, timestamps and graph links; generates the standalone Markdown/HTML/JSON report. 1.8 merges the engagement's asset nodes into the board: a <code>NEW</code> badge on the cards discovered during the run, a four-metric overview (results, targets, sources, newly discovered assets), results-by-type bars and a compact table of the new assets. One explicit enrichment no longer replaces the rest of the board</td></tr>
             <tr><td>Report</td><td>What do we hand over?</td><td>Draft and final formats, language, downloads and the completion checklist</td></tr>
             <tr><td>Team</td><td>Who is doing what?</td><td>The 18-task auto workflow across fifteen roles, its eight waves, 17 lanes, the <code>ready</code>/<code>next</code> backlog, per-task result classification and the plan/handoff controls. 1.7 adds a board summary, wave or lane grouping, dependency health on each card and a <em>needs attention</em> list that names the concrete blocking dependency</td></tr>
             <tr><td>Audit</td><td>Who decided what, and when?</td><td>The bounded tail of the append-only audit trail, newest last. 1.7 adds search, type and phase filters, grouping by phase/type/actor, per-entry details and a full-trail JSON/CSV export that writes every record, not only the visible rows</td></tr>
@@ -334,7 +334,7 @@
         <figcaption><b>Figure 2. Findings are a view of stored nodes, not a scratch list</b> (1.5.0 capture, 30 November 2026, dark theme). From 1.5 each finding carries three independent dimensions — verification, exploitability and exploitation — so <em>verified</em> no longer implies <em>exploitable</em>, and an attempt is recorded apart from both; the legend and the three filters above the cards explain the vocabulary. Each row still carries the identifiers the report will cite (CWE-306/A07:2021/WSTG-ATHN-01 and so on), and "Promote to report" changes the finding's status; it does not invent evidence or move it between stores. The Acme lab data is synthetic.</figcaption>
       </figure>
 
-      <p>The panel work is inside these tabs rather than beside them. Activity answers “what is queued?” as well as “what ran?”, Assets answers “where did this come from?” with <code>origin</code>, first/last seen and a detail modal, Findings separates verification from exploitability, and the Scope drawer separates a saved draft from a started engagement. The 1.7 quality pass touches Activity, Audit, Team, Report and Assets without adding an operator decision: a reading tab still cannot accept the RoE, switch the mode or resolve an approval.</p>
+      <p>The panel work is inside these tabs rather than beside them. Activity answers “what is queued?” as well as “what ran?”, Assets answers “where did this come from?” with <code>origin</code>, first/last seen and a detail modal, Findings separates verification from exploitability, and the Scope drawer separates a saved draft from a started engagement. The 1.7 quality pass touches Activity, Audit, Team, Report and Assets without adding an operator decision: a reading tab still cannot accept the RoE, switch the mode or resolve an approval. 1.8 adds the OSINT discovery board described above and turns each web-assessment heuristic into a real finding node, so the Findings tab and the report show what an assessment actually found instead of leaving it in a fact.</p>
 
       <figure>
         <img src="../assets/img/activity-17-dark.png" width="820" height="752" alt="Activity tab in dark theme: grouped run states with counts, a newest entry and a Show all N control, rows carrying command, target, category, runtime, exit code and duration" loading="lazy" decoding="async">
@@ -467,7 +467,7 @@ localStorage.removeItem('dsh-redteam.lang');</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

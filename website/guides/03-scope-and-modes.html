@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.7.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
+        <span class="header-cta-label">Download v1.8.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +251,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>12 min read</span>
+        <span>13 min read</span>
       </div>
     </div>
   </header>
@@ -325,17 +325,18 @@
         <table>
           <thead><tr><th>Action</th><th>Who</th><th>What it changes</th><th>What it never does</th></tr></thead>
           <tbody>
-            <tr><td><strong>Save scope</strong> / <code>pentest_save_scope</code></td><td>Operator or agent, with an actor recorded</td><td>Stores the draft, bumps <code>scopeVersion</code>, stamps <code>scopeSavedAt</code>, reconciles expansions, audits <code>scope_saved</code></td><td>Start the engagement, launch the agent, accept the RoE or re-scope a stopped/active engagement from the agent</td></tr>
+            <tr><td><strong>Save scope</strong> / <code>pentest_save_scope</code></td><td>Operator or agent, with an actor recorded</td><td>Stores the draft, bumps <code>scopeVersion</code>, stamps <code>scopeSavedAt</code>, reconciles expansions, audits <code>scope_saved</code>; a fingerprint that differs from the accepted one also clears the RoE acceptance and audits <code>roe_invalidated</code></td><td>Start the engagement, launch the agent, accept the RoE or re-scope a stopped/active engagement from the agent</td></tr>
             <tr><td><strong>Start engagement</strong></td><td>Operator only</td><td>Begins the engagement, seeds a Goal, a recon Intent, one <code>origin: scope</code> asset per entry and the 18-task team board</td><td>Accept the RoE — that is a separate attestation</td></tr>
             <tr><td><code>pentest_scope</code> without <code>target</code></td><td>Operator only</td><td>Replaces the live scope object</td><td>Run for the agent — the call is refused and audited</td></tr>
           </tbody>
         </table>
       </div>
       <p>The distinction matters for the audit trail: a draft is a statement of work, not an authorization, and the trail shows the saves that led to the boundary that was actually tested. A scope proposal is reconciled on save — an entry that no longer fits the new scope is dropped, and the proposal list keeps its history instead of silently applying an old decision.</p>
+      <p>Because Save can move the boundary, it is also where consent is checked. From 1.8 the acceptance is bound to a normalised fingerprint of the four lists: if the saved scope differs from the one the RoE was accepted for, the acceptance is cleared, <code>roe_invalidated</code> is audited, and Start and every gated phase wait until you accept the new scope. Saving the same scope again changes nothing, so a harmless re-save does not cost you the attestation.</p>
 
       <h2 id="roe">The Rules of Engagement</h2>
       <p>Acceptance records the client, an emergency contact, the start and end dates, free-text constraints, a timestamp and an actor. It is per engagement, never inherited, and it is the switch that unlocks gated phases and the mode control. Three actions exist only in the operator bridge — accepting the RoE, switching the mode and resolving an approval — and the engine refuses them for any other actor. The agent's tool set contains no equivalent call.</p>
-      <p>Acceptance survives a scope change. That is intentional: adding a host to an authorized engagement should not force you to re-attest the whole relationship, but it does mean the audit trail, not the acceptance timestamp, is where you prove what was in scope at any moment. Every scope save, acceptance and mode change is appended with actor and time.</p>
+      <p>Acceptance follows the boundary. Accepting records the scope version and a normalised fingerprint of targets, CIDRs, domains and exclusions. A save, start or update whose fingerprint differs clears <code>roe.accepted</code>, keeps <code>invalidationReason</code>, <code>previousAcceptedAt</code> and <code>previousClient</code>, writes a <code>roe_invalidated</code> audit entry, and refuses gated work until you accept again. The Scope drawer shows the reason and, while the form is dirty, warns that the scope must be saved and the RoE re-confirmed. Two deliberate exceptions keep it practical: re-saving an identical scope changes nothing, and an automatic in-root discovery (scope expansion, passive recon, campaign feedback) keeps the acceptance because it does not move the boundary you authorized. Every save, acceptance and mode change is appended with actor and time.</p>
       <div class="callout warn">
         <span class="k">Acceptance is not a checklist item</span>
         <p>Accepting the RoE attests that you are authorized to test the listed scope. The plugin records the attestation and enforces the lists; it cannot verify that your permission is real. If the written authorization and the drawer disagree, fix the drawer before the first packet.</p>
@@ -546,7 +547,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

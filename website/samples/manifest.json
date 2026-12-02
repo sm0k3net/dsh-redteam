@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "generatedAt": "2026-12-02",
-  "generator": "dsh-redteam 1.7.0",
+  "generator": "dsh-redteam 1.8.0",
   "reportDate": "2026-11-27",
   "engagement": {
     "id": "RT-20261127-F11C",
@@ -26,9 +26,9 @@
     "ru"
   ],
   "artefacts": 11,
-  "provenance": "Re-rendered by dsh-redteam 1.7.0 on 2026-12-02 from the stored engagement state of session a93ebf0e-4a90-4823-b624-fe71293485ab (engagement RT-20261127-F11C, completed 2026-11-27T15:09:57.866Z), with draft:false and the client-facing section set. English and Russian sets were rendered by the same generator from the same state; nothing was hand-written or edited after rendering. 1.7.0 adds the deterministic attack-surface topology to every report format (inline SVG plus an embedded PNG in HTML/PDF/DOCX, and a raster download link in the HTML), so all ten report files and the rebuilt bundle differ from the 1.6.0 set while the engagement, section set and three findings are unchanged. The SARIF tool version is 1.7.0.",
+  "provenance": "Re-rendered by dsh-redteam 1.8.0 on 2026-12-02 from the stored engagement state of session a93ebf0e-4a90-4823-b624-fe71293485ab (engagement RT-20261127-F11C, completed 2026-11-27T15:09:57.866Z), with draft:false and the client-facing section set. English and Russian sets were rendered by the same generator from the same state; nothing was hand-written or edited after rendering. Rendering this state with 1.8.0 reproduces the 1.7.0 report files byte for byte, so the ten report artefacts keep their 1.7.0 bytes and SHA-256 values: the 1.8.0 changes are in the engine and client surface (66 tools, including the failed-run recovery path pentest_rerun_failed), not in the report renderer. The regenerated export bundle differs from the 1.7.0 archive in its SARIF tool version (1.8.0) and in the timestamped report filenames inside the archive, so its bytes and hash are new.",
   "sanitization": "Produced against an isolated, synthetic local lab. No client data, production host, real organization, domain, e-mail address, third-party personal data or credential is present. The bundle’s internal state and audit trail (state/engagement.json, state/audit.jsonl and process/engagement-process.md) necessarily record the maintainer’s own build paths from the recorded report-generation events; that is the local build machine, not client data. Report artefacts themselves contain no local paths, and the SARIF log carries relative or URL artifact locations only. Filenames normalized for stable links; bytes unchanged.",
-  "totalBytes": 2369773,
+  "totalBytes": 2369765,
   "files": [
     {
       "path": "reports/rt-20261127-f11c/report.md",
@@ -136,23 +136,23 @@
       "format": "zip",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 651100,
-      "sha256": "38a064501f7b97e600d14353ea4d072f0f405b03d5ff7d50d778cadd1ec26467",
-      "description": "Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.7.0), state with the full audit trail, process record, manifest and checksums."
+      "bytes": 651092,
+      "sha256": "acb0450724bec08de37d229b6cd97342a2456e850468dec18c1b29a0a9ee308d",
+      "description": "Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.8.0), state with the full audit trail, process record, manifest and checksums."
     }
   ],
   "bundle": {
     "path": "bundle/rt-20261127-f11c.zip",
     "entries": 26,
-    "zippedBytes": 651100,
-    "uncompressedBytes": 989782,
+    "zippedBytes": 651092,
+    "uncompressedBytes": 989778,
     "payloadBytes": 980630,
     "reports": 5,
     "evidence": 10,
     "findings": 3,
     "sarifResults": 3,
     "sarifVersion": "2.1.0",
-    "sarifToolVersion": "1.7.0",
+    "sarifToolVersion": "1.8.0",
     "auditEntries": 85,
     "toolRuns": 9
   }

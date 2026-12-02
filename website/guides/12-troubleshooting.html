@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.7.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
+        <span class="header-cta-label">Download v1.8.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +251,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>10 min read</span>
+        <span>11 min read</span>
       </div>
     </div>
   </header>
@@ -267,6 +267,7 @@
         <li><a href="#approvals">Approvals that expire, or never appear</a></li>
         <li><a href="#scope-refusals">Out-of-scope refusals</a></li>
         <li><a href="#scan-results">A scan that reports nothing</a></li>
+        <li><a href="#rerun-trouble">A failed run, and the rerun</a></li>
         <li><a href="#auth-trouble">Auth profile, login and import</a></li>
         <li><a href="#campaign-trouble">A deep campaign that is queued or incomplete</a></li>
         <li><a href="#osint-keys">OSINT: missing key, blocked leak lookup</a></li>
@@ -303,8 +304,8 @@
       <p>The bridge exposes a health route:</p>
       <pre><code>BASE=http://127.0.0.1:&lt;port&gt;
 curl -s "$BASE/dsh-redteam/health" | jq .
-# { "ok": true, "version": "1.7.0",
-#   "revision": "2026-12-02.1",
+# { "ok": true, "version": "1.8.0",
+#   "revision": "2026-12-02.2",
 #   "routes": [...],
 #   "config": { "defaultMode": "default",
 #     "allowHostFallback": true, ... } }</code></pre>
@@ -348,6 +349,23 @@ docker rm -f "$C"   # state lives outside</code></pre>
         </table>
       </div>
       <p>A preflight is one bounded request, not a scoped tool run: if your RoE treats any contact as testing, that is the request to account for. The profile's own commands all pass the normal <code>pentest_exec</code> gates.</p>
+
+      <h2 id="rerun-trouble">A failed run, and the rerun</h2>
+      <p>Activity keeps a run that ended <code>failed</code>, <code>timeout</code>, <code>killed</code> or <code>cancelled</code>, with its exit code, stderr and hint. <code>pentest_rerun_failed</code> reads that record and re-executes it once through the normal executor. If the recovery call itself does not help, the cause was not transient — read the table before trying again.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>Rerun reports the same exit code and stderr</td><td>The failure is not one of the repaired cases (dnsx <code>-w</code>, katana <code>-k</code>, httpx <code>-v</code>) and not a timeout.</td><td>Fix the command at the call site. The repair list is deliberately short; recovery is not a substitute for reading the tool's usage.</td></tr>
+            <tr><td><code>status: "error"</code> for one candidate, others attempted</td><td>The candidate could not start — out of scope, missing tool or a denied approval. The batch continues.</td><td>Fix the single cause: add the scope, install the tool, or accept that the denial is final. Do not retry the same call.</td></tr>
+            <tr><td>Nothing was attempted; <code>skipped</code> is high</td><td>No recorded run matches <code>failed</code>/<code>timeout</code>/<code>killed</code>/<code>cancelled</code>, or the named <code>runId</code> is not one of them.</td><td>Check the run id in Activity. A completed run is not a candidate.</td></tr>
+            <tr><td>Rerun refused before it starts</td><td>The scope changed since the RoE was accepted, so the acceptance was cleared (<code>roe_invalidated</code>).</td><td>Re-accept the new boundary in <strong>Scope &amp; RoE</strong>, then rerun. Recovery does not bypass consent.</td></tr>
+            <tr><td>Exit <code>126</code>/<code>127</code> again</td><td>The binary is still missing or not executable in the active runtime.</td><td>Install it with <code>pentest_install_tool</code> or fix the runtime; a retry cannot conjure the binary.</td></tr>
+            <tr><td>Timeout again after the doubled budget</td><td>The target is slow, unstable or behind a WAF, or the scan is simply too large.</td><td>Change the approach — a narrower profile, a lower rate, a different tool — rather than repeating the command.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Caps worth remembering: five candidates per call, one attempt each, no loop; the doubled timeout is floored at 30 seconds and capped at 5 minutes. A deliberately cancelled run stays cancelled, and a denied approval must not be retried. The deep campaign does the same pass for up to two failed steps on its own when budget remains; set <code>autoRetry: false</code> to disable it and review every step yourself.</p>
 
       <h2 id="auth-trouble">Auth profile, login and import</h2>
       <p>An auth profile that will not save, a login that returns no session and an import that rejects a document are three different failures; read the error before changing anything.</p>
@@ -540,7 +558,7 @@ chmod -R go-rwx "${DSH_HOME:-$HOME/.dsh}/redteam"</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

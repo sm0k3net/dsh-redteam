@@ -10,9 +10,11 @@ looking at screenshots of it: the report the agent produced, the PDF/DOCX the pl
 exported, the checksums, the evidence register and the bundle a client would receive.
 
 The set is **current output, not an archive**: it was re-rendered on 2026-12-02 by
-`dsh-redteam` 1.7.0 from the stored engagement state, so it shows the 1.7.0
+`dsh-redteam` 1.8.0 from the stored engagement state, so it shows the current
 findings-first HTML brief with `F-01`-style display ids, the attack-surface topology
-figure, the evidence register, the audit trail and `findings/findings.sarif`.
+figure, the evidence register, the audit trail and `findings/findings.sarif`. The
+report renderer is unchanged in this release, so the ten report files are
+byte-identical to the 1.7.0 set; the bundle is new (SARIF tool version 1.8.0).
 
 ## Layout
 
@@ -41,9 +43,10 @@ website/samples/
 
 Filenames are normalized (`report.*`, `report-ru.*`) so links never change when a
 new engagement is published. The bytes inside each report and inside the ZIP are the
-plugin's output; do not edit them. 1.7.0 also writes `-topology.svg` / `-topology.png`
-companions into its report directory; this published set keeps the five report
-formats per locale and embeds the figure in the HTML, PDF and DOCX instead.
+plugin's output; do not edit them. The report pipeline also writes `-topology.svg` /
+`-topology.png` companions into its report directory; this published set keeps the
+five report formats per locale and embeds the figure in the HTML, PDF and DOCX
+instead.
 
 ## Provenance
 
@@ -53,9 +56,9 @@ formats per locale and embeds the figure in the HTML, PDF and DOCX instead.
 | Client field | `Local training range` |
 | Mode | DEFAULT (full) |
 | Date | 2026-11-27 (engagement) |
-| Rendered | 2026-12-02 by `dsh-redteam` 1.7.0 |
+| Rendered | 2026-12-02 by `dsh-redteam` 1.8.0 |
 | Target | `http://192.168.100.101:8081/` on a private lab network |
-| Plugin | `dsh-redteam` 1.7.0 |
+| Plugin | `dsh-redteam` 1.8.0 |
 | Findings | 3 — 1 critical, 1 high, 1 medium |
 | Evidence | 10 records, 10 KB |
 

@@ -2,13 +2,13 @@
 
 Artefacts published under `website/samples/` for the dsh-redteam sample page.
 
-> **Sanitization statement.** Every artefact below was produced by **dsh-redteam v1.7.0** on 2026-12-02 from the stored engagement state of `RT-20261127-F11C`, client “Local training range”, against `http://192.168.100.101:8081/` on an isolated, synthetic local lab. No real client, organization, production host, public domain, e-mail address, third-party personal data or credential appears in any file. Filenames were normalized to stable names for the website; the bytes of each report and the bundle are unchanged from the plugin output.
+> **Sanitization statement.** Every artefact below was produced by **dsh-redteam v1.8.0** on 2026-12-02 from the stored engagement state of `RT-20261127-F11C`, client “Local training range”, against `http://192.168.100.101:8081/` on an isolated, synthetic local lab. No real client, organization, production host, public domain, e-mail address, third-party personal data or credential appears in any file. Filenames were normalized to stable names for the website; the bytes of each report and the bundle are unchanged from the plugin output.
 
-The Russian set was rendered by the same plugin from the same stored engagement state in its `ru` locale; it is not a hand translation. The bundle is the plugin’s deterministic export from the same engagement. The set shows current 1.7.0 output: the findings-first brief with `F-01`-style display ids and in-report anchors, the new deterministic **attack-surface topology** figure (inline SVG, embedded PNG), the evidence register, the full audit trail in the bundle, and `findings/findings.sarif` (SARIF 2.1.0, tool version 1.7.0). The 1.7.0 report pipeline adds the topology figure to every format, so all ten report artefacts and the rebuilt bundle differ from the 1.6.0 set while the engagement, section set and three findings are unchanged.
+The Russian set was rendered by the same plugin from the same stored engagement state in its `ru` locale; it is not a hand translation. The bundle is the plugin’s deterministic export from the same engagement. The set shows current 1.8.0 output: the findings-first brief with `F-01`-style display ids and in-report anchors, the deterministic **attack-surface topology** figure (inline SVG, embedded PNG), the evidence register, the full audit trail in the bundle, and `findings/findings.sarif` (SARIF 2.1.0, tool version 1.8.0). The report renderer is unchanged in this release, so rendering the same stored state with 1.8.0 produced the ten report files byte-identical to the 1.7.0 publication — same engagement, section set, findings and figure, same hashes — while the regenerated bundle carries the 1.8.0 SARIF tool version and new archive bytes. The 1.8.0 release itself is about the engine and client surface: 66 tools, including the failed-run recovery path `pentest_rerun_failed`, which is not exercised by this completed lab engagement and therefore leaves its report untouched.
 
 The plugin also writes companion `-topology.svg` / `-topology.png` files next to each rendering in its report directory. This published set keeps the same five report formats per locale: the figure is inline in the HTML, embedded in the PDF and DOCX, and described with a text table in the Markdown and JSON, so no separate topology download is needed.
 
-Total published artefact size: **2,369,773 bytes** (2314.2 KiB).
+Total published artefact size: **2,369,765 bytes** (2314.2 KiB).
 
 Formats: Markdown, HTML, PDF, DOCX and JSON in English and Russian, plus the ZIP export bundle (11 downloadable artefacts).
 
@@ -26,17 +26,17 @@ Formats: Markdown, HTML, PDF, DOCX and JSON in English and Russian, plus the ZIP
 | `reports/rt-20261127-f11c/report-ru.pdf` | Russian rendition, print-ready PDF (ten A4 pages; topology figure embedded). | `RT-20261127-F11C` | pdf (ru) | 501,545 | `8e17910b254892aaf1ecbf8e146d5d132e3c310804c4b898ec6f5758ee18dec2` |
 | `reports/rt-20261127-f11c/report-ru.docx` | Russian rendition, editable Word document (topology figure embedded). | `RT-20261127-F11C` | docx (ru) | 76,102 | `8c26456d8caef634c18f7c560823d5dec781479e5c147e879641c3888cabd41e` |
 | `reports/rt-20261127-f11c/report-ru.json` | Russian rendition, machine-readable report model (including the topology model). | `RT-20261127-F11C` | json (ru) | 71,145 | `07cc65c50148466d3679bf5c2ae7c0b14165cd073f68518ee189606f626a122a` |
-| `bundle/rt-20261127-f11c.zip` | Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.7.0), state with the full audit trail, process record, manifest and checksums. | `RT-20261127-F11C` | zip (en) | 651,100 | `38a064501f7b97e600d14353ea4d072f0f405b03d5ff7d50d778cadd1ec26467` |
+| `bundle/rt-20261127-f11c.zip` | Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.8.0), state with the full audit trail, process record, manifest and checksums. | `RT-20261127-F11C` | zip (en) | 651,092 | `acb0450724bec08de37d229b6cd97342a2456e850468dec18c1b29a0a9ee308d` |
 
 ## Export bundle contents
 
-`bundle/rt-20261127-f11c.zip` — 26 entries, 989,782 bytes uncompressed in the archive (980,630 bytes of payload across the 23 files listed in its manifest), 651,100 bytes zipped. Matches the manifest checksums inside the archive (`sha256sum -c sha256sums.txt` passes for all 23 listed files).
+`bundle/rt-20261127-f11c.zip` — 26 entries, 989,778 bytes uncompressed in the archive (980,630 bytes of payload across the 23 files listed in its manifest), 651,092 bytes zipped. Matches the manifest checksums inside the archive (`sha256sum -c sha256sums.txt` passes for all 23 listed files).
 
 | Path | Files | Contents |
 | --- | ---: | --- |
 | `reports/` | 5 | md, html, pdf, docx, json renderings of the engagement report, named by report id. |
 | `evidence/` | 10 | 9 tool-output captures (curl, nuclei) and 1 web-assessment JSON. |
-| `findings/` | 3 | `findings.csv` and `findings.json` (3 findings with `display_id`), plus `findings.sarif` (SARIF 2.1.0, tool version 1.7.0, 3 results, CWE/OWASP/WSTG ids and a stable fingerprint per finding). |
+| `findings/` | 3 | `findings.csv` and `findings.json` (3 findings with `display_id`), plus `findings.sarif` (SARIF 2.1.0, tool version 1.8.0, 3 results, CWE/OWASP/WSTG ids and a stable fingerprint per finding). |
 | `state/` | 4 | `engagement.json` (state with the bounded audit tail), `audit.jsonl` (full 85-entry audit trail), `tool-runs.json`, `commands.txt`. |
 | `process/` | 1 | `engagement-process.md` — phase timeline, tool runs, approvals and the audit-trail appendix. |
 | `manifest.json` | 1 | generator, counts, per-file SHA-256. |

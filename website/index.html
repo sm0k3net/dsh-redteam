@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>dsh-redteam — Red Team workbench for DeepSeek Harness</title>
-<meta name="description" content="Authenticated testing with host-side auth profiles, Swagger/Postman import, a bounded deep campaign, PTES engagements, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.">
+<meta name="description" content="Failed-run recovery with corrected argv, consent bound to the scope it was accepted for, 66 agent tools, a 62-tool Kali toolbox, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.">
 <meta name="author" content="Uladzislau Murashka">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="dsh-redteam — Red Team workbench for DeepSeek Harness">
-<meta property="og:description" content="Authenticated testing with host-side auth profiles, Swagger/Postman import, a bounded deep campaign, PTES engagements, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.">
+<meta property="og:description" content="Failed-run recovery with corrected argv, consent bound to the scope it was accepted for, 66 agent tools, a 62-tool Kali toolbox, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="dsh-redteam panel: PTES phase rail, live attack graph and engagement controls inside DeepSeek Harness.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="dsh-redteam — Red Team workbench for DeepSeek Harness">
-<meta name="twitter:description" content="Authenticated testing with host-side auth profiles, Swagger/Postman import, a bounded deep campaign, PTES engagements, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.">
+<meta name="twitter:description" content="Failed-run recovery with corrected argv, consent bound to the scope it was accepted for, 66 agent tools, a 62-tool Kali toolbox, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="dsh-redteam panel: PTES phase rail, live attack graph and engagement controls inside DeepSeek Harness.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -105,7 +105,7 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/",
       "name": "dsh-redteam — Red Team workbench for DeepSeek Harness",
-      "description": "Authenticated testing with host-side auth profiles, Swagger/Postman import, a bounded deep campaign, PTES engagements, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.",
+      "description": "Failed-run recovery with corrected argv, consent bound to the scope it was accepted for, 66 agent tools, a 62-tool Kali toolbox, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
@@ -128,10 +128,10 @@
       "applicationCategory": "SecurityApplication",
       "applicationSubCategory": "Penetration testing",
       "operatingSystem": "Linux, macOS",
-      "softwareVersion": "1.7.0",
+      "softwareVersion": "1.8.0",
       "softwareRequirements": "DeepSeek Harness 0.2.2-rc.3 or newer; Node.js 20 or newer",
       "license": "https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE",
-      "description": "Authenticated testing with host-side auth profiles, Swagger/Postman import, a bounded deep campaign, PTES engagements, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.",
+      "description": "Failed-run recovery with corrected argv, consent bound to the scope it was accepted for, 66 agent tools, a 62-tool Kali toolbox, passive OSINT across 40 connectors, a live attack graph and hashed evidence inside DeepSeek Harness.",
       "url": "https://sm0k3net.github.io/dsh-redteam/",
       "codeRepository": "https://github.com/sm0k3net/dsh-redteam",
       "downloadUrl": "https://github.com/sm0k3net/dsh-redteam/releases/latest",
@@ -169,6 +169,11 @@
         "Out-of-band canaries, evidence-only verifiers and a retest lifecycle",
         "SHA-256 evidence vault with an append-only audit trail and redaction by default",
         "Argument-level scope validation before an approval exists",
+        "Failed-run recovery (pentest_rerun_failed) that repairs known-bad argv, lowers pressure and re-runs up to five failed or timed-out tool runs through the normal gates",
+        "Automatic argv repair before every pentest_exec run, recorded as tool_args_corrected",
+        "Rules of Engagement acceptance bound to a scope fingerprint: a changed scope clears consent, audits roe_invalidated and requires re-acceptance",
+        "Web-assessment heuristics recorded as deduplicated finding nodes instead of a fact-only summary",
+        "OSINT discovery board that merges discovered assets with a NEW badge, overview metrics and a by-type breakdown",
         "Six report formats, English and Russian, with A-01 asset display ids and an attack-surface topology",
         "SARIF 2.1.0 export and a stable finding fingerprint",
         "Thirty-one offensive-security playbooks with ATT&CK and WSTG references, including web business logic",
@@ -252,10 +257,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.7.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
+        <span class="header-cta-label">Download v1.8.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -274,17 +279,19 @@
         <p class="eyebrow">DeepSeek Harness plugin</p>
         <h1>Red team <em>engagements</em>,<br>not chat logs.</h1>
         <p class="lede">
-          A PTES workbench that lives in the sidebar: an agent with 65 tools that can log in and
-          test what is behind the login, import Swagger/OpenAPI or Postman into in-scope endpoints,
-          and turn one authorized domain root into a full campaign ledger. Post-exploitation
-          planning with mandatory cleanup, passive OSINT across 40 connectors with a report of its
-          own, a live goal-to-finding graph, plan and team mode, a hardened 62-tool Kali toolbox,
-          real browser and API testing, and an evidence chain an auditor will accept.
+          A PTES workbench that lives in the sidebar: an agent with 66 tools that can log in and
+          test what is behind the login, recover a failed or timed-out run with corrected argv,
+          import Swagger/OpenAPI or Postman into in-scope endpoints, and turn one authorized domain
+          root into a full campaign ledger. Post-exploitation planning with mandatory cleanup,
+          passive OSINT across 40 connectors with a report of its own, a live goal-to-finding graph,
+          plan and team mode, a hardened 62-tool Kali toolbox, real browser and API testing, and an
+          evidence chain an auditor will accept — with consent bound to the scope it was accepted
+          for.
         </p>
 
         <div class="hero-actions">
           <a class="btn btn--primary" href="https://github.com/sm0k3net/dsh-redteam/releases/latest">
-            Download v1.7.0
+            Download v1.8.0
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="btn btn--ghost" href="docs.html">Read the docs</a>
@@ -311,11 +318,11 @@
         <ul class="meta-row" aria-label="Project facts">
           <li><strong>MIT</strong> licence</li>
           <li>DSH <strong>0.2.2-rc.3</strong></li>
-          <li><strong>65</strong> agent tools</li>
+          <li><strong>66</strong> agent tools</li>
           <li><strong>62</strong> Kali tools</li>
           <li><strong>40</strong> OSINT connectors</li>
           <li><strong>31</strong> skill playbooks</li>
-          <li><strong>879</strong> tests · 878 pass, 1 env-gated</li>
+          <li><strong>882</strong> tests · 881 pass, 1 env-gated</li>
           <li><strong>6</strong> report formats</li>
           <li>no runtime deps</li>
         </ul>
@@ -357,10 +364,10 @@
   <section class="trust" aria-label="At a glance">
     <div class="wrap trust-wrap">
       <div class="trust-inner">
-        <div class="trust-item reveal"><div class="n" data-count="65">65</div><div class="l">agent tools, one policy pipeline</div></div>
+        <div class="trust-item reveal"><div class="n" data-count="66">66</div><div class="l">agent tools, one policy pipeline</div></div>
         <div class="trust-item reveal"><div class="n" data-count="62">62</div><div class="l">curated tools in the Kali toolbox</div></div>
         <div class="trust-item reveal"><div class="n" data-count="40">40</div><div class="l">OSINT connectors, keys never leak</div></div>
-        <div class="trust-item reveal"><div class="n" data-count="879">879</div><div class="l">tests · 878 pass · 1 environment-gated</div></div>
+        <div class="trust-item reveal"><div class="n" data-count="882">882</div><div class="l">tests · 881 pass · 1 environment-gated</div></div>
       </div>
     </div>
   </section>
@@ -424,7 +431,7 @@
         <article class="card reveal">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z" stroke="currentColor" stroke-width="1.4"/><path d="M8 17.5h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
           <h3>OSINT enrichment and report</h3>
-          <p><code>pentest_osint_enrich</code> turns one in-scope IP, CIDR, domain or hostname into ASN, geography, PTR, hostnames, certificate subdomains, third-party ports, reputation, sources and confidence — without scanning or touching it. <strong>40</strong> connectors now include the keyless <strong>Cert Spotter</strong> certificate-transparency mirror, which also backs up crt.sh. <code>pentest_osint_report</code> writes a standalone Markdown/HTML/JSON brief, and the <strong>OSINT</strong> tab renders what was actually collected.</p>
+          <p><code>pentest_osint_enrich</code> turns one in-scope IP, CIDR, domain or hostname into ASN, geography, PTR, hostnames, certificate subdomains, third-party ports, reputation, sources and confidence — without scanning or touching it. <strong>40</strong> connectors now include the keyless <strong>Cert Spotter</strong> certificate-transparency mirror, which also backs up crt.sh. <code>pentest_osint_report</code> writes a standalone Markdown/HTML/JSON brief, and the <strong>OSINT</strong> tab renders what was actually collected. The 1.8 board merges the engagement's asset nodes into its results: a <code>NEW</code> badge on the cards discovered during the run, a four-metric overview (results, targets, sources, newly discovered assets), results-by-type bars and a compact table of the new assets. One explicit enrichment no longer replaces the rest of the board.</p>
         </article>
 
         <article class="card reveal">
@@ -478,7 +485,7 @@
         <article class="card reveal">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4.5h7v15H4zM13 4.5h7v15h-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 8h2M6.5 11h2M6.5 14h2M15.5 8h2M15.5 11h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
           <h3>Vulnerability-analysis doctrine</h3>
-          <p>Five scan-coverage profiles — <strong>web, api, network, cloud and ad</strong> — define the rate, the template set, the evidence each step keeps and the completion checks, with six playbooks encoding the quality gate. Four of them are executable through <code>pentest_scan</code> (<strong>web, network, api, deep</strong>); <strong>cloud</strong> and <strong>ad</strong> remain coverage doctrine. A failed scan is inconclusive, a scanner alert is not a finding, medium and above get an independent second opinion, and every finding carries <strong>verification, exploitability and exploitation</strong> as three separate dimensions. The doctrine is public in <code>docs/VULN-ANALYSIS.md</code>.</p>
+          <p>Five scan-coverage profiles — <strong>web, api, network, cloud and ad</strong> — define the rate, the template set, the evidence each step keeps and the completion checks, with six playbooks encoding the quality gate. Four of them are executable through <code>pentest_scan</code> (<strong>web, network, api, deep</strong>); <strong>cloud</strong> and <strong>ad</strong> remain coverage doctrine. A failed scan is inconclusive, a scanner alert is not a finding, medium and above get an independent second opinion, and every finding carries <strong>verification, exploitability and exploitation</strong> as three separate dimensions. Each heuristic from <code>pentest_web_assess</code> is now a real finding node — severity, CVSS/CWE/OWASP where the check supplies them, deduplicated per asset, capped at 20 and linked to its fact and evidence — so a report cannot show zero findings for an assessment that recorded several. The doctrine is public in <code>docs/VULN-ANALYSIS.md</code>.</p>
         </article>
         <article class="card reveal">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8v8M8.5 12h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
@@ -507,7 +514,13 @@
         <article class="card reveal">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3>Safe scope expansion</h3>
-          <p>A recon or OSINT discovery can now extend the boundary through <code>pentest_scope</code>: inside an authorized target, CIDR or domain root it is applied automatically and audited with its source fact; outside every root it waits as a pending proposal only the operator can approve. Exclusions and metadata endpoints never expand, and the RoE acceptance is not reset.</p>
+          <p>A recon or OSINT discovery can now extend the boundary through <code>pentest_scope</code>: inside an authorized target, CIDR or domain root it is applied automatically and audited with its source fact; outside every root it waits as a pending proposal only the operator can approve. Exclusions and metadata endpoints never expand, and an automatic in-root expansion keeps the current RoE acceptance.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12.5l2 2 4-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Consent is bound to the boundary</h3>
+          <p>Accepting the RoE records the scope version and a normalised fingerprint of targets, CIDRs, domains and exclusions. A save, start or update whose scope differs clears the acceptance, keeps <code>previousAcceptedAt</code> and <code>previousClient</code>, writes <code>roe_invalidated</code> and refuses gated work until the operator accepts again; the Scope drawer shows the reason and warns while the form is dirty. Re-saving an identical scope changes nothing, and an automatic in-root discovery keeps the acceptance — neither moves the boundary you authorized. The consent cannot travel forward on its own.</p>
         </article>
 
         <article class="card reveal">
@@ -520,6 +533,12 @@
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h16v5H4zM4 13.5h10v5H4zM16.5 13.5H20v5h-3.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 8h2M6.5 16h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3>Profile scans with one budget</h3>
           <p><code>pentest_scan</code> runs a coverage profile — <strong>web</strong> (whatweb, nuclei, nikto, gobuster, sqlmap when a parameter exists), <strong>network</strong> (nmap), <strong>api</strong> (discovery) or <strong>deep</strong> (all three). An 8-second, scope-checked reachability preflight aborts a dead host instead of burning the budget; one 30–300 s budget is shared by the profile, a WAF/403/429 symptom earns exactly one lower-rate retry, and empty nuclei/nikto output is recorded <em>unverified</em> rather than clean. The response carries every run and the incomplete count.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4l2.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <h3>Failed-run recovery, with corrected argv</h3>
+          <p>A failed, timed-out or killed run is a record, not a dead end. <code>pentest_rerun_failed</code> reads the recorded run, applies the known argument repair — <code>dnsx -d</code> gets the bundled <code>dns-5000</code> wordlist, katana's unsupported <code>-k</code> is removed, <code>httpx -silent</code> drops <code>-v</code>/<code>--verbose</code> — lowers pressure and doubles the timeout for a timeout (<code>gobuster -t 2 --delay 200ms</code>, <code>nmap -T2 --max-rate 100</code>), and re-runs up to five candidates through the same scope, category, approval and evidence path. The original run is never rewritten: each attempt returns the original and new run ids with <code>tool_rerun</code> and <code>tool_args_corrected</code> in the audit. <code>pentest_exec</code> applies the same repair before any run, and <code>pentest_deep_campaign</code> recovers up to two failed steps before it closes (<code>autoRetry: false</code> opts out).</p>
         </article>
 
         <article class="card reveal">
@@ -669,12 +688,12 @@
               <div>
                 <p class="flow-kicker"><b>02</b> Operator · authorization</p>
                 <h3>The RoE unlocks everything else.</h3>
-                <p class="flow-text">Accept and start records the client, contact, work window and notes. Until then, gated phases and the mode switch stay locked. <code>acceptRoe</code>, <code>setMode</code> and <code>resolveApproval</code> exist only as operator actions; the engine rejects any other actor.</p>
+                <p class="flow-text">Accept and start records the client, contact, work window and notes. Until then, gated phases and the mode switch stay locked. <code>acceptRoe</code>, <code>setMode</code> and <code>resolveApproval</code> exist only as operator actions; the engine rejects any other actor. Acceptance is bound to the scope it was accepted for: a save, start or update whose targets, CIDRs, domains or exclusions differ clears it, audits <code>roe_invalidated</code> and asks you to confirm the new boundary, while an identical save and an automatic in-root discovery keep it.</p>
               </div>
               <dl class="flow-facts">
                 <div><dt>Tools</dt><dd>None — an operator action in Scope &amp; RoE, by design.</dd></div>
                 <div><dt>Gate</dt><dd>Operator-only. The agent has no code path to it.</dd></div>
-                <div><dt>You see</dt><dd>The acceptance banner clears, gated phases unlock, and <code>roe_accepted</code> lands in the audit.</dd></div>
+                <div><dt>You see</dt><dd>The acceptance banner clears, gated phases unlock, and <code>roe_accepted</code> lands in the audit. After a scope change the drawer shows why the acceptance was cleared, with the previous time and client, and warns while the form is dirty.</dd></div>
               </dl>
               <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md#three-audiences-three-authorities">Safety model →</a><span>audit: roe_accepted</span></div>
             </article>
@@ -697,14 +716,14 @@
               <div>
                 <p class="flow-kicker"><b>04</b> Host · execution</p>
                 <h3>Argv into a hardened container.</h3>
-                <p class="flow-text"><code>pentest_exec</code> validates the target against the scope before an approval exists, parses every target-shaped argument as well, resolves wordlist paths per runtime, and spawns an argv array — no shell string. The real exit code, duration and bounded stdout/stderr come back as the result. The campaign, privesc and shell modules only plan: every command they propose still arrives here through the same executor. <code>pentest_scan</code> is the same gate rather than a bypass: it checks the target against the scope before its 8-second preflight, then runs each profile command as an ordinary tool run under one shared 30–300 s budget. <code>pentest_deep_campaign</code> queues the same kind of runs in the background and returns a <code>jobId</code>: discovery, probing, web, network, API and injection stages all appear in Activity and in the step ledger, each with its own exit code and fact.</p>
+                <p class="flow-text"><code>pentest_exec</code> validates the target against the scope before an approval exists, parses every target-shaped argument as well, resolves wordlist paths per runtime, and spawns an argv array — no shell string. Before the command is built it also repairs the known-bad argv (dnsx without <code>-w</code>, katana's <code>-k</code>, httpx's <code>-v</code> with <code>-silent</code>) and records <code>tool_args_corrected</code>, so an amended command is visible rather than silently working this time. The real exit code, duration and bounded stdout/stderr come back as the result. The campaign, privesc and shell modules only plan: every command they propose still arrives here through the same executor. <code>pentest_scan</code> is the same gate rather than a bypass: it checks the target against the scope before its 8-second preflight, then runs each profile command as an ordinary tool run under one shared 30–300 s budget. <code>pentest_deep_campaign</code> queues the same kind of runs in the background and returns a <code>jobId</code>: discovery, probing, web, network, API and injection stages all appear in Activity and in the step ledger, each with its own exit code and fact — and when steps end failed, timed-out or incomplete with budget left, it recovers up to two of them before it closes. A failed run can also be recovered explicitly with <code>pentest_rerun_failed</code>, which re-enters this same executor with a corrected argv and a larger timeout; the original run and its evidence stay untouched.</p>
               </div>
               <dl class="flow-facts">
-                <div><dt>Tools</dt><dd><code>pentest_exec</code><span class="sep">·</span><code>pentest_scan</code><span class="sep">·</span><code>pentest_deep_campaign</code><span class="sep">·</span><code>pentest_tool_inventory</code><span class="sep">·</span><code>pentest_resolve_wordlist</code></dd></div>
+                <div><dt>Tools</dt><dd><code>pentest_exec</code><span class="sep">·</span><code>pentest_rerun_failed</code><span class="sep">·</span><code>pentest_scan</code><span class="sep">·</span><code>pentest_deep_campaign</code><span class="sep">·</span><code>pentest_tool_inventory</code><span class="sep">·</span><code>pentest_resolve_wordlist</code></dd></div>
                 <div><dt>Gate</dt><dd>RoE + scope, plus the category's approval class in SAFE mode.</dd></div>
                 <div><dt>You see</dt><dd>An Activity row: command, target, category, runtime, exit code and output excerpt.</dd></div>
               </dl>
-              <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_exec">Tool reference →</a><span>audit: tool_finished</span></div>
+              <div class="flow-foot"><a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md#pentest_exec">Tool reference →</a><span>audit: tool_finished · tool_args_corrected · tool_rerun</span></div>
             </article>
 
             <article class="flow-panel" data-flow-panel="4">
@@ -731,7 +750,7 @@
               <div>
                 <p class="flow-kicker"><b>06</b> Host · graph + evidence</p>
                 <h3>A conclusion is a node with a hash behind it.</h3>
-                <p class="flow-text">Facts and findings enter the Goal → Intent → Fact → Finding → Asset graph and cite the run that produced them. Tool output, screenshots and HTTP exchanges are captured write-once, hashed with SHA-256, and linked to the node they prove. OSINT enrichment adds sourced, dated facts and a provenance map, and <code>pentest_osint_report</code> renders them as a standalone brief. Blind callbacks from <code>pentest_oob</code> canaries and evidence-only verdicts from <code>pentest_verify</code> land in the same chain, and <code>pentest_api_spec</code> captures the OpenAPI document it derives from discovery as a JSON evidence record, so the report and the fuzzer cite the same artefact. <code>pentest_api_import</code> and <code>pentest_api_endpoints</code> write the endpoints they accept as <code>api-endpoint</code> assets — no request is sent while a document is previewed or an endpoint validated.</p>
+                <p class="flow-text">Facts and findings enter the Goal → Intent → Fact → Finding → Asset graph and cite the run that produced them. Tool output, screenshots and HTTP exchanges are captured write-once, hashed with SHA-256, and linked to the node they prove. OSINT enrichment adds sourced, dated facts and a provenance map, and <code>pentest_osint_report</code> renders them as a standalone brief. Blind callbacks from <code>pentest_oob</code> canaries and evidence-only verdicts from <code>pentest_verify</code> land in the same chain, and <code>pentest_api_spec</code> captures the OpenAPI document it derives from discovery as a JSON evidence record, so the report and the fuzzer cite the same artefact. <code>pentest_api_import</code> and <code>pentest_api_endpoints</code> write the endpoints they accept as <code>api-endpoint</code> assets — no request is sent while a document is previewed or an endpoint validated. A web assessment no longer stops at a fact: every heuristic becomes a finding node with its severity, deduplicated per asset and linked to the assessment fact and evidence, so the graph and the report show what the pass actually found.</p>
               </div>
               <dl class="flow-facts">
                 <div><dt>Tools</dt><dd><code>pentest_add_fact</code><span class="sep">·</span><code>pentest_add_finding</code><span class="sep">·</span><code>pentest_osint_enrich</code><span class="sep">·</span><code>pentest_osint_report</code><span class="sep">·</span><code>pentest_api_spec</code><span class="sep">·</span><code>pentest_api_import</code><span class="sep">·</span><code>pentest_api_endpoints</code><span class="sep">·</span><code>pentest_evidence_add</code><span class="sep">·</span><code>pentest_attach_evidence</code><span class="sep">·</span><code>pentest_oob</code><span class="sep">·</span><code>pentest_verify</code></dd></div>
@@ -769,7 +788,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">The panel</p>
         <h2 class="h2">Eight tabs, eight drawers, one session.</h2>
-        <p class="lede">It docks like any other sidebar tab: drag, split, float, fullscreen, resize — with light, dark and system appearance, English and Russian. Since 1.2 the strip carries <strong>Team</strong>; since 1.3 <strong>OSINT</strong>, the read-only board for enrichment results and the standalone report. 1.7 keeps eight tabs and eight drawers and gives five of them a quality pass: <strong>Activity</strong> groups start collapsed unless something is running, the newest row stays visible with <em>Show all N</em>, and worker-picked queued work counts as active; <strong>Audit</strong> gains search, type and phase filters, grouping, per-entry detail and a full-trail JSON/CSV export; <strong>Team</strong> shows a board summary, wave or lane grouping and a <em>needs attention</em> list that names the blocking dependency; <strong>Assets</strong> gains a detail modal with metadata, linked facts/findings/evidence and copy; the <strong>Report</strong> tab gets a sticky Generate/Bundle bar and an explicit blocked reason. The API drawer also gains the auth-profile editor, Swagger/Postman import and manual endpoints. The 1.7.0 captures below are Activity, Assets and Audit; Flow and OSINT are 1.2/1.3 images, Findings and Scope are 1.5, and the drawer captures are older 1.0/1.1 images kept until a safe newer capture exists. Each caption says which build it shows.</p>
+        <p class="lede">It docks like any other sidebar tab: drag, split, float, fullscreen, resize — with light, dark and system appearance, English and Russian. Since 1.2 the strip carries <strong>Team</strong>; since 1.3 <strong>OSINT</strong>, the read-only board for enrichment results and the standalone report. 1.7 keeps eight tabs and eight drawers and gives five of them a quality pass: <strong>Activity</strong> groups start collapsed unless something is running, the newest row stays visible with <em>Show all N</em>, and worker-picked queued work counts as active; <strong>Audit</strong> gains search, type and phase filters, grouping, per-entry detail and a full-trail JSON/CSV export; <strong>Team</strong> shows a board summary, wave or lane grouping and a <em>needs attention</em> list that names the blocking dependency; <strong>Assets</strong> gains a detail modal with metadata, linked facts/findings/evidence and copy; the <strong>Report</strong> tab gets a sticky Generate/Bundle bar and an explicit blocked reason. The API drawer also gains the auth-profile editor, Swagger/Postman import and manual endpoints. 1.8 adds the OSINT discovery board — the merged asset nodes, the <code>NEW</code> badge and the overview metrics — and writes web-assessment heuristics into Findings as real nodes; the tab count and the operator decisions do not change. The 1.7.0 captures below are Activity, Assets and Audit; Flow and OSINT are 1.2/1.3 images, Findings and Scope are 1.5, and the drawer captures are older 1.0/1.1 images kept until a safe newer capture exists. Each caption says which build it shows.</p>
       </div>
 
       <div data-tabs>
@@ -796,7 +815,7 @@
         </figure>
         <figure class="tabpanel shot" id="pane-osint" role="tabpanel" aria-labelledby="tab-osint" hidden>
           <img src="assets/img/osint-tab-light.png" width="820" height="1000" loading="lazy" decoding="async" alt="OSINT results tab with kind filters, a search field and IP and domain result cards carrying confidence, reputation, sources and timestamps.">
-          <figcaption><strong>OSINT</strong> (1.3.0 capture): the eighth tab is a read-only board over the stored enrichment results — IP, CIDR, domain and hostname cards with identity fields, reputation, source count, confidence and the graph nodes they connect to. <em>OSINT report</em> writes the standalone brief. The session is an <code>example.com</code> test; the rows are demo fixtures.</figcaption>
+          <figcaption><strong>OSINT</strong> (1.3.0 capture): the eighth tab is a read-only board over the stored enrichment results — IP, CIDR, domain and hostname cards with identity fields, reputation, source count, confidence and the graph nodes they connect to. <em>OSINT report</em> writes the standalone brief. 1.8 adds the merged discovery board on top of these results: the four overview metrics, results-by-type bars, a <code>NEW</code> badge on assets the engagement discovered and a compact discovery table; this 1.3.0 capture predates that board. The session is an <code>example.com</code> test; the rows are demo fixtures.</figcaption>
         </figure>
         <figure class="tabpanel shot" id="pane-assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
           <img src="assets/img/assets-17-dark.png" width="820" height="578" loading="lazy" decoding="async" alt="Assets tab in dark theme: the provenance summary, kind chips with counts, and four asset cards each carrying an Initial scope or Discovered origin badge, the New accent, first and last seen, the source fact or evidence and a Details control.">
@@ -835,8 +854,8 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Agent surface</p>
-        <h2 class="h2">65 tools, nine groups, one policy pipeline.</h2>
-        <p class="lede">Engagement, scope and graph; exploitation and post-exploitation; execution and toolbox; wordlists; web/API/scanning; evidence and export; verification and proof; planning and team; knowledge with the OSINT layer. The 1.7 tools sit where their primitives live: the three auth tools, import and manual endpoints with web and API testing, and the deep campaign with the recon composites that feed it. Every call resolves the engagement, checks the Rules of Engagement, validates scope and target-shaped arguments, classifies the tool category and writes an audit entry.</p>
+        <h2 class="h2">66 tools, nine groups, one policy pipeline.</h2>
+        <p class="lede">Engagement, scope and graph; exploitation and post-exploitation; execution and toolbox; wordlists; web/API/scanning; evidence and export; verification and proof; planning and team; knowledge with the OSINT layer. The 1.8 recovery tool sits with execution, where it re-enters the same executor with a repaired argv and a doubled timeout; the 1.7 tools stay where their primitives live — the three auth tools, import and manual endpoints with web and API testing, and the deep campaign with the recon composites that feed it. Every call resolves the engagement, checks the Rules of Engagement, validates scope and target-shaped arguments, classifies the tool category and writes an audit entry.</p>
       </div>
 
       <div class="split">
@@ -849,8 +868,8 @@
           <p><code>exploitation</code> <code>privesc</code> <code>shell</code> <code>exploit_campaign</code> — one bounded loop, a six-stage escalation plan, authorized shell planning and a five-lane campaign</p>
         </div>
         <div class="tool-group reveal">
-          <h3>Execution &amp; toolbox <span>6</span></h3>
-          <p><code>exec</code> <code>setup_toolbox</code> <code>tool_inventory</code> <code>install_tool</code> <code>remove_tool</code> <code>tool_search</code></p>
+          <h3>Execution &amp; toolbox <span>7</span></h3>
+          <p><code>exec</code> <code>rerun_failed</code> <code>setup_toolbox</code> <code>tool_inventory</code> <code>install_tool</code> <code>remove_tool</code> <code>tool_search</code> — the recovery path repairs a recorded run's argv and re-executes it through the same gates</p>
         </div>
         <div class="tool-group reveal">
           <h3>Wordlists <span>5</span></h3>
@@ -904,6 +923,10 @@
           </div>
           <div class="safety-item">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>A changed boundary needs new consent</strong><span>Accepting the RoE records the scope version and a normalised fingerprint. A save, start or update whose targets/CIDRs/domains/exclusions differ clears <code>roe.accepted</code>, keeps the previous acceptance time and client, writes <code>roe_invalidated</code> and refuses gated work until you accept again; the drawer states the reason and warns while the form is dirty. An identical save and an automatic in-root discovery keep the acceptance, because neither moves the boundary you authorized. Consent is never carried forward silently.</span></div>
+          </div>
+          <div class="safety-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><strong>Saving scope is not starting it</strong><span><code>pentest_save_scope</code> stores the name, client and scope as a <strong>draft</strong> and never starts the engagement or launches the agent, so it works before the RoE is accepted. Each save bumps the scope version, stamps the save time and writes a <code>scope_saved</code> audit entry; the drawer shows the draft and the version. An agent may draft a new scope but is refused on an active or stopped engagement — <strong>Start</strong>, after RoE acceptance, remains the operator's decision. Start is also the only place enrichment is triggered automatically, for up to five authorized domains, best effort and in the background.</span></div>
           </div>
           <div class="safety-item">
@@ -917,6 +940,10 @@
           <div class="safety-item">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><strong>Post-exploitation is planned, lab-first and cleaned up</strong><span>Privilege escalation validates one read-only signal at a time and cannot close without recorded cleanup. A shell plan refuses wildcard bindings, needs explicit opt-in for a public listener and carries six cleanup steps. A campaign is capped at 2–8 lanes and 1–12 rounds, refuses destructive or persistence intent, and marks a PoC lab-verified only when lab evidence exists. None of the three modules executes a command.</span></div>
+          </div>
+          <div class="safety-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Recovery is a new gated run, not a retry loop</strong><span><code>pentest_rerun_failed</code> re-enters the ordinary executor, so scope, target-shaped arguments, category, SAFE approval, evidence and audit all apply again. At most five candidates per call, one attempt each; the timeout is doubled but capped at five minutes, and the repair list is deliberately short. A denial is final, a missing binary needs an install, an out-of-scope refusal needs the scope fixed, and a deliberately cancelled run stays cancelled. The original run and its evidence are immutable.</span></div>
           </div>
           <div class="safety-item">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1014,12 +1041,12 @@
         <h2 class="h2">Written to be checked against the code.</h2>
       </div>
       <div class="doc-grid">
-        <a class="doc-card reveal" href="guides/"><span class="k">Field manual</span><h3>Usage guidelines</h3><p>Twelve chapters, install to hand-off: scope, phases, approvals, web and API testing, evidence, reports and the bundle.</p></a>
+        <a class="doc-card reveal" href="guides/"><span class="k">Field manual</span><h3>Usage guidelines</h3><p>Twelve chapters, install to hand-off: scope and consent, phases, approvals, failed-run recovery, web and API testing, evidence, reports and the bundle.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/INSTALL.md"><span class="k">Start</span><h3>Installation</h3><p>Requirements, install, Docker access, upgrade, uninstall and backup.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/CONFIGURATION.md"><span class="k">Setup</span><h3>Configuration</h3><p>Every key, its default, validation range and environment variable — nothing has to be set.</p></a>
-        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md"><span class="k">Guide</span><h3>User guide</h3><p>Every tab and drawer, auth profiles and API import, the deep campaign, the approval lifecycle and the end-to-end workflows.</p></a>
-        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md"><span class="k">Reference</span><h3>Agent tools</h3><p>All 65 tools with parameters, gates and side effects.</p></a>
-        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md"><span class="k">Security</span><h3>Safety model</h3><p>Modes, approvals, scope rules, audit, evidence integrity and egress.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/USER-GUIDE.md"><span class="k">Guide</span><h3>User guide</h3><p>Every tab and drawer, auth profiles and API import, the deep campaign, recovering a failed run, the approval lifecycle and the end-to-end workflows.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md"><span class="k">Reference</span><h3>Agent tools</h3><p>All 66 tools with parameters, gates and side effects.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SAFETY.md"><span class="k">Security</span><h3>Safety model</h3><p>Modes, approvals, scope rules and consent invalidation, rerun gates, audit, evidence integrity and egress.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ARCHITECTURE.md"><span class="k">Internals</span><h3>Architecture</h3><p>Host and client halves, data model, HTTP bridge and the nine invariants.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SKILLS.md"><span class="k">Doctrine</span><h3>Offensive skills</h3><p>The 31 playbooks, their phases, evidence requirements and ATT&amp;CK/WSTG references.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TEAM-WORKFLOW.md"><span class="k">Orchestration</span><h3>Team workflow</h3><p>Fifteen roles, the 18-task auto plan, its eight waves and 17 lanes, the QC rerun protocol and the delegation limits.</p></a>
@@ -1030,7 +1057,7 @@
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/SHELLS.md"><span class="k">Post-exploitation</span><h3>Shells and listeners</h3><p>Direction, transports, listener patterns, payload placeholders, stabilization and cleanup.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/EXPLOIT-OPS.md"><span class="k">Post-exploitation</span><h3>Exploit campaign ops</h3><p>Five lanes, the deterministic scheduler, fuzzing plan, lab-first build plan and the run/adapt loop.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/REPORT-DESIGN.md"><span class="k">Reporting</span><h3>Report design</h3><p>The six formats, DOCX structure, embedded evidence and the findings-first HTML brief.</p></a>
-        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TROUBLESHOOTING.md"><span class="k">Operations</span><h3>Troubleshooting</h3><p>Docker, Chromium, expired approvals and how to recover a session that is stuck.</p></a>
+        <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TROUBLESHOOTING.md"><span class="k">Operations</span><h3>Troubleshooting</h3><p>Docker, Chromium, expired approvals, failed runs and how to recover a session that is stuck.</p></a>
         <a class="doc-card reveal" href="https://github.com/sm0k3net/dsh-redteam/wiki"><span class="k">Wiki</span><h3>Task guides</h3><p>Quick start, panel tour, Kali toolbox, wordlists, OSINT, troubleshooting and FAQ.</p></a>
       </div>
       <p class="mt-24"><a href="articles/index.html">Field notes — long-form articles on the design and the trade-offs →</a></p>
@@ -1119,7 +1146,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.7.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
+        <span class="header-cta-label">Download v1.8.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +251,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>15 min read</span>
+        <span>16 min read</span>
       </div>
     </div>
   </header>
@@ -266,6 +266,7 @@
         <li><a href="#activity">Activity: run state and queued work</a></li>
         <li><a href="#composite">Composite shorthand: estate, sweep, spec</a></li>
         <li><a href="#exec">The pentest_exec contract</a></li>
+        <li><a href="#recovery">Recovering a failed run</a></li>
         <li><a href="#approvals">Approvals in the middle of a run</a></li>
         <li><a href="#post-exploitation">Post-exploitation gates and campaign rounds</a></li>
         <li><a href="#blocked">When a call blocks</a></li>
@@ -417,6 +418,30 @@ pentest_set_phase({ phase: "exploitation", status: "skipped",
   impact: "Service probes only; no authentication attempts."
 })</code></pre>
       <p>stdout and stderr are captured up to 200 KB each, with exit code, duration and the runtime actually used. The capture becomes hashed evidence automatically, so an attempt is visible in the report even when it fails. Exit <code>126</code> or <code>127</code> means the binary is missing or not executable in the active runtime; check <code>pentest_tool_inventory</code> before retrying.</p>
+      <p>From 1.8 the executor also repairs three known-incompatible invocations <em>before</em> the command is built: <code>dnsx -d</code> without <code>-w</code> gets the bundled <code>dns-5000</code> wordlist, katana's unsupported <code>-k</code> is removed, and <code>httpx -silent</code> drops the incompatible <code>-v</code>/<code>--verbose</code>. The corrected argv is what runs, and a <code>tool_args_corrected</code> audit entry names the change, so an amended command is visible in Activity and in the audit rather than silently working this time.</p>
+
+      <h2 id="recovery">Recovering a failed run</h2>
+      <p>A run that ends <code>failed</code>, <code>timeout</code>, <code>killed</code> or <code>cancelled</code> stays in <strong>Activity</strong> with its exit code, stderr and hint. The 66th tool, <code>pentest_rerun_failed</code>, reads that record instead of asking you to compare stderr and retype a command. It is a recovery path, not a retry button: the failure is read first, only the known mistakes are changed, and the second run is still scoped, classified, approved where the mode requires it, evidenced and audited.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What it corrects</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td><code>dnsx -d</code> without <code>-w</code></td><td>Adds the bundled <code>dns-5000</code> wordlist</td></tr>
+            <tr><td>katana's unsupported <code>-k</code></td><td>Removes the flag</td></tr>
+            <tr><td><code>httpx -silent</code> with <code>-v</code>/<code>--verbose</code></td><td>Drops the incompatible verbosity flag</td></tr>
+            <tr><td>A <code>timeout</code> candidate</td><td>Lowers pressure — <code>gobuster -t 2 --delay 200ms</code> or <code>nmap -T2 --max-rate 100</code> — and doubles the budget, floored at 30 s and capped at 5 minutes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre><code>pentest_rerun_failed({ runId: "run_…" })   // or omit runId for the newest candidates</code></pre>
+      <p><strong>Selection and caps.</strong> With <code>runId</code> exactly that run is considered; without it the newest five failed/timeout/killed/cancelled runs are taken. Each candidate is attempted once — there is no loop — and a rerun that fails again is reported in <code>results</code>, not retried. The result is <code>{ ok, attempted, results: [{ originalRunId, tool, changed, status, exitCode, newRunId, factId, target }], skipped }</code>; a per-run error is a bounded message in <code>results</code>, so one bad candidate does not stop the batch.</p>
+      <p><strong>The record stays honest.</strong> The original run and its evidence are never rewritten. A rerun adds a new run, a new fact, a new evidence record and two audit entries: <code>tool_rerun</code> per attempt, plus <code>tool_args_corrected</code> when the argv changed. Both run ids come back, so the comparison is on the record rather than in your notes.</p>
+      <p><strong>When not to rerun.</strong> A missing binary (<code>exit 126/127</code>) needs <code>pentest_install_tool</code> first. An out-of-scope or denied command needs the scope or the decision fixed, not a retry. A run you cancelled on purpose stays cancelled, and an operator-denied approval is final — retrying it is exactly the loop the approval gate exists to stop. If the target is unstable or a WAF is blocking, change the approach instead of repeating the command.</p>
+      <p><strong>Automatic recovery in the campaign.</strong> <code>pentest_deep_campaign</code> performs the same pass itself: when steps end <code>error</code>, <code>timeout</code>, <code>incomplete</code> or <code>failed</code> and more than 30 seconds of budget remain, it recovers up to two of them and returns the summary as <code>rerun</code>. <code>autoRetry: false</code> disables that closing pass. The remaining failed steps stay explicit.</p>
+      <div class="callout warn">
+        <span class="k">A cleared acceptance blocks the rerun too</span>
+        <p>A rerun re-enters the ordinary executor, so if the scope changed since the RoE was accepted, the acceptance is already cleared and the gated run is refused until you re-confirm it in <strong>Scope &amp; RoE</strong>. Recovery never bypasses consent.</p>
+      </div>
 
       <h2 id="approvals">Approvals in the middle of a run</h2>
       <p>In SAFE mode, a call whose effective category is <code>exploitation</code>, <code>privesc</code>, <code>lateral</code>, <code>exfiltration</code>, <code>credential</code> or <code>credential_dump</code> creates an approval request after the target has passed the scope check. The card records the tool, exact command, target, phase, category, worker, rationale and expected impact.</p>
@@ -465,6 +490,7 @@ pentest_set_phase({ phase: "exploitation", status: "skipped",
       <pre><code>pentest_approvals()
 pentest_state()   // phase, pending approvals, next gate reason</code></pre>
       <p>If the card vanished and the tool never ran, it expired. Expiry is not a denial: the run stays blocked, the record becomes <code>expired</code>, and nothing executed. Approve, then repeat the call so a fresh approval is created. If a run is already executing and will not finish, the Activity tab's <strong>kill</strong> control terminates it; the run keeps its partial output, exit status and audit record. Killing does not delete evidence.</p>
+      <p>Not every block is about approvals. If the scope changed after the RoE was accepted, the acceptance was cleared (<code>roe_invalidated</code>) and gated calls refuse before any approval card exists. The drawer states the reason and keeps the previous acceptance time; re-accept the new boundary, then repeat the call. A changed scope also blocks <code>pentest_rerun_failed</code> for the same reason.</p>
 
       <h2 id="lifecycle">Stopping and restarting</h2>
       <p>Not every engagement ends with a report. 1.3 adds an explicit lifecycle so an engagement can be halted or reset without losing the record or the authorisation. Both actions live in <strong>Scope &amp; RoE</strong>, ask for confirmation and are operator-only — there is no agent tool for either.</p>
@@ -572,7 +598,7 @@ engagement_restarted</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

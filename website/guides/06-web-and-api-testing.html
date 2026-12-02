@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.7.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.7.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.7.0</span>
+        <span class="header-cta-label">Download v1.8.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -251,7 +251,7 @@
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>18 min read</span>
+        <span>19 min read</span>
       </div>
     </div>
   </header>
@@ -263,6 +263,7 @@
         <li><a href="#profile-scan">Profile scans</a></li>
         <li><a href="#deep-campaign">The deep campaign</a></li>
         <li><a href="#web-assess">The bounded web assessment</a></li>
+        <li><a href="#scan-recovery">Failed scans and reruns</a></li>
         <li><a href="#browser">Browser sessions</a></li>
         <li><a href="#auth">Test behind the login</a></li>
         <li><a href="#api-discovery">API discovery</a></li>
@@ -360,7 +361,26 @@
         </table>
       </div>
       <pre><code>pentest_web_assess({ url: "https://shop.example.com/" })</code></pre>
-      <p>Every finding carries a WSTG id and OWASP category, and the whole pass records one fact with its findings. Bounds are deliberate: 40 findings, 80 checks, 10 forms, 20 endpoints. When the output is truncated, the marker and byte count tell you so.</p>
+      <p>Every finding carries a WSTG id and OWASP category, and the whole pass records one fact. From 1.8 that fact is no longer the only place the heuristics live: each one becomes a real finding node — severity, plus CVSS, CWE and OWASP when the check supplies them — deduplicated per asset and capped at 20, linked to the assessment fact and its evidence with <code>status: unverified</code>. The fact's <code>meta.findingIds</code> lists them, the audit reports both counts, and a malformed heuristic cannot abort the assessment. A report can therefore no longer show zero findings for an assessment that recorded several. Bounds are deliberate: 40 findings, 80 checks, 10 forms, 20 endpoints. When the output is truncated, the marker and byte count tell you so.</p>
+
+      <h2 id="scan-recovery">Failed scans and reruns</h2>
+      <p>A failed scan is inconclusive, not clean. Before you change the command, read what the profile recorded: the <code>incomplete</code> count, each run's exit code and excerpt, and whether a run was <code>skipped</code> for budget. 1.8 adds a recovery path that does the mechanical part for you.</p>
+      <p><code>pentest_rerun_failed</code> reads the recorded runs and re-executes the newest five failed, timed-out, killed or cancelled ones — or one named <code>runId</code> — through the same scope, category and approval gates. Before the retry it applies the executor's argv repair: <code>dnsx -d</code> without <code>-w</code> gets the bundled wordlist, katana's <code>-k</code> is removed, and <code>httpx -silent</code> drops <code>-v</code>/<code>--verbose</code>. A timeout also gets lower pressure (<code>gobuster -t 2 --delay 200ms</code>, <code>nmap -T2 --max-rate 100</code>) and a doubled budget, floored at 30 seconds and capped at 5 minutes.</p>
+      <pre><code>pentest_rerun_failed()                       // newest candidates, up to five
+pentest_rerun_failed({ runId: "run_…" })     // exactly one recorded run</code></pre>
+      <p>Each candidate is attempted once; a rerun that fails again is reported in <code>results</code> rather than retried, and the call still succeeds so the other candidates run. The result carries <code>originalRunId</code>, <code>tool</code>, <code>changed</code>, <code>status</code>, <code>exitCode</code>, <code>newRunId</code>, <code>factId</code> and <code>target</code> per attempt, plus <code>skipped</code>. The original run and its evidence stay immutable; the new run gets its own fact, evidence and audit entries (<code>tool_rerun</code>, plus <code>tool_args_corrected</code> when the argv changed).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Symptom</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>Empty <code>nuclei</code>/<code>nikto</code> output, recorded <code>unverified</code></td><td>Rerun the specific tool; do not report the profile as coverage. An empty template run is not a clean target.</td></tr>
+            <tr><td>Non-zero exit, connection error or timeout</td><td>Read stderr, fix the wordlist or target, then rerun with corrected argv. A timeout is a pressure problem before it is a target problem.</td></tr>
+            <tr><td><code>skipped</code> with <code>incomplete: true</code></td><td>The shared 30–300 s budget ran out before the tool started. Raise <code>timeoutMs</code> for a narrow profile or split the sweep; a rerun does not enlarge a profile budget.</td></tr>
+            <tr><td>A WAF, 403 or 429 retry already recorded as <code>adaptive</code></td><td>A second refusal is the answer. Change the approach or coordinate with the client; do not loop.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>When not to rerun: a missing binary (<code>exit 126/127</code>) needs an install, an out-of-scope refusal needs the scope fixed, a denied approval is final, and a run you cancelled deliberately stays cancelled. The deep campaign already performs this pass automatically for up to two failed steps when more than 30 seconds of budget remain; <code>autoRetry: false</code> turns it off.</p>
 
       <h2 id="browser">Browser sessions</h2>
       <p><code>pentest_browser</code> drives an isolated Chromium session. <code>launch</code> takes a URL and returns a <code>browserId</code>; every later action takes that id. The 13 actions are <code>launch</code>, <code>goto</code>, <code>snapshot</code>, <code>click</code>, <code>fill</code>, <code>press</code>, <code>eval</code>, <code>screenshot</code>, <code>cookies</code>, <code>storage</code>, <code>network</code>, <code>console</code> and <code>close</code>.</p>
@@ -638,7 +658,7 @@ pentest_nuclei({
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.7.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>
