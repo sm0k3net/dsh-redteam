@@ -271,18 +271,18 @@ returned to the browser and never appear in tool output or the audit trail.
 `pentest_team`, `pentest_exploitation`, `pentest_osint_enrich`, `pentest_osint_report`,
 `pentest_privesc`, `pentest_shell`, `pentest_exploit_campaign`, `pentest_save_scope`,
 `pentest_scope_enrich`, `pentest_passive_recon`, `pentest_scan`, `pentest_api_spec`,
-`pentest_deep_campaign`, `pentest_auth_set`, `pentest_auth_login`, `pentest_auth_clear`,
-`pentest_api_import`, `pentest_api_endpoints`
+`pentest_deep_campaign`, `pentest_rerun_failed`, `pentest_auth_set`, `pentest_auth_login`,
+`pentest_auth_clear`, `pentest_api_import`, `pentest_api_endpoints`
 
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
-## Verification (1.7.0)
+## Verification (1.8.0)
 
-Version 1.7.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
-baseline and the 1.7 test suite is the automated evidence for this release:
+Version 1.8.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.8 test suite is the automated evidence for this release:
 
-- installation and activation, all 65 `pentest_*` tools registered and reachable;
+- installation and activation, all 66 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
@@ -327,7 +327,14 @@ manual-endpoint validation and batching. `topology-report` (14 cases) covers the
 deterministic layout, SVG scene, PNG rasteriser and the report wiring in all formats.
 `ui-workflow` (8 cases) covers Activity collapse/preview, Audit search/group/export, Team summary,
 dependency and critic help, the Report action bar, the asset detail modal and the API drawer's
-auth/import/manual forms. The suite asserts the 65-tool surface and the 62-entry Kali catalogue.
+auth/import/manual forms. The suite asserts the 66-tool surface and the 62-entry Kali catalogue.
+
+The 1.8 suite adds three cases: a saved scope change invalidates an accepted RoE and permits
+re-acceptance (with the reason and the previous acceptance retained), the argv sanitiser fixes the
+dnsx, katana and httpx incompatibilities, and the Russian topology accessibility summary uses
+plural forms. Registration is asserted at 66 tools
+and every definition still declares a schema and output contract; the recovery handler itself is
+covered by those contracts, and a live rerun against a real failed run is the next test to add.
 
 The 1.6 automated suite adds the composite surface: the OpenAPI builder turns two stored discovery
 endpoints into `/api/items/{id}` and `/api/login` with the method preserved per path, the 59-tool
@@ -365,10 +372,10 @@ cannot resolve, the exploitation loop caps rounds and attempts per candidate and
 tool output, and the OSINT results board renders snapshot facts with empty states and no
 invented fields.
 
-Automated checks: `node --test test/*.test.mjs` runs **879 cases (878 passing, 0 failing, 1
-environment-dependent skip** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`; the Chromium
+Automated checks: `node --test test/*.test.mjs` runs **882 cases (881 passing, 0 failing, 1
+environment-dependent skip)** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`; the Chromium
 browser flow passed on the final run and skips instead when its external demo target is
-unreachable), and CI rebuilds
+unreachable, and CI rebuilds
 `client.js` from `src-client/` and fails if the committed artifact drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
 `systemd` and `setfacl`.
 

@@ -542,3 +542,18 @@ test('Cyrillic composite glyphs resolve in the embedded font', () => {
   const question = font.glyph(font.gidFor('?'.codePointAt(0)))
   assert.notDeepEqual(composite, question)
 })
+
+test('Russian topology accessibility text uses plural forms', () => {
+  const model = buildTopologyModel({
+    engagement: { id: 'RT-RU', name: 'Тест', mode: 'default', scope: { targets: ['192.168.100.101'] } },
+    nodes: [{ id: 'n1', type: 'asset', title: 'веб сервер', asset: '192.168.100.101', status: 'discovered' }],
+    edges: [],
+  }, { lang: 'ru' })
+  // The report layer supplies the Russian label set; the accessibility summary
+  // must pluralize counts instead of using a fixed "узлов/связей/находок" template.
+  model.labels = { ...model.labels, counts: '{nodes} узлов · {edges} связей · {findings} находок', description: 'Схема.' }
+  model.lang = 'ru'
+  const svg = renderTopologySvg(model)
+  assert.match(svg, /2 узла · 0 связей · 0 находок/)
+  assert.doesNotMatch(svg, /узлов ·/)
+})

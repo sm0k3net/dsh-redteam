@@ -38,7 +38,7 @@ sessions and timers.
 | `store.js`, `domain.js` | Per-session JSON, atomic writes, append-only JSONL, plus node/edge/phase vocabulary. |
 | `engine.js` | Snapshot assembly, phase gates, node/edge operations, approvals, execution, evidence capture, reports, completion checklist. |
 | `scope.js` | Host, domain, CIDR and exclusion matching; blocked schemes and metadata addresses. |
-| `tools.js` | The 65 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
+| `tools.js` | The 66 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
 | `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
 | `kali.js` | Docker lifecycle, argv-only exec, catalog, apt search/install, host fallback, process tracking. |
 | `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
@@ -195,10 +195,16 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
     them.
 29. Report topology is deterministic and non-interactive: derived from stored state, capped, and
     written beside the report rather than becoming a new source of truth.
+30. A rerun is a new gated run, never a bypass: `pentest_rerun_failed` re-enters `execute` (scope,
+    argv scope, category and approval apply), attempts at most five candidates once each, and keeps
+    the original run immutable.
+31. Consent is bound to the boundary: accepting the RoE stores a normalised scope fingerprint, and a
+    save/start/update that changes the scope clears the acceptance and audits `roe_invalidated`
+    until the operator re-accepts; an identical save or an in-root expansion leaves it intact.
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 879 cases (878 passing, 0 failing, 1 environment-dependent skip)
+`node --test test/*.test.mjs` runs 882 cases (881 passing, 0 failing, 1 environment-dependent skip)
 with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
 normalization with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
@@ -210,7 +216,7 @@ and 22, rebuilds the client artifact, fails on drift, and syntax-checks both ent
 
 ## Related
 
-- [Agent tools](Agent-Tools) — the 65 tools by area
+- [Agent tools](Agent-Tools) — the 66 tools by area
 - [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges
 - [Team and planning](Team-and-Planning) — plan, roles and the critic
 - [Team workflow](Team-Workflow) — the board contract, lanes and result QC

@@ -77,8 +77,8 @@ extracted directory:
 
 ```bash
 sha256sum -c SHA256SUMS
-tar -xzf dsh-redteam-v1.7.0.tar.gz
-dsh plugin --profile web add "$PWD/dsh-redteam-v1.7.0"
+tar -xzf dsh-redteam-v1.8.0.tar.gz
+dsh plugin --profile web add "$PWD/dsh-redteam-v1.8.0"
 ```
 
 The directory you add must be the plugin root — the one containing `package.json` with the
@@ -352,7 +352,7 @@ regardless.
 ## Next steps
 
 - [USER-GUIDE.md](USER-GUIDE.md) — every tab and drawer.
-- [TOOLS.md](TOOLS.md) — the 65 `pentest_*` tools.
+- [TOOLS.md](TOOLS.md) — the 66 `pentest_*` tools.
 - [CONFIGURATION.md](CONFIGURATION.md) — Host row fields and defaults.
 - [SAFETY.md](SAFETY.md) — modes, approvals, scope and audit.
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — symptoms and fixes.

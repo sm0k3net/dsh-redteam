@@ -1,6 +1,6 @@
 # Agent tools
 
-All 65 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 66 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
@@ -80,7 +80,7 @@ Create and start a Red Team engagement for the current session. Requires an auth
 
 ### `pentest_scope`
 
-Scope tool with two modes. Without `target` it replaces the engagement scope and is operator-only: the operator edits Scope & RoE in the Red Team panel, and agent calls are refused. With `target` it safely expands the scope after a discovery. The Rules of Engagement acceptance is never reset.
+Scope tool with two modes. Without `target` it replaces the engagement scope and is operator-only: the operator edits Scope & RoE in the Red Team panel, and agent calls are refused. With `target` it safely expands the scope after a discovery. An automatic in-root expansion does not reset the Rules of Engagement; a replacement that changes the scope does — the operator must re-accept before testing resumes.
 
 **Gate:** Operator-only for a replacement; an expansion is allowed to both actors
 
@@ -99,8 +99,8 @@ Scope tool with two modes. Without `target` it replaces the engagement scope and
 **Notes**
 
 - Operator-only in replacement mode. The agent receives a refusal — scope is an authorization boundary, not an agent convenience.
-- Replacement replaces the whole scope object; it does not merge. Acceptance of the Rules of Engagement survives.
-- Expansion mode classifies the target against every authorized target/CIDR/domain root: inside a root it is applied and audited automatically with its `factId`/`evidenceId`; outside every root it becomes a `proposed` entry that only the operator can approve or reject in the Scope drawer.
+- Replacement replaces the whole scope object; it does not merge. If the fingerprint of the new scope differs from the accepted one, the acceptance is invalidated: `roe.accepted` becomes `false`, `invalidationReason` and the previous acceptance are recorded, a `roe_invalidated` audit entry is written and gated work refuses until the operator accepts again. Re-saving an identical scope leaves the acceptance intact.
+- Expansion mode classifies the target against every authorized target/CIDR/domain root: inside a root it is applied and audited automatically with its `factId`/`evidenceId`; outside every root it becomes a `proposed` entry that only the operator can approve or reject in the Scope drawer. An in-root expansion is a discovery, not a re-scope: it keeps the current acceptance.
 - Exclusions and cloud-metadata endpoints always win. Do not send `target` together with the scope arrays.
 
 ### `pentest_save_scope`
@@ -127,6 +127,9 @@ scope, but cannot re-scope an active or stopped engagement.
 - Each save bumps `scopeVersion`, stamps `scopeSavedAt`, reconciles pending scope expansions and
   writes a `scope_saved` audit entry. A draft engagement stays `draft`; an active engagement keeps its
   status and ID.
+- A save whose targets/CIDRs/domains/exclusions differ from the accepted scope invalidates an
+  accepted Rules of Engagement (`roe_invalidated` audit, reason and previous acceptance kept), so the
+  operator is asked to re-confirm consent for the new boundary. Saving the same scope changes nothing.
 - An agent call is refused when the engagement is active or stopped: `An active engagement scope can
   only be changed by the operator.` The operator can still update the scope from the Scope drawer.
 - The saved scope is what `pentest_start_engagement` uses when called without a scope payload, and
@@ -417,6 +420,10 @@ gates still apply.
   `budgetMs`; `pentest_state` (`deepCampaign`) exposes the same rollup afterwards. The bridge
   action is the background path: it returns a `jobId` and allows one running campaign per session
   (`deep-campaign-running` otherwise).
+- If steps ended `error`, `timeout`, `incomplete` or `failed` and more than 30 s of budget remains,
+  the campaign reruns up to two failed runs through the same recovery path before it closes and
+  returns the summary as `rerun`. The engine accepts `autoRetry: false` to disable that closing pass
+  (the agent tool does not expose the flag; a direct engine/bridge call can set it).
 - Coverage counters: `hosts`, `web`, `network`, `api`, `crawls`, `injections`, `incomplete`.
   The step ledger keeps the last 80 steps during the run and the last 200 in the result.
 - The audit records `deep_campaign`; the state keeps the root, coverage, discovered assets, alive
@@ -504,6 +511,45 @@ Execute one installed pentest tool with an argument array and wait for the real 
   configuration rather than silently using the host executor.
 - In Safe mode the gated categories (`exploitation`, `privesc`, `lateral`, `exfiltration`, `credential`, `credential_dump`) block until the operator decides; a denial is returned as a result, not an exception.
 - stdout/stderr are captured as evidence automatically, bounded to 200 KB each, with the exit code, duration and runtime.
+- **Known-incorrect argv is repaired before the run.** A `dnsx -d` invocation without `-w` gets the
+  bundled `dns-5000` wordlist, katana's unsupported `-k` is removed, and `httpx -silent` drops the
+  incompatible `-v`/`--verbose`. Each correction is written to a `tool_args_corrected` audit entry
+  and the stored run keeps the corrected argv, so the change is visible rather than silent.
+
+### `pentest_rerun_failed`
+
+Analyse failed, timed-out or killed tool runs and re-run up to five of them through the normal
+execution pipeline, with corrected argv and a larger timeout. Returns the original run id, the new
+run id, the corrections applied and the outcome for each attempt. Use it instead of blind retries:
+the failure is read first, the known argument mistakes are fixed, and the retry is still scoped,
+gated, evidenced and audited.
+
+**Gate:** RoE + active engagement
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `runId` | string | no | Re-run this recorded run only. When omitted, the newest failed/timeout/killed/cancelled runs are selected. |
+
+**Notes**
+
+- Selection: runs recorded with status `failed`, `timeout`, `killed` or `cancelled`. With `runId` only
+  that run is considered; without it the newest five are taken. A call therefore attempts at most five
+  reruns, and `skipped` reports how many runs were not candidates.
+- Corrections: the same argv repair as `pentest_exec` (dnsx `-w dns-5000`, katana `-k` removed,
+  httpx `-v`/`--verbose` dropped with `-silent`). For a `timeout`, gobuster also gets `-t 2
+  --delay 200ms` and nmap `-T2 --max-rate 100`; the timeout is doubled, floored at 30 s and capped at
+  5 minutes.
+- Each rerun calls the ordinary `pentest_exec` path: scope is revalidated, the tool category is
+  classified, Safe-mode approval can block it, and a new run id, fact, evidence record and audit
+  entries are produced (`tool_args_corrected` when relevant, `tool_rerun` per attempt).
+- Result: `{ ok, attempted, results: [{ originalRunId, tool, changed, status, exitCode, newRunId,
+  factId, target }], skipped }`. A rerun that throws is reported as `status: "error"` with a bounded
+  message in `results`; the call itself does not fail because one retry did.
+- The original run and its evidence are never rewritten — the rerun adds a new run. If the tool is
+  missing or the target is out of scope, the retry fails the same way: the new run's stderr carries
+  the reason, and a failure that throws is reported as `status: "error"` in `results`.
+- Inside `pentest_deep_campaign` the same recovery runs automatically at the end when budget remains
+  (see below).
 
 ### `pentest_setup_toolbox`
 
@@ -904,6 +950,11 @@ Run a bounded HTTP assessment of one in-scope web URL: security headers, cookie 
   headers here — save the captured session as a `cookie` profile to assess behind a form login).
   Clear the profile to go back to anonymous requests.
 - Findings map to WSTG ids and OWASP categories with the exact header or body excerpt as evidence.
+- Each heuristic finding is also created as a real finding node (severity, and CVSS/CWE/OWASP when
+  the check supplies them), deduplicated per asset and capped at 20, linked to the assessment fact and
+  evidence with `status: unverified`. The fact's `meta.findingIds` lists them and the audit reports
+  both counts, so the report shows the findings the assessment found even when no manual finding was
+  added.
 
 ### `pentest_api_discover`
 

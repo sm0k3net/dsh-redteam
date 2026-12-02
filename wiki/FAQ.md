@@ -48,6 +48,20 @@ operator presses **Start** after accepting the RoE. An agent may draft a scope o
 engagement is neither active nor stopped — re-scoping an active run stays operator-only. See
 [Scope and safety](Scope-and-Safety).
 
+### Why did the Rules of Engagement reset after I changed the scope?
+
+Consent is bound to the boundary. Accepting the RoE stores a normalised fingerprint of the scope;
+if a save, start or update changes the targets, CIDRs, domains or exclusions, `roe.accepted` is
+cleared, a `roe_invalidated` audit entry is written and gated work refuses until you accept again.
+An identical save and an automatic in-root discovery leave the acceptance intact.
+
+### A tool run failed or timed out — should the agent just retry?
+
+No. `pentest_rerun_failed` reads the recorded failed/timeout/killed run, repairs the known argv
+mistakes (dnsx wordlist, katana flags, httpx verbosity), lowers pressure and doubles a timeout, and
+re-runs up to five once each through the normal scoped, gated and audited path. A missing binary
+needs an install, an out-of-scope target needs the operator, and a denied approval is final.
+
 ### What are the three finding dimensions?
 
 Verification (`verified`/`unverified`), exploitability (`exploitable`/`not-exploitable`/`unknown`)

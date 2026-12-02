@@ -59,6 +59,23 @@ for the operator in SAFE mode.
 Read the `incomplete` count before writing a conclusion: a zero-result scan is inconclusive, never
 clean.
 
+### Failed scans and recovery
+
+A profile that reports `incomplete` names every run with its exit code and run id. To recover
+instead of guessing:
+
+- `pentest_rerun_failed` re-runs up to five recorded `failed`/`timeout`/`killed`/`cancelled` runs
+  (or one named `runId`) through the same `pentest_exec` path. Before the retry it applies the argv
+  repair — `dnsx -d` gets `dns-5000`, katana's `-k` is dropped, `httpx -silent` drops
+  `-v`/`--verbose` — and for a timeout adds `gobuster -t 2 --delay 200ms` or
+  `nmap -T2 --max-rate 100` and doubles the budget (30 s–5 min).
+- Each attempt is a new run with a new id, fact and evidence record; the original stays intact and
+  the result lists `originalRunId`, `newRunId`, `changed`, `status` and `exitCode`. Scope, argv
+  scope, the category gate and Safe-mode approval all still apply, so a refused or denied run is
+  not retried into a pass.
+- The deep campaign performs the same pass for up to two failed steps at the end when more than
+  30 s of budget remains, and returns the summary as `rerun`.
+
 ## Authenticated testing
 
 Six kinds of auth profile (`none`, `basic`, `bearer`/JWT, `header`, `cookie`, `form`) are saved with

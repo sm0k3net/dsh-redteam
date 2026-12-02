@@ -154,6 +154,15 @@ and use Team → Launch agent.
 Result QC (`classifyResult`, `rerunRequest`) is module-level in 1.5.0; the engine action set and
 `pentest_team` do not accept a recorded result yet, so read the classification from the board state.
 
+## Failed runs and recovery
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A tool row ends `failed`, `timeout` or `killed` | Non-zero exit, expired timeout, or an operator cancel | Read the exit code and stderr, then let the agent call `pentest_rerun_failed`: it repairs known argv mistakes (dnsx wordlist, katana flags, httpx verbosity), lowers pressure and doubles a timeout, and attempts at most five runs once each. |
+| A rerun fails the same way | The cause is not transient — a missing binary, an out-of-scope target or a denied approval | Install the tool (`pentest_install_tool`), fix the scope as the operator, or accept the denial; do not loop the rerun. |
+| `pentest_rerun_failed` reports `attempted: 0` | No recorded run has status failed/timeout/killed/cancelled, or the named `runId` is not one of them | Check Activity for the real status; a `blocked` or `expired` run is an approval outcome, not a failed execution. |
+| A rerun produced a new run but the same exit code | The argument repair did not address the actual cause | Read the new stderr; change the approach rather than repeating the command. |
+
 ## Composite recon and scans
 
 | Symptom | Cause | Fix |
@@ -193,7 +202,7 @@ Result QC (`classifyResult`, `rerunRequest`) is module-level in 1.5.0; the engin
 | `unrecognized-document` / `parse-failed` | The import supports OpenAPI 3.x, Swagger 2 and Postman v2.1 only; the YAML parser is a bounded subset — convert to JSON if needed. A 4 MB limit applies. |
 | Import preview shows every endpoint as out of scope | The document's hosts are outside the accepted scope; add them only if they are genuinely authorized. |
 | `deep-campaign-running` | One campaign per session. Poll `pentest_state` → `deepCampaign`; queue the next one after it finishes. |
-| Deep campaign has a high `incomplete` count | Read the step ledger and rerun the named tool with corrected argv/wordlists; raise `budgetMs` or `maxAssets` for a larger estate. |
+| Deep campaign has a high `incomplete` count | The campaign already reruns up to two failed steps while budget remains (`rerun` in the result). Read the step ledger, use `pentest_rerun_failed` for the rest, and raise `budgetMs`/`maxAssets` for a larger estate. |
 | A cancelled Docker run keeps scanning | 1.7.0 kills the in-container process tree (`killRemote`) under the in-container `timeout`; if an older run persists, restart the container and confirm the run is marked killed. |
 
 ## Collect diagnostics

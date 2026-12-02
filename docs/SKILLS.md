@@ -79,6 +79,11 @@ should use, not a command the engine will run for you. See [TOOLS.md](TOOLS.md#p
 | `exploit-search-and-chaining` | exploitation | Exploit-DB/MSF/NVD matching by exact version and one-evidenced-edge-at-a-time chaining. |
 | `scan-rerun-quality-gate` | vulnerability-analysis | Classify every scan, rerun the exact argv and label gaps instead of claiming a clean target. |
 
+Since 1.8.0 that playbook pairs with `pentest_rerun_failed`: the playbook decides what failed and
+whether a rerun can answer it, and the tool performs the rerun with the repaired argv under the
+normal scope, approval and audit gates. The rerun record — original id, new id, corrections, exit
+code — is the coverage evidence the playbook asks for.
+
 ## Safety rules
 
 - Written authorization and accepted RoE before any active step.

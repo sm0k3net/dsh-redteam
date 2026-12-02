@@ -1155,3 +1155,29 @@ test('scan profile refuses an out-of-scope target before any network contact', a
   const audit = store.get(fresh).audit ?? []
   assert.ok(audit.some(entry => entry.type === 'scope_denied'), 'refusal is audited as scope_denied')
 })
+
+test('changing scope invalidates RoE and permits re-acceptance', () => {
+  const sessionId = 'roe-reconfirm-test'
+  engine.startEngagement(sessionId, { name: 'RoE reconfirm', scope: { domains: ['one.example'] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'one.example' }, 'operator')
+  assert.equal(engine.stateOf(sessionId).engagement.roe.accepted, true)
+  engine.saveScope(sessionId, { name: 'RoE reconfirm', scope: { domains: ['two.example'] } }, 'operator')
+  const changed = engine.stateOf(sessionId)
+  assert.equal(changed.engagement.roe.accepted, false)
+  assert.ok(changed.engagement.roe.invalidationReason)
+  engine.acceptRoe(sessionId, { confirmed: true, client: 'two.example' }, 'operator')
+  const accepted = engine.stateOf(sessionId)
+  assert.equal(accepted.engagement.roe.accepted, true)
+  assert.equal(accepted.engagement.roe.client, 'two.example')
+  assert.equal(accepted.engagement.roe.scopeFingerprint, accepted.engagement.roe.scopeFingerprint)
+})
+
+test('tool argument sanitizer fixes dnsx/katana/httpx incompatibilities', () => {
+  const sessionId = 'arg-sanitize-test'
+  engine.startEngagement(sessionId, { name: 'Args', scope: { domains: ['example.com'] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true }, 'operator')
+  const result = engine.sanitizeToolArgsForTest('dnsx', ['-d', 'example.com'])
+  assert.ok(result.args.includes('-w'))
+  assert.equal(engine.sanitizeToolArgsForTest('katana', ['-u', 'https://example.com', '-k']).args.includes('-k'), false)
+  assert.equal(engine.sanitizeToolArgsForTest('httpx', ['-u', 'https://example.com', '-silent', '-v']).args.includes('-v'), false)
+})

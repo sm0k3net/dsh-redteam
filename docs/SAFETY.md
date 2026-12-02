@@ -25,7 +25,7 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (65 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
+| **Agent** (66 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
 | **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
@@ -122,6 +122,12 @@ Rules:
    the discovering fact/evidence, outside every root it becomes a `proposed` entry that only the
    operator can resolve in Scope & RoE. Exclusions and metadata endpoints are never expandable, and
    the RoE acceptance survives an expansion.
+8. **A changed boundary requires new consent.** Acceptance records the scope version and a
+   normalised fingerprint. Saving, starting with, or updating a scope whose targets/CIDRs/domains/
+   exclusions differ clears `roe.accepted`, keeps the previous acceptance and the reason, audits
+   `roe_invalidated`, and refuses gated work until the operator accepts again. An identical save or
+   an automatic in-root expansion leaves the acceptance untouched — the difference is whether a
+   human widened or moved the boundary.
 
 ### Draft scope, saved scope, active scope
 
@@ -132,7 +138,7 @@ Saving and starting are separate authorities:
 | **Save** (`pentest_save_scope`, Scope drawer) | Agent or operator | Writes name/client/scope, bumps `scopeVersion`, stamps `scopeSavedAt`, audits `scope_saved`. Never starts the engagement, never launches the agent, never accepts the RoE. |
 | **Start** (`pentest_start_engagement`, Scope drawer) | Agent or operator, for a fresh engagement | Normalizes the payload or saved scope, starts the engagement, seeds the graph and the team board, then launches the native agent once the RoE is accepted. An agent cannot start over a stopped/completed run. |
 | **Stop / Restart** (Scope drawer) | Operator | Stop kills active runs and denies pending approvals; restart archives the previous state and begins a new engagement id. |
-| **Update** (`pentest_update_engagement`, `pentest_scope` replacement) | Operator | Replaces the scope and bumps the version; acceptance survives. |
+| **Update** (`pentest_update_engagement`, `pentest_scope` replacement) | Operator | Replaces the scope and bumps the version; a changed fingerprint invalidates the acceptance, which must be re-confirmed. |
 | **Expand** (`pentest_scope` with `target`) | Agent or operator | Applies only inside an authorized root; otherwise it waits as a proposal. |
 | **Enrich** (`pentest_scope_enrich`) | Agent or operator | Passive discovery for an in-scope domain; applies in-root discoveries through the same planner; outside-root discoveries wait as proposals. No scan, no connection. |
 
@@ -237,6 +243,23 @@ Rules:
 9. **Cancellation reaches the container.** In Docker mode every remote command runs under an
    in-container `timeout -k 5`; cancelling a run calls `killRemote` and terminates the process
    tree inside the container, not just the local `docker exec`.
+
+### Re-running a failed tool
+
+Recovery is a new, fully gated run — never a bypass of the first verdict:
+
+- **Same pipeline.** `pentest_rerun_failed` calls the ordinary `pentest_exec` path, so scope,
+  target-shaped argument checks, category classification, Safe-mode approval, evidence capture and
+  audit all apply. A run that was refused stays refused unless the cause is fixed; the tool cannot
+  approve itself or skip a gate.
+- **Bounded.** At most five candidates per call, one attempt each, no loop. A timeout gets a
+  doubled budget (30 s–5 min) and lower pressure flags, not unlimited time.
+- **Audited.** The original run is immutable; each attempt writes a new run plus `tool_rerun`, and
+  an argv change writes `tool_args_corrected`. Both ids are returned, so an operator can compare
+  the two runs.
+- **No blind retries.** The doctrine forbids silently skipping or repeatedly retrying a failed
+  run. A missing binary is an install problem, an out-of-scope refusal is a scope problem, and an
+  operator denial is final — retrying it is exactly the loop the approval gate exists to stop.
 
 ## Post-exploitation operations
 

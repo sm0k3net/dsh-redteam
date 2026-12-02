@@ -47,6 +47,7 @@ before filing an issue.
 | Scope saved but **Start** says a scope is required | The saved draft has no target, CIDR or domain | Add at least one entry and save again, then start. |
 | Activity lists rows with no exit code | They are planned rows from the plan/team board, not executed runs | Nothing to fix: a planned row gains a command and exit code only when the tool actually runs. |
 | A finding shows an unexpected assessment badge | The dimension was derived from the stored status because no explicit value exists | Set the intended status/values; the panel never displays an unknown dimension value. |
+| A tool run failed, timed out or was killed | The command failed, exceeded its timeout, or was cancelled | Read the exit code and stderr, then have the agent call `pentest_rerun_failed`: it repairs known argv mistakes, lowers pressure and doubles a timeout, and caps the batch at five. Install a missing binary, never retry a denied approval. |
 
 ## The Red Team tab is missing after install
 
@@ -554,10 +555,34 @@ chain, use the browser drawer and save the captured session as a `cookie` profil
 - Endpoints can be out of scope: the preview lists them as skipped and the commit will not store
   them. Add the host/domain to the scope if it is genuinely authorized.
 
+## A tool run failed, timed out or was killed
+
+- **Read the record first.** Activity keeps the status, exit code, duration, stderr and hint of the
+  original run, and the fact/evidence node behind it. The reason decides whether a rerun can help:
+  a flag error, a too-short timeout or a transient network failure often can; a missing binary,
+  a scope refusal or an operator denial cannot.
+- **Use the recovery tool, not a copy-pasted retry.** `pentest_rerun_failed` selects the newest
+  failed/timeout/killed/cancelled runs (or one named `runId`), applies the argv repair —
+  `dnsx -d` gets the `dns-5000` wordlist, katana's `-k` is dropped, `httpx -silent` drops
+  `-v`/`--verbose` — and, for a timeout, adds `gobuster -t 2 --delay 200ms` or
+  `nmap -T2 --max-rate 100` and doubles the timeout (30 s–5 min). It reruns up to five, once each,
+  through the normal scope/approval/evidence/audit path.
+- **The original is preserved.** A rerun creates a new run id, fact and evidence record plus
+  `tool_rerun` (and `tool_args_corrected` when it changed the argv); the original stays in
+  Activity. Compare the two exit codes before claiming coverage.
+- **Do not loop.** A denial is final, a cancelled run stays cancelled, and a run that fails again
+  for the same reason will not pass on a third attempt. Fix the cause: install the tool
+  (`pentest_install_tool`), correct or expand the scope as the operator, reduce the request rate,
+  or choose a different tool.
+- **The deep campaign already retries twice.** When steps end failed, timed-out or incomplete and
+  more than 30 s of budget remain, it performs the same recovery pass and returns `rerun`; the
+  remaining failed steps still need a human decision.
+
 ## The deep campaign finishes with a high `incomplete` count
 
 - Read the step ledger: a step with `failed`, `timeout` or `error` names the tool and target.
-  Rerun that tool with corrected argv/wordlists instead of treating the campaign as coverage.
+  The campaign already reruns up to two of them when budget remains (see `rerun` in the result);
+  use `pentest_rerun_failed` for the rest instead of treating the campaign as coverage.
 - A missing tool (subfinder, amass, httpx, nuclei, katana) is reported rather than silently skipped;
   install it from the Tool manager or on `PATH` in degraded mode.
 - `budgetMs` may be too small for the estate. Increase it (max 40 min) or run a second campaign;

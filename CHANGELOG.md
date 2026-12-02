@@ -8,6 +8,86 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.8.0] — 2026-12-02
+
+The recovery release: a failed, timed-out or killed tool run is no longer a dead end. The 66th
+tool, `pentest_rerun_failed`, reads the recorded runs, repairs the known-incompatible argv and
+re-executes up to five of them through the normal policy pipeline with a larger timeout, returning
+the original and new run ids with exactly what changed. The executor applies the same repair
+before any run, so a dnsx, katana or httpx invocation that used to fail on its flags now starts.
+A changed scope invalidates the accepted Rules of Engagement instead of carrying the old consent
+forward silently, the web assessment records its heuristics as real finding nodes, the OSINT tab
+surfaces the assets the engagement discovered, and the Russian topology accessibility summary uses
+the same pluralized counts as the visible caption. 66 agent tools, 31 skill playbooks, 62 Kali
+catalogue tools, 40 OSINT connectors, 882 automated cases.
+
+### Added
+
+- **Failed-run recovery (`pentest_rerun_failed`, the 66th tool).** Reads the recorded tool runs,
+  selects the newest `failed`, `timeout`, `killed` or `cancelled` ones (one named `runId`, otherwise
+  up to five), and re-executes each. Before the retry it applies the argument repair below and, for
+  a timeout, lowers the aggressiveness (`gobuster -t 2 --delay 200ms`, `nmap -T2 --max-rate 100`)
+  and doubles the original timeout — floored at 30 s, capped at 5 min. Every attempt goes through
+  the ordinary `pentest_exec` path, so scope, category and Safe-mode approval still apply, and the
+  new run is recorded, evidenced and audited like any other. The result is
+  `{ ok, attempted, results: [{ originalRunId, tool, changed, status, exitCode, newRunId, factId,
+  target }], skipped }`; a per-run failure is reported in `results`, never thrown. Audit:
+  `tool_rerun`. Gate: RoE + active engagement.
+- **Automatic argv repair in `pentest_exec`.** Three known incompatibilities are fixed before the
+  command is built: `dnsx -d` without `-w` gets the bundled `dns-5000` wordlist, katana's unsupported
+  `-k` is removed, and `httpx -silent` drops the incompatible `-v`/`--verbose`. The corrections are
+  recorded in a `tool_args_corrected` audit entry, so an amended command is never invisible.
+- **Deep-campaign recovery pass.** When a campaign step ends `error`, `timeout`, `incomplete` or
+  `failed` and more than 30 s of budget remains, `pentest_deep_campaign` reruns up to two failed
+  steps before it closes and returns the summary in `rerun`. `autoRetry: false` turns the pass off.
+- **OSINT discovery board.** The OSINT tab merges the engagement's asset nodes into its results and
+  marks the ones discovered during the run: a `NEW` badge per card, a four-metric overview
+  (results, targets, sources, newly discovered assets), a results-by-type bar list and a compact
+  table of the newly discovered assets (first ten, with source or origin).
+
+### Changed
+
+- **A changed scope invalidates the accepted RoE.** Accepting the Rules of Engagement now records
+  the scope version and a normalised fingerprint. Saving, starting with or updating a scope whose
+  targets/CIDRs/domains/exclusions differ clears `roe.accepted`, stores `invalidationReason` and
+  the previous acceptance, and audits `roe_invalidated`; testing resumes only after the operator
+  re-accepts. The Scope drawer shows the reason and, while the form is dirty, warns that the scope
+  must be saved and the RoE re-confirmed.
+- **The operating doctrine no longer tolerates a silent skip.** Agents are told to call
+  `pentest_rerun_failed` (or assign the result-validator worker) for a failed, timed-out, killed or
+  incomplete run, record the new run id, and state whether coverage is complete — instead of
+  retrying blindly or moving on.
+- **Version metadata.** `package.json`, `PLUGIN_VERSION`, the health endpoint (`1.8.0` / revision
+  `2026-12-02.2`), the SARIF default tool version, the install examples in `docs/INSTALL.md` and
+  `wiki/Installation.md`, the issue-template placeholder, the DETAIL verification heading and the
+  plugin-manager locale descriptions (en/ru) move to 1.8.0.
+
+### Fixed
+
+- **A web assessment can no longer report zero findings.** Each heuristic finding from
+  `pentest_web_assess` is now created as a real finding node (severity, CVSS/CWE/OWASP when known,
+  linked to the assessment fact and evidence, deduplicated per asset and capped at 20), so the
+  report shows what the assessment found. Failures in one heuristic cannot abort the assessment.
+- **One explicit OSINT enrichment no longer hides the rest of the board.** When a lookup returns
+  items, facts and asset discoveries are merged in rather than replaced, so a single target does not
+  collapse the engagement-wide OSINT view.
+- **Russian topology accessibility text uses plural forms.** The SVG `<desc>` built its summary
+  from the fixed `labels.counts` template, so Russian announced "1 узлов" while the visible counter
+  said "1 узел". It now calls `countsText(labels, model.lang, model.counts)`, matching the caption;
+  a regression test asserts "2 узла · 0 связей · 0 находок" and rejects "узлов ·".
+- **The historical changelog is intact.** The working tree had rewritten the 1.7.0 entry to the new
+  counters. It is restored to what 1.7.0 shipped — 65 tools, 879 cases, 878 passing — and only this
+  entry carries the 1.8 numbers.
+
+### Tests
+
+- **882 `node:test` cases: 881 passing, 0 failing, 1 environment-dependent skip** — the opt-in live
+  Docker check (`REDTEAM_DOCKER_TEST=1`). New cases: `test/engine.test.mjs` adds the saved-scope RoE
+  invalidation/re-acceptance case and the dnsx/katana/httpx argv sanitiser; `test/topology-report.test.mjs`
+  adds the Russian accessibility plural case. `test/plugin.test.mjs` and `test/tools.test.mjs` assert
+  the 66-tool surface; the 62-entry Kali and 40-entry OSINT catalogues, 31 playbooks, eight tabs and
+  six report formats are unchanged.
+
 ## [1.7.0] — 2026-12-02
 
 The authenticated-testing release: the agent can now log in, keep the session host-side and test
@@ -1071,7 +1151,8 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.4.0...v1.5.0

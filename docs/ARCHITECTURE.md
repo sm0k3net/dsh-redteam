@@ -46,7 +46,7 @@ A DSH plugin has two halves that are loaded and executed separately:
 │    │               auth-profiles · api-import · methodology · browser            │
 │    │               web-audit · api-pentest · api-fuzz · evidence · report        │
 │    │               docx/pdf · topology · bundle                                  │
-│    ├─ tools.js     registers 65 `pentest_*` tools on ctx.tools                   │
+│    ├─ tools.js     registers 66 `pentest_*` tools on ctx.tools                   │
 │    └─ api.js       registers `/dsh-redteam/*` routes on ctx.webServer            │
 └──────────────────────────────────────────────────────────────────────────────────┘
                                    ▲   HTTP + SSE (same origin)
@@ -111,7 +111,7 @@ programming errors throw.
 | `domain.js` | Vocabulary and rules: node types, edge kinds, the fixed phase order, statuses, transitions. |
 | `engine.js` | The heart: snapshot assembly, phase gates, node/edge operations, approval lifecycle, execution, evidence auto-capture, report orchestration, completion checklist. |
 | `scope.js` | `urlInScope` / `targetInScope`: host, domain (including subdomains), CIDR and exclusion matching, plus blocked schemes and metadata addresses. Also the pure scope-expansion planner: `classifyScopeTarget`, `planScopeExpansion`, `resolveScopeProposal`, `reconcileScopeExpansion` decide whether a discovered target is auto-applied or must wait as an operator proposal, and produce the audit record. |
-| `tools.js` | The 65 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
+| `tools.js` | The 66 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
 | `api.js` | The HTTP bridge (§7): routing, method allowlists, origin gate, body caps, error shaping, report download, SSE. |
 | `util.js` | Paths (`dshHome`, `redteamRoot`, `safeSessionId`), atomic JSON, bounded text, JSON response helpers. |
 | `i18n.js` | Host-side message dictionaries (en/ru). |
@@ -130,6 +130,16 @@ programming errors throw.
 | `api-fuzz.js` | Payload categories, parameter substitution across query/path/body/header, token-bucket rate limiting, anomaly detection against a baseline. |
 | `auth-profiles.js` | Pure authentication-profile model: `none`/`basic`/`bearer`/`header`/`cookie`/`form` kinds with aliases, validation caps, secret references (`env:`/`secret:`/`vault:`/`keychain:`/`ref:`), tolerant redaction (`redactProfile`, `redactAuthUrl`, `redactHeaders`), JWT/cookie expiry, header/cookie builders and dry-run `planLogin`/`planReplay`. No network, filesystem, clock or randomness. |
 | `api-import.js` | Pure Swagger/OpenAPI/Postman importer: source detection, a bounded YAML subset parser, endpoint/parameter extraction with caps, scope classification, credential-shaped URL redaction, and manual-endpoint normalisation/validation. Never sends a request. |
+
+`pentest_rerun_failed` is a thin engine composition over `execute`, not a second executor: it
+selects the recorded `failed`/`timeout`/`killed`/`cancelled` runs, applies the same
+`sanitizeToolArgs` repair plus timeout-pressure flags (`gobuster -t 2 --delay 200ms`,
+`nmap -T2 --max-rate 100`), doubles the budget (floor 30 s, cap 5 min) and calls the ordinary
+`execute` path, so scope, the category gate, Safe-mode approval, evidence capture and audit are
+the normal ones. `execute` itself runs `sanitizeToolArgs` before building the argv — dnsx gains the
+`dns-5000` wordlist, katana's `-k` and `httpx -v` with `-silent` are removed — and writes a
+`tool_args_corrected` audit entry whenever the argv changed. `pentest_deep_campaign` calls the same
+recovery function for up to two failed steps when more than 30 s of budget remains.
 
 ### Knowledge, evidence, reporting
 
@@ -451,10 +461,19 @@ These are the rules a pull request must not weaken, and each is covered by tests
     from stored state, capped at 48 nodes/80 edges, draws severity from linked findings and counts
     what it omits; it never fetches, never runs a layout that depends on time/randomness, and its
     SVG/PNG pair is an artifact beside the report, not a new source of truth.
+34. **A rerun is a new gated run, never a bypass.** `pentest_rerun_failed` re-enters `execute`, so
+    the same RoE, scope, argument-scope, category and approval checks apply; it attempts at most
+    five candidates once each, never rewrites the original run, and writes a new run, fact,
+    evidence record and audit entries. A missing binary, an out-of-scope refusal and an operator
+    denial are not retryable conditions.
+35. **Consent is bound to the boundary.** Accepting the RoE stores a normalised scope fingerprint;
+    a save, start or update that changes the scope clears the acceptance and audits
+    `roe_invalidated` until the operator re-accepts. An identical save and an automatic in-root
+    expansion leave it intact.
 
 ## 10. Testing
 
-`node --test test/*.test.mjs` runs 879 cases (878 passing, 0 failing, 1 environment-dependent skip) with
+`node --test test/*.test.mjs` runs 882 cases (881 passing, 0 failing, 1 environment-dependent skip) with
 only Node builtins: store atomicity and audit tail, phase gates and engine policy, tool schemas,
 wordlist resolution and AI generation with a fake model route, scope-AI parsing and validation,
 the skills registry and its ATT&CK/WSTG references, OSINT normalization and safety gates with fake
@@ -474,12 +493,13 @@ minimal React shim, and browser flows that skip gracefully when Chromium is abse
 Tests never touch the network or a real Kali container. The live Docker check
 (`test/docker-live.test.mjs`) runs only when `REDTEAM_DOCKER_TEST=1`; browser end-to-end cases skip
 when Chromium or their external demo target is unavailable. Skips are environment-dependent, not
-failures; the 1.7.0 release run has one (the opt-in Docker check) — the browser flow skips instead
+failures; the 1.8.0 release run has one (the opt-in Docker check) — the browser flow skips instead
 only when its external demo target is unreachable. The 1.7.0 suite adds the auth-profile and
 API-import modules (`api-auth`), report topology (`topology-report`) and the panel quality fixes
-(`ui-workflow`). `pentest_deep_campaign` is covered by the registration/schema contract and its
-engine entry points, not by a full behavioural campaign against a live estate; that is the first
-gap to close in the next test wave.
+(`ui-workflow`). The 1.8.0 suite adds the scope-change RoE invalidation, the argv-sanitiser and
+the Russian topology accessibility-plural cases, and asserts the 66-tool registration. `pentest_deep_campaign` is covered by the
+registration/schema contract and its engine entry points, not by a full behavioural campaign
+against a live estate; that is the first gap to close in the next test wave.
 
 ## 11. Extension points
 

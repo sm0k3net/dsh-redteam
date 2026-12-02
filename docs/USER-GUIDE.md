@@ -7,7 +7,8 @@ Everything the operator can do in the Red Team panel, in the order a real engage
 - [Panel anatomy](#panel-anatomy)
 - [Tabs](#tabs)
 - [Drawers](#drawers)
-- [Assurance and verification](#assurance-and-verification)
+- [Assurance and verification](#assurance-and-verification) (verification, identity, canaries,
+  retest, SARIF, [run recovery](#recovering-a-failed-run))
 - [Workflows](#workflows)
   (recon, web, API, [privilege escalation](#privilege-escalation-after-a-foothold),
   [shells](#authorized-shell-for-proof), [campaigns](#parallel-exploit-campaign), closing)
@@ -134,6 +135,10 @@ renders what is in the snapshot.
 - **Rows** — one per IP, CIDR, domain or hostname target with a kind badge, its identity fields
   (ASN, country, ISP/organisation, reverse DNS), reputation/blacklist entries, the sources that
   answered, when it was last updated, and a confidence indicator.
+- **Discovery board** — above the rows, four metrics (results, targets, sources, newly discovered
+  assets), a results-by-type bar list and a compact table of the newly discovered assets. Asset
+  nodes from Assets are merged into the board, and a discovered one carries a `NEW` badge; an
+  explicit lookup adds its results without hiding the rest of the board.
 - **Kind filter** — All / IP / CIDR / Domain / Hostname; counts update per filter.
 - **Connections** — related graph nodes (facts, assets, findings) for the selected target, so an
   OSINT result can be followed into the engagement.
@@ -248,9 +253,13 @@ CIDRs, domains, exclusions, assumptions and a confidence score. The draft is val
 only fills the fields for review — nothing is saved or applied until you press **Save**. It needs
 a configured Host model route; the request contains only the text you typed.
 
-Scope can be edited later; acceptance survives a scope edit, and both changes are audited. While
-the engagement is active, Save updates the authorized scope (bumping the version) instead of
-starting anything; while it is stopped or completed, restart from scratch to begin a new run.
+Scope can be edited later. A save whose targets, CIDRs, domains or exclusions differ from the
+accepted scope invalidates the acceptance — the drawer switches to a *Rules of Engagement require
+re-acceptance* banner with the reason and the previous acceptance time, and gated work refuses
+until you accept again. Re-saving an identical scope changes nothing, and every change is
+audited (`scope_updated` / `scope_saved`, `roe_invalidated`). While the engagement is active, Save
+updates the authorized scope (bumping the version) instead of starting anything; while it is
+stopped or completed, restart from scratch to begin a new run.
 
 **Scope proposals** lists what an agent discovered and asked to add. Each entry shows the target,
 its status (`pending`, `applied`, `rejected`), the root it matched or missed, the discovering
@@ -259,7 +268,8 @@ source (fact id, evidence id, note), confidence, reason and time. `pentest_scope
 outside-root ones, passive recon appends in-root subdomains to the scope directly. An expansion that sits inside an
 authorized target/CIDR/domain root is applied automatically and appears as `applied`; anything
 outside every root waits as `pending` until you press **Approve** or **Reject**. Exclusions and
-cloud-metadata endpoints are never expandable, and the RoE acceptance is not reset.
+cloud-metadata endpoints are never expandable, and an in-root expansion is not a re-scope: it keeps
+the current RoE acceptance (only a manual replacement or update invalidates it).
 
 **Stop** and **Restart from scratch** manage the engagement lifecycle:
 
@@ -477,6 +487,34 @@ budgets. The critic is deterministic: it returns `pass`, `warn` or `block` with 
 for unproven findings, phase gaps, open approvals, budget overruns, duplicate steps, destructive
 risk and scope flags. Every tool call except `pentest_plan` itself consumes one tool and an
 estimated token count; a hard overrun is reported, never silently clamped. The plan and critic are visible in the **Team** tab.
+
+### Recovering a failed run
+
+A run that ends `failed`, `timeout`, `killed` or `cancelled` stays in **Activity** with its exit
+code, stderr and hint. Instead of retrying the same command blindly, ask the agent to recover it;
+`pentest_rerun_failed` reads the recorded run and re-executes it once through the normal pipeline.
+
+- **What is corrected.** The same argv repair `pentest_exec` applies: a `dnsx -d` call gets the
+  bundled `dns-5000` wordlist, katana's unsupported `-k` is removed, and `httpx -silent` drops the
+  incompatible `-v`/`--verbose`. For a timeout, pressure is lowered (`gobuster -t 2 --delay 200ms`,
+  `nmap -T2 --max-rate 100`) and the timeout is doubled — floored at 30 seconds, capped at 5
+  minutes.
+- **Caps.** At most five runs per call (the newest candidates, or exactly the one named `runId`).
+  There is no retry loop: each candidate is attempted once, and a rerun that itself fails is
+  reported in the result instead of being retried again.
+- **What you see.** The original run is never rewritten; a new run id, fact, evidence record and
+  audit entries appear (`tool_rerun`, plus `tool_args_corrected` when argv changed), and the result
+  lists the original id, new id, corrections, status and exit code per attempt. Scope, category and
+  Safe-mode approval apply exactly as for a first run.
+- **When not to rerun.** A missing binary (`exit 126/127`) needs `pentest_install_tool` first; an
+  out-of-scope or denied command needs the scope fixed, not a retry; a run you cancelled on purpose
+  should stay cancelled; and an operator-denied approval must not be retried — resolve the cause in
+  the panel. If the target is unstable or a WAF is blocking, change the approach rather than
+  repeating the command.
+
+The deep campaign performs the same recovery pass itself: when steps end failed, timed-out or
+incomplete and more than 30 seconds of budget remain, it reruns up to two of them and reports the
+summary as `rerun` in its result.
 
 ## Workflows
 

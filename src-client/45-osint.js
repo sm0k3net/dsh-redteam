@@ -382,11 +382,33 @@ function osintCollect(snapshot) {
     if (osintArtifacts.length) items = osintArtifacts.map(function (entry, index) { return osintNormalizeItem(entry, index); }).filter(Boolean);
   }
 
+  // A single explicit enrichment must not hide facts/asset discoveries.
+  if (items.length) {
+    var extraFacts = osintGroupFacts(osintFactItems(s));
+    var explicitTargets = {};
+    items.forEach(function (item) { explicitTargets[String(item.target || '').toLowerCase()] = true; });
+    extraFacts.forEach(function (item) {
+      if (!explicitTargets[String(item.target || '').toLowerCase()]) items.push(item);
+    });
+  }
   if (!items.length) {
     var facts = osintFactItems(s);
     if (facts.length) items = osintGroupFacts(facts);
   }
-
+  var assetNodes = Array.isArray(s.nodes) ? s.nodes.filter(function (node) { return node && node.type === 'asset'; }) : [];
+  var assetSeen = {};
+  items.forEach(function (item) { assetSeen[String(item.target || '').toLowerCase()] = true; });
+  assetNodes.forEach(function (node, index) {
+    var value = String(node.asset || node.title || '').trim();
+    if (!value || assetSeen[value.toLowerCase()]) return
+    var meta = node.meta && typeof node.meta === 'object' ? node.meta : {};
+    var item = osintNormalizeItem({ id: 'asset-' + (node.id || index), asset: value, kind: 'hostname', source: meta.source || 'asset', updatedAt: node.lastSeen || node.createdAt, origin: meta.origin, firstSeen: meta.firstSeen, status: node.status }, index, 'hostname');
+    if (!item) return
+    item.origin = meta.origin || ''
+    item.newlyDiscovered = meta.origin === 'discovered' || node.isNew === true || meta.isNew === true
+    items.push(item)
+    assetSeen[value.toLowerCase()] = true
+  });
 
   var seen = {};
   items = items.filter(function (item) {
@@ -753,7 +775,8 @@ RT.components.OsintResults = function (props) {
     return OsintH('button', {
       key: 'card-' + item.id,
       type: 'button',
-      className: 'rt-osint-card',
+      className: 'rt-osint-card' + (item.newlyDiscovered ? ' rt-osint-new' : ''),
+      'data-new': item.newlyDiscovered ? 'true' : undefined,
       'data-selected': selectedId === item.id ? 'true' : 'false',
       title: item.target,
       'aria-label': [
@@ -769,7 +792,8 @@ RT.components.OsintResults = function (props) {
       OsintH('span', { className: 'rt-osint-card-head', key: 'head' },
         OsintH('span', { className: 'rt-osint-kind', style: { '--rt-osint-kind': color } },
           OsintH('i', { className: 'rt-osint-kind-dot', 'aria-hidden': 'true' }),
-          osintKindLabel(lang, item.kind)
+          osintKindLabel(lang, item.kind),
+          item.newlyDiscovered ? OsintH('span', { className: 'rt-osint-new-badge' }, 'NEW') : null
         ),
         osintConfidence(item.confidence)
           ? OsintH('span', { className: 'rt-osint-card-conf', key: 'conf' }, osintConfidence(item.confidence))
@@ -839,7 +863,57 @@ RT.components.OsintResults = function (props) {
     OsintH(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setFilter('all'); setSearch(''); } }, osintT(lang, 'osint.clearFilter', 'Clear filter'))
   ) : null;
 
+  var sourceCounts = {};
+  items.forEach(function (item) { (item.sources || []).forEach(function (source) { sourceCounts[source.name] = (sourceCounts[source.name] || 0) + 1; }); });
+  var newAssets = items.filter(function (item) { return item.newlyDiscovered; });
+  function metric(label, value) {
+    return OsintH('div', { className: 'rt-osint-metric', key: 'metric-' + label, style: { flex: '1 1 120px', padding: '8px 10px', border: '1px solid var(--rt-border, #30363d)', borderRadius: 8, background: 'var(--rt-surface, rgba(255,255,255,.02))' } },
+      OsintH('div', { style: { fontSize: 18, fontWeight: 700 } }, String(value)),
+      OsintH('div', { className: 'rt-dim', style: { fontSize: 11 } }, label)
+    );
+  }
+  var overview = items.length ? OsintH('div', { className: 'rt-osint-overview', key: 'overview', style: { display: 'flex', flexDirection: 'column', gap: 10, margin: '10px 0 14px' } },
+    OsintH('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 8 } },
+      metric('Results', items.length),
+      metric('Targets', targetCount),
+      metric('Sources', sourceCount),
+      metric('Newly discovered assets', newAssets.length)
+    ),
+    OsintH('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' } },
+      OsintH('div', { style: { flex: '1 1 280px' } },
+        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.byKind', 'Results by type')),
+        kinds.map(function (kind) {
+          var count = counts[kind] || 0;
+          var width = counts.all ? Math.max(2, Math.round((count / counts.all) * 100)) : 0;
+          return OsintH('div', { key: 'bar-' + kind, style: { display: 'flex', alignItems: 'center', gap: 8, margin: '3px 0' } },
+            OsintH('span', { style: { width: 68, fontSize: 11 } }, osintKindLabel(lang, kind)),
+            OsintH('span', { style: { flex: 1, height: 7, borderRadius: 4, background: 'var(--rt-border, #30363d)', overflow: 'hidden' } },
+              OsintH('span', { style: { display: 'block', width: width + '%', height: '100%', background: kindColor(kind) } })
+            ),
+            OsintH('b', { style: { fontSize: 11 } }, String(count))
+          );
+        })
+      ),
+      OsintH('div', { style: { flex: '1 1 320px' } },
+        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.newAssets', 'Newly discovered assets')),
+        newAssets.length ? OsintH('table', { style: { width: '100%', borderCollapse: 'collapse', fontSize: 11 } },
+          OsintH('thead', null, OsintH('tr', null,
+            OsintH('th', { style: { textAlign: 'left', padding: '3px 4px', borderBottom: '1px solid var(--rt-border, #30363d)' } }, osintT(lang, 'osint.asset', 'Asset')),
+            OsintH('th', { style: { textAlign: 'left', padding: '3px 4px', borderBottom: '1px solid var(--rt-border, #30363d)' } }, osintT(lang, 'osint.source', 'Source'))
+          )),
+          OsintH('tbody', null, newAssets.slice(0, 10).map(function (item, index) {
+            return OsintH('tr', { key: 'new-' + index },
+              OsintH('td', { style: { padding: '3px 4px', overflowWrap: 'anywhere' } }, item.target),
+              OsintH('td', { style: { padding: '3px 4px' } }, (item.sources && item.sources[0] && item.sources[0].name) || item.origin || '—')
+            );
+          }))
+        ) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.noNewAssets', 'No newly discovered assets recorded.'))
+      )
+    )
+  ) : null;
+
   var body = empty || OsintH('div', { className: 'rt-osint-body', key: 'body' },
+    overview,
     OsintH('div', { className: 'rt-osint-grid', key: 'grid', role: 'list', 'aria-label': osintT(lang, 'osint.results', 'OSINT results') },
       noMatch || cards
     ),

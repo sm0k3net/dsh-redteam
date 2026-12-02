@@ -57,12 +57,30 @@ Not the authoritative scope of a running engagement, and never the mode.
   applies the host automatically only when it is provably inside an authorized target/CIDR/domain
   root, together with the discovering fact/evidence. Anything outside every root becomes a
   `proposed` entry that the agent cannot resolve — the operator approves or rejects it in
-  Scope & RoE. Exclusions and cloud-metadata endpoints never expand, and the RoE acceptance is not
-  reset.
+  Scope & RoE. Exclusions and cloud-metadata endpoints never expand, and an in-root expansion does
+  not reset the RoE acceptance. A manual replacement or update that changes the boundary does
+  invalidate it (see the next two answers).
 - **Drafting a scope** is allowed through `pentest_save_scope` while the engagement is a draft:
   it saves name/client/scope with a version and an audit entry but does not start anything. On an
   active or stopped engagement the same call is refused.
 - **Mode changes** are operator-only in every case.
+
+## Why did the Rules of Engagement reset after I edited the scope?
+
+Because consent is bound to the boundary. Accepting the RoE stores a normalised fingerprint of the
+scope. If a save, start or update changes the targets, CIDRs, domains or exclusions, the engine
+clears `roe.accepted`, keeps the previous acceptance and the reason, audits `roe_invalidated`, and
+refuses gated work until you accept again. The Scope drawer shows the re-acceptance banner; saving
+an identical scope (or an automatic in-root discovery) leaves the acceptance untouched.
+
+## A tool run failed or timed out — should the agent just retry it?
+
+No. Blind retries are what the recovery path replaces. `pentest_rerun_failed` reads the recorded
+`failed`/`timeout`/`killed`/`cancelled` run, fixes the known argument mistakes (dnsx wordlist,
+katana flags, httpx verbosity), lowers pressure and doubles the timeout for a timeout (30 s–5 min),
+and re-runs up to five runs once each through the normal scoped, gated and audited path. A missing
+binary needs `pentest_install_tool`; an out-of-scope or operator-denied command must not be retried
+at all.
 
 ## Can a tool act outside the scope through its arguments?
 

@@ -100,6 +100,11 @@ blacklist signals, sources and timestamps, graph connections and confidence. A k
 between All, IP, CIDR, Domain and Hostname with counts. A field no source returned stays absent, and
 an empty engagement shows the next action. The **OSINT report** button in the tab writes the report.
 
+Since 1.8.0 the board also merges the engagement's asset nodes, marks discovered assets with a
+`NEW` badge, and opens with a summary: results, targets, sources, newly discovered assets, a
+results-by-type bar list and a compact table of the discoveries (first ten). One explicit lookup
+adds its rows instead of replacing the engagement-wide view.
+
 ## Safety gates
 
 - `osint.osintAllowlist` — when non-empty, only matching domains, IPs and e-mail domains can be

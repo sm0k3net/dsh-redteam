@@ -8,8 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tools](https://img.shields.io/badge/agent%20tools-65-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-879%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tools](https://img.shields.io/badge/agent%20tools-66-2f855a.svg)](docs/TOOLS.md)
+[![Tests](https://img.shields.io/badge/tests-882%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 [![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
@@ -24,7 +24,7 @@
 ---
 
 `dsh-redteam` turns DeepSeek Harness into an operator-controlled penetration-testing
-workbench. The agent gets 65 `pentest_*` tools; you get a native right-sidebar panel that
+workbench. The agent gets 66 `pentest_*` tools; you get a native right-sidebar panel that
 shows the engagement as it happens — phases, findings, command output, approvals, evidence
 and the final report. Both halves read and write the same store, so nothing the agent does is
 invisible and nothing you approve is unrecorded.
@@ -57,13 +57,14 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
 - **Scope & RoE gate** — targets, CIDRs, domains and exclusions; RoE acceptance with client,
   contact, dates and notes. Gated phases refuse to start before acceptance. An optional
   **Build scope with AI** panel turns one description into a draft for operator review; nothing
-  is applied without a save and a scope change is audited.
+  is applied without a save, a scope change is audited, and replacing or updating the scope
+  invalidates an accepted RoE until the operator confirms the new boundary.
 - **Safe scope expansion** — a host discovered during recon or OSINT is applied automatically,
   with its source fact/evidence, when it sits inside an authorized target/CIDR/domain root; a
   target outside every root becomes a pending proposal that only the operator can approve or
-  reject in the Scope drawer. Exclusions and cloud-metadata endpoints always win, and the RoE
-  acceptance is never reset. `pentest_scope_enrich` runs that pipeline over a whole domain root in
-  one call.
+  reject in the Scope drawer. Exclusions and cloud-metadata endpoints always win, an in-root
+  discovery keeps the current acceptance (it is not a re-scope), and `pentest_scope_enrich` runs
+  that pipeline over a whole domain root in one call.
 - **Live flow graph** — `Goal → Intent → Fact → Finding → Asset` with labelled `parent`,
   `yields`, `derived_from`, `proves` and `spawns` edges, type colours, zoom/pan/fit, phase
   filters and an inspector that shows the raw tool run behind any node.
@@ -82,6 +83,11 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   `afl++`).
 - **Degraded host mode** — if Docker is unreachable the executor falls back to tools already on
   `PATH` and the panel says so; installation never touches the host with `apt`.
+- **Failed-run recovery** — `pentest_rerun_failed` reads the recorded failed, timed-out or killed
+  runs, fixes the known argument mistakes (dnsx wordlist, katana flags, httpx verbosity), lowers
+  the pressure on a timeout and re-runs up to five through the normal scoped, gated and audited
+  path. The same argv repair happens before every `pentest_exec` call, and a deep campaign retries
+  its failed steps while budget remains, so recovery is a recorded step rather than a blind retry.
 - **Real browser** — isolated Chromium sessions per engagement: navigate, snapshot
   DOM/forms/links/scripts, click, fill, submit, evaluate JS, screenshot, inspect
   cookies/storage/network/console. Out-of-scope navigation is blocked at the document level.
@@ -347,9 +353,9 @@ Activity and Audit trails as it happens.
 
 ## Agent tools
 
-65 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
+66 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
 `add_goal`, `add_intent`, `add_fact`, `add_asset`, `add_finding`, `set_phase`,
-`update_engagement`, `complete_engagement`), execution (`exec`, `setup_toolbox`,
+`update_engagement`, `complete_engagement`), execution (`exec`, `rerun_failed`, `setup_toolbox`,
 `tool_inventory`, `install_tool`, `remove_tool`, `tool_search`), wordlists (`wordlists`,
 `resolve_wordlist`, `enhance_wordlist`, `wordlist_feedback`, `wordlist_adapt`), web & API
 (`browser`, `web_assess`, `api_discover`, `api_request`, `api_fuzz`, `api_import`,
@@ -414,7 +420,7 @@ lib/host/             Store, engine, Kali, wordlists, OSINT, skills, methodology
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 879 node:test cases (878 pass, 1 environment-dependent skip)
+test/                 882 node:test cases (881 pass, 1 environment-dependent skip)
 ```
 
 The architecture, module contracts and data model are in
@@ -427,7 +433,7 @@ The architecture, module contracts and data model are in
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Requirements, install, upgrade, uninstall, Docker access |
 | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end, including auth profiles, API import and the deep campaign |
-| [docs/TOOLS.md](docs/TOOLS.md) | The 65 agent tools with parameters and effects |
+| [docs/TOOLS.md](docs/TOOLS.md) | The 66 agent tools with parameters and effects |
 | [docs/PRIVESC.md](docs/PRIVESC.md) | Privilege-escalation checks, tools, delegation and evidence |
 | [docs/SHELLS.md](docs/SHELLS.md) | Authorized shell, listener, shellcoding and cleanup planning |
 | [docs/EXPLOIT-OPS.md](docs/EXPLOIT-OPS.md) | Parallel exploit campaign, fuzzing, PoC build and run/adapt lanes |
@@ -448,6 +454,7 @@ The architecture, module contracts and data model are in
 | [Website](https://sm0k3net.github.io/dsh-redteam/) | Project site, screenshots and the filterable [resource catalogue](https://sm0k3net.github.io/dsh-redteam/resources.html) |
 | [Guides](https://sm0k3net.github.io/dsh-redteam/guides/) | The 13-chapter field manual: install, scope, run, exploit, evidence, reports, bundle, team |
 | [docs/RESOURCES.md](docs/RESOURCES.md) | Every wordlist, tool, connector and methodology source in one tracked catalogue |
+| [RELEASE-NOTES-1.8.0.md](RELEASE-NOTES-1.8.0.md) | What changed in this release, with verification and known limitations |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## Contributing

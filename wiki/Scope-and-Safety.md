@@ -16,7 +16,7 @@ audit trail · evidence integrity · secrets and egress · operator responsibili
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (65 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
+| **Agent** (66 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -80,8 +80,13 @@ check the base URL, and OSINT requires an accepted RoE.
    `pentest_scope` + `target`: inside an authorized target/CIDR/domain root it is applied and audited
    with its discovering fact/evidence, outside every root it is a `proposed` entry that only the
    operator resolves in Scope & RoE. Exclusions and metadata endpoints are never expandable, and the
-   RoE acceptance survives.
-8. **Enrichment is passive and scope-checked.** `pentest_osint_enrich` never scans or connects to the
+   RoE acceptance survives an in-root expansion — only a manual replacement or update invalidates it.
+8. **A changed boundary needs new consent.** Acceptance records the scope version and a normalised
+   fingerprint. Saving, starting with or updating a scope whose targets/CIDRs/domains/exclusions
+   differ clears `roe.accepted`, keeps the previous acceptance and the reason, audits
+   `roe_invalidated`, and refuses gated work until the operator accepts again. Re-saving an identical
+   scope changes nothing.
+9. **Enrichment is passive and scope-checked.** `pentest_osint_enrich` never scans or connects to the
    target; it refuses an out-of-scope target (`out-of-scope`) unless `allowOutOfScope` is explicit,
    requires a scope when `osint.enforceOsintScope` is on (`scope-required`), and caps CIDR sampling.
 

@@ -45,7 +45,7 @@ docs/                     User, tool, configuration, safety, architecture and op
 | `lib/host/domain.js` | Phase, node, edge, category and status vocabulary plus the initial session state; dependency-free so everything can import it. |
 | `lib/host/store.js` | Durable per-session state: cached JSON documents, atomic writes, append-only audit JSONL, subscriptions. |
 | `lib/host/engine.js` | The engagement engine: phases and gates, graph mutations, execution with approvals, OSINT/browser/API/evidence orchestration, actions, snapshot. |
-| `lib/host/tools.js` | The 65 `pentest_*` tool definitions and their text output contract. |
+| `lib/host/tools.js` | The 66 `pentest_*` tool definitions and their text output contract. |
 | `lib/host/api.js` | The `/dsh-redteam` HTTP bridge: snapshot, actions, reports, wordlists, evidence and the SSE stream. |
 | `lib/host/kali.js` | Docker container lifecycle, catalogue, install/remove, executor with a strict host fallback. |
 | `lib/host/wordlists.js` | Bundled and custom lists, upload, resolve per runtime, preview, container sync. |
@@ -130,7 +130,7 @@ The package scripts wrap the same commands: `npm test`, `npm run test:docker` (w
 `REDTEAM_DOCKER_TEST=1`) and `npm run check` (both syntax checks plus the suite). No dependencies
 are installed for any of them.
 
-The suite currently holds **879 cases: 878 passing, 0 failing, 1 skipped** — the opt-in live Docker
+The suite currently holds **882 cases: 881 passing, 0 failing, 1 skipped** — the opt-in live Docker
 check. The browser flow passed on the verification host and skips only when Chromium or its
 external demo target is unavailable.
 Browser flows are skipped automatically when Chromium or their external demo target is unavailable.
@@ -138,10 +138,12 @@ A pure planner module gets its own `test/<module>.test.mjs` (as `privesc.js`, `s
 `exploit-ops.js` did in 1.4.0) and is wired into the guarded factory in `index.js`.
 
 A composite tool that orchestrates existing engine functions (as `pentest_scope_enrich`,
-`pentest_passive_recon`, `pentest_scan` and `pentest_api_spec` do since 1.6.0, and
-`pentest_deep_campaign` since 1.7.0) is three pieces: the definition in `tools.js`, a handler in
-`engine.js` that calls the primitives (never a new execution path), and an engine test for the
-behaviour it adds. Registration and schema are covered by `test/tools.test.mjs`. Pure protocol
+`pentest_passive_recon`, `pentest_scan` and `pentest_api_spec` do since 1.6.0,
+`pentest_deep_campaign` since 1.7.0 and `pentest_rerun_failed` since 1.8.0) is three pieces: the
+definition in `tools.js`, a handler in `engine.js` that calls the primitives (never a new execution
+path), and an engine test for the behaviour it adds. `pentest_rerun_failed` is the strictest case:
+it must re-enter `execute` rather than spawn anything itself, so scope, category, approval,
+evidence and audit stay on one path. Registration and schema are covered by `test/tools.test.mjs`. Pure protocol
 modules (`auth-profiles.js`, `api-import.js`, `topology.js`) get a dedicated suite;
 `pentest_deep_campaign` is covered at the engine-contract level and is the first gap to close with
 a live-estate campaign test.
