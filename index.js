@@ -459,6 +459,7 @@ export function apply(ctx, config = {}) {
     stopAgent: stopRedTeamAgent,
     skills,
     osint,
+    keys,
     reports,
     verifiers,
     identity,

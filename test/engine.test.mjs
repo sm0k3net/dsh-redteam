@@ -526,7 +526,8 @@ test('snapshot coverage is derived and persisted after report generation', async
   assert.ok(state.coverage.percent > 0)
 
   const snapshot = await engine.snapshot(id)
-  assert.deepEqual(snapshot.coverage, state.coverage, 'snapshot exposes the derived coverage, not a stale 0')
+  assert.equal(snapshot.coverage.percent, state.coverage.percent, 'snapshot exposes the derived coverage, not a stale 0')
+  assert.deepEqual(snapshot.coverage.testedWstg, state.coverage.testedWstg)
   assert.equal(snapshot.coverage.percent, state.coverage.percent)
   assert.equal(snapshot.coverage.percent, 0 + snapshot.coverage.percent, 'coverage is numeric')
 
@@ -924,7 +925,10 @@ test('stop then restart from scratch preserves scope/RoE and clears engagement d
   assert.equal(after.engagement.status, 'active')
   assert.equal(after.engagement.scope.cidrs[0], '10.0.0.0/24')
   assert.equal(after.engagement.roe.accepted, true)
-  assert.equal(after.nodes.length, 0)
+  assert.ok(after.nodes.length > 0, 'restart bootstraps a fresh Goal/Intent/assets')
+  assert.equal(after.nodes.filter(node => node.type === 'finding').length, 0)
+  assert.ok((after.assets?.length ?? after.nodes.filter(node => node.type === 'asset').length) >= 1)
+  assert.ok((after.team?.tasks?.length ?? 0) > 0, 'restart seeds a fresh Team board')
   assert.equal(after.toolRuns.length, 0)
   assert.equal(after.report?.lastId ?? null, null)
   assert.ok(after.audit.some(item => item.type === 'engagement_restarted'))

@@ -43,8 +43,8 @@ plugin, or set the same values when the plugin is added. Defaults below match
 | `defaultMode` | `safe` \| `default` | `default` | First-install security mode for a new engagement. `default` runs the full PTES chain inside the accepted RoE; `safe` gates exploitation-class actions on operator approval. A stored engagement keeps its own mode; this only seeds new ones. Only `safe` and `default` are accepted — anything else falls back to `default`. |
 | `publicBaseUrl` | string | `''` | Public origin used in generated OOB canary URLs (`https://host:port`); an http(s) URL, a path or a `host:port` value. Empty uses the live Web server origin, with a relative-path fallback for headless hosts. Set it when the target must reach DSH through a proxy or a different hostname. |
 
-1.6.0 adds **no new Host keys**. The composite workflows are per-call and per-engagement payload
-data, not configuration:
+1.7.0 adds **no new Host keys**. The authenticated-testing and deep-campaign behaviour is
+per-call and per-engagement payload data, not configuration:
 
 - `maxParallel` is a `pentest_team`/`pentest_plan` payload (default 4 for the auto plan, 3 for an
   explicit phase board, clamped to 8), and a task budget is `{ tools, tokens, minutes }` in the
@@ -61,6 +61,15 @@ data, not configuration:
   configured.
 - The background enrichment after **Start** (up to five authorized domains) is part of the panel
   start action; it adds no key and cannot be disabled without editing the client bundle.
+- `pentest_deep_campaign` takes `maxAssets` (clamped 3–60, default 25) and `budgetMs` (clamped
+  120 000–2 400 000 ms, default 900 000) per call; there is no global campaign setting.
+- `pentest_api_import` caps are fixed in code (4 MB document, 500 paths, 300 endpoints,
+  30 parameters, 100 skipped, 25 warnings); `pentest_api_endpoints` accepts at most 300 entries
+  per call. Neither has a configuration key.
+- Auth profiles are payloads, not settings: the profile fields (kind, username, token, login URL,
+  fields, MFA field, success check, expiry, extra headers) are stored per engagement in
+  `api.authProfile` (redacted) and in the credential seam under `AUTH_PROFILE_<id>`. There is no
+  `auth` block in `cordis.patch.yml`.
 
 ## Kali container
 
@@ -202,7 +211,18 @@ Values are never returned to the browser, never written to tool output, and neve
 audit trail. Set them from the OSINT drawer (which writes through the credential service when it
 is available) rather than committing them to a profile file.
 
-Services: `shodan`, `virustotal`, `crtsh` (keyless), `ipinfo`, `nvd`, `hunter`, `hibp`,
+Since 1.7.0 the store confirms a credential write with the provider's own `describe()` before it
+reports `source: "credentials"`. A provider that accepts a write it cannot describe (read-only or
+ambient-only) falls back to the 0600 key file, so the badge and the lookup agree; a provider whose
+getter throws is treated as absent for every operation. The file cache keys on mtime, ctime, inode
+and size, so an external edit is picked up without a restart.
+
+Web/API auth profiles use the same seam: the full profile is stored under `AUTH_PROFILE_<id>` and
+the engagement state keeps only the redacted copy. A profile secret may be a reference
+(`env:NAME`, `secret:path`, `vault:path`, `keychain:NAME`, `ref:name`) resolved only at use time;
+no reference is expanded at save time and none appears in the state.
+
+Services: `shodan`, `virustotal`, `crtsh` (keyless), `certspotter` (keyless), `ipinfo`, `nvd`, `hunter`, `hibp`,
 `abuseipdb`, `otx`, `securitytrails`, `censys`, `fofa`, `zoomeye`, `greynoise`, `emailrep`,
 `dehashed`, `leakcheck`, `github-advisories`, `exploitdb` (keyless when `searchsploit` is
 installed).

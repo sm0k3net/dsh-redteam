@@ -19,6 +19,12 @@ function rtRunState(run) {
   return 'failed'
 }
 
+/** Queued work that a worker already picked up counts as active. */
+function rtRunActive(status) {
+  var value = String(status || '').toLowerCase()
+  return value === 'in_progress' || value === 'in-progress' || value === 'running' || value === 'active' || value === 'review'
+}
+
 /** Clear label for a raw engine status, tolerant of statuses this UI predates. */
 function rtRunStatusLabel(lang, status) {
   var key = 'activity.status.' + String(status || 'pending')
@@ -68,7 +74,8 @@ function rtPlannedRuns(snapshot, lang) {
       phase: String(item.phase || ''),
       target: String(item.target || ''),
       workerId: String(item.workerId || item.owner || 'root'),
-      status: 'pending',
+      status: String(item.status || 'pending'),
+      active: rtRunActive(item.status),
       planned: true,
       state: 'planned',
       source: 'plannedRuns',
@@ -87,7 +94,8 @@ function rtPlannedRuns(snapshot, lang) {
         phase: String(step.phase || ''),
         target: '',
         workerId: String(step.owner || 'root'),
-        status: 'pending',
+        status: String(step.status || 'pending'),
+        active: rtRunActive(step.status),
         planned: true,
         state: 'planned',
         source: 'plan',
@@ -108,7 +116,8 @@ function rtPlannedRuns(snapshot, lang) {
       phase: String(task.phase || ''),
       target: String(task.target || ''),
       workerId: String(task.owner || task.role || 'root'),
-      status: 'pending',
+      status: String(task.status || 'pending'),
+      active: rtRunActive(task.status),
       planned: true,
       state: 'planned',
       source: 'team',
@@ -117,6 +126,21 @@ function rtPlannedRuns(snapshot, lang) {
     })
   })
   return out.slice(0, 80)
+}
+
+/**
+ * Planned work is low-signal until something is moving, so its group starts
+ * collapsed unless a run is active; finished groups stay closed and only their
+ * latest entry is previewed. The operator can always toggle a group open.
+ */
+function rtActivityDefaultCollapsed(items, counts) {
+  var active = (counts.running || 0) > 0
+  if (!active) {
+    for (var index = 0; index < items.length; index += 1) {
+      if (items[index] && items[index].active) { active = true; break }
+    }
+  }
+  return { planned: !active, running: false, completed: true, failed: true }
 }
 
 /** Activity rows in display order: planned work first, then newest real runs. */
@@ -548,8 +572,8 @@ RT.components.Activity = function (props) {
   var groupHook = RT.React.useState('phase')
   var groupBy = groupHook[0]
   var setGroupBy = groupHook[1]
-  var collapsedHook = RT.React.useState({})
-  var collapsed = collapsedHook[0]
+  var collapsedHook = RT.React.useState(null)
+  var collapsedOverride = collapsedHook[0]
   var setCollapsed = collapsedHook[1]
   var allItems = rtActivityItems(s, lang)
   var baseItems = allItems.filter(function (item) {
@@ -576,6 +600,7 @@ RT.components.Activity = function (props) {
     if (item.workerId && workers.indexOf(item.workerId) < 0) workers.push(item.workerId)
   })
   var filtersActive = Boolean(phaseFilter || toolFilter || workerFilter || stateFilter !== 'all')
+  var collapsed = collapsedOverride || rtActivityDefaultCollapsed(baseItems, counts)
 
   function toggleGroup(key) {
     var next = Object.assign({}, collapsed)
@@ -619,23 +644,42 @@ RT.components.Activity = function (props) {
       if (!Object.prototype.hasOwnProperty.call(sub, key)) { sub[key] = []; order.push(key) }
       sub[key].push(item)
     })
+    var head = h20('button', {
+      type: 'button',
+      className: 'rt-activity-group-head',
+      'aria-expanded': !isCollapsed,
+      'aria-controls': bodyId,
+      title: t20(lang, isCollapsed ? 'activity.expandGroup' : 'activity.collapseGroup'),
+      onClick: function () { toggleGroup(state) },
+    },
+      h20('span', { className: 'rt-activity-state-dot ' + state }),
+      h20('strong', null, t20(lang, 'activity.group.' + state)),
+      h20('span', { className: 'rt-activity-group-count' }, String(list.length)),
+      h20('span', { className: 'rt-spacer' }),
+      h20('span', { className: 'rt-dim', style: { fontSize: 11, transform: isCollapsed ? 'none' : 'rotate(90deg)' } },
+        h20(RT.Icon, { name: 'chevron', size: 11 })),
+    )
+    /* A collapsed group still previews its newest row so the state group is not
+       a blind box: the header count, the latest entry and an explicit way back
+       into the full list stay reachable with a single Tab stop. */
+    if (isCollapsed) {
+      return h20('div', { key: state, className: 'rt-activity-group', 'data-state': state, 'data-collapsed': 'true' },
+        head,
+        h20('div', { className: 'rt-activity-preview', id: bodyId },
+          list.slice(0, 1).map(renderRow),
+          h20('div', { className: 'rt-activity-preview-note' }, t20(lang, 'activity.latestOnly')),
+          h20('button', {
+            type: 'button',
+            className: 'rt-activity-showall',
+            onClick: function () { toggleGroup(state) },
+            title: t20(lang, 'activity.showAll', { n: list.length }),
+          }, t20(lang, 'activity.showAll', { n: list.length }), h20(RT.Icon, { name: 'chevron', size: 11 })),
+        ),
+      )
+    }
     return h20('div', { key: state, className: 'rt-activity-group', 'data-state': state },
-      h20('button', {
-        type: 'button',
-        className: 'rt-activity-group-head',
-        'aria-expanded': !isCollapsed,
-        'aria-controls': bodyId,
-        title: t20(lang, isCollapsed ? 'activity.expandGroup' : 'activity.collapseGroup'),
-        onClick: function () { toggleGroup(state) },
-      },
-        h20('span', { className: 'rt-activity-state-dot ' + state }),
-        h20('strong', null, t20(lang, 'activity.group.' + state)),
-        h20('span', { className: 'rt-activity-group-count' }, String(list.length)),
-        h20('span', { className: 'rt-spacer' }),
-        h20('span', { className: 'rt-dim', style: { fontSize: 11, transform: isCollapsed ? 'none' : 'rotate(90deg)' } },
-          h20(RT.Icon, { name: 'chevron', size: 11 })),
-      ),
-      isCollapsed ? null : h20('div', { className: 'rt-activity-group-body', id: bodyId },
+      head,
+      h20('div', { className: 'rt-activity-group-body', id: bodyId },
         groupBy === 'none'
           ? list.map(renderRow)
           : order.map(function (key) {
@@ -738,7 +782,8 @@ RT.components.Activity = function (props) {
     countsLine,
     h20('div', { className: 'rt-activity-groups' },
       counts.planned > 0
-        ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(lang, 'activity.plannedHint'))
+        ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } },
+          t20(lang, collapsed.planned ? 'activity.plannedCollapsed' : 'activity.plannedHint'))
         : null,
       RT_ACTIVITY_STATES.map(renderGroup),
     ),
@@ -1054,6 +1099,12 @@ RT.components.Assets = function (props) {
         onSelect: props.onSelect,
       })
     : null
+  var detailHook = RT.React.useState(null)
+  var detail = detailHook[0]
+  var setDetail = detailHook[1]
+  var copiedHook = RT.React.useState(false)
+  var copied = copiedHook[0]
+  var setCopied = copiedHook[1]
 
   // Track assets that appeared after the first snapshot so truly new
   // discoveries stand out without a reload; explicit meta flags win.
@@ -1091,6 +1142,180 @@ RT.components.Assets = function (props) {
     if (node.factId) bits.push(t20(lang, 'assets.fact', { id: String(node.factId) }))
     if (node.toolRunId) bits.push('run ' + RT.fmt.shortId(node.toolRunId))
     return bits.length ? bits.join(' · ') : t20(lang, 'assets.noSource')
+  }
+
+  function openDetail(entry) {
+    if (!entry) return
+    setCopied(false)
+    setDetail(entry)
+  }
+
+  function linkedRecords(snapshot, entry) {
+    var meta = entry.meta || {}
+    var node = entry.node || {}
+    function list(value) {
+      if (Array.isArray(value)) return value
+      if (value === undefined || value === null || value === '') return []
+      return [value]
+    }
+    function unique(values) {
+      var seen = {}
+      return values.filter(function (value) {
+        if (value === undefined || value === null || value === '') return false
+        var key = String(value)
+        if (seen[key]) return false
+        seen[key] = true
+        return true
+      })
+    }
+    var nodes = Array.isArray(snapshot.nodes) ? snapshot.nodes : []
+    var evidenceItems = Array.isArray(snapshot.evidence) ? snapshot.evidence : (snapshot.evidence && Array.isArray(snapshot.evidence.items) ? snapshot.evidence.items : [])
+    function findNode(type, id) {
+      for (var index = 0; index < nodes.length; index += 1) {
+        if (nodes[index] && nodes[index].type === type && String(nodes[index].id) === String(id)) return nodes[index]
+      }
+      return null
+    }
+    function idsOf(item) {
+      var itemMeta = item && item.meta && typeof item.meta === 'object' ? item.meta : {}
+      return list(item && item.evidenceIds).concat(list(item && item.evidenceId), list(itemMeta.evidenceIds), list(itemMeta.evidenceId))
+    }
+    var factIds = list(meta.factIds).concat(list(meta.factId), list(node.factId))
+    var factNodes = unique(factIds).map(function (id) { return findNode('fact', id) }).filter(Boolean)
+    var assetValues = unique([node.asset, node.title, meta.target, meta.value, node.value].map(function (value) {
+      return value === undefined || value === null ? '' : String(value)
+    })).filter(Boolean)
+    function naked(value) {
+      return String(value || '').trim().toLowerCase().replace(/^[a-z][a-z0-9+.-]*:\/\//, '').replace(/\/:?\d+$/, '').replace(/\/.*$/, '').replace(/\.$/, '')
+    }
+    nodes.forEach(function (candidate) {
+      if (!candidate || candidate.type !== 'fact') return
+      if (factNodes.indexOf(candidate) >= 0) return
+      var candidateValues = [candidate.asset, candidate.meta && candidate.meta.target]
+      if (assetValues.some(function (value) { return candidateValues.some(function (other) { return other && (String(other) === value || naked(other) === naked(value)) }) })) factNodes.push(candidate)
+    })
+    /* Findings point at assets by value ("https://app.test:443"), not only by
+       id, so the detail view also matches findings whose `asset` is this asset. */
+    var findingIds = list(meta.findingIds).concat(list(meta.findingId), list(node.findingId))
+    var findingNodes = unique(findingIds).map(function (id) { return findNode('finding', id) }).filter(Boolean)
+    nodes.forEach(function (candidate) {
+      if (!candidate || candidate.type !== 'finding') return
+      if (findingNodes.indexOf(candidate) >= 0) return
+      var candidateValues = [candidate.asset, candidate.title]
+      if (candidate.meta && typeof candidate.meta === 'object') candidateValues.push(candidate.meta.asset, candidate.meta.target)
+      var matches = assetValues.some(function (value) {
+        return candidateValues.some(function (candidateValue) {
+          return candidateValue !== undefined && candidateValue !== null && (String(candidateValue) === value || naked(candidateValue) === naked(value))
+        })
+      })
+      if (matches) findingNodes.push(candidate)
+    })
+    var evidenceIds = list(meta.evidenceIds).concat(list(meta.evidenceId), list(node.evidenceId))
+    evidenceItems.forEach(function (item) {
+      if (!item || !item.id) return
+      var target = item.target || (item.meta && item.meta.target)
+      if (target && assetValues.some(function (value) { return String(target) === value || naked(target) === naked(value) })) evidenceIds.push(item.id)
+    })
+    factNodes.forEach(function (fact) { evidenceIds = evidenceIds.concat(idsOf(fact)) })
+    findingNodes.forEach(function (finding) { evidenceIds = evidenceIds.concat(idsOf(finding)) })
+    function describeEvidence(id) {
+      var match = null
+      for (var index = 0; index < evidenceItems.length; index += 1) {
+        if (evidenceItems[index] && String(evidenceItems[index].id) === String(id)) { match = evidenceItems[index]; break }
+      }
+      return { id: String(id), title: match ? String(match.title || match.kind || id) : '', found: Boolean(match) }
+    }
+    function describe(type, item) {
+      return { id: String(item.id), title: String(item.title || item.asset || item.id), found: true }
+    }
+    return {
+      facts: factNodes.map(function (item) { return describe('fact', item) }),
+      findings: findingNodes.map(function (item) { return describe('finding', item) }),
+      evidence: unique(evidenceIds).map(describeEvidence),
+    }
+  }
+
+  function field(label, value) {
+    if (value === undefined || value === null || value === '') return null
+    return h20('div', { className: 'rt-asset-field', key: 'f-' + label },
+      h20('span', null, label),
+      h20('span', null, String(value)),
+    )
+  }
+
+  function linkList(label, rows) {
+    if (!rows || rows.length === 0) return null
+    return h20('div', { className: 'rt-asset-links' },
+      h20('div', { className: 'rt-section-title', style: { margin: 0, fontSize: 11 } }, label),
+      rows.map(function (row) {
+        return h20('div', { className: 'rt-asset-link', key: label + '-' + row.id },
+          h20(RT.Icon, { name: row.found ? 'check' : 'dot', size: 11 }),
+          h20('span', { className: 'rt-mono', style: { fontSize: 11 } }, row.id),
+          row.title ? h20('span', { className: 'rt-dim', style: { minWidth: 0, overflowWrap: 'anywhere' } }, row.title) : null,
+        )
+      }),
+    )
+  }
+
+  function detailModal(entry) {
+    if (!entry) return null
+    var node = entry.node || {}
+    var meta = entry.meta || {}
+    var links = linkedRecords(s, entry)
+    var hasLinks = links.facts.length + links.findings.length + links.evidence.length > 0
+    var value = String(node.asset || node.title || '')
+    var extraKeys = Object.keys(meta).filter(function (key) {
+      return ['kind', 'type', 'origin', 'firstSeen', 'lastSeen', 'discoveredAt', 'isNew', 'new', 'service', 'port', 'technology', 'factId', 'factIds', 'evidenceId', 'evidenceIds', 'findingId', 'findingIds', 'source', 'target', 'detail', 'cidr'].indexOf(key) < 0
+    })
+    return h20(RT.Modal, {
+      title: t20(lang, 'assets.detailTitle') + ' · ' + String(node.title || value || entry.kind),
+      width: 520,
+      onClose: function () { setDetail(null) },
+    },
+      h20('div', { className: 'rt-asset-detail' },
+        h20('div', { className: 'rt-asset-value' },
+          h20('span', null, value),
+          h20(RT.Btn, {
+            size: 'sm',
+            variant: 'ghost',
+            title: t20(lang, 'assets.copyValue'),
+            ariaLabel: t20(lang, 'assets.copyValue'),
+            onClick: function () {
+              RT.copyText(value).then(function (ok) { if (ok) setCopied(true) })
+            },
+          }, h20(RT.Icon, { name: 'copy', size: 12 }), copied ? t20(lang, 'common.copied') : t20(lang, 'common.copy')),
+        ),
+        h20('div', { className: 'rt-asset-grid' },
+          field(t20(lang, 'assets.kind'), entry.kind),
+          field(t20(lang, 'assets.origin'), t20(lang, 'assets.origin.' + entry.origin)),
+          field(t20(lang, 'assets.newBadge'), entry.isNew ? t20(lang, 'common.yes') : t20(lang, 'common.no')),
+          field(t20(lang, 'assets.phase'), node.phase ? t20(lang, 'phase.' + node.phase) : ''),
+          field(t20(lang, 'assets.firstSeen'), entry.firstSeen ? RT.fmt.time(entry.firstSeen) : ''),
+          field(t20(lang, 'assets.lastSeen'), entry.lastSeen ? RT.fmt.time(entry.lastSeen) : ''),
+          field(t20(lang, 'assets.source'), entry.source),
+          field(t20(lang, 'assets.nodeId'), node.id),
+          field(t20(lang, 'assets.target'), meta.target || node.target),
+          field(t20(lang, 'team.owner'), node.owner),
+          field('Service', meta.service),
+          field('Port', meta.port),
+          field('Technology', meta.technology),
+        ),
+        h20('div', { className: 'rt-section-title', style: { margin: 0 } }, t20(lang, 'assets.linked')),
+        !hasLinks ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(lang, 'assets.noLinks')) : null,
+        linkList(t20(lang, 'assets.linkedFacts'), links.facts),
+        linkList(t20(lang, 'assets.linkedFindings'), links.findings),
+        linkList(t20(lang, 'assets.linkedEvidence'), links.evidence),
+        extraKeys.length > 0 ? h20('div', null,
+          h20('div', { className: 'rt-section-title', style: { margin: 0 } }, t20(lang, 'assets.meta')),
+          h20('pre', { className: 'rt-code', style: { maxHeight: 180, whiteSpace: 'pre-wrap', fontSize: 11 } },
+            extraKeys.map(function (key) {
+              var raw = meta[key]
+              return key + ': ' + (raw && typeof raw === 'object' ? JSON.stringify(raw) : String(raw))
+            }).join('\n')),
+        ) : null,
+        meta.detail ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }, String(meta.detail)) : null,
+      ),
+    )
   }
 
   var now = Date.now()
@@ -1222,6 +1447,16 @@ RT.components.Assets = function (props) {
       className: 'rt-item rt-asset-card',
       'data-origin': entry.origin,
       'data-new': entry.isNew ? 'true' : undefined,
+      role: 'button',
+      tabIndex: 0,
+      'aria-label': t20(lang, 'assets.openDetail') + ': ' + String(node.title || node.asset || entry.kind),
+      onClick: function () { openDetail(entry) },
+      onKeyDown: function (event) {
+        if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+          event.preventDefault()
+          openDetail(entry)
+        }
+      },
     },
       h20('div', { className: 'rt-row', style: { alignItems: 'center' } },
         h20('span', { className: 'rt-origin-badge', 'data-origin': entry.origin, title: t20(lang, 'assets.origin') },
@@ -1230,6 +1465,7 @@ RT.components.Assets = function (props) {
         h20('strong', { style: { fontSize: 12.5, overflowWrap: 'anywhere' } }, node.title),
         h20('span', { className: 'rt-spacer' }),
         h20('span', { className: 'rt-chip' }, entry.kind),
+        h20('span', { className: 'rt-asset-open' }, t20(lang, 'common.details')),
       ),
       h20('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-all' } }, node.asset || ''),
       h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } },
@@ -1246,7 +1482,7 @@ RT.components.Assets = function (props) {
         h20('span', { className: 'rt-asset-source', title: t20(lang, 'assets.source') }, entry.source),
       ),
     )
-  }))
+  }), detailModal(detail))
 }
 
 /* -------------------------------- approvals ------------------------------- */

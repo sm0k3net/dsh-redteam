@@ -1,6 +1,6 @@
 # Offensive-security skills and playbooks
 
-`lib/host/skills.js` ships 30 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&CK.
+`lib/host/skills.js` ships 31 curated playbooks grounded in PTES, OWASP WSTG and MITRE ATT&CK.
 They are advisory, not an execution engine: every step still runs through scoped tools, the
 DEFAULT/SAFE gate and evidence capture.
 
@@ -20,7 +20,7 @@ Each skill carries `objective`, `whenToUse`, `prerequisites`, bounded `steps`, `
 |---|---|
 | pre-engagement/recon | scope & authorization, passive footprint, subdomain/DNS mapping, OSINT exposure |
 | enumeration | port/service, web/API inventory, AD/LDAP, cloud metadata |
-| vulnerability analysis | web/API testing, auth/session, injection, exposed secrets, template validation, scan coverage (`web-scan-coverage`, `api-scan-coverage`), second opinion (`second-opinion-verifier`), scan quality (`scan-rerun-quality-gate`), anti-automation/captcha (`anti-automation-verification`) |
+| vulnerability analysis | web/API testing, auth/session, injection, exposed secrets, template validation, scan coverage (`web-scan-coverage`, `api-scan-coverage`), second opinion (`second-opinion-verifier`), scan quality (`scan-rerun-quality-gate`), anti-automation/captcha (`anti-automation-verification`), web business logic (`business-logic-web`) |
 | exploitation | proof-of-impact workflow, safe validation, evidence capture, exploit search and chaining (`exploit-search-and-chaining`), authorized shells/listeners, shellcode lab safety |
 | privilege escalation | Linux/Windows proof, container/ADCS paths, AD certificate paths, cloud role escalation |
 | lateral movement | pivot/relay proof, session hygiene, scope checks |
@@ -55,6 +55,12 @@ Since 1.6.0 the executable counterpart exists for four of the five: `pentest_sca
 incomplete runs instead of claiming coverage and retries once at a lower rate after a WAF/429
 symptom. `cloud` and `ad` remain doctrine — they describe the tools, rate and evidence a lane
 should use, not a command the engine will run for you. See [TOOLS.md](TOOLS.md#pentest_scan).
+
+## Playbooks added in 1.7.0 (30 → 31)
+
+| Skill | Phase | Purpose |
+|---|---|---|
+| `business-logic-web` | vulnerability-analysis | Test workflows rather than signatures: map states, roles and object ids; replay steps out of order and swap roles/objects; test quantity, price, negative values, coupon reuse and rounding with test data; run a small bounded race window and check idempotency; compare server-side authorization, not UI visibility. Evidence: matched request pairs, before/after state, the violated invariant and cleanup. WSTG-BUSL-01/02, WSTG-ATHZ-02, ATT&CK T1078/T1190. Stops on real customer data, real money movement, missing test accounts or a rate/state change that could affect other users. |
 
 ## Playbooks added in 1.6.0 (29 → 30)
 

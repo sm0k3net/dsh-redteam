@@ -180,6 +180,22 @@ Result QC (`classifyResult`, `rerunRequest`) is module-level in 1.5.0; the engin
 | `outside the engagement scope` from `pentest_exec` | An address in the tool's arguments is not in scope | Pass an in-scope `target`/arguments, or have the operator expand the scope deliberately; host files are refused by design. |
 | `Host runtime is disabled by configuration` | `allowHostFallback: false` | Start Docker and use the container, or set `allowHostFallback: true`. |
 
+## Auth, import and the deep campaign
+
+| Symptom | Fix |
+|---|---|
+| `invalid-auth-profile` | A required field is missing: form needs `loginUrl` + username/password; header needs name + value; cookie needs at least one cookie. The detail names the field. |
+| `secret-write-failed` | The credential seam refused the write. The profile is not saved and the previous one is untouched; check the plugin log and the `credentials` service. |
+| Badge stays "not configured" after a save | Press **Refresh**; the badge follows the Host snapshot, not the write's promise. |
+| `no-auth-profile` / `not-a-login-profile` | Save the profile again, or note that only `form` profiles are replayed. |
+| `login-rejected` | Wrong credentials/field names, or MFA refused. There is deliberately no retry. |
+| `login-without-session` | The check passed but no `Set-Cookie` was captured; the app may set the session in a JSON body. Use the browser and save a `cookie` profile. |
+| `unrecognized-document` / `parse-failed` | The import supports OpenAPI 3.x, Swagger 2 and Postman v2.1 only; the YAML parser is a bounded subset — convert to JSON if needed. A 4 MB limit applies. |
+| Import preview shows every endpoint as out of scope | The document's hosts are outside the accepted scope; add them only if they are genuinely authorized. |
+| `deep-campaign-running` | One campaign per session. Poll `pentest_state` → `deepCampaign`; queue the next one after it finishes. |
+| Deep campaign has a high `incomplete` count | Read the step ledger and rerun the named tool with corrected argv/wordlists; raise `budgetMs` or `maxAssets` for a larger estate. |
+| A cancelled Docker run keeps scanning | 1.7.0 kills the in-container process tree (`killRemote`) under the in-container `timeout`; if an older run persists, restart the container and confirm the run is marked killed. |
+
 ## Collect diagnostics
 
 Attach these to an issue; they answer most questions without a round trip.

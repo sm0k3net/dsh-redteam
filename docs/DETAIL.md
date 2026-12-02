@@ -37,7 +37,7 @@ change, finding and approval the agent performs appears live in the sidebar.
 - **Wordlists** — bundled compact lists for directories, DNS, passwords, usernames, LFI, SQLi,
   XSS and API endpoints, plus operator uploads. The agent resolves a category to the path the
   active runtime can use (`pentest_resolve_wordlist`).
-- **OSINT** — 39 connectors across recon, exposure, identity, vulnerabilities, exploits,
+- **OSINT** — 40 connectors across recon, exposure, identity, vulnerabilities, exploits,
   breach/leak and dark-web groups (Shodan, VirusTotal, crt.sh, NVD, HIBP/Pwned Passwords,
   SecurityTrails, DeHashed, LeakCheck, LeakIX, Ahmia, urlscan, Wayback, RDAP, Team Cymru,
   Spamhaus ZEN, URLhaus and more). Results become fact nodes; keys are stored by the Host
@@ -56,7 +56,7 @@ change, finding and approval the agent performs appears live in the sidebar.
   out-of-scope targets, caps CIDR samples (16 by default, 256 hard cap) and refuses IPv6 blocks
   wider than /120. `pentest_osint_report` renders that evidence as a standalone Markdown, HTML or
   JSON deliverable (`lib/host/osint-report.js`), secret-scrubbed and deterministic.
-- **Offensive skills** — 20 auditable playbooks with phase, objective, steps, tools, evidence
+- **Offensive skills** — 31 auditable playbooks with phase, objective, steps, tools, evidence
   requirements, stop conditions and validated ATT&CK/WSTG references, exposed to the agent as
   `pentest_skills` (list/get/recommend). The library never executes a tool.
 - **Methodology knowledge base** — PTES, OWASP WSTG v4.2, OWASP Top 10 (Web 2021, API 2023,
@@ -270,17 +270,19 @@ returned to the browser and never appear in tool output or the audit trail.
 `pentest_identity`, `pentest_oob`, `pentest_sarif`, `pentest_retest`, `pentest_plan`,
 `pentest_team`, `pentest_exploitation`, `pentest_osint_enrich`, `pentest_osint_report`,
 `pentest_privesc`, `pentest_shell`, `pentest_exploit_campaign`, `pentest_save_scope`,
-`pentest_scope_enrich`, `pentest_passive_recon`, `pentest_scan`, `pentest_api_spec`
+`pentest_scope_enrich`, `pentest_passive_recon`, `pentest_scan`, `pentest_api_spec`,
+`pentest_deep_campaign`, `pentest_auth_set`, `pentest_auth_login`, `pentest_auth_clear`,
+`pentest_api_import`, `pentest_api_endpoints`
 
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
-## Verification (1.6.0)
+## Verification (1.7.0)
 
-Version 1.6.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
-baseline and the 1.6 test suite is the automated evidence for this release:
+Version 1.7.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.7 test suite is the automated evidence for this release:
 
-- installation and activation, all 59 `pentest_*` tools registered and reachable;
+- installation and activation, all 65 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
@@ -298,7 +300,17 @@ baseline and the 1.6 test suite is the automated evidence for this release:
 - an evidence run that captured HTTP exchanges and screenshots, produced a SHA-256 ZIP package and
   included the evidence register in a report;
 - a hardened `dsh-redteam-kali` container running nmap, gobuster and Metasploit with
-  `runtime: docker`, where the Metasploit call blocked in Safe mode until the operator approved it.
+  `runtime: docker`, where the Metasploit call blocked in Safe mode until the operator approved it;
+- an authenticated flow: a saved form profile whose secret lives only in the credential seam, one
+  login replay that captures cookies, a redacted profile in the snapshot, and the stored headers
+  applied automatically to `pentest_api_request`, `pentest_api_discover` and
+  `pentest_web_assess`;
+- an API import preview that classifies in-scope and out-of-scope operations without a request, a
+  commit that stores only the selected ones, and a manual endpoint batch with a rejection;
+- a deep campaign over a lab domain that discovers, probes, assesses and records coverage and
+  incomplete steps in `deepCampaign`;
+- a report in every format carrying the attack-surface topology, with `<stem>-topology.svg`/`.png`
+  beside it.
 
 The 1.2 automated suite additionally exercises deterministic verification of a stored finding
 (`pentest_verify`, confirmed verdict, checks and optional `unverified → verified` promotion), an
@@ -307,12 +319,22 @@ redaction in the snapshot/audit, SARIF 2.1.0 export and its presence in the bund
 and evaluation that never changes a finding to `exploited`, and a plan/team board with a delegation
 prompt, focus, reassign and handoff.
 
+The 1.7 automated suite adds the authenticated-testing surface: `api-auth` (27 cases) covers the
+six auth kinds, alias normalisation, validation caps, secret references, redaction of values, URL
+parameters, cookies and sensitive headers, JWT/cookie expiry, dry-run login/replay planning, the
+MFA requirement, OpenAPI/Swagger/Postman detection and parsing, scope classification, redaction,
+manual-endpoint validation and batching. `topology-report` (14 cases) covers the topology model,
+deterministic layout, SVG scene, PNG rasteriser and the report wiring in all formats.
+`ui-workflow` (8 cases) covers Activity collapse/preview, Audit search/group/export, Team summary,
+dependency and critic help, the Report action bar, the asset detail modal and the API drawer's
+auth/import/manual forms. The suite asserts the 65-tool surface and the 62-entry Kali catalogue.
+
 The 1.6 automated suite adds the composite surface: the OpenAPI builder turns two stored discovery
 endpoints into `/api/items/{id}` and `/api/login` with the method preserved per path, the 59-tool
 registration is asserted by `test/tools.test.mjs` and `test/plugin.test.mjs`, and the 30-playbook
 library, 62-entry Kali catalogue and 39-entry OSINT catalogue are measured by the suite. The three
 other composite handlers (`scopeEnrich`, `passiveRecon`, `scanProfile`) are covered by the
-registration/schema contract only; their behavioural tests are the next test wave.
+registration/schema contract only; their behavioural tests were the next test wave.
 
 The 1.5 automated suite adds the orchestration and analysis contract: a deterministic 18-task auto
 workflow with parallel recon lanes and a single-root DAG, fifteen roles with owners and intent
@@ -331,8 +353,7 @@ execution path in the three modules. It also pins the 1.4 hardening: a target hi
 `pentest_exec` arguments is refused (`--flag=value`, attached `-h8.8.8.8`, `//host/share`) and an
 indirect host file is rejected, secrets are scrubbed from finding fields and every evidence kind,
 an exploitation confirmation with fabricated or missing evidence does not count, the Russian OSINT
-report localizes, and the registered tool surface, the 30 playbooks and the 62-entry catalogue
-match.
+report localizes, and the registered tool surface and the 62-entry catalogue match.
 
 The 1.3 automated suite additionally exercises the OSINT expansion: `OSINT_CATALOG` has 39
 entries with unique ids, the three DNS/HTTP reputation connectors (Team Cymru, Spamhaus ZEN,
@@ -344,7 +365,7 @@ cannot resolve, the exploitation loop caps rounds and attempts per candidate and
 tool output, and the OSINT results board renders snapshot facts with empty states and no
 invented fields.
 
-Automated checks: `node --test test/*.test.mjs` runs **821 cases (820 passing, 0 failing, 1
+Automated checks: `node --test test/*.test.mjs` runs **879 cases (878 passing, 0 failing, 1
 environment-dependent skip** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`; the Chromium
 browser flow passed on the final run and skips instead when its external demo target is
 unreachable), and CI rebuilds

@@ -8,6 +8,194 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.7.0] — 2026-12-02
+
+The authenticated-testing release: the agent can now log in, keep the session host-side and test
+what is behind the login form. Six tools join the surface (65 total) — `pentest_auth_set`,
+`pentest_auth_login`, `pentest_auth_clear`, `pentest_api_import`, `pentest_api_endpoints` and
+`pentest_deep_campaign` — with two pure modules behind them (`auth-profiles.js`, `api-import.js`)
+and a new credential seam. Swagger/OpenAPI and Postman documents become selectable in-scope
+endpoints without a single request; a form login is replayed once, captures its cookies, and
+stores only a redacted profile in the store while the secret material stays in the Host credential
+store. The deep campaign turns a domain root into a bounded, staged sweep with explicit coverage
+and incomplete steps. Reports gain an attack-surface topology in every format (inline SVG in HTML,
+an embedded PNG in PDF and DOCX, model in JSON, SVG/PNG files beside the report), the OSINT
+catalogue reaches 40 with the keyless Cert Spotter mirror, and the playbook library reaches 31
+with web business-logic testing. 65 agent tools, 31 skill playbooks, 62 Kali catalogue tools,
+40 OSINT connectors, 879 automated cases.
+
+### Added
+
+- **Authentication profiles (`lib/host/auth-profiles.js`, `pentest_auth_set`,
+  `pentest_auth_login`, `pentest_auth_clear`).** A new pure module models how an authorized
+  engagement authenticates: `none`, `basic`, `bearer`/JWT, `header`/API key, `cookie`/session and
+  `form` login, with aliases (`jwt`, `oauth`, `apikey`, `session`, `login`, …). A profile is
+  normalised and capped (80-char id, 120-char label, 2 000-char token, 500-char secret, 100
+  cookies of 4 096 bytes, 20 extra headers, 20 login fields); header names, cookie names and
+  control characters are validated. A secret may be a literal or a reference — `env:NAME`,
+  `secret:path`, `vault:path`, `keychain:NAME`, `ref:name` (or `{ ref: 'env:NAME' }`) — resolved
+  only by an explicit callback at use time. `planLogin` and `planReplay` are dry-run planners:
+  they return the request the caller may send with a redacted mirror, and `planLogin` refuses a
+  form profile whose MFA code is missing unless the caller explicitly allows it. `redactProfile`
+  never returns a literal secret: values become `[redacted]`, credential-shaped query parameters
+  in the login URL are masked, and `authorization`/`cookie`/`set-cookie`/`x-api-key`-shaped extra
+  headers are masked. `captureCookies`, `cookieHeader`, `headersFor`, `describeProfile`,
+  `expiryOf`/`isExpired` (JWT `exp` and cookie expiry), `secretFields`, `redactHeaders` and
+  `redactAuthUrl` round out the module.
+- **The Host credential seam.** `pentest_auth_set` stores the **full** profile in the Host
+  credential store under `AUTH_PROFILE_<id>` (via the existing `keys` service), and keeps only the
+  redacted profile — plus `expired` and `updatedAt` — in the engagement state that the page
+  receives. The tool needs the Rules of Engagement accepted; the profile is replaced atomically
+  and the audit records `auth_profile_set`. If the credential write fails the call fails with
+  `secret-write-failed` instead of pretending the profile is usable.
+- **One bounded login replay (`pentest_auth_login`).** Requires RoE accepted **and** an active
+  engagement, and the login URL must pass `targetInScope`; there is no brute force, no credential
+  spray and no retry loop. It rebuilds the form body from the stored profile (username, password
+  and, when configured, the MFA field/code), sends exactly one request with a 20-second timeout
+  and manual redirects, captures `Set-Cookie`, and accepts the login on the configured success
+  check (status list, URL fragment, body fragment; default any 2xx/3xx). Captured cookies are
+  written back to the credential seam and only the redacted profile is returned; the audit gets
+  `auth_login` with the status and cookie count. `login-without-session` and `login-rejected` are
+  distinguished so the operator knows whether the credentials or the session capture failed.
+- **API document import (`lib/host/api-import.js`, `pentest_api_import`).** Accepts OpenAPI 3.x,
+  Swagger 2 and Postman v2.1 as JSON or YAML (a bounded YAML subset parser, no dependency).
+  Source detection is explicit (`unrecognized-document` otherwise). The call is two-phase: with no
+  `endpoints` array it returns a **preview** (title, counts, per-operation scope and the skipped
+  list); with a selected `endpoints` array it adds them. Scope is enforced host-side: an endpoint
+  whose absolute URL is outside the engagement scope is classified `out`, kept in the preview as
+  skipped and never stored. Caps: 4 MB document, 500 paths, 300 endpoints, 30 parameters each,
+  100 skipped entries and 25 warnings; URLs with embedded credentials are stripped and
+  credential-shaped query values are redacted. The audit records `api_import`.
+- **Manual endpoint registration (`pentest_api_endpoints`).** Adds `{method, path | url}` entries
+  after host-side validation: method must be one of GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS, a path
+  must start with `/` and contain no spaces, `#` or backslash, an absolute URL must be http(s) and
+  in scope. Entries resolve against the supplied `baseUrl`, the recorded API base URL or the first
+  scope target; duplicates are dropped and per-entry failures are returned as `rejected` rather
+  than thrown. Audit: `api_manual_endpoints`.
+- **Deep campaign (`pentest_deep_campaign`).** An in-scope domain root drives a staged, bounded
+  DEFAULT-mode sweep: subfinder (and amass on a budget of five minutes or more), the crt.sh and
+  Cert Spotter certificate mirrors, scope feedback through `planScopeExpansion` for every new
+  host, httpx probing for each host, `webAssess` plus gobuster/nuclei/nikto/katana per live web
+  target, an nmap service scan when the network budget allows, API discovery/spec for up to eight
+  live URLs, and bounded sqlmap/ffuf attempts on up to ten parameterised URLs. Every run is
+  recorded in a step ledger (last 80 during the run, last 200 in the result) with status, exit
+  code, run id and fact id; coverage counts hosts, web, network, API, crawls and injections, and
+  every failed/timeout/unknown run increments `incomplete`. `maxAssets` is clamped to 3–60
+  (default 25), `budgetMs` to 120 s–40 min (default 15 min); the campaign aborts itself at
+  `budgetMs + 2 s` and stops starting work when less than 3 s remain. The agent tool awaits the
+  campaign and returns the ledger/coverage when it finishes; the bridge action can queue it in the
+  background (returns a `jobId`, one running campaign per session with `deep-campaign-running`
+  otherwise), and `pentest_state` exposes `deepCampaign` for polling. Audit: `deep_campaign`.
+- **Cert Spotter — the 40th OSINT connector.** A keyless certificate-transparency mirror in the
+  `recon` group (domain required, no key, rate-limited). It is also the automatic fallback when
+  crt.sh is overloaded: the crt.sh lookup now tries the wildcard URL twice, the plain URL once and
+  then the Cert Spotter API, and reports which mirror answered (`source`) in the facts. The OSINT
+  report attributes certificate findings to the mirror that supplied them.
+- **Web business-logic playbook — the 31st skill.** `business-logic-web` (vulnerability analysis,
+  category `web`) covers workflow/state abuse, object and role swapping, quantity/price/negative
+  values, coupon reuse, race windows and idempotency, with matched request pairs and test-data
+  cleanup as the evidence requirement. WSTG-BUSL-01/02, WSTG-ATHZ-02, ATT&CK T1078/T1190; it
+  stops on real customer data, real money movement or missing test accounts.
+- **Attack-surface topology in reports (`lib/host/topology.js`, report/PDF/DOCX).** Every report
+  model now carries a deterministic topology built from assets, scope zones, graph edges and
+  findings (48-node/80-edge cap, lower-priority nodes counted as truncated). HTML inlines the SVG
+  and offers a PNG download; PDF embeds the raster; DOCX embeds `topology.png`; JSON carries the
+  machine model without the SVG. `report.pdf`/`report.docx` are written next to matching
+  `<stem>-topology.svg` and `<stem>-topology.png` artifacts, and the file allocator reserves the
+  stem so two formats generated in the same second cannot overwrite each other's topology pair.
+  The PNG rasterizer decodes composite TrueType glyphs, so Cyrillic labels render correctly in
+  the raster embedded in PDF and DOCX (and in the downloaded PNG).
+  The PDF writer gains a dependency-free 8-bit PNG decoder (greyscale, RGB, RGBA,
+  greyscale+alpha, non-interlaced) and emits image XObjects with `/DeviceRGB`, compositing alpha
+  over white and scaling to the text column.
+- **Topology section in the report body.** Markdown gets a heading, the node/edge/finding counts,
+  a zone/asset/severity/findings table and the export note; HTML gets the figure and caption; the
+  PDF/DOCX blocks place it in the risk section. All labels are localised in English and Russian.
+
+### Changed
+
+- **Docker runs are bounded inside the container, not only at the docker client.** Every remote
+  command executes under `timeout -k 5 <seconds>` and, when a run key is supplied, writes
+  `/tmp/<key>.pid` first. Cancelling a run calls the new `killRemote(key)`, which terminates the
+  in-container process group — killing the local `docker exec` client used to leave the scan
+  running. The catalogue, hardening flags and argv validation are unchanged.
+- **The OSINT key store trusts the Host's description, not the write's promise.** `set()` now
+  confirms a successful credential write with `describe(name)` and only reports
+  `source: 'credentials'` when the store says it is configured; otherwise it falls through to the
+  key file. A Host whose `ctx.credentials` getter throws is treated as absent for every operation
+  instead of breaking lookups, and the file cache identity now includes `ctime` and `inode` so an
+  external edit with a preserved mtime and size is still re-read.
+- **The OSINT drawer reflects the Host snapshot.** After saving or clearing a key the badge uses
+  the post-action `state.osint.services[].configured` value, and a new refresh control re-reads
+  the inventory; "saved" is no longer shown for a write the Host did not confirm.
+- **A saved auth profile is applied automatically.** `pentest_api_request` merges the profile's
+  Authorization/token/API-key header (or the captured session cookies for a `form` profile) into the
+  request, and `pentest_api_discover` and `pentest_web_assess` send the profile's headers, so a
+  protected spec, admin path list or authenticated page is reached without a per-call header (a
+  `form` profile contributes only its extra headers to those two; save a `cookie` profile for a
+  form-login session). The profile wins over a same-named explicit header; `pentest_auth_clear`
+  returns to anonymous requests. `pentest_api_fuzz` and `pentest_nuclei` are unchanged.
+- **Authenticated requests carry their headers through redirects.** `web-audit` accepts an
+  `options.headers` map and forwards it on every redirect hop, so an authenticated page fetch
+  keeps the session cookie instead of dropping it on the first 302. Headers are still redacted
+  from stored evidence and output.
+- **crtsh is resilient and ipinfo degrades cleanly.** crt.sh retries and falls back to Cert
+  Spotter (above); a 502/503/504 from any connector is reported as `upstream-unavailable` instead
+  of a generic HTTP failure; a rejected ipinfo token no longer makes a keyless lookup impossible
+  — the connector retries without the token and, if that fails, uses the keyless `ipwho.is`
+  mirror, recording `source` and the rejected-token fact and taking ASN/AS name from numeric
+  fields only.
+- **DEFAULT doctrine now names the deep campaign.** The embedded doctrine tells the agent to run
+  `pentest_deep_campaign` on each authorized domain root after the scope starts, feed discoveries
+  back into scope/assets, schedule newly discovered hosts, rerun incomplete steps, and not close
+  recon/enumeration/vulnerability analysis while the coverage gate reports missing work.
+- **The plugin exposes the key service.** `index.js` now returns `keys` in the service registry so
+  the auth-profile path, the OSINT drawer and future modules share one credential seam.
+- **Panel quality fixes.** Activity groups now start collapsed unless a run is active, keep the
+  newest entry visible with an explicit "Show all N" control, and treat worker-picked queued work
+  as active instead of "pending". The Audit tab gains search, type/phase filters, grouping by
+  phase/type/actor, per-entry details and full-trail JSON/CSV export. The Team tab gains a board
+  summary (total/ready/running/blocked/done), wave or lane grouping, a "needs attention" list with
+  the concrete blocking dependency, dependency health on each card (done/missing/open and its
+  status), full error text and an inline explanation of what "Run critic" checks. The Report tab
+  moves Generate/Bundle into a sticky action bar with a visible blocked reason and a final-ready
+  banner. Asset cards open a detail modal with the value, metadata, linked facts/findings/evidence
+  and a copy control. The API drawer gains the manual endpoint builder, the import preview and the
+  auth-profile editor.
+- **Version metadata.** `package.json`, `PLUGIN_VERSION`, the health endpoint (`1.7.0` / revision
+  `2026-12-02.1`), the SARIF default tool version, the install examples in `docs/INSTALL.md` and
+  `wiki/Installation.md`, the issue-template placeholder, the DETAIL verification heading and the
+  plugin-manager locale descriptions (en/ru) move to 1.7.0.
+
+### Fixed
+
+- **DMARC verification no longer reports a false positive.** The verifier accepted any `v=DMARC1`
+  substring and then let a generic "missing/absent/none" word mark the finding unverified. It now
+  requires a real policy record (`v=DMARC1;` at a record boundary) and recognises a negative only
+  when it is attached to DMARC, so an unrelated "none" no longer flips the check.
+- **The historical changelog is intact again.** The working tree had rewritten 1.5.0/1.6.0 counts
+  to the 1.7 numbers (and the 1.6 "restored" note to the wrong values). Those entries are restored
+  to what those releases shipped — 819 cases/55 tools/29 skills and 821 cases/59 tools/30 skills —
+  so 1.7.0 is the only entry with the new counts.
+- **An accepted-but-unusable credential write no longer shows "Configured".** Covered by the
+  `describe()` confirmation above; the OSINT drawer and the host snapshot now agree.
+- **Docker cancel actually stops the scan.** Covered by the in-container timeout/pidfile change;
+  the fake-docker test expectations were updated to the new argv.
+- **Queued planned work no longer disappears into "pending".** Activity rows for planned runs,
+  plan steps and team tasks render their real status and count as active when a worker owns them.
+
+### Tests
+
+- **879 `node:test` cases: 878 passing, 0 failing, 1 environment-dependent skip** — the opt-in
+  live Docker check (`REDTEAM_DOCKER_TEST=1`). New suites: `test/api-auth.test.mjs` (auth-profile
+  normalisation/redaction/planning and the API import/manual-endpoint parsers, 27 cases),
+  `test/topology-report.test.mjs` (model, layout, SVG/PNG rendering and report wiring, 14 cases)
+  and `test/ui-workflow.test.mjs` (the Activity/Audit/Team/Report/Asset quality fixes, 8 cases).
+  `test/osint.test.mjs` grows by the credential-getter, write-confirmation, crtsh fallback and
+  ipinfo degradation cases; `test/engine.test.mjs` and `test/kali.test.mjs` update the restart
+  bootstrap and the new docker argv expectations. The suite asserts the 65-tool surface and the
+  62-entry Kali catalogue.
+
 ## [1.6.0] — 2026-12-01
 
 The composite-workflow release: a saved domain root now becomes a real subdomain/IP estate instead
@@ -883,7 +1071,8 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.3.0...v1.4.0

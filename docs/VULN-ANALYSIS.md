@@ -12,11 +12,12 @@ The machine-readable part lives in `lib/host/skills.js`:
 - `SCAN_PROFILES` — coverage profiles for `web`, `api`, `network`, `cloud` and `ad`.
   `pentest_scan` executes four of them (`web`, `network`, `api`, `deep` = network + web + api) under one
   bounded budget with per-run incomplete classification and one adaptive retry; `cloud` and `ad` stay
-  doctrine.
+  doctrine. `pentest_deep_campaign` chains those executables across a domain root (discovery →
+  probing → web/network/API → bounded injection) and reports the same incomplete accounting.
 - `createSkills().coverage(assetType)` — a defensive copy of one profile.
 - Skills `web-scan-coverage`, `api-scan-coverage`, `network-scan-coverage`,
   `second-opinion-verifier`, `exploit-search-and-chaining`,
-  `scan-rerun-quality-gate` — the playbooks for this phase.
+  `scan-rerun-quality-gate`, `business-logic-web` — the playbooks for this phase.
 
 This doctrine complements `docs/SKILLS.md`, `docs/SAFETY.md`,
 `docs/EXPLOITATION.md` and `docs/EXPLOIT-OPS.md`. Where they disagree about

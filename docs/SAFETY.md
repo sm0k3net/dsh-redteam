@@ -13,6 +13,7 @@ sits. It is written to be checkable against the code, not aspirational.
 - [Approvals](#approvals)
 - [Tool categories](#tool-categories)
 - [Scope enforcement](#scope-enforcement)
+- [Authenticated testing, imports and the deep campaign](#authenticated-testing-imports-and-the-deep-campaign)
 - [Audit trail](#audit-trail)
 - [Evidence integrity](#evidence-integrity)
 - [Secrets](#secrets)
@@ -24,7 +25,7 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (59 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
+| **Agent** (65 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
 | **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
@@ -185,6 +186,57 @@ Rules that hold for all four:
 7. **Caps are real.** Enrichment considers at most 200 candidates per call; passive recon parses at
    most 500 names and `scope.targets` stays capped at 500 entries. A large estate needs several
    calls per root, which keeps each one auditable.
+
+### Authenticated testing, imports and the deep campaign
+
+Authentication extends the engagement, not the authority. The profile is data; the login is one
+request; the import writes no traffic; the campaign inherits every gate its stages would have on
+their own.
+
+| Tool | Contact with the target | Gate |
+|---|---|---|
+| `pentest_auth_set` | **None.** Normalises the profile and writes the full copy to the Host credential seam; stores only the redacted copy. | RoE accepted. A profile can be prepared while the engagement is a draft. |
+| `pentest_auth_login` | **One** form login request (20 s timeout, manual redirects), then captures `Set-Cookie`. | RoE + active engagement; `loginUrl` must pass `targetInScope`; requires a stored `form` profile. No brute force, no retry loop. |
+| `pentest_auth_clear` | **None.** Deletes the seam entry and the profile. | Session only. |
+| `pentest_api_import` | **None.** Parses the document locally and classifies endpoints against the scope. Committing writes only the selected in-scope entries. | RoE + active engagement; out-of-scope operations are skipped; caps 4 MB/500 paths/300 endpoints. |
+| `pentest_api_endpoints` | **None.** Validates each entry on the Host and resolves it against the API base URL. | RoE + active engagement; absolute URLs must be in scope; per-entry rejections. |
+| `pentest_deep_campaign` | The campaign's stages: passive discovery (subfinder/amass/CT), httpx probing, web assessment, gobuster/nuclei/nikto/katana, nmap, API discovery and bounded injection attempts. | RoE + active engagement; root in scope; every stage is a normal gated tool call; `maxAssets` 3–60, `budgetMs` 120 s–40 min. The agent tool awaits the run; the bridge action allows one running campaign per session. |
+
+Rules:
+
+1. **Secrets stay in the seam.** `pentest_auth_set` writes the full profile through `keys.set`
+   (`AUTH_PROFILE_<id>`) and stores only `redactProfile` output. The page, the snapshot, the audit
+   and a state backup therefore contain `[redacted]` for password, token, header value, cookie
+   values and MFA code, and masked values for credential-shaped URL parameters and sensitive
+   extra headers. A literal secret never comes back from `pentest_auth_set`.
+2. **A write is confirmed, not assumed.** If the credential provider accepts a write it cannot
+   describe, `keys.set` falls back to the 0600 host key file rather than reporting "Configured"
+   for an unusable secret; a failing credential write fails `auth_set` with `secret-write-failed`.
+3. **MFA is one-time and never persisted.** `pentest_auth_login` uses the code for that single
+   request and does not write it back to the stored profile; a profile with an MFA field needs a
+   code (the dry-run planner refuses it as `mfa-required` unless a caller explicitly allows it).
+   There is no code guessing, no retry and no lockout bypass.
+4. **One login, one result.** A login counts as success only when the configured success check
+   passes **and** at least one cookie is captured. `login-rejected` and `login-without-session`
+   are reported separately; neither triggers another request.
+5. **Import is offline.** Preview and commit both run locally; only the commit writes endpoints,
+   and only for entries whose scope verdict is `in` (or `unknown` with no absolute URL, which is
+   recorded as unverified). Embedded URL credentials are stripped and credential-shaped query
+   values are redacted before storage.
+6. **A saved profile changes the request, not the authorization.** Once stored, the profile's
+   headers are applied automatically to `pentest_api_request`, `pentest_api_discover` and
+   `pentest_web_assess`; `api_request` also sends the captured session cookies of a `form` profile.
+   `pentest_auth_clear` returns to anonymous requests. The profile is used even when marked expired,
+   so refresh or clear it. Scope, RoE and the category gate are unchanged.
+7. **The campaign does not widen scope.** A discovered host is applied only when it is already
+   inside an authorized root, through `planScopeExpansion`; outside-root discoveries remain
+   proposals. An in-scope root authorizes the campaign, not an arbitrary host list.
+8. **Incompleteness is carried forward.** Every failed, timed-out or unknown stage increments
+   `coverage.incomplete` and stays in the step ledger. The operator must read it before treating
+   the campaign as coverage.
+9. **Cancellation reaches the container.** In Docker mode every remote command runs under an
+   in-container `timeout -k 5`; cancelling a run calls `killRemote` and terminates the process
+   tree inside the container, not just the local `docker exec`.
 
 ## Post-exploitation operations
 
@@ -362,6 +414,11 @@ workspace.
 
 - OSINT keys are resolved from the DSH credential service, the environment, `$DSH_HOME/osint-keys.env`
   or the plugin's `keys`, and are never returned to the page, the tools, the audit trail or a report.
+- Web/API auth profiles are stored whole in the same credential seam (`AUTH_PROFILE_<id>`) and
+  only redacted in the engagement state; the same redactor covers their login URL, cookies and
+  sensitive extra headers. A secret may be a reference (`env:`, `secret:`, `vault:`, `keychain:`,
+  `ref:`) resolved only at use time, so the profile can describe *which* secret without containing
+  it.
 - `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie` and `X-Api-Key` values are redacted
   from tool output, HTTP results and text evidence, keeping the header names visible.
 - Query values whose name looks like `token`, `api_key`, `key` or `password` are masked in stored

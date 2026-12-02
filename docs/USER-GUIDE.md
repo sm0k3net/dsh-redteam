@@ -303,10 +303,12 @@ Both actions ask for confirmation and are audited.
 
 ### OSINT
 
-- 39 services with configured/unconfigured state, source of the key, quota where the
+- 40 services with configured/unconfigured state, source of the key, quota where the
   provider reports it, and the last error.
 - Set a key in the drawer: it is written through the DSH credential service when available,
-  otherwise to a 0600 env file. Values are never displayed again.
+  otherwise to a 0600 env file. Values are never displayed again. The badge is confirmed by the
+  Host after the write, so "Configured" means the key really resolves; **Refresh** re-reads the
+  inventory without a page reload.
 - A lookup returns a summary and turns the useful parts into fact nodes.
 - Services without a key return an explicit "not configured" result rather than a guess.
 - **Breach/leak connectors** stay blocked (`leak-approval-required`) until the operator enables
@@ -337,7 +339,9 @@ Two capabilities in one drawer:
   you close a session.
 - **HTTP assessment** — `pentest_web_assess` results: security headers, cookie flags, form and CSRF
   heuristics, technology hints, extracted endpoints, and safe probes for exposed
-  `/.git/HEAD`, `/.env` and `/server-status`, each with a status and the exact evidence.
+  `/.git/HEAD`, `/.env` and `/server-status`, each with a status and the exact evidence. A saved
+  auth profile's headers are applied automatically; save a `cookie` profile for a form-login
+  session to be assessed behind it.
 
 ![Web test](images/browser-light.png)
 
@@ -347,10 +351,31 @@ Two capabilities in one drawer:
   browser-observed traffic, JavaScript bundles and a bounded path probe.
 - **Inventory table:** method, path, source (spec, traffic, probe, script), status, parameters,
   auth requirement; spec title/version and GraphQL type/query/mutation counts above it.
+- **Authentication profile** — the same editor as the agent's `pentest_auth_set`:
+  - **Type:** None, Basic, Bearer / JWT, API key / header, Cookie / session or Form login.
+  - **Fields:** label, username/email, password, token, header name/value, cookie string, login
+    URL and method, custom field names, MFA field and one-time MFA code, status/URL/body success
+    checks, and extra headers.
+  - **Saved badge:** `none`, `saved` or `expired` (JWT `exp` or cookie expiry). The drawer shows
+    only redacted values; secrets stay host-side in the credential seam.
+  - **Clear** removes the profile and its session cookies. A form profile can be saved on a draft,
+    but the login itself needs an active engagement and an in-scope login URL.
+  - **Applied automatically:** once saved, the profile's headers are used by
+    `pentest_api_request`, `pentest_api_discover` and `pentest_web_assess`; `api_request`
+    additionally sends the captured session cookies for a `form` profile. The profile wins over a
+    same-named explicit header; clear it to return to anonymous requests. For assessment/discovery
+    behind a form login, save the captured session as a `cookie` profile.
+- **Import Swagger / Postman** — choose an OpenAPI 3.x, Swagger 2 or Postman v2.1 file (JSON or
+  YAML) or paste the document, then **Preview import**. The preview shows the title, endpoint
+  count, options skipped **out of scope** and invalid entries; select the operations you want and
+  **Add selected**. Nothing is sent to the target while previewing.
+- **Manual endpoints** — add one `METHOD /path` (or an absolute URL) with an optional summary, or
+  paste a list with one entry per line. The Host validates and scope-checks each one, resolves
+  relative paths against the base URL and reports per-entry rejections.
 - **Fuzzing:** payload categories (SQLi, XSS, LFI, SSRF, NoSQL, open redirect, traversal, IDOR,
   format), location (query, path, body, header), rate and request caps, anomalies against a
   baseline.
-- Discovery, requests and fuzzing all require an accepted RoE and stay inside the scope.
+- Discovery, import, requests and fuzzing all require an accepted RoE and stay inside the scope.
 
 ![API test](images/api-light.png)
 
@@ -477,6 +502,21 @@ estimated token count; a hard overrun is reported, never silently clamped. The p
 4. Anything still `pending` is outside every authorized root — decide it before the agent tests it;
    the agent cannot approve its own proposal.
 
+### Deep campaign over a domain root
+
+1. Start the engagement with the domain root authorized and the RoE accepted (DEFAULT mode).
+2. `pentest_deep_campaign { domain: "example.test", maxAssets: 25, budgetMs: 900000 }`. The call
+   awaits the campaign (up to the budget) and returns the ledger; for a background run use the
+   bridge action and poll.
+3. Read the result or `pentest_state.deepCampaign`: `status`, `coverage` (`hosts`, `web`,
+   `network`, `api`, `crawls`, `injections`, `incomplete`) and the step ledger.
+4. New hosts are already applied to scope/assets through the expansion planner. For anything the
+   campaign did not reach, run `pentest_scope_enrich` / `pentest_passive_recon`, then a targeted
+   `pentest_scan`.
+5. Read every `incomplete` step: rerun the specific tool with corrected argv or wordlists instead
+   of assuming the target is clean.
+6. Continue with findings, verification and the report.
+
 ### Web application assessment
 
 1. `pentest_scan` with `profile: web` for the standard sweep (whatweb, nuclei, nikto, gobuster, and
@@ -498,10 +538,16 @@ estimated token count; a hard overrun is reported, never silently clamped. The p
    OpenAPI 3.0 document (path, method, conservative response, `x-dsh-source`) captured as JSON
    evidence for the report and for endpoint fuzzing. An upstream spec is reused, not overwritten.
 3. Read the inventory: undocumented endpoints, auth-required vs open, parameters.
-4. `pentest_api_request` for authenticated checks; the result redacts credentials.
-5. `pentest_api_fuzz` one parameter at a time, respecting the target's tolerance: start with a
+4. If a document describes the API, open **Import Swagger / Postman** in the API drawer, preview,
+   and add the in-scope operations. Add anything the document omits with the manual endpoint
+   builder. Neither step contacts the target.
+5. For authenticated testing, save an auth profile first: `pentest_auth_set` or the drawer's
+   editor. A form login is replayed once with `pentest_auth_login`; the session cookies are kept
+   host-side and later `pentest_api_request` calls can carry the header the profile defines.
+6. `pentest_api_request` for authenticated checks; the result redacts credentials.
+7. `pentest_api_fuzz` one parameter at a time, respecting the target's tolerance: start with a
    small `maxRequests` and low `ratePerSecond`, read the anomalies, then widen.
-6. Record findings; the exchanges are already in Evidence.
+8. Record findings; the exchanges are already in Evidence.
 
 ### Privilege escalation after a foothold
 
@@ -609,9 +655,10 @@ profiles, the scan quality gate, the second-opinion verifier and the chaining ru
 - **Docker absence degrades rather than blocks.** Recon still works with host tools; install and
   remove do not.
 - **PDF and DOCX are built-in writers.** PDF supports headings, paragraphs, lists, code, simple
-  tables, page numbers and embedded text; complex HTML is flattened by design. DOCX embeds PNG
-  evidence screenshots (up to 24) and uses a Word TOC field that Word populates on open; other
-  formats ignore images by design.
+  tables, page numbers, embedded text and the attack-surface topology PNG; complex HTML is
+  flattened by design. DOCX embeds PNG evidence screenshots (up to 24) plus `topology.png`, and
+  uses a Word TOC field that Word populates on open; Markdown/HTML/JSON carry the topology as a
+  table, an inline SVG and a model respectively.
 - **Long outputs are truncated** with a marker; the full run is in the evidence vault where it
   matters.
 - **Starting an engagement enriches domains in the background.** Up to five authorized domains are
@@ -623,3 +670,13 @@ profiles, the scan quality gate, the second-opinion verifier and the chaining ru
 - **Enrichment is discovery, not verification.** A host added by `pentest_scope_enrich` or
   `pentest_passive_recon` has a source and a timestamp but has not been scanned or fingerprinted
   until a tool run records that.
+- **Auth profiles keep secrets host-side.** The drawer shows `[redacted]` for password, token,
+  header value, cookie values and MFA code; a profile can be saved on a draft, but a login needs an
+  active engagement and an in-scope login URL, and the MFA code is used once and not persisted.
+- **The deep campaign is a long call.** `pentest_deep_campaign` awaits the run and returns the
+  ledger/coverage, so it can occupy the call for up to `budgetMs` (default 15 min). The bridge
+  action can queue it in the background (`jobId`, one running campaign per session); progress is
+  in `pentest_state` → `deepCampaign`. Its `incomplete` count must be read like a profile scan's:
+  empty or failed stages are not coverage.
+- **API import contacts nothing.** The preview is local; only the selected in-scope endpoints are
+  stored on commit.

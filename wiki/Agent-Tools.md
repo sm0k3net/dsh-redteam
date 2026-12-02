@@ -1,6 +1,6 @@
 # Agent tools
 
-All 59 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+All 65 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
 group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
@@ -52,9 +52,9 @@ panel.
 
 ## Composite recon and scans (RoE + active engagement + scope)
 
-Four orchestration tools that chain primitives instead of adding a new execution path: every command
-they run is a `pentest_exec` call, and every discovery goes through the same scope planner as
-`pentest_scope`.
+Five orchestration tools that chain primitives instead of adding a new execution path: every
+command they run is a `pentest_exec` call, and every discovery goes through the same scope planner
+as `pentest_scope`.
 
 - `pentest_scope_enrich` — passively enrich an authorized domain root and apply in-root FQDNs, hosts
   and resolved IPs as scope targets and discovered assets; outside-root discoveries stay operator
@@ -69,8 +69,14 @@ they run is a `pentest_exec` call, and every discovery goes through the same sco
   WAF/403/429, and a `target-unreachable` early exit after a scope-checked 8-second preflight.
 - `pentest_api_spec` — build an OpenAPI 3.0 document from the discovery endpoints, store it in the
   API state and capture it as JSON evidence; an upstream specification is reused, not overwritten.
+- `pentest_deep_campaign` — a bounded staged sweep over an in-scope domain root: subfinder/amass/CT
+  discovery with automatic scope feedback, httpx probing, `webAssess`, gobuster, nuclei, nikto,
+  katana, nmap, API discovery/spec and bounded sqlmap/ffuf. `maxAssets` 3–60 (default 25),
+  `budgetMs` 120 s–40 min; a step ledger, coverage counters and an explicit `incomplete` count.
+  The tool awaits the campaign; the bridge action can queue it with one running campaign per
+  session. Reference: [Web and API testing](Web-and-API-Testing).
 - `pentest_save_scope` — see [Engagement and graph](#engagement-and-graph-roe-scope-replacement-is-operator-only);
-  it is the draft half, these four operate on the started engagement.
+  it is the draft half, these five operate on the started engagement.
 
 ## Execution and toolbox (RoE; `pentest_exec` adds scope and approval)
 
@@ -95,12 +101,24 @@ they run is a `pentest_exec` call, and every discovery goes through the same sco
 
 - `pentest_browser` — drive an isolated Chromium session; launch and navigation are scope-checked.
 - `pentest_web_assess` — bounded HTTP pass: headers, cookies, CSRF heuristics, technology, safe
-  probes.
+  probes; a saved auth profile's headers are applied automatically.
 - `pentest_api_discover` — OpenAPI/Swagger, GraphQL introspection, observed traffic, JS bundles and a
-  bounded path probe.
-- `pentest_api_request` — one scoped request with credential redaction and same-origin redirects.
+  bounded path probe; a saved auth profile's headers are applied automatically.
+- `pentest_api_request` — one scoped request with credential redaction and same-origin redirects;
+  a saved profile's headers (and, for a `form` profile, its captured cookies) are merged in.
 - `pentest_api_fuzz` — one parameter at a time across nine payload categories, rate-limited with
   anomaly detection.
+- `pentest_auth_set` — save a `basic`, `bearer`/JWT, `header`, `cookie` or `form` profile with MFA,
+  extra headers and a success check; the full profile goes to the Host credential seam and only the
+  redacted copy is stored. RoE accepted; a draft is enough to prepare one.
+- `pentest_auth_login` — replay the saved form profile once (20 s, manual redirects), capture
+  `Set-Cookie` and store the refreshed profile. RoE + active engagement + in-scope login URL; the
+  MFA code is one-time and not persisted.
+- `pentest_auth_clear` — remove the profile and its session cookies.
+- `pentest_api_import` — parse OpenAPI 3.x, Swagger 2 or Postman v2.1 (JSON/YAML ≤4 MB), preview
+  in-scope/out-of-scope operations locally, then commit selected endpoints. No request is sent.
+- `pentest_api_endpoints` — register `METHOD /path` or an absolute URL after Host-side validation,
+  scope checking, dedupe and per-entry rejection.
 - `pentest_nuclei` — scoped, rate-limited Nuclei template scan; matches become a fact plus
   structured template results.
 - `pentest_api_spec` — turn the stored discovery inventory into an OpenAPI 3.0 document plus JSON
@@ -118,11 +136,11 @@ they run is a `pentest_exec` call, and every discovery goes through the same sco
 
 ## Knowledge and reporting (RoE for OSINT)
 
-- `pentest_skills` — list, inspect or get context-aware recommendations from the 30-playbook
+- `pentest_skills` — list, inspect or get context-aware recommendations from the 31-playbook
   offensive-security library (phase, steps, tools, evidence requirements, ATT&CK/WSTG references),
   including the five scan-coverage profiles and the seven analysis/validation playbooks
-  (`anti-automation-verification` is the 1.6.0 addition).
-- `pentest_osint` — one lookup across 39 connectors; results become facts, keys never surface.
+  (`anti-automation-verification` is the 1.6.0 addition, `business-logic-web` the 1.7.0 one).
+- `pentest_osint` — one lookup across 40 connectors; results become facts, keys never surface.
   Leak lookups need explicit approval, dark-web fetch is opt-in and illegal categories are refused.
 - `pentest_osint_enrich` — passive enrichment for one in-scope IP, CIDR, domain or hostname: ASN,
   country/ISP, PTR, hostnames, related domains, certificate subdomains, third-party ports,
@@ -228,5 +246,6 @@ lang: "en" }` → `pentest_export_bundle` and hand over the archive.
 - [Exploit campaigns](Exploit-Campaigns) — `pentest_exploit_campaign` in depth
 - [Team and planning](Team-and-Planning) — `pentest_plan` and `pentest_team`
 - [Web and API testing](Web-and-API-Testing) — browser, assessment, discovery and fuzzing
+- [Authenticated testing](Authenticated-Testing) — auth profiles, login replay, import and manual endpoints
 - [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md)
 - [Field manual: running the engagement](https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html)

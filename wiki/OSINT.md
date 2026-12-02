@@ -1,6 +1,6 @@
 # OSINT
 
-`dsh-redteam` ships 39 OSINT connectors that turn a domain, IP, CVE, email, username or organization
+`dsh-redteam` ships 40 OSINT connectors that turn a domain, IP, CVE, email, username or organization
 into normalized facts in the engagement graph. Passive enrichment and a standalone report turn those
 lookups into a report-ready intelligence model. Keyless services work without a key, keyed services
 return an explicit "not configured" result instead of guessing, and credential values never reach
@@ -19,8 +19,9 @@ breach/leak (9), exploits (1), dark web (3) and reference (1). "Required" refuse
 | `fofa` | exposure | Internet assets matching a product or host query | `FOFA_EMAIL` + `FOFA_API_KEY` — required |
 | `zoomeye` | exposure | Internet asset search for a host or service | `ZOOMEYE_API_KEY` — required |
 | `shodan-internetdb` | exposure | Keyless Shodan host summary | keyless |
-| `crtsh` | recon | Subdomains in certificate transparency logs | keyless |
-| `ipinfo` | recon | Geolocation, ASN and organization for an IP | `IPINFO_TOKEN` — optional |
+| `crtsh` | recon | Subdomains in certificate transparency logs; retries and falls back to Cert Spotter | keyless |
+| `certspotter` | recon | Certificate-transparency mirror; the crt.sh fallback and a standalone lookup | keyless |
+| `ipinfo` | recon | Geolocation, ASN and organization for an IP; keyless retry and ipwho.is fallback | `IPINFO_TOKEN` — optional |
 | `securitytrails` | recon | DNS history and subdomains for a domain | `SECURITYTRAILS_API_KEY` — required |
 | `urlscan` | recon | Public URL scans, DOM and request metadata | `URLSCAN_API_KEY` — optional |
 | `wayback` | recon | Historical URLs from the Wayback CDX index | keyless |
@@ -142,7 +143,10 @@ redacted before anything is stored.
 ## Quotas and data egress
 
 The plugin reports the provider's quota and adds local bounds: a 15 s timeout per request with one
-retry on network errors, a 60 s cache per `service|query` (200 entries), a 1 MB response cap, a
+Since 1.7.0 a 502/503/504 is reported as `upstream-unavailable`, the crt.sh connector retries the
+wildcard URL, the plain URL and then Cert Spotter (recording the answering mirror in `source`), and
+a rejected ipinfo token degrades to the keyless endpoint and then to `ipwho.is`. The connector layer
+also does: retry on network errors, a 60 s cache per `service|query` (200 entries), a 1 MB response cap, a
 512-character single-line query cap, and a usage counter and last error per service in the drawer.
 Provider quotas surface as metadata: Shodan plan credits, VirusTotal 4 req/min free, NVD 5 req/30 s
 without a key, AbuseIPDB 1000 checks/day, Hunter ~25 searches/month, GitHub 60 req/hour

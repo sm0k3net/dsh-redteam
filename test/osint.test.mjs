@@ -634,6 +634,167 @@ test('set validates names/values; missing files and repeated clears are safe', a
   assert.equal(await keys.get('ANY_KEY'), 'v');
 });
 
+test('a throwing credentials getter falls back to the file for every operation', async () => {
+  const home = fs.mkdtempSync(path.join(tmp, 'keys-getter-'));
+  const file = path.join(home, 'osint-keys.env');
+  const ctx = {
+    get credentials() {
+      throw new Error('credentials service unavailable');
+    },
+  };
+  const keys = createKeys({ ctx, config: { keyFile: file } });
+  assert.deepEqual(await keys.describe('DSH_RT_GETTER'), { configured: false, source: null });
+  assert.deepEqual(await keys.set('DSH_RT_GETTER', 'getter-secret'), { ok: true, source: 'file' });
+  assert.deepEqual(await keys.describe('DSH_RT_GETTER'), { configured: true, source: 'file' });
+  assert.equal(await keys.get('DSH_RT_GETTER'), 'getter-secret');
+  assert.deepEqual(await keys.clear('DSH_RT_GETTER'), { ok: true });
+  assert.deepEqual(await keys.describe('DSH_RT_GETTER'), { configured: false, source: null });
+});
+
+test('a seam that accepts but cannot describe a write falls back to the file', async () => {
+  const home = fs.mkdtempSync(path.join(tmp, 'keys-undescribed-'));
+  const file = path.join(home, 'osint-keys.env');
+  const calls = [];
+  const ctx = {
+    credentials: {
+      resolve: async () => undefined,
+      // Read-only/ambient-only provider: set() resolves, describe() stays false.
+      describe: async () => ({ configured: false }),
+      set: async (ref, value) => { calls.push(['set', ref, value]) },
+      unset: async (ref) => { calls.push(['unset', ref]) },
+    },
+  };
+  const keys = createKeys({ ctx, config: { keyFile: file } });
+  assert.deepEqual(await keys.set('DSH_RT_SEAM', 'seam-secret'), { ok: true, source: 'file' });
+  assert.deepEqual(calls[0], ['set', 'DSH_RT_SEAM', 'seam-secret']);
+  assert.equal(await keys.get('DSH_RT_SEAM'), 'seam-secret');
+  assert.deepEqual(await keys.describe('DSH_RT_SEAM'), { configured: true, source: 'file' });
+  assert.ok(!JSON.stringify(await keys.describe('DSH_RT_SEAM')).includes('seam-secret'));
+});
+
+test('an external same-size key-file rewrite is visible without a restart', async () => {
+  const home = fs.mkdtempSync(path.join(tmp, 'keys-hot-'));
+  const file = path.join(home, 'osint-keys.env');
+  fs.writeFileSync(file, 'DSH_RT_HOT=aaaa\n', { mode: 0o600 });
+  const keys = createKeys({ ctx: {}, config: { keyFile: file } });
+  assert.equal(await keys.get('DSH_RT_HOT'), 'aaaa');
+  const before = fs.statSync(file);
+  fs.writeFileSync(file, 'DSH_RT_HOT=bbbb\n', { mode: 0o600 });
+  // Preserve mtime and size: only ctime/inode identify this as a new revision.
+  fs.utimesSync(file, before.atime, before.mtime);
+  assert.equal(await keys.get('DSH_RT_HOT'), 'bbbb');
+  assert.deepEqual(await keys.describe('DSH_RT_HOT'), { configured: true, source: 'file' });
+});
+
+test('crt.sh 502 falls back to Cert Spotter with provenance', async () => {
+  const { osint, fetch } = makeOsint({
+    entries: {},
+    handler: (url) => (url.includes('crt.sh')
+      ? jsonResponse('bad gateway', { status: 502 })
+      : jsonResponse([
+        {
+          dns_names: ['a.example.com', 'b.example.com'],
+          issuer: { name: 'Test CA' },
+          not_before: '2025-01-01T00:00:00',
+        },
+      ])),
+  });
+  const res = await osint.lookup('crtsh', 'example.com');
+  assert.equal(res.ok, true);
+  assert.equal(res.data.source, 'certspotter');
+  assert.equal(res.data.certificates, 1);
+  assert.equal(res.data.uniqueNames, 2);
+  assert.ok(res.facts.some((fact) => /certificate transparency/i.test(fact.title)));
+  assert.ok(res.facts.some((fact) => /Cert Spotter mirror/.test(fact.title)));
+  assert.ok(fetch.calls.some((call) => call.url.includes('api.certspotter.com')));
+});
+
+test('crt.sh 502 with a dead Cert Spotter maps to upstream-unavailable', async () => {
+  const { osint } = makeOsint({
+    entries: {},
+    handler: () => jsonResponse('upstream down', { status: 502 }),
+  });
+  const res = await osint.lookup('crtsh', 'example.com');
+  assert.equal(res.ok, false);
+  assert.equal(res.error, 'upstream-unavailable');
+  assert.match(res.detail, /HTTP 502/);
+  assert.match(res.hint, /Cert Spotter/);
+  assert.ok(!JSON.stringify(res).includes('upstream down'));
+});
+
+test('a rejected ipinfo token falls back to the keyless endpoint', async () => {
+  const { osint, fetch } = makeOsint({
+    entries: { IPINFO_TOKEN: 'ipinfo-secret' },
+    handler: (url) => (url.includes('token=')
+      ? jsonResponse({ error: 'invalid token' }, { status: 403 })
+      : jsonResponse({
+        ip: '8.8.8.8', city: 'Mountain View', region: 'California', country: 'US',
+        org: 'AS15169 Google LLC', hostname: 'dns.google',
+      })),
+  });
+  const res = await osint.lookup('ipinfo', '8.8.8.8');
+  assert.equal(res.ok, true);
+  assert.match(fetch.calls[0].url, /token=ipinfo-secret/);
+  assert.ok(!fetch.calls[1].url.includes('token='));
+  assert.equal(res.data.source, 'ipinfo');
+  assert.equal(res.data.asn, 15169);
+  assert.ok(res.facts.some((fact) => /rejected/i.test(fact.title)));
+  assert.ok(!JSON.stringify(res).includes('ipinfo-secret'));
+});
+
+test('ipinfo 403 -> keyless 403 -> ipwho.is keyless fallback keeps ASN and provenance', async () => {
+  const { osint, fetch } = makeOsint({
+    entries: { IPINFO_TOKEN: 'ipinfo-secret' },
+    handler: (url) => (url.includes('ipwho.is')
+      ? jsonResponse({
+        success: true,
+        ip: '8.8.8.8',
+        city: 'Mountain View',
+        region: 'California',
+        country_code: 'US',
+        connection: { isp: 'Google LLC', org: 'Google LLC', asn: 15169, domain: 'dns.google' },
+      })
+      : jsonResponse({ error: 'denied' }, { status: 403 })),
+  });
+  const res = await osint.lookup('ipinfo', '8.8.8.8');
+  assert.equal(res.ok, true);
+  assert.equal(res.data.source, 'ipwho.is');
+  assert.equal(res.data.asn, 15169);
+  assert.equal(res.data.country, 'US');
+  assert.ok(res.facts.some((fact) => /ipwho\.is fallback/.test(fact.title)));
+  assert.ok(fetch.calls.some((call) => call.url.includes('ipwho.is')));
+});
+
+test('InternetDB stays one canonical service with an alias and keyless certs in the catalogue', async () => {
+  const { osint, fetch } = makeOsint({
+    entries: {},
+    handler: () => jsonResponse({ ports: [53, 443], hostnames: ['dns.google'], vulns: [] }),
+  });
+  const catalog = osint.catalog();
+  assert.ok(catalog.some((entry) => entry.id === 'shodan-internetdb'));
+  assert.ok(catalog.some((entry) => entry.id === 'certspotter'));
+  assert.equal(catalog.filter((entry) => /internetdb/i.test(entry.id)).length, 1);
+  const res = await osint.lookup('internetdb', '8.8.8.8');
+  assert.equal(res.ok, true);
+  assert.equal(res.id, 'shodan-internetdb');
+  assert.match(fetch.calls[0].url, /internetdb\.shodan\.io\/8\.8\.8\.8/);
+});
+
+test('OSINT drawer reconciles key state with the Host and handles failures/refresh', () => {
+  const source = fs.readFileSync(new URL('../src-client/30-drawers.js', import.meta.url), 'utf8');
+  const start = source.indexOf('RT.components.Osint = function');
+  assert.ok(start > 0, 'Osint component present');
+  const next = source.indexOf('RT.components.', start + 10);
+  const block = source.slice(start, next > 0 ? next : undefined);
+  assert.match(block, /result\.ok === false/, 'save and clear must surface Host failures');
+  assert.match(block, /reportedConfigured\(/, 'configured state comes from the Host response');
+  assert.match(block, /props\.t\('toast\.removed'\)/, 'clear has its own success text');
+  assert.match(block, /function refresh\(\)/, 'drawer exposes a refresh control');
+  assert.match(block, /props\.onReload/, 'refresh prefers the Host reload callback');
+  assert.match(block, /props\.t\('common\.refresh'\)/, 'refresh is localized');
+  assert.match(block, /osintClearKey/, 'clear action is wired');
+});
+
 test('defaultKeyFile follows DSH_HOME', () => {
   const home = fs.mkdtempSync(path.join(tmp, 'keys-home-'));
   process.env.DSH_HOME = home;

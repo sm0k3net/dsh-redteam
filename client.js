@@ -835,6 +835,82 @@ RT.dicts.en = {
   'toast.synced': 'Wordlists synced',
   'ui.lang.en': 'English',
   'ui.lang.ru': 'Русский',
+  'common.copied': 'Copied',
+  'activity.showAll': 'Show all {n}',
+  'activity.latestOnly': 'Latest entry shown — open the group for the rest.',
+  'activity.plannedCollapsed': 'Queued work stays collapsed until a run starts.',
+  'audit.search': 'Search audit trail',
+  'audit.searchPlaceholder': 'actor, type, action, target, detail…',
+  'audit.groupBy': 'Group by',
+  'audit.groupBy.none': 'No grouping',
+  'audit.groupBy.phase': 'Phase',
+  'audit.groupBy.type': 'Type',
+  'audit.groupBy.actor': 'Actor',
+  'audit.group': 'Group',
+  'audit.allTypes': 'All types',
+  'audit.allPhases': 'All phases',
+  'audit.export': 'Export',
+  'audit.exportJson': 'JSON',
+  'audit.exportCsv': 'CSV',
+  'audit.exportHint': 'Downloads every audit entry, not only the rows on screen.',
+  'audit.exportEmpty': 'Nothing to export yet.',
+  'audit.noMatch': 'No audit entries match these filters.',
+  'audit.reset': 'Reset filters',
+  'audit.entries': '{n} entries',
+  'audit.showing': '{visible} of {total} shown',
+  'audit.time': 'Time',
+  'audit.actor': 'Actor',
+  'audit.type': 'Type',
+  'audit.phase': 'Phase',
+  'audit.action': 'Action',
+  'audit.target': 'Target',
+  'audit.detail': 'Detail',
+  'audit.evidence': 'Evidence',
+  'audit.expand': 'Show detail',
+  'audit.collapse': 'Hide detail',
+  'audit.emptyHint': 'Mode changes, scope edits, tool runs and approvals are appended here as the engagement runs.',
+  'audit.searchHint': 'Search matches actor, type, action, target and detail.',
+  'team.summary': 'Board summary',
+  'team.summaryTotal': 'Tasks',
+  'team.summaryReady': 'Ready',
+  'team.summaryRunning': 'Running',
+  'team.summaryBlocked': 'Blocked',
+  'team.summaryDone': 'Done',
+  'team.waves': 'Waves & lanes',
+  'team.wave': 'Wave {n}',
+  'team.lane': 'Lane {n}',
+  'team.laneOwner': 'Owner {name}',
+  'team.attention': 'Needs attention',
+  'team.readyNow': 'Ready to start',
+  'team.blockedTasks': 'Blocked tasks',
+  'team.noBlocked': 'Nothing is blocked.',
+  'team.noReady': 'No task is ready to start.',
+  'team.criticHelp': 'What does Run critic do?',
+  'team.criticHelpBody': 'Runs deterministic checks over the board — dependencies, owner, deliverable, intent, evidence, result and scope — and returns a pass / warn / block verdict with one line per check. It reads the plan; it never changes it.',
+  'team.criticHelpRun': 'The verdict and checks appear below the button.',
+  'team.depBlocked': 'Blocked by {id} — {title}',
+  'team.depFirst': 'complete it first',
+  'team.depDone': 'already done',
+  'team.depMissing': 'missing from the board',
+  'team.depStatus': 'status: {status}',
+  'team.dependencies': 'Dependencies',
+  'team.errorFull': 'Full error',
+  'report.actions': 'Report actions',
+  'report.needEngagement': 'Start an engagement to generate a report.',
+  'report.generateBlocked': 'Generation is unavailable: {reason}',
+  'report.generatingHint': 'Generating {format} report — this can take a few seconds.',
+  'assets.openDetail': 'Open asset details',
+  'assets.detailTitle': 'Asset details',
+  'assets.copyValue': 'Copy value',
+  'assets.meta': 'Metadata',
+  'assets.linked': 'Linked records',
+  'assets.linkedFacts': 'Facts',
+  'assets.linkedFindings': 'Findings',
+  'assets.linkedEvidence': 'Evidence',
+  'assets.noLinks': 'No linked facts, findings or evidence recorded.',
+  'assets.nodeId': 'Node id',
+  'assets.target': 'Target',
+  'assets.rawMeta': 'Raw metadata',
 }
 
 RT.dicts.ru = {
@@ -1649,8 +1725,86 @@ RT.dicts.ru = {
   'toast.synced': 'Словари синхронизированы',
   'ui.lang.en': 'English',
   'ui.lang.ru': 'Русский',
+  'common.copied': 'Скопировано',
+  'activity.showAll': 'Показать все ({n})',
+  'activity.latestOnly': 'Показана последняя запись — раскройте группу, чтобы увидеть остальные.',
+  'activity.plannedCollapsed': 'Запланированная работа свёрнута, пока не началось выполнение.',
+  'audit.search': 'Поиск по журналу',
+  'audit.searchPlaceholder': 'актор, тип, действие, цель, детали…',
+  'audit.groupBy': 'Группировка',
+  'audit.groupBy.none': 'Без группировки',
+  'audit.groupBy.phase': 'Фаза',
+  'audit.groupBy.type': 'Тип',
+  'audit.groupBy.actor': 'Актор',
+  'audit.group': 'Группа',
+  'audit.allTypes': 'Все типы',
+  'audit.allPhases': 'Все фазы',
+  'audit.export': 'Экспорт',
+  'audit.exportJson': 'JSON',
+  'audit.exportCsv': 'CSV',
+  'audit.exportHint': 'Скачивает все записи журнала, а не только видимые строки.',
+  'audit.exportEmpty': 'Пока нечего экспортировать.',
+  'audit.noMatch': 'Нет записей под эти фильтры.',
+  'audit.reset': 'Сбросить фильтры',
+  'audit.entries': 'записей: {n}',
+  'audit.showing': 'Показано {visible} из {total}',
+  'audit.time': 'Время',
+  'audit.actor': 'Актор',
+  'audit.type': 'Тип',
+  'audit.phase': 'Фаза',
+  'audit.action': 'Действие',
+  'audit.target': 'Цель',
+  'audit.detail': 'Детали',
+  'audit.evidence': 'Доказательство',
+  'audit.expand': 'Показать детали',
+  'audit.collapse': 'Скрыть детали',
+  'audit.emptyHint': 'Смена режима, правки скоупа, запуски инструментов и согласования попадают сюда по ходу работ.',
+  'audit.searchHint': 'Поиск по актору, типу, действию, цели и деталям.',
+  'team.summary': 'Сводка по доске',
+  'team.summaryTotal': 'Задачи',
+  'team.summaryReady': 'Готовы',
+  'team.summaryRunning': 'В работе',
+  'team.summaryBlocked': 'Заблокированы',
+  'team.summaryDone': 'Готово',
+  'team.waves': 'Волны и линии',
+  'team.wave': 'Волна {n}',
+  'team.lane': 'Линия {n}',
+  'team.laneOwner': 'Исполнитель {name}',
+  'team.attention': 'Требует внимания',
+  'team.readyNow': 'Можно начинать',
+  'team.blockedTasks': 'Заблокированные задачи',
+  'team.noBlocked': 'Ничего не заблокировано.',
+  'team.noReady': 'Нет задач, готовых к запуску.',
+  'team.criticHelp': 'Что делает Run critic?',
+  'team.criticHelpBody': 'Запускает детерминированные проверки доски — зависимости, исполнитель, результат, intent, доказательства, итог и скоуп — и возвращает вердикт pass / warn / block с построчными деталями. Он только читает план и ничего не меняет.',
+  'team.criticHelpRun': 'Вердикт и проверки появляются под кнопкой.',
+  'team.depBlocked': 'Блокирует {id} — {title}',
+  'team.depFirst': 'сначала завершите её',
+  'team.depDone': 'уже выполнена',
+  'team.depMissing': 'отсутствует на доске',
+  'team.depStatus': 'статус: {status}',
+  'team.dependencies': 'Зависимости',
+  'team.errorFull': 'Полный текст ошибки',
+  'report.actions': 'Действия с отчётом',
+  'report.needEngagement': 'Начните работы, чтобы сформировать отчёт.',
+  'report.generateBlocked': 'Формирование недоступно: {reason}',
+  'report.generatingHint': 'Формируется отчёт {format} — это может занять несколько секунд.',
+  'assets.openDetail': 'Открыть карточку актива',
+  'assets.detailTitle': 'Карточка актива',
+  'assets.copyValue': 'Скопировать значение',
+  'assets.meta': 'Метаданные',
+  'assets.linked': 'Связанные записи',
+  'assets.linkedFacts': 'Факты',
+  'assets.linkedFindings': 'Находки',
+  'assets.linkedEvidence': 'Доказательства',
+  'assets.noLinks': 'Связанных фактов, находок или доказательств нет.',
+  'assets.nodeId': 'Идентификатор узла',
+  'assets.target': 'Цель',
+  'assets.rawMeta': 'Сырые метаданные',
 }
 
+/* Workflow-quality additions (Activity/Audit/Team/Report/Assets). Kept as a
+   separate assign so the main dictionaries stay browsable. */
 RT.langListeners = new Set()
 
 /** Notify mounted views that the panel language changed. */
@@ -2141,7 +2295,7 @@ RT.css = [
   '.rt-root button:focus-visible,.rt-root a:focus-visible,.rt-root summary:focus-visible,.rt-root [role="tab"]:focus-visible,.rt-root .rt-tab:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:2px;}',
   '.rt-dim{font-size:max(11.5px,.72rem);}',
   /* Legacy inline metadata used 10-11px in older drawers; raise it without editing each module. */
-  '.rt-root [style*="font-size:10.5px"],.rt-root [style*="font-size: 10.5px"],.rt-root [style*="font-size:10px"],.rt-root [style*="font-size: 10px"],.rt-root [style*="font-size:11px"],.rt-root [style*="font-size: 11px"]{font-size:11.5px!important;}',
+  '.rt-root [style*="font-size:11px"],.rt-root [style*="font-size: 10.5px"],.rt-root [style*="font-size:11px"],.rt-root [style*="font-size: 10px"],.rt-root [style*="font-size:11px"],.rt-root [style*="font-size: 11px"]{font-size:11.5px!important;}',
   '.rt-sev{font-weight:700;letter-spacing:.02em;}',
   '.rt-running-dot{animation:rt-pulse 1.2s ease-in-out 2;}',
   '.rt-mono,.rt-code,code{overflow-wrap:anywhere;word-break:break-word;min-width:0}',
@@ -2321,7 +2475,90 @@ RT.css = [
   '.rt-legend-row .rt-dim-badge{flex:none;}',
   '@container rt-root (max-width: 820px){.rt-scope-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-legend-grid{grid-template-columns:1fr}.rt-activity-groups{padding:7px 8px 12px}.rt-finding-filters .rt-select,.rt-activity-toolbar .rt-select{flex:1 1 120px}.rt-asset-filters{width:100%}}',
   '@container rt-root (max-width: 420px){.rt-scope-actions .rt-btn{flex:1 1 100%;justify-content:center}.rt-scope-counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.rt-legend{margin:0 8px 7px}.rt-activity-group-head{padding:6px 7px;font-size:11.5px}.rt-activity-toolbar .rt-select,.rt-finding-filters .rt-select{flex:1 1 100%;width:100%}.rt-finding-dims{gap:3px}.rt-asset-filters .rt-kind-filter{padding:2px 6px}.rt-scope-status{padding:7px 8px}}',
-  '@media (prefers-reduced-motion:reduce){.rt-activity-group-head,.rt-kind-filter,.rt-dim-badge{transition:none!important}}'
+  '@media (prefers-reduced-motion:reduce){.rt-activity-group-head,.rt-kind-filter,.rt-dim-badge{transition:none!important}}',
+
+  /* ---------- workflow quality: activity preview, audit, team, report, assets ---------- */
+  '.rt-activity-preview{display:flex;flex-direction:column;gap:5px;padding:7px 9px 8px;min-width:0;}',
+  '.rt-activity-preview-note{font-size:11px;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-activity-showall{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:28px;padding:5px 8px;border:1px dashed var(--dsw-alias-border-l2,#30343b);border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:11.5px;cursor:pointer;}',
+  '.rt-activity-showall:hover{background:var(--dsw-alias-bg-layer-2,#252932);}',
+  '.rt-activity-showall:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:-2px;}',
+  '.rt-audit{display:flex;flex-direction:column;min-width:0;}',
+  '.rt-audit-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);position:sticky;top:0;z-index:9;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));min-width:0;}',
+  '.rt-audit-exports{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;}',
+  '.rt-audit-toolbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:7px 10px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);min-width:0;}',
+  '.rt-audit-toolbar .rt-input{flex:1 1 150px;min-width:0;font-size:11.5px;}',
+  '.rt-audit-toolbar .rt-select{width:auto;max-width:100%;font-size:11.5px;}',
+  '.rt-audit-groups{display:flex;flex-direction:column;gap:7px;padding:8px 10px 14px;min-width:0;}',
+  '.rt-audit-group{border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:9px;overflow:hidden;background:var(--dsw-alias-bg-layer-1,#1d2026);min-width:0;}',
+  '.rt-audit-group-head{display:flex;align-items:center;gap:6px;width:100%;min-height:28px;padding:6px 9px;border:0;background:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#252932) 55%,transparent);color:inherit;font:inherit;font-size:11.5px;font-weight:650;text-align:left;cursor:pointer;min-width:0;overflow-wrap:anywhere;}',
+  '.rt-audit-group-head:hover{background:var(--dsw-alias-bg-layer-2,#252932);}',
+  '.rt-audit-group-head:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:-2px;}',
+  '.rt-audit-entry{border-top:1px solid var(--dsw-alias-border-l1,#2a2e36);}',
+  '.rt-audit-entry>summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 9px;cursor:pointer;font-size:11.5px;list-style:none;min-width:0;}',
+  '.rt-audit-entry>summary::-webkit-details-marker{display:none;}',
+  '.rt-audit-entry>summary:hover{background:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#252932) 60%,transparent);}',
+  '.rt-audit-entry>summary:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:-2px;}',
+  '.rt-audit-entry[open]>summary{background:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#252932) 75%,transparent);}',
+  '.rt-audit-time{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,#9aa0aa);flex:none;}',
+  '.rt-audit-action{min-width:0;flex:1 1 120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+  '.rt-audit-entry-body{display:flex;flex-direction:column;gap:6px;padding:7px 9px 9px;border-top:1px dashed var(--dsw-alias-border-l1,#2a2e36);min-width:0;}',
+  '.rt-audit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;min-width:0;}',
+  '.rt-audit-field{display:grid;grid-template-columns:74px minmax(0,1fr);gap:6px;font-size:11.5px;min-width:0;}',
+  '.rt-audit-field>span:first-child{color:var(--dsw-alias-label-secondary,#9aa0aa);font-size:11px;text-transform:uppercase;letter-spacing:.04em;min-width:0;overflow-wrap:anywhere;}',
+  '.rt-audit-field>span:last-child{overflow-wrap:anywhere;}',
+  '.rt-audit-json{margin:0;max-height:240px;overflow:auto;padding:6px 7px;border-radius:6px;background:var(--dsw-alias-bg-layer-2,#252932);font-size:11px;line-height:1.45;white-space:pre-wrap;word-break:break-word;}',
+  '.rt-team-summary{padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,#2a2e36);min-width:0;}',
+  '.rt-team-counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:5px;min-width:0;}',
+  '.rt-team-count{display:flex;flex-direction:column;gap:1px;padding:4px 6px;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:7px;background:var(--dsw-alias-bg-layer-1,#1d2026);min-width:0;}',
+  '.rt-team-count>b{font-size:13px;font-variant-numeric:tabular-nums;}',
+  '.rt-team-count>span{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,#9aa0aa);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+  '.rt-team-count[data-tone="warn"]{border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 50%,transparent);}',
+  '.rt-team-count[data-tone="danger"]{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 50%,transparent);color:var(--rt-err-text);}',
+  '.rt-team-waves{display:flex;flex-direction:column;gap:5px;margin-top:7px;min-width:0;}',
+  '.rt-team-wave{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;min-width:0;}',
+  '.rt-team-wave>b{flex:0 0 auto;color:var(--dsw-alias-label-secondary,#9aa0aa);font-weight:650;}',
+  '.rt-team-wave-items{display:flex;align-items:center;gap:3px;flex-wrap:wrap;min-width:0;}',
+  '.rt-team-attention{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-width:0;}',
+  '.rt-team-attention-row{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;padding:4px 1px;min-width:0;}',
+  '.rt-team-attention-row:first-child{border-top:0;}',
+  '.rt-team-attention-row>span:last-child{min-width:0;overflow-wrap:anywhere;}',
+  '.rt-team-dep{font-size:11.5px;padding:3px 7px;border-left:2px solid var(--dsw-alias-state-error-primary,#e5484d);border-radius:0 6px 6px 0;background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 8%,transparent);overflow-wrap:anywhere;}',
+  '.rt-team-dep[data-state="done"]{border-left-color:var(--dsw-alias-state-success-primary,#2f9e6b);background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 8%,transparent);}',
+  '.rt-team-dep[data-state="missing"]{border-left-color:var(--dsw-alias-state-warn-primary,#e0a030);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 10%,transparent);}',
+  '.rt-team-reason{font-size:11.5px;color:var(--rt-err-text);overflow-wrap:anywhere;}',
+  '.rt-team-help{border:1px dashed var(--dsw-alias-border-l2,#30343b);border-radius:7px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#252932) 55%,transparent);margin-top:6px;min-width:0;}',
+  '.rt-team-help>summary{display:flex;align-items:center;gap:5px;padding:4px 7px;font-size:11.5px;font-weight:650;cursor:pointer;list-style:none;}',
+  '.rt-team-help>summary::-webkit-details-marker{display:none;}',
+  '.rt-team-help>summary:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:-2px;}',
+  '.rt-team-help-body{padding:0 7px 6px;font-size:11.5px;line-height:1.45;color:var(--dsw-alias-label-secondary,#9aa0aa);overflow-wrap:anywhere;}',
+  '.rt-team-card{gap:5px;padding:8px 9px;}',
+  '.rt-team-card[data-status="blocked"]{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 45%,transparent);}',
+  '.rt-team-card[data-status="in_progress"]{border-color:color-mix(in srgb,var(--rt-accent) 40%,transparent);}',
+  '.rt-team-card-head strong{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;}',
+  '.rt-team-err{white-space:pre-wrap;overflow-wrap:anywhere;}',
+  '.rt-report-actions{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;margin-bottom:6px;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));min-width:0;}',
+  '.rt-report-actions .rt-select{width:auto;max-width:100%;}',
+  '.rt-report-reason{flex:1 1 150px;min-width:0;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);overflow-wrap:anywhere;}',
+  '.rt-report-progress{font-size:11.5px;color:var(--rt-warn-text);}',
+  '.rt-asset-card{cursor:pointer;transition:border-color 120ms ease,background 120ms ease;}',
+  '.rt-asset-card:hover{border-color:color-mix(in srgb,var(--rt-accent) 45%,var(--dsw-alias-border-l2,#30343b));}',
+  '.rt-asset-card:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:1px;}',
+  '.rt-asset-open{flex:none;font-size:11px;color:var(--rt-accent);}',
+  '.rt-asset-detail{display:flex;flex-direction:column;gap:8px;min-width:0;}',
+  '.rt-asset-value{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:7px;background:var(--dsw-alias-bg-layer-2,#252932);font-family:var(--dsw-alias-font-mono,ui-monospace,monospace);font-size:11.5px;overflow-wrap:anywhere;word-break:break-all;}',
+  '.rt-asset-value>span:first-child{flex:1 1 120px;min-width:0;}',
+  '.rt-asset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;min-width:0;}',
+  '.rt-asset-field{display:grid;grid-template-columns:78px minmax(0,1fr);gap:6px;font-size:11.5px;min-width:0;}',
+  '.rt-asset-field>span:first-child{color:var(--dsw-alias-label-secondary,#9aa0aa);font-size:11px;text-transform:uppercase;letter-spacing:.04em;min-width:0;overflow-wrap:anywhere;}',
+  '.rt-asset-field>span:last-child{overflow-wrap:anywhere;}',
+  '.rt-asset-links{display:flex;flex-direction:column;gap:3px;font-size:11.5px;min-width:0;}',
+  '.rt-asset-link{display:flex;align-items:center;gap:5px;padding:3px 6px;border:1px solid var(--dsw-alias-border-l1,#2a2e36);border-radius:6px;background:var(--dsw-alias-bg-layer-1,#1d2026);overflow-wrap:anywhere;min-width:0;}',
+  '.rt-team-deps{display:flex;flex-direction:column;gap:3px;min-width:0;}',
+  '.rt-team-reasons{display:flex;flex-direction:column;gap:2px;min-width:0;}',
+  '.rt-team-deliverable{overflow-wrap:anywhere;}',
+  '@container rt-root (max-width: 820px){.rt-team-counts{grid-template-columns:repeat(3,minmax(0,1fr))}.rt-audit-grid,.rt-asset-grid{grid-template-columns:1fr}.rt-audit-toolbar .rt-select{flex:1 1 110px}}',
+  '@container rt-root (max-width: 420px){.rt-team-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-report-actions{padding:7px 8px}.rt-report-actions .rt-btn,.rt-report-actions .rt-select{flex:1 1 auto}.rt-audit-head{padding:7px 8px}.rt-audit-exports{width:100%}.rt-audit-exports .rt-btn{flex:1 1 auto;justify-content:center}.rt-audit-toolbar .rt-input,.rt-audit-toolbar .rt-select{flex:1 1 100%;width:100%}.rt-asset-field,.rt-audit-field{grid-template-columns:78px minmax(0,1fr)}.rt-activity-showall{min-height:30px}}',
 
 ].join('\n')
 
@@ -5200,6 +5437,12 @@ function rtRunState(run) {
   return 'failed'
 }
 
+/** Queued work that a worker already picked up counts as active. */
+function rtRunActive(status) {
+  var value = String(status || '').toLowerCase()
+  return value === 'in_progress' || value === 'in-progress' || value === 'running' || value === 'active' || value === 'review'
+}
+
 /** Clear label for a raw engine status, tolerant of statuses this UI predates. */
 function rtRunStatusLabel(lang, status) {
   var key = 'activity.status.' + String(status || 'pending')
@@ -5249,7 +5492,8 @@ function rtPlannedRuns(snapshot, lang) {
       phase: String(item.phase || ''),
       target: String(item.target || ''),
       workerId: String(item.workerId || item.owner || 'root'),
-      status: 'pending',
+      status: String(item.status || 'pending'),
+      active: rtRunActive(item.status),
       planned: true,
       state: 'planned',
       source: 'plannedRuns',
@@ -5268,7 +5512,8 @@ function rtPlannedRuns(snapshot, lang) {
         phase: String(step.phase || ''),
         target: '',
         workerId: String(step.owner || 'root'),
-        status: 'pending',
+        status: String(step.status || 'pending'),
+        active: rtRunActive(step.status),
         planned: true,
         state: 'planned',
         source: 'plan',
@@ -5289,7 +5534,8 @@ function rtPlannedRuns(snapshot, lang) {
       phase: String(task.phase || ''),
       target: String(task.target || ''),
       workerId: String(task.owner || task.role || 'root'),
-      status: 'pending',
+      status: String(task.status || 'pending'),
+      active: rtRunActive(task.status),
       planned: true,
       state: 'planned',
       source: 'team',
@@ -5298,6 +5544,21 @@ function rtPlannedRuns(snapshot, lang) {
     })
   })
   return out.slice(0, 80)
+}
+
+/**
+ * Planned work is low-signal until something is moving, so its group starts
+ * collapsed unless a run is active; finished groups stay closed and only their
+ * latest entry is previewed. The operator can always toggle a group open.
+ */
+function rtActivityDefaultCollapsed(items, counts) {
+  var active = (counts.running || 0) > 0
+  if (!active) {
+    for (var index = 0; index < items.length; index += 1) {
+      if (items[index] && items[index].active) { active = true; break }
+    }
+  }
+  return { planned: !active, running: false, completed: true, failed: true }
 }
 
 /** Activity rows in display order: planned work first, then newest real runs. */
@@ -5729,8 +5990,8 @@ RT.components.Activity = function (props) {
   var groupHook = RT.React.useState('phase')
   var groupBy = groupHook[0]
   var setGroupBy = groupHook[1]
-  var collapsedHook = RT.React.useState({})
-  var collapsed = collapsedHook[0]
+  var collapsedHook = RT.React.useState(null)
+  var collapsedOverride = collapsedHook[0]
   var setCollapsed = collapsedHook[1]
   var allItems = rtActivityItems(s, lang)
   var baseItems = allItems.filter(function (item) {
@@ -5757,6 +6018,7 @@ RT.components.Activity = function (props) {
     if (item.workerId && workers.indexOf(item.workerId) < 0) workers.push(item.workerId)
   })
   var filtersActive = Boolean(phaseFilter || toolFilter || workerFilter || stateFilter !== 'all')
+  var collapsed = collapsedOverride || rtActivityDefaultCollapsed(baseItems, counts)
 
   function toggleGroup(key) {
     var next = Object.assign({}, collapsed)
@@ -5800,23 +6062,42 @@ RT.components.Activity = function (props) {
       if (!Object.prototype.hasOwnProperty.call(sub, key)) { sub[key] = []; order.push(key) }
       sub[key].push(item)
     })
+    var head = h20('button', {
+      type: 'button',
+      className: 'rt-activity-group-head',
+      'aria-expanded': !isCollapsed,
+      'aria-controls': bodyId,
+      title: t20(lang, isCollapsed ? 'activity.expandGroup' : 'activity.collapseGroup'),
+      onClick: function () { toggleGroup(state) },
+    },
+      h20('span', { className: 'rt-activity-state-dot ' + state }),
+      h20('strong', null, t20(lang, 'activity.group.' + state)),
+      h20('span', { className: 'rt-activity-group-count' }, String(list.length)),
+      h20('span', { className: 'rt-spacer' }),
+      h20('span', { className: 'rt-dim', style: { fontSize: 11, transform: isCollapsed ? 'none' : 'rotate(90deg)' } },
+        h20(RT.Icon, { name: 'chevron', size: 11 })),
+    )
+    /* A collapsed group still previews its newest row so the state group is not
+       a blind box: the header count, the latest entry and an explicit way back
+       into the full list stay reachable with a single Tab stop. */
+    if (isCollapsed) {
+      return h20('div', { key: state, className: 'rt-activity-group', 'data-state': state, 'data-collapsed': 'true' },
+        head,
+        h20('div', { className: 'rt-activity-preview', id: bodyId },
+          list.slice(0, 1).map(renderRow),
+          h20('div', { className: 'rt-activity-preview-note' }, t20(lang, 'activity.latestOnly')),
+          h20('button', {
+            type: 'button',
+            className: 'rt-activity-showall',
+            onClick: function () { toggleGroup(state) },
+            title: t20(lang, 'activity.showAll', { n: list.length }),
+          }, t20(lang, 'activity.showAll', { n: list.length }), h20(RT.Icon, { name: 'chevron', size: 11 })),
+        ),
+      )
+    }
     return h20('div', { key: state, className: 'rt-activity-group', 'data-state': state },
-      h20('button', {
-        type: 'button',
-        className: 'rt-activity-group-head',
-        'aria-expanded': !isCollapsed,
-        'aria-controls': bodyId,
-        title: t20(lang, isCollapsed ? 'activity.expandGroup' : 'activity.collapseGroup'),
-        onClick: function () { toggleGroup(state) },
-      },
-        h20('span', { className: 'rt-activity-state-dot ' + state }),
-        h20('strong', null, t20(lang, 'activity.group.' + state)),
-        h20('span', { className: 'rt-activity-group-count' }, String(list.length)),
-        h20('span', { className: 'rt-spacer' }),
-        h20('span', { className: 'rt-dim', style: { fontSize: 11, transform: isCollapsed ? 'none' : 'rotate(90deg)' } },
-          h20(RT.Icon, { name: 'chevron', size: 11 })),
-      ),
-      isCollapsed ? null : h20('div', { className: 'rt-activity-group-body', id: bodyId },
+      head,
+      h20('div', { className: 'rt-activity-group-body', id: bodyId },
         groupBy === 'none'
           ? list.map(renderRow)
           : order.map(function (key) {
@@ -5919,7 +6200,8 @@ RT.components.Activity = function (props) {
     countsLine,
     h20('div', { className: 'rt-activity-groups' },
       counts.planned > 0
-        ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(lang, 'activity.plannedHint'))
+        ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } },
+          t20(lang, collapsed.planned ? 'activity.plannedCollapsed' : 'activity.plannedHint'))
         : null,
       RT_ACTIVITY_STATES.map(renderGroup),
     ),
@@ -6235,6 +6517,12 @@ RT.components.Assets = function (props) {
         onSelect: props.onSelect,
       })
     : null
+  var detailHook = RT.React.useState(null)
+  var detail = detailHook[0]
+  var setDetail = detailHook[1]
+  var copiedHook = RT.React.useState(false)
+  var copied = copiedHook[0]
+  var setCopied = copiedHook[1]
 
   // Track assets that appeared after the first snapshot so truly new
   // discoveries stand out without a reload; explicit meta flags win.
@@ -6272,6 +6560,180 @@ RT.components.Assets = function (props) {
     if (node.factId) bits.push(t20(lang, 'assets.fact', { id: String(node.factId) }))
     if (node.toolRunId) bits.push('run ' + RT.fmt.shortId(node.toolRunId))
     return bits.length ? bits.join(' · ') : t20(lang, 'assets.noSource')
+  }
+
+  function openDetail(entry) {
+    if (!entry) return
+    setCopied(false)
+    setDetail(entry)
+  }
+
+  function linkedRecords(snapshot, entry) {
+    var meta = entry.meta || {}
+    var node = entry.node || {}
+    function list(value) {
+      if (Array.isArray(value)) return value
+      if (value === undefined || value === null || value === '') return []
+      return [value]
+    }
+    function unique(values) {
+      var seen = {}
+      return values.filter(function (value) {
+        if (value === undefined || value === null || value === '') return false
+        var key = String(value)
+        if (seen[key]) return false
+        seen[key] = true
+        return true
+      })
+    }
+    var nodes = Array.isArray(snapshot.nodes) ? snapshot.nodes : []
+    var evidenceItems = Array.isArray(snapshot.evidence) ? snapshot.evidence : (snapshot.evidence && Array.isArray(snapshot.evidence.items) ? snapshot.evidence.items : [])
+    function findNode(type, id) {
+      for (var index = 0; index < nodes.length; index += 1) {
+        if (nodes[index] && nodes[index].type === type && String(nodes[index].id) === String(id)) return nodes[index]
+      }
+      return null
+    }
+    function idsOf(item) {
+      var itemMeta = item && item.meta && typeof item.meta === 'object' ? item.meta : {}
+      return list(item && item.evidenceIds).concat(list(item && item.evidenceId), list(itemMeta.evidenceIds), list(itemMeta.evidenceId))
+    }
+    var factIds = list(meta.factIds).concat(list(meta.factId), list(node.factId))
+    var factNodes = unique(factIds).map(function (id) { return findNode('fact', id) }).filter(Boolean)
+    var assetValues = unique([node.asset, node.title, meta.target, meta.value, node.value].map(function (value) {
+      return value === undefined || value === null ? '' : String(value)
+    })).filter(Boolean)
+    function naked(value) {
+      return String(value || '').trim().toLowerCase().replace(/^[a-z][a-z0-9+.-]*:\/\//, '').replace(/\/:?\d+$/, '').replace(/\/.*$/, '').replace(/\.$/, '')
+    }
+    nodes.forEach(function (candidate) {
+      if (!candidate || candidate.type !== 'fact') return
+      if (factNodes.indexOf(candidate) >= 0) return
+      var candidateValues = [candidate.asset, candidate.meta && candidate.meta.target]
+      if (assetValues.some(function (value) { return candidateValues.some(function (other) { return other && (String(other) === value || naked(other) === naked(value)) }) })) factNodes.push(candidate)
+    })
+    /* Findings point at assets by value ("https://app.test:443"), not only by
+       id, so the detail view also matches findings whose `asset` is this asset. */
+    var findingIds = list(meta.findingIds).concat(list(meta.findingId), list(node.findingId))
+    var findingNodes = unique(findingIds).map(function (id) { return findNode('finding', id) }).filter(Boolean)
+    nodes.forEach(function (candidate) {
+      if (!candidate || candidate.type !== 'finding') return
+      if (findingNodes.indexOf(candidate) >= 0) return
+      var candidateValues = [candidate.asset, candidate.title]
+      if (candidate.meta && typeof candidate.meta === 'object') candidateValues.push(candidate.meta.asset, candidate.meta.target)
+      var matches = assetValues.some(function (value) {
+        return candidateValues.some(function (candidateValue) {
+          return candidateValue !== undefined && candidateValue !== null && (String(candidateValue) === value || naked(candidateValue) === naked(value))
+        })
+      })
+      if (matches) findingNodes.push(candidate)
+    })
+    var evidenceIds = list(meta.evidenceIds).concat(list(meta.evidenceId), list(node.evidenceId))
+    evidenceItems.forEach(function (item) {
+      if (!item || !item.id) return
+      var target = item.target || (item.meta && item.meta.target)
+      if (target && assetValues.some(function (value) { return String(target) === value || naked(target) === naked(value) })) evidenceIds.push(item.id)
+    })
+    factNodes.forEach(function (fact) { evidenceIds = evidenceIds.concat(idsOf(fact)) })
+    findingNodes.forEach(function (finding) { evidenceIds = evidenceIds.concat(idsOf(finding)) })
+    function describeEvidence(id) {
+      var match = null
+      for (var index = 0; index < evidenceItems.length; index += 1) {
+        if (evidenceItems[index] && String(evidenceItems[index].id) === String(id)) { match = evidenceItems[index]; break }
+      }
+      return { id: String(id), title: match ? String(match.title || match.kind || id) : '', found: Boolean(match) }
+    }
+    function describe(type, item) {
+      return { id: String(item.id), title: String(item.title || item.asset || item.id), found: true }
+    }
+    return {
+      facts: factNodes.map(function (item) { return describe('fact', item) }),
+      findings: findingNodes.map(function (item) { return describe('finding', item) }),
+      evidence: unique(evidenceIds).map(describeEvidence),
+    }
+  }
+
+  function field(label, value) {
+    if (value === undefined || value === null || value === '') return null
+    return h20('div', { className: 'rt-asset-field', key: 'f-' + label },
+      h20('span', null, label),
+      h20('span', null, String(value)),
+    )
+  }
+
+  function linkList(label, rows) {
+    if (!rows || rows.length === 0) return null
+    return h20('div', { className: 'rt-asset-links' },
+      h20('div', { className: 'rt-section-title', style: { margin: 0, fontSize: 11 } }, label),
+      rows.map(function (row) {
+        return h20('div', { className: 'rt-asset-link', key: label + '-' + row.id },
+          h20(RT.Icon, { name: row.found ? 'check' : 'dot', size: 11 }),
+          h20('span', { className: 'rt-mono', style: { fontSize: 11 } }, row.id),
+          row.title ? h20('span', { className: 'rt-dim', style: { minWidth: 0, overflowWrap: 'anywhere' } }, row.title) : null,
+        )
+      }),
+    )
+  }
+
+  function detailModal(entry) {
+    if (!entry) return null
+    var node = entry.node || {}
+    var meta = entry.meta || {}
+    var links = linkedRecords(s, entry)
+    var hasLinks = links.facts.length + links.findings.length + links.evidence.length > 0
+    var value = String(node.asset || node.title || '')
+    var extraKeys = Object.keys(meta).filter(function (key) {
+      return ['kind', 'type', 'origin', 'firstSeen', 'lastSeen', 'discoveredAt', 'isNew', 'new', 'service', 'port', 'technology', 'factId', 'factIds', 'evidenceId', 'evidenceIds', 'findingId', 'findingIds', 'source', 'target', 'detail', 'cidr'].indexOf(key) < 0
+    })
+    return h20(RT.Modal, {
+      title: t20(lang, 'assets.detailTitle') + ' · ' + String(node.title || value || entry.kind),
+      width: 520,
+      onClose: function () { setDetail(null) },
+    },
+      h20('div', { className: 'rt-asset-detail' },
+        h20('div', { className: 'rt-asset-value' },
+          h20('span', null, value),
+          h20(RT.Btn, {
+            size: 'sm',
+            variant: 'ghost',
+            title: t20(lang, 'assets.copyValue'),
+            ariaLabel: t20(lang, 'assets.copyValue'),
+            onClick: function () {
+              RT.copyText(value).then(function (ok) { if (ok) setCopied(true) })
+            },
+          }, h20(RT.Icon, { name: 'copy', size: 12 }), copied ? t20(lang, 'common.copied') : t20(lang, 'common.copy')),
+        ),
+        h20('div', { className: 'rt-asset-grid' },
+          field(t20(lang, 'assets.kind'), entry.kind),
+          field(t20(lang, 'assets.origin'), t20(lang, 'assets.origin.' + entry.origin)),
+          field(t20(lang, 'assets.newBadge'), entry.isNew ? t20(lang, 'common.yes') : t20(lang, 'common.no')),
+          field(t20(lang, 'assets.phase'), node.phase ? t20(lang, 'phase.' + node.phase) : ''),
+          field(t20(lang, 'assets.firstSeen'), entry.firstSeen ? RT.fmt.time(entry.firstSeen) : ''),
+          field(t20(lang, 'assets.lastSeen'), entry.lastSeen ? RT.fmt.time(entry.lastSeen) : ''),
+          field(t20(lang, 'assets.source'), entry.source),
+          field(t20(lang, 'assets.nodeId'), node.id),
+          field(t20(lang, 'assets.target'), meta.target || node.target),
+          field(t20(lang, 'team.owner'), node.owner),
+          field('Service', meta.service),
+          field('Port', meta.port),
+          field('Technology', meta.technology),
+        ),
+        h20('div', { className: 'rt-section-title', style: { margin: 0 } }, t20(lang, 'assets.linked')),
+        !hasLinks ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t20(lang, 'assets.noLinks')) : null,
+        linkList(t20(lang, 'assets.linkedFacts'), links.facts),
+        linkList(t20(lang, 'assets.linkedFindings'), links.findings),
+        linkList(t20(lang, 'assets.linkedEvidence'), links.evidence),
+        extraKeys.length > 0 ? h20('div', null,
+          h20('div', { className: 'rt-section-title', style: { margin: 0 } }, t20(lang, 'assets.meta')),
+          h20('pre', { className: 'rt-code', style: { maxHeight: 180, whiteSpace: 'pre-wrap', fontSize: 11 } },
+            extraKeys.map(function (key) {
+              var raw = meta[key]
+              return key + ': ' + (raw && typeof raw === 'object' ? JSON.stringify(raw) : String(raw))
+            }).join('\n')),
+        ) : null,
+        meta.detail ? h20('div', { className: 'rt-dim', style: { fontSize: 11.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }, String(meta.detail)) : null,
+      ),
+    )
   }
 
   var now = Date.now()
@@ -6403,6 +6865,16 @@ RT.components.Assets = function (props) {
       className: 'rt-item rt-asset-card',
       'data-origin': entry.origin,
       'data-new': entry.isNew ? 'true' : undefined,
+      role: 'button',
+      tabIndex: 0,
+      'aria-label': t20(lang, 'assets.openDetail') + ': ' + String(node.title || node.asset || entry.kind),
+      onClick: function () { openDetail(entry) },
+      onKeyDown: function (event) {
+        if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+          event.preventDefault()
+          openDetail(entry)
+        }
+      },
     },
       h20('div', { className: 'rt-row', style: { alignItems: 'center' } },
         h20('span', { className: 'rt-origin-badge', 'data-origin': entry.origin, title: t20(lang, 'assets.origin') },
@@ -6411,6 +6883,7 @@ RT.components.Assets = function (props) {
         h20('strong', { style: { fontSize: 12.5, overflowWrap: 'anywhere' } }, node.title),
         h20('span', { className: 'rt-spacer' }),
         h20('span', { className: 'rt-chip' }, entry.kind),
+        h20('span', { className: 'rt-asset-open' }, t20(lang, 'common.details')),
       ),
       h20('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-all' } }, node.asset || ''),
       h20('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } },
@@ -6427,7 +6900,7 @@ RT.components.Assets = function (props) {
         h20('span', { className: 'rt-asset-source', title: t20(lang, 'assets.source') }, entry.source),
       ),
     )
-  }))
+  }), detailModal(detail))
 }
 
 /* -------------------------------- approvals ------------------------------- */
@@ -7346,22 +7819,91 @@ RT.components.Osint = function (props) {
   var noteHook = RT.React.useState(null)
   var note = noteHook[0]
   var setNote = noteHook[1]
+  var configuredHook = RT.React.useState({})
+  var configuredDraft = configuredHook[0]
+  var setConfiguredDraft = configuredHook[1]
+
+  function configuredOf(service) {
+    return configuredDraft[service.id] !== undefined ? configuredDraft[service.id] : service.configured === true
+  }
+
+  function setConfigured(serviceId, value) {
+    setConfiguredDraft(Object.assign({}, configuredDraft, { [serviceId]: value === true }))
+  }
+
+  // Read the Host's post-action snapshot: the answer to "did the key really
+  // land" comes from the Host, never from an assumed success.
+  function reportedConfigured(response, serviceId) {
+    var state = response && response.state
+    var list = state && state.osint && state.osint.services
+    if (!Array.isArray(list)) return null
+    for (var index = 0; index < list.length; index += 1) {
+      if (list[index] && list[index].id === serviceId) return list[index].configured === true
+    }
+    return null
+  }
+
+  function syncConfigured(response) {
+    var state = response && response.state
+    var list = state && state.osint && state.osint.services
+    if (!Array.isArray(list)) return
+    var next = Object.assign({}, configuredDraft)
+    list.forEach(function (item) { if (item && item.id) next[item.id] = item.configured === true })
+    setConfiguredDraft(next)
+  }
 
   function saveKey(service) {
     var value = keyDraft[service.id]
     if (!value) return
     setBusy('key:' + service.id)
-    props.act('osintSetKey', { service: service.id, key: value }).then(function () {
+    props.act('osintSetKey', { service: service.id, key: value }).then(function (response) {
       setBusy('')
-      setNote({ kind: 'ok', text: props.t('toast.saved') })
+      var result = response && response.result
+      if (result && result.ok === false) {
+        setNote({ kind: 'error', text: result.detail || result.error || props.t('common.error') })
+        return
+      }
+      var reported = reportedConfigured(response, service.id)
+      var configured = reported === null ? true : reported
+      setConfigured(service.id, configured)
       setKeyDraft(Object.assign({}, keyDraft, { [service.id]: '' }))
+      setNote({ kind: configured ? 'ok' : 'error', text: configured ? props.t('toast.saved') : props.t('osint.notConfigured') })
+      if (props.onSaved) props.onSaved()
     }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
   }
 
   function clearKey(service) {
     setBusy('clear:' + service.id)
-    props.act('osintClearKey', { service: service.id }).then(function () {
-      setBusy(''); setNote({ kind: 'ok', text: props.t('common.save') })
+    props.act('osintClearKey', { service: service.id }).then(function (response) {
+      setBusy('')
+      var result = response && response.result
+      if (result && result.ok === false) {
+        setNote({ kind: 'error', text: result.detail || result.error || props.t('common.error') })
+        return
+      }
+      var reported = reportedConfigured(response, service.id)
+      setConfigured(service.id, reported === null ? false : reported)
+      setKeyDraft(Object.assign({}, keyDraft, { [service.id]: '' }))
+      setNote({ kind: 'ok', text: props.t('toast.removed') })
+      if (props.onSaved) props.onSaved()
+    }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
+  }
+
+  function refresh() {
+    setBusy('refresh')
+    if (typeof props.onReload === 'function') {
+      props.onReload()
+      setBusy('')
+      setConfiguredDraft({})
+      setNote({ kind: 'ok', text: props.t('common.refresh') })
+      return
+    }
+    // `refreshTools` is a read-only Host action; its response carries a fresh
+    // snapshot, which RT.useActions already applies to the panel.
+    Promise.resolve(props.act('refreshTools', {})).then(function (response) {
+      setBusy('')
+      syncConfigured(response)
+      setNote({ kind: 'ok', text: props.t('common.refresh') })
     }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
   }
 
@@ -7385,7 +7927,8 @@ RT.components.Osint = function (props) {
   return h30(RT.Drawer, { title: props.t('osint.title'), icon: 'globe', onClose: props.onClose },
     h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('osint.keyHelp')),
     note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe') }, note.text) : null,
-    services.length ? h30('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 5, margin: '6px 0 2px' } }, categories.map(function (category) { return h30('button', { key: category, type: 'button', className: 'rt-chip', 'aria-pressed': filter === category, onClick: function () { setFilter(category) }, style: { cursor: 'pointer' } }, category === 'all' ? props.t('osint.all') : category + ' · ' + services.filter(function (service) { return service.category === category }).length) })) : null,
+    services.length ? h30('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 5, margin: '6px 0 2px' } }, categories.map(function (category) { return h30('button', { key: category, type: 'button', className: 'rt-chip', 'aria-pressed': filter === category, onClick: function () { setFilter(category) }, style: { cursor: 'pointer' } }, category === 'all' ? props.t('osint.all') : category + ' · ' + services.filter(function (service) { return service.category === category }).length) }),
+      h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy === 'refresh', onClick: refresh, style: { marginLeft: 'auto' } }, props.t('common.refresh'))) : null,
     filter === 'darkweb' || filter === 'breach' ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, margin: '4px 0' } }, props.t('osint.legalWarning')) : null,
     services.length === 0 ? h30(RT.Empty, { title: props.t('osint.empty'), icon: 'globe' }) : visible.map(function (service) {
       return h30('div', { key: service.id, className: 'rt-item' },
@@ -7395,7 +7938,7 @@ RT.components.Osint = function (props) {
           service.darkweb ? h30(RT.Badge, { tone: 'safe' }, props.t('osint.darkweb')) : null,
           service.leak ? h30(RT.Badge, { tone: 'danger' }, props.t('osint.leak')) : null,
           h30('span', { className: 'rt-spacer' }),
-          h30(RT.Badge, { tone: service.configured ? 'default' : 'neutral' }, service.configured ? props.t('osint.configured') : props.t('osint.notConfigured')),
+          h30(RT.Badge, { tone: configuredOf(service) ? 'default' : 'neutral' }, configuredOf(service) ? props.t('osint.configured') : props.t('osint.notConfigured')),
           service.paid ? h30(RT.Badge, { tone: 'safe' }, props.t('osint.paid')) : null,
         ),
         service.quota !== undefined && service.quota !== null ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('osint.quota') + ': ' + String(service.quota), service.usage !== undefined ? ' · ' + String(service.usage) : '') : null,
@@ -7532,6 +8075,7 @@ RT.components.ReportPanel = function (props) {
   /* The completion card owns the single primary CTA while Finish is available;
      report generation then stays a secondary draft action. */
   var finishOwnsPrimary = !finalReady && completion.canComplete === true
+  var hasEngagement = Boolean(engagement.id || engagement.name || engagement.status || report.lastId || (Array.isArray(s.phases) && s.phases.length > 0))
   var latestHref = report.lastId
     ? '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(report.lastId)
     : ''
@@ -7582,7 +8126,76 @@ RT.components.ReportPanel = function (props) {
   }
 
   var formats = ['md', 'html', 'pdf', 'docx', 'json', 'slides']
+  /* The action bar is sticky inside the scrollable pane, so Generate stays
+     visible and reachable at any scroll offset and at 420px. It owns the only
+     generate control in this panel; every other section is informational. */
+  var actionBar = h30('div', {
+    className: 'rt-report-actions',
+    'data-rt-report': 'actionbar',
+    role: 'group',
+    'aria-label': props.t('report.actions'),
+  },
+    h30('strong', { style: { fontSize: 12 } }, props.t('report.title')),
+    reportFinal || reportDraft
+      ? h30(RT.Badge, { tone: reportTone, title: props.t('completion.status') }, props.t(reportFinal ? 'completion.final' : 'completion.draft'))
+      : null,
+    h30('span', { className: 'rt-spacer' }),
+    h30(RT.Toggle, {
+      label: props.t('report.format'),
+      value: format,
+      options: formats.map(function (item) { return { value: item, label: item.toUpperCase() } }),
+      onChange: finalReady ? undefined : setFormat,
+    }),
+    !hasEngagement
+      ? h30(RT.Btn, {
+        size: 'sm',
+        variant: 'ghost',
+        disabled: true,
+        title: props.t('report.needEngagement'),
+        ariaLabel: props.t('report.generate'),
+        'data-rt-report': 'generate',
+      }, props.t('report.generate'))
+      : finalReady
+        ? h30(RT.Btn, {
+          size: 'sm',
+          variant: 'ghost',
+          disabled: true,
+          title: props.t('report.finalReadyHint'),
+          ariaLabel: props.t('report.finalReady'),
+          'data-rt-report': 'locked',
+        }, h30(RT.Icon, { name: 'check', size: 14 }), props.t('report.finalReady'))
+        : h30(RT.Btn, {
+          size: 'sm',
+          variant: finishOwnsPrimary ? 'default' : 'primary',
+          disabled: busy,
+          title: props.t('report.generateHint'),
+          ariaLabel: props.t('report.generate'),
+          'data-rt-report': 'generate',
+          onClick: generate,
+        }, busy ? props.t('report.generating') : props.t('report.generate')),
+    h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy, title: props.t('report.bundleHint'), ariaLabel: props.t('report.bundle'), onClick: exportBundle },
+      busy ? props.t('report.bundling') : props.t('report.bundle')),
+    h30('span', { className: 'rt-report-reason' },
+      !hasEngagement
+        ? props.t('report.needEngagement')
+        : finalReady
+          ? props.t('report.finalReadyHint')
+          : busy
+            ? props.t('report.generatingHint', { format: format.toUpperCase() })
+            : props.t('report.note')),
+    busy
+      ? h30('div', { className: 'rt-report-progress', role: 'status', 'data-rt-report': 'progress' }, props.t('report.generatingHint', { format: format.toUpperCase() }))
+      : null,
+    note ? h30('div', {
+      className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'),
+      role: note.kind === 'error' ? 'alert' : 'status',
+      'data-rt-report': 'note',
+      style: { flex: '1 1 100%' },
+    }, note.text) : null,
+  )
+
   return h30('div', { className: 'rt-pane' },
+    actionBar,
     h30('div', { className: 'rt-section' },
       h30(RT.components.CompletionCard, {
         snapshot: s,
@@ -7592,73 +8205,36 @@ RT.components.ReportPanel = function (props) {
         onReload: props.onReload,
       }),
     ),
+    finalReady ? h30('div', {
+      className: 'rt-banner safe',
+      role: 'status',
+      'data-rt-report': 'final-ready',
+      style: { margin: '0 10px 8px', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+    },
+      h30(RT.Icon, { name: 'check', size: 16 }),
+      h30('strong', null, props.t('report.finalReady')),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11.5, flex: '1 1 170px', minWidth: 0 } }, props.t('report.finalReadyHint')),
+      latestHref ? h30('a', {
+        className: 'rt-btn sm primary',
+        href: latestHref,
+        download: true,
+        style: { marginLeft: 'auto' },
+        title: props.t('report.downloadLatest'),
+        'data-rt-report': 'download-latest',
+      }, h30(RT.Icon, { name: 'download', size: 14 }), props.t('report.downloadLatest')) : null,
+    ) : null,
     h30('div', { className: 'rt-section' },
-      h30('h2', { className: 'rt-section-title' },
-        props.t('report.title'),
-        reportFinal || reportDraft
-          ? h30(RT.Badge, { tone: reportTone, title: props.t('completion.status') }, props.t(reportFinal ? 'completion.final' : 'completion.draft'))
-          : null,
-      ),
-      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('report.note')),
-      h30('div', { className: 'rt-row', style: { marginTop: 8, flexWrap: 'wrap' } },
-        h30(RT.Toggle, {
-          label: props.t('report.format'),
-          value: format,
-          options: formats.map(function (item) { return { value: item, label: item.toUpperCase() } }),
-          onChange: setFormat,
-        }),
-        finalReady
-          ? h30(RT.Btn, {
-            size: 'sm',
-            variant: 'ghost',
-            disabled: true,
-            title: props.t('report.finalReadyHint'),
-            ariaLabel: props.t('report.finalReady'),
-            'data-rt-report': 'locked',
-          }, h30(RT.Icon, { name: 'check', size: 14 }), props.t('report.finalReady'))
-          : h30(RT.Btn, {
-            size: 'sm',
-            variant: finishOwnsPrimary ? 'default' : 'primary',
-            disabled: busy,
-            title: props.t('report.generateHint'),
-            ariaLabel: props.t('report.generate'),
-            'data-rt-report': 'generate',
-            onClick: generate,
-          }, busy ? props.t('report.generating') : props.t('report.generate')),
-        h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy, title: props.t('report.bundleHint'), onClick: exportBundle }, busy ? props.t('report.bundling') : props.t('report.bundle')),
-      ),
-      finalReady ? h30('div', {
-        className: 'rt-banner safe',
-        role: 'status',
-        'data-rt-report': 'final-ready',
-        style: { marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-      },
-        h30(RT.Icon, { name: 'check', size: 16 }),
-        h30('strong', null, props.t('report.finalReady')),
-        h30('span', { className: 'rt-dim', style: { fontSize: 11.5, flex: '1 1 170px', minWidth: 0 } }, props.t('report.finalReadyHint')),
-        latestHref ? h30('a', {
-          className: 'rt-btn sm primary',
-          href: latestHref,
-          download: true,
-          style: { marginLeft: 'auto' },
-          title: props.t('report.downloadLatest'),
-          'data-rt-report': 'download-latest',
-        }, h30(RT.Icon, { name: 'download', size: 14 }), props.t('report.downloadLatest')) : null,
-      ) : null,
-      h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('report.bundleHint')),
-      note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'), style: { marginTop: 8 } }, note.text) : null,
+      h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('report.bundleHint')),
       report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
       reportFinal && Array.isArray(report.formats) && report.formats.length
         ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
         : null,
-    ),
-    h30('div', { className: 'rt-section' },
-      h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
       list.length === 0 && reportFiles.length === 0 ? h30(RT.Empty, {
         title: props.t('report.empty'),
         icon: 'file',
         hint: props.t(finalReady ? 'report.emptyFinalHint' : 'report.emptyHint'),
-        action: finalReady ? null : { label: props.t('report.generate'), onClick: generate, variant: 'default' },
+        action: finalReady || !hasEngagement ? null : { label: props.t('report.generate'), onClick: generate, variant: 'default' },
       }) : h30('div', { className: 'rt-list' }, (list.length ? list : reportFiles).map(function (item) {
         var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
         var current = report.lastId === item.id
@@ -7686,31 +8262,342 @@ function wordlistAuditText(value) {
   if (value === null || value === undefined) return ''
   if (typeof value === 'string') return value
   if (typeof value === 'number' || typeof value === 'boolean') return String(value)
-  try { return JSON.stringify(value) } catch (e) { return String(value) }
+  try { return JSON.stringify(value, null, 2) } catch (e) { return String(value) }
+}
+
+function rtAuditFirst(record, keys) {
+  for (var index = 0; index < keys.length; index += 1) {
+    var key = keys[index]
+    var value = record ? record[key] : undefined
+    if (value !== undefined && value !== null && value !== '') return value
+  }
+  var meta = record && record.meta && typeof record.meta === 'object' ? record.meta : null
+  if (meta) {
+    for (var inner = 0; inner < keys.length; inner += 1) {
+      var nested = meta[keys[inner]]
+      if (nested !== undefined && nested !== null && nested !== '') return nested
+    }
+  }
+  return ''
+}
+
+/** One stable row per audit entry, independent of the host's extra fields. */
+function rtAuditRow(record, index) {
+  var item = record && typeof record === 'object' && !Array.isArray(record) ? record : { detail: record }
+  var ts = String(item.ts || item.at || item.time || '')
+  return {
+    key: String(item.id || index) + ':' + ts,
+    ts: ts,
+    stamp: Date.parse(ts) || 0,
+    actor: String(item.actor || item.user || item.by || 'system'),
+    type: String(item.type || item.event || 'event'),
+    phase: String(item.phase || ''),
+    action: String(rtAuditFirst(item, ['action', 'operation', 'tool', 'command', 'step', 'gate']) || item.type || 'event'),
+    target: String(rtAuditFirst(item, ['target', 'asset', 'host', 'url', 'path', 'scope']) || ''),
+    detail: wordlistAuditText(item.detail !== undefined ? item.detail : item.message),
+    evidence: String(rtAuditFirst(item, ['evidence', 'evidenceId', 'runId', 'toolRunId', 'approvalId', 'reportId']) || ''),
+    raw: item,
+  }
+}
+
+var RT_AUDIT_COLUMNS = ['timestamp', 'actor', 'type', 'phase', 'action', 'target', 'detail', 'evidence']
+
+function rtAuditCell(value) {
+  var text = value === null || value === undefined ? '' : String(value)
+  return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text
+}
+
+/** Download a generated audit export; returns false when the DOM is missing. */
+function rtAuditDownload(fileName, mime, text) {
+  if (typeof document === 'undefined' || typeof Blob === 'undefined') return false
+  try {
+    var blob = new Blob([text], { type: mime })
+    var anchor = document.createElement('a')
+    anchor.href = URL.createObjectURL(blob)
+    anchor.download = fileName
+    anchor.rel = 'noopener noreferrer'
+    if (typeof anchor.click === 'function') anchor.click()
+    return true
+  } catch (failure) {
+    return false
+  }
+}
+
+/** Serialise every entry (not just the visible rows) with stable columns. */
+function rtAuditExportText(rows, format) {
+  if (format === 'csv') {
+    var lines = [RT_AUDIT_COLUMNS.join(',')]
+    rows.forEach(function (row) {
+      lines.push([
+        row.ts, row.actor, row.type, row.phase, row.action, row.target, row.detail, row.evidence,
+      ].map(rtAuditCell).join(','))
+    })
+    return lines.join('\r\n')
+  }
+  return JSON.stringify({
+    exportedAt: new Date().toISOString(),
+    count: rows.length,
+    columns: RT_AUDIT_COLUMNS,
+    entries: rows.map(function (row) {
+      return {
+        timestamp: row.ts,
+        actor: row.actor,
+        type: row.type,
+        phase: row.phase,
+        action: row.action,
+        target: row.target,
+        detail: row.detail,
+        evidence: row.evidence,
+        record: row.raw,
+      }
+    }),
+  }, null, 2)
 }
 
 RT.components.Audit = function (props) {
-  var s = props.snapshot || {}
-  var records = Array.isArray(s.audit) ? s.audit.slice().reverse() : []
-  if (records.length === 0) return h30(RT.Empty, { title: t30(props.lang, 'audit.empty'), icon: 'book' })
-  if (records.length > 500) records = records.slice(0, 500)
-  return h30('div', null,
-    h30('div', { className: 'rt-section', style: { display: 'flex', alignItems: 'center', gap: 8, paddingBottom: 4 } },
-      h30('span', { className: 'rt-section-title', style: { margin: 0 } }, t30(props.lang, 'audit.title')),
-      h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t30(props.lang, 'audit.rows', { n: records.length })),
-    ),
-    h30('div', { className: 'rt-list', style: { padding: '0 10px 10px' } }, records.map(function (record, index) {
-      var item = record && typeof record === 'object' ? record : { detail: record }
-      return h30('div', { key: index, className: 'rt-item' },
-        h30('div', { className: 'rt-row' },
-          h30('span', { className: 'rt-chip' }, String(item.type || 'event')),
-          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, String(item.actor || 'system')),
+  function t(key, vars) { return t30(props.lang, key, vars) }
+  var lang = props.lang
+  var snapshot = props.snapshot || {}
+  var useState = RT.React && typeof RT.React.useState === 'function'
+    ? RT.React.useState
+    : function (initial) { return [initial, function () { /* static render */ }] }
+  var source = Array.isArray(snapshot.audit) ? snapshot.audit : []
+  var all = source.map(rtAuditRow).sort(function (left, right) { return right.stamp - left.stamp })
+  var searchHook = useState('')
+  var search = searchHook[0]
+  var setSearch = searchHook[1]
+  var typeHook = useState('all')
+  var typeFilter = typeHook[0]
+  var setTypeFilter = typeHook[1]
+  var groupHook = useState('phase')
+  var groupBy = groupHook[0]
+  var setGroupBy = groupHook[1]
+  var closedHook = useState(null)
+  var closed = closedHook[0]
+  var setClosed = closedHook[1]
+  var noteHook = useState('')
+  var note = noteHook[0]
+  var setNote = noteHook[1]
+
+  var types = []
+  all.forEach(function (row) { if (types.indexOf(row.type) < 0) types.push(row.type) })
+  types.sort()
+  var query = search.trim().toLowerCase()
+  var filtered = all.filter(function (row) {
+    if (typeFilter !== 'all' && row.type !== typeFilter) return false
+    if (!query) return true
+    return [row.actor, row.type, row.phase, row.action, row.target, row.detail, row.evidence].join(' ').toLowerCase().indexOf(query) >= 0
+  })
+  var filteredKeys = filtered.map(function (row) { return row.key }).join('|')
+  var closedGroups = closed || {}
+
+  function resetFilters() {
+    setSearch('')
+    setTypeFilter('all')
+    setGroupBy('phase')
+    setClosed(null)
+  }
+
+  function toggleGroup(key) {
+    var next = Object.assign({}, closedGroups)
+    next[key] = !next[key]
+    setClosed(next)
+  }
+
+  function download(format) {
+    if (all.length === 0) {
+      setNote(t('audit.exportEmpty'))
+      return
+    }
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
+    var ok = rtAuditDownload('redteam-audit-' + stamp + '.' + format, format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8', rtAuditExportText(all, format))
+    setNote(ok ? '' : t('audit.exportEmpty'))
+  }
+
+  function field(label, value) {
+    if (value === undefined || value === null || value === '') return null
+    return h30('div', { className: 'rt-audit-field', key: 'f-' + label },
+      h30('span', null, label),
+      h30('span', null, String(value)),
+    )
+  }
+
+  function entryRow(row) {
+    var fields = [
+      field(t('audit.time'), row.ts),
+      field(t('audit.actor'), row.actor),
+      field(t('audit.type'), row.type),
+      field(t('audit.phase'), row.phase ? t('phase.' + row.phase) : ''),
+      field(t('audit.action'), row.action),
+      field(t('audit.target'), row.target),
+      field(t('audit.evidence'), row.evidence),
+    ].filter(Boolean)
+    var structured = row.detail && /^[\[{]/.test(row.detail.trim())
+    return h30('details', { className: 'rt-audit-entry', key: row.key, 'data-rt-audit': 'entry' },
+      h30('summary', null,
+        h30('span', { className: 'rt-audit-time rt-mono' }, row.ts ? RT.fmt.clock(row.ts) : '—'),
+        h30('span', { className: 'rt-chip' }, row.type),
+        h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, row.actor),
+        h30('span', { className: 'rt-audit-action', title: row.detail || row.action }, row.detail && !structured ? row.detail : row.action),
+        h30('span', { className: 'rt-spacer' }),
+        h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, t('audit.expand')),
+      ),
+      h30('div', { className: 'rt-audit-entry-body' },
+        fields.length > 0 ? h30('div', { className: 'rt-audit-grid' }, fields) : null,
+        row.detail
+          ? (structured
+            ? h30('pre', { className: 'rt-audit-json' }, row.detail)
+            : h30('div', { style: { fontSize: 11.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }, row.detail))
+          : null,
+      ),
+    )
+  }
+
+  function groupKey(row) {
+    if (groupBy === 'type') return row.type
+    if (groupBy === 'actor') return row.actor
+    if (groupBy === 'phase') return row.phase
+    return ''
+  }
+
+  function groupLabel(key) {
+    if (!key) return t('audit.groupBy.none')
+    if (groupBy === 'phase') return t('phase.' + key)
+    return key
+  }
+
+  function renderGroups(rows) {
+    if (groupBy === 'none') {
+      return h30('div', { className: 'rt-audit-group' }, rows.map(entryRow))
+    }
+    var buckets = {}
+    var order = []
+    rows.forEach(function (row) {
+      var key = groupKey(row) || '—'
+      if (!buckets[key]) { buckets[key] = []; order.push(key) }
+      buckets[key].push(row)
+    })
+    return order.map(function (key) {
+      var isClosed = Boolean(closedGroups[key])
+      var bodyId = 'rt-audit-group-' + row(key)
+      return h30('div', { className: 'rt-audit-group', key: key, 'data-group': key },
+        h30('button', {
+          type: 'button',
+          className: 'rt-audit-group-head',
+          'aria-expanded': !isClosed,
+          'aria-controls': bodyId,
+          title: t(isClosed ? 'activity.expandGroup' : 'activity.collapseGroup'),
+          onClick: function () { toggleGroup(key) },
+        },
+          h30('span', { className: 'rt-activity-state-dot running' }),
+          h30('span', null, groupLabel(key === '—' ? '' : key)),
+          h30('span', { className: 'rt-activity-group-count' }, String(buckets[key].length)),
           h30('span', { className: 'rt-spacer' }),
-          h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 11.5 } }, RT.fmt.clock(item.ts)),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11, transform: isClosed ? 'none' : 'rotate(90deg)' } }, h30(RT.Icon, { name: 'chevron', size: 11 })),
         ),
-        h30('div', { style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-word' } }, wordlistAuditText(item.detail)),
+        isClosed ? null : h30('div', { id: bodyId }, buckets[key].map(entryRow)),
       )
-    })),
+    })
+  }
+
+  function row(value) {
+    return String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  }
+
+  var exportBar = h30('div', { className: 'rt-audit-exports', role: 'group', 'aria-label': t('audit.export') },
+    h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, t('audit.export')),
+    h30(RT.Btn, {
+      size: 'sm',
+      variant: 'ghost',
+      disabled: all.length === 0,
+      title: t('audit.exportHint'),
+      ariaLabel: t('audit.exportJson'),
+      'data-rt-audit': 'export-json',
+      onClick: function () { download('json') },
+    }, h30(RT.Icon, { name: 'download', size: 12 }), 'JSON'),
+    h30(RT.Btn, {
+      size: 'sm',
+      variant: 'ghost',
+      disabled: all.length === 0,
+      title: t('audit.exportHint'),
+      ariaLabel: t('audit.exportCsv'),
+      'data-rt-audit': 'export-csv',
+      onClick: function () { download('csv') },
+    }, h30(RT.Icon, { name: 'download', size: 12 }), 'CSV'),
+  )
+
+  var head = h30('div', { className: 'rt-audit-head' },
+    h30('span', { className: 'rt-section-title', style: { margin: 0 } }, t('audit.title')),
+    h30('span', { className: 'rt-chip', 'aria-live': 'polite' }, t('audit.entries', { n: all.length })),
+    filtered.length !== all.length
+      ? h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, t('audit.showing', { visible: filtered.length, total: all.length }))
+      : null,
+    h30('span', { className: 'rt-spacer' }),
+    exportBar,
+  )
+
+  if (all.length === 0) {
+    return h30('div', { className: 'rt-audit', 'data-rt-audit': 'root' },
+      head,
+      h30('div', { style: { padding: 10 } }, h30(RT.Empty, {
+        title: t('audit.empty'),
+        icon: 'book',
+        hint: t('audit.emptyHint'),
+      })),
+      note ? h30('div', { className: 'rt-dim', style: { padding: '0 10px 10px', fontSize: 11.5 }, role: 'status' }, note) : null,
+    )
+  }
+
+  var toolbar = h30('div', { className: 'rt-audit-toolbar', role: 'group', 'aria-label': t('audit.search') },
+    h30(RT.Input, {
+      value: search,
+      placeholder: t('audit.searchPlaceholder'),
+      'aria-label': t('audit.search'),
+      title: t('audit.searchHint'),
+      onChange: function (event) { setSearch(event.target.value) },
+    }),
+    h30(RT.Select, {
+      value: typeFilter,
+      onChange: function (event) { setTypeFilter(event.target.value) },
+      'aria-label': t('audit.type'),
+      title: t('audit.type'),
+    },
+      h30('option', { value: 'all' }, t('audit.allTypes') + ' (' + all.length + ')'),
+      types.map(function (type) { return h30('option', { key: type, value: type }, type) }),
+    ),
+    h30(RT.Select, {
+      value: groupBy,
+      onChange: function (event) { setGroupBy(event.target.value) },
+      'aria-label': t('audit.groupBy'),
+      title: t('audit.groupBy'),
+    },
+      h30('option', { value: 'phase' }, t('audit.groupBy.phase')),
+      h30('option', { value: 'type' }, t('audit.groupBy.type')),
+      h30('option', { value: 'actor' }, t('audit.groupBy.actor')),
+      h30('option', { value: 'none' }, t('audit.groupBy.none')),
+    ),
+    (query || typeFilter !== 'all')
+      ? h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: resetFilters, title: t('audit.reset'), ariaLabel: t('audit.reset') }, t('audit.reset'))
+      : null,
+  )
+
+  var visibleRows = filtered.slice(0, 500)
+
+  return h30('div', { className: 'rt-audit', 'data-rt-audit': 'root', 'data-filtered': filteredKeys ? 'true' : 'false' },
+    head,
+    toolbar,
+    filtered.length === 0
+      ? h30('div', { style: { padding: 10 } }, h30(RT.Empty, {
+        title: t('audit.noMatch'),
+        icon: 'book',
+        hint: t('audit.searchHint'),
+        action: { label: t('audit.reset'), onClick: resetFilters },
+      }))
+      : h30('div', { className: 'rt-audit-groups' }, renderGroups(visibleRows)),
+    filtered.length > visibleRows.length
+      ? h30('div', { className: 'rt-dim', style: { padding: '0 10px 10px', fontSize: 11 } }, t('audit.showing', { visible: visibleRows.length, total: filtered.length }))
+      : null,
+    note ? h30('div', { className: 'rt-dim', style: { padding: '0 10px 10px', fontSize: 11.5 }, role: 'status' }, note) : null,
   )
 }
 
@@ -8880,6 +9767,127 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return run('launchAgent', {}, 'team.launched')
   }
 
+  /* Dependency health is derived from the board itself, so a blocked card can
+     say which task blocks it, what that task is called and whether it is done. */
+  function dependencyInfo(dependency) {
+    var id = typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
+    id = id === undefined || id === null ? '' : String(id)
+    var match = null
+    for (var index = 0; index < tasks.length; index += 1) {
+      if (tasks[index] && String(tasks[index].id) === id) { match = tasks[index]; break }
+    }
+    return {
+      id: id,
+      task: match,
+      title: match ? String(match.title || match.id) : '',
+      status: match ? teamStatusKey(match.status) : '',
+      done: Boolean(match && match.status === 'done'),
+      missing: !match,
+    }
+  }
+
+  function dependencyIds(task) {
+    return teamUnique([].concat(task && task.dependencies || [], task && task.blockedBy || []).map(function (dependency) {
+      return typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
+    }))
+  }
+
+  function dependencyLine(dependency, compact) {
+    var info = dependencyInfo(dependency)
+    if (compact) return info.id
+    var title = info.title || info.id
+    var label = t('team.depBlocked', { id: info.id, title: title })
+    if (info.done) return label + ' · ' + t('team.depDone')
+    if (info.missing) return label + ' · ' + t('team.depMissing')
+    return label + ' (' + t('team.depStatus', { status: t('team.status.' + info.status) }) + '); ' + t('team.depFirst')
+  }
+
+  function unmetDependencies(task) {
+    return dependencyIds(task).filter(function (id) { return !dependencyInfo(id).done })
+  }
+
+  function isReady(task) {
+    if (!task) return false
+    var status = teamStatusKey(task.status)
+    if (status !== 'pending' && status !== 'ready') return false
+    if (unmetDependencies(task).length > 0) return false
+    return !(Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0)
+  }
+
+  function isBlocked(task) {
+    if (!task) return false
+    if (teamStatusKey(task.status) === 'blocked') return true
+    return (Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0) || unmetDependencies(task).length > 0
+  }
+
+  var summaryCounts = {
+    total: tasks.length,
+    ready: 0,
+    running: 0,
+    blocked: 0,
+    done: 0,
+  }
+  tasks.forEach(function (task) {
+    var status = teamStatusKey(task && task.status)
+    if (status === 'done') summaryCounts.done += 1
+    else if (status === 'in_progress') summaryCounts.running += 1
+    if (isBlocked(task)) summaryCounts.blocked += 1
+    else if (isReady(task)) summaryCounts.ready += 1
+  })
+
+  /* Waves come from the plan when the host declares them; otherwise the board
+     is split by lane owner, and finally by the declared parallel width. */
+  function waveGroups() {
+    var explicit = []
+    if (plan && Array.isArray(plan.waves)) explicit = plan.waves
+    else if (plan && plan.parallel && Array.isArray(plan.parallel.waves)) explicit = plan.parallel.waves
+    if (explicit.length > 0) {
+      return explicit.map(function (wave, index) {
+        var ids = Array.isArray(wave) ? wave : (wave && (wave.tasks || wave.ids)) || []
+        var members = (Array.isArray(ids) ? ids : []).map(function (id) {
+          for (var cursor = 0; cursor < tasks.length; cursor += 1) {
+            if (String(tasks[cursor].id) === String(id)) return tasks[cursor]
+          }
+          return { id: String(id), title: String(id), status: 'pending' }
+        })
+        return { key: 'wave-' + index, label: t('team.wave', { n: (wave && wave.index) || index + 1 }), tasks: members }
+      }).filter(function (group) { return group.tasks.length > 0 })
+    }
+    var byWave = {}
+    var waveOrder = []
+    tasks.forEach(function (task) {
+      if (!task || task.wave === undefined || task.wave === null) return
+      var key = String(task.wave)
+      if (!byWave[key]) { byWave[key] = []; waveOrder.push(key) }
+      byWave[key].push(task)
+    })
+    if (waveOrder.length > 0) {
+      return waveOrder.map(function (key) {
+        return { key: 'wave-' + key, label: t('team.wave', { n: key }), tasks: byWave[key] }
+      })
+    }
+    var owners = teamUnique(tasks.map(function (task) { return task && task.owner })).filter(Boolean)
+    if (owners.length > 1) {
+      return owners.map(function (owner) {
+        return { key: 'lane-' + owner, label: t('team.laneOwner', { name: owner }), tasks: tasks.filter(function (task) { return task && task.owner === owner }) }
+      })
+    }
+    var width = teamNumber(plan && plan.parallel && plan.parallel.max) || teamNumber(team && team.maxParallel) || 0
+    if (width > 1 && tasks.length > width) {
+      var buckets = []
+      for (var lane = 0; lane < width; lane += 1) buckets.push([])
+      tasks.forEach(function (task, index) { buckets[index % width].push(task) })
+      return buckets.map(function (list, index) {
+        return { key: 'lane-' + index, label: t('team.lane', { n: index + 1 }), tasks: list.filter(Boolean) }
+      }).filter(function (group) { return group.tasks.length > 0 })
+    }
+    return []
+  }
+
+  var waves = waveGroups()
+  var blockedTasks = tasks.filter(isBlocked)
+  var readyTasks = tasks.filter(isReady)
+
   function selectTask(task) {
     setSelectedId(task && task.id ? String(task.id) : null)
     setStatusDraft(teamStatusKey(task && task.status))
@@ -9018,6 +10026,7 @@ RT.components.TeamPanel = function TeamPanel(props) {
       key: task.id,
       className: 'rt-team-card',
       'data-rt-team': 'task',
+      'data-status': status,
       'data-selected': selected ? 'true' : 'false',
       'aria-label': (task.title || task.id) + ' · ' + t('team.status.' + status),
       onClick: open,
@@ -9036,18 +10045,22 @@ RT.components.TeamPanel = function TeamPanel(props) {
       focus.length > 0 ? h40('div', { className: 'rt-team-meta' },
         h40('span', { className: 'rt-team-focus', title: t('team.focus') }, t('team.focus') + ': ' + focus.map(roleTitle).join(', ')),
       ) : null,
-      task.deliverable ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 }, title: task.deliverable }, String(task.deliverable).slice(0, 180)) : null,
-      dependencies.length > 0 ? h40('div', { className: 'rt-team-meta' },
-        h40('span', { className: 'rt-dim' }, t('team.dependencies') + ':'),
+      task.deliverable ? h40('div', { className: 'rt-dim rt-team-deliverable', style: { fontSize: 11.5 }, title: String(task.deliverable) }, String(task.deliverable)) : null,
+      dependencies.length > 0 ? h40('div', { className: 'rt-team-deps', 'data-rt-team': 'deps' },
+        h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.dependencies') + ':'),
         dependencies.map(function (dependency) {
-          var id = typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
-          return h40('span', { key: 'dep-' + id, className: 'rt-chip', title: t('team.blockedBy') + ' ' + dependencyTitle(id) },
-            dependencyTitle(id))
+          var info = dependencyInfo(dependency)
+          return h40('div', {
+            key: 'dep-' + info.id,
+            className: 'rt-team-dep',
+            'data-state': info.done ? 'done' : info.missing ? 'missing' : 'open',
+            title: dependencyLine(dependency),
+          }, dependencyLine(dependency))
         }),
       ) : null,
-      blockedReasons.length > 0 ? h40('div', { className: 'rt-err', style: { fontSize: 11.5 } },
-        blockedReasons.join(' · '),
-      ) : null,
+      blockedReasons.length > 0 ? h40('div', { className: 'rt-team-reasons' }, blockedReasons.map(function (reason, index) {
+        return h40('div', { className: 'rt-team-reason', key: 'reason-' + index }, String(reason))
+      })) : null,
       Array.isArray(task.writeScopes) && task.writeScopes.length ? h40('div', { className: 'rt-team-meta' },
         task.writeScopes.map(function (scope) {
           return h40('span', { key: 'scope-' + scope, className: 'rt-chip rt-mono', title: scope }, String(scope))
@@ -9112,6 +10125,65 @@ RT.components.TeamPanel = function TeamPanel(props) {
         ariaLabel: t('team.plan'),
         onClick: planTeam,
       }, busy === 'teamPlan' ? t('team.planning') : t('team.plan')),
+    ),
+
+    h40('div', { className: 'rt-team-summary', 'data-rt-team': 'summary' },
+      h40('div', { className: 'rt-section-title', style: { margin: 0 } }, t('team.summary')),
+      h40('div', { className: 'rt-team-counts' },
+        h40('div', { className: 'rt-team-count', 'data-count': 'total' },
+          h40('b', null, String(summaryCounts.total)), h40('span', null, t('team.summaryTotal'))),
+        h40('div', { className: 'rt-team-count', 'data-count': 'ready', 'data-tone': summaryCounts.ready > 0 ? 'ok' : undefined },
+          h40('b', null, String(summaryCounts.ready)), h40('span', null, t('team.summaryReady'))),
+        h40('div', { className: 'rt-team-count', 'data-count': 'running' },
+          h40('b', null, String(summaryCounts.running)), h40('span', null, t('team.summaryRunning'))),
+        h40('div', { className: 'rt-team-count', 'data-count': 'blocked', 'data-tone': summaryCounts.blocked > 0 ? 'danger' : undefined },
+          h40('b', null, String(summaryCounts.blocked)), h40('span', null, t('team.summaryBlocked'))),
+        h40('div', { className: 'rt-team-count', 'data-count': 'done' },
+          h40('b', null, String(summaryCounts.done)), h40('span', null, t('team.summaryDone'))),
+      ),
+      waves.length > 0 ? h40('div', { className: 'rt-team-waves', 'data-rt-team': 'waves' },
+        h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.waves')),
+        waves.map(function (group) {
+          return h40('div', { className: 'rt-team-wave', key: group.key, 'data-wave': group.key },
+            h40('b', null, group.label),
+            h40('div', { className: 'rt-team-wave-items' }, group.tasks.map(function (task) {
+              return h40('span', {
+                key: 'wave-task-' + (task.id || task.title),
+                className: 'rt-chip',
+                'data-status': teamStatusKey(task.status),
+                title: (task.title || task.id) + ' · ' + t('team.status.' + teamStatusKey(task.status)),
+              }, String(task.title || task.id).slice(0, 40))
+            })),
+          )
+        }),
+      ) : null,
+    ),
+
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'attention' },
+      h40('div', { className: 'rt-section-title' }, t('team.attention')),
+      blockedTasks.length === 0
+        ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.noBlocked'))
+        : h40('div', { className: 'rt-team-attention' }, blockedTasks.map(function (task) {
+          var deps = unmetDependencies(task)
+          var reason = ''
+          if (deps.length > 0) reason = dependencyLine(deps[0])
+          else if (Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0) reason = String(task.blockedReasons[0])
+          return h40('div', { className: 'rt-team-attention-row', key: 'blocked-' + task.id },
+            h40('span', { className: 'rt-dot', style: { background: teamStatusDot('blocked'), marginTop: 4 } }),
+            h40('span', null,
+              h40('strong', null, String(task.title || task.id)),
+              reason ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, reason) : null,
+            ),
+          )
+        })),
+      readyTasks.length === 0
+        ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 5 } }, t('team.noReady'))
+        : h40('div', { className: 'rt-team-attention' },
+          h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.readyNow')),
+          h40('div', { className: 'rt-team-wave-items' }, readyTasks.map(function (task) {
+            return h40('span', { key: 'ready-' + task.id, className: 'rt-chip', title: task.title || task.id }, String(task.title || task.id))
+          })),
+        ),
     ),
 
     plan || hasPlan ? h40('div', { className: 'rt-team-section', 'data-rt-team': 'plan' },
@@ -9255,7 +10327,7 @@ RT.components.TeamPanel = function TeamPanel(props) {
 
     h40('div', { className: 'rt-team-section', 'data-rt-team': 'critic' },
       h40('div', { className: 'rt-section-title' }, t('team.critic')),
-      h40('div', { className: 'rt-row' },
+      h40('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 6 } },
         critic.verdict === 'none'
           ? h40('span', { className: 'rt-dim' }, t('team.critic.none'))
           : h40(RT.Badge, { tone: critic.verdict === 'block' ? 'danger' : critic.verdict === 'warn' ? 'neutral' : 'default' },
@@ -9265,8 +10337,17 @@ RT.components.TeamPanel = function TeamPanel(props) {
           size: 'sm',
           disabled: pending,
           ariaLabel: t('team.runCritic'),
+          title: t('team.criticHelpBody'),
+          'data-rt-team': 'run-critic',
           onClick: runCritic,
         }, t('team.runCritic')),
+      ),
+      h40('details', { className: 'rt-team-help', 'data-rt-team': 'critic-help' },
+        h40('summary', null, h40(RT.Icon, { name: 'book', size: 11 }), t('team.criticHelp')),
+        h40('div', { className: 'rt-team-help-body' },
+          t('team.criticHelpBody'),
+          h40('div', { style: { marginTop: 4 } }, t('team.criticHelpRun')),
+        ),
       ),
       critic.checks.length > 0 ? h40('div', { className: 'rt-team-critic' },
         h40('div', { className: 'rt-dim' }, t('team.criticChecks') + ': ' + critic.checks.length),
@@ -9292,7 +10373,9 @@ RT.components.TeamPanel = function TeamPanel(props) {
     ),
 
     notice ? h40('div', { className: 'rt-ok', role: 'status' }, notice) : null,
-    error ? h40('div', { className: 'rt-err', role: 'alert', style: { padding: '0 10px 10px' } }, error) : null,
+    /* Errors are shown verbatim: a truncated host message hides the failing
+       gate or dependency the operator has to act on. */
+    error ? h40('div', { className: 'rt-err rt-team-err', role: 'alert', title: t('team.errorFull'), style: { padding: '0 10px 10px' } }, String(error)) : null,
   )
 }
 
@@ -10298,6 +11381,122 @@ function apiUiResult(response) {
   return value
 }
 
+/* ---------------- API builder: manual endpoints, import, auth ------------- */
+
+var API_UI_MANUAL_MAX = 50
+var API_UI_IMPORT_MAX = 50
+var API_UI_BULK_MAX = 50
+var API_UI_AUTH_SECRET_MASK = '[redacted]'
+var API_UI_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']
+
+/** Localized text with an English fallback until core carries the new key. */
+function apiUiSay(t, key, fallback, vars) {
+  var text = ''
+  if (typeof t === 'function') text = t(key, vars)
+  if (text && text !== key) return text
+  var out = String(fallback || '')
+  if (vars) {
+    Object.keys(vars).forEach(function (name) {
+      out = out.split('{' + name + '}').join(String(vars[name]))
+    })
+  }
+  return out
+}
+
+/** Never render secret material; references stay readable. */
+function apiUiMask(value) {
+  if (value === undefined || value === null || value === '') return ''
+  var text = String(value)
+  if (/^(?:env|secret|vault|keychain|ref):/.test(text)) return text
+  if (text === API_UI_AUTH_SECRET_MASK) return text
+  return API_UI_AUTH_SECRET_MASK
+}
+
+function apiUiScopeTone(scope) {
+  if (scope === 'in') return 'default'
+  if (scope === 'out') return 'danger'
+  return 'neutral'
+}
+
+function apiUiScopeText(t, scope) {
+  if (scope === 'in') return apiUiSay(t, 'apiManual.inScope', 'in scope')
+  if (scope === 'out') return apiUiSay(t, 'apiManual.outOfScope', 'out of scope')
+  return apiUiSay(t, 'apiManual.unverified', 'unverified')
+}
+
+function apiUiIsUrl(value) {
+  return /^https?:\/\//i.test(String(value || ''))
+}
+
+/** "METHOD target" lines, or a bare target per line, for bulk add. */
+function apiUiParseBulk(text) {
+  var out = []
+  String(text || '').split('\n').forEach(function (line) {
+    var trimmed = line.trim()
+    if (!trimmed || trimmed.charAt(0) === '#') return
+    if (out.length >= API_UI_BULK_MAX) return
+    var match = /^([A-Za-z]+)\s+(.+)$/.exec(trimmed)
+    if (match) out.push({ method: match[1].toUpperCase(), target: match[2].trim() })
+    else out.push({ method: 'GET', target: trimmed })
+  })
+  return out
+}
+
+/** Bulk entries become {method,url} or {method,path} payloads. */
+function apiUiManualPayload(entry) {
+  var target = String((entry && entry.target) || '').trim()
+  var method = String((entry && entry.method) || 'GET').toUpperCase()
+  if (apiUiIsUrl(target)) return { method: method, url: target }
+  return { method: method, path: target }
+}
+
+function apiUiEndpointKey(endpoint) {
+  return String((endpoint && endpoint.method) || 'GET').toUpperCase() + ' ' +
+    String((endpoint && (endpoint.url || endpoint.path)) || '')
+}
+
+function apiUiDedupeEndpoints(list) {
+  var seen = {}
+  var out = []
+  ;(Array.isArray(list) ? list : []).forEach(function (endpoint) {
+    if (!endpoint || typeof endpoint !== 'object') return
+    var key = apiUiEndpointKey(endpoint)
+    if (seen[key]) return
+    seen[key] = true
+    out.push(endpoint)
+  })
+  return out
+}
+
+/** Parse "200,302" into a bounded status list for a login success check. */
+function apiUiStatusCodes(value) {
+  var out = []
+  String(value || '').split(/[\s,;]+/).forEach(function (part) {
+    var code = Math.trunc(Number(part))
+    if (isFinite(code) && code >= 100 && code <= 599 && out.indexOf(code) < 0) out.push(code)
+  })
+  return out.slice(0, 6)
+}
+
+function apiUiImportCounts(preview) {
+  var counts = (preview && preview.counts) || {}
+  return {
+    endpoints: Number(counts.endpoints) || 0,
+    operations: Number(counts.operations) || 0,
+    outOfScope: Number(counts.outOfScope) || 0,
+    rejected: Number(counts.invalid) || 0,
+  }
+}
+
+function apiUiAuthKindLabel(t, kind) {
+  if (kind === 'basic') return apiUiSay(t, 'apiAuth.kindBasic', 'Basic')
+  if (kind === 'bearer') return apiUiSay(t, 'apiAuth.kindBearer', 'Bearer / JWT')
+  if (kind === 'header') return apiUiSay(t, 'apiAuth.kindHeader', 'API key / header')
+  if (kind === 'cookie') return apiUiSay(t, 'apiAuth.kindCookie', 'Cookie / session')
+  if (kind === 'form') return apiUiSay(t, 'apiAuth.kindForm', 'Form login')
+  return apiUiSay(t, 'apiAuth.kindNone', 'None')
+}
+
 RT.components.ApiDrawer = function ApiDrawer(props) {
   var p = props || {}
   var t = typeof p.t === 'function'
@@ -10323,6 +11522,372 @@ RT.components.ApiDrawer = function ApiDrawer(props) {
   var setCopiedUrl = copiedHook[1]
   var mounted = React.useRef(true)
   var tried = React.useRef(false)
+
+  /* Manual endpoint builder. */
+  var manualMethodHook = React.useState('GET')
+  var manualMethod = manualMethodHook[0]
+  var setManualMethod = manualMethodHook[1]
+  var manualTargetHook = React.useState('')
+  var manualTarget = manualTargetHook[0]
+  var setManualTarget = manualTargetHook[1]
+  var manualSummaryHook = React.useState('')
+  var manualSummary = manualSummaryHook[0]
+  var setManualSummary = manualSummaryHook[1]
+  var manualBulkHook = React.useState('')
+  var manualBulk = manualBulkHook[0]
+  var setManualBulk = manualBulkHook[1]
+  var manualResultHook = React.useState(null)
+  var manualResult = manualResultHook[0]
+  var setManualResult = manualResultHook[1]
+  var manualBusyHook = React.useState(false)
+  var manualBusy = manualBusyHook[0]
+  var setManualBusy = manualBusyHook[1]
+  var manualErrorHook = React.useState('')
+  var manualError = manualErrorHook[0]
+  var setManualError = manualErrorHook[1]
+
+  /* Document import (Swagger / OpenAPI / Postman). */
+  var importTextHook = React.useState('')
+  var importText = importTextHook[0]
+  var setImportText = importTextHook[1]
+  var importNameHook = React.useState('')
+  var importName = importNameHook[0]
+  var setImportName = importNameHook[1]
+  var importPreviewHook = React.useState(null)
+  var importPreview = importPreviewHook[0]
+  var setImportPreview = importPreviewHook[1]
+  var importSelectedHook = React.useState({})
+  var importSelected = importSelectedHook[0]
+  var setImportSelected = importSelectedHook[1]
+  var importBusyHook = React.useState(false)
+  var importBusy = importBusyHook[0]
+  var setImportBusy = importBusyHook[1]
+  var importErrorHook = React.useState('')
+  var importError = importErrorHook[0]
+  var setImportError = importErrorHook[1]
+  var importNoticeHook = React.useState('')
+  var importNotice = importNoticeHook[0]
+  var setImportNotice = importNoticeHook[1]
+
+  /* Auth profile draft. */
+  var defaultAuthDraft = {
+    kind: 'bearer',
+    label: '',
+    username: '',
+    password: '',
+    token: '',
+    headerName: 'X-Api-Key',
+    headerValue: '',
+    cookies: '',
+    loginUrl: '',
+    method: 'POST',
+    usernameField: 'username',
+    passwordField: 'password',
+    mfaField: '',
+    mfaCode: '',
+    successStatus: '200,302',
+    successUrl: '',
+    successBody: '',
+  }
+  var authDraftHook = React.useState(defaultAuthDraft)
+  var authDraft = authDraftHook[0]
+  var setAuthDraft = authDraftHook[1]
+  var authBusyHook = React.useState(false)
+  var authBusy = authBusyHook[0]
+  var setAuthBusy = authBusyHook[1]
+  var authErrorHook = React.useState('')
+  var authError = authErrorHook[0]
+  var setAuthError = authErrorHook[1]
+  var authNoticeHook = React.useState('')
+  var authNotice = authNoticeHook[0]
+  var setAuthNotice = authNoticeHook[1]
+
+  function submitManual(endpoints) {
+    if (!Array.isArray(endpoints) || !endpoints.length || manualBusy) return
+    if (typeof p.act !== 'function') {
+      setManualError(t('common.error'))
+      return
+    }
+    setManualBusy(true)
+    setManualError('')
+    p.act('apiManualEndpoints', { endpoints: endpoints }).then(function (response) {
+      if (!mounted.current) return
+      setManualBusy(false)
+      var value = apiUiResult(response)
+      if (!value || typeof value !== 'object') {
+        setManualError(t('common.error'))
+        return
+      }
+      var accepted = Array.isArray(value.endpoints) ? value.endpoints : []
+      var rejected = Array.isArray(value.rejected) ? value.rejected : []
+      if (value.ok === false && !accepted.length) {
+        setManualError(String(value.error || value.detail || rejected[0] && rejected[0].error || t('common.error')))
+        return
+      }
+      setManualResult({ endpoints: accepted, rejected: rejected, counts: value.counts || {} })
+      setManualTarget('')
+      setManualBulk('')
+      setManualSummary('')
+      if (typeof p.onReload === 'function') p.onReload()
+    }, function (failure) {
+      if (!mounted.current) return
+      setManualBusy(false)
+      setManualError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function addManual() {
+    var target = String(manualTarget || '').trim()
+    if (!target) {
+      setManualError(apiUiSay(t, 'apiManual.needTarget', 'Enter a path or an absolute URL.'))
+      return
+    }
+    var payload = apiUiManualPayload({ method: manualMethod, target: target })
+    if (manualSummary.trim()) payload.summary = manualSummary.trim()
+    submitManual([payload])
+  }
+
+  function addManualBulk() {
+    var entries = apiUiParseBulk(manualBulk)
+    if (!entries.length) {
+      setManualError(apiUiSay(t, 'apiManual.needTarget', 'Enter a path or an absolute URL.'))
+      return
+    }
+    submitManual(entries.map(apiUiManualPayload))
+  }
+
+  function readImportFile(event) {
+    var file = event && event.target && event.target.files && event.target.files[0]
+    if (!file) return
+    if (Number(file.size) > 4 * 1024 * 1024) {
+      setImportError(apiUiSay(t, 'apiImport.tooLarge', 'The document is larger than 4 MB.'))
+      return
+    }
+    if (typeof FileReader !== 'function') {
+      setImportError(apiUiSay(t, 'apiImport.fileUnavailable', 'This browser cannot read local files; paste the document instead.'))
+      return
+    }
+    var reader = new FileReader()
+    reader.onload = function () {
+      if (!mounted.current) return
+      setImportText(String(reader.result || ''))
+      setImportName(String(file.name || ''))
+      setImportError('')
+    }
+    reader.onerror = function () {
+      if (!mounted.current) return
+      setImportError(apiUiSay(t, 'apiImport.fileFailed', 'The file could not be read.'))
+    }
+    reader.readAsText(file)
+  }
+
+  function previewImport() {
+    var text = String(importText || '').trim()
+    if (!text || importBusy) {
+      if (!text) setImportError(apiUiSay(t, 'apiImport.needText', 'Choose a file or paste an OpenAPI, Swagger or Postman document.'))
+      return
+    }
+    if (typeof p.act !== 'function') {
+      setImportError(t('common.error'))
+      return
+    }
+    setImportBusy(true)
+    setImportError('')
+    setImportNotice('')
+    p.act('apiImport', { text: text, filename: String(importName || '') }).then(function (response) {
+      if (!mounted.current) return
+      setImportBusy(false)
+      var value = apiUiResult(response)
+      if (!value || typeof value !== 'object') {
+        setImportError(t('common.error'))
+        return
+      }
+      if (value.ok === false) {
+        setImportPreview(null)
+        setImportError(String(value.detail || value.error || t('common.error')))
+        return
+      }
+      var list = Array.isArray(value.endpoints) ? value.endpoints : []
+      var selected = {}
+      list.forEach(function (endpoint, index) {
+        if (index < API_UI_IMPORT_MAX && endpoint && endpoint.scope !== 'out') selected[index] = true
+      })
+      setImportPreview(value)
+      setImportSelected(selected)
+    }, function (failure) {
+      if (!mounted.current) return
+      setImportBusy(false)
+      setImportError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function toggleImport(index) {
+    var next = Object.assign({}, importSelected)
+    if (next[index]) delete next[index]
+    else next[index] = true
+    setImportSelected(next)
+  }
+
+  function selectAllImported(checked) {
+    var preview = importPreview
+    var list = preview && Array.isArray(preview.endpoints) ? preview.endpoints : []
+    var next = {}
+    if (checked) {
+      list.forEach(function (endpoint, index) {
+        if (index < API_UI_IMPORT_MAX) next[index] = true
+      })
+    }
+    setImportSelected(next)
+  }
+
+  function commitImport() {
+    var preview = importPreview
+    var list = preview && Array.isArray(preview.endpoints) ? preview.endpoints : []
+    var chosen = list.filter(function (endpoint, index) { return Boolean(importSelected[index]) })
+    if (!chosen.length || importBusy || typeof p.act !== 'function') return
+    setImportBusy(true)
+    setImportError('')
+    setImportNotice('')
+    p.act('apiImport', { endpoints: chosen, source: String(preview.source || '') }).then(function (response) {
+      if (!mounted.current) return
+      setImportBusy(false)
+      var value = apiUiResult(response)
+      if (!value || typeof value !== 'object') {
+        setImportError(t('common.error'))
+        return
+      }
+      if (value.ok === false) {
+        setImportError(String(value.detail || value.error || t('common.error')))
+        return
+      }
+      var added = Number(value.added)
+      if (!isFinite(added)) added = chosen.length
+      setImportNotice(apiUiSay(t, 'apiImport.added', '{n} endpoint(s) added.', { n: added }))
+      setImportPreview(null)
+      setImportSelected({})
+      setImportText('')
+      setImportName('')
+      if (typeof p.onReload === 'function') p.onReload()
+    }, function (failure) {
+      if (!mounted.current) return
+      setImportBusy(false)
+      setImportError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function patchAuth(patch) {
+    setAuthDraft(Object.assign({}, defaultAuthDraft, authDraft || {}, patch))
+  }
+
+  function authPayload() {
+    var draft = Object.assign({}, defaultAuthDraft, authDraft || {})
+    var kind = String(draft.kind || 'bearer')
+    var profile = { kind: kind, label: String(draft.label || '') }
+    if (kind === 'basic') {
+      profile.username = String(draft.username || '')
+      profile.password = String(draft.password || '')
+    } else if (kind === 'bearer') {
+      profile.token = String(draft.token || '')
+    } else if (kind === 'header') {
+      profile.headerName = String(draft.headerName || '')
+      profile.headerValue = String(draft.headerValue || '')
+    } else if (kind === 'cookie') {
+      profile.cookies = String(draft.cookies || '')
+    } else if (kind === 'form') {
+      profile.loginUrl = String(draft.loginUrl || '')
+      profile.method = String(draft.method || 'POST')
+      profile.username = String(draft.username || '')
+      profile.password = String(draft.password || '')
+      profile.fields = {
+        username: String(draft.usernameField || 'username'),
+        password: String(draft.passwordField || 'password'),
+        mfa: String(draft.mfaField || 'mfa'),
+      }
+      profile.mfaField = String(draft.mfaField || '')
+      profile.mfaCode = String(draft.mfaCode || '')
+      profile.successCheck = {
+        status: apiUiStatusCodes(draft.successStatus),
+        urlIncludes: String(draft.successUrl || ''),
+        bodyIncludes: String(draft.successBody || ''),
+      }
+    }
+    return profile
+  }
+
+  function authIncomplete(profile) {
+    if (profile.kind === 'basic') return !profile.username || !profile.password
+    if (profile.kind === 'bearer') return !profile.token
+    if (profile.kind === 'header') return !profile.headerName || !profile.headerValue
+    if (profile.kind === 'cookie') return !profile.cookies
+    if (profile.kind === 'form') return !profile.loginUrl || !profile.username || !profile.password
+    return false
+  }
+
+  function saveAuth() {
+    if (authBusy || typeof p.act !== 'function') return
+    var profile = authPayload()
+    setAuthNotice('')
+    if (authIncomplete(profile)) {
+      setAuthError(apiUiSay(t, 'apiAuth.incomplete', 'Fill every required field before saving.'))
+      return
+    }
+    setAuthBusy(true)
+    setAuthError('')
+    p.act('authSet', { profile: profile }).then(function (response) {
+      if (!mounted.current) return
+      setAuthBusy(false)
+      var value = apiUiResult(response)
+      if (!value || typeof value !== 'object') {
+        setAuthError(t('common.error'))
+        return
+      }
+      if (value.ok === false) {
+        setAuthError(String(value.detail || value.error || t('common.error')))
+        return
+      }
+      var next = value.profile || value.authProfile || null
+      if (next && typeof next === 'object') {
+        setLocalApi(Object.assign({}, localApi || snapshotApi || {}, { authProfile: next }))
+      }
+      setAuthDraft(Object.assign({}, defaultAuthDraft, authDraft || {}, {
+        password: '',
+        token: '',
+        headerValue: '',
+        mfaCode: '',
+      }))
+      setAuthNotice(apiUiSay(t, 'apiAuth.saved', 'Profile saved. Secrets stay host-side and are only shown redacted.'))
+      if (typeof p.onReload === 'function') p.onReload()
+    }, function (failure) {
+      if (!mounted.current) return
+      setAuthBusy(false)
+      setAuthError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
+
+  function clearAuth() {
+    if (authBusy || typeof p.act !== 'function') return
+    setAuthBusy(true)
+    setAuthError('')
+    setAuthNotice('')
+    p.act('authClear').then(function (response) {
+      if (!mounted.current) return
+      setAuthBusy(false)
+      var value = apiUiResult(response)
+      if (value && value.ok === false) {
+        setAuthError(String(value.detail || value.error || t('common.error')))
+        return
+      }
+      var previous = localApi || snapshotApi || {}
+      var next = Object.assign({}, previous)
+      delete next.authProfile
+      setLocalApi(next)
+      setAuthNotice(apiUiSay(t, 'apiAuth.cleared', 'Authentication profile cleared.'))
+    }, function (failure) {
+      if (!mounted.current) return
+      setAuthBusy(false)
+      setAuthError(t('common.error') + ' · ' + String((failure && failure.message) || failure))
+    })
+  }
 
   function requestStatus() {
     if (typeof p.act !== 'function') {
@@ -10645,6 +12210,551 @@ RT.components.ApiDrawer = function ApiDrawer(props) {
     )
     : null
 
+  var authProfile = data.authProfile && typeof data.authProfile === 'object' ? data.authProfile : null
+  var authProfileKind = String((authProfile && authProfile.kind) || '')
+  var authProfileExpired = Boolean(authProfile && authProfile.expired)
+  var manualStored = allEndpoints.filter(function (endpoint) {
+    return String(endpoint.source || '').toLowerCase() === 'manual'
+  })
+  var manualLocal = manualResult && Array.isArray(manualResult.endpoints) ? manualResult.endpoints : []
+  var manualEndpoints = apiUiDedupeEndpoints(manualStored.concat(manualLocal)).slice(0, API_UI_MANUAL_MAX)
+  var manualRejected = manualResult && Array.isArray(manualResult.rejected) ? manualResult.rejected : []
+  var importedList = importPreview && Array.isArray(importPreview.endpoints) ? importPreview.endpoints : []
+  var importedSkipped = importPreview && Array.isArray(importPreview.skipped) ? importPreview.skipped : []
+  var importCounts = apiUiImportCounts(importPreview)
+  var importWarnings = importPreview && Array.isArray(importPreview.warnings) ? importPreview.warnings : []
+  var selectedCount = importedList.filter(function (endpoint, index) {
+    return Boolean(importSelected[index])
+  }).length
+
+  function renderManualRow(endpoint, index) {
+    var method = apiUiMethod(endpoint)
+    var path = apiUiPath(endpoint)
+    return h50('div', {
+      key: 'manual-' + method + '-' + path + '-' + index,
+      className: 'rt-item rt-col',
+      style: { gap: 3 },
+      'data-rt-api-manual': method + ' ' + path,
+    },
+      h50('div', { className: 'rt-row', style: { alignItems: 'flex-start', flexWrap: 'wrap' } },
+        h50('span', { className: 'rt-chip rt-mono' }, method),
+        h50('span', { className: 'rt-mono', style: { wordBreak: 'break-all', minWidth: 0, flex: '1 1 130px' } }, path || '—'),
+        h50('span', { className: 'rt-spacer' }),
+        h50(RT.Badge, { tone: apiUiScopeTone(endpoint.scope) }, apiUiScopeText(t, endpoint.scope)),
+      ),
+      endpoint.summary || endpoint.url
+        ? h50('div', { className: 'rt-dim', style: { fontSize: 10.5, wordBreak: 'break-word' } },
+          apiUiText(endpoint.summary, 100) || apiUiText(endpoint.url, 160))
+        : null,
+    )
+  }
+
+  function renderImportRow(endpoint, index) {
+    var method = apiUiMethod(endpoint)
+    var path = apiUiPath(endpoint)
+    return h50('label', {
+      key: 'import-' + method + '-' + path + '-' + index,
+      className: 'rt-item rt-row',
+      style: { gap: 5, alignItems: 'center', flexWrap: 'wrap' },
+      'data-rt-api-import-endpoint': method + ' ' + path,
+    },
+      h50('input', {
+        type: 'checkbox',
+        checked: Boolean(importSelected[index]),
+        'aria-label': apiUiSay(t, 'apiImport.select', 'Select endpoint') + ' ' + method + ' ' + path,
+        onChange: function () { toggleImport(index) },
+      }),
+      h50('span', { className: 'rt-chip rt-mono' }, method),
+      h50('span', { className: 'rt-mono', style: { wordBreak: 'break-all', minWidth: 0, flex: '1 1 130px' } }, path || '—'),
+      h50(RT.Badge, { tone: apiUiScopeTone(endpoint.scope) }, apiUiScopeText(t, endpoint.scope)),
+    )
+  }
+
+  function authSecretField(label, value, placeholder, onChange) {
+    return h50(RT.Field, { label: label },
+      h50(RT.Input, {
+        type: 'password',
+        autoComplete: 'off',
+        value: value,
+        placeholder: placeholder,
+        'aria-label': label,
+        onChange: function (event) { onChange(String(event.target.value)) },
+      }),
+    )
+  }
+
+  function authTextField(label, value, placeholder, onChange) {
+    return h50(RT.Field, { label: label },
+      h50(RT.Input, {
+        value: value,
+        placeholder: placeholder,
+        'aria-label': label,
+        onChange: function (event) { onChange(String(event.target.value)) },
+      }),
+    )
+  }
+
+  var manualSection = h50('div', {
+    className: 'rt-col',
+    style: { gap: 5 },
+    role: 'region',
+    'aria-label': apiUiSay(t, 'apiManual.title', 'Manual endpoints'),
+  },
+    h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+      h50(RT.Icon, { name: 'list', size: 13 }),
+      h50('strong', null, apiUiSay(t, 'apiManual.title', 'Manual endpoints')),
+      h50('span', { className: 'rt-spacer' }),
+      h50('span', { className: 'rt-chip' }, String(manualEndpoints.length)),
+    ),
+    h50('div', { className: 'rt-dim', style: { fontSize: 11 } },
+      apiUiSay(t, 'apiManual.hint', 'Add one endpoint or many. The host validates each path and checks it against the engagement scope.'),
+    ),
+    h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+      h50(RT.Field, { label: apiUiSay(t, 'apiManual.method', 'Method') },
+        h50('select', {
+          className: 'rt-select',
+          value: manualMethod,
+          'aria-label': apiUiSay(t, 'apiManual.method', 'Method'),
+          onChange: function (event) { setManualMethod(String(event.target.value || 'GET')) },
+        }, API_UI_METHODS.map(function (method) {
+          return h50('option', { key: method, value: method }, method)
+        })),
+      ),
+      h50(RT.Field, { label: apiUiSay(t, 'apiManual.target', 'Path or URL') },
+        h50(RT.Input, {
+          value: manualTarget,
+          placeholder: apiUiSay(t, 'apiManual.placeholder', '/api/v1/users or https://example.test/api/v1/users'),
+          'aria-label': apiUiSay(t, 'apiManual.target', 'Path or URL'),
+          onChange: function (event) { setManualTarget(event.target.value) },
+          onKeyDown: function (event) { if (event.key === 'Enter') addManual() },
+        }),
+      ),
+    ),
+    h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+      h50(RT.Field, { label: apiUiSay(t, 'apiManual.summary', 'Summary (optional)') },
+        h50(RT.Input, {
+          value: manualSummary,
+          placeholder: apiUiSay(t, 'apiManual.summaryPlaceholder', 'Short description'),
+          'aria-label': apiUiSay(t, 'apiManual.summary', 'Summary (optional)'),
+          onChange: function (event) { setManualSummary(event.target.value) },
+        }),
+      ),
+      h50(RT.Btn, {
+        size: 'sm',
+        variant: 'primary',
+        onClick: addManual,
+        disabled: manualBusy,
+        title: apiUiSay(t, 'apiManual.add', 'Add endpoint'),
+        ariaLabel: apiUiSay(t, 'apiManual.add', 'Add endpoint'),
+      },
+        h50(RT.Icon, { name: 'check' }),
+        h50('span', null, apiUiSay(t, 'apiManual.add', 'Add endpoint')),
+      ),
+    ),
+    h50('div', { className: 'rt-col', style: { gap: 3 } },
+      h50(RT.Field, { label: apiUiSay(t, 'apiManual.bulk', 'Add many (one per line: METHOD /path)') },
+        h50('textarea', {
+          className: 'rt-textarea',
+          rows: 3,
+          value: manualBulk,
+          placeholder: 'GET /api/v1/users\nPOST https://example.test/api/v1/items',
+          'aria-label': apiUiSay(t, 'apiManual.bulk', 'Add many (one per line: METHOD /path)'),
+          onChange: function (event) { setManualBulk(event.target.value) },
+        }),
+      ),
+      h50('div', { className: 'rt-row' },
+        h50('span', { className: 'rt-spacer' }),
+        h50(RT.Btn, {
+          size: 'sm',
+          variant: 'default',
+          onClick: addManualBulk,
+          disabled: manualBusy,
+          title: apiUiSay(t, 'apiManual.addMany', 'Add all'),
+          ariaLabel: apiUiSay(t, 'apiManual.addMany', 'Add all'),
+        },
+          h50(RT.Icon, { name: 'upload' }),
+          h50('span', null, apiUiSay(t, 'apiManual.addMany', 'Add all')),
+        ),
+      ),
+    ),
+    manualBusy
+      ? h50('div', { className: 'rt-dim', role: 'status', 'aria-live': 'polite', 'aria-busy': 'true', style: { fontSize: 11 } },
+        apiUiSay(t, 'apiManual.working', 'Validating endpoints…'))
+      : null,
+    manualError ? h50('div', { className: 'rt-banner error', role: 'alert' }, manualError) : null,
+    manualRejected.length
+      ? h50('div', { className: 'rt-col', style: { gap: 2 } }, manualRejected.slice(0, 5).map(function (row, index) {
+        return h50('div', { key: 'manual-rejected-' + index, className: 'rt-dim', style: { fontSize: 10.5 } },
+          (apiUiText(row.target || row.method, 90) || '—') + ' · ' + apiUiText(row.error, 60))
+      }))
+      : null,
+    manualEndpoints.length
+      ? h50('div', { className: 'rt-col', style: { gap: 5 } }, manualEndpoints.map(renderManualRow))
+      : h50('div', { className: 'rt-dim', style: { fontSize: 11 } },
+        apiUiSay(t, 'apiManual.empty', 'No manual endpoints yet.')),
+  )
+
+  var importSection = h50('div', {
+    className: 'rt-col',
+    style: { gap: 5 },
+    role: 'region',
+    'aria-label': apiUiSay(t, 'apiImport.title', 'Import Swagger / Postman'),
+  },
+    h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+      h50(RT.Icon, { name: 'upload', size: 13 }),
+      h50('strong', null, apiUiSay(t, 'apiImport.title', 'Import Swagger / Postman')),
+      h50('span', { className: 'rt-spacer' }),
+      importPreview ? h50('span', { className: 'rt-chip' }, String(importedList.length)) : null,
+    ),
+    h50('div', { className: 'rt-dim', style: { fontSize: 11 } },
+      apiUiSay(t, 'apiImport.hint', 'OpenAPI 3, Swagger 2 and Postman v2.1 are recognized. Nothing is sent until you add selected endpoints.'),
+    ),
+    h50('div', { className: 'rt-col', style: { gap: 3 } },
+      h50('input', {
+        type: 'file',
+        accept: '.json,.yaml,.yml,application/json,text/yaml',
+        'aria-label': apiUiSay(t, 'apiImport.file', 'Import file'),
+        onChange: readImportFile,
+      }),
+      h50(RT.Field, { label: apiUiSay(t, 'apiImport.paste', 'Or paste the document') },
+        h50('textarea', {
+          className: 'rt-textarea',
+          rows: 3,
+          value: importText,
+          placeholder: '{"openapi":"3.0.3", …}',
+          'aria-label': apiUiSay(t, 'apiImport.paste', 'Or paste the document'),
+          onChange: function (event) { setImportText(event.target.value) },
+        }),
+      ),
+      h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+        h50('span', { className: 'rt-spacer' }),
+        h50(RT.Btn, {
+          size: 'sm',
+          variant: 'primary',
+          onClick: previewImport,
+          disabled: importBusy,
+          title: apiUiSay(t, 'apiImport.preview', 'Preview import'),
+          ariaLabel: apiUiSay(t, 'apiImport.preview', 'Preview import'),
+        },
+          h50(RT.Icon, { name: 'upload' }),
+          h50('span', null, importBusy
+            ? apiUiSay(t, 'apiImport.parsing', 'Parsing…')
+            : apiUiSay(t, 'apiImport.preview', 'Preview import')),
+        ),
+      ),
+    ),
+    importBusy
+      ? h50('div', { className: 'rt-dim', role: 'status', 'aria-live': 'polite', 'aria-busy': 'true', style: { fontSize: 11 } },
+        apiUiSay(t, 'apiImport.parsing', 'Parsing…'))
+      : null,
+    importError ? h50('div', { className: 'rt-banner error', role: 'alert' }, importError) : null,
+    importNotice ? h50('div', { className: 'rt-dim', role: 'status', 'aria-live': 'polite', style: { fontSize: 11 } }, importNotice) : null,
+    importPreview
+      ? h50('div', { className: 'rt-item rt-col', style: { gap: 3 } },
+        h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+          h50(RT.Badge, { tone: 'default' }, apiUiText(importPreview.source, 20) || 'document'),
+          h50('span', { className: 'rt-mono', style: { minWidth: 0, wordBreak: 'break-word', flex: '1 1 120px' } },
+            apiUiText(importPreview.title, 100) || apiUiSay(t, 'apiImport.untitled', 'Untitled document')),
+          importPreview.version
+            ? h50('span', { className: 'rt-chip' }, 'v' + apiUiText(importPreview.version, 20))
+            : null,
+        ),
+        h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+          h50('span', { className: 'rt-chip' }, apiUiSay(t, 'apiImport.counts', '{n} endpoints', { n: importCounts.endpoints })),
+          importCounts.outOfScope
+            ? h50('span', { className: 'rt-chip' }, apiUiSay(t, 'apiImport.skipped', '{n} out of scope', { n: importCounts.outOfScope }))
+            : null,
+          importCounts.rejected
+            ? h50('span', { className: 'rt-chip' }, apiUiSay(t, 'apiImport.invalid', '{n} invalid', { n: importCounts.rejected }))
+            : null,
+        ),
+        importPreview.baseUrl
+          ? h50('div', { className: 'rt-mono rt-dim', style: { fontSize: 10.5, wordBreak: 'break-all' } },
+            apiUiText(importPreview.baseUrl, 180))
+          : null,
+        importedSkipped.length
+          ? h50('div', { className: 'rt-dim', style: { fontSize: 10.5 } },
+            apiUiSay(t, 'apiImport.skippedNote', 'Skipped outside scope:') + ' ' +
+            importedSkipped.slice(0, 5).map(function (row) {
+              return String(row.method || '') + ' ' + String(row.path || '')
+            }).join(', '))
+          : null,
+        importWarnings.length
+          ? h50('div', { className: 'rt-dim', style: { fontSize: 10.5 } }, apiUiText(importWarnings[0], 160))
+          : null,
+        h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+          h50(RT.Btn, {
+            size: 'sm',
+            variant: 'ghost',
+            onClick: function () { selectAllImported(true) },
+            disabled: importBusy,
+            title: apiUiSay(t, 'apiImport.selectAll', 'Select all'),
+            ariaLabel: apiUiSay(t, 'apiImport.selectAll', 'Select all'),
+          }, h50('span', null, apiUiSay(t, 'apiImport.selectAll', 'Select all'))),
+          h50(RT.Btn, {
+            size: 'sm',
+            variant: 'ghost',
+            onClick: function () { selectAllImported(false) },
+            disabled: importBusy,
+            title: apiUiSay(t, 'apiImport.selectNone', 'Select none'),
+            ariaLabel: apiUiSay(t, 'apiImport.selectNone', 'Select none'),
+          }, h50('span', null, apiUiSay(t, 'apiImport.selectNone', 'Select none'))),
+          h50('span', { className: 'rt-spacer' }),
+          h50(RT.Btn, {
+            size: 'sm',
+            variant: 'primary',
+            onClick: commitImport,
+            disabled: importBusy || selectedCount === 0,
+            title: apiUiSay(t, 'apiImport.addSelected', 'Add selected'),
+            ariaLabel: apiUiSay(t, 'apiImport.addSelected', 'Add selected'),
+          },
+            h50(RT.Icon, { name: 'check' }),
+            h50('span', null, apiUiSay(t, 'apiImport.addSelected', 'Add selected') + ' (' + selectedCount + ')'),
+          ),
+        ),
+        importedList.slice(0, API_UI_IMPORT_MAX).length
+          ? h50('div', { className: 'rt-col', style: { gap: 3 } }, importedList.slice(0, API_UI_IMPORT_MAX).map(renderImportRow))
+          : h50('div', { className: 'rt-dim', style: { fontSize: 11 } },
+            apiUiSay(t, 'apiImport.empty', 'The document contains no importable operations.')),
+      )
+      : null,
+  )
+
+  var authSection = h50('div', {
+    className: 'rt-col',
+    style: { gap: 5 },
+    role: 'region',
+    'aria-label': apiUiSay(t, 'apiAuth.title', 'Authentication profile'),
+  },
+    h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+      h50(RT.Icon, { name: 'shield', size: 13 }),
+      h50('strong', null, apiUiSay(t, 'apiAuth.title', 'Authentication profile')),
+      h50('span', { className: 'rt-spacer' }),
+      authProfile
+        ? h50(RT.Badge, { tone: authProfileExpired ? 'danger' : 'default' },
+          authProfileExpired
+            ? apiUiSay(t, 'apiAuth.expired', 'expired')
+            : apiUiSay(t, 'apiAuth.active', 'saved'))
+        : h50(RT.Badge, { tone: 'neutral' }, apiUiSay(t, 'apiAuth.none', 'none')),
+    ),
+    h50('div', { className: 'rt-dim', style: { fontSize: 11 } },
+      apiUiSay(t, 'apiAuth.hint', 'Secrets stay host-side: the drawer only ever receives redacted values.'),
+    ),
+    authProfile
+      ? h50('div', { className: 'rt-item rt-col', style: { gap: 2 }, 'data-rt-api-auth': authProfileKind },
+        h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+          h50('span', { className: 'rt-chip' }, apiUiAuthKindLabel(t, authProfileKind)),
+          authProfile.label ? h50('span', { className: 'rt-chip' }, apiUiText(authProfile.label, 40)) : null,
+          authProfile.username ? h50('span', { className: 'rt-chip' }, apiUiText(authProfile.username, 60)) : null,
+          authProfile.expiresAt
+            ? h50('span', { className: 'rt-chip' }, apiUiSay(t, 'apiAuth.expires', 'expires') + ' ' + RT.fmt.time(authProfile.expiresAt))
+            : null,
+        ),
+        h50('div', { className: 'rt-col', style: { gap: 1, fontSize: 10.5 } },
+          authProfile.password ? h50('div', { className: 'rt-mono rt-dim' }, 'password ' + apiUiMask(authProfile.password)) : null,
+          authProfile.token ? h50('div', { className: 'rt-mono rt-dim' }, 'token ' + apiUiMask(authProfile.token)) : null,
+          authProfile.headerName
+            ? h50('div', { className: 'rt-mono rt-dim' }, apiUiText(authProfile.headerName, 40) + ' ' + apiUiMask(authProfile.headerValue))
+            : null,
+          authProfile.cookies && authProfile.cookies.length
+            ? h50('div', { className: 'rt-mono rt-dim' }, 'cookies ' + String(authProfile.cookies.length))
+            : null,
+          authProfile.loginUrl
+            ? h50('div', { className: 'rt-mono rt-dim', style: { wordBreak: 'break-all' } }, apiUiText(authProfile.loginUrl, 160))
+            : null,
+        ),
+      )
+      : h50('div', { className: 'rt-dim', style: { fontSize: 11 } },
+        apiUiSay(t, 'apiAuth.empty', 'No profile saved. Add one below; it is used for web and API testing.')),
+    h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+      h50(RT.Field, { label: apiUiSay(t, 'apiAuth.kind', 'Type') },
+        h50('select', {
+          className: 'rt-select',
+          value: String((authDraft && authDraft.kind) || 'bearer'),
+          'aria-label': apiUiSay(t, 'apiAuth.kind', 'Type'),
+          onChange: function (event) { patchAuth({ kind: String(event.target.value || 'bearer') }) },
+        }, ['basic', 'bearer', 'header', 'cookie', 'form'].map(function (kind) {
+          return h50('option', { key: kind, value: kind }, apiUiAuthKindLabel(t, kind))
+        })),
+      ),
+      authTextField(
+        apiUiSay(t, 'apiAuth.label', 'Label'),
+        String((authDraft && authDraft.label) || ''),
+        apiUiSay(t, 'apiAuth.labelPlaceholder', 'e.g. staging admin'),
+        function (value) { patchAuth({ label: value }) },
+      ),
+    ),
+    String((authDraft && authDraft.kind) || 'bearer') === 'basic'
+      ? h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+        authTextField(
+          apiUiSay(t, 'apiAuth.username', 'Username / email'),
+          String((authDraft && authDraft.username) || ''),
+          'alice@example.com',
+          function (value) { patchAuth({ username: value }) },
+        ),
+        authSecretField(
+          apiUiSay(t, 'apiAuth.password', 'Password'),
+          String((authDraft && authDraft.password) || ''),
+          '••••••••',
+          function (value) { patchAuth({ password: value }) },
+        ),
+      )
+      : null,
+    String((authDraft && authDraft.kind) || 'bearer') === 'bearer'
+      ? authSecretField(
+        apiUiSay(t, 'apiAuth.token', 'Bearer token / JWT'),
+        String((authDraft && authDraft.token) || ''),
+        'eyJhbGciOi…',
+        function (value) { patchAuth({ token: value }) },
+      )
+      : null,
+    String((authDraft && authDraft.kind) || 'bearer') === 'header'
+      ? h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+        authTextField(
+          apiUiSay(t, 'apiAuth.headerName', 'Header name'),
+          String((authDraft && authDraft.headerName) || ''),
+          'X-Api-Key',
+          function (value) { patchAuth({ headerName: value }) },
+        ),
+        authSecretField(
+          apiUiSay(t, 'apiAuth.headerValue', 'Header value'),
+          String((authDraft && authDraft.headerValue) || ''),
+          '••••••••',
+          function (value) { patchAuth({ headerValue: value }) },
+        ),
+      )
+      : null,
+    String((authDraft && authDraft.kind) || 'bearer') === 'cookie'
+      ? h50(RT.Field, { label: apiUiSay(t, 'apiAuth.cookies', 'Cookies (name=value; name2=value2)') },
+        h50('textarea', {
+          className: 'rt-textarea',
+          rows: 2,
+          value: String((authDraft && authDraft.cookies) || ''),
+          placeholder: 'session=…; csrf=…',
+          'aria-label': apiUiSay(t, 'apiAuth.cookies', 'Cookies (name=value; name2=value2)'),
+          onChange: function (event) { patchAuth({ cookies: event.target.value }) },
+        }),
+      )
+      : null,
+    String((authDraft && authDraft.kind) || 'bearer') === 'form'
+      ? h50('div', { className: 'rt-col', style: { gap: 4 } },
+        h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+          authTextField(
+            apiUiSay(t, 'apiAuth.loginUrl', 'Login URL'),
+            String((authDraft && authDraft.loginUrl) || ''),
+            'https://app.example.com/login',
+            function (value) { patchAuth({ loginUrl: value }) },
+          ),
+          h50(RT.Field, { label: apiUiSay(t, 'apiAuth.loginMethod', 'Method') },
+            h50('select', {
+              className: 'rt-select',
+              value: String((authDraft && authDraft.method) || 'POST'),
+              'aria-label': apiUiSay(t, 'apiAuth.loginMethod', 'Method'),
+              onChange: function (event) { patchAuth({ method: String(event.target.value || 'POST') }) },
+            },
+              h50('option', { value: 'POST' }, 'POST'),
+              h50('option', { value: 'GET' }, 'GET'),
+            ),
+          ),
+        ),
+        h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+          authTextField(
+            apiUiSay(t, 'apiAuth.username', 'Username / email'),
+            String((authDraft && authDraft.username) || ''),
+            'alice@example.com',
+            function (value) { patchAuth({ username: value }) },
+          ),
+          authSecretField(
+            apiUiSay(t, 'apiAuth.password', 'Password'),
+            String((authDraft && authDraft.password) || ''),
+            '••••••••',
+            function (value) { patchAuth({ password: value }) },
+          ),
+        ),
+        h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+          authTextField(
+            apiUiSay(t, 'apiAuth.usernameField', 'Username field'),
+            String((authDraft && authDraft.usernameField) || ''),
+            'username',
+            function (value) { patchAuth({ usernameField: value }) },
+          ),
+          authTextField(
+            apiUiSay(t, 'apiAuth.passwordField', 'Password field'),
+            String((authDraft && authDraft.passwordField) || ''),
+            'password',
+            function (value) { patchAuth({ passwordField: value }) },
+          ),
+        ),
+        h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+          authTextField(
+            apiUiSay(t, 'apiAuth.mfaField', 'MFA field (optional)'),
+            String((authDraft && authDraft.mfaField) || ''),
+            'otp',
+            function (value) { patchAuth({ mfaField: value }) },
+          ),
+          authSecretField(
+            apiUiSay(t, 'apiAuth.mfaCode', 'MFA code'),
+            String((authDraft && authDraft.mfaCode) || ''),
+            '123456',
+            function (value) { patchAuth({ mfaCode: value }) },
+          ),
+        ),
+        h50('div', { className: 'rt-row', style: { flexWrap: 'wrap', alignItems: 'flex-end' } },
+          authTextField(
+            apiUiSay(t, 'apiAuth.successStatus', 'Success status'),
+            String((authDraft && authDraft.successStatus) || ''),
+            '200,302',
+            function (value) { patchAuth({ successStatus: value }) },
+          ),
+          authTextField(
+            apiUiSay(t, 'apiAuth.successUrl', 'URL contains'),
+            String((authDraft && authDraft.successUrl) || ''),
+            '/dashboard',
+            function (value) { patchAuth({ successUrl: value }) },
+          ),
+          authTextField(
+            apiUiSay(t, 'apiAuth.successBody', 'Body contains'),
+            String((authDraft && authDraft.successBody) || ''),
+            'logout',
+            function (value) { patchAuth({ successBody: value }) },
+          ),
+        ),
+      )
+      : null,
+    authBusy
+      ? h50('div', { className: 'rt-dim', role: 'status', 'aria-live': 'polite', 'aria-busy': 'true', style: { fontSize: 11 } },
+        apiUiSay(t, 'apiAuth.working', 'Saving profile…'))
+      : null,
+    authError ? h50('div', { className: 'rt-banner error', role: 'alert' }, authError) : null,
+    authNotice ? h50('div', { className: 'rt-dim', role: 'status', 'aria-live': 'polite', style: { fontSize: 11 } }, authNotice) : null,
+    h50('div', { className: 'rt-row', style: { flexWrap: 'wrap' } },
+      h50('span', { className: 'rt-spacer' }),
+      h50(RT.Btn, {
+        size: 'sm',
+        variant: 'primary',
+        onClick: saveAuth,
+        disabled: authBusy,
+        title: apiUiSay(t, 'apiAuth.save', 'Save profile'),
+        ariaLabel: apiUiSay(t, 'apiAuth.save', 'Save profile'),
+      },
+        h50(RT.Icon, { name: 'check' }),
+        h50('span', null, apiUiSay(t, 'apiAuth.save', 'Save profile')),
+      ),
+      h50(RT.Btn, {
+        size: 'sm',
+        variant: 'ghost',
+        onClick: clearAuth,
+        disabled: authBusy || !authProfile,
+        title: apiUiSay(t, 'apiAuth.clear', 'Clear profile'),
+        ariaLabel: apiUiSay(t, 'apiAuth.clear', 'Clear profile'),
+      },
+        h50(RT.Icon, { name: 'x' }),
+        h50('span', null, apiUiSay(t, 'apiAuth.clear', 'Clear profile')),
+      ),
+    ),
+  )
+
+
   return h50(RT.Drawer, {
     title: t('api.title'),
     icon: 'globe',
@@ -10658,6 +12768,9 @@ RT.components.ApiDrawer = function ApiDrawer(props) {
     ),
     discoverBlock,
     badges,
+    manualSection,
+    importSection,
+    authSection,
     endpointSection,
     fuzzSection,
   )

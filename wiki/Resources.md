@@ -11,7 +11,7 @@ them — lives in one tracked catalog instead of scattered README links.
 - **Schema and workflow:** [resources/README.md](https://github.com/sm0k3net/dsh-redteam/blob/main/resources/README.md)
 
 The catalogue currently holds **160 entries**: 62 in the curated Kali catalogue (including the 1.4.0
-exploit-development toolchain), 39 OSINT connectors, 21 recommended, 18 bundled, 8 knowledge, 8
+exploit-development toolchain), 40 OSINT connectors, 21 recommended, 18 bundled, 8 knowledge, 8
 upstream and 4 agent-doctrine entries.
 
 ## The seven groups

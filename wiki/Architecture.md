@@ -38,21 +38,23 @@ sessions and timers.
 | `store.js`, `domain.js` | Per-session JSON, atomic writes, append-only JSONL, plus node/edge/phase vocabulary. |
 | `engine.js` | Snapshot assembly, phase gates, node/edge operations, approvals, execution, evidence capture, reports, completion checklist. |
 | `scope.js` | Host, domain, CIDR and exclusion matching; blocked schemes and metadata addresses. |
-| `tools.js` | The 55 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
+| `tools.js` | The 65 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
 | `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
 | `kali.js` | Docker lifecycle, argv-only exec, catalog, apt search/install, host fallback, process tracking. |
 | `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
-| `engine.js` orchestration | The four composite tools are thin orchestrators: `scopeEnrich` = `osint.enrich` → `planScopeExpansion` → asset nodes; `passiveRecon` = one scoped `subfinder` run → `scope.targets`/assets; `scanProfile` = scope check → preflight → ordered scoped runs → incomplete classification → at most one adaptive retry; `apiSpec` = stored endpoints → OpenAPI document → evidence. Every command still goes through `engine.execute`, so the §9 invariants hold unchanged. |
-| `skills.js` | 30 offensive-security playbooks with validated ATT&CK/WSTG references, five `SCAN_PROFILES` coverage profiles and deterministic list/get/recommend/coverage selectors; never executes a tool. |
+| `engine.js` orchestration | The five composite tools are thin orchestrators: `scopeEnrich` = `osint.enrich` → `planScopeExpansion` → asset nodes; `passiveRecon` = one scoped `subfinder` run → `scope.targets`/assets; `scanProfile` = scope check → preflight → ordered scoped runs → incomplete classification → at most one adaptive retry; `apiSpec` = stored endpoints → OpenAPI document → evidence; `deepCampaign` = the staged discovery/probe/web/network/API/injection sweep with scope feedback, a clamped budget and an explicit incomplete ledger. Every command still goes through `engine.execute`, so the §9 invariants hold unchanged. |
+| `skills.js` | 31 offensive-security playbooks with validated ATT&CK/WSTG references, five `SCAN_PROFILES` coverage profiles and deterministic list/get/recommend/coverage selectors; never executes a tool. |
 | `scope-ai.js` | Strict-JSON scope/RoE draft through the Host model route; local validation, metadata refusal, redaction; never writes the store. |
 | `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception; JS dialogs are dismissed and timed-out snapshots retry once. |
 | `web-audit.js` | Bounded fetch assessment: headers, cookies, forms, technology, endpoints, safe probes. |
 | `api-pentest.js`, `api-fuzz.js` | OpenAPI/GraphQL discovery, JS mining, scoped requests, nine-category fuzzing with anomaly detection. |
-| `osint.js` / `keys.js` | 39 connectors (recon, exposure, threat intelligence, identity, vulnerabilities, exploits, breach/leak, dark-web, reference) plus the passive enrichment pipelines, and the four-layer credential chain, with a scope guard, CIDR sampling caps, allowlist, leak approval, budgets and loopback-only Tor. |
+| `auth-profiles.js`, `api-import.js` | Pure auth-profile model (six kinds, secret references, redaction, expiry, dry-run login/replay) and the Swagger/OpenAPI/Postman importer plus manual-endpoint validator. Neither sends a request. |
+| `osint.js` / `keys.js` | 40 connectors (recon, exposure, threat intelligence, identity, vulnerabilities, exploits, breach/leak, dark-web, reference) plus the passive enrichment pipelines, and the four-layer credential chain, with a scope guard, CIDR sampling caps, allowlist, leak approval, budgets and loopback-only Tor. |
 | `osint-report.js` | Standalone OSINT deliverable (Markdown/HTML/JSON) from stored facts: deterministic, escaped, secret-scrubbed, no network or evidence access. |
 | `methodology.js` | Query layer over `lib/host/knowledge/*.json`. |
 | `evidence.js` | Write-once vault, SHA-256, manifests, redaction, path guards, ZIP packaging and the shared deterministic `buildZip`. |
-| `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Deterministic report model, six formats, en/ru templates, dependency-free PDF and DOCX writers with embedded PNG evidence images. |
+| `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Deterministic report model, six formats, en/ru templates, dependency-free PDF and DOCX writers with embedded PNG evidence images and an attack-surface topology in every format. |
+| `topology.js` | Deterministic report topology: zone/severity model, layered layout, SVG scene and a dependency-free PNG rasteriser. |
 | `bundle.js` | Pure project-bundle assembler: reports, evidence, process timeline, state, audit, tool runs, findings CSV/JSON and SARIF, manifest and sums. |
 | `verifiers.js` | Deterministic evidence-only verifiers for ten CWE families plus a fallback; named checks, confidence and missing proof. |
 | `identity.js` | Accounts/roles/auth/MFA/access, account × asset matrix and coverage gaps; secrets are never stored. |
@@ -183,10 +185,20 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
     the RoE; restart archives the previous state instead of erasing it.
 25. The team board delegates work, never authority: advisory write scopes and budgets, no approval
     or scope field, and a result without evidence still needs a rerun.
+26. Auth secrets never enter the state or the page: the full profile lives in the credential seam,
+    the state holds `redactProfile` output, a login is one request with a one-time MFA code, and a
+    failed credential write fails the save.
+27. Import and manual endpoints are data, not traffic: parsing and validation are local, endpoints
+    are scope-classified and out-of-scope entries are skipped, and no request is sent.
+28. The deep campaign inherits every gate, applies only in-root hosts through the expansion
+    planner, is bounded by `maxAssets`/`budgetMs`, and counts incomplete steps instead of hiding
+    them.
+29. Report topology is deterministic and non-interactive: derived from stored state, capped, and
+    written beside the report rather than becoming a new source of truth.
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 821 cases (820 passing, 0 failing, 1 environment-dependent skip)
+`node --test test/*.test.mjs` runs 879 cases (878 passing, 0 failing, 1 environment-dependent skip)
 with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
 normalization with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
@@ -198,7 +210,7 @@ and 22, rebuilds the client artifact, fails on drift, and syntax-checks both ent
 
 ## Related
 
-- [Agent tools](Agent-Tools) — the 59 tools by area
+- [Agent tools](Agent-Tools) — the 65 tools by area
 - [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges
 - [Team and planning](Team-and-Planning) — plan, roles and the critic
 - [Team workflow](Team-Workflow) — the board contract, lanes and result QC

@@ -33,7 +33,9 @@ One row per invocation: command, target, category, runtime, exit code, duration 
 **kill** control stops a runaway run; blocked, denied and expired runs appear here too. Rows group by
 state (*Planned / not started*, *Running*, *Completed*, *Failed / denied / killed / partial*) and can
 be regrouped by phase, target, tool or worker. Queued plan and team work appears as *not started*
-rows before anything runs, deduplicated against the plan/team mirrors.
+rows before anything runs, deduplicated against the plan/team mirrors. Since 1.7.0 groups start
+collapsed unless something is running or owned by a worker, and a collapsed group still previews its
+newest entry with an explicit **Show all N** control.
 
 ### Findings
 
@@ -49,7 +51,8 @@ keyboard focus), followed by the asset list: hosts, URLs, services, accounts, cl
 stores and LLM endpoints, with metadata. Every asset records its origin — **Initial scope** for an
 entry seeded at start, **Discovered** for anything a tool found — plus first/last-seen timestamps;
 origin and kind filters, sorting, scope/new badges and source fact/evidence links sit above the
-list.
+list. Since 1.7.0 selecting a card opens a detail modal with the value (and a copy control), metadata,
+and the linked facts, findings and evidence matched by id or by asset value.
 
 ### OSINT
 
@@ -68,7 +71,10 @@ returned (or the error), and a scope enrichment appears as `scope-enrich` with i
 Markdown, self-contained HTML (embedded screenshots), JSON, PDF, DOCX (Word TOC, headers/footers,
 evidence images) and a slide outline, in English or Russian. A report generated before closure is a
 draft; the final set comes from `pentest_complete_engagement`, and **Export bundle (ZIP)** packs the
-reports, evidence, findings and state with a manifest and SHA-256 sums.
+reports, evidence, findings and state with a manifest and SHA-256 sums. Since 1.7.0 Generate/Bundle
+sit in a sticky action bar with an explicit blocked reason and a final-ready banner, and every report
+carries an attack-surface topology (inline SVG in HTML, embedded PNG in PDF/DOCX, model in JSON and
+`-topology.svg`/`.png` companions beside the file).
 
 ![Report tab: format, language and generated artifacts](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/report-light.png)
 
@@ -80,11 +86,16 @@ cards (owner, focus agents, priority, dependencies, write scopes and budgets), t
 critic verdict with its checks, and task actions — update, focus, reassign, hand off (with a note), mark done.
 **Plan team** fills an empty board; select a task to copy or download its complete native
 `subagent` prompt. When DSH Agent Teams is enabled, publishing creates the matching native tasks in
-dependency order.
+dependency order. Since 1.7.0 the tab also shows a board summary (total/ready/running/blocked/done),
+wave or lane grouping, a **Needs attention** list with the concrete blocking dependency, dependency
+health on each card (done/missing/open and its status), full error text and an inline explanation of
+what **Run critic** checks.
 
 ### Audit
 
-The bounded tail of the trail, newest last; the full trail stays in `$DSH_HOME/redteam/audit/`.
+Search, type/phase filters, grouping by phase/type/actor, per-entry details (timestamp, actor, type,
+phase, action, target, evidence) and **Export JSON/CSV** of the whole trail — not only the rows on
+screen. The full trail stays in `$DSH_HOME/redteam/audit/`.
 
 ## Drawers
 
@@ -126,8 +137,10 @@ category, candidate count, instruction and a consent tick. Hit and miss feedback
 
 ### OSINT
 
-39 services with configured state, key source, quota where reported and last error. A key set
-here goes through the credential service when available and is never displayed again. Lookups run
+40 services with configured state, key source, quota where reported and last error. A key set
+here goes through the credential service when available and is never displayed again; the badge is
+confirmed by the Host after the write, so "Configured" means the key resolves, and **Refresh**
+re-reads the inventory. Lookups run
 from here; the OSINT tab is where the collected results are read. Passive enrichment is started by
 the agent (`pentest_osint_enrich`) and lands in the same tab.
 
@@ -146,7 +159,10 @@ drawer rather than in this drawer.
 ### API test
 
 A base URL and **Discover endpoints**, OpenAPI and GraphQL cards, and the inventory with method, path,
-source, status and auth marker; fuzzing picks a payload category, location, rate and cap.
+source, status and auth marker; fuzzing picks a payload category, location, rate and cap. Since
+1.7.0 the drawer also owns the **Authentication profile** editor (six kinds, MFA field/code, success
+checks, `saved`/`expired`/`none` badge, Clear), the **Import Swagger / Postman** preview with
+selection, and the **Manual endpoints** builder (single entry or pasted `METHOD /path` list).
 
 ![API test drawer: discovery, OpenAPI/GraphQL cards and the endpoint inventory](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/api-light.png)
 

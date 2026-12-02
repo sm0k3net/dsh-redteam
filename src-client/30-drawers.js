@@ -818,22 +818,91 @@ RT.components.Osint = function (props) {
   var noteHook = RT.React.useState(null)
   var note = noteHook[0]
   var setNote = noteHook[1]
+  var configuredHook = RT.React.useState({})
+  var configuredDraft = configuredHook[0]
+  var setConfiguredDraft = configuredHook[1]
+
+  function configuredOf(service) {
+    return configuredDraft[service.id] !== undefined ? configuredDraft[service.id] : service.configured === true
+  }
+
+  function setConfigured(serviceId, value) {
+    setConfiguredDraft(Object.assign({}, configuredDraft, { [serviceId]: value === true }))
+  }
+
+  // Read the Host's post-action snapshot: the answer to "did the key really
+  // land" comes from the Host, never from an assumed success.
+  function reportedConfigured(response, serviceId) {
+    var state = response && response.state
+    var list = state && state.osint && state.osint.services
+    if (!Array.isArray(list)) return null
+    for (var index = 0; index < list.length; index += 1) {
+      if (list[index] && list[index].id === serviceId) return list[index].configured === true
+    }
+    return null
+  }
+
+  function syncConfigured(response) {
+    var state = response && response.state
+    var list = state && state.osint && state.osint.services
+    if (!Array.isArray(list)) return
+    var next = Object.assign({}, configuredDraft)
+    list.forEach(function (item) { if (item && item.id) next[item.id] = item.configured === true })
+    setConfiguredDraft(next)
+  }
 
   function saveKey(service) {
     var value = keyDraft[service.id]
     if (!value) return
     setBusy('key:' + service.id)
-    props.act('osintSetKey', { service: service.id, key: value }).then(function () {
+    props.act('osintSetKey', { service: service.id, key: value }).then(function (response) {
       setBusy('')
-      setNote({ kind: 'ok', text: props.t('toast.saved') })
+      var result = response && response.result
+      if (result && result.ok === false) {
+        setNote({ kind: 'error', text: result.detail || result.error || props.t('common.error') })
+        return
+      }
+      var reported = reportedConfigured(response, service.id)
+      var configured = reported === null ? true : reported
+      setConfigured(service.id, configured)
       setKeyDraft(Object.assign({}, keyDraft, { [service.id]: '' }))
+      setNote({ kind: configured ? 'ok' : 'error', text: configured ? props.t('toast.saved') : props.t('osint.notConfigured') })
+      if (props.onSaved) props.onSaved()
     }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
   }
 
   function clearKey(service) {
     setBusy('clear:' + service.id)
-    props.act('osintClearKey', { service: service.id }).then(function () {
-      setBusy(''); setNote({ kind: 'ok', text: props.t('common.save') })
+    props.act('osintClearKey', { service: service.id }).then(function (response) {
+      setBusy('')
+      var result = response && response.result
+      if (result && result.ok === false) {
+        setNote({ kind: 'error', text: result.detail || result.error || props.t('common.error') })
+        return
+      }
+      var reported = reportedConfigured(response, service.id)
+      setConfigured(service.id, reported === null ? false : reported)
+      setKeyDraft(Object.assign({}, keyDraft, { [service.id]: '' }))
+      setNote({ kind: 'ok', text: props.t('toast.removed') })
+      if (props.onSaved) props.onSaved()
+    }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
+  }
+
+  function refresh() {
+    setBusy('refresh')
+    if (typeof props.onReload === 'function') {
+      props.onReload()
+      setBusy('')
+      setConfiguredDraft({})
+      setNote({ kind: 'ok', text: props.t('common.refresh') })
+      return
+    }
+    // `refreshTools` is a read-only Host action; its response carries a fresh
+    // snapshot, which RT.useActions already applies to the panel.
+    Promise.resolve(props.act('refreshTools', {})).then(function (response) {
+      setBusy('')
+      syncConfigured(response)
+      setNote({ kind: 'ok', text: props.t('common.refresh') })
     }).catch(function (error) { setBusy(''); setNote({ kind: 'error', text: String(error.message || error) }) })
   }
 
@@ -857,7 +926,8 @@ RT.components.Osint = function (props) {
   return h30(RT.Drawer, { title: props.t('osint.title'), icon: 'globe', onClose: props.onClose },
     h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('osint.keyHelp')),
     note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe') }, note.text) : null,
-    services.length ? h30('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 5, margin: '6px 0 2px' } }, categories.map(function (category) { return h30('button', { key: category, type: 'button', className: 'rt-chip', 'aria-pressed': filter === category, onClick: function () { setFilter(category) }, style: { cursor: 'pointer' } }, category === 'all' ? props.t('osint.all') : category + ' · ' + services.filter(function (service) { return service.category === category }).length) })) : null,
+    services.length ? h30('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 5, margin: '6px 0 2px' } }, categories.map(function (category) { return h30('button', { key: category, type: 'button', className: 'rt-chip', 'aria-pressed': filter === category, onClick: function () { setFilter(category) }, style: { cursor: 'pointer' } }, category === 'all' ? props.t('osint.all') : category + ' · ' + services.filter(function (service) { return service.category === category }).length) }),
+      h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy === 'refresh', onClick: refresh, style: { marginLeft: 'auto' } }, props.t('common.refresh'))) : null,
     filter === 'darkweb' || filter === 'breach' ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, margin: '4px 0' } }, props.t('osint.legalWarning')) : null,
     services.length === 0 ? h30(RT.Empty, { title: props.t('osint.empty'), icon: 'globe' }) : visible.map(function (service) {
       return h30('div', { key: service.id, className: 'rt-item' },
@@ -867,7 +937,7 @@ RT.components.Osint = function (props) {
           service.darkweb ? h30(RT.Badge, { tone: 'safe' }, props.t('osint.darkweb')) : null,
           service.leak ? h30(RT.Badge, { tone: 'danger' }, props.t('osint.leak')) : null,
           h30('span', { className: 'rt-spacer' }),
-          h30(RT.Badge, { tone: service.configured ? 'default' : 'neutral' }, service.configured ? props.t('osint.configured') : props.t('osint.notConfigured')),
+          h30(RT.Badge, { tone: configuredOf(service) ? 'default' : 'neutral' }, configuredOf(service) ? props.t('osint.configured') : props.t('osint.notConfigured')),
           service.paid ? h30(RT.Badge, { tone: 'safe' }, props.t('osint.paid')) : null,
         ),
         service.quota !== undefined && service.quota !== null ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('osint.quota') + ': ' + String(service.quota), service.usage !== undefined ? ' · ' + String(service.usage) : '') : null,
@@ -1004,6 +1074,7 @@ RT.components.ReportPanel = function (props) {
   /* The completion card owns the single primary CTA while Finish is available;
      report generation then stays a secondary draft action. */
   var finishOwnsPrimary = !finalReady && completion.canComplete === true
+  var hasEngagement = Boolean(engagement.id || engagement.name || engagement.status || report.lastId || (Array.isArray(s.phases) && s.phases.length > 0))
   var latestHref = report.lastId
     ? '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(report.lastId)
     : ''
@@ -1054,7 +1125,76 @@ RT.components.ReportPanel = function (props) {
   }
 
   var formats = ['md', 'html', 'pdf', 'docx', 'json', 'slides']
+  /* The action bar is sticky inside the scrollable pane, so Generate stays
+     visible and reachable at any scroll offset and at 420px. It owns the only
+     generate control in this panel; every other section is informational. */
+  var actionBar = h30('div', {
+    className: 'rt-report-actions',
+    'data-rt-report': 'actionbar',
+    role: 'group',
+    'aria-label': props.t('report.actions'),
+  },
+    h30('strong', { style: { fontSize: 12 } }, props.t('report.title')),
+    reportFinal || reportDraft
+      ? h30(RT.Badge, { tone: reportTone, title: props.t('completion.status') }, props.t(reportFinal ? 'completion.final' : 'completion.draft'))
+      : null,
+    h30('span', { className: 'rt-spacer' }),
+    h30(RT.Toggle, {
+      label: props.t('report.format'),
+      value: format,
+      options: formats.map(function (item) { return { value: item, label: item.toUpperCase() } }),
+      onChange: finalReady ? undefined : setFormat,
+    }),
+    !hasEngagement
+      ? h30(RT.Btn, {
+        size: 'sm',
+        variant: 'ghost',
+        disabled: true,
+        title: props.t('report.needEngagement'),
+        ariaLabel: props.t('report.generate'),
+        'data-rt-report': 'generate',
+      }, props.t('report.generate'))
+      : finalReady
+        ? h30(RT.Btn, {
+          size: 'sm',
+          variant: 'ghost',
+          disabled: true,
+          title: props.t('report.finalReadyHint'),
+          ariaLabel: props.t('report.finalReady'),
+          'data-rt-report': 'locked',
+        }, h30(RT.Icon, { name: 'check', size: 14 }), props.t('report.finalReady'))
+        : h30(RT.Btn, {
+          size: 'sm',
+          variant: finishOwnsPrimary ? 'default' : 'primary',
+          disabled: busy,
+          title: props.t('report.generateHint'),
+          ariaLabel: props.t('report.generate'),
+          'data-rt-report': 'generate',
+          onClick: generate,
+        }, busy ? props.t('report.generating') : props.t('report.generate')),
+    h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy, title: props.t('report.bundleHint'), ariaLabel: props.t('report.bundle'), onClick: exportBundle },
+      busy ? props.t('report.bundling') : props.t('report.bundle')),
+    h30('span', { className: 'rt-report-reason' },
+      !hasEngagement
+        ? props.t('report.needEngagement')
+        : finalReady
+          ? props.t('report.finalReadyHint')
+          : busy
+            ? props.t('report.generatingHint', { format: format.toUpperCase() })
+            : props.t('report.note')),
+    busy
+      ? h30('div', { className: 'rt-report-progress', role: 'status', 'data-rt-report': 'progress' }, props.t('report.generatingHint', { format: format.toUpperCase() }))
+      : null,
+    note ? h30('div', {
+      className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'),
+      role: note.kind === 'error' ? 'alert' : 'status',
+      'data-rt-report': 'note',
+      style: { flex: '1 1 100%' },
+    }, note.text) : null,
+  )
+
   return h30('div', { className: 'rt-pane' },
+    actionBar,
     h30('div', { className: 'rt-section' },
       h30(RT.components.CompletionCard, {
         snapshot: s,
@@ -1064,73 +1204,36 @@ RT.components.ReportPanel = function (props) {
         onReload: props.onReload,
       }),
     ),
+    finalReady ? h30('div', {
+      className: 'rt-banner safe',
+      role: 'status',
+      'data-rt-report': 'final-ready',
+      style: { margin: '0 10px 8px', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+    },
+      h30(RT.Icon, { name: 'check', size: 16 }),
+      h30('strong', null, props.t('report.finalReady')),
+      h30('span', { className: 'rt-dim', style: { fontSize: 11.5, flex: '1 1 170px', minWidth: 0 } }, props.t('report.finalReadyHint')),
+      latestHref ? h30('a', {
+        className: 'rt-btn sm primary',
+        href: latestHref,
+        download: true,
+        style: { marginLeft: 'auto' },
+        title: props.t('report.downloadLatest'),
+        'data-rt-report': 'download-latest',
+      }, h30(RT.Icon, { name: 'download', size: 14 }), props.t('report.downloadLatest')) : null,
+    ) : null,
     h30('div', { className: 'rt-section' },
-      h30('h2', { className: 'rt-section-title' },
-        props.t('report.title'),
-        reportFinal || reportDraft
-          ? h30(RT.Badge, { tone: reportTone, title: props.t('completion.status') }, props.t(reportFinal ? 'completion.final' : 'completion.draft'))
-          : null,
-      ),
-      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('report.note')),
-      h30('div', { className: 'rt-row', style: { marginTop: 8, flexWrap: 'wrap' } },
-        h30(RT.Toggle, {
-          label: props.t('report.format'),
-          value: format,
-          options: formats.map(function (item) { return { value: item, label: item.toUpperCase() } }),
-          onChange: setFormat,
-        }),
-        finalReady
-          ? h30(RT.Btn, {
-            size: 'sm',
-            variant: 'ghost',
-            disabled: true,
-            title: props.t('report.finalReadyHint'),
-            ariaLabel: props.t('report.finalReady'),
-            'data-rt-report': 'locked',
-          }, h30(RT.Icon, { name: 'check', size: 14 }), props.t('report.finalReady'))
-          : h30(RT.Btn, {
-            size: 'sm',
-            variant: finishOwnsPrimary ? 'default' : 'primary',
-            disabled: busy,
-            title: props.t('report.generateHint'),
-            ariaLabel: props.t('report.generate'),
-            'data-rt-report': 'generate',
-            onClick: generate,
-          }, busy ? props.t('report.generating') : props.t('report.generate')),
-        h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy, title: props.t('report.bundleHint'), onClick: exportBundle }, busy ? props.t('report.bundling') : props.t('report.bundle')),
-      ),
-      finalReady ? h30('div', {
-        className: 'rt-banner safe',
-        role: 'status',
-        'data-rt-report': 'final-ready',
-        style: { marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-      },
-        h30(RT.Icon, { name: 'check', size: 16 }),
-        h30('strong', null, props.t('report.finalReady')),
-        h30('span', { className: 'rt-dim', style: { fontSize: 11.5, flex: '1 1 170px', minWidth: 0 } }, props.t('report.finalReadyHint')),
-        latestHref ? h30('a', {
-          className: 'rt-btn sm primary',
-          href: latestHref,
-          download: true,
-          style: { marginLeft: 'auto' },
-          title: props.t('report.downloadLatest'),
-          'data-rt-report': 'download-latest',
-        }, h30(RT.Icon, { name: 'download', size: 14 }), props.t('report.downloadLatest')) : null,
-      ) : null,
-      h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('report.bundleHint')),
-      note ? h30('div', { className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'), style: { marginTop: 8 } }, note.text) : null,
+      h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
+      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('report.bundleHint')),
       report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
       reportFinal && Array.isArray(report.formats) && report.formats.length
         ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
         : null,
-    ),
-    h30('div', { className: 'rt-section' },
-      h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
       list.length === 0 && reportFiles.length === 0 ? h30(RT.Empty, {
         title: props.t('report.empty'),
         icon: 'file',
         hint: props.t(finalReady ? 'report.emptyFinalHint' : 'report.emptyHint'),
-        action: finalReady ? null : { label: props.t('report.generate'), onClick: generate, variant: 'default' },
+        action: finalReady || !hasEngagement ? null : { label: props.t('report.generate'), onClick: generate, variant: 'default' },
       }) : h30('div', { className: 'rt-list' }, (list.length ? list : reportFiles).map(function (item) {
         var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
         var current = report.lastId === item.id
@@ -1158,31 +1261,342 @@ function wordlistAuditText(value) {
   if (value === null || value === undefined) return ''
   if (typeof value === 'string') return value
   if (typeof value === 'number' || typeof value === 'boolean') return String(value)
-  try { return JSON.stringify(value) } catch (e) { return String(value) }
+  try { return JSON.stringify(value, null, 2) } catch (e) { return String(value) }
+}
+
+function rtAuditFirst(record, keys) {
+  for (var index = 0; index < keys.length; index += 1) {
+    var key = keys[index]
+    var value = record ? record[key] : undefined
+    if (value !== undefined && value !== null && value !== '') return value
+  }
+  var meta = record && record.meta && typeof record.meta === 'object' ? record.meta : null
+  if (meta) {
+    for (var inner = 0; inner < keys.length; inner += 1) {
+      var nested = meta[keys[inner]]
+      if (nested !== undefined && nested !== null && nested !== '') return nested
+    }
+  }
+  return ''
+}
+
+/** One stable row per audit entry, independent of the host's extra fields. */
+function rtAuditRow(record, index) {
+  var item = record && typeof record === 'object' && !Array.isArray(record) ? record : { detail: record }
+  var ts = String(item.ts || item.at || item.time || '')
+  return {
+    key: String(item.id || index) + ':' + ts,
+    ts: ts,
+    stamp: Date.parse(ts) || 0,
+    actor: String(item.actor || item.user || item.by || 'system'),
+    type: String(item.type || item.event || 'event'),
+    phase: String(item.phase || ''),
+    action: String(rtAuditFirst(item, ['action', 'operation', 'tool', 'command', 'step', 'gate']) || item.type || 'event'),
+    target: String(rtAuditFirst(item, ['target', 'asset', 'host', 'url', 'path', 'scope']) || ''),
+    detail: wordlistAuditText(item.detail !== undefined ? item.detail : item.message),
+    evidence: String(rtAuditFirst(item, ['evidence', 'evidenceId', 'runId', 'toolRunId', 'approvalId', 'reportId']) || ''),
+    raw: item,
+  }
+}
+
+var RT_AUDIT_COLUMNS = ['timestamp', 'actor', 'type', 'phase', 'action', 'target', 'detail', 'evidence']
+
+function rtAuditCell(value) {
+  var text = value === null || value === undefined ? '' : String(value)
+  return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text
+}
+
+/** Download a generated audit export; returns false when the DOM is missing. */
+function rtAuditDownload(fileName, mime, text) {
+  if (typeof document === 'undefined' || typeof Blob === 'undefined') return false
+  try {
+    var blob = new Blob([text], { type: mime })
+    var anchor = document.createElement('a')
+    anchor.href = URL.createObjectURL(blob)
+    anchor.download = fileName
+    anchor.rel = 'noopener noreferrer'
+    if (typeof anchor.click === 'function') anchor.click()
+    return true
+  } catch (failure) {
+    return false
+  }
+}
+
+/** Serialise every entry (not just the visible rows) with stable columns. */
+function rtAuditExportText(rows, format) {
+  if (format === 'csv') {
+    var lines = [RT_AUDIT_COLUMNS.join(',')]
+    rows.forEach(function (row) {
+      lines.push([
+        row.ts, row.actor, row.type, row.phase, row.action, row.target, row.detail, row.evidence,
+      ].map(rtAuditCell).join(','))
+    })
+    return lines.join('\r\n')
+  }
+  return JSON.stringify({
+    exportedAt: new Date().toISOString(),
+    count: rows.length,
+    columns: RT_AUDIT_COLUMNS,
+    entries: rows.map(function (row) {
+      return {
+        timestamp: row.ts,
+        actor: row.actor,
+        type: row.type,
+        phase: row.phase,
+        action: row.action,
+        target: row.target,
+        detail: row.detail,
+        evidence: row.evidence,
+        record: row.raw,
+      }
+    }),
+  }, null, 2)
 }
 
 RT.components.Audit = function (props) {
-  var s = props.snapshot || {}
-  var records = Array.isArray(s.audit) ? s.audit.slice().reverse() : []
-  if (records.length === 0) return h30(RT.Empty, { title: t30(props.lang, 'audit.empty'), icon: 'book' })
-  if (records.length > 500) records = records.slice(0, 500)
-  return h30('div', null,
-    h30('div', { className: 'rt-section', style: { display: 'flex', alignItems: 'center', gap: 8, paddingBottom: 4 } },
-      h30('span', { className: 'rt-section-title', style: { margin: 0 } }, t30(props.lang, 'audit.title')),
-      h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, t30(props.lang, 'audit.rows', { n: records.length })),
-    ),
-    h30('div', { className: 'rt-list', style: { padding: '0 10px 10px' } }, records.map(function (record, index) {
-      var item = record && typeof record === 'object' ? record : { detail: record }
-      return h30('div', { key: index, className: 'rt-item' },
-        h30('div', { className: 'rt-row' },
-          h30('span', { className: 'rt-chip' }, String(item.type || 'event')),
-          h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, String(item.actor || 'system')),
+  function t(key, vars) { return t30(props.lang, key, vars) }
+  var lang = props.lang
+  var snapshot = props.snapshot || {}
+  var useState = RT.React && typeof RT.React.useState === 'function'
+    ? RT.React.useState
+    : function (initial) { return [initial, function () { /* static render */ }] }
+  var source = Array.isArray(snapshot.audit) ? snapshot.audit : []
+  var all = source.map(rtAuditRow).sort(function (left, right) { return right.stamp - left.stamp })
+  var searchHook = useState('')
+  var search = searchHook[0]
+  var setSearch = searchHook[1]
+  var typeHook = useState('all')
+  var typeFilter = typeHook[0]
+  var setTypeFilter = typeHook[1]
+  var groupHook = useState('phase')
+  var groupBy = groupHook[0]
+  var setGroupBy = groupHook[1]
+  var closedHook = useState(null)
+  var closed = closedHook[0]
+  var setClosed = closedHook[1]
+  var noteHook = useState('')
+  var note = noteHook[0]
+  var setNote = noteHook[1]
+
+  var types = []
+  all.forEach(function (row) { if (types.indexOf(row.type) < 0) types.push(row.type) })
+  types.sort()
+  var query = search.trim().toLowerCase()
+  var filtered = all.filter(function (row) {
+    if (typeFilter !== 'all' && row.type !== typeFilter) return false
+    if (!query) return true
+    return [row.actor, row.type, row.phase, row.action, row.target, row.detail, row.evidence].join(' ').toLowerCase().indexOf(query) >= 0
+  })
+  var filteredKeys = filtered.map(function (row) { return row.key }).join('|')
+  var closedGroups = closed || {}
+
+  function resetFilters() {
+    setSearch('')
+    setTypeFilter('all')
+    setGroupBy('phase')
+    setClosed(null)
+  }
+
+  function toggleGroup(key) {
+    var next = Object.assign({}, closedGroups)
+    next[key] = !next[key]
+    setClosed(next)
+  }
+
+  function download(format) {
+    if (all.length === 0) {
+      setNote(t('audit.exportEmpty'))
+      return
+    }
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
+    var ok = rtAuditDownload('redteam-audit-' + stamp + '.' + format, format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8', rtAuditExportText(all, format))
+    setNote(ok ? '' : t('audit.exportEmpty'))
+  }
+
+  function field(label, value) {
+    if (value === undefined || value === null || value === '') return null
+    return h30('div', { className: 'rt-audit-field', key: 'f-' + label },
+      h30('span', null, label),
+      h30('span', null, String(value)),
+    )
+  }
+
+  function entryRow(row) {
+    var fields = [
+      field(t('audit.time'), row.ts),
+      field(t('audit.actor'), row.actor),
+      field(t('audit.type'), row.type),
+      field(t('audit.phase'), row.phase ? t('phase.' + row.phase) : ''),
+      field(t('audit.action'), row.action),
+      field(t('audit.target'), row.target),
+      field(t('audit.evidence'), row.evidence),
+    ].filter(Boolean)
+    var structured = row.detail && /^[\[{]/.test(row.detail.trim())
+    return h30('details', { className: 'rt-audit-entry', key: row.key, 'data-rt-audit': 'entry' },
+      h30('summary', null,
+        h30('span', { className: 'rt-audit-time rt-mono' }, row.ts ? RT.fmt.clock(row.ts) : '—'),
+        h30('span', { className: 'rt-chip' }, row.type),
+        h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, row.actor),
+        h30('span', { className: 'rt-audit-action', title: row.detail || row.action }, row.detail && !structured ? row.detail : row.action),
+        h30('span', { className: 'rt-spacer' }),
+        h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, t('audit.expand')),
+      ),
+      h30('div', { className: 'rt-audit-entry-body' },
+        fields.length > 0 ? h30('div', { className: 'rt-audit-grid' }, fields) : null,
+        row.detail
+          ? (structured
+            ? h30('pre', { className: 'rt-audit-json' }, row.detail)
+            : h30('div', { style: { fontSize: 11.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }, row.detail))
+          : null,
+      ),
+    )
+  }
+
+  function groupKey(row) {
+    if (groupBy === 'type') return row.type
+    if (groupBy === 'actor') return row.actor
+    if (groupBy === 'phase') return row.phase
+    return ''
+  }
+
+  function groupLabel(key) {
+    if (!key) return t('audit.groupBy.none')
+    if (groupBy === 'phase') return t('phase.' + key)
+    return key
+  }
+
+  function renderGroups(rows) {
+    if (groupBy === 'none') {
+      return h30('div', { className: 'rt-audit-group' }, rows.map(entryRow))
+    }
+    var buckets = {}
+    var order = []
+    rows.forEach(function (row) {
+      var key = groupKey(row) || '—'
+      if (!buckets[key]) { buckets[key] = []; order.push(key) }
+      buckets[key].push(row)
+    })
+    return order.map(function (key) {
+      var isClosed = Boolean(closedGroups[key])
+      var bodyId = 'rt-audit-group-' + row(key)
+      return h30('div', { className: 'rt-audit-group', key: key, 'data-group': key },
+        h30('button', {
+          type: 'button',
+          className: 'rt-audit-group-head',
+          'aria-expanded': !isClosed,
+          'aria-controls': bodyId,
+          title: t(isClosed ? 'activity.expandGroup' : 'activity.collapseGroup'),
+          onClick: function () { toggleGroup(key) },
+        },
+          h30('span', { className: 'rt-activity-state-dot running' }),
+          h30('span', null, groupLabel(key === '—' ? '' : key)),
+          h30('span', { className: 'rt-activity-group-count' }, String(buckets[key].length)),
           h30('span', { className: 'rt-spacer' }),
-          h30('span', { className: 'rt-dim rt-mono', style: { fontSize: 11.5 } }, RT.fmt.clock(item.ts)),
+          h30('span', { className: 'rt-dim', style: { fontSize: 11, transform: isClosed ? 'none' : 'rotate(90deg)' } }, h30(RT.Icon, { name: 'chevron', size: 11 })),
         ),
-        h30('div', { style: { fontSize: 11.5, marginTop: 3, wordBreak: 'break-word' } }, wordlistAuditText(item.detail)),
+        isClosed ? null : h30('div', { id: bodyId }, buckets[key].map(entryRow)),
       )
-    })),
+    })
+  }
+
+  function row(value) {
+    return String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  }
+
+  var exportBar = h30('div', { className: 'rt-audit-exports', role: 'group', 'aria-label': t('audit.export') },
+    h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, t('audit.export')),
+    h30(RT.Btn, {
+      size: 'sm',
+      variant: 'ghost',
+      disabled: all.length === 0,
+      title: t('audit.exportHint'),
+      ariaLabel: t('audit.exportJson'),
+      'data-rt-audit': 'export-json',
+      onClick: function () { download('json') },
+    }, h30(RT.Icon, { name: 'download', size: 12 }), 'JSON'),
+    h30(RT.Btn, {
+      size: 'sm',
+      variant: 'ghost',
+      disabled: all.length === 0,
+      title: t('audit.exportHint'),
+      ariaLabel: t('audit.exportCsv'),
+      'data-rt-audit': 'export-csv',
+      onClick: function () { download('csv') },
+    }, h30(RT.Icon, { name: 'download', size: 12 }), 'CSV'),
+  )
+
+  var head = h30('div', { className: 'rt-audit-head' },
+    h30('span', { className: 'rt-section-title', style: { margin: 0 } }, t('audit.title')),
+    h30('span', { className: 'rt-chip', 'aria-live': 'polite' }, t('audit.entries', { n: all.length })),
+    filtered.length !== all.length
+      ? h30('span', { className: 'rt-dim', style: { fontSize: 11 } }, t('audit.showing', { visible: filtered.length, total: all.length }))
+      : null,
+    h30('span', { className: 'rt-spacer' }),
+    exportBar,
+  )
+
+  if (all.length === 0) {
+    return h30('div', { className: 'rt-audit', 'data-rt-audit': 'root' },
+      head,
+      h30('div', { style: { padding: 10 } }, h30(RT.Empty, {
+        title: t('audit.empty'),
+        icon: 'book',
+        hint: t('audit.emptyHint'),
+      })),
+      note ? h30('div', { className: 'rt-dim', style: { padding: '0 10px 10px', fontSize: 11.5 }, role: 'status' }, note) : null,
+    )
+  }
+
+  var toolbar = h30('div', { className: 'rt-audit-toolbar', role: 'group', 'aria-label': t('audit.search') },
+    h30(RT.Input, {
+      value: search,
+      placeholder: t('audit.searchPlaceholder'),
+      'aria-label': t('audit.search'),
+      title: t('audit.searchHint'),
+      onChange: function (event) { setSearch(event.target.value) },
+    }),
+    h30(RT.Select, {
+      value: typeFilter,
+      onChange: function (event) { setTypeFilter(event.target.value) },
+      'aria-label': t('audit.type'),
+      title: t('audit.type'),
+    },
+      h30('option', { value: 'all' }, t('audit.allTypes') + ' (' + all.length + ')'),
+      types.map(function (type) { return h30('option', { key: type, value: type }, type) }),
+    ),
+    h30(RT.Select, {
+      value: groupBy,
+      onChange: function (event) { setGroupBy(event.target.value) },
+      'aria-label': t('audit.groupBy'),
+      title: t('audit.groupBy'),
+    },
+      h30('option', { value: 'phase' }, t('audit.groupBy.phase')),
+      h30('option', { value: 'type' }, t('audit.groupBy.type')),
+      h30('option', { value: 'actor' }, t('audit.groupBy.actor')),
+      h30('option', { value: 'none' }, t('audit.groupBy.none')),
+    ),
+    (query || typeFilter !== 'all')
+      ? h30(RT.Btn, { size: 'sm', variant: 'ghost', onClick: resetFilters, title: t('audit.reset'), ariaLabel: t('audit.reset') }, t('audit.reset'))
+      : null,
+  )
+
+  var visibleRows = filtered.slice(0, 500)
+
+  return h30('div', { className: 'rt-audit', 'data-rt-audit': 'root', 'data-filtered': filteredKeys ? 'true' : 'false' },
+    head,
+    toolbar,
+    filtered.length === 0
+      ? h30('div', { style: { padding: 10 } }, h30(RT.Empty, {
+        title: t('audit.noMatch'),
+        icon: 'book',
+        hint: t('audit.searchHint'),
+        action: { label: t('audit.reset'), onClick: resetFilters },
+      }))
+      : h30('div', { className: 'rt-audit-groups' }, renderGroups(visibleRows)),
+    filtered.length > visibleRows.length
+      ? h30('div', { className: 'rt-dim', style: { padding: '0 10px 10px', fontSize: 11 } }, t('audit.showing', { visible: visibleRows.length, total: filtered.length }))
+      : null,
+    note ? h30('div', { className: 'rt-dim', style: { padding: '0 10px 10px', fontSize: 11.5 }, role: 'status' }, note) : null,
   )
 }
 

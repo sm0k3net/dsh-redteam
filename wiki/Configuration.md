@@ -27,15 +27,23 @@ OSINT gates · evidence · credentials · example profiles · verification.
 | `defaultMode` | `safe` \| `default` | `default` | Seeds the mode of a new engagement. `default` runs the full PTES chain inside the accepted RoE; `safe` gates exploitation-class actions on approval. A stored engagement keeps its own mode. Any other value falls back to `default`. |
 | `publicBaseUrl` | string | `""` | Public origin used in OOB canary URLs. Empty uses the live Web origin; set `https://host:port` (or a path) when the target reaches DSH through a proxy or another hostname. |
 
-1.6.0 adds **no new Host keys**. The composite workflows are per-call and per-engagement payload
-data, not configuration: `maxParallel` is a `pentest_team`/`pentest_plan` payload (default 4 for the
-auto plan, 3 for an explicit board, clamped to 8), a task budget is `{tools, tokens, minutes}` in the
-same payload, and `scopeVersion`/`scopeSavedAt` are stored on the engagement by
+1.7.0 adds **no new Host keys**. The composite, authenticated-testing and deep-campaign behaviour is
+per-call and per-engagement payload data, not configuration: `maxParallel` is a
+`pentest_team`/`pentest_plan` payload (default 4 for the auto plan, 3 for an explicit board, clamped
+to 8), a task budget is `{tools, tokens, minutes}` in the same payload, and
+`scopeVersion`/`scopeSavedAt` are stored on the engagement by
 `pentest_save_scope`/`pentest_update_engagement`. `pentest_scan` takes `profile`
 (`web`/`network`/`api`/`deep`), an optional `runtime` and `timeoutMs` per call (30 000–300 000 ms,
 default 180 000); `runtime: "host"` still needs `allowHostFallback: true`. The enrichment caps (200
 candidates per call, 500 subfinder names, 500 scope targets) are fixed in code, and the five
 scan-coverage profiles are shipped data in `lib/host/skills.js`, read rather than configured.
+
+`pentest_deep_campaign` takes `maxAssets` (3–60, default 25) and `budgetMs` (120 000–2 400 000 ms,
+default 900 000) per call. `pentest_api_import` caps are fixed (4 MB document, 500 paths, 300
+endpoints, 30 parameters, 100 skipped, 25 warnings); `pentest_api_endpoints` accepts up to 300
+entries. Auth profiles are payloads rather than settings: they are stored in `api.authProfile`
+(redacted) and in the credential seam under `AUTH_PROFILE_<id>`, and there is no `auth` block in
+`cordis.patch.yml`.
 
 ## Kali container
 

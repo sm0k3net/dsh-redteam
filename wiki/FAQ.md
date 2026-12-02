@@ -171,6 +171,30 @@ HIBP, AbuseIPDB, SecurityTrails, Censys, FOFA, ZoomEye, DeHashed, Intelligence X
 BreachDirectory and GitHub code search; the rest work keyless or at a lower rate. AI wordlists need a
 model route, not a key.
 
+### Can I test behind a login?
+
+Yes, since 1.7.0. Save a profile with `pentest_auth_set` or the API drawer: basic, bearer/JWT,
+header/API key, cookie/session, or a form login with custom field names, extra headers and a
+status/URL/body success check. The full profile lives in the Host credential seam; state and page
+see only the redacted copy. `pentest_auth_login` replays the form login once (one request, 20 s,
+manual redirects), captures the session cookies and stores the refreshed profile; the one-time MFA
+code is not persisted. There is no brute force and no retry loop. See
+[Authenticated testing](Authenticated-Testing).
+
+### How do I import a Swagger or Postman file?
+
+`pentest_api_import` accepts OpenAPI 3.x, Swagger 2 and Postman v2.1 (JSON or YAML, ≤4 MB). Preview
+first: it lists the title, counts and every operation tagged in/out of scope, locally. Commit only
+the selected in-scope operations; out-of-scope entries are never stored. `pentest_api_endpoints`
+adds endpoints the document omits. The API drawer exposes both.
+
+### What is the deep campaign?
+
+`pentest_deep_campaign` chains discovery, probing, web/network/API testing and bounded injection
+across an authorized domain root. The agent call awaits the run and returns a step ledger, coverage
+counters and an explicit `incomplete` count; the bridge action can queue it in the background (one
+running campaign per session). Bounds: 3–60 assets (default 25) and 120 s–40 min (default 15 min).
+
 ### How are secrets stored?
 
 First hit wins: DSH credential service, environment, `$DSH_HOME/osint-keys.env` (0600), then the

@@ -160,6 +160,34 @@ third-party text or code is bundled:
 `docs/TEAM-WORKFLOW.md` and `docs/VULN-ANALYSIS.md` are original text released under this plugin's
 MIT license; they summarize the public standards above and do not reproduce them.
 
+## 1.7.0 authenticated-testing references
+
+The auth and import modules implement public standards themselves and bundle no third-party code
+or text:
+
+- **HTTP Authentication Scheme Registry / RFC 7617 (Basic)** —
+  <https://www.rfc-editor.org/rfc/rfc7617> and **RFC 6750 (Bearer)** —
+  <https://www.rfc-editor.org/rfc/rfc6750> for the `Authorization` shapes the profiles produce.
+- **RFC 6265 (HTTP State Management / cookies)** — <https://www.rfc-editor.org/rfc/rfc6265> for
+  cookie parsing, expiry and the `Cookie` header.
+- **JSON Web Token (RFC 7519)** — <https://www.rfc-editor.org/rfc/rfc7519> for the `exp` claim the
+  profile reads to label a bearer profile expired.
+- **OpenAPI Specification 3.0.3 / 3.1** — <https://spec.openapis.org/oas/v3.0.3.html> and the
+  **Swagger 2.0 specification** — <https://swagger.io/specification/v2/> — for the document shapes
+  the importer recognises. Only the operator's own document is parsed; no schema is redistributed.
+- **Postman Collection Format v2.1** — <https://schema.getpostman.com/json/collection/v2.1.0/>
+  for the Postman branch of the importer.
+- **Cert Spotter API** — <https://sslmate.com/certspotter/api/> (SSLMate) is the keyless
+  certificate-transparency mirror the new connector queries and the crt.sh fallback target; the
+  service's terms and rate limits apply.
+- **ipwho.is** — <https://ipwho.is/> is the keyless geolocation fallback for a rejected ipinfo
+  token; its terms apply.
+- The attack-surface topology and PDF/DOCX renderers are original code; no third-party layout or
+  raster library is bundled.
+
+`docs/TOOLS.md`, `docs/SAFETY.md` and `docs/USER-GUIDE.md` describe these standards in original
+text.
+
 ## 1.6.0 composite references
 
 The composite workflows and the thirtieth playbook cite public specifications and tools only; no
@@ -184,8 +212,8 @@ license and summarize the sources above without reproducing them.
 
 ## External OSINT services
 
-The 39 OSINT connectors call public or commercial APIs operated by third parties (Shodan,
-VirusTotal, crt.sh, ipinfo, NIST NVD, Hunter, HIBP/Pwned Passwords, AbuseIPDB, OTX,
+The 40 OSINT connectors call public or commercial APIs operated by third parties (Shodan,
+VirusTotal, crt.sh, Cert Spotter, ipinfo, NIST NVD, Hunter, HIBP/Pwned Passwords, AbuseIPDB, OTX,
 SecurityTrails, Censys, FOFA, ZoomEye, GreyNoise, EmailRep, DeHashed, LeakCheck, Intelligence X,
 Snusbase, LeakIX, BreachDirectory, GitHub Advisories, Exploit-DB, Ahmia and others, plus
 keyless RDAP, Wayback, urlscan, Gravatar, Team Cymru, Spamhaus ZEN and URLhaus lookups). Their

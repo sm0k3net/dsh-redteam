@@ -65,8 +65,9 @@ related. Limitations are the short form of the catalogue metadata.
 | --- | --- | --- | --- | --- | --- |
 | Shodan | `shodan` | exposure | key `SHODAN_API_KEY` | paid | Plan query/scan credits; key required. |
 | VirusTotal | `virustotal` | threat-intel | key `VT_API_KEY` | paid | Free tier 4 req/min. |
-| crt.sh | `crtsh` | recon | none | — | Public service, soft rate limit; CT names can include stale hosts. |
-| ipinfo.io | `ipinfo` | recon | optional `IPINFO_TOKEN` | — | Free tier limits; geolocation is approximate. |
+| crt.sh | `crtsh` | recon | none | — | Public service, soft rate limit; CT names can include stale hosts. Retries twice and falls back to Cert Spotter when it answers 502/503/504 or times out; the facts record which mirror answered. |
+| Cert Spotter | `certspotter` | recon | none | — | Keyless certificate-transparency mirror, rate-limited; certificates only, expiry/ownership must be confirmed separately. |
+| ipinfo.io | `ipinfo` | recon | optional `IPINFO_TOKEN` | — | Free tier limits; geolocation is approximate. A rejected token falls back to the keyless endpoint, then to ipwho.is, with the source recorded. |
 | NIST NVD | `nvd` | vulnerabilities | optional `NVD_API_KEY` | — | 5 req/30 s without a key; CVSS enrichment can lag. |
 | SecurityTrails | `securitytrails` | recon | key `SECURITYTRAILS_API_KEY` | paid | Plan credits. |
 | Censys | `censys` | exposure | key `CENSYS_API_ID` + `CENSYS_API_SECRET` | paid | Plan credits; host search only. |
@@ -234,9 +235,19 @@ Key names by service: `SHODAN_API_KEY`, `VT_API_KEY`, `IPINFO_TOKEN`,
 `DEHASHED_API_KEY`, `LEAKCHECK_API_KEY`, `INTELX_API_KEY`,
 `SNUSBASE_API_KEY`, `LEAKIX_API_KEY`, `BREACHDIRECTORY_API_KEY`
 (RapidAPI key), `GITHUB_TOKEN`, `URLSCAN_API_KEY`.
-Keyless: `crtsh`, `pwnedpasswords`, `ahmia`, `tor`, `onion`, `wayback`,
+Keyless: `crtsh`, `certspotter`, `pwnedpasswords`, `ahmia`, `tor`, `onion`, `wayback`,
 `gravatar`, `osint-framework`, `rdap`, `shodan-internetdb`, `team-cymru`,
 `spamhaus`, `urlhaus`, `sherlock`, `exploitdb`.
+
+### Certificate-transparency behaviour (1.7.0)
+
+`crtsh` is the primary CT source. The connector tries the wildcard URL twice and the plain URL
+once, then asks the keyless **Cert Spotter** mirror; a 502/503/504 is reported as
+`upstream-unavailable` rather than a generic failure. The returned facts and the standalone OSINT
+report record the mirror in `source`, so a reader can tell crt.sh data from Cert Spotter data. The
+`certspotter` connector runs standalone too (domain required, no key). `ipinfo` similarly prefers
+the keyed endpoint, retries keyless when a token is rejected, and then uses `ipwho.is`; ASN/AS name
+are taken only from explicit numeric/AS fields, never guessed from a company name.
 
 Use the drawer's **Test** action (`osint.probe(id)`) to validate a key. It
 prints only a status/HTTP result and never the value. A rejected credential

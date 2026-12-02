@@ -8,8 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tools](https://img.shields.io/badge/agent%20tools-59-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-821%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tools](https://img.shields.io/badge/agent%20tools-65-2f855a.svg)](docs/TOOLS.md)
+[![Tests](https://img.shields.io/badge/tests-879%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 [![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
@@ -24,7 +24,7 @@
 ---
 
 `dsh-redteam` turns DeepSeek Harness into an operator-controlled penetration-testing
-workbench. The agent gets 59 `pentest_*` tools; you get a native right-sidebar panel that
+workbench. The agent gets 65 `pentest_*` tools; you get a native right-sidebar panel that
 shows the engagement as it happens — phases, findings, command output, approvals, evidence
 and the final report. Both halves read and write the same store, so nothing the agent does is
 invisible and nothing you approve is unrecorded.
@@ -100,7 +100,7 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
 
 ### Composite workflows
 
-Four tools chain the primitives above so a single call covers a whole step of the engagement:
+Five tools chain the primitives above so a single call covers a whole step of the engagement:
 
 - **Domain root → estate** — `pentest_scope_enrich` passively enriches an authorized domain and
   feeds every discovered FQDN, host and resolved IP through the scope-expansion planner: in-root
@@ -118,10 +118,41 @@ Four tools chain the primitives above so a single call covers a whole step of th
 - **Discovery → specification** — `pentest_api_spec` builds an OpenAPI 3.0 document from the
   endpoints discovery actually observed, stores it in the API state and captures it as JSON
   evidence for endpoint fuzzing and the report.
+- **Deep campaign** — `pentest_deep_campaign` drives the full staged sweep over an authorized
+  domain root: subfinder/amass/CT discovery with automatic in-root scope feedback, httpx probing,
+  network service scan, `webAssess` plus gobuster/nuclei/nikto/katana per live web target, API
+  discovery/spec and bounded injection attempts. It records a step ledger, coverage counters and
+  every incomplete step, and awaits the campaign so the call returns when the budget completes;
+  the bridge action can also queue it in the background.
 
 DEFAULT mode is the full authorized chain and `pentest_scan` with `profile: deep` is the expected
 sweep; SAFE mode still gates every exploitation-class call. The doctrine lives in
 [docs/SAFETY.md](docs/SAFETY.md) and [docs/TOOLS.md](docs/TOOLS.md).
+
+### Authenticated testing & API builder
+
+Six tools make the workbench useful behind the login form, with secret material kept out of the
+page and out of the state file:
+
+- **Auth profiles** — `pentest_auth_set` saves a `basic`, `bearer`/JWT, `header`, `cookie` or
+  `form` profile (with MFA field, extra headers and a success check). The full profile goes to the
+  Host credential seam under `AUTH_PROFILE_<id>`; the engagement state and the page receive only a
+  redacted copy — secrets masked, credential-shaped URL query values masked, sensitive headers
+  masked. A secret can be a reference (`env:`, `secret:`, `vault:`, `keychain:`, `ref:`) resolved
+  only at use time.
+- **One login replay** — `pentest_auth_login` needs an active engagement and an in-scope login
+  URL; it sends exactly one form login (20 s timeout, manual redirects), captures `Set-Cookie`,
+  verifies the configured status/URL/body success check and stores the refreshed profile. There is
+  no brute force and no retry loop; the MFA code is used once and not persisted.
+- **API import** — `pentest_api_import` parses OpenAPI 3.x, Swagger 2 and Postman v2.1 (JSON or
+  YAML) and returns a scope-aware preview without sending anything. Committing adds only the
+  selected in-scope endpoints; out-of-scope operations are listed as skipped, embedded URL
+  credentials are stripped and credential-shaped values redacted.
+- **Manual endpoints** — `pentest_api_endpoints` validates `METHOD /path` or an absolute URL on
+  the Host, resolves it against the API base URL, deduplicates and reports per-entry rejections.
+- **Web/API drawer** — the same operations are available from the panel: an auth-profile editor
+  with a "saved/expired/none" badge and Clear, a manual endpoint builder (single or pasted list),
+  and a document importer with a selectable preview.
 
 ### Post-exploitation
 
@@ -186,8 +217,8 @@ sweep; SAFE mode still gates every exploitation-class call. The doctrine lives i
   or base list; they are validated, deduplicated, saved as `source:"ai"` lists and synced to the
   container. Hit/miss feedback and real gobuster/ffuf output bias the next round. Scope context
   leaves the machine only with explicit consent.
-- **OSINT** — 39 connectors across recon, exposure, identity, vulnerabilities, exploits,
-  breach/leak and dark-web sources (Shodan, VirusTotal, crt.sh, NVD, HIBP/Pwned Passwords,
+- **OSINT** — 40 connectors across recon, exposure, identity, vulnerabilities, exploits,
+  breach/leak and dark-web sources (Shodan, VirusTotal, crt.sh, Cert Spotter, NVD, HIBP/Pwned Passwords,
   DeHashed, LeakCheck, LeakIX, Ahmia, urlscan, Wayback, RDAP, Team Cymru, Spamhaus ZEN, URLhaus
   and more). Results become fact nodes; keys never reach the page. Leak lookups need explicit
   approval, a scope allowlist can restrict queries, onion fetch is off by default and illegal
@@ -207,7 +238,9 @@ sweep; SAFE mode still gates every exploitation-class call. The doctrine lives i
 - **Reports** — Markdown, self-contained HTML with embedded screenshots, JSON, PDF (embedded
   font, Latin and Cyrillic), DOCX (Word TOC, headers/footers, evidence images) and a Markdown
   slide outline; English and Russian; executive dashboard, CVSS breakdown, deterministic
-  validation, remediation and retest registers, evidence gallery and tool inventory; the internal process record ships separately in the bundle. `pentest_report` yields a draft,
+  validation, remediation and retest registers, evidence gallery, tool inventory and an
+  attack-surface topology (inline SVG in HTML, embedded PNG in PDF/DOCX, model in JSON, SVG/PNG
+  companions beside the file); the internal process record ships separately in the bundle. `pentest_report` yields a draft,
   `pentest_complete_engagement` refuses to finish while phases are open and produces the final
   set; `pentest_export_bundle` packs every artefact into one deterministic ZIP.
 
@@ -314,15 +347,16 @@ Activity and Audit trails as it happens.
 
 ## Agent tools
 
-59 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
+65 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
 `add_goal`, `add_intent`, `add_fact`, `add_asset`, `add_finding`, `set_phase`,
 `update_engagement`, `complete_engagement`), execution (`exec`, `setup_toolbox`,
 `tool_inventory`, `install_tool`, `remove_tool`, `tool_search`), wordlists (`wordlists`,
 `resolve_wordlist`, `enhance_wordlist`, `wordlist_feedback`, `wordlist_adapt`), web & API
-(`browser`, `web_assess`, `api_discover`, `api_request`, `api_fuzz`, `nuclei`), evidence (`evidence_list`,
+(`browser`, `web_assess`, `api_discover`, `api_request`, `api_fuzz`, `api_import`,
+`api_endpoints`, `auth_set`, `auth_login`, `auth_clear`, `nuclei`), evidence (`evidence_list`,
 `evidence_add`, `evidence_get`, `evidence_package`, `export_bundle`, `attach_evidence`), knowledge and
 governance (`skills`, `osint`, `osint_enrich`, `osint_report`, `methodology`, `report`, `approvals`, `audit`), assurance and team
-(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`, `exploitation`, `privesc`, `shell`, `exploit_campaign`, `save_scope`, `scope_enrich`, `passive_recon`, `scan`, `api_spec`).
+(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`, `exploitation`, `privesc`, `shell`, `exploit_campaign`, `save_scope`, `scope_enrich`, `passive_recon`, `scan`, `api_spec`, `deep_campaign`).
 
 Every tool: parameters, effects and safety class are documented in
 [docs/TOOLS.md](docs/TOOLS.md).
@@ -380,7 +414,7 @@ lib/host/             Store, engine, Kali, wordlists, OSINT, skills, methodology
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 821 node:test cases (820 pass, 1 environment-dependent skip)
+test/                 879 node:test cases (878 pass, 1 environment-dependent skip)
 ```
 
 The architecture, module contracts and data model are in
@@ -392,23 +426,24 @@ The architecture, module contracts and data model are in
 | Document | Contents |
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Requirements, install, upgrade, uninstall, Docker access |
-| [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end |
-| [docs/TOOLS.md](docs/TOOLS.md) | The 59 agent tools with parameters and effects |
+| [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end, including auth profiles, API import and the deep campaign |
+| [docs/TOOLS.md](docs/TOOLS.md) | The 65 agent tools with parameters and effects |
 | [docs/PRIVESC.md](docs/PRIVESC.md) | Privilege-escalation checks, tools, delegation and evidence |
 | [docs/SHELLS.md](docs/SHELLS.md) | Authorized shell, listener, shellcoding and cleanup planning |
 | [docs/EXPLOIT-OPS.md](docs/EXPLOIT-OPS.md) | Parallel exploit campaign, fuzzing, PoC build and run/adapt lanes |
 | [docs/TEAM-WORKFLOW.md](docs/TEAM-WORKFLOW.md) | Scoping, parallel recon lanes, result validation and sub-agent delegation |
-| [docs/OSINT.md](docs/OSINT.md) | The 39 OSINT connectors, passive enrichment, the standalone report and the leak/dark-web gates |
+| [docs/OSINT.md](docs/OSINT.md) | The 40 OSINT connectors, passive enrichment, the standalone report and the leak/dark-web gates |
 | [docs/VULN-ANALYSIS.md](docs/VULN-ANALYSIS.md) | Scan coverage, finding validation and exploitability analysis |
-| [docs/SKILLS.md](docs/SKILLS.md) | The 30 offensive-security playbooks behind `pentest_skills` |
+| [docs/SKILLS.md](docs/SKILLS.md) | The 31 offensive-security playbooks behind `pentest_skills` |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `cordis.patch.yml` fields, defaults, tuning |
-| [docs/SAFETY.md](docs/SAFETY.md) | Modes, approvals, scope, audit, legal use |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modules, store layout, HTTP bridge, data model |
+| [docs/SAFETY.md](docs/SAFETY.md) | Modes, approvals, scope, auth secrets and MFA handling, audit, legal use |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modules, credential seam, store layout, HTTP bridge, data model |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Build, tests, extending the plugin |
 | [docs/REPORT-DESIGN.md](docs/REPORT-DESIGN.md) | Report structure, dashboard, evidence gallery and format design |
 | [docs/EXPLOITATION.md](docs/EXPLOITATION.md) | The bounded exploitation loop, its caps, evidence contract and sub-agent roles |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Symptoms and fixes |
 | [docs/FAQ.md](docs/FAQ.md) | Short answers |
+| [docs/DETAIL.md](docs/DETAIL.md) | The technical verification record and capability detail |
 | [Wiki](https://github.com/sm0k3net/dsh-redteam/wiki) | Task-oriented guides and recipes |
 | [Website](https://sm0k3net.github.io/dsh-redteam/) | Project site, screenshots and the filterable [resource catalogue](https://sm0k3net.github.io/dsh-redteam/resources.html) |
 | [Guides](https://sm0k3net.github.io/dsh-redteam/guides/) | The 13-chapter field manual: install, scope, run, exploit, evidence, reports, bundle, team |

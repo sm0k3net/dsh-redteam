@@ -17,6 +17,7 @@
 - [Kali toolbox](Kali-Toolbox)
 - [Wordlists](Wordlists)
 - [OSINT](OSINT)
+- [Authenticated testing](Authenticated-Testing)
 - [Web and API testing](Web-and-API-Testing)
 - [Exploitation loop](Exploitation)
 - [Privilege escalation](Privilege-Escalation)
@@ -37,6 +38,7 @@
 **Project**
 - [Contributing](Contributing)
 - [Roadmap](Roadmap)
+- [Release notes 1.7.0](Release-Notes-1.7.0)
 - [Release notes 1.6.0](Release-Notes-1.6.0)
 - [Release notes 1.5.0](Release-Notes-1.5.0)
 - [Release notes 1.4.0](Release-Notes-1.4.0)

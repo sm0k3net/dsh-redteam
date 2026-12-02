@@ -514,6 +514,63 @@ success and failure paths write `service`, `query` and `facts`, and the normaliz
 stored `target`. Trigger one new lookup (or a scope enrichment) and the list refreshes; no migration
 is needed.
 
+## An auth profile will not save, or the badge says "not configured"
+
+- `pentest_auth_set` needs the Rules of Engagement accepted. A draft engagement is enough to save,
+  but not to log in.
+- A form profile needs `loginUrl` plus username/password; a header profile needs a header name and
+  value; a cookie profile needs at least one cookie. Missing fields return `invalid-auth-profile`
+  with the reason.
+- `secret-write-failed` means the credential seam refused the write. Check the plugin log; the
+  provider may be read-only. The profile is not saved in that case, and the previous profile (if
+  any) is untouched.
+- The drawer badge is driven by the Host snapshot. If a save succeeded but the badge still says
+  "not configured", press **Refresh** — an external edit or a provider fallback may have changed
+  the description.
+
+## `pentest_auth_login` fails
+
+| Error | Meaning |
+|---|---|
+| `no-auth-profile` | Nothing is stored, or the stored profile could not be read from the credential seam. Save it again. |
+| `not-a-login-profile` | The saved kind is not `form`. Only form profiles are replayed. |
+| `no-login-url` | The profile has no `loginUrl`. |
+| `login-rejected` | The success check failed: wrong credentials, wrong field names, or MFA refused. |
+| `login-without-session` | The status/success check passed but no `Set-Cookie` was captured; the app may set the session via a JSON body or a header instead. |
+| `login-request-failed` | Network/TLS/timeout before a response. Check the URL from the Host, not only the browser. |
+
+Logins run once: there is no retry and no lockout bypass. If the app needs a CSRF token or an SSO
+chain, use the browser drawer and save the captured session as a `cookie` profile.
+
+## API import returns `unrecognized-document` or `parse-failed`
+
+- Supported: OpenAPI 3.x, Swagger 2, Postman v2.1, JSON or YAML. Export the document in one of
+  those shapes; a vendor-specific wrapper is not detected.
+- The YAML parser is a bounded subset: anchors, tags and exotic multi-document streams are not
+  supported. Convert to JSON if the preview fails.
+- A document over 4 MB is refused before parsing.
+- `unrecognized-document` means detection failed; `parse-failed` means detection succeeded but the
+  document did not parse. The detail names the failure.
+- Endpoints can be out of scope: the preview lists them as skipped and the commit will not store
+  them. Add the host/domain to the scope if it is genuinely authorized.
+
+## The deep campaign finishes with a high `incomplete` count
+
+- Read the step ledger: a step with `failed`, `timeout` or `error` names the tool and target.
+  Rerun that tool with corrected argv/wordlists instead of treating the campaign as coverage.
+- A missing tool (subfinder, amass, httpx, nuclei, katana) is reported rather than silently skipped;
+  install it from the Tool manager or on `PATH` in degraded mode.
+- `budgetMs` may be too small for the estate. Increase it (max 40 min) or run a second campaign;
+  `maxAssets` (default 25) caps how many hosts are visited.
+- Only one campaign may run per session; a second call returns `deep-campaign-running`.
+
+## A cancelled tool keeps running (Docker)
+
+Since 1.7.0 every remote command runs under an in-container `timeout -k 5` with a pidfile, and the
+kill path calls `killRemote` to terminate the process tree inside the container. If an older run
+still shows as running, `docker exec dsh-redteam-kali ps aux` to confirm and
+`docker restart dsh-redteam-kali` as a last resort; the state marks the run killed.
+
 ## Collect diagnostics
 
 Attach these to an issue; they answer most questions without a round trip.

@@ -1,6 +1,6 @@
 # Agent tools
 
-All 59 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 65 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
@@ -381,6 +381,46 @@ performs no active scan or exploitation.
 - Response keys: `domain`, `discovered` (names), `added` (new assets), `runId`, `factId`.
 - Passive enumeration still needs the tool installed; in container mode install `subfinder` from
   the Tool manager, in degraded host mode it must be on `PATH`.
+
+
+### `pentest_deep_campaign`
+
+Run a deep, iterative DEFAULT-mode campaign for an authorized domain root: certificate/subdomain
+discovery with automatic scope feedback, httpx probing, an nmap service scan, per-web-target
+assessment and enumeration, API discovery/spec and bounded injection attempts. Returns a step
+ledger, coverage counters, newly discovered assets and the incomplete count.
+
+**Gate:** RoE + active engagement; the root must pass `targetInScope`. Every tool call inside the
+campaign runs through the normal `execute` path, so phase, category and (in SAFE mode) approval
+gates still apply.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `domain` | string | no | In-scope domain root. Defaults to the first scope domain. |
+| `target` | string | no | Alias for `domain`. |
+| `maxAssets` | integer | no | Host cap, clamped to 3-60, default 25. |
+| `budgetMs` | integer | no | Whole-campaign budget, clamped to 120000-2400000 ms, default 900000 (15 min). |
+
+**Notes**
+
+- Stages: (1) `subfinder`, `amass` when the budget is at least 5 minutes, crt.sh and Cert Spotter,
+  with every new in-root host applied through `planScopeExpansion` and stored as a discovered
+  asset; (2) httpx probing per host and `webAssess` per live web target; (3) gobuster, nuclei,
+  nikto and a katana crawl per live web target; (4) nmap `-sV -Pn -T3 --top-ports 200` while the
+  network budget allows; (5) API discovery and OpenAPI build for up to 8 live URLs, with bounded
+  SQLi fuzzing on up to 3 parameterised endpoints; (6) sqlmap and ffuf on up to 10 parameterised
+  URLs found by the crawl.
+- The campaign aborts itself at `budgetMs + 2 s` and stops starting tools when less than 3 s
+  remain. Every step carries a status, exit code, run id and fact id; failed, timeout and unknown
+  runs increment `coverage.incomplete` rather than disappearing.
+- The agent tool awaits the campaign and returns the full result, so the call lasts up to
+  `budgetMs`; `pentest_state` (`deepCampaign`) exposes the same rollup afterwards. The bridge
+  action is the background path: it returns a `jobId` and allows one running campaign per session
+  (`deep-campaign-running` otherwise).
+- Coverage counters: `hosts`, `web`, `network`, `api`, `crawls`, `injections`, `incomplete`.
+  The step ledger keeps the last 80 steps during the run and the last 200 in the result.
+- The audit records `deep_campaign`; the state keeps the root, coverage, discovered assets, alive
+  URLs and endpoints after completion.
 
 ### `pentest_scan`
 
@@ -811,7 +851,10 @@ Derive adaptive variants from real tool output (gobuster/ffuf/nmap text) or from
 
 ## Web and API testing
 
-Three levels of fidelity: a bounded HTTP assessment, a real Chromium session, and an API inventory with controlled fuzzing. All three enforce RoE and scope before the first byte is sent.
+Four levels of fidelity: a bounded HTTP assessment, a real Chromium session, an API inventory with
+controlled fuzzing, and authenticated testing driven by a saved profile. A fifth path turns an API
+document or a hand-written list into endpoints. Every one of them enforces RoE and scope before
+the first byte is sent, and the auth path keeps secrets out of the engagement state.
 
 ### `pentest_browser`
 
@@ -856,6 +899,10 @@ Run a bounded HTTP assessment of one in-scope web URL: security headers, cookie 
 **Notes**
 
 - Bounded `fetch` pass, no browser: headers, cookies, forms/CSRF heuristics, technology hints, endpoint extraction and three safe same-origin probes.
+- If an auth profile is saved, its headers are applied automatically (Authorization/token/API-key
+  for the non-form kinds, plus any `extraHeaders`; a `form` profile contributes only its extra
+  headers here — save the captured session as a `cookie` profile to assess behind a form login).
+  Clear the profile to go back to anonymous requests.
 - Findings map to WSTG ids and OWASP categories with the exact header or body excerpt as evidence.
 
 ### `pentest_api_discover`
@@ -874,6 +921,10 @@ Discover API endpoints for one in-scope base URL: parse OpenAPI/Swagger JSON, ru
 **Notes**
 
 - Sources: OpenAPI/Swagger JSON, GraphQL introspection, browser-observed traffic (`browserId`), JS bundles and a bounded path probe.
+- A saved auth profile is applied automatically to the discovery requests: Authorization/token/
+  API-key headers for the non-form kinds and any `extraHeaders` for a `form` profile (the captured
+  login cookies are not added here; use a `cookie` profile for that). Clear the profile to discover
+  anonymously.
 - Endpoints become `api-endpoint` assets plus an inventory fact; request budget is capped by `maxRequests`.
 
 ### `pentest_api_spec`
@@ -905,6 +956,139 @@ then store it as evidence for endpoint scanning, fuzzing and reporting. Use it a
   endpoint fuzzing, manual review and the report all cite the same artifact.
 - Response keys: `spec`, `paths` (path count), `endpoints` (endpoint count), `evidenceId`.
 
+### `pentest_auth_set`
+
+Save a web/API authentication profile (basic, bearer/JWT, header, cookie or form login with MFA).
+The full profile is stored in the Host credential seam; the engagement state and the response
+receive only a redacted copy.
+
+**Gate:** RoE accepted (an active engagement is not required, so a profile can be prepared on a
+draft).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `profile` | object | no | Full profile object (see the nested fields below). If omitted, the top-level fields form the profile. |
+| `kind` | string | no | `none`, `basic`, `bearer`, `header`, `cookie` or `form`. Aliases: `token`/`jwt`/`oauth`/`oauth2` → `bearer`; `apikey`/`api-key` → `header`; `session`/`cookie-session` → `cookie`; `form-login`/`login` → `form`. |
+| `username` | string | conditional | Basic and form profiles. |
+| `password` | string | conditional | Basic and form profiles; literal or a secret reference. |
+| `token` | string | conditional | Bearer/JWT profiles; a leading `Bearer ` is stripped. |
+| `loginUrl` | string | conditional | Form profiles; absolute http(s) or a path starting with `/`. |
+| `mfaCode` | string | no | Form profiles; the one-time code for this save. |
+| `profile.id` | string | no | Stable id (≤80 chars); generated when omitted. The credential key is `AUTH_PROFILE_<id>`. |
+| `profile.label` | string | no | Operator-facing name (≤120 chars). |
+| `profile.headerName` / `profile.headerValue` | string | conditional | Header/API-key profiles; the header name is validated and control characters are refused. |
+| `profile.cookies` | string \| array | conditional | Cookie/session profiles; at most 100 cookies, 4 096 bytes each. |
+| `profile.fields` | object | no | Form field names: `username`, `password`, `mfa` (defaults `username`/`password`/`mfa`). |
+| `profile.method` | string | no | Form login method, `POST` (default) or `GET`. |
+| `profile.mfaField` | string | no | Form field that carries the MFA code. When set, a login needs a code. |
+| `profile.successCheck` | object | no | `status` (up to 6 codes), `urlIncludes`, `bodyIncludes`. |
+| `profile.contentType` | string | no | `application/x-www-form-urlencoded` (default) or `application/json`. |
+| `profile.extraHeaders` | object | no | Up to 20 extra request headers (≤8 192 chars each). |
+| `profile.expiresAt` | string | no | ISO expiry; inferred from a JWT `exp` or the latest cookie expiry when omitted. |
+| `profile.notes` | string | no | Redacted free text. |
+
+**Notes**
+
+- Literal secrets are allowed, but a secret can also be a reference: `env:NAME`, `secret:path`,
+  `vault:path`, `keychain:NAME`, `ref:name`, or `{ ref: "env:NAME" }`. References stay readable and
+  are resolved only at use time.
+- The stored state profile is redacted: password, token, header value, cookie values and MFA code
+  become `[redacted]`, credential-shaped query parameters in `loginUrl` are masked, and
+  `authorization`/`cookie`/`set-cookie`/`x-api-key`-shaped `extraHeaders` are masked.
+- A credential-store write failure fails the call with `secret-write-failed`; it never reports a
+  profile as saved when the secret is not retrievable.
+- Response: `{ profile }` (redacted). Audit: `auth_profile_set`.
+
+### `pentest_auth_login`
+
+Replay the saved form-login profile against its in-scope login URL, capture session cookies and
+store the refreshed profile. MFA field/code supported; no brute force and no retry loop.
+
+**Gate:** RoE + active engagement; the login URL must pass `targetInScope`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `mfaCode` | string | no | One-time MFA code for this run when the profile defines an MFA field. |
+| `username` | string | no | Override the stored username for this run. |
+| `password` | string | no | Override the stored password for this run. |
+
+**Notes**
+
+- Requires a stored `form` profile with a `loginUrl`; otherwise `no-auth-profile`, `not-a-login-profile`
+  or `no-login-url`.
+- Sends exactly one request: configured method, 20-second timeout, manual redirects, the profile's
+  content type and extra headers.
+- Success requires a 2xx/3xx (or the configured `successCheck`) **and** at least one captured
+  cookie. `login-without-session` and `login-rejected` are returned separately.
+- Captured cookies are written back to the credential seam; only the redacted profile is returned.
+  The MFA code is used for the request and is not written back.
+- Response: `{ status, cookies, profile }`. Audit: `auth_login`.
+
+### `pentest_auth_clear`
+
+Clear the stored authentication profile and its session cookies.
+
+**Gate:** none beyond the session.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| — | — | — | No parameters. |
+
+**Notes**
+
+- Deletes the credential-seam entry (`AUTH_PROFILE_<id>`) when one exists and sets
+  `api.authProfile` to `null`. Safe to call when nothing is stored.
+- Audit: `auth_profile_cleared`.
+
+### `pentest_api_import`
+
+Import Swagger/OpenAPI or Postman JSON/YAML and add selected in-scope endpoints. Preview with no
+`endpoints`; commit with the selected `endpoints`. Scope is enforced host-side.
+
+**Gate:** RoE + active engagement; out-of-scope operations are skipped, never stored.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `text` | string | conditional | The document as JSON or YAML (≤4 MB). Required for a preview; omit when committing selected `endpoints`. |
+| `filename` | string | no | Document name/URL recorded for provenance and redacted warnings. |
+| `baseUrl` | string | no | Base URL used to resolve relative paths and scope-check them. |
+| `endpoints` | array<object> | no | Omit for a preview. Supply the selected operations (each `{ method, path, url, ... }`) to commit. |
+
+**Notes**
+
+- Sources: OpenAPI 3.x, Swagger 2 and Postman v2.1 (JSON or YAML, via a bounded built-in YAML
+  subset parser). Anything else fails with `unrecognized-document`; a malformed document fails
+  with `parse-failed` and a reason.
+- Preview response: `{ preview: true, source, format, title, counts, endpoints, skipped }`, where
+  each endpoint carries `scope` (`in`, `out`, `unknown`) and the skipped list says why.
+- Commit response: `{ added, skipped, source, counts, endpoints }`. Duplicate method+path pairs are
+  not added twice; the endpoint `source` defaults to the document source.
+- Caps: 4 MB document, 500 paths, 300 endpoints, 30 parameters per endpoint, 100 skipped entries,
+  100 warnings, 25 reported warnings. Embedded URL credentials are stripped and credential-shaped
+  query values are redacted before storage.
+- Audit: `api_import`.
+
+### `pentest_api_endpoints`
+
+Add manual API endpoints (method + path/URL) after host-side validation and scope checking.
+
+**Gate:** RoE + active engagement; absolute URLs must be in scope.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `endpoints` | array<object> | yes | Entries of `{ method, path }` or `{ method, url }`; optional `summary`, `operationId`, `params`, `tags`, `requestBody`, `auth`. |
+| `baseUrl` | string | no | Base URL for relative paths; defaults to the recorded API base URL, then the first scope target. |
+
+**Notes**
+
+- Method must be one of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`. A path must start
+  with `/` and contain no spaces, `#` or backslashes; an absolute URL must be http(s) and in scope.
+- URLs with embedded credentials are stripped and credential-shaped query values are redacted.
+- Duplicates are dropped. Per-entry failures are returned in `rejected` with their index, method,
+  target and reason; a batch with at least one valid entry still succeeds.
+- Caps: 300 entries per call, 30 parameters each. Response: `{ added, endpoints, rejected, counts }`.
+- Audit: `api_manual_endpoints`.
+
 ### `pentest_api_request`
 
 Send one scoped HTTP request to an API endpoint and return status, headers, a bounded body, timing and redirect information. Use for authenticated API testing; Authorization/Cookie values are redacted from the result. Requires RoE.
@@ -923,6 +1107,9 @@ Send one scoped HTTP request to an API endpoint and return status, headers, a bo
 **Notes**
 
 - Manual redirects only (max 5, same origin), 2 MB response cap, `Authorization`/`Cookie` values redacted in the result.
+- A saved auth profile is merged into `headers` automatically — Authorization/token/API-key headers
+  for the non-form kinds, and captured session cookies for a `form` profile. The profile's values win
+  over a same-named explicit header, so re-save the profile to change a credential.
 - The exchange is captured as `http` evidence.
 
 ### `pentest_api_fuzz`
@@ -1112,7 +1299,7 @@ See [SKILLS.md](SKILLS.md) for the playbook catalogue, filters and reference for
 
 ### `pentest_osint`
 
-Run one OSINT lookup and record its results as facts. 39 services across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups; aliases such as shodan-host, virustotal-domain and hunter-domain are accepted. Breach/leak lookups need explicit approval and dark-web fetch is opt-in; a service without a key returns a configuration error rather than a guess.
+Run one OSINT lookup and record its results as facts. 40 services across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups; aliases such as shodan-host, virustotal-domain and hunter-domain are accepted. Breach/leak lookups need explicit approval and dark-web fetch is opt-in; a service without a key returns a configuration error rather than a guess.
 
 **Gate:** RoE (key required for keyed services)
 
@@ -1123,7 +1310,7 @@ Run one OSINT lookup and record its results as facts. 39 services across recon, 
 
 **Notes**
 
-- 39 services; the full matrix, key variables and limitations are in [OSINT.md](OSINT.md).
+- 40 services; the full matrix, key variables and limitations are in [OSINT.md](OSINT.md).
 - Results become fact nodes (max 12 per lookup). A service without a configured key returns an explicit configuration error.
 - Breach/leak connectors return `leak-approval-required` until `osint.approveLeakLookups: true`; `osint.osintAllowlist` restricts queries; hourly leak/dark-web budgets apply.
 - Dark-web access is opt-in (`osint.enableOnionFetch: false` by default), loopback-Tor only, and one explicit URL per lookup.

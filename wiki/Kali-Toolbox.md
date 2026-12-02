@@ -67,7 +67,7 @@ container, so a catalog miss is visible rather than silent.
 | API | `arjun`, `paramspider` |
 | Network | `bettercap` |
 
-### What the composite tools expect (1.6.0)
+### What the composite tools expect (1.7.0)
 
 The catalogue is unchanged at 62 entries; the new tools use entries that were already there:
 

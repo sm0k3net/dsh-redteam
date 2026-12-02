@@ -6,8 +6,8 @@ what the operator owns and where the line sits; the authoritative text is
 [SECURITY.md](https://github.com/sm0k3net/dsh-redteam/blob/main/SECURITY.md).
 
 On this page: three authorities · safe mode versus DEFAULT · approvals · gated categories · scope
-matching · passive recon and enrichment · lifecycle · assurance surfaces · audit trail · evidence
-integrity · secrets and egress · operator responsibilities.
+matching · passive recon and enrichment · authenticated testing · lifecycle · assurance surfaces ·
+audit trail · evidence integrity · secrets and egress · operator responsibilities.
 
 > **Only test systems you own or have written permission to test.** Unauthorized access is a criminal
 > offense in most jurisdictions. The safeguards are not a license.
@@ -16,7 +16,7 @@ integrity · secrets and egress · operator responsibilities.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (59 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
+| **Agent** (65 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -96,11 +96,28 @@ estate it describes. Neither widens authority on its own:
 | `pentest_passive_recon` | One `subfinder` run through `pentest_exec` | In-root subdomains, appended to `scope.targets` (500 cap) and as discovered assets |
 | `pentest_scan` | One scope-checked 8-second preflight `GET`, then the profile's tools | Target validated with `targetInScope` before the preflight; every tool call then passes the normal scope, argv-scope, category and approval gates |
 | `pentest_api_spec` | None — stored discovery data only | Nothing to scope; an explicit `baseUrl` is scope-checked |
+| `pentest_deep_campaign` | The staged sweep: passive discovery, httpx, web assessment, gobuster/nuclei/nikto/katana, nmap, API discovery, bounded injection | Root must be in scope; every stage is a normal gated tool call; in-root discoveries only; `maxAssets` 3–60 and `budgetMs` 120 s–40 min; the tool awaits the run, the bridge action allows one running campaign per session |
 
 Rules: enrichment considers at most 200 candidates per call and passive recon at most 500 names;
 every host is re-checked with `targetInScope` before it is written; the scan preflight is a single
 request that only an in-scope target receives, and your RoE may count it as contact; a discovered host is a discovery, not a validated
 target; and the background enrichment after **Start** follows exactly the same path.
+
+## Authenticated testing, imports and the deep campaign
+
+| Tool | Contact | Gate |
+|---|---|---|
+| `pentest_auth_set` | None; the full profile goes to the Host credential seam, only the redacted copy to state | RoE accepted (a draft is enough) |
+| `pentest_auth_login` | One form login (20 s, manual redirects), then captures `Set-Cookie` | RoE + active engagement + in-scope login URL; one-time MFA code, not persisted; no retry |
+| `pentest_auth_clear` | None | Session only |
+| `pentest_api_import` | None; parsing and preview are local, commit writes selected in-scope endpoints | RoE + active engagement; out-of-scope entries skipped; 4 MB/500 paths/300 endpoints caps |
+| `pentest_api_endpoints` | None; Host-side validation and scope check | RoE + active engagement; absolute URLs must be in scope |
+
+Rules: a literal secret never comes back from `auth_set`; the state, snapshot, audit and a backup
+contain only `[redacted]` values and masked URL/header fields; a failed credential write fails the
+save; a login is one request with no guessing; an import never contacts the target; and the deep
+campaign applies only hosts that are already inside an authorized root and counts every incomplete
+stage. Full reference: [Authenticated testing](Authenticated-Testing).
 
 ## Draft scope versus an active scope
 
@@ -231,8 +248,11 @@ and says `draft:true` until closure.
 OSINT keys resolve from the DSH credential service, the environment, `$DSH_HOME/osint-keys.env` or the
 plugin's `keys`, and never reach the page, tools, audit trail or a report. `Authorization`,
 `Proxy-Authorization`, `Cookie`, `Set-Cookie` and `X-Api-Key` values are redacted from tool output, HTTP
-results and text evidence; token-like query values are masked in stored targets. Binary evidence is
-never rewritten; redaction is text-only and the record says which.
+results and text evidence; token-like query values are masked in stored targets. Web/API auth
+profiles live in the same credential seam (`AUTH_PROFILE_<id>`) and only their redacted copy is in
+state; a profile may reference a secret (`env:`, `secret:`, `vault:`, `keychain:`, `ref:`) instead
+of containing one. Binary evidence is never rewritten; redaction is text-only and the record says
+which.
 
 | Path | Leaves the machine? | Control |
 |---|---|---|
@@ -241,6 +261,8 @@ never rewritten; redaction is text-only and the record says which.
 | Passive enrichment | The target goes to the OSINT connectors and to keyless DNS (PTR/NS/MX/TXT/RDAP/crt.sh) | Only the target; no scan or connection to it; the scope guard runs first, CIDR samples are capped and `osint.enrichmentDelayMs` paces the providers |
 | OOB canary hit | Inbound only: the target calls the canary URL | Unguessable token, TTL, rate limit, body cap; token redacted in state and bundles |
 | AI wordlist generation | Prompt to the Host's model route | Category and instruction only by default; engagement context needs explicit consent, and secrets are redacted first |
+| Auth profile save | Nothing leaves the machine | The full profile is written to the local credential seam, never to the state; only a redacted copy is returned |
+| API import | Nothing; the document is parsed locally | Only the operator's document is read; endpoints are stored, not requested |
 | Telemetry | **No telemetry exists** | — |
 | Reports and evidence | Written locally only | You decide what to hand over |
 

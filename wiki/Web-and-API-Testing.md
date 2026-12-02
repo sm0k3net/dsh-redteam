@@ -2,11 +2,34 @@
 
 Two drawers cover web and API work across three fidelity levels: a bounded HTTP assessment, a real
 isolated Chromium session, and an API inventory with single requests and controlled fuzzing — plus,
-since 1.6.0, a profile-driven bounded scan and an OpenAPI 3.0 builder. All of them require an
-accepted RoE and validate the target against scope before the first byte is sent.
+since 1.6.0, a profile-driven bounded scan and an OpenAPI 3.0 builder, and since 1.7.0 an
+authenticated path (saved auth profiles, one login replay), API import/manual endpoints and a deep
+campaign. All of them require an accepted RoE and validate the target against scope before the
+first byte is sent.
 
-On this page: profile scans · web assessment · browser sessions · API discovery · OpenAPI builder ·
-single requests · fuzzing · Nuclei · OOB canaries · retest replay.
+On this page: deep campaign · profile scans · authenticated testing · API import and manual endpoints ·
+web assessment · browser sessions · API discovery · OpenAPI builder · single requests · fuzzing ·
+Nuclei · OOB canaries · retest replay.
+
+## Deep campaign
+
+`pentest_deep_campaign` chains the primitives across an authorized domain root:
+
+| Stage | Work |
+|---|---|
+| discovery | subfinder; amass when the budget is ≥ 5 min; crt.sh and Cert Spotter; every new in-root host goes through `planScopeExpansion` and becomes a discovered asset |
+| probing | httpx per host, `webAssess` per live web target |
+| web | gobuster, nuclei (cve/exposure/misconfig/tech/default-login/takeover), nikto, katana crawl |
+| network | nmap `-sV -Pn -T3 --top-ports 200` while the network budget allows |
+| API | discovery + OpenAPI build for up to 8 live URLs, bounded SQLi fuzzing on up to 3 endpoints |
+| injection | sqlmap/ffuf on up to 10 parameterised URLs found by the crawl |
+
+`maxAssets` is clamped to 3–60 (default 25) and `budgetMs` to 120 s–40 min (default 15 min); the
+run aborts itself at budget + 2 s. Every step is in a ledger with status/exit/run/fact ids;
+coverage counts hosts, web, network, API, crawls and injections, and failed/timeout/unknown stages
+increment `incomplete`. The agent tool awaits the campaign and returns the ledger; the bridge action
+can queue it in the background (one running campaign per session) and `pentest_state` →
+`deepCampaign` exposes progress.
 
 ## Profile scans
 
@@ -35,6 +58,42 @@ for the operator in SAFE mode.
 
 Read the `incomplete` count before writing a conclusion: a zero-result scan is inconclusive, never
 clean.
+
+## Authenticated testing
+
+Six kinds of auth profile (`none`, `basic`, `bearer`/JWT, `header`, `cookie`, `form`) are saved with
+`pentest_auth_set` or the API drawer's editor. The full profile goes to the Host credential seam;
+the engagement state and the page receive only `redactProfile` — password, token, header value,
+cookie values and MFA code masked, credential-shaped URL parameters and sensitive extra headers
+masked. Secret references (`env:`, `secret:`, `vault:`, `keychain:`, `ref:`) are resolved only at
+use time.
+
+`pentest_auth_login` replays a form profile exactly once: RoE accepted, engagement active, login URL
+in scope, a 20-second timeout and manual redirects. It captures `Set-Cookie` and accepts the login
+only when the configured success check passes **and** a cookie was captured
+(`login-without-session` otherwise; `login-rejected` when the credentials/MFA fail). The one-time
+MFA code is used for that run and not persisted. There is no brute force and no retry loop.
+`pentest_auth_clear` removes the profile and session cookies.
+
+Once saved, the profile's headers are applied automatically to `pentest_api_request`,
+`pentest_api_discover` and `pentest_web_assess`; `api_request` also sends a `form` profile's
+captured cookies. Save a `cookie` profile when discovery or assessment must run behind a form
+login. Clear the profile to return to anonymous requests.
+
+Full reference: [Authenticated testing](Authenticated-Testing).
+
+## API import and manual endpoints
+
+`pentest_api_import` accepts OpenAPI 3.x, Swagger 2 and Postman v2.1, JSON or YAML (≤4 MB). With no
+`endpoints` it returns a local preview: title, counts and every operation tagged `in`/`out`/`unknown`
+against the scope. Commit only the selected operations; out-of-scope entries are never stored, URLs
+with embedded credentials are stripped and credential-shaped query values are redacted. Caps:
+500 paths, 300 endpoints, 30 parameters each, 100 skipped.
+
+`pentest_api_endpoints` adds `METHOD /path` or an absolute URL after Host-side validation (method
+list, path shape, http(s), scope), resolves relative paths against the base URL, deduplicates and
+returns per-entry rejections. The API drawer exposes both: **Import Swagger / Postman** with a
+preview and selection, and a **Manual endpoints** builder (single or pasted list).
 
 ## Web assessment
 
@@ -243,6 +302,7 @@ is added to `state.retests`.
 
 ## Related
 
+- [Authenticated testing](Authenticated-Testing) — auth profiles, login replay, import and manual endpoints
 - [Scope and safety](Scope-and-Safety) — scope interception and approvals
 - [Evidence and reports](Evidence-and-Reports) — HTTP exchanges and screenshots
 - [Exploitation loop](Exploitation) — retest and proof discipline

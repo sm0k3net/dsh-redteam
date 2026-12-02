@@ -1,7 +1,7 @@
 # dsh-redteam
 
 `dsh-redteam` is a Red Team workbench for [DeepSeek Harness](https://github.com/deepseek-ai/dsh). It
-gives the agent 59 `pentest_*` tools and gives you a native right-sidebar panel that shows the
+gives the agent 65 `pentest_*` tools and gives you a native right-sidebar panel that shows the
 engagement as it happens — PTES phases, findings, command output, approvals, evidence and the final
 report. Both halves read and write the same store, so nothing the agent does is invisible and
 nothing you approve is unrecorded.
@@ -39,13 +39,14 @@ exclusions winning, and every evidence capture is hashed and written once.
 
 | Area | What you get |
 |---|---|
-| **Engagement and methodology** | PTES engine over nine phases with one-step-forward gating and free backtracking; scope and RoE gate; live `Goal → Intent → Fact → Finding → Asset` graph with an inspector down to the tool run; methodology knowledge base with 97 OWASP WSTG tests, OWASP Top 10 for Web/API/LLM/Mobile, 62 CWE entries, 57 ATT&CK techniques and NIST SP 800-115; 30 offensive-security skill playbooks with evidence and stop conditions, plus five scan-coverage profiles. |
-| **Composite workflows** | `pentest_scope_enrich` turns an authorized domain root into its subdomain/IP estate through passive enrichment and the same scope planner; `pentest_passive_recon` enumerates subdomains even when the target is unreachable; `pentest_scan` runs a bounded `web`/`network`/`api`/`deep` profile under one budget with an adaptive retry; `pentest_api_spec` turns discovery into an OpenAPI 3.0 document and JSON evidence. |
+| **Engagement and methodology** | PTES engine over nine phases with one-step-forward gating and free backtracking; scope and RoE gate; live `Goal → Intent → Fact → Finding → Asset` graph with an inspector down to the tool run; methodology knowledge base with 97 OWASP WSTG tests, OWASP Top 10 for Web/API/LLM/Mobile, 62 CWE entries, 57 ATT&CK techniques and NIST SP 800-115; 31 offensive-security skill playbooks with evidence and stop conditions, plus five scan-coverage profiles. |
+| **Composite workflows** | `pentest_scope_enrich` turns an authorized domain root into its subdomain/IP estate through passive enrichment and the same scope planner; `pentest_passive_recon` enumerates subdomains even when the target is unreachable; `pentest_scan` runs a bounded `web`/`network`/`api`/`deep` profile under one budget with an adaptive retry; `pentest_api_spec` turns discovery into an OpenAPI 3.0 document and JSON evidence; `pentest_deep_campaign` drives the whole staged sweep over a domain root in one bounded call. |
+| **Authenticated testing** | Saved auth profiles for basic, bearer/JWT, header, cookie and form login with MFA, secrets in the Host credential seam and only redacted values in state; one bounded login replay that captures the session; Swagger/OpenAPI and Postman import with a scope-aware preview; manual endpoint registration; authenticated page fetches and API requests. |
 | **Execution** | Plugin-owned hardened `dsh-redteam-kali` container with a curated catalog of 62 tools plus `apt-cache` search, install and remove; degraded host mode when Docker is unreachable; isolated Chromium sessions; bounded HTTP web assessment; API discovery, single authenticated requests, controlled fuzzing for nine payload categories and scoped Nuclei template scans. |
 | **Post-exploitation** | Privilege-escalation planning with 22 Linux/Windows signals, read-only validation first, opt-in risk constraints and a mandatory cleanup; authorized bind/reverse shell and listener planning with explicit binding, PTY stabilization and lab-first shellcode; parallel exploit campaigns with five lanes, a bounded scheduler, a fuzz plan, a reproducible build plan and one-variable run/adapt rounds. |
 | **Assurance and team** | Deterministic evidence-only verification for ten CWE families; identity/access matrix with coverage gaps; local OOB canary for SSRF/XXE/blind callbacks; SARIF 2.1.0 export (also inside every bundle); bounded retest replay; a budgeted planner with a deterministic critic; a fifteen-role team workflow with a deterministic 18-task auto plan, parallel recon lanes, a result-QC/rerun contract, delegation prompts and optional native Agent Teams publish. |
-| **Knowledge and artifacts** | Nine bundled wordlist categories plus operator uploads and AI-enhanced adaptive lists; 39 OSINT connectors with passive enrichment and a standalone OSINT report that turn results into facts; immutable evidence vault with SHA-256 per record, a vault ZIP and a full project bundle; reports in Markdown, HTML (with embedded screenshots), JSON, PDF, DOCX and slide outline, in English and Russian. |
-| **Panel** | Eight tabs (Flow, Activity, Findings, Assets, OSINT, Report, Team, Audit) and eight drawers (Scope & RoE, Tool manager, Wordlists, OSINT, Web test, API test, Evidence, Approvals). Activity groups runs by state and shows queued plan/team work; Findings filters verification, exploitability and exploitation; Assets filters by origin (initial scope vs discovered); Scope & RoE separates Save (draft) from Start. Light, dark and system appearance from Host tokens; per-session layout memory; error boundaries per tab. |
+| **Knowledge and artifacts** | Nine bundled wordlist categories plus operator uploads and AI-enhanced adaptive lists; 40 OSINT connectors with passive enrichment and a standalone OSINT report that turn results into facts; immutable evidence vault with SHA-256 per record, a vault ZIP and a full project bundle; reports in Markdown, HTML (with embedded screenshots), JSON, PDF, DOCX and slide outline, in English and Russian, each with an attack-surface topology figure and SVG/PNG companions. |
+| **Panel** | Eight tabs (Flow, Activity, Findings, Assets, OSINT, Report, Team, Audit) and eight drawers (Scope & RoE, Tool manager, Wordlists, OSINT, Web test, API test, Evidence, Approvals). Activity groups runs by state, keeps the newest entry of a collapsed group visible and shows queued plan/team work; Audit searches, filters, groups and exports the full trail; Findings filters verification, exploitability and exploitation; Assets filters by origin (initial scope vs discovered) and opens a linked-record detail modal; Team summarises readiness and blocks; Report has a sticky generate bar; Scope & RoE separates Save (draft) from Start. Light, dark and system appearance from Host tokens; per-session layout memory; error boundaries per tab. |
 
 ## Install
 
@@ -84,7 +85,7 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 
 ## Reference
 
-- [Agent tools](Agent-Tools) — all 59 tools by area, their gates and worked call sequences.
+- [Agent tools](Agent-Tools) — all 65 tools by area, their gates and worked call sequences.
 - [Engagement and graph](Engagement-and-Graph) — node types, edges, phase order, progress and
   closure.
 - [Scope and safety](Scope-and-Safety) — modes, approvals, scope rules, audit, evidence and data
@@ -93,9 +94,12 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 - [Architecture](Architecture) — modules, store layout, HTTP bridge and security invariants.
 - [Kali toolbox](Kali-Toolbox) — the container, the catalog and degraded host mode.
 - [Wordlists](Wordlists) — bundled, uploaded and AI-generated lists.
-- [OSINT](OSINT) — the 39 connectors, passive enrichment, the standalone report and how keys are
+- [OSINT](OSINT) — the 40 connectors, passive enrichment, the standalone report and how keys are
   resolved.
-- [Web and API testing](Web-and-API-Testing) — browser sessions, assessments, discovery and fuzzing.
+- [Authenticated testing](Authenticated-Testing) — auth profiles, the one-replay login, API import and
+  manual endpoints.
+- [Web and API testing](Web-and-API-Testing) — browser sessions, assessments, discovery, the deep
+  campaign and fuzzing.
 - [Evidence and reports](Evidence-and-Reports) — hashing, the vault, packages, bundles and the six
   report formats plus the standalone OSINT report.
 - [Exploitation loop](Exploitation) — the bounded, evidence-driven loop, its caps and the verifier and
@@ -125,9 +129,11 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 
 - [Contributing](Contributing) — build, tests, review expectations.
 - [Roadmap](Roadmap) — what is planned and what is explicitly out of scope.
-- [Release notes 1.6.0](Release-Notes-1.6.0) — what shipped in this release: passive scope
-  enrichment, subfinder enumeration, profile-driven bounded scans, the OpenAPI 3.0 builder, the
-  thirtieth playbook and the DEFAULT-is-full doctrine.
+- [Release notes 1.7.0](Release-Notes-1.7.0) — authenticated testing, API import and manual
+  endpoints, the deep campaign, report topology, the 40th OSINT connector and the 31st playbook.
+- [Release notes 1.6.0](Release-Notes-1.6.0) — passive scope enrichment, subfinder enumeration,
+  profile-driven bounded scans, the OpenAPI 3.0 builder, the thirtieth playbook and the
+  DEFAULT-is-full doctrine.
 - [Release notes 1.5.0](Release-Notes-1.5.0) — the 18-task team workflow across fifteen roles, draft
   scope saving, the vulnerability-analysis doctrine and five scan profiles, six new playbooks and the
   three finding dimensions.
@@ -149,4 +155,4 @@ MIT — see [LICENSE](https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE)
 compact derivatives of SecLists (MIT); the methodology data cites OWASP, NIST, MITRE and the PTES
 project. See [ATTRIBUTION](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ATTRIBUTION.md).
 
-Version 1.6.0 · 59 agent tools · 62 Kali catalogue tools · 30 skill playbooks · 39 OSINT connectors · 821 `node:test` cases (820 passing, 1 environment-dependent skip) · CI on Node 20 and 22.
+Version 1.7.0 · 65 agent tools · 62 Kali catalogue tools · 31 skill playbooks · 40 OSINT connectors · 879 `node:test` cases (878 passing, 1 environment-dependent skip) · CI on Node 20 and 22.

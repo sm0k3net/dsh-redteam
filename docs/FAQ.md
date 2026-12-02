@@ -175,10 +175,44 @@ second window on the same work, open the panel in the same session.
 
 ## How are secrets stored?
 
-As OSINT credentials only. They resolve through the DSH credential service, then the process
-environment, then `$DSH_HOME/osint-keys.env` (mode `0600`), then the plugin row. Values are never
-returned to the page, never written to tool output and never written to the audit trail.
-`describe` exposes only whether a key is configured and which layer answered.
+OSINT keys and web/API auth profiles resolve through the same seam: the DSH credential service,
+then the process environment, then `$DSH_HOME/osint-keys.env` (mode `0600`), then the plugin row.
+Values are never returned to the page, never written to tool output and never written to the audit
+trail. `describe` exposes only whether a key is configured and which layer answered. Since 1.7.0 a
+credential write is confirmed with `describe()` before the panel shows "Configured", so a provider
+that accepts but cannot return a value falls back to the key file.
+
+An auth profile is stored whole in the credential seam under `AUTH_PROFILE_<id>`; the engagement
+state keeps only the redacted copy (`password`, `token`, header value, cookie values and MFA code
+masked, credential-shaped URL parameters and sensitive headers masked). A profile can also
+reference a secret (`env:NAME`, `secret:path`, `vault:path`, `keychain:NAME`, `ref:name`) instead
+of containing it.
+
+## Can I test behind a login?
+
+Yes, since 1.7.0. Save a profile with `pentest_auth_set` (or the Web/API drawer): basic,
+bearer/JWT, header/API key, cookie/session, or a form login with custom field names, extra headers
+and a status/URL/body success check. `pentest_auth_login` replays that form login once — RoE
+accepted, engagement active, login URL in scope — captures the session cookies and stores the
+refreshed profile. The one-time MFA code is used for that run and not persisted. There is no brute
+force and no retry loop; `pentest_auth_clear` removes the profile.
+
+## How do I test an API that only ships a Swagger or Postman file?
+
+`pentest_api_import` takes OpenAPI 3.x, Swagger 2 or Postman v2.1 (JSON or YAML, up to 4 MB). With
+no `endpoints` argument it returns a local preview: title, counts and every operation with an
+`in`/`out`/`unknown` scope verdict. Pass the selected operations back to commit them. It never
+contacts the target, and out-of-scope operations are never stored. `pentest_api_endpoints` adds
+endpoints the document does not describe, and the API drawer exposes both.
+
+## What is the deep campaign?
+
+`pentest_deep_campaign` chains discovery, probing, web/network/API testing and bounded injection
+across an authorized domain root. The agent call awaits the campaign and returns a step ledger,
+coverage and an explicit `incomplete` count; the bridge action can queue it in the background
+(`jobId`, one running campaign per session). It applies every newly discovered in-root host through
+the scope planner. Bounds: 3–60 assets (default 25) and 120 s–40 min (default 15 min); a larger
+estate needs more calls.
 
 ## How do I reset everything?
 
@@ -349,6 +383,14 @@ summary and a conservative `default` response, plus `x-dsh-source`, `x-dsh-gener
 `x-dsh-endpoints` and `x-dsh-methods`. The document is stored in the API state **and** captured as
 JSON evidence, so fuzzing, review and the report cite the same file. An upstream specification
 parsed during discovery is reused rather than overwritten, and no request is sent.
+
+## Do reports include an attack-surface diagram?
+
+Yes, since 1.7.0. Every report carries a deterministic topology built from assets, scope zones,
+graph edges and linked findings (48 nodes/80 edges, truncation counted). HTML inlines the SVG with a
+PNG download, PDF and DOCX embed the PNG, JSON carries the model, and `<stem>-topology.svg` /
+`<stem>-topology.png` are written beside the report. It is a report figure; the interactive graph
+stays in the Assets tab.
 
 ## Why do reports say `DEFAULT (full)` instead of `Standard`?
 

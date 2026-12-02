@@ -354,11 +354,11 @@ test('fake docker runtime: probe, inventory, exec command assembly', async (t) =
   assert.equal(res.runtime, 'docker');
   assert.equal(res.exitCode, 0);
   assert.match(res.stdout, /^docker-exec-ok/);
-  assert.equal(res.command, `${docker} exec -i rt-test nmap -sV`);
+  assert.equal(res.command, `${docker} exec -i rt-test timeout -k 5 10s nmap -sV`);
 
   // Catalogue names resolve to the real binary before docker exec.
   const msf = await kali.exec(['metasploit-framework', '--version'], { timeoutMs: 10_000 });
-  assert.equal(msf.command, `${docker} exec -i rt-test msfconsole --version`);
+  assert.equal(msf.command, `${docker} exec -i rt-test timeout -k 5 10s msfconsole --version`);
 
   const tool = await kali.resolveTool('nmap');
   assert.equal(tool.runtime, 'docker');

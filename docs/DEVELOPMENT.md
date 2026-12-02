@@ -45,18 +45,20 @@ docs/                     User, tool, configuration, safety, architecture and op
 | `lib/host/domain.js` | Phase, node, edge, category and status vocabulary plus the initial session state; dependency-free so everything can import it. |
 | `lib/host/store.js` | Durable per-session state: cached JSON documents, atomic writes, append-only audit JSONL, subscriptions. |
 | `lib/host/engine.js` | The engagement engine: phases and gates, graph mutations, execution with approvals, OSINT/browser/API/evidence orchestration, actions, snapshot. |
-| `lib/host/tools.js` | The 59 `pentest_*` tool definitions and their text output contract. |
+| `lib/host/tools.js` | The 65 `pentest_*` tool definitions and their text output contract. |
 | `lib/host/api.js` | The `/dsh-redteam` HTTP bridge: snapshot, actions, reports, wordlists, evidence and the SSE stream. |
 | `lib/host/kali.js` | Docker container lifecycle, catalogue, install/remove, executor with a strict host fallback. |
 | `lib/host/wordlists.js` | Bundled and custom lists, upload, resolve per runtime, preview, container sync. |
 | `lib/host/wordlist-ai.js` | AI wordlist generation through the Host model route, plus local adaptive variants and feedback. |
 | `lib/host/scope.js` | Scope matching for active testing (http(s) only, exclusions win, targets/domains/CIDRs) plus the pure expansion planner: classify a discovered target, auto-apply inside a root or emit an operator proposal, resolve a proposal, and reconcile the entry log. |
 | `lib/host/scope-ai.js` | One-prompt scope draft through the model route, with local validation and no store writes. |
-| `lib/host/skills.js` | 30 offensive-security playbooks with validated ATT&CK/WSTG references, the five `SCAN_PROFILES` coverage profiles and deterministic selectors. |
+| `lib/host/skills.js` | 31 offensive-security playbooks with validated ATT&CK/WSTG references, the five `SCAN_PROFILES` coverage profiles and deterministic selectors. |
 | `lib/host/browser.js` | Chromium discovery, one process per session, CDP driver, scope interception, screenshots. |
 | `lib/host/web-audit.js` | Bounded HTTP assessment: headers, cookies, forms, technology, safe probes. |
 | `lib/host/api-pentest.js` | API discovery: OpenAPI/Swagger, GraphQL introspection, JS mining, path probing, single requests. |
 | `lib/host/api-fuzz.js` | Parameter fuzzing with a baseline, anomaly detection, rate limits and bounded concurrency. |
+| `lib/host/auth-profiles.js` | Pure auth-profile model: six kinds, validation caps, secret references, redaction, expiry, header/cookie builders and dry-run login/replay planners. Never sends a request. |
+| `lib/host/api-import.js` | Pure OpenAPI/Swagger/Postman importer and manual-endpoint validator: detection, bounded YAML subset, scope classification and credential redaction. Never sends a request. |
 | `lib/host/evidence.js` | Immutable hashed evidence vault, redaction (every kind by default), linking, ZIP packaging. |
 | `lib/host/exploitation.js` | Bounded single-exploit loop: candidates, attempts, classification, adapt/pivot/confirm. |
 | `lib/host/privesc.js` | Privilege-escalation planner: 22 signals, six stages, host normalization, classification, capped step machine, delegation. Pure. |
@@ -70,14 +72,15 @@ docs/                     User, tool, configuration, safety, architecture and op
 | `lib/host/sarif.js` | Pure SARIF 2.1.0 exporter for findings. |
 | `lib/host/retest.js` | Offline retest planner/evaluator for stored HTTP evidence. |
 | `lib/host/keys.js` | OSINT key resolution across credential service, environment, `osint-keys.env` and config. |
-| `lib/host/osint.js` | The 39 OSINT connectors (normalised into at most 12 facts per lookup) plus the passive enrichment pipelines with per-source provenance, confidence and a scope guard. |
+| `lib/host/osint.js` | The 40 OSINT connectors (normalised into at most 12 facts per lookup) plus the passive enrichment pipelines with per-source provenance, confidence and a scope guard. |
 | `lib/host/osint-report.js` | Standalone OSINT deliverable in Markdown/HTML/JSON from stored facts, deterministic and secret-scrubbed. |
 | `lib/host/exploitation.js` | Pure bounded exploitation loop: candidate normalization, plan/classification/next-action, redaction, round summary and sub-agent role prompts. Never executes a tool. |
 | `lib/host/methodology.js` | Query layer over the shipped knowledge JSON. |
 | `lib/host/report.js` | Report generation for markdown, html, json, pdf, slides and docx from the store snapshot only. |
 | `lib/host/docx.js` | Dependency-free WordprocessingML writer with TOC, headers/footers and embedded PNG evidence images. |
 | `lib/host/bundle.js` | Pure full-project bundle assembler (reports, evidence, findings, state, manifest, sums). |
-| `lib/host/report-i18n.js` | All report copy in English and Russian. |
+| `lib/host/report-i18n.js` | All report copy in English and Russian, including the topology figure. |
+| `lib/host/topology.js` | Deterministic report topology: zone/severity model, layered layout, SVG scene and a dependency-free PNG rasteriser. |
 | `lib/host/pdf.js` | Dependency-free PDF 1.4 writer with an embedded TrueType font. |
 | `lib/host/doctrine.js` | The per-session operating doctrine and situation summary injected into the system prompt. |
 | `lib/host/prompts.js` | Compact agent doctrine and persona helpers. |
@@ -127,18 +130,21 @@ The package scripts wrap the same commands: `npm test`, `npm run test:docker` (w
 `REDTEAM_DOCKER_TEST=1`) and `npm run check` (both syntax checks plus the suite). No dependencies
 are installed for any of them.
 
-The suite currently holds **821 cases: 820 passing, 0 failing, 1 skipped** — the opt-in live Docker
-check and the browser flow whose external demo target was unreachable from the verification host.
+The suite currently holds **879 cases: 878 passing, 0 failing, 1 skipped** — the opt-in live Docker
+check. The browser flow passed on the verification host and skips only when Chromium or its
+external demo target is unavailable.
 Browser flows are skipped automatically when Chromium or their external demo target is unavailable.
 A pure planner module gets its own `test/<module>.test.mjs` (as `privesc.js`, `shells.js` and
 `exploit-ops.js` did in 1.4.0) and is wired into the guarded factory in `index.js`.
 
 A composite tool that orchestrates existing engine functions (as `pentest_scope_enrich`,
-`pentest_passive_recon`, `pentest_scan` and `pentest_api_spec` do since 1.6.0) is three pieces: the
-definition in `tools.js`, a handler in `engine.js` that calls the primitives (never a new execution
-path), and an engine test for the behaviour it adds. Registration and schema are covered by
-`test/tools.test.mjs`; only `pentest_api_spec` has a behavioural test today, so the other three are
-the first gap to close.
+`pentest_passive_recon`, `pentest_scan` and `pentest_api_spec` do since 1.6.0, and
+`pentest_deep_campaign` since 1.7.0) is three pieces: the definition in `tools.js`, a handler in
+`engine.js` that calls the primitives (never a new execution path), and an engine test for the
+behaviour it adds. Registration and schema are covered by `test/tools.test.mjs`. Pure protocol
+modules (`auth-profiles.js`, `api-import.js`, `topology.js`) get a dedicated suite;
+`pentest_deep_campaign` is covered at the engine-contract level and is the first gap to close with
+a live-estate campaign test.
 
 One opt-in suite needs a Docker daemon and creates a throwaway container named after the process
 (never `dsh-redteam-kali`):

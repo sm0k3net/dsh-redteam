@@ -23,7 +23,7 @@ body:
     attributes:
       label: Plugin version
       description: The `version` field in the plugin's package.json, or the release tag.
-      placeholder: 1.6.0
+      placeholder: 1.7.0
     validations:
       required: true
   - type: input

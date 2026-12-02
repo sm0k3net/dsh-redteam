@@ -14,8 +14,15 @@ NIST SP 800-115 and OSSTMM:
 6. Findings summary/register and detailed finding cards: observation, evidence, impact,
    reproduction, CVSS vector breakdown, CWE/OWASP/WSTG, remediation, references, retest.
 7. Evidence register and gallery (IDs, SHA-256, redaction, linked findings, images).
-8. Risk posture and business impact; remediation plan/priority/SLA recommendation.
+8. Risk posture and business impact; the attack-surface topology (zone/asset/severity/
+   findings, 48 nodes/80 edges with omitted nodes counted); remediation plan/priority/SLA
+   recommendation.
 9. Retest/closure; appendices, approvals and audit trail; disclaimer.
+
+The topology is carried in every format: a Markdown table, an inline SVG in HTML with a PNG
+download, an embedded PNG in PDF and DOCX, the machine model in JSON, and a
+`<report>-topology.svg`/`.png` pair written beside the report. It is deterministic for a given
+state and never invents a node; an engagement with no assets prints the empty note instead.
 
 HTML is self-contained and print-first (A4, repeated table headers, break-inside rules), responsive
 from 320 px with zero page-level horizontal scroll, a plain contents rail, a theme toggle, an

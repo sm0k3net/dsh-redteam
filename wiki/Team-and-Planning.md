@@ -202,6 +202,14 @@ so a subagent shares the engagement, graph, plan and board instead of starting i
 6. `pentest_plan { action: "critic" }` before closing; resolve `block` items first.
 7. `pentest_team { action: "close" }` and `pentest_plan { action: "close", note }`.
 
+## What the Team tab shows (1.7.0)
+
+The board summary counts total/ready/running/blocked/done, the wave or lane grouping shows the
+parallel structure, and **Needs attention** names the concrete blocking dependency (done, missing or
+open with its status) instead of a bare task id. Each card carries dependency health, the full error
+text and a short inline explanation of what **Run critic** checks. The board is still advisory and
+grants no authority.
+
 ## Related
 
 - [Team workflow](Team-Workflow) — the full contract: roles, task fields, auto plan, lanes, QC and

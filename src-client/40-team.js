@@ -328,6 +328,127 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return run('launchAgent', {}, 'team.launched')
   }
 
+  /* Dependency health is derived from the board itself, so a blocked card can
+     say which task blocks it, what that task is called and whether it is done. */
+  function dependencyInfo(dependency) {
+    var id = typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
+    id = id === undefined || id === null ? '' : String(id)
+    var match = null
+    for (var index = 0; index < tasks.length; index += 1) {
+      if (tasks[index] && String(tasks[index].id) === id) { match = tasks[index]; break }
+    }
+    return {
+      id: id,
+      task: match,
+      title: match ? String(match.title || match.id) : '',
+      status: match ? teamStatusKey(match.status) : '',
+      done: Boolean(match && match.status === 'done'),
+      missing: !match,
+    }
+  }
+
+  function dependencyIds(task) {
+    return teamUnique([].concat(task && task.dependencies || [], task && task.blockedBy || []).map(function (dependency) {
+      return typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
+    }))
+  }
+
+  function dependencyLine(dependency, compact) {
+    var info = dependencyInfo(dependency)
+    if (compact) return info.id
+    var title = info.title || info.id
+    var label = t('team.depBlocked', { id: info.id, title: title })
+    if (info.done) return label + ' · ' + t('team.depDone')
+    if (info.missing) return label + ' · ' + t('team.depMissing')
+    return label + ' (' + t('team.depStatus', { status: t('team.status.' + info.status) }) + '); ' + t('team.depFirst')
+  }
+
+  function unmetDependencies(task) {
+    return dependencyIds(task).filter(function (id) { return !dependencyInfo(id).done })
+  }
+
+  function isReady(task) {
+    if (!task) return false
+    var status = teamStatusKey(task.status)
+    if (status !== 'pending' && status !== 'ready') return false
+    if (unmetDependencies(task).length > 0) return false
+    return !(Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0)
+  }
+
+  function isBlocked(task) {
+    if (!task) return false
+    if (teamStatusKey(task.status) === 'blocked') return true
+    return (Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0) || unmetDependencies(task).length > 0
+  }
+
+  var summaryCounts = {
+    total: tasks.length,
+    ready: 0,
+    running: 0,
+    blocked: 0,
+    done: 0,
+  }
+  tasks.forEach(function (task) {
+    var status = teamStatusKey(task && task.status)
+    if (status === 'done') summaryCounts.done += 1
+    else if (status === 'in_progress') summaryCounts.running += 1
+    if (isBlocked(task)) summaryCounts.blocked += 1
+    else if (isReady(task)) summaryCounts.ready += 1
+  })
+
+  /* Waves come from the plan when the host declares them; otherwise the board
+     is split by lane owner, and finally by the declared parallel width. */
+  function waveGroups() {
+    var explicit = []
+    if (plan && Array.isArray(plan.waves)) explicit = plan.waves
+    else if (plan && plan.parallel && Array.isArray(plan.parallel.waves)) explicit = plan.parallel.waves
+    if (explicit.length > 0) {
+      return explicit.map(function (wave, index) {
+        var ids = Array.isArray(wave) ? wave : (wave && (wave.tasks || wave.ids)) || []
+        var members = (Array.isArray(ids) ? ids : []).map(function (id) {
+          for (var cursor = 0; cursor < tasks.length; cursor += 1) {
+            if (String(tasks[cursor].id) === String(id)) return tasks[cursor]
+          }
+          return { id: String(id), title: String(id), status: 'pending' }
+        })
+        return { key: 'wave-' + index, label: t('team.wave', { n: (wave && wave.index) || index + 1 }), tasks: members }
+      }).filter(function (group) { return group.tasks.length > 0 })
+    }
+    var byWave = {}
+    var waveOrder = []
+    tasks.forEach(function (task) {
+      if (!task || task.wave === undefined || task.wave === null) return
+      var key = String(task.wave)
+      if (!byWave[key]) { byWave[key] = []; waveOrder.push(key) }
+      byWave[key].push(task)
+    })
+    if (waveOrder.length > 0) {
+      return waveOrder.map(function (key) {
+        return { key: 'wave-' + key, label: t('team.wave', { n: key }), tasks: byWave[key] }
+      })
+    }
+    var owners = teamUnique(tasks.map(function (task) { return task && task.owner })).filter(Boolean)
+    if (owners.length > 1) {
+      return owners.map(function (owner) {
+        return { key: 'lane-' + owner, label: t('team.laneOwner', { name: owner }), tasks: tasks.filter(function (task) { return task && task.owner === owner }) }
+      })
+    }
+    var width = teamNumber(plan && plan.parallel && plan.parallel.max) || teamNumber(team && team.maxParallel) || 0
+    if (width > 1 && tasks.length > width) {
+      var buckets = []
+      for (var lane = 0; lane < width; lane += 1) buckets.push([])
+      tasks.forEach(function (task, index) { buckets[index % width].push(task) })
+      return buckets.map(function (list, index) {
+        return { key: 'lane-' + index, label: t('team.lane', { n: index + 1 }), tasks: list.filter(Boolean) }
+      }).filter(function (group) { return group.tasks.length > 0 })
+    }
+    return []
+  }
+
+  var waves = waveGroups()
+  var blockedTasks = tasks.filter(isBlocked)
+  var readyTasks = tasks.filter(isReady)
+
   function selectTask(task) {
     setSelectedId(task && task.id ? String(task.id) : null)
     setStatusDraft(teamStatusKey(task && task.status))
@@ -466,6 +587,7 @@ RT.components.TeamPanel = function TeamPanel(props) {
       key: task.id,
       className: 'rt-team-card',
       'data-rt-team': 'task',
+      'data-status': status,
       'data-selected': selected ? 'true' : 'false',
       'aria-label': (task.title || task.id) + ' · ' + t('team.status.' + status),
       onClick: open,
@@ -484,18 +606,22 @@ RT.components.TeamPanel = function TeamPanel(props) {
       focus.length > 0 ? h40('div', { className: 'rt-team-meta' },
         h40('span', { className: 'rt-team-focus', title: t('team.focus') }, t('team.focus') + ': ' + focus.map(roleTitle).join(', ')),
       ) : null,
-      task.deliverable ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 }, title: task.deliverable }, String(task.deliverable).slice(0, 180)) : null,
-      dependencies.length > 0 ? h40('div', { className: 'rt-team-meta' },
-        h40('span', { className: 'rt-dim' }, t('team.dependencies') + ':'),
+      task.deliverable ? h40('div', { className: 'rt-dim rt-team-deliverable', style: { fontSize: 11.5 }, title: String(task.deliverable) }, String(task.deliverable)) : null,
+      dependencies.length > 0 ? h40('div', { className: 'rt-team-deps', 'data-rt-team': 'deps' },
+        h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.dependencies') + ':'),
         dependencies.map(function (dependency) {
-          var id = typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
-          return h40('span', { key: 'dep-' + id, className: 'rt-chip', title: t('team.blockedBy') + ' ' + dependencyTitle(id) },
-            dependencyTitle(id))
+          var info = dependencyInfo(dependency)
+          return h40('div', {
+            key: 'dep-' + info.id,
+            className: 'rt-team-dep',
+            'data-state': info.done ? 'done' : info.missing ? 'missing' : 'open',
+            title: dependencyLine(dependency),
+          }, dependencyLine(dependency))
         }),
       ) : null,
-      blockedReasons.length > 0 ? h40('div', { className: 'rt-err', style: { fontSize: 11.5 } },
-        blockedReasons.join(' · '),
-      ) : null,
+      blockedReasons.length > 0 ? h40('div', { className: 'rt-team-reasons' }, blockedReasons.map(function (reason, index) {
+        return h40('div', { className: 'rt-team-reason', key: 'reason-' + index }, String(reason))
+      })) : null,
       Array.isArray(task.writeScopes) && task.writeScopes.length ? h40('div', { className: 'rt-team-meta' },
         task.writeScopes.map(function (scope) {
           return h40('span', { key: 'scope-' + scope, className: 'rt-chip rt-mono', title: scope }, String(scope))
@@ -560,6 +686,65 @@ RT.components.TeamPanel = function TeamPanel(props) {
         ariaLabel: t('team.plan'),
         onClick: planTeam,
       }, busy === 'teamPlan' ? t('team.planning') : t('team.plan')),
+    ),
+
+    h40('div', { className: 'rt-team-summary', 'data-rt-team': 'summary' },
+      h40('div', { className: 'rt-section-title', style: { margin: 0 } }, t('team.summary')),
+      h40('div', { className: 'rt-team-counts' },
+        h40('div', { className: 'rt-team-count', 'data-count': 'total' },
+          h40('b', null, String(summaryCounts.total)), h40('span', null, t('team.summaryTotal'))),
+        h40('div', { className: 'rt-team-count', 'data-count': 'ready', 'data-tone': summaryCounts.ready > 0 ? 'ok' : undefined },
+          h40('b', null, String(summaryCounts.ready)), h40('span', null, t('team.summaryReady'))),
+        h40('div', { className: 'rt-team-count', 'data-count': 'running' },
+          h40('b', null, String(summaryCounts.running)), h40('span', null, t('team.summaryRunning'))),
+        h40('div', { className: 'rt-team-count', 'data-count': 'blocked', 'data-tone': summaryCounts.blocked > 0 ? 'danger' : undefined },
+          h40('b', null, String(summaryCounts.blocked)), h40('span', null, t('team.summaryBlocked'))),
+        h40('div', { className: 'rt-team-count', 'data-count': 'done' },
+          h40('b', null, String(summaryCounts.done)), h40('span', null, t('team.summaryDone'))),
+      ),
+      waves.length > 0 ? h40('div', { className: 'rt-team-waves', 'data-rt-team': 'waves' },
+        h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.waves')),
+        waves.map(function (group) {
+          return h40('div', { className: 'rt-team-wave', key: group.key, 'data-wave': group.key },
+            h40('b', null, group.label),
+            h40('div', { className: 'rt-team-wave-items' }, group.tasks.map(function (task) {
+              return h40('span', {
+                key: 'wave-task-' + (task.id || task.title),
+                className: 'rt-chip',
+                'data-status': teamStatusKey(task.status),
+                title: (task.title || task.id) + ' · ' + t('team.status.' + teamStatusKey(task.status)),
+              }, String(task.title || task.id).slice(0, 40))
+            })),
+          )
+        }),
+      ) : null,
+    ),
+
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'attention' },
+      h40('div', { className: 'rt-section-title' }, t('team.attention')),
+      blockedTasks.length === 0
+        ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.noBlocked'))
+        : h40('div', { className: 'rt-team-attention' }, blockedTasks.map(function (task) {
+          var deps = unmetDependencies(task)
+          var reason = ''
+          if (deps.length > 0) reason = dependencyLine(deps[0])
+          else if (Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0) reason = String(task.blockedReasons[0])
+          return h40('div', { className: 'rt-team-attention-row', key: 'blocked-' + task.id },
+            h40('span', { className: 'rt-dot', style: { background: teamStatusDot('blocked'), marginTop: 4 } }),
+            h40('span', null,
+              h40('strong', null, String(task.title || task.id)),
+              reason ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, reason) : null,
+            ),
+          )
+        })),
+      readyTasks.length === 0
+        ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 5 } }, t('team.noReady'))
+        : h40('div', { className: 'rt-team-attention' },
+          h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.readyNow')),
+          h40('div', { className: 'rt-team-wave-items' }, readyTasks.map(function (task) {
+            return h40('span', { key: 'ready-' + task.id, className: 'rt-chip', title: task.title || task.id }, String(task.title || task.id))
+          })),
+        ),
     ),
 
     plan || hasPlan ? h40('div', { className: 'rt-team-section', 'data-rt-team': 'plan' },
@@ -703,7 +888,7 @@ RT.components.TeamPanel = function TeamPanel(props) {
 
     h40('div', { className: 'rt-team-section', 'data-rt-team': 'critic' },
       h40('div', { className: 'rt-section-title' }, t('team.critic')),
-      h40('div', { className: 'rt-row' },
+      h40('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 6 } },
         critic.verdict === 'none'
           ? h40('span', { className: 'rt-dim' }, t('team.critic.none'))
           : h40(RT.Badge, { tone: critic.verdict === 'block' ? 'danger' : critic.verdict === 'warn' ? 'neutral' : 'default' },
@@ -713,8 +898,17 @@ RT.components.TeamPanel = function TeamPanel(props) {
           size: 'sm',
           disabled: pending,
           ariaLabel: t('team.runCritic'),
+          title: t('team.criticHelpBody'),
+          'data-rt-team': 'run-critic',
           onClick: runCritic,
         }, t('team.runCritic')),
+      ),
+      h40('details', { className: 'rt-team-help', 'data-rt-team': 'critic-help' },
+        h40('summary', null, h40(RT.Icon, { name: 'book', size: 11 }), t('team.criticHelp')),
+        h40('div', { className: 'rt-team-help-body' },
+          t('team.criticHelpBody'),
+          h40('div', { style: { marginTop: 4 } }, t('team.criticHelpRun')),
+        ),
       ),
       critic.checks.length > 0 ? h40('div', { className: 'rt-team-critic' },
         h40('div', { className: 'rt-dim' }, t('team.criticChecks') + ': ' + critic.checks.length),
@@ -740,6 +934,8 @@ RT.components.TeamPanel = function TeamPanel(props) {
     ),
 
     notice ? h40('div', { className: 'rt-ok', role: 'status' }, notice) : null,
-    error ? h40('div', { className: 'rt-err', role: 'alert', style: { padding: '0 10px 10px' } }, error) : null,
+    /* Errors are shown verbatim: a truncated host message hides the failing
+       gate or dependency the operator has to act on. */
+    error ? h40('div', { className: 'rt-err rt-team-err', role: 'alert', title: t('team.errorFull'), style: { padding: '0 10px 10px' } }, String(error)) : null,
   )
 }
