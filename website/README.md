@@ -188,15 +188,17 @@ ledger and the report visuals:
 - the homepage moves to **73/964**, rewrites the hero and meta description around evidence-grade
   analysis, adds four capability cards (artifact and page analysis, independent review and the
   ledger, ZAP and capped sweeps, visual capture), updates the reports and OSINT cards, the workflow
-  demo (steps 04, 06 and 07), the tool groups to **73** with `network_sweep` under execution (7),
-  `artifact_analyze`/`js_analyze`/`zap_scan`/`network_sweep` in web and analysis (17),
-  `capture_web_evidence` in evidence (8) and `review_finding`/`coverage_ledger` in verification
-  (5), adds three safety items (ZAP budgets, sweep caps, review independence), adds a **Report**
-  pane to the panel gallery and updates the docs cards;
-- the docs page states 73 tools and 964 cases, adds four first-engagement bullets (artifact triage,
+  demo (steps 04, 06 and 07), the tool groups to **73** — engagement 17, exploitation 4,
+  execution 7, wordlists 5, web/API/analysis 17 (`artifact_analyze`, `js_analyze`, `zap_scan`,
+  `network_sweep` added), evidence 8 (`capture_web_evidence`), verification/review/coverage 5
+  (`review_finding`, `coverage_ledger`), planning 2, knowledge 8 — adds three safety items (ZAP
+  budgets, sweep caps, review independence), adds a **Report** pane to the panel gallery and
+  updates the docs cards;
+- the docs page states 73 tools and 964 cases, adds three first-engagement bullets (artifact triage,
   ZAP and the sweep, visual capture plus review and ledger), a 1.9 safety paragraph and three
   known-behaviour notes, and its develop snippet reads **964 cases: 963 pass, 1 env-gated**;
-- the guides keep the same twelve chapters, TOC and chapter chain: ch. 01 states 73/964 measured on
+- the guides keep the same twelve chapters and chapter chain (each on-page TOC gains its new
+  sections): ch. 01 states 73/964 measured on
   3 December 2026; ch. 02 documents the 1.9 Report dashboard and six-metric OSINT board and adds
   those two captures; ch. 04 adds sweep/ZAP/artifact rows and the analysis hand-off through the
   ledger and review; ch. 06 adds "JavaScript, page and artifact analysis", "OWASP ZAP with a
@@ -208,10 +210,11 @@ ledger and the report visuals:
   1.9.0 / `2026-12-03.1` health example. Reading times: 02 11→13, 04 16→17, 06 19→23, 08 9→11,
   09 11→14, 12 11→13, with the hub matching;
 - **captures.** `assets/img/osint-tab-19-dark.png` is the media worker's existing 1.9 OSINT frame;
-  four more 1.9 frames are derived at layout size from the docs renders — `report-phases-19-dark.png`
-  (820×1788), `report-19-light.png` (810×1800), `report-risk-19-light.png` (720×1300) and
-  `osint-report-19-light.png` (720×1200). The captions keep their original description and disclose
-  that the panel frame's snapshot line reads `v1.8.0 · 2026-12-02.2` because it predates the bump;
+  four more 1.9 frames are derived from the docs renders and reduced for the site —
+  `report-phases-19-dark.png` (820×1788), `report-19-light.png` (810×1800),
+  `report-risk-19-light.png` (720×1300) and `osint-report-19-light.png` (720×1200). The captions
+  keep their original description and disclose that the panel frame's snapshot line reads
+  `v1.8.0 · 2026-12-02.2` because it predates the bump;
 - the published samples are the **1.9.0 re-render** of the same stored `RT-20261127-F11C` state,
   updated by the sample pass and kept intact: all ten report files are new output because the
   renderer changed, the topology links the recorded findings, the bundle is **708,974 bytes** with
@@ -563,7 +566,7 @@ on the home page, `TechArticle` + `BreadcrumbList` on articles, `CollectionPage`
 `noindex,follow` and is excluded from the sitemap.
 
 - `sitemap.xml` lists all 29 indexable URLs — the home page, the docs, resources, articles, samples
-  and guides hubs, the eleven articles and the twelve chapters — with `lastmod 2026-12-02` on the
+  and guides hubs, the eleven articles and the twelve chapters — with `lastmod 2026-12-03` on the
   changed pages, `changefreq` and `priority` (guides hub `0.8`, chapters `0.6`). 404 is
   excluded; `samples/reports/**` are downloadable artefacts, not indexable pages.
 - `feed.xml` is an Atom feed for the eleven articles; article pages and the articles
@@ -602,8 +605,9 @@ Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 version also appears in the header/hero `Download v1.9.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
-stays; the `1.4.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
-published artefacts and stays (the samples themselves are 1.9.0 renders).
+stays; the `1.9.0` and `2026-12-03` provenance in `samples/README.md`, `samples/MANIFEST.md`
+and `samples/manifest.json` describes the published artefacts and stays (the samples
+themselves are 1.9.0 renders).
 
 Release checklist for a version bump:
 

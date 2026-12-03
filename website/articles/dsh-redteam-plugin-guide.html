@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The dsh-redteam plugin: guidance and use cases — dsh-redteam field note on DeepSeek Harness.">
 <meta property="article:published_time" content="2026-11-27T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-02T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-03T00:00:00Z">
 <meta property="article:author" content="https://www.sm0k3.net">
 <meta property="article:section" content="DeepSeek Harness">
 <meta name="twitter:card" content="summary_large_image">
@@ -288,8 +288,8 @@
 
     <article class="prose">
       <h2 id="what-it-is">What it is, and what it is not</h2>
-      <p>dsh-redteam is a DeepSeek Harness bundle that turns the sidebar into a penetration-testing workbench. It has two halves that share one store: a Host plugin that registers 65 <code>pentest_*</code> tools, a PTES phase engine, a Kali executor, an evidence vault and a report writer; and a browser client that registers a native right-sidebar panel with eight tabs and eight drawers. The agent works the engagement; the operator watches, authorises and intervenes.</p>
-      <p>The shape is deliberately conventional: nine PTES-derived phases, a <code>Goal → Intent → Fact → Finding → Asset</code> graph, scope with exclusions, and artifacts generated from the store rather than from model memory. The bundle is MIT licensed, has no npm dependencies, and runs unchanged on a checkout; the documented suite is 882 <code>node:test</code> cases: 881 passing and 1 environment-dependent skip (the opt-in live Docker check, which creates and removes a real container).</p>
+      <p>dsh-redteam is a DeepSeek Harness bundle that turns the sidebar into a penetration-testing workbench. It has two halves that share one store: a Host plugin that registers 73 <code>pentest_*</code> tools, a PTES phase engine, a Kali executor, an evidence vault and a report writer; and a browser client that registers a native right-sidebar panel with eight tabs and eight drawers. The agent works the engagement; the operator watches, authorises and intervenes.</p>
+      <p>The shape is deliberately conventional: nine PTES-derived phases, a <code>Goal → Intent → Fact → Finding → Asset</code> graph, scope with exclusions, and artifacts generated from the store rather than from model memory. The bundle is MIT licensed, has no npm dependencies, and runs unchanged on a checkout; the documented suite is 964 <code>node:test</code> cases: 963 passing and 1 environment-dependent skip (the opt-in live Docker check, which creates and removes a real container).</p>
       <p>It is equally important to say what it is not. It is <strong>not a scanner</strong>: no discovery engine decides what to attack; it runs the tools you authorise, through a scope check, and records what happened. It is <strong>not a hosted service</strong>: state lives under <code>$DSH_HOME/redteam/</code>, and the panel talks to the local Host over same-origin HTTP and SSE. It is <strong>not self-propagating</strong>: no worm, no persistence outside the DSH profile, no exfiltration path. And it is <strong>not an authorisation authority</strong>: it records the Rules of Engagement and enforces the scope you enter, but it cannot verify that you were permitted to test the target.</p>
 
       <h2 id="install">Install and first run</h2>
