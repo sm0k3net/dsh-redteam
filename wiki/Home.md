@@ -1,7 +1,7 @@
 # dsh-redteam
 
 `dsh-redteam` is a Red Team workbench for [DeepSeek Harness](https://github.com/deepseek-ai/dsh). It
-gives the agent 66 `pentest_*` tools and gives you a native right-sidebar panel that shows the
+gives the agent 73 `pentest_*` tools and gives you a native right-sidebar panel that shows the
 engagement as it happens — PTES phases, findings, command output, approvals, evidence and the final
 report. Both halves read and write the same store, so nothing the agent does is invisible and
 nothing you approve is unrecorded.
@@ -85,7 +85,7 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 
 ## Reference
 
-- [Agent tools](Agent-Tools) — all 66 tools by area, their gates and worked call sequences.
+- [Agent tools](Agent-Tools) — all 73 tools by area, their gates and worked call sequences.
 - [Engagement and graph](Engagement-and-Graph) — node types, edges, phase order, progress and
   closure.
 - [Scope and safety](Scope-and-Safety) — modes, approvals, scope rules, audit, evidence and data
@@ -99,7 +99,11 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 - [Authenticated testing](Authenticated-Testing) — auth profiles, the one-replay login, API import and
   manual endpoints.
 - [Web and API testing](Web-and-API-Testing) — browser sessions, assessments, discovery, the deep
-  campaign and fuzzing.
+  campaign, JavaScript analysis, ZAP and fuzzing.
+- [Artifact analysis](Artifact-Analysis) — static triage of APK/IPA/PDF/OOXML/ZIP/HTML/JS/config
+  files, what it reports and what it never does.
+- [Coverage and review](Coverage-and-Review) — the merged coverage ledger and the independent
+  reviewer workflow that owns `verified`/`exploited`.
 - [Evidence and reports](Evidence-and-Reports) — hashing, the vault, packages, bundles and the six
   report formats plus the standalone OSINT report.
 - [Exploitation loop](Exploitation) — the bounded, evidence-driven loop, its caps and the verifier and
@@ -129,6 +133,9 @@ Engine optional (Kali toolbox only) · Chromium or Playwright optional (browser 
 
 - [Contributing](Contributing) — build, tests, review expectations.
 - [Roadmap](Roadmap) — what is planned and what is explicitly out of scope.
+- [Release notes 1.9.0](Release-Notes-1.9.0) — artifact and JavaScript analysis, bounded ZAP and
+  network sweep, visual evidence capture, the independent review workflow and the merged coverage
+  ledger.
 - [Release notes 1.8.0](Release-Notes-1.8.0) — failed-run recovery with corrected argv, the 66th
   tool, RoE re-confirmation on a scope change, web-assessment finding nodes and the OSINT discovery
   board.
@@ -158,4 +165,4 @@ MIT — see [LICENSE](https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE)
 compact derivatives of SecLists (MIT); the methodology data cites OWASP, NIST, MITRE and the PTES
 project. See [ATTRIBUTION](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/ATTRIBUTION.md).
 
-Version 1.8.0 · 66 agent tools · 62 Kali catalogue tools · 31 skill playbooks · 40 OSINT connectors · 882 `node:test` cases (881 passing, 1 environment-dependent skip) · CI on Node 20 and 22.
+Version 1.9.0 · 73 agent tools · 62 Kali catalogue tools · 31 skill playbooks · 40 OSINT connectors · 964 `node:test` cases (963 passing, 1 environment-dependent skip) · CI on Node 20 and 22.

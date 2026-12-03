@@ -234,6 +234,25 @@ RT.dicts.en = {
   'phase.skipConfirm': 'Confirm',
   'phase.skipSaving': 'Saving…',
   'phase.clearFilter': 'Show all phases',
+  'phase.group.active': 'In progress',
+  'phase.group.blocked': 'Blocked',
+  'phase.group.pending': 'Queued',
+  'phase.group.completed': 'Completed',
+  'phase.progress': '{done}/{total} closed',
+  'phase.progressLabel': 'Phase progress',
+  'phase.skippedCount': '{n} skipped',
+  'phase.completedSummary': '{done} completed · {skipped} skipped',
+  'phase.toolsShort': '{n} tools',
+  'phase.findingsShort': '{n} findings',
+  'phase.coverage': 'Coverage',
+  'phase.coverageShort': 'cov {n}%',
+  'phase.startedAt': 'Started',
+  'phase.duration': 'Duration',
+  'phase.empty': 'No phases loaded yet.',
+  'phase.nextAction': 'Next action',
+  'phase.nextNone': 'All phases closed',
+  'phase.evidenceShort': 'evidence',
+  'phase.assetsShort': 'assets',
   'severity.critical': 'critical',
   'severity.high': 'high',
   'severity.medium': 'medium',
@@ -895,7 +914,129 @@ RT.dicts.en = {
   'team.depStatus': 'status: {status}',
   'team.dependencies': 'Dependencies',
   'team.errorFull': 'Full error',
+  'team.status.cancelled': 'Cancelled',
+  'team.column.planned': 'Planned',
+  'team.column.in_progress': 'In progress',
+  'team.column.review': 'Review',
+  'team.column.blocked': 'Blocked',
+  'team.column.done': 'Done',
+  'team.column.cancelled': 'Cancelled',
+  'team.board': 'Kanban board',
+  'team.filters': 'Filters',
+  'team.search': 'Search tasks',
+  'team.searchPlaceholder': 'Search id, title, owner, role, lane or phase',
+  'team.filterRole': 'Role',
+  'team.filterOwner': 'Owner',
+  'team.filterPhase': 'Phase',
+  'team.filterLane': 'Lane',
+  'team.filterStatus': 'Status',
+  'team.groupBy': 'Group by',
+  'team.resetFilters': 'Reset filters',
+  'team.noMatches': 'No task matches the current filters.',
+  'team.noMatchesHint': 'Reset the filters or clear the search.',
+  'team.group.status': 'Status',
+  'team.group.role': 'Role',
+  'team.group.owner': 'Owner',
+  'team.group.phase': 'Phase',
+  'team.group.lane': 'Lane',
+  'team.noTasksInColumn': 'No tasks',
+  'team.wip': 'WIP',
+  'team.oldestInProgress': 'Oldest in progress',
+  'team.oldestNone': 'None in progress',
+  'team.stuck': 'Stuck',
+  'team.stuckHint': 'Blocked, waiting on a dependency, or running past the threshold.',
+  'team.stuckBadge': 'Stuck',
+  'team.runningFor': 'Running for {duration}',
+  'team.longBadge': 'Long-running',
+  'team.longRunningThreshold': 'Long-running after {minutes} min in progress',
+  'team.reviewCount': 'In review',
+  'team.owners': 'Responsibility',
+  'team.activeTasks': '{n} active task(s)',
+  'team.taskId': 'Task id',
+  'team.laneLabel': 'Lane',
+  'team.waveLabel': 'Wave',
+  'team.evidence': 'Evidence',
+  'team.evidenceCount': '{n} evidence item(s)',
+  'team.evidenceRequired': '{n} evidence requirement(s)',
+  'team.lastUpdate': 'Last update',
+  'team.duration': 'Duration',
+  'team.toolBudget': 'Tool budget',
+  'team.responsibleHint': 'The owner is accountable for delivery; focus roles support the task.',
+  'team.chart': 'Task bubble chart',
+  'team.chartHint': 'X is duration, Y is the status band with priority as the offset, bubble size is tool budget (or evidence count) and colour is status.',
+  'team.chartAria': 'Bubble chart of {n} tasks: horizontal axis duration, vertical axis status and priority.',
+  'team.chartX': 'Duration / elapsed',
+  'team.chartY': 'Status / priority',
+  'team.chartSize': 'Bubble size: tool budget or evidence',
+  'team.chartLegend': 'Legend',
+  'team.chartStuckMark': '! stuck / blocked dependency',
+  'team.chartLongMark': '~ long-running',
+  'team.chartEmpty': 'No tasks to plot.',
+  'team.chartSizeValue': '{value} tools',
+  'team.chartEvidenceSize': '{value} evidence',
+  'team.chartPoint': '{title} · {status} · {priority} · {duration} · {evidence} evidence · {tools} tool budget',
+  'team.chartBlockedRing': 'Dashed ring: blocked dependency',
   'report.actions': 'Report actions',
+  'report.dashboard': 'Report dashboard',
+  'report.snapshot': 'Engagement snapshot',
+  'report.engagementId': 'Engagement',
+  'report.client': 'Client',
+  'report.mode': 'Security mode',
+  'report.status': 'Status',
+  'report.scope': 'Scope',
+  'report.scopeSummary': '{targets} targets · {domains} domains · {cidrs} CIDRs',
+  'report.exclusions': '{n} exclusions',
+  'report.build': 'Build',
+  'report.reportDate': 'Report date',
+  'report.noBuild': 'not reported',
+  'report.findingsTotal': '{n} findings',
+  'report.severity': 'Severity distribution',
+  'report.statusDims': 'Finding status',
+  'report.unverified': 'unverified',
+  'report.verified': 'verified',
+  'report.exploited': 'exploited',
+  'report.reported': 'reported',
+  'report.evidenceCount': 'Evidence',
+  'report.evidenceSize': 'Evidence size',
+  'report.coverage': 'Coverage assessment',
+  'report.coverageScore': 'Assessment score',
+  'report.testedWstg': 'WSTG tests',
+  'report.assets': 'Assets',
+  'report.webAssets': 'Web targets',
+  'report.apiEndpoints': 'API endpoints',
+  'report.topology': 'Topology',
+  'report.topologyEmpty': 'No topology yet — add scope targets or run recon.',
+  'report.topologyNodes': '{n} nodes',
+  'report.topologyEdges': '{n} edges',
+  'report.downloadSvg': 'Download SVG',
+  'report.formatsTitle': 'Report formats',
+  'report.formatReady': 'ready',
+  'report.formatPending': 'not generated',
+  'report.formatSize': 'Size',
+  'report.formatLocked': 'locked',
+  'report.generatedFiles': 'Generated reports',
+  'report.readiness': 'Sign-off & readiness',
+  'report.checkPhases': 'Every phase closed',
+  'report.checkFindings': 'Findings verified',
+  'report.checkEvidence': 'Evidence captured',
+  'report.checkReport': 'Final report set generated',
+  'report.checkSignoff': 'Engagement completed',
+  'report.checkOk': 'ready',
+  'report.checkPending': 'pending',
+  'report.ready': 'Ready to finalize',
+  'report.notReady': 'Not ready yet',
+  'report.readinessHint': 'Close every phase, verify findings and generate the report set before sign-off.',
+  'report.signedOff': 'Signed off',
+  'report.signedOffHint': 'The engagement is finalized; report generation and exports are locked.',
+  'report.sarif': 'Export SARIF',
+  'report.sarifHint': 'Machine-readable findings for CI and triage tools.',
+  'report.evidenceExport': 'Evidence ZIP',
+  'report.evidenceHint': 'Download the evidence vault as one archive.',
+  'report.sarifDone': 'SARIF written',
+  'report.evidenceReady': 'Evidence package ready',
+  'report.bundleReady': 'Bundle written',
+  'report.exportFailed': 'Export failed',
+  'report.lockedHint': 'Finalized engagements keep their report set; exports and downloads stay available.',
   'report.needEngagement': 'Start an engagement to generate a report.',
   'report.generateBlocked': 'Generation is unavailable: {reason}',
   'report.generatingHint': 'Generating {format} report — this can take a few seconds.',
@@ -912,6 +1053,66 @@ RT.dicts.en = {
   'assets.target': 'Target',
   'assets.rawMeta': 'Raw metadata',
 }
+
+Object.assign(RT.dicts.en, {
+  'osint.dashboard': 'OSINT dashboard',
+  'osint.metricTargets': 'Targets',
+  'osint.metricFacts': 'Fact records',
+  'osint.metricSources': 'Sources',
+  'osint.metricRelations': 'Relations',
+  'osint.metricNew': 'New assets',
+  'osint.metricCountries': 'Countries',
+  'osint.byKind': 'Results by type',
+  'osint.topCountries': 'Top countries',
+  'osint.topAsns': 'Top ASNs',
+  'osint.newDiscoveries': 'Newest discoveries',
+  'osint.activity': 'Updates over time',
+  'osint.newBadge': 'NEW',
+  'osint.newOnly': 'NEW only',
+  'osint.allSources': 'All sources',
+  'osint.sourceFilter': 'Filter by source',
+  'osint.sortBy': 'Sort by',
+  'osint.sort.updated': 'Updated',
+  'osint.sort.target': 'Target',
+  'osint.sort.kind': 'Type',
+  'osint.sort.country': 'Country',
+  'osint.sort.asn': 'ASN',
+  'osint.sort.sources': 'Sources',
+  'osint.sort.relations': 'Relations',
+  'osint.allTargets': 'All targets',
+  'osint.showing': 'Showing',
+  'osint.targetTable': 'OSINT targets with ASN, country, ISP, sources and last update.',
+  'osint.sourceTable': 'Sources',
+  'osint.sourceTableCaption': 'Recorded sources with status, target count and last observation time.',
+  'osint.source': 'Source',
+  'osint.targetsSeen': 'Targets',
+  'osint.lastSeen': 'Last seen',
+  'osint.relationshipTable': 'Relationships',
+  'osint.relationshipTableCaption': 'Graph relationships between OSINT targets and engagement nodes.',
+  'osint.from': 'From',
+  'osint.to': 'To',
+  'osint.relation': 'Relation',
+  'osint.relations': 'Relations',
+  'osint.type': 'Type',
+  'osint.target': 'Target',
+  'osint.ispShort': 'ISP',
+  'osint.evidenceOne': '{n} evidence item',
+  'osint.evidenceCount': '{n} evidence items',
+  'osint.evidenceLinks': 'Evidence',
+  'osint.noEvidence': 'No evidence linked to this target.',
+  'osint.factLinks': 'Linked facts',
+  'osint.noFactLinks': 'No linked fact node recorded.',
+  'osint.provenance': 'Field provenance',
+  'osint.origin': 'Origin',
+  'osint.firstSeen': 'First seen',
+  'osint.ports': 'Ports',
+  'osint.detailTitle': 'Open target details',
+  'osint.ok': 'ok',
+  'osint.partial': 'partial',
+  'osint.failed': 'failed',
+  'osint.idle': 'idle',
+  'osint.lookupsShort': 'Lookups'
+})
 
 RT.dicts.ru = {
   'app.title': 'Ред Тим',
@@ -1124,6 +1325,25 @@ RT.dicts.ru = {
   'phase.skipConfirm': 'Подтвердить',
   'phase.skipSaving': 'Сохранение…',
   'phase.clearFilter': 'Показать все фазы',
+  'phase.group.active': 'В работе',
+  'phase.group.blocked': 'Заблокированы',
+  'phase.group.pending': 'В очереди',
+  'phase.group.completed': 'Завершены',
+  'phase.progress': '{done}/{total} закрыто',
+  'phase.progressLabel': 'Прогресс фаз',
+  'phase.skippedCount': '{n} пропущено',
+  'phase.completedSummary': '{done} завершено · {skipped} пропущено',
+  'phase.toolsShort': '{n} инстр.',
+  'phase.findingsShort': '{n} находок',
+  'phase.coverage': 'Покрытие',
+  'phase.coverageShort': 'покр. {n}%',
+  'phase.startedAt': 'Начало',
+  'phase.duration': 'Длительность',
+  'phase.empty': 'Фазы ещё не загружены.',
+  'phase.nextAction': 'Следующее действие',
+  'phase.nextNone': 'Все фазы закрыты',
+  'phase.evidenceShort': 'доказательств',
+  'phase.assetsShort': 'активов',
   'severity.critical': 'критическая',
   'severity.high': 'высокая',
   'severity.medium': 'средняя',
@@ -1785,7 +2005,129 @@ RT.dicts.ru = {
   'team.depStatus': 'статус: {status}',
   'team.dependencies': 'Зависимости',
   'team.errorFull': 'Полный текст ошибки',
+  'team.status.cancelled': 'Отменена',
+  'team.column.planned': 'Запланировано',
+  'team.column.in_progress': 'В работе',
+  'team.column.review': 'Проверка',
+  'team.column.blocked': 'Заблокировано',
+  'team.column.done': 'Готово',
+  'team.column.cancelled': 'Отменено',
+  'team.board': 'Kanban-доска',
+  'team.filters': 'Фильтры',
+  'team.search': 'Поиск задач',
+  'team.searchPlaceholder': 'Поиск по id, названию, владельцу, роли, линии или фазе',
+  'team.filterRole': 'Роль',
+  'team.filterOwner': 'Владелец',
+  'team.filterPhase': 'Фаза',
+  'team.filterLane': 'Линия',
+  'team.filterStatus': 'Статус',
+  'team.groupBy': 'Группировать',
+  'team.resetFilters': 'Сбросить фильтры',
+  'team.noMatches': 'Ни одна задача не подходит под фильтры.',
+  'team.noMatchesHint': 'Сбросьте фильтры или очистите поиск.',
+  'team.group.status': 'Статус',
+  'team.group.role': 'Роль',
+  'team.group.owner': 'Владелец',
+  'team.group.phase': 'Фаза',
+  'team.group.lane': 'Линия',
+  'team.noTasksInColumn': 'Нет задач',
+  'team.wip': 'В работе',
+  'team.oldestInProgress': 'Дольше всех в работе',
+  'team.oldestNone': 'Нет задач в работе',
+  'team.stuck': 'Застряло',
+  'team.stuckHint': 'Заблокировано, ждёт зависимость или идёт дольше порога.',
+  'team.stuckBadge': 'Застряло',
+  'team.runningFor': 'Выполняется {duration}',
+  'team.longBadge': 'Долго',
+  'team.longRunningThreshold': 'Долго после {minutes} мин в работе',
+  'team.reviewCount': 'На проверке',
+  'team.owners': 'Ответственность',
+  'team.activeTasks': 'Активных задач: {n}',
+  'team.taskId': 'Id задачи',
+  'team.laneLabel': 'Линия',
+  'team.waveLabel': 'Волна',
+  'team.evidence': 'Доказательства',
+  'team.evidenceCount': 'Доказательств: {n}',
+  'team.evidenceRequired': 'Требуется доказательств: {n}',
+  'team.lastUpdate': 'Обновлено',
+  'team.duration': 'Длительность',
+  'team.toolBudget': 'Бюджет инструментов',
+  'team.responsibleHint': 'Владелец отвечает за результат; роли фокуса поддерживают задачу.',
+  'team.chart': 'Пузырьковая диаграмма задач',
+  'team.chartHint': 'X — длительность, Y — полоса статуса со смещением по приоритету, размер — бюджет инструментов (или число доказательств), цвет — статус.',
+  'team.chartAria': 'Пузырьковая диаграмма {n} задач: по горизонтали длительность, по вертикали статус и приоритет.',
+  'team.chartX': 'Длительность / прошедшее время',
+  'team.chartY': 'Статус / приоритет',
+  'team.chartSize': 'Размер: бюджет инструментов или доказательства',
+  'team.chartLegend': 'Легенда',
+  'team.chartStuckMark': '! застряло / блокирующая зависимость',
+  'team.chartLongMark': '~ долго выполняется',
+  'team.chartEmpty': 'Нет задач для отображения.',
+  'team.chartSizeValue': 'Инструментов: {value}',
+  'team.chartEvidenceSize': 'Доказательств: {value}',
+  'team.chartPoint': '{title} · {status} · {priority} · {duration} · доказательств: {evidence} · бюджет инструментов: {tools}',
+  'team.chartBlockedRing': 'Пунктирное кольцо: блокирующая зависимость',
   'report.actions': 'Действия с отчётом',
+  'report.dashboard': 'Панель отчёта',
+  'report.snapshot': 'Сводка по работе',
+  'report.engagementId': 'Работа',
+  'report.client': 'Клиент',
+  'report.mode': 'Режим',
+  'report.status': 'Статус',
+  'report.scope': 'Область',
+  'report.scopeSummary': '{targets} целей · {domains} доменов · {cidrs} CIDR',
+  'report.exclusions': '{n} исключений',
+  'report.build': 'Сборка',
+  'report.reportDate': 'Дата отчёта',
+  'report.noBuild': 'нет данных',
+  'report.findingsTotal': '{n} находок',
+  'report.severity': 'Распределение по критичности',
+  'report.statusDims': 'Статус находок',
+  'report.unverified': 'непроверенные',
+  'report.verified': 'подтверждённые',
+  'report.exploited': 'эксплуатированные',
+  'report.reported': 'в отчёте',
+  'report.evidenceCount': 'Доказательства',
+  'report.evidenceSize': 'Объём доказательств',
+  'report.coverage': 'Оценка покрытия',
+  'report.coverageScore': 'Оценка',
+  'report.testedWstg': 'Тесты WSTG',
+  'report.assets': 'Активы',
+  'report.webAssets': 'Веб-цели',
+  'report.apiEndpoints': 'API-эндпоинты',
+  'report.topology': 'Топология',
+  'report.topologyEmpty': 'Топологии пока нет — добавьте цели или запустите разведку.',
+  'report.topologyNodes': '{n} узлов',
+  'report.topologyEdges': '{n} связей',
+  'report.downloadSvg': 'Скачать SVG',
+  'report.formatsTitle': 'Форматы отчёта',
+  'report.formatReady': 'готов',
+  'report.formatPending': 'не сформирован',
+  'report.formatSize': 'Размер',
+  'report.formatLocked': 'заблокировано',
+  'report.generatedFiles': 'Сформированные отчёты',
+  'report.readiness': 'Подпись и готовность',
+  'report.checkPhases': 'Все фазы закрыты',
+  'report.checkFindings': 'Находки подтверждены',
+  'report.checkEvidence': 'Доказательства собраны',
+  'report.checkReport': 'Итоговый комплект сформирован',
+  'report.checkSignoff': 'Работа завершена',
+  'report.checkOk': 'готово',
+  'report.checkPending': 'ожидает',
+  'report.ready': 'Готово к завершению',
+  'report.notReady': 'Ещё не готово',
+  'report.readinessHint': 'Закройте все фазы, подтвердите находки и сформируйте комплект отчётов.',
+  'report.signedOff': 'Подписано',
+  'report.signedOffHint': 'Работа завершена; генерация отчётов и экспорт заблокированы.',
+  'report.sarif': 'Экспорт SARIF',
+  'report.sarifHint': 'Машиночитаемые находки для CI и триажа.',
+  'report.evidenceExport': 'Архив доказательств',
+  'report.evidenceHint': 'Скачать хранилище доказательств одним архивом.',
+  'report.sarifDone': 'SARIF записан',
+  'report.evidenceReady': 'Архив доказательств готов',
+  'report.bundleReady': 'Архив записан',
+  'report.exportFailed': 'Ошибка экспорта',
+  'report.lockedHint': 'У завершённой работы комплект отчётов фиксирован; экспорт и скачивание доступны.',
   'report.needEngagement': 'Начните работы, чтобы сформировать отчёт.',
   'report.generateBlocked': 'Формирование недоступно: {reason}',
   'report.generatingHint': 'Формируется отчёт {format} — это может занять несколько секунд.',
@@ -1805,6 +2147,68 @@ RT.dicts.ru = {
 
 /* Workflow-quality additions (Activity/Audit/Team/Report/Assets). Kept as a
    separate assign so the main dictionaries stay browsable. */
+/* OSINT dashboard labels. Kept in a separate assign so both dictionaries stay
+   browsable; osintT() still falls back to the English literal for any miss. */
+Object.assign(RT.dicts.ru, {
+  'osint.dashboard': 'Панель OSINT',
+  'osint.metricTargets': 'Цели',
+  'osint.metricFacts': 'Записей фактов',
+  'osint.metricSources': 'Источники',
+  'osint.metricRelations': 'Связи',
+  'osint.metricNew': 'Новые активы',
+  'osint.metricCountries': 'Страны',
+  'osint.byKind': 'Результаты по типу',
+  'osint.topCountries': 'Топ стран',
+  'osint.topAsns': 'Топ ASN',
+  'osint.newDiscoveries': 'Новые находки',
+  'osint.activity': 'Обновления во времени',
+  'osint.newBadge': 'НОВОЕ',
+  'osint.newOnly': 'Только новые',
+  'osint.allSources': 'Все источники',
+  'osint.sourceFilter': 'Фильтр по источнику',
+  'osint.sortBy': 'Сортировка',
+  'osint.sort.updated': 'Обновление',
+  'osint.sort.target': 'Цель',
+  'osint.sort.kind': 'Тип',
+  'osint.sort.country': 'Страна',
+  'osint.sort.asn': 'ASN',
+  'osint.sort.sources': 'Источники',
+  'osint.sort.relations': 'Связи',
+  'osint.allTargets': 'Все цели',
+  'osint.showing': 'Показано',
+  'osint.targetTable': 'Цели OSINT с ASN, страной, ISP, источниками и временем обновления.',
+  'osint.sourceTable': 'Источники',
+  'osint.sourceTableCaption': 'Записанные источники со статусом, числом целей и временем последнего наблюдения.',
+  'osint.source': 'Источник',
+  'osint.targetsSeen': 'Цели',
+  'osint.lastSeen': 'Последнее наблюдение',
+  'osint.relationshipTable': 'Связи',
+  'osint.relationshipTableCaption': 'Связи графа между целями OSINT и узлами работ.',
+  'osint.from': 'От',
+  'osint.to': 'К',
+  'osint.relation': 'Связь',
+  'osint.relations': 'Связи',
+  'osint.type': 'Тип',
+  'osint.target': 'Цель',
+  'osint.ispShort': 'ISP',
+  'osint.evidenceOne': '{n} доказательство',
+  'osint.evidenceCount': '{n} доказательств',
+  'osint.evidenceLinks': 'Доказательства',
+  'osint.noEvidence': 'Доказательства для этой цели не связаны.',
+  'osint.factLinks': 'Связанные факты',
+  'osint.noFactLinks': 'Связанный узел факта не записан.',
+  'osint.provenance': 'Происхождение полей',
+  'osint.origin': 'Происхождение',
+  'osint.firstSeen': 'Первое наблюдение',
+  'osint.ports': 'Порты',
+  'osint.detailTitle': 'Открыть карточку цели',
+  'osint.ok': 'ок',
+  'osint.partial': 'частично',
+  'osint.failed': 'ошибка',
+  'osint.idle': 'нет данных',
+  'osint.lookupsShort': 'Запросы'
+})
+
 RT.langListeners = new Set()
 
 /** Notify mounted views that the panel language changed. */
@@ -2156,8 +2560,50 @@ RT.css = [
   '.rt-phase-dot.blocked{background:var(--dsw-alias-state-error-primary,#e5484d);}',
   '.rt-phase-dot.skipped{background:var(--dsw-alias-state-warn-primary,#e0a030);}',
   '.rt-phase-body{min-width:0;flex:1;}',
-  '.rt-phase-name{font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;}',
-  '.rt-phase-meta{font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-phase-name{display:block;min-width:0;font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-phase-meta{display:block;max-width:100%;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-phasebar-title{font-size:11.5px;}',
+  '.rt-phasebar-count{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;padding:0 5px;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:999px;background:var(--dsw-alias-bg-layer-1,#1d2026);}',
+  '.rt-phase-progress{padding:0 10px 7px;display:flex;flex-direction:column;gap:4px;flex:none;}',
+  '.rt-phase-progress-text{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);min-width:0;}',
+  '.rt-phase-progress-skip{color:var(--rt-warn-text);white-space:nowrap;}',
+  '.rt-phases{display:flex;flex-direction:column;gap:1px;overflow:auto;min-height:0;flex:1 1 auto;padding:0 6px 6px;}',
+  '.rt-phase-group{display:flex;flex-direction:column;gap:1px;min-width:0;}',
+  '.rt-phase-group-head{display:flex;align-items:center;gap:5px;width:100%;padding:5px 5px 3px;border:0;background:transparent;color:var(--dsw-alias-label-secondary,#9aa0aa);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;border-radius:6px;min-width:0;}',
+  '.rt-phase-group-head:hover{color:var(--dsw-alias-label-primary,#e6e6e6);background:var(--dsw-alias-bg-layer-1,#1d2026);}',
+  '.rt-phase-group-head:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:-2px;}',
+  '.rt-phase-group-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-phase-group-count{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;padding:0 4px;border-radius:999px;background:var(--dsw-alias-bg-layer-2,#252932);}',
+  '.rt-phase-group-icon{display:inline-flex;width:12px;height:12px;flex:none;align-items:center;justify-content:center;}',
+  '.rt-phase-group-icon[data-status="active"]{color:var(--dsw-alias-brand-primary,#4f8cff);}',
+  '.rt-phase-group-icon[data-status="blocked"]{color:var(--dsw-alias-state-error-primary,#e5484d);}',
+  '.rt-phase-group-icon[data-status="completed"]{color:var(--dsw-alias-state-success-primary,#2f9e6b);}',
+  '.rt-phase-caret{display:inline-flex;margin-left:auto;transition:transform 120ms ease;}',
+  '.rt-phase-group-head[data-open="true"] .rt-phase-caret{transform:rotate(90deg);}',
+  '.rt-phase-entry{min-width:0;}',
+  '.rt-phase[data-current="true"]{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary,#4f8cff) 48%,transparent);background:color-mix(in srgb,var(--dsw-alias-brand-primary,#4f8cff) 12%,transparent);}',
+  '.rt-phase-line{display:flex;align-items:center;gap:5px;min-width:0;width:100%;}',
+  '.rt-phase-icon{display:inline-flex;width:13px;height:13px;flex:none;align-items:center;justify-content:center;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-phase-icon[data-status="running"]{color:var(--dsw-alias-brand-primary,#4f8cff);}',
+  '.rt-phase-icon[data-status="done"]{color:var(--dsw-alias-state-success-primary,#2f9e6b);}',
+  '.rt-phase-icon[data-status="blocked"]{color:var(--dsw-alias-state-error-primary,#e5484d);}',
+  '.rt-phase-icon[data-status="skipped"]{color:var(--dsw-alias-state-warn-primary,#e0a030);}',
+  '.rt-phase-count{margin-left:auto;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:0 4px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 18%,transparent);color:var(--rt-err-text);}',
+  '.rt-phase-summary{padding:2px 6px 4px 23px;font-size:11.5px;line-height:1.3;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:normal;overflow-wrap:anywhere;}',
+  '.rt-phase-reason{display:flex;align-items:flex-start;gap:4px;padding:0 6px 5px 23px;font-size:11.5px;line-height:1.35;color:var(--rt-warn-text);min-width:0;}',
+  '.rt-phase-reason[data-status="blocked"]{color:var(--rt-err-text);}',
+  '.rt-phase-reason span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}',
+  '.rt-phase-detail{display:flex;flex-direction:column;gap:4px;padding:5px 6px 6px 8px;border-top:1px dashed var(--dsw-alias-border-l1,#2a2e36);margin:0 0 4px 4px;}',
+  '.rt-phase-detail-meta{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);min-width:0;}',
+  '.rt-phase-chips{display:flex;flex-wrap:wrap;gap:3px;}',
+  '.rt-chip.sm{font-size:11.5px;padding:1px 5px;gap:3px;}',
+  '.rt-phase-actions{display:flex;gap:2px;flex-wrap:wrap;}',
+  '.rt-phase-next{flex:none;border-top:1px solid var(--dsw-alias-border-l2,#30343b);padding:6px 10px 8px;display:flex;flex-direction:column;gap:2px;min-width:0;background:var(--dsw-alias-bg-layer-1,#1d2026);}',
+  '.rt-phase-next-label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-phase-next-name{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+  '.rt-phase-next-reason{font-size:11.5px;line-height:1.35;color:var(--dsw-alias-label-secondary,#9aa0aa);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}',
+  '.rt-phase-footer-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;overflow:hidden;}',
+  '.rt-phase-empty{padding:8px 6px;font-size:11px;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
   '.rt-phase-chip{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;padding:2px 8px;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:999px;background:var(--dsw-alias-bg-layer-1,#1d2026);font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
   '.rt-content{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;}',
   '.rt-tabs{display:flex;gap:2px;padding:6px 10px 0;border-bottom:1px solid var(--dsw-alias-border-l2,#30343b);flex:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;position:sticky;top:0;z-index:10;background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-base,#16181d));}',
@@ -2401,6 +2847,81 @@ RT.css = [
   '.rt-osint-pre{margin:0;padding:7px 8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));background:var(--dsw-alias-markdown-code-block,rgba(127,127,127,.08));color:var(--dsw-alias-label-primary,currentColor);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}',
   '@container rt-root (max-width: 620px){.rt-osint-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:8px}.rt-osint-detail{width:100%;max-width:100%;border-left:0}.rt-osint-head,.rt-osint-toolbar,.rt-osint-stats{padding-left:8px;padding-right:8px}.rt-osint-row{grid-template-columns:minmax(70px,88px) minmax(0,1fr)}}',
   '@container rt-root (max-width: 420px){.rt-osint-grid{grid-template-columns:1fr}.rt-osint-search{flex:1 1 100%;max-width:none}.rt-osint-lookup{grid-template-columns:minmax(54px,84px) minmax(0,1fr);row-gap:1px}.rt-osint-lookup-result{grid-column:2;font-size:11.5px}.rt-osint-head-actions{width:100%}.rt-osint-stats{gap:6px}.rt-osint-detail-body{padding:9px 9px 16px}}',
+  /* OSINT dashboard: metrics, bar panels, tables and the detail modal. */
+  '.rt-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
+  '.rt-osint-scroll{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0;min-width:0;overflow:auto;padding:10px}',
+  '.rt-osint-scroll>*{flex:0 0 auto}',
+  '.rt-osint-count{font-size:11px;font-weight:400;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-osint-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:6px;min-width:0}',
+  '.rt-osint-metric{display:flex;flex-direction:column;gap:1px;min-width:0;padding:7px 9px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));border-radius:9px;background:var(--dsw-alias-card-fill,var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08)))}',
+  '.rt-osint-metric-value{font-size:18px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}',
+  '.rt-osint-metric-label{font-size:11.5px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,currentColor);overflow-wrap:anywhere}',
+  '.rt-osint-activity{display:flex;align-items:center;gap:8px;min-width:0;padding:0 1px}',
+  '.rt-osint-activity-label{flex:none;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-osint-spark{display:flex;align-items:flex-end;gap:2px;height:26px;flex:1 1 auto;min-width:0}',
+  '.rt-osint-spark-bar{flex:1 1 0;min-width:3px;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--rt-accent) 62%,transparent)}',
+  '.rt-osint-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}',
+  '.rt-osint-panel{display:flex;flex-direction:column;gap:6px;min-width:0;padding:8px 9px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));border-radius:10px;background:var(--dsw-alias-card-fill,var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08)))}',
+  '.rt-osint-panel-title{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-osint-bars{display:flex;flex-direction:column;gap:3px;min-width:0}',
+  '.rt-osint-bar{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px}',
+  '.rt-osint-bar-label{flex:0 0 76px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '.rt-osint-bar-track{flex:1 1 auto;height:6px;border-radius:3px;background:var(--dsw-alias-border-l1,rgba(127,127,127,.22));overflow:hidden}',
+  '.rt-osint-bar-fill{display:block;height:100%;border-radius:3px}',
+  '.rt-osint-bar-count{flex:none;min-width:18px;text-align:right;font-size:11px;font-variant-numeric:tabular-nums}',
+  '.rt-osint-news{display:flex;flex-direction:column;gap:3px;min-width:0}',
+  '.rt-osint-news-row{display:flex;align-items:center;gap:6px;min-width:0;padding:3px 4px;border:1px solid transparent;border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:11px;text-align:left;cursor:pointer}',
+  '.rt-osint-news-row:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12));border-color:var(--dsw-alias-border-l1,rgba(127,127,127,.24))}',
+  '.rt-osint-news-row:focus-visible{outline:2px solid var(--rt-accent);outline-offset:1px}',
+  '.rt-osint-news-target{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
+  '.rt-osint-news-time{flex:none;font-size:11.5px;color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-osint-block{min-width:0;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));border-radius:10px;background:var(--dsw-alias-card-fill,var(--dsw-alias-bg-layer-1,rgba(127,127,127,.08)));overflow:hidden}',
+  '.rt-osint-block-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:7px 9px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22))}',
+  '.rt-osint-block-title{margin:0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,currentColor);overflow-wrap:anywhere}',
+  '.rt-osint-block-note{flex:none;font-size:11.5px;color:var(--dsw-alias-label-tertiary,currentColor);font-variant-numeric:tabular-nums}',
+  '.rt-osint-tablewrap{max-width:100%;min-width:0;overflow-x:auto}',
+  '.rt-osint-table{width:100%;border-collapse:collapse;font-size:11.5px}',
+  '.rt-osint-table th{position:sticky;top:0;z-index:1;padding:4px 7px;border-bottom:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));background:var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1,#161921));text-align:left;font-weight:650;color:var(--dsw-alias-label-secondary,currentColor);white-space:nowrap}',
+  '.rt-osint-table td{padding:4px 7px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.16));vertical-align:top;overflow-wrap:anywhere}',
+  '.rt-osint-table tr:last-child td{border-bottom:0}',
+  '.rt-osint-table-row:hover td{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.08))}',
+  '.rt-osint-table-row[data-new="true"] td:first-child{box-shadow:inset 2px 0 0 var(--dsw-alias-state-warn-primary,#d4a017)}',
+  '.rt-osint-nowrap{white-space:nowrap}',
+  '.rt-osint-sort{display:inline-flex;align-items:center;gap:2px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:650;cursor:pointer}',
+  '.rt-osint-sort:hover{color:var(--dsw-alias-label-primary,currentColor)}',
+  '.rt-osint-sort:focus-visible{outline:2px solid var(--rt-accent);outline-offset:2px;border-radius:3px}',
+  '.rt-osint-sort-active{color:var(--rt-accent,var(--dsw-alias-brand-primary,#4f8cff))}',
+  '.rt-osint-sort-arrow{font-size:11.5px}',
+  '.rt-osint-cell-target{display:flex;align-items:center;gap:5px;min-width:0}',
+  '.rt-osint-target-btn{min-width:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}',
+  '.rt-osint-target-btn:hover .rt-osint-mono{text-decoration:underline}',
+  '.rt-osint-target-btn:focus-visible{outline:2px solid var(--rt-accent);outline-offset:1px;border-radius:3px}',
+  '.rt-osint-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;overflow-wrap:anywhere;word-break:break-word}',
+  '.rt-osint-kind-chip{display:inline-flex;align-items:center;padding:1px 6px;border:1px solid var(--rt-osint-kind,var(--rt-accent));border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}',
+  '.rt-osint-status{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}',
+  '.rt-osint-status[data-status="ok"]{color:var(--dsw-alias-state-success-primary,#2f9e6b)}',
+  '.rt-osint-status[data-status="partial"]{color:var(--dsw-alias-state-warn-primary,#d4a017)}',
+  '.rt-osint-status[data-status="error"]{color:var(--dsw-alias-state-error-primary,#e5484d)}',
+  '.rt-osint-status[data-status="idle"]{color:var(--dsw-alias-label-tertiary,currentColor)}',
+  '.rt-osint-link{padding:0;border:0;background:transparent;color:var(--dsw-alias-link,var(--rt-accent));font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}',
+  '.rt-osint-link:hover{text-decoration:underline}',
+  '.rt-osint-link:focus-visible{outline:2px solid var(--rt-accent);outline-offset:1px;border-radius:3px}',
+  '.rt-osint-select-wrap{display:inline-flex;min-width:0}',
+  '.rt-osint-select{flex:0 1 132px;min-width:104px;height:24px;padding:0 4px;font-size:11px}',
+  '.rt-osint-newonly[aria-pressed="true"]{border-color:var(--dsw-alias-state-warn-primary,#d4a017);color:var(--dsw-alias-state-warn-primary,#d4a017);font-weight:700}',
+  '.rt-osint-chip-strong{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}',
+  '.rt-osint-modal{position:absolute;inset:0;z-index:30;display:flex;align-items:stretch;justify-content:flex-end;min-width:0;background:rgba(0,0,0,.42)}',
+  '.rt-osint-modal-card{display:flex;flex-direction:column;width:min(560px,100%);max-width:100%;height:100%;min-width:0;background:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-base,#16181d));border-left:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.3));box-shadow:-14px 0 32px rgba(0,0,0,.28);color:var(--dsw-alias-label-primary,currentColor);font:inherit;font-size:12px;overflow:hidden}',
+  '.rt-osint-modal-card .rt-osint-detail-head{display:flex;align-items:center;gap:7px;min-width:0;padding:9px 8px 9px 11px;border-bottom:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.22));flex:none}',
+  '.rt-osint-modal-card .rt-osint-detail-close{margin-left:auto;width:28px;height:28px;border-radius:7px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}',
+  '.rt-osint-modal-card .rt-osint-detail-close:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.16))}',
+  '.rt-osint-modal-card .rt-osint-detail-close:focus-visible{outline:2px solid var(--rt-accent);outline-offset:1px}',
+  '.rt-osint-modal-card .rt-osint-detail-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:10px 11px 20px}',
+  '.rt-osint-modal-card .rt-osint-detail-target{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere;word-break:break-word}',
+  '.rt-osint-modal-card .rt-osint-detail-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;font-size:11.5px;color:var(--dsw-alias-label-secondary,currentColor)}',
+  '@container rt-root (max-width: 820px){.rt-osint-col-lg{display:none}.rt-osint-panels{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+  '@container rt-root (max-width: 620px){.rt-osint-panels{grid-template-columns:1fr}.rt-osint-col-md{display:none}.rt-osint-modal-card{width:100%}.rt-osint-block-note{display:none}}',
+  '@container rt-root (max-width: 420px){.rt-osint-scroll{padding:8px;gap:8px}.rt-osint-col-sm{display:none}.rt-osint-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-osint-bar-label{flex-basis:62px}.rt-osint-toolbar{gap:5px}.rt-osint-select,.rt-osint-search{flex:1 1 100%;max-width:none}.rt-osint-head-actions{width:100%}.rt-osint-modal-card .rt-osint-row{grid-template-columns:minmax(92px,104px) minmax(0,1fr)}.rt-osint-modal-card .rt-osint-row-label{font-size:11.5px}}',
   '@media (prefers-reduced-motion:reduce){.rt-osint *{transition:none!important;animation:none!important}}',
   /* ------------------------- workflow drawers ------------------------- */
   '.rt-banner.ok{color:var(--dsw-alias-label-primary,#e6e6e6);background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 12%,var(--dsw-alias-bg-layer-1,#1d2026));border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 38%,transparent);}',
@@ -2541,6 +3062,47 @@ RT.css = [
   '.rt-report-actions .rt-select{width:auto;max-width:100%;}',
   '.rt-report-reason{flex:1 1 150px;min-width:0;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);overflow-wrap:anywhere;}',
   '.rt-report-progress{font-size:11.5px;color:var(--rt-warn-text);}',
+  '.rt-report-dash{display:flex;flex-direction:column;gap:8px;padding:0 10px 12px;min-width:0;}',
+  '.rt-report-card{border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:9px;background:var(--dsw-alias-bg-layer-1,#1d2026);padding:8px 9px;display:flex;flex-direction:column;gap:6px;min-width:0;}',
+  '.rt-report-card-head{display:flex;align-items:center;gap:6px;min-width:0;}',
+  '.rt-report-card-title{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-report-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;}',
+  '.rt-report-kv{display:grid;grid-template-columns:minmax(64px,88px) minmax(0,1fr);gap:2px 8px;font-size:11.5px;min-width:0;}',
+  '.rt-report-kv dt{color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-report-kv dd{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}',
+  '.rt-report-kv dd.wrap{white-space:normal;line-height:1.35;}',
+  '.rt-report-sev{display:flex;flex-direction:column;gap:4px;min-width:0;}',
+  '.rt-report-sev-row{display:grid;grid-template-columns:minmax(52px,72px) minmax(0,1fr) 26px;align-items:center;gap:6px;font-size:11px;min-width:0;}',
+  '.rt-report-sev-label{color:var(--dsw-alias-label-secondary,#9aa0aa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+  '.rt-report-sev-track{height:6px;border-radius:999px;background:var(--dsw-alias-bg-layer-2,#252932);overflow:hidden;}',
+  '.rt-report-sev-fill{display:block;height:100%;border-radius:999px;}',
+  '.rt-report-sev-num{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;}',
+  '.rt-report-dims{display:flex;flex-wrap:wrap;gap:4px;}',
+  '.rt-report-stat{display:flex;align-items:baseline;gap:5px;padding:3px 7px;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:7px;background:var(--dsw-alias-bg-layer-2,#252932);font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);min-width:0;}',
+  '.rt-report-stat strong{font-size:12px;color:var(--dsw-alias-label-primary,#e6e6e6);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}',
+  '.rt-report-topo{position:relative;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:7px;background:var(--dsw-alias-bg-base,#16181d);overflow:hidden;min-height:84px;}',
+  '.rt-report-topo svg{display:block;width:100%;height:auto;max-height:150px;}',
+  '.rt-report-topo-empty{padding:20px 10px;text-align:center;font-size:11px;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-report-format-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0;}',
+  '.rt-report-format{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:6px 7px;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:7px;background:var(--dsw-alias-bg-layer-2,#252932);color:inherit;font-size:11px;text-align:left;cursor:pointer;min-width:0;width:100%;}',
+  '.rt-report-format:hover{border-color:var(--dsw-alias-border-l1,#3a3f48);}',
+  '.rt-report-format:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:-2px;}',
+  '.rt-report-format[data-selected="true"]{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary,#4f8cff) 55%,transparent);background:color-mix(in srgb,var(--dsw-alias-brand-primary,#4f8cff) 12%,var(--dsw-alias-bg-layer-2,#252932));}',
+  '.rt-report-format[data-status="ready"] .rt-report-format-state{color:var(--rt-ok-text);}',
+  '.rt-report-format[data-status="pending"] .rt-report-format-state{color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-report-format[data-status="locked"] .rt-report-format-state{color:var(--rt-warn-text);}',
+  '.rt-report-format-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.04em;}',
+  '.rt-report-format-state{font-size:11.5px;white-space:nowrap;}',
+  '.rt-report-format-size{font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}',
+  '.rt-report-check{display:flex;align-items:center;gap:6px;font-size:11.5px;min-width:0;}',
+  '.rt-report-check .rt-report-check-icon{display:inline-flex;width:15px;height:15px;flex:none;align-items:center;justify-content:center;border-radius:999px;}',
+  '.rt-report-check[data-ok="true"] .rt-report-check-icon{color:var(--rt-ok-text);background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 18%,transparent);}',
+  '.rt-report-check[data-ok="false"] .rt-report-check-icon{color:var(--rt-warn-text);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 18%,transparent);}',
+  '.rt-report-check span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+  '.rt-report-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}',
+  '.rt-report-badge.ok{color:var(--rt-ok-text);border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 45%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-success-primary,#2f9e6b) 14%,transparent);}',
+  '.rt-report-badge.warn{color:var(--rt-warn-text);border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 45%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#e0a030) 14%,transparent);}',
+  '.rt-report-actions .rt-report-reason{flex:1 1 100%;font-size:11.5px;line-height:1.35;color:var(--dsw-alias-label-secondary,#9aa0aa);min-width:0;}',
   '.rt-asset-card{cursor:pointer;transition:border-color 120ms ease,background 120ms ease;}',
   '.rt-asset-card:hover{border-color:color-mix(in srgb,var(--rt-accent) 45%,var(--dsw-alias-border-l2,#30343b));}',
   '.rt-asset-card:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7aa2ff);outline-offset:1px;}',
@@ -2557,8 +3119,49 @@ RT.css = [
   '.rt-team-deps{display:flex;flex-direction:column;gap:3px;min-width:0;}',
   '.rt-team-reasons{display:flex;flex-direction:column;gap:2px;min-width:0;}',
   '.rt-team-deliverable{overflow-wrap:anywhere;}',
+  /* Kanban board, filters, owner matrix and bubble chart */
+  '.rt-team-filterbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end;margin-top:6px;min-width:0;}',
+  '.rt-team-filter{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);min-width:0;}',
+  '.rt-team-filter-search{grid-column:1/-1;}',
+  '.rt-team-filter .rt-input,.rt-team-filter .rt-select{font-size:11.5px;min-width:0;}',
+  '.rt-team-filterbar>.rt-btn{align-self:end;}',
+  '.rt-team-board{display:grid;grid-template-columns:repeat(5,minmax(142px,1fr));gap:7px;margin-top:8px;align-items:start;min-width:0;}',
+  '.rt-team-column{border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#1d2026) 72%,transparent);min-width:0;display:flex;flex-direction:column;}',
+  '.rt-team-column-head{display:flex;align-items:center;gap:5px;padding:5px 7px;border-bottom:1px solid var(--dsw-alias-border-l1,#30343b);font-size:11.5px;min-width:0;}',
+  '.rt-team-column-head strong{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;}',
+  '.rt-team-column-body{display:flex;flex-direction:column;gap:6px;padding:6px;min-height:34px;min-width:0;}',
+  '.rt-team-column-empty{font-size:11.5px;padding:6px 2px;text-align:center;}',
+  '.rt-team-task{cursor:pointer;}',
+  '.rt-team-task:hover{background:var(--dsw-alias-bg-layer-2,#252932);}',
+  '.rt-team-task:focus-visible,.rt-team-bubble:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f8cff);outline-offset:1px;}',
+  '.rt-team-task[data-stuck="true"]{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 52%,transparent);}',
+  '.rt-team-id{color:var(--dsw-alias-label-tertiary,#858e9d);flex:none;}',
+  '.rt-team-owner[data-unassigned="true"]{border-style:dashed;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '.rt-team-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:5px;min-width:0;}',
+  '.rt-team-metric{display:flex;flex-direction:column;gap:1px;padding:4px 6px;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:7px;background:var(--dsw-alias-bg-layer-1,#1d2026);min-width:0;}',
+  '.rt-team-metric>b{font-size:13px;font-variant-numeric:tabular-nums;}',
+  '.rt-team-metric>span{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-secondary,#9aa0aa);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+  '.rt-team-metric>em{font-style:normal;font-size:11.5px;color:var(--dsw-alias-label-tertiary,#858e9d);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;}',
+  '.rt-team-metric[data-tone="danger"]{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary,#e5484d) 50%,transparent);color:var(--rt-err-text);}',
+  '.rt-team-owners{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px;font-size:11.5px;min-width:0;}',
+  '.rt-team-owner-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:999px;background:var(--dsw-alias-bg-layer-1,#1d2026);min-width:0;max-width:100%;}',
+  '.rt-team-avatar{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:color-mix(in srgb,var(--rt-accent) 22%,var(--dsw-alias-bg-layer-2,#252932));color:var(--dsw-alias-label-primary,#eef0f4);font-size:11.5px;font-weight:700;flex:none;}',
+  '.rt-team-owner-name{font-weight:600;overflow-wrap:anywhere;min-width:0;}',
+  '.rt-team-chart-hint{font-size:11.5px;line-height:1.45;margin-bottom:5px;overflow-wrap:anywhere;}',
+  '.rt-team-chart-wrap{border:1px solid var(--dsw-alias-border-l2,#30343b);border-radius:8px;background:var(--dsw-alias-bg-layer-1,#1d2026);padding:4px;min-width:0;}',
+  '.rt-team-chart{display:block;width:100%;height:auto;max-height:270px;}',
+  '.rt-team-bubble{cursor:pointer;outline:none;}',
+  '.rt-team-bubble circle{transition:stroke-width .12s ease-out;}',
+  '.rt-team-bubble:hover circle,.rt-team-bubble:focus-visible circle{stroke-width:2.5;}',
+  '.rt-team-chart-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--dsw-alias-label-secondary,#9aa0aa);padding:5px 3px 2px;min-width:0;}',
+  '.rt-team-legend-item{display:inline-flex;align-items:center;gap:4px;min-width:0;}',
+  '.rt-team-legend-swatch{width:9px;height:9px;border-radius:999px;flex:none;}',
+  '.rt-team-legend-dashed{background:transparent;border:1px dashed var(--dsw-alias-state-warn-primary,#e0a030);}',
+  '.rt-team-empty{display:flex;flex-direction:column;gap:3px;padding:10px 4px;font-size:12px;color:var(--dsw-alias-label-secondary,#9aa0aa);}',
+  '@container rt-root (max-width: 820px){.rt-team-board{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-team-filterbar{grid-template-columns:repeat(3,minmax(0,1fr))}.rt-team-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-team-chart{max-height:none}}',
+  '@container rt-root (max-width: 420px){.rt-team-board{grid-template-columns:1fr}.rt-team-filterbar{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-team-filter-search{grid-column:1/-1}.rt-team-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-team-column-head strong{white-space:normal}.rt-team-chart-wrap{overflow-x:auto}.rt-team-chart{min-width:520px}}',
   '@container rt-root (max-width: 820px){.rt-team-counts{grid-template-columns:repeat(3,minmax(0,1fr))}.rt-audit-grid,.rt-asset-grid{grid-template-columns:1fr}.rt-audit-toolbar .rt-select{flex:1 1 110px}}',
-  '@container rt-root (max-width: 420px){.rt-team-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-report-actions{padding:7px 8px}.rt-report-actions .rt-btn,.rt-report-actions .rt-select{flex:1 1 auto}.rt-audit-head{padding:7px 8px}.rt-audit-exports{width:100%}.rt-audit-exports .rt-btn{flex:1 1 auto;justify-content:center}.rt-audit-toolbar .rt-input,.rt-audit-toolbar .rt-select{flex:1 1 100%;width:100%}.rt-asset-field,.rt-audit-field{grid-template-columns:78px minmax(0,1fr)}.rt-activity-showall{min-height:30px}}',
+  '@container rt-root (max-width: 420px){.rt-team-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-phasebar{display:none!important}.rt-report-grid2{grid-template-columns:1fr}.rt-report-format-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-report-kv{grid-template-columns:minmax(84px,96px) minmax(0,1fr)}.rt-report-kv dt{white-space:normal;line-height:1.25}.rt-report-dash{padding:0 8px 10px}.rt-report-actions{padding:7px 8px}.rt-report-actions .rt-btn,.rt-report-actions .rt-select{flex:1 1 auto}.rt-audit-head{padding:7px 8px}.rt-audit-exports{width:100%}.rt-audit-exports .rt-btn{flex:1 1 auto;justify-content:center}.rt-audit-toolbar .rt-input,.rt-audit-toolbar .rt-select{flex:1 1 100%;width:100%}.rt-asset-field,.rt-audit-field{grid-template-columns:78px minmax(0,1fr)}.rt-activity-showall{min-height:30px}}',
 
 ].join('\n')
 
@@ -5845,7 +6448,16 @@ RT.components.StatusBar = function (props) {
 
 RT.components.PhaseStepper = function (props) {
   var s = props.snapshot || {}
-  var phases = s.phases || []
+  var lang = props.lang
+  var phases = Array.isArray(s.phases) ? s.phases.slice() : []
+  var runs = Array.isArray(s.toolRuns) ? s.toolRuns : []
+  var findings = Array.isArray(s.findings)
+    ? s.findings
+    : (Array.isArray(s.nodes) ? s.nodes : []).filter(function (node) { return node && node.type === 'finding' })
+  var coverage = s.coverage || {}
+  var assets = Array.isArray(s.assets) ? s.assets : []
+  var evidenceCount = Number(s.evidence && s.evidence.count) || 0
+  var nextPhase = s.nextPhase || null
   // The reason modal is shared by the skip and block controls. Both statuses
   // are limitations in the final report, so the Host requires a reason.
   var reasonHook = RT.React.useState(null)
@@ -5860,6 +6472,9 @@ RT.components.PhaseStepper = function (props) {
   var busyHook = RT.React.useState(false)
   var busy = busyHook[0]
   var setBusy = busyHook[1]
+  var completedHook = RT.React.useState(false)
+  var showCompleted = completedHook[0]
+  var setShowCompleted = completedHook[1]
 
   function openReason(phase, status) {
     setReason({ phaseId: phase.id, status: status })
@@ -5898,54 +6513,202 @@ RT.components.PhaseStepper = function (props) {
     })
   }
 
-  return h20('aside', { className: 'rt-phasebar' },
+  phases.sort(function (a, b) {
+    var left = Number(a && a.order)
+    var right = Number(b && b.order)
+    if (!isFinite(left)) left = 99
+    if (!isFinite(right)) right = 99
+    return left - right
+  })
+
+  var groups = { active: [], blocked: [], pending: [], completed: [] }
+  var closedCount = 0
+  var skippedCount = 0
+  phases.forEach(function (phase) {
+    if (!phase || !phase.id) return
+    var status = phase.status || 'pending'
+    if (status === 'done') { closedCount += 1; groups.completed.push(phase); return }
+    if (status === 'skipped') { closedCount += 1; skippedCount += 1; groups.completed.push(phase); return }
+    if (status === 'running') { groups.active.push(phase); return }
+    if (status === 'blocked') { groups.blocked.push(phase); return }
+    groups.pending.push(phase)
+  })
+  var total = phases.length
+  var percent = total ? Math.round((closedCount / total) * 100) : 0
+
+  function countRuns(phaseId) {
+    var count = 0
+    runs.forEach(function (run) { if (run && run.phase === phaseId) count += 1 })
+    return count
+  }
+
+  function countFindings(phaseId) {
+    var count = 0
+    findings.forEach(function (item) { if (item && item.phase === phaseId) count += 1 })
+    return count
+  }
+
+  function durationOf(phase) {
+    if (phase.status === 'running' && phase.startedAt) return RT.fmt.duration(Date.now() - Date.parse(phase.startedAt))
+    if (phase.endedAt && phase.startedAt) return RT.fmt.duration(Date.parse(phase.endedAt) - Date.parse(phase.startedAt))
+    return ''
+  }
+
+  function iconFor(status) {
+    if (status === 'done') return 'check'
+    if (status === 'running') return 'play'
+    if (status === 'blocked') return 'x'
+    if (status === 'skipped') return 'chevron'
+    return 'dot'
+  }
+
+  function reasonOf(phase) {
+    var text = String(phase.note || phase.reason || '').trim()
+    return text
+  }
+
+  function phaseRow(phase) {
+    var status = phase.status || 'pending'
+    var isActive = status === 'running'
+    var tools = countRuns(phase.id)
+    var found = countFindings(phase.id)
+    var duration = durationOf(phase)
+    var meta = [t20(lang, 'phase.status.' + status)]
+    // The active card renders duration/tools/findings as dedicated rows and
+    // chips below, so its one-line meta stays short enough for the rail.
+    if (!isActive && duration) meta.push(duration)
+    var label = t20(lang, 'phase.' + phase.id) + ' — ' + t20(lang, 'phase.status.' + status)
+    var body = h20('span', { className: 'rt-phase-body' },
+      h20('span', { className: 'rt-phase-line' },
+        h20('span', { className: 'rt-phase-icon', 'data-status': status }, isActive ? h20(RT.Icon, { name: iconFor(status), size: 12 }) : null),
+        h20('span', { className: 'rt-phase-name' }, t20(lang, 'phase.' + phase.id)),
+        found ? h20('span', { className: 'rt-phase-count', title: t20(lang, 'phase.findingsShort', { n: found }) }, String(found)) : null,
+      ),
+      h20('span', { className: 'rt-phase-meta' }, meta.join(' · ')),
+    )
+    return h20('div', { key: phase.id, className: 'rt-phase-entry' },
+      h20('button', {
+        type: 'button',
+        className: 'rt-phase',
+        'data-status': status,
+        'data-current': isActive ? 'true' : undefined,
+        'aria-pressed': props.filter === phase.id,
+        'aria-current': isActive ? 'step' : undefined,
+        'aria-label': label,
+        onClick: function () { props.onFilter(props.filter === phase.id ? null : phase.id) },
+        title: label,
+      }, body),
+      (status === 'blocked' || status === 'skipped') && reasonOf(phase)
+        ? h20('div', { className: 'rt-phase-reason', 'data-status': status, title: reasonOf(phase) },
+          h20(RT.Icon, { name: status === 'blocked' ? 'x' : 'chevron', size: 11 }),
+          h20('span', null, reasonOf(phase)))
+        : null,
+      isActive ? h20('div', { className: 'rt-phase-detail' },
+        h20('div', { className: 'rt-phase-detail-meta' },
+          phase.startedAt ? h20('span', { title: t20(lang, 'phase.startedAt') }, t20(lang, 'phase.startedAt') + ' ' + RT.fmt.time(phase.startedAt)) : null,
+          duration ? h20('span', null, t20(lang, 'phase.duration') + ' ' + duration) : null,
+        ),
+        h20('div', { className: 'rt-phase-chips' },
+          h20('span', { className: 'rt-chip sm', title: t20(lang, 'phase.tools') }, t20(lang, 'phase.toolsShort', { n: tools })),
+          h20('span', { className: 'rt-chip sm', title: t20(lang, 'findings.title') }, t20(lang, 'phase.findingsShort', { n: found })),
+          h20('span', { className: 'rt-chip sm', title: t20(lang, 'phase.coverage') }, t20(lang, 'phase.coverageShort', { n: Math.round(Number(coverage.percent) || 0) })),
+        ),
+        h20('div', { className: 'rt-phase-actions' },
+          h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { props.onSetPhase(phase.id, 'done') }, title: t20(lang, 'phase.setDone'), ariaLabel: t20(lang, 'phase.setDone') }, h20(RT.Icon, { name: 'check' }), t20(lang, 'phase.setDone')),
+          h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'skipped') }, title: t20(lang, 'phase.skip'), ariaLabel: t20(lang, 'phase.skip') }, h20(RT.Icon, { name: 'chevron' }), t20(lang, 'phase.skip')),
+          h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'blocked') }, title: t20(lang, 'phase.block'), ariaLabel: t20(lang, 'phase.block') }, h20(RT.Icon, { name: 'x' }), t20(lang, 'phase.block')),
+        ),
+      ) : null,
+    )
+  }
+
+  function groupHead(key, icon, count, open, onToggle) {
+    var label = t20(lang, 'phase.group.' + key)
+    return h20('button', {
+      type: 'button',
+      className: 'rt-phase-group-head',
+      'data-group': key,
+      'data-open': open ? 'true' : 'false',
+      'aria-expanded': onToggle ? open : undefined,
+      'aria-label': label + ' · ' + count,
+      onClick: onToggle || undefined,
+    },
+      h20('span', { className: 'rt-phase-group-icon', 'data-status': key }, h20(RT.Icon, { name: icon, size: 11 })),
+      h20('span', { className: 'rt-phase-group-label' }, label),
+      h20('span', { className: 'rt-phase-group-count' }, String(count)),
+      onToggle ? h20('span', { className: 'rt-phase-caret' }, h20(RT.Icon, { name: 'chevron', size: 11 })) : null,
+    )
+  }
+
+  var doneNames = groups.completed.map(function (phase) {
+    return t20(lang, 'phase.' + phase.id) + (phase.status === 'skipped' ? ' (' + t20(lang, 'phase.status.skipped') + ')' : '')
+  })
+
+  return h20('aside', { className: 'rt-phasebar', 'aria-label': t20(lang, 'phase.title') },
     h20('div', { className: 'rt-phasebar-head' },
-      t20(props.lang, 'phase.title'),
+      h20('span', { className: 'rt-phasebar-title' }, t20(lang, 'phase.title')),
+      h20('span', { className: 'rt-phasebar-count', title: t20(lang, 'phase.progressLabel') }, closedCount + '/' + (total || 9)),
       h20('span', { className: 'rt-spacer' }),
       props.filter ? h20('button', {
         type: 'button',
         className: 'rt-btn sm ghost',
         onClick: function () { props.onFilter(null) },
-        title: t20(props.lang, 'phase.clearFilter'),
+        title: t20(lang, 'phase.clearFilter'),
+        'aria-label': t20(lang, 'phase.clearFilter'),
       }, h20(RT.Icon, { name: 'x' })) : null,
     ),
+    h20('div', { className: 'rt-phase-progress' },
+      typeof RT.Progress === 'function'
+        ? h20(RT.Progress, { value: percent, title: t20(lang, 'phase.progressLabel') + ' ' + closedCount + '/' + (total || 9) })
+        : h20('div', { className: 'rt-progress', role: 'progressbar', 'aria-valuenow': percent, title: t20(lang, 'phase.progressLabel') },
+          h20('span', { style: { width: percent + '%' } })),
+      h20('div', { className: 'rt-phase-progress-text' },
+        h20('span', null, t20(lang, 'phase.progress', { done: closedCount, total: total || 9 })),
+        skippedCount ? h20('span', { className: 'rt-phase-progress-skip' }, t20(lang, 'phase.skippedCount', { n: skippedCount })) : null,
+      ),
+    ),
     h20('div', { className: 'rt-phases' },
-      phases.map(function (phase) {
-        var tools = (phase.tools || []).slice(-3)
-        var meta = []
-        if (phase.status === 'running' && phase.startedAt) {
-          meta.push(RT.fmt.duration(Date.now() - Date.parse(phase.startedAt)))
-        } else if (phase.endedAt && phase.startedAt) {
-          meta.push(RT.fmt.duration(Date.parse(phase.endedAt) - Date.parse(phase.startedAt)))
-        }
-        if (tools.length) meta.push(tools.join(', '))
-        return h20('div', { key: phase.id },
-          h20('button', {
-            type: 'button',
-            className: 'rt-phase',
-            'data-status': phase.status,
-            'aria-pressed': props.filter === phase.id,
-            'aria-current': phase.status === 'running' ? 'step' : undefined,
-            'aria-label': t20(props.lang, 'phase.' + phase.id) + ' — ' + t20(props.lang, 'phase.status.' + phase.status),
-            onClick: function () { props.onFilter(props.filter === phase.id ? null : phase.id) },
-            title: t20(props.lang, 'phase.' + phase.id) + ' — ' + t20(props.lang, 'phase.status.' + phase.status),
-          },
-            h20('span', { className: 'rt-phase-dot ' + phase.status }),
-            h20('span', { className: 'rt-phase-body' },
-              h20('div', { className: 'rt-phase-name' }, t20(props.lang, 'phase.' + phase.id)),
-              h20('div', { className: 'rt-phase-meta' },
-                t20(props.lang, 'phase.status.' + phase.status),
-                meta.length ? ' · ' + meta.join(' · ') : '',
-              ),
-            ),
-          ),
-          phase.status === 'running' ? h20('div', { className: 'rt-row', style: { gap: 4, padding: '0 7px 5px 22px' } },
-            h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { props.onSetPhase(phase.id, 'done') }, title: t20(props.lang, 'phase.setDone') }, h20(RT.Icon, { name: 'check' }), t20(props.lang, 'phase.setDone')),
-            h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'skipped') }, title: t20(props.lang, 'phase.skip') }, h20(RT.Icon, { name: 'chevron' }), t20(props.lang, 'phase.skip')),
-            h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'blocked') }, title: t20(props.lang, 'phase.block') }, h20(RT.Icon, { name: 'x' }), t20(props.lang, 'phase.block')),
-          ) : null,
+      groups.active.length
+        ? h20('div', { className: 'rt-phase-group', 'data-group': 'active' },
+          groupHead('active', 'play', groups.active.length, true, null),
+          groups.active.map(phaseRow),
         )
-      }),
+        : null,
+      groups.blocked.length
+        ? h20('div', { className: 'rt-phase-group', 'data-group': 'blocked' },
+          groupHead('blocked', 'x', groups.blocked.length, true, null),
+          groups.blocked.map(phaseRow),
+        )
+        : null,
+      groups.pending.length
+        ? h20('div', { className: 'rt-phase-group', 'data-group': 'pending' },
+          groupHead('pending', 'dot', groups.pending.length, true, null),
+          groups.pending.map(phaseRow),
+        )
+        : null,
+      groups.completed.length
+        ? h20('div', { className: 'rt-phase-group', 'data-group': 'completed' },
+          groupHead('completed', 'check', groups.completed.length, showCompleted, function () { setShowCompleted(!showCompleted) }),
+          showCompleted
+            ? groups.completed.map(phaseRow)
+            : h20('div', { className: 'rt-phase-summary', title: doneNames.join(', ') },
+              t20(lang, 'phase.completedSummary', { done: groups.completed.length, skipped: skippedCount }),
+            ),
+        )
+        : null,
+      !phases.length ? h20('div', { className: 'rt-phase-empty' }, t20(lang, 'phase.empty')) : null,
+    ),
+    h20('div', { className: 'rt-phase-next', 'data-rt-phase': 'next' },
+      h20('span', { className: 'rt-phase-next-label' }, t20(lang, 'phase.nextAction')),
+      h20('strong', { className: 'rt-phase-next-name' },
+        nextPhase && nextPhase.id ? t20(lang, 'phase.' + nextPhase.id) : (phases.every(function (phase) { return phase.status === 'done' || phase.status === 'skipped' }) ? t20(lang, 'phase.nextNone') : (String(lang || '').toLowerCase().startsWith('ru') ? 'Выберите открытую фазу' : 'Select an open phase'))),
+      nextPhase && nextPhase.reason
+        ? h20('span', { className: 'rt-phase-next-reason', title: nextPhase.reason }, nextPhase.reason)
+        : null,
+      h20('div', { className: 'rt-phase-footer-chips' },
+        h20('span', { className: 'rt-chip sm', title: t20(lang, 'evidence.title') }, evidenceCount + ' ' + t20(lang, 'phase.evidenceShort')),
+        h20('span', { className: 'rt-chip sm', title: t20(lang, 'assets.title') }, assets.length + ' ' + t20(lang, 'phase.assetsShort')),
+      ),
     ),
     reason ? h20(RT.Modal, {
       title: t20(props.lang, 'phase.skipTitle'),
@@ -7991,6 +8754,8 @@ RT.components.CompletionCard = function (props) {
   var completion = snapshot.completion || {}
   var complete = completion.complete === true
   var canComplete = completion.canComplete === true
+  var canSignOff = completion.canSignOff === true
+  var finishAllowed = canComplete || canSignOff
   var openPhases = completionOpenPhases(completion)
   var findings = completionCount(completion.findings)
   var verified = completionCount(completion.verifiedFindings)
@@ -8004,10 +8769,15 @@ RT.components.CompletionCard = function (props) {
   var setNote = noteHook[1]
 
   function finish() {
-    if (busy || complete || !canComplete) return
+    if (busy || complete || !finishAllowed) return
     setBusy(true)
     setNote(null)
-    Promise.resolve(props.act('completeEngagement', { formats: ['md', 'html', 'pdf', 'docx', 'json'] })).then(function (response) {
+    var formats = ['md', 'html', 'pdf', 'docx', 'json']
+    Promise.resolve(props.act('signOff', { requiredFormats: formats })).then(function (signed) {
+      var signedValue = signed && signed.result ? signed.result : null
+      if (signedValue && signedValue.ok === false) throw new Error(signedValue.error || signedValue.message || 'Report sign-off failed.')
+      return props.act('completeEngagement', { formats: formats })
+    }).then(function (response) {
       var value = response && response.result ? response.result : null
       setBusy(false)
       setNote({ kind: 'ok', text: value && value.message ? String(value.message) : props.t('completion.success') })
@@ -8043,12 +8813,12 @@ RT.components.CompletionCard = function (props) {
       h30(RT.Btn, {
         size: 'sm',
         variant: complete ? 'default' : 'primary',
-        disabled: busy || complete || !canComplete,
+        disabled: busy || complete || !finishAllowed,
         onClick: finish,
         title: props.t('completion.finish'),
       }, busy ? props.t('completion.finishing') : props.t('completion.finish')),
       complete ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.alreadyComplete')) : null,
-      !complete && !canComplete ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishBlocked')) : null,
+      !complete && !finishAllowed ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishBlocked')) : null,
     ),
     h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishHint')),
     note ? h30('div', {
@@ -8062,78 +8832,357 @@ RT.components.ReportPanel = function (props) {
   var s = props.snapshot || {}
   var report = s.report || {}
   var engagement = s.engagement || {}
+  var scope = engagement.scope || {}
   var completion = s.completion || {}
+  var coverage = s.coverage || {}
+  var assessment = coverage.assessment || {}
+  var evidence = s.evidence || {}
+  var phases = Array.isArray(s.phases) ? s.phases : []
+  var nodes = Array.isArray(s.nodes) ? s.nodes : []
+  var findings = Array.isArray(s.findings)
+    ? s.findings
+    : nodes.filter(function (node) { return node && node.type === 'finding' })
   var reportFinal = report.final === true
   var reportDraft = report.draft === true
   var reportTone = reportFinal ? 'default' : 'neutral'
-  /* A completed engagement already owns its final report set. Generating again
-     would mint a second final set, so the action is demoted to a state chip and
-     an explicit download of the existing set. Draft generation stays available
-     while the engagement is still open. */
+  /* A completed engagement already owns its final report set. Regeneration is
+     locked, but generation stays visible and explains the lock; exports and
+     downloads remain available. */
   var engagementComplete = engagement.status === 'completed' || completion.complete === true
   var finalReady = reportFinal || engagementComplete
   /* The completion card owns the single primary CTA while Finish is available;
      report generation then stays a secondary draft action. */
   var finishOwnsPrimary = !finalReady && completion.canComplete === true
-  var hasEngagement = Boolean(engagement.id || engagement.name || engagement.status || report.lastId || (Array.isArray(s.phases) && s.phases.length > 0))
+  var hasEngagement = Boolean(engagement.id || engagement.name || engagement.status || report.lastId || phases.length > 0)
   var latestHref = report.lastId
     ? '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(report.lastId)
     : ''
-  var formatHook = RT.React.useState('md')
+  var formatHook = RT.React.useState(report.lastFormat || 'md')
   var format = formatHook[0]
   var setFormat = formatHook[1]
   var listHook = RT.React.useState([])
   var list = listHook[0]
   var setList = listHook[1]
   var reportFiles = Array.isArray(report.files) ? report.files : []
-  var busyHook = RT.React.useState(false)
+  var busyHook = RT.React.useState('')
   var busy = busyHook[0]
   var setBusy = busyHook[1]
   var noteHook = RT.React.useState(null)
   var note = noteHook[0]
   var setNote = noteHook[1]
+  var buildHook = RT.React.useState(null)
+  var buildInfo = buildHook[0]
+  var setBuildInfo = buildHook[1]
+
+  function num(value, fallback) {
+    var parsed = Number(value)
+    return isFinite(parsed) ? parsed : (fallback || 0)
+  }
+
+  function severityColor(severity) {
+    return typeof RT.severityVar === 'function' ? RT.severityVar(severity) : 'currentColor'
+  }
+
+  function typeColor(type) {
+    return typeof RT.typeVar === 'function' ? RT.typeVar(type) : 'currentColor'
+  }
+
+  function saveHref(href) {
+    if (!href || typeof document === 'undefined' || typeof document.createElement !== 'function') return
+    try {
+      var anchor = document.createElement('a')
+      anchor.href = href
+      anchor.download = ''
+      anchor.rel = 'noopener noreferrer'
+      if (typeof anchor.click === 'function') anchor.click()
+    } catch (error) {
+      /* the visible download link stays available */
+    }
+  }
 
   function loadList() {
+    if (!RT.api) return
     RT.api('/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId))
-      .then(function (result) { setList(result.reports || []) })
+      .then(function (result) { setList((result && result.reports) || []) })
       .catch(function () { setList([]) })
   }
   RT.React.useEffect(function () { loadList() }, [report.lastId])
+  RT.React.useEffect(function () {
+    if (!RT.api) return
+    RT.api('/dsh-redteam/health').then(function (health) {
+      if (health && health.build) setBuildInfo(health.build)
+      else if (health && health.version) setBuildInfo({ version: health.version, revision: health.revision })
+    }).catch(function () {})
+  }, [])
+
+  function fail(error) {
+    setBusy('')
+    setNote({ kind: 'error', text: String(error && error.message ? error.message : error) })
+  }
 
   function generate() {
     if (busy || finalReady) return
-    setBusy(true)
+    setBusy('report')
     setNote(null)
     props.act('generateReport', { format: format, lang: props.lang }).then(function (response) {
-      setBusy(false)
+      setBusy('')
       var value = response ? response.result : null
+      if (value && value.build) setBuildInfo(value.build)
       setNote({ kind: 'ok', text: value && value.file ? props.t('toast.reportReady') + ': ' + value.file : props.t('toast.reportReady') })
       loadList()
-    }).catch(function (error) { setBusy(false); setNote({ kind: 'error', text: String(error.message || error) }) })
+    }).catch(fail)
   }
 
   function exportBundle() {
     if (busy) return
-    setBusy(true)
+    setBusy('bundle')
     setNote(null)
     props.act('exportBundle', {}).then(function (response) {
-      setBusy(false)
+      setBusy('')
       var value = response ? response.result : null
       var text = value && value.file ? props.t('toast.bundleReady') + ': ' + value.file : props.t('toast.bundleReady')
       if (value && value.entries) text += ' · ' + value.entries + ' files · ' + RT.fmt.bytes(value.bytes)
       setNote({ kind: 'ok', text: text })
-    }).catch(function (error) { setBusy(false); setNote({ kind: 'error', text: String(error.message || error) }) })
+    }).catch(fail)
   }
 
+  function exportSarif() {
+    if (busy) return
+    setBusy('sarif')
+    setNote(null)
+    props.act('sarifExport', {}).then(function (response) {
+      setBusy('')
+      var value = response ? response.result : null
+      var text = props.t('report.sarifDone')
+      if (value && value.count !== undefined) text += ' · ' + value.count + ' ' + props.t('findings.title')
+      if (value && value.file) text += ' · ' + value.file
+      if (value && value.bytes) text += ' · ' + RT.fmt.bytes(value.bytes)
+      setNote({ kind: 'ok', text: text })
+    }).catch(fail)
+  }
+
+  function exportEvidence() {
+    if (busy) return
+    setBusy('evidence')
+    setNote(null)
+    var href = '/dsh-redteam/evidence/package?sessionId=' + encodeURIComponent(props.sessionId)
+    props.act('evidencePackage').then(function (response) {
+      setBusy('')
+      var value = response ? response.result : null
+      var text = props.t('report.evidenceReady')
+      if (value && value.count !== undefined) text += ' · ' + value.count + ' ' + props.t('phase.evidenceShort')
+      if (value && value.bytes) text += ' · ' + RT.fmt.bytes(value.bytes)
+      setNote({ kind: 'ok', text: text })
+      saveHref(href)
+    }).catch(fail)
+  }
+
+  /* ----------------------------- snapshot data ---------------------------- */
+  var targets = Array.isArray(scope.targets) ? scope.targets : []
+  var domains = Array.isArray(scope.domains) ? scope.domains : []
+  var cidrs = Array.isArray(scope.cidrs) ? scope.cidrs : []
+  var exclusions = Array.isArray(scope.exclusions) ? scope.exclusions : []
+  var build = buildInfo || report.build || null
+  var buildText = build
+    ? [build.version ? 'v' + build.version : '', build.revision || '', build.digest ? String(build.digest).slice(0, 8) : ''].filter(Boolean).join(' · ')
+    : props.t('report.noBuild')
+  var reportDate = report.lastAt || engagement.finishedAt || report.generatedAt || null
+
+  var sevOrder = ['critical', 'high', 'medium', 'low', 'info']
+  var sevCounts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 }
+  findings.forEach(function (finding) {
+    var severity = RT.fmt.severity(finding)
+    sevCounts[severity] = (sevCounts[severity] || 0) + 1
+  })
+  var sevMax = 1
+  sevOrder.forEach(function (severity) { if (sevCounts[severity] > sevMax) sevMax = sevCounts[severity] })
+  var statusKeys = ['unverified', 'verified', 'exploited', 'reported']
+  var statusCounts = {}
+  statusKeys.forEach(function (key) { statusCounts[key] = 0 })
+  findings.forEach(function (finding) {
+    var status = String((finding && finding.status) || 'unverified')
+    if (statusCounts[status] === undefined) statusCounts[status] = 0
+    statusCounts[status] += 1
+  })
+  var verifiedCount = statusCounts.verified + statusCounts.exploited
+  var evidenceCount = num(evidence.count, num(completion.evidenceCount, Array.isArray(evidence.items) ? evidence.items.length : 0))
+  var evidenceBytes = num(evidence.bytes, num(completion.evidenceBytes, 0))
+  var coveragePercent = Math.max(0, Math.min(100, num(coverage.percent, 0)))
+  var coverageScore = Math.max(0, Math.min(100, num(assessment.score, coveragePercent)))
+  var wstgCount = Array.isArray(coverage.testedWstg) ? coverage.testedWstg.length : num(assessment.wstg, 0)
+  var assetCount = num(assessment.assets, Array.isArray(s.assets) ? s.assets.length : 0)
+  var webAssetCount = num(assessment.webAssets, 0)
+  var apiEndpointCount = num(assessment.apiEndpoints, Array.isArray(s.api && s.api.endpoints) ? s.api.endpoints.length : 0)
+
+  /* ------------------------------- topology -------------------------------- */
+  var topo = null
+  try {
+    if (RT.topologyModel && typeof RT.topologyModel.build === 'function' && typeof RT.topologyModel.layout === 'function') {
+      var model = RT.topologyModel.build(s)
+      if (model) {
+        var laid = RT.topologyModel.layout(model, { gap: 16 })
+        if (laid && Array.isArray(laid.nodes) && laid.nodes.length) topo = laid
+      }
+    }
+  } catch (error) {
+    topo = null
+  }
+  var topoNodes = topo ? topo.nodes.slice(0, 70) : []
+  var topoEdges = topo ? (topo.edges || []).slice(0, 140) : []
+
+  function escapeXml(value) {
+    return String(value === undefined || value === null ? '' : value).replace(/[&<>"']/g, function (char) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
+    })
+  }
+
+  function topoFill(node) {
+    if (node.type === 'finding') return severityColor(node.severity || 'info')
+    if (node.type === 'engagement') return 'currentColor'
+    return typeColor(node.type || 'fact')
+  }
+
+  function topoThumb() {
+    if (!topo) {
+      return h30('div', { className: 'rt-report-topo-empty' }, props.t('report.topologyEmpty'))
+    }
+    var width = Math.max(1, num(topo.bounds && topo.bounds.width, 640))
+    var height = Math.max(1, num(topo.bounds && topo.bounds.height, 360))
+    var children = []
+    topoEdges.forEach(function (edge, index) {
+      if (!edge || !edge.d) return
+      children.push(h30('path', { key: 'e' + index, d: edge.d, fill: 'none', stroke: 'currentColor', strokeOpacity: 0.28, strokeWidth: 2 }))
+    })
+    ;(topo.clusters || []).forEach(function (cluster, index) {
+      children.push(h30('rect', {
+        key: 'c' + index,
+        x: cluster.x, y: cluster.y, width: cluster.w, height: cluster.h, rx: 10,
+        fill: 'none', stroke: 'currentColor', strokeOpacity: 0.18, strokeDasharray: '4 4',
+      }))
+    })
+    topoNodes.forEach(function (node, index) {
+      children.push(h30('rect', {
+        key: 'n' + index,
+        x: node.x, y: node.y, width: node.w, height: node.h, rx: 5,
+        fill: topoFill(node), fillOpacity: 0.9,
+      }))
+    })
+    return h30('svg', {
+      viewBox: '0 0 ' + width + ' ' + height,
+      role: 'img',
+      'aria-label': props.t('report.topology'),
+      preserveAspectRatio: 'xMidYMid meet',
+      style: { color: 'var(--dsw-alias-label-secondary,#9aa0aa)' },
+    }, children)
+  }
+
+  function topologySvgString() {
+    if (!topo) return ''
+    var width = Math.max(1, num(topo.bounds && topo.bounds.width, 640))
+    var height = Math.max(1, num(topo.bounds && topo.bounds.height, 360))
+    var parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" role="img">']
+    parts.push('<rect width="100%" height="100%" fill="rgb(22,24,29)"/>')
+    topoEdges.forEach(function (edge) {
+      if (!edge || !edge.d) return
+      parts.push('<path d="' + escapeXml(edge.d) + '" fill="none" stroke="rgb(91,100,114)" stroke-opacity=".5" stroke-width="2"/>')
+    })
+    ;(topo.clusters || []).forEach(function (cluster) {
+      parts.push('<rect x="' + num(cluster.x) + '" y="' + num(cluster.y) + '" width="' + num(cluster.w) + '" height="' + num(cluster.h) + '" rx="10" fill="none" stroke="rgb(58,63,72)" stroke-dasharray="4 4"/>')
+    })
+    topoNodes.forEach(function (node) {
+      var fill = node.type === 'finding'
+        ? (node.severity === 'critical' ? 'rgb(229,72,77)' : node.severity === 'high' ? 'rgb(224,122,54)' : node.severity === 'medium' ? 'rgb(212,160,23)' : node.severity === 'low' ? 'rgb(59,130,196)' : 'rgb(138,143,152)')
+        : 'rgb(107,114,128)'
+      parts.push('<rect x="' + num(node.x) + '" y="' + num(node.y) + '" width="' + num(node.w) + '" height="' + num(node.h) + '" rx="5" fill="' + fill + '" fill-opacity=".9"/>')
+    })
+    parts.push('</svg>')
+    return parts.join('')
+  }
+
+  function downloadTopology() {
+    if (!topo) return
+    try {
+      saveHref('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(topologySvgString()))
+    } catch (error) {
+      /* the thumbnail stays visible */
+    }
+  }
+
+  /* -------------------------------- formats -------------------------------- */
   var formats = ['md', 'html', 'pdf', 'docx', 'json', 'slides']
-  /* The action bar is sticky inside the scrollable pane, so Generate stays
-     visible and reachable at any scroll offset and at 420px. It owns the only
-     generate control in this panel; every other section is informational. */
+  function fileFor(name) {
+    for (var index = 0; index < reportFiles.length; index += 1) {
+      if (String(reportFiles[index].format || '').toLowerCase() === name) return reportFiles[index]
+    }
+    return null
+  }
+  function generatedFormats() {
+    return Array.isArray(report.formats) ? report.formats.map(function (item) { return String(item).toLowerCase() }) : []
+  }
+  function formatState(name) {
+    if (fileFor(name) || generatedFormats().indexOf(name) >= 0) return 'ready'
+    if (finalReady) return 'locked'
+    return 'pending'
+  }
+
+  var formatsEl = formats.map(function (name) {
+    var file = fileFor(name)
+    var state = formatState(name)
+    return h30('button', {
+      key: name,
+      type: 'button',
+      className: 'rt-report-format',
+      'data-format': name,
+      'data-status': state,
+      'data-selected': format === name ? 'true' : 'false',
+      disabled: finalReady,
+      title: finalReady ? props.t('report.finalReadyHint') : props.t('report.format') + ' ' + name.toUpperCase(),
+      onClick: function () { if (!finalReady) setFormat(name) },
+    },
+      h30('span', { className: 'rt-report-format-name' }, name.toUpperCase()),
+      h30('span', { className: 'rt-report-format-state' }, state === 'ready'
+        ? props.t('report.formatReady')
+        : state === 'locked' ? props.t('report.formatLocked') : props.t('report.formatPending')),
+      h30('span', { className: 'rt-report-format-size' }, file ? RT.fmt.bytes(file.bytes || 0) : props.t('report.formatSize') + ': —'),
+    )
+  })
+
+  /* -------------------------------- readiness ------------------------------- */
+  var openPhases = Array.isArray(completion.openNonReportingPhases) ? completion.openNonReportingPhases : (Array.isArray(completion.openPhases) ? completion.openPhases : [])
+  var checks = [
+    { key: 'report.checkPhases', ok: openPhases.length === 0, detail: openPhases.length ? openPhases.map(function (id) { return props.t('phase.' + id) }).join(', ') : '' },
+    { key: 'report.checkFindings', ok: findings.length === 0 || verifiedCount >= findings.length, detail: verifiedCount + '/' + findings.length },
+    { key: 'report.checkEvidence', ok: evidenceCount > 0, detail: String(evidenceCount) },
+    { key: 'report.checkReport', ok: Boolean(report.lastId) || finalReady, detail: report.lastId ? String(report.lastId) : '' },
+    { key: 'report.checkSignoff', ok: engagementComplete, detail: engagement.status || '' },
+  ]
+  var signedOff = engagementComplete && reportFinal
+  var ready = signedOff || checks.every(function (check) { return check.ok })
+  var checksEl = checks.map(function (check) {
+    return h30('div', { key: check.key, className: 'rt-report-check', 'data-ok': check.ok ? 'true' : 'false', 'data-check': check.key },
+      h30('span', { className: 'rt-report-check-icon' }, h30(RT.Icon, { name: check.ok ? 'check' : 'chevron', size: 11 })),
+      h30('span', { title: check.detail || props.t(check.key) }, props.t(check.key)),
+      check.detail ? h30('span', { className: 'rt-spacer' }) : null,
+      check.detail ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5, marginLeft: 'auto' } }, check.detail) : null,
+    )
+  })
+
+  /* ------------------------------- action bar ------------------------------- */
+  var busyFormat = format.toUpperCase()
+  var generateBlocked = !hasEngagement
+    ? props.t('report.needEngagement')
+    : finalReady
+      ? props.t('report.finalReadyHint')
+      : busy
+        ? props.t('report.generatingHint', { format: busyFormat })
+        : ''
+  var generateTitle = generateBlocked || props.t('report.generateHint')
   var actionBar = h30('div', {
     className: 'rt-report-actions',
     'data-rt-report': 'actionbar',
     role: 'group',
     'aria-label': props.t('report.actions'),
+    'aria-busy': busy ? 'true' : 'false',
   },
     h30('strong', { style: { fontSize: 12 } }, props.t('report.title')),
     reportFinal || reportDraft
@@ -8146,45 +9195,48 @@ RT.components.ReportPanel = function (props) {
       options: formats.map(function (item) { return { value: item, label: item.toUpperCase() } }),
       onChange: finalReady ? undefined : setFormat,
     }),
-    !hasEngagement
-      ? h30(RT.Btn, {
-        size: 'sm',
-        variant: 'ghost',
-        disabled: true,
-        title: props.t('report.needEngagement'),
-        ariaLabel: props.t('report.generate'),
-        'data-rt-report': 'generate',
-      }, props.t('report.generate'))
-      : finalReady
-        ? h30(RT.Btn, {
-          size: 'sm',
-          variant: 'ghost',
-          disabled: true,
-          title: props.t('report.finalReadyHint'),
-          ariaLabel: props.t('report.finalReady'),
-          'data-rt-report': 'locked',
-        }, h30(RT.Icon, { name: 'check', size: 14 }), props.t('report.finalReady'))
-        : h30(RT.Btn, {
-          size: 'sm',
-          variant: finishOwnsPrimary ? 'default' : 'primary',
-          disabled: busy,
-          title: props.t('report.generateHint'),
-          ariaLabel: props.t('report.generate'),
-          'data-rt-report': 'generate',
-          onClick: generate,
-        }, busy ? props.t('report.generating') : props.t('report.generate')),
-    h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy, title: props.t('report.bundleHint'), ariaLabel: props.t('report.bundle'), onClick: exportBundle },
-      busy ? props.t('report.bundling') : props.t('report.bundle')),
-    h30('span', { className: 'rt-report-reason' },
+    h30(RT.Btn, {
+      size: 'sm',
+      variant: finalReady ? 'ghost' : (finishOwnsPrimary ? 'default' : 'primary'),
+      disabled: Boolean(generateBlocked),
+      title: generateTitle,
+      ariaLabel: props.t(finalReady ? 'report.finalReady' : 'report.generate'),
+      'data-rt-report': 'generate',
+      onClick: generate,
+    }, busy === 'report' ? props.t('report.generating') : props.t('report.generate')),
+    finalReady
+      ? h30('span', {
+        className: 'rt-report-badge warn',
+        'data-rt-report': 'locked',
+        title: props.t('report.finalReadyHint'),
+      }, h30(RT.Icon, { name: 'check', size: 11 }), props.t('report.finalReady'))
+      : null,
+    h30(RT.Btn, {
+      size: 'sm', variant: 'ghost', disabled: Boolean(busy),
+      title: props.t('report.bundleHint'), ariaLabel: props.t('report.bundle'),
+      'data-rt-report': 'bundle', onClick: exportBundle,
+    }, busy === 'bundle' ? props.t('report.bundling') : props.t('report.bundle')),
+    h30(RT.Btn, {
+      size: 'sm', variant: 'ghost', disabled: Boolean(busy),
+      title: props.t('report.sarifHint'), ariaLabel: props.t('report.sarif'),
+      'data-rt-report': 'sarif', onClick: exportSarif,
+    }, busy === 'sarif' ? props.t('report.generating') : props.t('report.sarif')),
+    h30(RT.Btn, {
+      size: 'sm', variant: 'ghost', disabled: Boolean(busy),
+      title: props.t('report.evidenceHint'), ariaLabel: props.t('report.evidenceExport'),
+      'data-rt-report': 'evidence', onClick: exportEvidence,
+    }, busy === 'evidence' ? props.t('report.generating') : props.t('report.evidenceExport')),
+    h30('span', { className: 'rt-report-reason', 'data-rt-report': 'reason' },
       !hasEngagement
         ? props.t('report.needEngagement')
         : finalReady
-          ? props.t('report.finalReadyHint')
+          ? props.t('report.finalReadyHint') + ' ' + props.t('report.lockedHint')
           : busy
-            ? props.t('report.generatingHint', { format: format.toUpperCase() })
+            ? props.t('report.generatingHint', { format: busyFormat })
             : props.t('report.note')),
     busy
-      ? h30('div', { className: 'rt-report-progress', role: 'status', 'data-rt-report': 'progress' }, props.t('report.generatingHint', { format: format.toUpperCase() }))
+      ? h30('div', { className: 'rt-report-progress', role: 'status', 'data-rt-report': 'progress' },
+        props.t('report.generatingHint', { format: busyFormat }))
       : null,
     note ? h30('div', {
       className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'),
@@ -8194,17 +9246,9 @@ RT.components.ReportPanel = function (props) {
     }, note.text) : null,
   )
 
-  return h30('div', { className: 'rt-pane' },
+  /* -------------------------------- render --------------------------------- */
+  return h30('div', { className: 'rt-pane', 'data-rt-report': 'dashboard' },
     actionBar,
-    h30('div', { className: 'rt-section' },
-      h30(RT.components.CompletionCard, {
-        snapshot: s,
-        lang: props.lang,
-        t: props.t,
-        act: props.act,
-        onReload: props.onReload,
-      }),
-    ),
     finalReady ? h30('div', {
       className: 'rt-banner safe',
       role: 'status',
@@ -8223,35 +9267,156 @@ RT.components.ReportPanel = function (props) {
         'data-rt-report': 'download-latest',
       }, h30(RT.Icon, { name: 'download', size: 14 }), props.t('report.downloadLatest')) : null,
     ) : null,
-    h30('div', { className: 'rt-section' },
-      h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
-      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('report.bundleHint')),
-      report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
-      reportFinal && Array.isArray(report.formats) && report.formats.length
-        ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
-        : null,
-      list.length === 0 && reportFiles.length === 0 ? h30(RT.Empty, {
-        title: props.t('report.empty'),
-        icon: 'file',
-        hint: props.t(finalReady ? 'report.emptyFinalHint' : 'report.emptyHint'),
-        action: finalReady || !hasEngagement ? null : { label: props.t('report.generate'), onClick: generate, variant: 'default' },
-      }) : h30('div', { className: 'rt-list' }, (list.length ? list : reportFiles).map(function (item) {
-        var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
-        var current = report.lastId === item.id
-        var badgeKey = current ? (reportFinal ? 'completion.final' : (reportDraft ? 'completion.draft' : null)) : null
-        return h30('div', { key: item.id, className: 'rt-item' },
-          h30('div', { className: 'rt-row' },
-            h30('strong', { className: 'rt-mono' }, item.format ? item.format.toUpperCase() : 'FILE'),
-            badgeKey ? h30(RT.Badge, { tone: reportFinal ? 'default' : 'neutral' }, props.t(badgeKey)) : null,
-            h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, (item.file || '').split('/').pop()),
+    h30('div', { className: 'rt-report-dash' },
+      h30('div', { className: 'rt-report-card', 'data-rt-report': 'summary' },
+        h30('div', { className: 'rt-report-card-head' },
+          h30('span', { className: 'rt-report-card-title' }, props.t('report.snapshot')),
+          h30('span', { className: 'rt-spacer' }),
+          h30('span', { className: 'rt-report-badge ' + (engagementComplete ? 'ok' : 'warn') }, engagement.status || props.t('common.unknown')),
+        ),
+        h30('dl', { className: 'rt-report-kv' },
+          h30('dt', null, props.t('report.engagementId')),
+          h30('dd', { title: (engagement.name || '') + ' · ' + (engagement.id || '') }, engagement.name || engagement.id || '—'),
+          h30('dt', null, props.t('report.client')),
+          h30('dd', null, engagement.client || '—'),
+          h30('dt', null, props.t('report.mode')),
+          h30('dd', null, String(engagement.mode || 'safe').toUpperCase()),
+          h30('dt', null, props.t('report.scope')),
+          h30('dd', { className: 'wrap', title: targets.concat(domains, cidrs).join(', ') },
+            props.t('report.scopeSummary', { targets: targets.length, domains: domains.length, cidrs: cidrs.length })
+            + (exclusions.length ? ' · ' + props.t('report.exclusions', { n: exclusions.length }) : '')),
+          h30('dt', null, props.t('report.build')),
+          h30('dd', { className: 'wrap', title: buildText }, buildText),
+          h30('dt', null, props.t('report.reportDate')),
+          h30('dd', null, reportDate ? RT.fmt.time(reportDate) : '—'),
+        ),
+      ),
+      h30('div', { className: 'rt-report-grid2' },
+        h30('div', { className: 'rt-report-card', 'data-rt-report': 'severity' },
+          h30('div', { className: 'rt-report-card-head' },
+            h30('span', { className: 'rt-report-card-title' }, props.t('report.severity')),
             h30('span', { className: 'rt-spacer' }),
-            h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.bytes(item.bytes || 0)),
-            h30('a', { className: 'rt-btn sm', href: href, download: true }, h30(RT.Icon, { name: 'download' }), props.t('report.download')),
+            h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('report.findingsTotal', { n: findings.length })),
           ),
-          h30('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 2, wordBreak: 'break-all' } }, item.file || item.id),
-          h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } }, RT.fmt.time(item.generatedAt)),
-        )
-      })),
+          h30('div', { className: 'rt-report-sev' },
+            sevOrder.map(function (severity) {
+              var count = sevCounts[severity] || 0
+              return h30('div', { key: severity, className: 'rt-report-sev-row', 'data-severity': severity },
+                h30('span', { className: 'rt-report-sev-label' }, props.t('severity.' + severity)),
+                h30('span', { className: 'rt-report-sev-track' },
+                  h30('span', {
+                    className: 'rt-report-sev-fill',
+                    style: { width: Math.round((count / sevMax) * 100) + '%', background: severityColor(severity) },
+                  })),
+                h30('span', { className: 'rt-report-sev-num' }, String(count)),
+              )
+            })),
+          h30('div', { className: 'rt-report-dims' },
+            statusKeys.map(function (key) {
+              return h30('span', { key: key, className: 'rt-report-stat' },
+                h30('strong', null, String(statusCounts[key] || 0)),
+                h30('span', null, props.t('report.' + key)))
+            })),
+        ),
+        h30('div', { className: 'rt-report-card', 'data-rt-report': 'coverage' },
+          h30('div', { className: 'rt-report-card-head' },
+            h30('span', { className: 'rt-report-card-title' }, props.t('report.coverage')),
+            h30('span', { className: 'rt-spacer' }),
+            h30('span', { className: 'rt-report-badge ' + (coveragePercent >= 60 ? 'ok' : 'warn') }, coveragePercent + '%'),
+          ),
+          h30('div', { className: 'rt-progress-row' },
+            typeof RT.Progress === 'function'
+              ? h30(RT.Progress, { value: coveragePercent, title: props.t('report.coverage') + ' ' + coveragePercent + '%' })
+              : h30('div', { className: 'rt-progress', role: 'progressbar', 'aria-valuenow': coveragePercent },
+                h30('span', { style: { width: coveragePercent + '%' } })),
+            h30('span', { className: 'rt-progress-value' }, coveragePercent + '%')),
+          h30('div', { className: 'rt-report-dims' },
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(coverageScore)), h30('span', null, props.t('report.coverageScore'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(wstgCount)), h30('span', null, props.t('report.testedWstg'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(evidenceCount)), h30('span', null, props.t('report.evidenceCount'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, RT.fmt.bytes(evidenceBytes)), h30('span', null, props.t('report.evidenceSize'))),
+          ),
+          h30('div', { className: 'rt-report-dims' },
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(assetCount)), h30('span', null, props.t('report.assets'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(webAssetCount)), h30('span', null, props.t('report.webAssets'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(apiEndpointCount)), h30('span', null, props.t('report.apiEndpoints'))),
+          ),
+        ),
+      ),
+      h30('div', { className: 'rt-report-card', 'data-rt-report': 'topology' },
+        h30('div', { className: 'rt-report-card-head' },
+          h30('span', { className: 'rt-report-card-title' }, props.t('report.topology')),
+          h30('span', { className: 'rt-spacer' }),
+          topo ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } },
+            props.t('report.topologyNodes', { n: topoNodes.length })
+            + ' · ' + props.t('report.topologyEdges', { n: topoEdges.length })) : null,
+          topo ? h30(RT.Btn, {
+            size: 'sm', variant: 'ghost', onClick: downloadTopology,
+            title: props.t('report.downloadSvg'), ariaLabel: props.t('report.downloadSvg'),
+            'data-rt-report': 'topology-download',
+          }, h30(RT.Icon, { name: 'download', size: 13 }), props.t('report.downloadSvg')) : null,
+        ),
+        h30('div', { className: 'rt-report-topo' }, topoThumb()),
+      ),
+      h30('div', { className: 'rt-report-card', 'data-rt-report': 'formats' },
+        h30('div', { className: 'rt-report-card-head' },
+          h30('span', { className: 'rt-report-card-title' }, props.t('report.formatsTitle')),
+          h30('span', { className: 'rt-spacer' }),
+          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('report.history')),
+        ),
+        h30('div', { className: 'rt-report-format-grid' }, formatsEl),
+      ),
+      h30('div', { className: 'rt-report-card', 'data-rt-report': 'readiness' },
+        h30('div', { className: 'rt-report-card-head' },
+          h30('span', { className: 'rt-report-card-title' }, props.t('report.readiness')),
+          h30('span', { className: 'rt-spacer' }),
+          h30('span', { className: 'rt-report-badge ' + (ready ? 'ok' : 'warn') },
+            props.t(signedOff ? 'report.signedOff' : ready ? 'report.ready' : 'report.notReady')),
+        ),
+        h30('div', { style: { display: 'flex', flexDirection: 'column', gap: 3 } }, checksEl),
+        h30('div', { className: 'rt-dim', style: { fontSize: 10.5, lineHeight: 1.4 } },
+          engagementComplete && reportFinal
+            ? props.t('report.signedOff') + ' · ' + props.t('report.signedOffHint')
+            : props.t('report.readinessHint')),
+      ),
+      h30('div', { className: 'rt-section', style: { padding: 0 } },
+        h30(RT.components.CompletionCard, {
+          snapshot: s,
+          lang: props.lang,
+          t: props.t,
+          act: props.act,
+          onReload: props.onReload,
+        }),
+      ),
+      h30('div', { className: 'rt-section', style: { padding: 0 } },
+        h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('report.bundleHint')),
+        report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
+        reportFinal && Array.isArray(report.formats) && report.formats.length
+          ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
+          : null,
+        list.length === 0 && reportFiles.length === 0 ? h30(RT.Empty, {
+          title: props.t('report.empty'),
+          icon: 'file',
+          hint: props.t(finalReady ? 'report.emptyFinalHint' : 'report.emptyHint'),
+        }) : h30('div', { className: 'rt-list', 'data-rt-report': 'files' }, (list.length ? list : reportFiles).map(function (item) {
+          var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
+          var current = report.lastId === item.id
+          var badgeKey = current ? (reportFinal ? 'completion.final' : (reportDraft ? 'completion.draft' : null)) : null
+          return h30('div', { key: item.id, className: 'rt-item' },
+            h30('div', { className: 'rt-row' },
+              h30('strong', { className: 'rt-mono' }, item.format ? item.format.toUpperCase() : 'FILE'),
+              badgeKey ? h30(RT.Badge, { tone: reportFinal ? 'default' : 'neutral' }, props.t(badgeKey)) : null,
+              h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, (item.file || '').split('/').pop()),
+              h30('span', { className: 'rt-spacer' }),
+              h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.bytes(item.bytes || 0)),
+              h30('a', { className: 'rt-btn sm', href: href, download: true }, h30(RT.Icon, { name: 'download' }), props.t('report.download')),
+            ),
+            h30('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 2, wordBreak: 'break-all' } }, item.file || item.id),
+            h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } }, RT.fmt.time(item.generatedAt || report.lastAt)),
+          )
+        })),
+      ),
     ),
   )
 }
@@ -9548,11 +10713,13 @@ function teamStatusKey(status) {
   if (value === 'running' || value === 'active') return 'in_progress'
   if (value === 'completed' || value === 'complete') return 'done'
   if (value === 'failed' || value === 'error') return 'blocked'
+  if (value === 'canceled' || value === 'cancelled') return 'cancelled'
+  if (value === 'in-review' || value === 'in_review') return 'review'
   if (value === 'open') return 'pending'
   return value || 'pending'
 }
 
-var teamStatusOrder = ['pending', 'ready', 'in_progress', 'review', 'done', 'blocked']
+var teamStatusOrder = ['pending', 'ready', 'in_progress', 'review', 'done', 'blocked', 'cancelled']
 var teamPriorityRank = { critical: 0, high: 1, normal: 2, low: 3 }
 
 function teamPriorityKey(priority) {
@@ -9572,6 +10739,7 @@ var teamStatusTransitions = {
   review: ['in_progress', 'done', 'blocked'],
   blocked: ['pending', 'in_progress'],
   done: [],
+  cancelled: [],
 }
 
 function teamStatusDot(status) {
@@ -9580,6 +10748,7 @@ function teamStatusDot(status) {
   if (key === 'blocked') return 'var(--dsw-alias-state-error-primary,#e5484d)'
   if (key === 'in_progress') return 'var(--rt-accent)'
   if (key === 'review') return 'var(--dsw-alias-state-warn-primary,#e0a030)'
+  if (key === 'cancelled') return 'var(--dsw-alias-state-idle-primary,#6b7280)'
   return 'var(--dsw-alias-state-idle-primary,#6b7280)'
 }
 
@@ -9697,6 +10866,139 @@ function teamResultPrompt(response) {
   return ''
 }
 
+/* ------------------------- kanban board helpers --------------------------- */
+
+/* Timestamps in the snapshot may be ISO strings or epoch milliseconds. */
+function teamTimeMs(value) {
+  if (value === null || value === undefined || value === '') return null
+  if (typeof value === 'number') return isFinite(value) ? value : null
+  var date = new Date(value)
+  return isNaN(date.getTime()) ? null : date.getTime()
+}
+
+function teamFirstNumber() {
+  for (var index = 0; index < arguments.length; index += 1) {
+    var value = teamNumber(arguments[index])
+    if (value !== null) return value
+  }
+  return null
+}
+
+/** Duration in milliseconds; explicit fields win, then a start/end pair. */
+function teamDurationOf(task, nowMs) {
+  if (!task || typeof task !== 'object') return null
+  var direct = teamFirstNumber(task.durationMs, task.duration_ms, task.elapsedMs, task.elapsed_ms)
+  if (direct !== null) return Math.max(0, direct)
+  if (typeof task.duration === 'number') return Math.max(0, task.duration)
+  if (task.duration && typeof task.duration === 'object') {
+    direct = teamFirstNumber(task.duration.ms, task.duration.value)
+    if (direct !== null) return Math.max(0, direct)
+  }
+  var result = task.result && typeof task.result === 'object' ? task.result : null
+  if (result) {
+    direct = teamFirstNumber(result.durationMs, result.duration_ms, result.elapsedMs)
+    if (direct !== null) return Math.max(0, direct)
+  }
+  var start = teamTimeMs(task.startedAt || task.started_at || task.startTime || task.started || (result && (result.startedAt || result.started_at)))
+  if (start === null) {
+    start = teamTimeMs(task.createdAt || task.created_at)
+  }
+  if (start === null) return null
+  var status = teamStatusKey(task.status)
+  var end = null
+  if (status === 'in_progress') {
+    /* Elapsed time keeps running until the task stops. */
+    end = nowMs
+  } else {
+    end = teamTimeMs(
+      task.endedAt || task.ended_at || task.finishedAt || task.completedAt || task.endTime ||
+      (result && (result.recordedAt || result.endedAt || result.finishedAt)) ||
+      task.updatedAt || task.lastUpdate,
+    )
+  }
+  if (end === null) return null
+  return Math.max(0, end - start)
+}
+
+/** Last activity timestamp: explicit update, result, rerun or handoff. */
+function teamUpdatedOf(task) {
+  if (!task || typeof task !== 'object') return null
+  var direct = teamTimeMs(task.updatedAt || task.updated_at || task.lastUpdate || task.lastUpdated || task.modifiedAt)
+  if (direct !== null) return direct
+  if (task.result && typeof task.result === 'object') {
+    direct = teamTimeMs(task.result.recordedAt || task.result.updatedAt || task.result.endedAt)
+    if (direct !== null) return direct
+  }
+  var reruns = Array.isArray(task.reruns) ? task.reruns : []
+  for (var index = reruns.length - 1; index >= 0; index -= 1) {
+    direct = teamTimeMs(reruns[index] && (reruns[index].at || reruns[index].requestedAt))
+    if (direct !== null) return direct
+  }
+  var handoffs = Array.isArray(task.handoffs) ? task.handoffs : []
+  for (var handoff = handoffs.length - 1; handoff >= 0; handoff -= 1) {
+    direct = teamTimeMs(handoffs[handoff] && (handoffs[handoff].at || handoffs[handoff].createdAt))
+    if (direct !== null) return direct
+  }
+  return teamTimeMs(task.endedAt || task.completedAt || task.startedAt || task.createdAt || task.created_at)
+}
+
+/** Actual evidence count plus the number of declared requirements. */
+function teamEvidenceOf(task) {
+  var count = null
+  if (task && typeof task === 'object') {
+    count = teamFirstNumber(task.evidenceCount, task.evidence_count)
+    if (count === null && task.evidence && typeof task.evidence === 'object' && !Array.isArray(task.evidence)) {
+      count = teamFirstNumber(task.evidence.count, task.evidence.total)
+      if (count === null && Array.isArray(task.evidence.items)) count = task.evidence.items.length
+    }
+    if (count === null && Array.isArray(task.evidence)) count = task.evidence.length
+    if (count === null && Array.isArray(task.evidenceIds)) count = task.evidenceIds.length
+    if (count === null && task.result && typeof task.result === 'object') {
+      if (Array.isArray(task.result.evidenceIds)) count = task.result.evidenceIds.length
+      else if (Array.isArray(task.result.evidence)) count = task.result.evidence.length
+    }
+    if (count === null) count = 0
+  }
+  var requirements = task && Array.isArray(task.evidenceRequirements) ? task.evidenceRequirements.length : 0
+  return { count: count || 0, required: requirements }
+}
+
+function teamToolBudgetOf(task) {
+  if (!task || typeof task !== 'object') return 0
+  var value = task.budget && task.budget.tools
+  if (value && typeof value === 'object') value = teamFirstNumber(value.max, value.limit, value.total)
+  else value = teamNumber(value)
+  if (value === null) value = teamFirstNumber(task.toolBudget, task.tool_budget)
+  if (value === null && Array.isArray(task.tools)) value = task.tools.length
+  return value === null || value < 0 ? 0 : value
+}
+
+function teamLaneOf(task) {
+  if (!task) return ''
+  return String(task.lane || (Array.isArray(task.lanes) && task.lanes[0]) || '')
+}
+
+function teamWaveOf(task) {
+  if (!task || task.wave === undefined || task.wave === null) return ''
+  return String(task.wave)
+}
+
+function teamInitials(value) {
+  var words = String(value || '').trim().split(/[\s._-]+/).filter(Boolean)
+  if (words.length === 0) return '?'
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase()
+  return (words[0].charAt(0) + words[words.length - 1].charAt(0)).toUpperCase()
+}
+
+function teamShortDuration(ms) {
+  if (ms === null || ms === undefined) return '—'
+  return RT.fmt && typeof RT.fmt.duration === 'function' ? RT.fmt.duration(ms) : String(ms)
+}
+
+/* Thresholds: a task is stuck after 45 min in progress, long-running at 30. */
+var teamStuckMs = 45 * 60 * 1000
+var teamLongMs = 30 * 60 * 1000
+
 RT.components.TeamPanel = function TeamPanel(props) {
   var p = props || {}
   var React = RT.React
@@ -9711,6 +11013,8 @@ RT.components.TeamPanel = function TeamPanel(props) {
   var planSummary = teamStepsSummary(plan)
   var budgets = teamBudgetRows(plan, team)
   var critic = teamCriticOf(plan, team, tasks, snapshot.critic || snapshot.planCritic || null)
+  var maxParallel = teamNumber(plan && plan.parallel && plan.parallel.max) ||
+    teamNumber(team && team.maxParallel) || 0
 
   var selectedHook = React.useState(null)
   var selectedId = selectedHook[0]
@@ -9739,7 +11043,29 @@ RT.components.TeamPanel = function TeamPanel(props) {
   var noticeHook = React.useState('')
   var notice = noticeHook[0]
   var setNotice = noticeHook[1]
+  var searchHook = React.useState('')
+  var search = searchHook[0]
+  var setSearch = searchHook[1]
+  var roleFilterHook = React.useState('')
+  var roleFilter = roleFilterHook[0]
+  var setRoleFilter = roleFilterHook[1]
+  var ownerFilterHook = React.useState('')
+  var ownerFilter = ownerFilterHook[0]
+  var setOwnerFilter = ownerFilterHook[1]
+  var phaseFilterHook = React.useState('')
+  var phaseFilter = phaseFilterHook[0]
+  var setPhaseFilter = phaseFilterHook[1]
+  var laneFilterHook = React.useState('')
+  var laneFilter = laneFilterHook[0]
+  var setLaneFilter = laneFilterHook[1]
+  var statusFilterHook = React.useState('')
+  var statusFilter = statusFilterHook[0]
+  var setStatusFilter = statusFilterHook[1]
+  var groupHook = React.useState('status')
+  var groupBy = groupHook[0]
+  var setGroupBy = groupHook[1]
   var pending = Boolean(busy) || Boolean(p.busy)
+  var nowMs = Date.now()
 
   var selectedTask = null
   for (var cursor = 0; cursor < tasks.length; cursor += 1) {
@@ -9790,7 +11116,7 @@ RT.components.TeamPanel = function TeamPanel(props) {
       task: match,
       title: match ? String(match.title || match.id) : '',
       status: match ? teamStatusKey(match.status) : '',
-      done: Boolean(match && match.status === 'done'),
+      done: Boolean(match && teamStatusKey(match.status) === 'done'),
       missing: !match,
     }
   }
@@ -9829,21 +11155,6 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return (Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0) || unmetDependencies(task).length > 0
   }
 
-  var summaryCounts = {
-    total: tasks.length,
-    ready: 0,
-    running: 0,
-    blocked: 0,
-    done: 0,
-  }
-  tasks.forEach(function (task) {
-    var status = teamStatusKey(task && task.status)
-    if (status === 'done') summaryCounts.done += 1
-    else if (status === 'in_progress') summaryCounts.running += 1
-    if (isBlocked(task)) summaryCounts.blocked += 1
-    else if (isReady(task)) summaryCounts.ready += 1
-  })
-
   /* Waves come from the plan when the host declares them; otherwise the board
      is split by lane owner, and finally by the declared parallel width. */
   function waveGroups() {
@@ -9881,7 +11192,7 @@ RT.components.TeamPanel = function TeamPanel(props) {
         return { key: 'lane-' + owner, label: t('team.laneOwner', { name: owner }), tasks: tasks.filter(function (task) { return task && task.owner === owner }) }
       })
     }
-    var width = teamNumber(plan && plan.parallel && plan.parallel.max) || teamNumber(team && team.maxParallel) || 0
+    var width = maxParallel
     if (width > 1 && tasks.length > width) {
       var buckets = []
       for (var lane = 0; lane < width; lane += 1) buckets.push([])
@@ -9893,9 +11204,328 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return []
   }
 
+  /* ----------------------------- board model ----------------------------- */
+
+  var boardColumns = [
+    { key: 'planned', label: 'team.column.planned', statuses: ['pending', 'ready'] },
+    { key: 'in_progress', label: 'team.column.in_progress', statuses: ['in_progress'] },
+    { key: 'review', label: 'team.column.review', statuses: ['review'] },
+    { key: 'blocked', label: 'team.column.blocked', statuses: ['blocked'] },
+    { key: 'done', label: 'team.column.done', statuses: ['done'] },
+    { key: 'cancelled', label: 'team.column.cancelled', statuses: ['cancelled'] },
+  ]
+  var hasCancelled = tasks.some(function (task) { return teamStatusKey(task && task.status) === 'cancelled' })
+  var visibleColumns = boardColumns.filter(function (column) { return column.key !== 'cancelled' || hasCancelled })
+
+  /* The board follows the real status. A pending task whose dependency is
+     still open stays in Planned and carries a red dependency indicator; it is
+     not moved to Blocked, which would empty the queue and overstate blockage. */
+  function columnOf(task) {
+    var status = teamStatusKey(task && task.status)
+    if (status === 'done' || status === 'cancelled' || status === 'review' || status === 'in_progress' || status === 'blocked') return status
+    return 'planned'
+  }
+
+  function metaOf(task) {
+    var duration = teamDurationOf(task, nowMs)
+    var status = teamStatusKey(task && task.status)
+    var unmet = unmetDependencies(task)
+    var blocked = isBlocked(task)
+    var stuck = status !== 'done' && status !== 'cancelled' &&
+      (status === 'blocked' || (status === 'in_progress' && duration !== null && duration >= teamStuckMs))
+    var longRunning = status === 'in_progress' && duration !== null && duration >= teamLongMs
+    return {
+      duration: duration,
+      updated: teamUpdatedOf(task),
+      evidence: teamEvidenceOf(task),
+      tools: teamToolBudgetOf(task),
+      lane: teamLaneOf(task),
+      wave: teamWaveOf(task),
+      unmet: unmet,
+      blocked: blocked,
+      blockedDeps: unmet.length > 0,
+      stuck: stuck,
+      longRunning: longRunning,
+      status: status,
+      column: columnOf(task),
+      priority: teamPriorityKey(task && task.priority),
+    }
+  }
+
+  var filteredTasks = tasks.filter(function (task) {
+    if (!task) return false
+    var status = columnOf(task)
+    if (statusFilter && status !== statusFilter) return false
+    if (roleFilter && String(task.role || '') !== roleFilter) return false
+    if (ownerFilter && String(task.owner || '') !== ownerFilter) return false
+    if (phaseFilter && String(task.phase || '') !== phaseFilter) return false
+    if (laneFilter && teamLaneOf(task) !== laneFilter) return false
+    var needle = search.trim().toLowerCase()
+    if (needle) {
+      var haystack = [task.id, task.title, task.owner, task.role, task.phase, taskLaneOf(task), task.wave, task.deliverable]
+        .concat(teamArray(task.focus).map(function (entry) { return typeof entry === 'string' ? entry : (entry && (entry.id || entry.role)) || '' }))
+        .concat(dependencyIds(task))
+        .join(' ').toLowerCase()
+      if (haystack.indexOf(needle) < 0) return false
+    }
+    return true
+  })
+
+  function taskLaneOf(task) { return teamLaneOf(task) }
+
+  var roleOptions = teamUnique(tasks.map(function (task) { return task && task.role }))
+  var ownerOptions = teamUnique(tasks.map(function (task) { return task && task.owner })).sort()
+  var phaseOptions = teamUnique(tasks.map(function (task) { return task && task.phase }))
+  var laneOptions = teamUnique(tasks.map(teamLaneOf))
+  var statusOptions = boardColumns.filter(function (column) { return column.key !== 'cancelled' || hasCancelled })
+  var filtersActive = Boolean(search.trim() || roleFilter || ownerFilter || phaseFilter || laneFilter || statusFilter)
+
+  function resetFilters() {
+    setSearch('')
+    setRoleFilter('')
+    setOwnerFilter('')
+    setPhaseFilter('')
+    setLaneFilter('')
+    setStatusFilter('')
+  }
+
+  function roleTitle(roleId) {
+    for (var index = 0; index < roles.length; index += 1) {
+      if (roles[index] && roles[index].id === roleId) return roles[index].title || roles[index].id
+    }
+    return roleId
+  }
+
+  function phaseLabel(phaseId) {
+    var key = 'phase.' + phaseId
+    var label = t(key)
+    return label === key ? String(phaseId || '—') : label
+  }
+
+  function groupLabel(dimension, value) {
+    if (dimension === 'role') return roleTitle(value)
+    if (dimension === 'phase') return phaseLabel(value)
+    if (dimension === 'owner') return value || t('team.unassigned')
+    if (dimension === 'status') return t('team.status.' + teamStatusKey(value))
+    return value || '—'
+  }
+
+  function groupValue(task, dimension) {
+    if (dimension === 'role') return String(task.role || '')
+    if (dimension === 'owner') return String(task.owner || '')
+    if (dimension === 'phase') return String(task.phase || '')
+    if (dimension === 'lane') return teamLaneOf(task)
+    return columnOf(task)
+  }
+
+  var columns = []
+  if (groupBy === 'status') {
+    columns = visibleColumns.map(function (column) {
+      return { key: column.key, label: t(column.label), status: column.key, tasks: filteredTasks.filter(function (task) { return columnOf(task) === column.key }) }
+    })
+  } else {
+    var values = teamUnique(filteredTasks.map(function (task) { return groupValue(task, groupBy) }))
+    values.sort(function (left, right) {
+      return groupLabel(groupBy, left).localeCompare(groupLabel(groupBy, right))
+    })
+    columns = values.map(function (value) {
+      return {
+        key: groupBy + '-' + (value || 'none'),
+        label: groupLabel(groupBy, value),
+        status: groupBy === 'status' ? value : '',
+        tasks: filteredTasks.filter(function (task) { return groupValue(task, groupBy) === value }),
+      }
+    })
+  }
+
   var waves = waveGroups()
-  var blockedTasks = tasks.filter(isBlocked)
-  var readyTasks = tasks.filter(isReady)
+  var blockedTasks = filteredTasks.filter(function (task) { return metaOf(task).stuck })
+  var readyTasks = filteredTasks.filter(isReady)
+
+  var summaryCounts = { total: filteredTasks.length, ready: 0, running: 0, blocked: 0, done: 0 }
+  filteredTasks.forEach(function (task) {
+    var status = teamStatusKey(task && task.status)
+    if (status === 'done') summaryCounts.done += 1
+    else if (status === 'in_progress') summaryCounts.running += 1
+    if (status === 'blocked') summaryCounts.blocked += 1
+    else if (isReady(task)) summaryCounts.ready += 1
+  })
+
+  var runningTasks = filteredTasks.filter(function (task) { return metaOf(task).status === 'in_progress' })
+  var reviewCount = filteredTasks.filter(function (task) { return metaOf(task).status === 'review' }).length
+  var stuckCount = filteredTasks.filter(function (task) { return metaOf(task).stuck }).length
+  var oldestTask = null
+  var oldestDuration = null
+  runningTasks.forEach(function (task) {
+    var duration = metaOf(task).duration
+    if (duration === null) return
+    if (oldestDuration === null || duration > oldestDuration) { oldestDuration = duration; oldestTask = task }
+  })
+
+  var ownerRows = teamUnique(filteredTasks.map(function (task) { return task && task.owner })).sort().map(function (owner) {
+    var owned = filteredTasks.filter(function (task) { return task && task.owner === owner })
+    var active = owned.filter(function (task) { return ['in_progress', 'review'].indexOf(metaOf(task).status) >= 0 }).length
+    var ownerRoles = teamUnique(owned.map(function (task) { return task.role }))
+    return { owner: owner, count: owned.length, active: active, roles: ownerRoles }
+  })
+
+  /* ----------------------------- bubble chart ----------------------------- */
+
+  var chartRows = boardColumns
+    .filter(function (column) { return column.key !== 'cancelled' || hasCancelled })
+    .filter(function (column) { return filteredTasks.some(function (task) { return columnOf(task) === column.key }) })
+  var chartW = 620
+  var chartH = 236
+  var padL = 92
+  var padR = 16
+  var padT = 16
+  var padB = 30
+  var plotW = chartW - padL - padR
+  var plotH = chartH - padT - padB
+  var rowH = chartRows.length > 0 ? plotH / chartRows.length : plotH
+  var maxDuration = 1
+  var maxSize = 1
+  filteredTasks.forEach(function (task) {
+    var meta = metaOf(task)
+    if (meta.duration !== null && meta.duration > maxDuration) maxDuration = meta.duration
+    var size = meta.tools > 0 ? meta.tools : meta.evidence.count
+    if (size > maxSize) maxSize = size
+  })
+  function chartX(duration) {
+    var value = duration === null || duration < 0 ? 0 : duration
+    return padL + 6 + Math.sqrt(value / maxDuration) * (plotW - 6)
+  }
+  function chartY(task) {
+    var meta = metaOf(task)
+    var row = chartRows.map(function (column) { return column.key }).indexOf(meta.column)
+    if (row < 0) row = 0
+    var rank = teamPriorityRank[meta.priority]
+    if (rank === undefined) rank = 2
+    return padT + row * rowH + rowH / 2 + (rank - 1.5) * rowH * 0.13
+  }
+  function chartRadius(task) {
+    var meta = metaOf(task)
+    var size = meta.tools > 0 ? meta.tools : meta.evidence.count
+    return 4 + Math.sqrt(size / maxSize) * 9
+  }
+  function chartValueLabel(task) {
+    var meta = metaOf(task)
+    return (meta.tools > 0 ? t('team.chartSizeValue', { value: meta.tools }) : t('team.chartEvidenceSize', { value: meta.evidence.count }))
+  }
+  function chartPointLabel(task) {
+    var meta = metaOf(task)
+    return t('team.chartPoint', {
+      title: String(task.title || task.id || ''),
+      status: t('team.column.' + meta.column),
+      priority: t('team.priority.' + meta.priority),
+      duration: teamShortDuration(meta.duration),
+      evidence: meta.evidence.count,
+      tools: meta.tools,
+    })
+  }
+  function selectFromKey(task, event) {
+    if (event && event.key && event.key !== 'Enter' && event.key !== ' ') return
+    if (event && typeof event.preventDefault === 'function') event.preventDefault()
+    selectTask(task)
+  }
+
+  function taskCard(task) {
+    var meta = metaOf(task)
+    var status = meta.status
+    var priority = meta.priority
+    var focus = teamArray(task.focus).map(function (entry) {
+      return typeof entry === 'string' ? entry : (entry && (entry.id || entry.role)) || ''
+    }).filter(Boolean)
+    var dependencies = dependencyIds(task)
+    var blockedReasons = [].concat(task.blockedReasons || [])
+    var taskCritic = task.critic ? teamChecksOf(task.critic) : []
+    var selected = task.id === selectedId
+    var taskTitle = String(task.title || task.id || t('team.tasks'))
+    var updated = meta.updated === null ? '—' : RT.fmt.time(new Date(meta.updated).toISOString())
+    function open() { selectTask(task) }
+    return h40('div', {
+      key: task.id,
+      className: 'rt-team-card rt-team-task',
+      'data-rt-team': 'task',
+      'data-status': status,
+      'data-priority': priority,
+      'data-role': task.role || '',
+      'data-owner': task.owner || '',
+      'data-phase': task.phase || '',
+      'data-lane': meta.lane,
+      'data-stuck': meta.stuck ? 'true' : 'false',
+      'data-blocked-deps': meta.blockedDeps ? 'true' : 'false',
+      'data-selected': selected ? 'true' : 'false',
+      'aria-label': taskTitle + ' · ' + t('team.status.' + status),
+      title: taskTitle + ' · ' + t('team.status.' + status),
+      onClick: open,
+    },
+      h40('div', { className: 'rt-team-card-head' },
+        h40('span', { className: 'rt-dot', style: { background: teamStatusDot(status) } }),
+        h40('span', { className: 'rt-team-id rt-mono', title: t('team.taskId') }, String(task.id || '')),
+        h40('strong', { title: taskTitle }, taskTitle),
+        h40('span', { className: 'rt-chip' + (priority === 'critical' ? ' rt-err' : priority === 'high' ? ' rt-warn' : '') },
+          t('team.priority.' + priority)),
+      ),
+      h40('div', { className: 'rt-team-meta' },
+        task.role ? h40('span', { className: 'rt-chip', 'data-role': task.role }, roleTitle(task.role)) : null,
+        h40('span', { className: 'rt-chip', 'data-status': status }, t('team.status.' + status)),
+        h40('span', {
+          className: 'rt-chip rt-team-owner',
+          'data-unassigned': task.owner ? 'false' : 'true',
+          title: t('team.responsibleHint'),
+        }, t('team.owner') + ': ' + (task.owner || t('team.unassigned'))),
+      ),
+      focus.length > 0 ? h40('div', { className: 'rt-team-meta' },
+        h40('span', { className: 'rt-team-focus', title: t('team.focus') }, t('team.focus') + ': ' + focus.map(roleTitle).join(', ')),
+      ) : null,
+      h40('div', { className: 'rt-team-meta' },
+        meta.lane ? h40('span', { className: 'rt-chip', title: t('team.laneLabel') }, t('team.laneLabel') + ': ' + meta.lane) : null,
+        meta.wave ? h40('span', { className: 'rt-chip', title: t('team.waveLabel') }, t('team.waveLabel') + ': ' + meta.wave) : null,
+        h40('span', { className: 'rt-chip', 'data-evidence': String(meta.evidence.count), title: t('team.evidenceRequired', { n: meta.evidence.required }) },
+          t('team.evidence') + ': ' + String(meta.evidence.count)),
+        h40('span', { className: 'rt-chip', title: t('team.lastUpdate') }, t('team.lastUpdate') + ': ' + updated),
+        h40('span', { className: 'rt-chip', title: t('team.duration') }, t('team.duration') + ': ' + teamShortDuration(meta.duration)),
+        meta.tools > 0 ? h40('span', { className: 'rt-chip', title: t('team.toolBudget') }, t('team.toolBudget') + ': ' + String(meta.tools)) : null,
+      ),
+      (meta.stuck || meta.longRunning) ? h40('div', { className: 'rt-team-meta' },
+        meta.stuck ? h40(RT.Badge, { tone: 'danger', title: t('team.stuckHint') }, t('team.stuckBadge')) : null,
+        meta.longRunning ? h40(RT.Badge, { tone: 'neutral', title: t('team.longRunningThreshold', { minutes: 30 }) }, t('team.longBadge')) : null,
+      ) : null,
+      dependencies.length > 0 ? h40('div', { className: 'rt-team-deps', 'data-rt-team': 'deps' },
+        h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.dependencies') + ':'),
+        dependencies.map(function (dependency) {
+          var info = dependencyInfo(dependency)
+          return h40('div', {
+            key: 'dep-' + info.id,
+            className: 'rt-team-dep',
+            'data-state': info.done ? 'done' : info.missing ? 'missing' : 'open',
+            title: dependencyLine(dependency),
+          }, dependencyLine(dependency))
+        }),
+      ) : null,
+      blockedReasons.length > 0 ? h40('div', { className: 'rt-team-reasons' }, blockedReasons.map(function (reason, index) {
+        return h40('div', { className: 'rt-team-reason', key: 'reason-' + index }, String(reason))
+      })) : null,
+      task.deliverable ? h40('div', { className: 'rt-dim rt-team-deliverable', style: { fontSize: 11.5 }, title: String(task.deliverable) }, String(task.deliverable)) : null,
+      Array.isArray(task.writeScopes) && task.writeScopes.length ? h40('div', { className: 'rt-team-meta' },
+        task.writeScopes.map(function (scope) {
+          return h40('span', { key: 'scope-' + scope, className: 'rt-chip rt-mono', title: scope }, String(scope))
+        }),
+      ) : null,
+      taskCritic.length > 0 ? h40('div', { className: 'rt-team-meta' },
+        h40(RT.Badge, { tone: teamCheckTone(task.critic.verdict) }, t('team.critic') + ': ' + t('team.critic.' + (task.critic.verdict === 'block' ? 'fail' : task.critic.verdict === 'warn' ? 'warn' : 'pass'))),
+        h40('span', { className: 'rt-dim' }, String(taskCritic.length)),
+      ) : null,
+      h40('div', { className: 'rt-team-actions' },
+        h40(RT.Btn, {
+          size: 'sm',
+          ariaLabel: t('team.openTask') + ' ' + taskTitle,
+          onClick: function (event) { event.stopPropagation(); open() },
+        }, t('team.openTask')),
+      ),
+    )
+  }
 
   function selectTask(task) {
     setSelectedId(task && task.id ? String(task.id) : null)
@@ -10000,93 +11630,9 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return fetchPrompt(finishDownload)
   }
 
-  function roleTitle(roleId) {
-    for (var index = 0; index < roles.length; index += 1) {
-      if (roles[index] && roles[index].id === roleId) return roles[index].title || roles[index].id
-    }
-    return roleId
-  }
-
-  function dependencyTitle(dependency) {
-    var id = typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
-    for (var index = 0; index < tasks.length; index += 1) {
-      if (tasks[index] && tasks[index].id === id) return tasks[index].title || id
-    }
-    return id || ''
-  }
-
   function roleAssignments(roleId) {
     return teamUnique(tasks.filter(function (task) { return task && task.role === roleId && task.owner })
       .map(function (task) { return task.owner }))
-  }
-
-  function taskCard(task) {
-    var status = teamStatusKey(task.status)
-    var priority = teamPriorityKey(task.priority)
-    var focus = teamArray(task.focus).map(function (entry) {
-      return typeof entry === 'string' ? entry : (entry && (entry.id || entry.role)) || ''
-    }).filter(Boolean)
-    var dependencies = teamUnique([].concat(task.dependencies || [], task.blockedBy || []))
-    var blockedReasons = [].concat(task.blockedReasons || [])
-    var taskCritic = task.critic ? teamChecksOf(task.critic) : []
-    var selected = task.id === selectedId
-    function open() { selectTask(task) }
-    return h40('div', {
-      key: task.id,
-      className: 'rt-team-card',
-      'data-rt-team': 'task',
-      'data-status': status,
-      'data-selected': selected ? 'true' : 'false',
-      'aria-label': (task.title || task.id) + ' · ' + t('team.status.' + status),
-      onClick: open,
-    },
-      h40('div', { className: 'rt-team-card-head' },
-        h40('span', { className: 'rt-dot', style: { background: teamStatusDot(status) } }),
-        h40('strong', { title: task.title || task.id }, task.title || task.id || t('team.tasks')),
-        h40('span', { className: 'rt-chip' + (priority === 'critical' ? ' rt-err' : priority === 'high' ? ' rt-warn' : '') },
-          t('team.priority.' + priority)),
-      ),
-      h40('div', { className: 'rt-team-meta' },
-        task.role ? h40('span', { className: 'rt-chip' }, roleTitle(task.role)) : null,
-        h40('span', { className: 'rt-chip' }, t('team.status.' + status)),
-        h40('span', { className: 'rt-chip', title: t('team.owner') }, t('team.owner') + ': ' + (task.owner || t('team.unassigned'))),
-      ),
-      focus.length > 0 ? h40('div', { className: 'rt-team-meta' },
-        h40('span', { className: 'rt-team-focus', title: t('team.focus') }, t('team.focus') + ': ' + focus.map(roleTitle).join(', ')),
-      ) : null,
-      task.deliverable ? h40('div', { className: 'rt-dim rt-team-deliverable', style: { fontSize: 11.5 }, title: String(task.deliverable) }, String(task.deliverable)) : null,
-      dependencies.length > 0 ? h40('div', { className: 'rt-team-deps', 'data-rt-team': 'deps' },
-        h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.dependencies') + ':'),
-        dependencies.map(function (dependency) {
-          var info = dependencyInfo(dependency)
-          return h40('div', {
-            key: 'dep-' + info.id,
-            className: 'rt-team-dep',
-            'data-state': info.done ? 'done' : info.missing ? 'missing' : 'open',
-            title: dependencyLine(dependency),
-          }, dependencyLine(dependency))
-        }),
-      ) : null,
-      blockedReasons.length > 0 ? h40('div', { className: 'rt-team-reasons' }, blockedReasons.map(function (reason, index) {
-        return h40('div', { className: 'rt-team-reason', key: 'reason-' + index }, String(reason))
-      })) : null,
-      Array.isArray(task.writeScopes) && task.writeScopes.length ? h40('div', { className: 'rt-team-meta' },
-        task.writeScopes.map(function (scope) {
-          return h40('span', { key: 'scope-' + scope, className: 'rt-chip rt-mono', title: scope }, String(scope))
-        }),
-      ) : null,
-      taskCritic.length > 0 ? h40('div', { className: 'rt-team-meta' },
-        h40(RT.Badge, { tone: teamCheckTone(task.critic.verdict) }, t('team.critic') + ': ' + t('team.critic.' + (task.critic.verdict === 'block' ? 'fail' : task.critic.verdict === 'warn' ? 'warn' : 'pass'))),
-        h40('span', { className: 'rt-dim' }, String(taskCritic.length)),
-      ) : null,
-      h40('div', { className: 'rt-team-actions' },
-        h40(RT.Btn, {
-          size: 'sm',
-          ariaLabel: t('team.openTask') + ' ' + (task.title || task.id),
-          onClick: function (event) { event.stopPropagation(); open() },
-        }, t('team.openTask')),
-      ),
-    )
   }
 
   if (!hasPlan && tasks.length === 0 && roles.length === 0) {
@@ -10102,21 +11648,15 @@ RT.components.TeamPanel = function TeamPanel(props) {
     )
   }
 
-  var grouped = teamStatusOrder.map(function (status) {
-    var items = tasks.filter(function (task) { return teamStatusKey(task.status) === status })
-    items.sort(function (left, right) {
-      var priorityDelta = (teamPriorityRank[teamPriorityKey(left.priority)] || 2) - (teamPriorityRank[teamPriorityKey(right.priority)] || 2)
-      if (priorityDelta !== 0) return priorityDelta
-      return String(left.title || left.id).localeCompare(String(right.title || right.id))
-    })
-    return { status: status, tasks: items }
-  }).filter(function (group) { return group.tasks.length > 0 })
+  var chartTitleId = 'rt-team-chart-title'
+  var chartDescId = 'rt-team-chart-desc'
+  var chartEmpty = filteredTasks.length === 0
 
   return h40('div', { className: 'rt-team', 'data-rt-team': 'root' },
     h40('div', { className: 'rt-team-head' },
       h40('strong', null, t('team.title')),
       h40('span', { className: 'rt-chip' }, t('team.tasks') + ': ' + tasks.length),
-      h40('span', { className: 'rt-chip' }, t('team.maxParallel') + ': ' + String((plan && plan.parallel && plan.parallel.max) || (team && team.maxParallel) || '—')),
+      h40('span', { className: 'rt-chip' }, t('team.maxParallel') + ': ' + String(maxParallel || '—')),
       h40('span', { className: 'rt-spacer' }),
       snapshot.engagement && snapshot.engagement.startedAt && !(snapshot.toolRuns || []).length
         ? h40(RT.Btn, {
@@ -10150,6 +11690,36 @@ RT.components.TeamPanel = function TeamPanel(props) {
         h40('div', { className: 'rt-team-count', 'data-count': 'done' },
           h40('b', null, String(summaryCounts.done)), h40('span', null, t('team.summaryDone'))),
       ),
+      h40('div', { className: 'rt-team-metrics', 'data-rt-team': 'metrics' },
+        h40('div', { className: 'rt-team-metric', 'data-metric': 'wip', title: t('team.wip') },
+          h40('b', null, String(summaryCounts.running) + ' / ' + String(maxParallel || '—')),
+          h40('span', null, t('team.wip'))),
+        h40('div', { className: 'rt-team-metric', 'data-metric': 'oldest', title: t('team.oldestInProgress') },
+          h40('b', null, oldestTask ? teamShortDuration(oldestDuration) : '—'),
+          h40('span', null, t('team.oldestInProgress')),
+          oldestTask ? h40('em', null, String(oldestTask.title || oldestTask.id)) : h40('em', null, t('team.oldestNone'))),
+        h40('div', { className: 'rt-team-metric', 'data-metric': 'stuck', 'data-tone': stuckCount > 0 ? 'danger' : undefined, title: t('team.stuckHint') },
+          h40('b', null, String(stuckCount)),
+          h40('span', null, t('team.stuck'))),
+        h40('div', { className: 'rt-team-metric', 'data-metric': 'review', title: t('team.reviewCount') },
+          h40('b', null, String(reviewCount)),
+          h40('span', null, t('team.reviewCount'))),
+      ),
+      ownerRows.length > 0 ? h40('div', { className: 'rt-team-owners', 'data-rt-team': 'owners' },
+        h40('span', { className: 'rt-dim' }, t('team.owners')),
+        ownerRows.map(function (row) {
+          return h40('span', {
+            key: 'owner-' + row.owner,
+            className: 'rt-team-owner-chip',
+            title: t('team.responsibleHint'),
+          },
+            h40('span', { className: 'rt-team-avatar', 'aria-hidden': 'true' }, teamInitials(row.owner)),
+            h40('span', { className: 'rt-team-owner-name' }, row.owner),
+            row.roles.length > 0 ? h40('span', { className: 'rt-dim' }, row.roles.map(roleTitle).join(', ')) : null,
+            h40('span', { className: 'rt-chip', title: t('team.activeTasks', { n: row.active }) }, String(row.active) + '/' + String(row.count)),
+          )
+        }),
+      ) : null,
       waves.length > 0 ? h40('div', { className: 'rt-team-waves', 'data-rt-team': 'waves' },
         h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.waves')),
         waves.map(function (group) {
@@ -10168,15 +11738,236 @@ RT.components.TeamPanel = function TeamPanel(props) {
       ) : null,
     ),
 
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'board-section' },
+      h40('div', { className: 'rt-section-title' }, t('team.board')),
+      h40('div', { className: 'rt-team-filterbar', 'data-rt-team': 'filters' },
+        h40('label', { className: 'rt-team-filter rt-team-filter-search' },
+          h40('span', null, t('team.search')),
+          h40(RT.Input, {
+            value: search,
+            placeholder: t('team.searchPlaceholder'),
+            'aria-label': t('team.search'),
+            onChange: function (event) { setSearch(event.target.value) },
+          }),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterRole')),
+          h40(RT.Select, {
+            value: roleFilter,
+            'aria-label': t('team.filterRole'),
+            onChange: function (event) { setRoleFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(roleOptions.map(function (role) {
+            return h40('option', { key: role, value: role }, roleTitle(role))
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterOwner')),
+          h40(RT.Select, {
+            value: ownerFilter,
+            'aria-label': t('team.filterOwner'),
+            onChange: function (event) { setOwnerFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(ownerOptions.map(function (owner) {
+            return h40('option', { key: owner, value: owner }, owner)
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterPhase')),
+          h40(RT.Select, {
+            value: phaseFilter,
+            'aria-label': t('team.filterPhase'),
+            onChange: function (event) { setPhaseFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(phaseOptions.map(function (phase) {
+            return h40('option', { key: phase, value: phase }, phaseLabel(phase))
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterLane')),
+          h40(RT.Select, {
+            value: laneFilter,
+            'aria-label': t('team.filterLane'),
+            onChange: function (event) { setLaneFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(laneOptions.map(function (lane) {
+            return h40('option', { key: lane, value: lane }, lane)
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterStatus')),
+          h40(RT.Select, {
+            value: statusFilter,
+            'aria-label': t('team.filterStatus'),
+            onChange: function (event) { setStatusFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(statusOptions.map(function (column) {
+            return h40('option', { key: column.key, value: column.key }, t(column.label))
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.groupBy')),
+          h40(RT.Select, {
+            value: groupBy,
+            'aria-label': t('team.groupBy'),
+            onChange: function (event) { setGroupBy(event.target.value) },
+          }, ['status', 'role', 'owner', 'phase', 'lane'].map(function (dimension) {
+            return h40('option', { key: dimension, value: dimension }, t('team.group.' + dimension))
+          })),
+        ),
+        filtersActive ? h40(RT.Btn, {
+          size: 'sm',
+          variant: 'ghost',
+          ariaLabel: t('team.resetFilters'),
+          onClick: resetFilters,
+        }, t('team.resetFilters')) : null,
+      ),
+      filteredTasks.length === 0
+        ? h40('div', { className: 'rt-team-empty', role: 'status' },
+          h40('strong', null, t('team.noMatches')),
+          h40('span', { className: 'rt-dim' }, t('team.noMatchesHint')))
+        : h40('div', { className: 'rt-team-board', 'data-rt-team': 'board', role: 'group', 'aria-label': t('team.board') },
+          columns.map(function (column) {
+            var headingId = 'rt-team-column-' + column.key
+            return h40('div', {
+              key: column.key,
+              className: 'rt-team-column',
+              'data-column': column.key,
+              'data-status': column.status || undefined,
+              role: 'group',
+              'aria-labelledby': headingId,
+            },
+              h40('div', { className: 'rt-team-column-head', id: headingId },
+                h40('span', { className: 'rt-dot', style: { background: teamStatusDot(column.status || column.key) } }),
+                h40('strong', null, column.label),
+                h40('span', { className: 'rt-chip', title: t('team.tasks') }, String(column.tasks.length)),
+              ),
+              h40('div', { className: 'rt-team-column-body' },
+                column.tasks.length === 0
+                  ? h40('div', { className: 'rt-team-column-empty rt-dim' }, t('team.noTasksInColumn'))
+                  : column.tasks.map(taskCard),
+              ),
+            )
+          }),
+        ),
+    ),
+
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'chart' },
+      h40('div', { className: 'rt-section-title' }, t('team.chart')),
+      h40('div', { className: 'rt-dim rt-team-chart-hint' }, t('team.chartHint')),
+      chartEmpty
+        ? h40('div', { className: 'rt-team-empty', role: 'status' }, t('team.chartEmpty'))
+        : h40('div', { className: 'rt-team-chart-wrap' },
+          h40('svg', {
+            className: 'rt-team-chart',
+            viewBox: '0 0 ' + chartW + ' ' + chartH,
+            preserveAspectRatio: 'xMidYMid meet',
+            role: 'img',
+            'aria-labelledby': chartTitleId,
+            'aria-describedby': chartDescId,
+            'data-rt-team': 'bubbles',
+          },
+            h40('title', { id: chartTitleId }, t('team.chartAria', { n: filteredTasks.length })),
+            h40('desc', { id: chartDescId }, t('team.chartHint')),
+            chartRows.map(function (column, index) {
+              var top = padT + index * rowH
+              return h40('g', { key: 'row-' + column.key },
+                h40('line', {
+                  x1: padL, y1: top, x2: chartW - padR, y2: top,
+                  stroke: 'var(--dsw-alias-border-l1,#30343b)', strokeWidth: 1,
+                }),
+                h40('text', {
+                  x: padL - 7, y: top + rowH / 2 + 3, textAnchor: 'end',
+                  fontSize: 11.5, fill: 'var(--dsw-alias-label-secondary,#9aa0aa)',
+                }, t(column.label)),
+              )
+            }),
+            h40('line', {
+              x1: padL, y1: padT + chartRows.length * rowH, x2: chartW - padR, y2: padT + chartRows.length * rowH,
+              stroke: 'var(--dsw-alias-border-l2,#30343b)', strokeWidth: 1,
+            }),
+            [0, 0.5, 1].map(function (fraction, index) {
+              var x = padL + plotW * fraction
+              var value = maxDuration * fraction * fraction
+              return h40('g', { key: 'tick-' + index },
+                h40('line', { x1: x, y1: padT, x2: x, y2: padT + chartRows.length * rowH, stroke: 'var(--dsw-alias-border-l1,#30343b)', strokeDasharray: '2 4' }),
+                h40('text', {
+                  x: x, y: chartH - 10, textAnchor: index === 0 ? 'start' : index === 2 ? 'end' : 'middle',
+                  fontSize: 11.5, fill: 'var(--dsw-alias-label-secondary,#9aa0aa)',
+                }, index === 0 ? '0' : teamShortDuration(value)),
+              )
+            }),
+            h40('text', {
+              x: padL, y: 11, textAnchor: 'start',
+              fontSize: 11.5, fill: 'var(--dsw-alias-label-tertiary,#858e9d)',
+            }, t('team.chartY')),
+            h40('text', {
+              x: chartW - padR, y: 11, textAnchor: 'end',
+              fontSize: 11.5, fill: 'var(--dsw-alias-label-tertiary,#858e9d)',
+            }, t('team.chartX')),
+            filteredTasks.map(function (task) {
+              var meta = metaOf(task)
+              var cx = chartX(meta.duration)
+              var cy = chartY(task)
+              var radius = chartRadius(task)
+              var pointLabel = chartPointLabel(task)
+              return h40('g', {
+                key: 'bubble-' + task.id,
+                className: 'rt-team-bubble',
+                'data-status': meta.status,
+                'data-stuck': meta.stuck ? 'true' : 'false',
+                'data-blocked-deps': meta.blockedDeps ? 'true' : 'false',
+                'data-long': meta.longRunning ? 'true' : 'false',
+                role: 'button',
+                tabIndex: 0,
+                'aria-label': pointLabel,
+                onClick: function () { selectTask(task) },
+                onKeyDown: function (event) { selectFromKey(task, event) },
+              },
+                h40('title', null, pointLabel),
+                (meta.stuck || meta.blockedDeps) ? h40('circle', {
+                  cx: cx, cy: cy, r: radius + 2.5, fill: 'none',
+                  stroke: 'var(--dsw-alias-state-warn-primary,#e0a030)',
+                  strokeWidth: 1.2, strokeDasharray: '2 2',
+                }) : null,
+                h40('circle', {
+                  cx: cx, cy: cy, r: radius,
+                  fill: teamStatusDot(meta.status), fillOpacity: 0.72,
+                  stroke: teamStatusDot(meta.status), strokeWidth: 1.2,
+                }),
+                (meta.stuck || meta.longRunning) ? h40('text', {
+                  x: cx > chartW - padR - 66 ? cx - radius - 3 : cx + radius + 3,
+                  y: cy + 3,
+                  textAnchor: cx > chartW - padR - 66 ? 'end' : 'start',
+                  fontSize: 11.5,
+                  fill: meta.stuck ? 'var(--dsw-alias-state-warn-primary,#e0a030)' : 'var(--dsw-alias-label-secondary,#9aa0aa)',
+                }, (meta.stuck ? '!' : '~') + String(task.id)) : null,
+              )
+            }),
+          ),
+          h40('div', { className: 'rt-team-chart-legend', 'data-rt-team': 'chart-legend' },
+            h40('span', { className: 'rt-dim' }, t('team.chartLegend')),
+            chartRows.map(function (column) {
+              return h40('span', { key: 'legend-' + column.key, className: 'rt-team-legend-item' },
+                h40('span', { className: 'rt-team-legend-swatch', style: { background: teamStatusDot(column.status || column.key) } }),
+                t(column.label))
+            }),
+            h40('span', { className: 'rt-team-legend-item' },
+              h40('span', { className: 'rt-team-legend-swatch rt-team-legend-dashed' }),
+              t('team.chartBlockedRing')),
+            h40('span', { className: 'rt-team-legend-item' }, t('team.chartStuckMark')),
+            h40('span', { className: 'rt-team-legend-item' }, t('team.chartLongMark')),
+            h40('span', { className: 'rt-team-legend-item rt-dim' }, t('team.chartSize')),
+          ),
+        ),
+    ),
+
     h40('div', { className: 'rt-team-section', 'data-rt-team': 'attention' },
       h40('div', { className: 'rt-section-title' }, t('team.attention')),
       blockedTasks.length === 0
         ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.noBlocked'))
         : h40('div', { className: 'rt-team-attention' }, blockedTasks.map(function (task) {
           var deps = unmetDependencies(task)
+          var meta = metaOf(task)
           var reason = ''
           if (deps.length > 0) reason = dependencyLine(deps[0])
           else if (Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0) reason = String(task.blockedReasons[0])
+          else if (meta.status === 'in_progress') reason = t('team.runningFor', { duration: teamShortDuration(meta.duration) })
           return h40('div', { className: 'rt-team-attention-row', key: 'blocked-' + task.id },
             h40('span', { className: 'rt-dot', style: { background: teamStatusDot('blocked'), marginTop: 4 } }),
             h40('span', null,
@@ -10201,18 +11992,10 @@ RT.components.TeamPanel = function TeamPanel(props) {
       !plan ? h40('div', { className: 'rt-dim' }, t('team.planMissing')) : null,
       h40('div', { className: 'rt-team-meta' },
         plan && plan.status ? h40('span', { className: 'rt-chip' }, String(plan.status)) : null,
-        planSummary
-          ? h40('span', { className: 'rt-chip' }, t('team.steps') + ': ' + planSummary.total)
-          : null,
-        planSummary
-          ? h40('span', { className: 'rt-chip' }, t('team.status.done') + ': ' + planSummary.done)
-          : null,
-        planSummary
-          ? h40('span', { className: 'rt-chip' }, t('team.status.in_progress') + ': ' + planSummary.in_progress)
-          : null,
-        planSummary
-          ? h40('span', { className: 'rt-chip' }, t('team.status.blocked') + ': ' + planSummary.blocked)
-          : null,
+        planSummary ? h40('span', { className: 'rt-chip' }, t('team.steps') + ': ' + planSummary.total) : null,
+        planSummary ? h40('span', { className: 'rt-chip' }, t('team.status.done') + ': ' + planSummary.done) : null,
+        planSummary ? h40('span', { className: 'rt-chip' }, t('team.status.in_progress') + ': ' + planSummary.in_progress) : null,
+        planSummary ? h40('span', { className: 'rt-chip' }, t('team.status.blocked') + ': ' + planSummary.blocked) : null,
         plan && plan.createdAt ? h40('span', { className: 'rt-dim' }, t('team.created') + ' ' + RT.fmt.time(plan.createdAt)) : null,
       ),
       plan && plan.percent !== undefined ? h40('div', { className: 'rt-team-budget' },
@@ -10257,22 +12040,6 @@ RT.components.TeamPanel = function TeamPanel(props) {
             ),
           )
         })),
-    ),
-
-    h40('div', { className: 'rt-team-section', 'data-rt-team': 'tasks' },
-      h40('div', { className: 'rt-section-title' }, t('team.tasks')),
-      grouped.length === 0
-        ? h40('div', { className: 'rt-dim' }, t('team.noTasks'))
-        : grouped.map(function (group) {
-          return h40('div', { key: group.status, 'data-rt-team': 'group', 'data-status': group.status },
-            h40('div', { className: 'rt-row', style: { marginTop: group.status === grouped[0].status ? 0 : 8 } },
-              h40('span', { className: 'rt-dot', style: { background: teamStatusDot(group.status) } }),
-              h40('strong', { style: { fontSize: 11.5, textTransform: 'uppercase', letterSpacing: '.04em' } },
-                t('team.status.' + group.status) + ' · ' + group.tasks.length),
-            ),
-            h40('div', { className: 'rt-team-cards' }, group.tasks.map(taskCard)),
-          )
-        }),
     ),
 
     selectedTask ? h40('div', { className: 'rt-team-section', 'data-rt-team': 'editor' },
@@ -10390,12 +12157,13 @@ RT.components.TeamPanel = function TeamPanel(props) {
 
 /* ===== 45-osint.js ===== */
 /* OSINT results */
-/* Read-only intelligence board for the OSINT tab. It renders only data that is
-   already in the snapshot: explicit snapshot.osint.results entries when the Host
-   provides them, otherwise facts/artifacts collected by the OSINT connectors.
-   Nothing is invented; an absent field stays absent and an absent dataset shows
-   the empty state. Plain function declarations only, like the other client
-   fragments. */
+/* Read-only intelligence dashboard for the OSINT tab. It renders only data that
+   is already in the snapshot:
+     - explicit snapshot.osint.results/enrichments entries,
+     - OSINT fact nodes (merged per target, preserving every source/timestamp),
+     - discovered asset nodes (marked NEW, never invented).
+   Nothing is fetched here and an absent field stays absent. Plain function
+   declarations only, like the other client fragments. */
 
 var OsintReact = RT.React;
 var OsintH = RT.h || (OsintReact && OsintReact.createElement);
@@ -10416,6 +12184,8 @@ var OSINT_KIND_COLOR = {
   target: 'var(--dsw-alias-label-secondary, #8a8f98)'
 };
 var OSINT_KIND_ORDER = { ip: 0, cidr: 1, domain: 2, hostname: 3, target: 4 };
+var OSINT_SORT_KEYS = ['updated', 'target', 'kind', 'country', 'asn', 'sources', 'relations'];
+var OSINT_PAGE_LIMIT = 250;
 
 function osintT(lang, key, fallback, vars) {
   var value = null;
@@ -10495,7 +12265,7 @@ function osintList(value) {
     return value.map(function (entry) {
       if (entry === null || entry === undefined) return '';
       if (typeof entry === 'string' || typeof entry === 'number') return String(entry);
-      if (typeof entry === 'object') return String(entry.value || entry.name || entry.host || entry.domain || '');
+      if (typeof entry === 'object') return String(entry.value || entry.name || entry.host || entry.domain || entry.ip || '');
       return '';
     }).filter(Boolean);
   }
@@ -10542,29 +12312,92 @@ function osintConfidence(value) {
   return Math.round(number) + '%';
 }
 
+function osintConfidenceValue(value) {
+  var number = Number(value);
+  if (isNaN(number)) return -1;
+  if (number > 0 && number <= 1) return number * 100;
+  return number;
+}
+
+function osintAsnText(value) {
+  if (value === null || value === undefined || value === '') return '';
+  var text = String(value).trim();
+  if (/^\d+$/.test(text)) return 'AS' + text;
+  if (/^as\d+$/i.test(text)) return 'AS' + text.slice(2);
+  return text;
+}
+
+var OSINT_SOURCE_LABEL = {
+  crtsh: 'crt.sh',
+  certspotter: 'Cert Spotter',
+  'shodan-internetdb': 'Shodan InternetDB',
+  internetdb: 'Shodan InternetDB',
+  'ipwho.is': 'ipwho.is',
+  ipwhois: 'ipwho.is',
+  rpki: 'RPKI'
+};
+
+function osintSourceKey(name) {
+  var text = String(name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
+  if (text === 'crtsh') return 'crtsh';
+  if (text === 'certspotter') return 'certspotter';
+  if (text === 'shodaninternetdb' || text === 'internetdb') return 'shodan-internetdb';
+  if (text === 'ipwhois') return 'ipwho.is';
+  return text || String(name || '').trim().toLowerCase();
+}
+
+function osintSourceLabel(name) {
+  var key = osintSourceKey(name);
+  return OSINT_SOURCE_LABEL[key] || String(name || '').trim();
+}
+
+function osintGroupedSources(sources) {
+  var map = {};
+  var order = [];
+  (sources || []).forEach(function (source) {
+    var key = osintSourceKey(source.name);
+    if (!map[key]) {
+      map[key] = { key: key, name: osintSourceLabel(source.name), url: source.url || '', times: [], lastAt: null };
+      order.push(key);
+    }
+    var entry = map[key];
+    if (!entry.url && source.url) entry.url = source.url;
+    if (source.at) {
+      if (entry.times.indexOf(source.at) < 0) entry.times.push(source.at);
+      if (!entry.lastAt || osintTimeValue(source.at) > osintTimeValue(entry.lastAt)) entry.lastAt = source.at;
+    }
+  });
+  return order.map(function (key) {
+    var entry = map[key];
+    entry.count = entry.times.length || 1;
+    entry.times.sort(function (a, b) { return osintTimeValue(b) - osintTimeValue(a); });
+    return entry;
+  });
+}
+
 function osintSourceList(raw, fallbackAt) {
   var list = [];
   var seen = {};
   function add(name, url, at) {
-    var label = String(name || '').trim();
-    if (!label) return;
-    var key = label.toLowerCase() + '|' + String(at || '');
+    var raw = String(name || '').trim();
+    if (!raw) return;
+    var key = osintSourceKey(raw) + '|' + String(at || '');
     if (seen[key]) return;
     seen[key] = true;
-    list.push({ name: label, url: osintSafeUrl(url), at: at || fallbackAt || null });
+    list.push({ name: osintSourceLabel(raw), url: osintSafeUrl(url), at: at || fallbackAt || null });
   }
   if (Array.isArray(raw)) {
     raw.forEach(function (entry) {
       if (entry === null || entry === undefined) return;
       if (typeof entry === 'string') add(entry, '', fallbackAt);
-      else if (typeof entry === 'object') add(entry.name || entry.service || entry.id || entry.source, entry.url || entry.href, entry.at || entry.time || entry.updatedAt);
+      else if (typeof entry === 'object') add(entry.name || entry.service || entry.id || entry.source, entry.url || entry.href || entry.docs, entry.at || entry.time || entry.updatedAt);
     });
   } else if (typeof raw === 'string') {
     add(raw, '', fallbackAt);
   } else if (raw && typeof raw === 'object') {
     Object.keys(raw).forEach(function (name) {
       var entry = raw[name];
-      if (entry && typeof entry === 'object') add(entry.name || name, entry.url, entry.at || fallbackAt);
+      if (entry && typeof entry === 'object') add(entry.name || name, entry.url || entry.docs, entry.at || fallbackAt);
       else add(name, '', fallbackAt);
     });
   }
@@ -10592,6 +12425,35 @@ function osintAttributes(raw) {
     });
   }
   return list;
+}
+
+function osintPorts(raw) {
+  var source = raw && (raw.ports || raw.openPorts || raw.open_ports);
+  if (source === undefined && raw && raw.data && typeof raw.data === 'object') source = raw.data.ports;
+  if (source === undefined && raw && raw.meta && typeof raw.meta === 'object') source = raw.meta.ports;
+  var out = [];
+  var seen = {};
+  if (!Array.isArray(source)) {
+    if (source !== undefined && source !== null && source !== '') osintList(source).forEach(function (entry) {
+      var number = Number(entry);
+      if (Number.isInteger(number) && number >= 0 && number <= 65535 && !seen[number]) {
+        seen[number] = true;
+        out.push({ port: number, sources: [] });
+      }
+    });
+    return out;
+  }
+  source.forEach(function (entry) {
+    if (entry === null || entry === undefined) return;
+    var number = Number(entry && typeof entry === 'object' ? (entry.port !== undefined ? entry.port : entry.value) : entry);
+    if (!Number.isInteger(number) || number < 0 || number > 65535 || seen[number]) return;
+    seen[number] = true;
+    out.push({
+      port: number,
+      sources: entry && typeof entry === 'object' ? osintList(entry.sources || entry.source) : []
+    });
+  });
+  return out.sort(function (a, b) { return a.port - b.port; });
 }
 
 function osintReputationEntries(item) {
@@ -10627,8 +12489,38 @@ function osintReputationEntries(item) {
   return entries;
 }
 
+function osintEvidenceIds(raw) {
+  var out = [];
+  function add(value) {
+    if (value === null || value === undefined) return;
+    if (Array.isArray(value)) { value.forEach(add); return; }
+    if (typeof value === 'object') { add(value.id || value.evidenceId || value.value); return; }
+    var text = String(value).trim();
+    if (text && out.indexOf(text) < 0) out.push(text);
+  }
+  if (raw && typeof raw === 'object') {
+    add(raw.evidenceIds);
+    add(raw.evidenceId);
+    add(raw.evidence);
+    add(raw.evidenceRefs);
+    if (raw.meta && typeof raw.meta === 'object') add(raw.meta.evidenceIds);
+  }
+  return out;
+}
+
+function osintFieldSources(raw) {
+  var source = raw && (raw.fieldSources || (raw.data && raw.data.fieldSources) || (raw.meta && raw.meta.fieldSources));
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return {};
+  var out = {};
+  Object.keys(source).forEach(function (field) {
+    var list = osintList(source[field]);
+    if (list.length) out[field] = list;
+  });
+  return out;
+}
+
 /* One canonical result. Unknown keys stay in raw/meta; known keys are copied to
-   the fields the grid and detail panel use. */
+   the fields the dashboard and the detail modal use. */
 function osintNormalizeItem(raw, index, fallbackKind) {
   if (!raw || typeof raw !== 'object') return null;
   var data = raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data) ? raw.data : {};
@@ -10640,6 +12532,9 @@ function osintNormalizeItem(raw, index, fallbackKind) {
   target = String(target).trim();
   var kind = osintInferKind(target, osintPick(raw, ['kind', 'type', 'category']) || fallbackKind);
   var updatedAt = osintPick(raw, ['updatedAt', 'updated_at', 'at', 'createdAt', 'lastSeen', 'last_seen']);
+  if (updatedAt === undefined) updatedAt = osintPick(meta, ['updatedAt', 'at', 'lastSeen']);
+  var firstSeen = osintPick(raw, ['firstSeen', 'first_seen', 'createdAt', 'discoveredAt']);
+  if (firstSeen === undefined) firstSeen = osintPick(meta, ['firstSeen', 'first_seen', 'discoveredAt']);
   var sources = osintSourceList(raw.sources, updatedAt);
   if (!sources.length && raw.source) sources = osintSourceList(raw.source, updatedAt);
   if (!sources.length && raw.service) sources = osintSourceList(raw.service, updatedAt);
@@ -10648,13 +12543,14 @@ function osintNormalizeItem(raw, index, fallbackKind) {
   var hostnames = osintList(osintPick(raw, ['hostnames', 'hostNames', 'hosts']) || osintPick(data, ['hostnames', 'hostNames', 'hosts']) || meta.hostnames);
   var domains = osintList(osintPick(raw, ['domains', 'domainNames']) || osintPick(data, ['domains', 'domainNames']) || meta.domains);
   var reputation = raw.reputation !== undefined ? raw.reputation : (data.reputation !== undefined ? data.reputation : meta.reputation);
+  var origin = osintPick(raw, ['origin', 'discovery', 'discoveredBy']) || osintPick(meta, ['origin', 'discovery', 'discoveredBy']) || '';
   var item = {
     id: String(raw.id || raw.key || ('osint-' + index)),
     target: target,
     kind: kind,
     asn: osintPick(raw, ['asn']) || osintPick(data, ['asn']) || osintPick(meta, ['asn']),
-    country: osintPick(raw, ['country', 'countryCode', 'country_code']) || osintPick(data, ['country', 'countryCode']) || osintPick(meta, ['country']),
-    isp: osintPick(raw, ['isp', 'org', 'organisation', 'organization', 'asnName']) || osintPick(data, ['isp', 'org', 'organisation', 'organization']) || osintPick(meta, ['org', 'isp']),
+    country: osintPick(raw, ['country', 'countryCode', 'country_code']) || osintPick(data, ['country', 'countryCode']) || osintPick(meta, ['country']) || osintPick(meta, ['countryCode']),
+    isp: osintPick(raw, ['isp', 'org', 'organisation', 'organization', 'asnName']) || osintPick(data, ['isp', 'org', 'organisation', 'organization']) || osintPick(meta, ['org', 'isp', 'asName']),
     ptr: osintPick(raw, ['ptr', 'reverseDns', 'reverse_dns', 'hostname']) || osintPick(data, ['ptr', 'reverseDns', 'hostname']) || osintPick(meta, ['ptr', 'hostname']),
     hostnames: hostnames,
     domains: domains,
@@ -10662,51 +12558,110 @@ function osintNormalizeItem(raw, index, fallbackKind) {
     sources: sources,
     confidence: confidence,
     updatedAt: updatedAt || null,
-    status: osintPick(raw, ['status', 'state']),
+    firstSeen: firstSeen || null,
+    status: osintPick(raw, ['status', 'state']) || osintPick(meta, ['status', 'state']),
+    origin: String(origin || ''),
     attributes: osintAttributes(raw),
+    ports: osintPorts(raw),
     factIds: Array.isArray(raw.factIds) ? raw.factIds.map(String) : (raw.id ? [String(raw.id)] : []),
+    evidenceIds: osintEvidenceIds(raw),
+    fieldSources: osintFieldSources(raw),
     relations: Array.isArray(raw.relations) ? raw.relations : (Array.isArray(raw.related) ? raw.related : []),
+    newlyDiscovered: raw.newlyDiscovered === true || raw.isNew === true || meta.isNew === true || String(origin || '').toLowerCase() === 'discovered',
     raw: raw
   };
   if (Array.isArray(raw.hostnames) && !item.hostnames.length) item.hostnames = raw.hostnames.map(String);
   return item;
 }
 
-function osintGroupFacts(facts, fallbackKind) {
-  var groups = {};
-  var order = [];
-  facts.forEach(function (fact, index) {
-    var item = osintNormalizeItem(fact, index, fallbackKind);
-    if (!item) return;
-    var service = item.sources[0] ? item.sources[0].name : 'OSINT';
-    var key = service + '|' + item.target + '|' + item.kind;
-    if (!groups[key]) {
-      groups[key] = item;
-      order.push(key);
-      return;
+/* Merge a same-target observation into the canonical item. Every source keeps
+   its own timestamp and URL; attributes, fact/evidence ids and ports are
+   unioned instead of replacing earlier observations. */
+function osintMergeInto(base, incoming) {
+  if (!base || !incoming) return base;
+  base.sources = (base.sources || []).slice();
+  (incoming.sources || []).forEach(function (source) {
+    var match = null;
+    for (var i = 0; i < base.sources.length; i += 1) {
+      if (osintSourceKey(base.sources[i].name) === osintSourceKey(source.name) && String(base.sources[i].at || '') === String(source.at || '')) {
+        match = base.sources[i];
+        break;
+      }
     }
-    var current = groups[key];
-    var mergedSources = current.sources.slice();
-    item.sources.forEach(function (source) {
-      var exists = mergedSources.some(function (entry) { return entry.name === source.name && String(entry.at || '') === String(source.at || ''); });
-      if (!exists) mergedSources.push(source);
-    });
-    current.sources = mergedSources;
-    if (osintTimeValue(item.updatedAt) > osintTimeValue(current.updatedAt)) current.updatedAt = item.updatedAt;
-    var currentConfidence = Number(current.confidence);
-    var nextConfidence = Number(item.confidence);
-    if (!isNaN(nextConfidence) && (isNaN(currentConfidence) || nextConfidence > currentConfidence)) current.confidence = item.confidence;
-    current.attributes = current.attributes.concat(item.attributes);
-    current.factIds = current.factIds.concat(item.factIds);
-    if (!current.asn && item.asn) current.asn = item.asn;
-    if (!current.country && item.country) current.country = item.country;
-    if (!current.isp && item.isp) current.isp = item.isp;
-    if (!current.ptr && item.ptr) current.ptr = item.ptr;
-    if (!current.hostnames.length && item.hostnames.length) current.hostnames = item.hostnames;
-    if (!current.domains.length && item.domains.length) current.domains = item.domains;
-    if (!current.reputation && item.reputation) current.reputation = item.reputation;
+    if (!match) base.sources.push({ name: source.name, url: source.url, at: source.at || null });
+    else if (!match.url && source.url) match.url = source.url;
   });
-  return order.map(function (key) { return groups[key]; });
+
+  base.attributes = (base.attributes || []).slice();
+  var attrSeen = {};
+  base.attributes.forEach(function (entry) { attrSeen[String(entry.label) + '|' + String(entry.value)] = true; });
+  (incoming.attributes || []).forEach(function (entry) {
+    var key = String(entry.label) + '|' + String(entry.value);
+    if (!attrSeen[key]) { attrSeen[key] = true; base.attributes.push(entry); }
+  });
+
+  base.factIds = (base.factIds || []).slice();
+  (incoming.factIds || []).forEach(function (id) { if (base.factIds.indexOf(id) < 0) base.factIds.push(id); });
+  base.evidenceIds = (base.evidenceIds || []).slice();
+  (incoming.evidenceIds || []).forEach(function (id) { if (base.evidenceIds.indexOf(id) < 0) base.evidenceIds.push(id); });
+
+  base.ports = (base.ports || []).slice();
+  (incoming.ports || []).forEach(function (port) {
+    var found = base.ports.find(function (entry) { return entry.port === port.port; });
+    if (!found) { base.ports.push({ port: port.port, sources: (port.sources || []).slice() }); return; }
+    (port.sources || []).forEach(function (name) { if (found.sources.indexOf(name) < 0) found.sources.push(name); });
+  });
+  base.ports.sort(function (a, b) { return a.port - b.port; });
+
+  if (osintTimeValue(incoming.updatedAt) > osintTimeValue(base.updatedAt)) base.updatedAt = incoming.updatedAt;
+  if (incoming.firstSeen && (!base.firstSeen || osintTimeValue(incoming.firstSeen) < osintTimeValue(base.firstSeen))) base.firstSeen = incoming.firstSeen;
+  if (osintConfidenceValue(incoming.confidence) > osintConfidenceValue(base.confidence)) base.confidence = incoming.confidence;
+  ['asn', 'country', 'isp', 'ptr', 'status', 'origin'].forEach(function (field) {
+    if ((base[field] === undefined || base[field] === null || base[field] === '') && incoming[field]) base[field] = incoming[field];
+  });
+  ['hostnames', 'domains'].forEach(function (field) {
+    (incoming[field] || []).forEach(function (value) {
+      if ((base[field] || []).indexOf(value) < 0) (base[field] = base[field] || []).push(value);
+    });
+  });
+  if (!base.reputation && incoming.reputation) base.reputation = incoming.reputation;
+  if (incoming.newlyDiscovered) base.newlyDiscovered = true;
+  if (incoming.origin && !base.origin) base.origin = incoming.origin;
+  if (incoming.fieldSources) {
+    base.fieldSources = base.fieldSources || {};
+    Object.keys(incoming.fieldSources).forEach(function (field) {
+      var list = base.fieldSources[field] || (base.fieldSources[field] = []);
+      incoming.fieldSources[field].forEach(function (name) { if (list.indexOf(name) < 0) list.push(name); });
+    });
+  }
+  if (incoming.raw && incoming.raw !== base.raw) {
+    base.rawList = base.rawList || [];
+    if (base.rawList.length < 25) base.rawList.push(incoming.raw);
+  }
+  base.relationSeeds = (base.relationSeeds || []).concat(incoming.relations || []);
+  return base;
+}
+
+function osintAddItem(items, byTarget, item) {
+  if (!item) return;
+  var key = String(item.target || '').trim().toLowerCase();
+  if (!key) return;
+  var existing = byTarget[key];
+  if (!existing) {
+    items.push(item);
+    byTarget[key] = item;
+    return;
+  }
+  osintMergeInto(existing, item);
+}
+
+function osintGroupFacts(facts, fallbackKind) {
+  var items = [];
+  var byTarget = {};
+  facts.forEach(function (fact, index) {
+    osintAddItem(items, byTarget, osintNormalizeItem(fact, index, fallbackKind));
+  });
+  return items;
 }
 
 function osintFactItems(snapshot) {
@@ -10727,9 +12682,12 @@ function osintFactItems(snapshot) {
       meta: meta,
       confidence: node.confidence,
       updatedAt: node.updatedAt || node.createdAt,
+      firstSeen: node.createdAt,
       attributes: node.detail ? [{ label: node.title || 'Observation', value: node.detail }] : [],
       source: meta.service || (node.source === 'osint' ? 'OSINT' : ''),
-      factIds: [node.id]
+      factIds: [node.id],
+      evidenceIds: node.evidenceIds,
+      origin: meta.origin
     });
   });
   return out;
@@ -10749,101 +12707,67 @@ function osintNormalizeLookups(box) {
       facts: Number(entry.facts) || 0,
       error: entry.error ? String(entry.error) : ''
     };
-  }).sort(function (a, b) { return osintTimeValue(b.at) - osintTimeValue(a.at); }).slice(0, 8);
+  }).sort(function (a, b) { return osintTimeValue(b.at) - osintTimeValue(a.at); }).slice(0, 20);
 }
 
-function osintCollect(snapshot) {
-  var s = snapshot && typeof snapshot === 'object' ? snapshot : {};
-  var box = s.osint && typeof s.osint === 'object' ? s.osint : {};
-  var explicit = [];
-  [box.results, box.items, box.entries, box.findings].forEach(function (candidate) {
-    if (Array.isArray(candidate) && candidate.length) explicit = explicit.concat(candidate);
-  });
-  var explicitCount = explicit.length;
-  var items = explicit.map(function (entry, index) { return osintNormalizeItem(entry, index); }).filter(Boolean);
-
-  if (!items.length) {
-    var artifacts = Array.isArray(s.artifacts) ? s.artifacts : [];
-    var osintArtifacts = artifacts.filter(function (entry) {
-      if (!entry || typeof entry !== 'object') return false;
-      var source = String(entry.source || entry.origin || '').toLowerCase();
-      var kind = String(entry.kind || entry.type || '').toLowerCase();
-      return source.indexOf('osint') >= 0 || kind === 'osint' || entry.osint === true;
+function osintSourceStats(items, lookups) {
+  var map = {};
+  var order = [];
+  function ensure(name) {
+    var label = String(name || '').trim();
+    if (!label) return null;
+    var key = osintSourceKey(label);
+    if (!map[key]) {
+      map[key] = {
+        name: osintSourceLabel(label),
+        targets: [],
+        count: 0,
+        ok: 0,
+        failed: 0,
+        lookups: 0,
+        firstAt: null,
+        lastAt: null,
+        urls: []
+      };
+      order.push(key);
+    }
+    return map[key];
+  }
+  function touchTime(entry, at) {
+    if (!at) return;
+    if (!entry.firstAt || osintTimeValue(at) < osintTimeValue(entry.firstAt)) entry.firstAt = at;
+    if (!entry.lastAt || osintTimeValue(at) > osintTimeValue(entry.lastAt)) entry.lastAt = at;
+  }
+  items.forEach(function (item) {
+    (item.sources || []).forEach(function (source) {
+      var entry = ensure(source.name);
+      if (!entry) return;
+      entry.count += 1;
+      entry.ok += 1;
+      if (entry.targets.indexOf(item.target) < 0) entry.targets.push(item.target);
+      touchTime(entry, source.at || item.updatedAt);
+      if (source.url && entry.urls.indexOf(source.url) < 0) entry.urls.push(source.url);
     });
-    if (osintArtifacts.length) items = osintArtifacts.map(function (entry, index) { return osintNormalizeItem(entry, index); }).filter(Boolean);
-  }
-
-  // A single explicit enrichment must not hide facts/asset discoveries.
-  if (items.length) {
-    var extraFacts = osintGroupFacts(osintFactItems(s));
-    var explicitTargets = {};
-    items.forEach(function (item) { explicitTargets[String(item.target || '').toLowerCase()] = true; });
-    extraFacts.forEach(function (item) {
-      if (!explicitTargets[String(item.target || '').toLowerCase()]) items.push(item);
-    });
-  }
-  if (!items.length) {
-    var facts = osintFactItems(s);
-    if (facts.length) items = osintGroupFacts(facts);
-  }
-  var assetNodes = Array.isArray(s.nodes) ? s.nodes.filter(function (node) { return node && node.type === 'asset'; }) : [];
-  var assetSeen = {};
-  items.forEach(function (item) { assetSeen[String(item.target || '').toLowerCase()] = true; });
-  assetNodes.forEach(function (node, index) {
-    var value = String(node.asset || node.title || '').trim();
-    if (!value || assetSeen[value.toLowerCase()]) return
-    var meta = node.meta && typeof node.meta === 'object' ? node.meta : {};
-    var item = osintNormalizeItem({ id: 'asset-' + (node.id || index), asset: value, kind: 'hostname', source: meta.source || 'asset', updatedAt: node.lastSeen || node.createdAt, origin: meta.origin, firstSeen: meta.firstSeen, status: node.status }, index, 'hostname');
-    if (!item) return
-    item.origin = meta.origin || ''
-    item.newlyDiscovered = meta.origin === 'discovered' || node.isNew === true || meta.isNew === true
-    items.push(item)
-    assetSeen[value.toLowerCase()] = true
   });
-
-  var seen = {};
-  items = items.filter(function (item) {
-    var key = String(item.id) + '|' + item.target + '|' + item.kind;
-    if (seen[key]) return false;
-    seen[key] = true;
-    return true;
+  (lookups || []).forEach(function (lookup) {
+    var entry = ensure(lookup.service);
+    if (!entry) return;
+    entry.lookups += 1;
+    if (lookup.ok) entry.ok += 1;
+    else entry.failed += 1;
+    touchTime(entry, lookup.at);
   });
-
-  items.sort(function (a, b) {
-    var kindDiff = (OSINT_KIND_ORDER[a.kind] === undefined ? 9 : OSINT_KIND_ORDER[a.kind]) - (OSINT_KIND_ORDER[b.kind] === undefined ? 9 : OSINT_KIND_ORDER[b.kind]);
-    if (kindDiff !== 0) return kindDiff;
-    var timeDiff = osintTimeValue(b.updatedAt) - osintTimeValue(a.updatedAt);
-    if (timeDiff !== 0) return timeDiff;
-    return String(a.target).localeCompare(String(b.target));
+  return order.map(function (key) {
+    var entry = map[key];
+    entry.targets.sort(function (a, b) { return String(a).localeCompare(String(b)); });
+    entry.targetCount = entry.targets.length;
+    entry.status = entry.failed && !entry.ok ? 'error' : (entry.failed ? 'partial' : (entry.count || entry.lookups ? 'ok' : 'idle'));
+    entry.url = entry.urls[0] || '';
+    return entry;
+  }).sort(function (a, b) {
+    if (b.count !== a.count) return b.count - a.count;
+    return a.name.localeCompare(b.name);
   });
-
-  var latest = 0;
-  items.forEach(function (item) { latest = Math.max(latest, osintTimeValue(item.updatedAt)); });
-  return {
-    items: items,
-    lastLookups: osintNormalizeLookups(box),
-    services: Array.isArray(box.services) ? box.services : [],
-    updatedAt: box.updatedAt || (latest ? new Date(latest).toISOString() : null),
-    explicitCount: explicitCount,
-    source: explicitCount ? 'results' : (items.length ? 'facts' : 'empty')
-  };
-}
-
-function osintTargetMatches(item, node) {
-  if (!item || !node) return false;
-  var target = String(item.target || '').trim().toLowerCase();
-  if (!target) return false;
-  var meta = node.meta && typeof node.meta === 'object' ? node.meta : {};
-  var candidates = [node.asset, node.title, meta.query, meta.host, meta.ip, meta.domain, meta.hostname, meta.asset];
-  var hay = candidates.filter(Boolean).map(function (value) { return String(value).trim().toLowerCase(); });
-  if (hay.some(function (value) { return value === target; })) return true;
-  if (target.length >= 5 && hay.some(function (value) { return value.indexOf(target) >= 0; })) return true;
-  if (target.indexOf('://') >= 0) {
-    var host = '';
-    try { host = new URL(item.target).hostname.toLowerCase(); } catch (error) { host = ''; }
-    if (host && hay.some(function (value) { return value === host || value.indexOf(host) >= 0; })) return true;
-  }
-  return false;
 }
 
 function osintRelations(item, snapshot) {
@@ -10853,6 +12777,7 @@ function osintRelations(item, snapshot) {
   function add(node, via) {
     if (!node || !node.id) return;
     var id = String(node.id);
+    if (node.type === 'asset' && node.asset && String(node.asset).toLowerCase() === String(item.target || '').toLowerCase()) return;
     if (seen[id]) return;
     seen[id] = true;
     out.push({
@@ -10864,7 +12789,7 @@ function osintRelations(item, snapshot) {
       via: via || 'asset'
     });
   }
-  var explicit = item.relations || [];
+  var explicit = (item.relations || []).concat(item.relationSeeds || []);
   explicit.forEach(function (relation) {
     if (!relation) return;
     if (typeof relation === 'string') {
@@ -10893,10 +12818,295 @@ function osintRelations(item, snapshot) {
   return out.slice(0, 30);
 }
 
+function osintTargetMatches(item, node) {
+  if (!item || !node) return false;
+  var target = String(item.target || '').trim().toLowerCase();
+  if (!target) return false;
+  var meta = node.meta && typeof node.meta === 'object' ? node.meta : {};
+  var candidates = [node.asset, node.title, meta.query, meta.host, meta.ip, meta.domain, meta.hostname, meta.asset];
+  var hay = candidates.filter(Boolean).map(function (value) { return String(value).trim().toLowerCase(); });
+  if (hay.some(function (value) { return value === target; })) return true;
+  var isDomainish = /^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i.test(target);
+  if (!isDomainish && target.length >= 5 && hay.some(function (value) { return value.indexOf(target) >= 0; })) return true;
+  if (isDomainish) {
+    var hostMatch = hay.some(function (value) {
+      return value === 'www.' + target || value === target.replace(/^www\./, '');
+    });
+    if (hostMatch) return true;
+  }
+  if (target.indexOf('://') >= 0) {
+    var host = '';
+    try { host = new URL(item.target).hostname.toLowerCase(); } catch (error) { host = ''; }
+    if (host && hay.some(function (value) { return value === host || value.indexOf(host) >= 0; })) return true;
+  }
+  return false;
+}
+
+function osintEvidence(item, snapshot) {
+  if (!item) return [];
+  var out = [];
+  var seen = {};
+  var factIds = item.factIds || [];
+  function add(entry) {
+    if (!entry || typeof entry !== 'object') return;
+    var id = String(entry.id || entry.evidenceId || '');
+    if (!id || seen[id]) return;
+    seen[id] = true;
+    out.push({
+      id: id,
+      title: String(entry.title || entry.name || entry.label || id),
+      kind: String(entry.kind || entry.type || 'evidence'),
+      at: entry.at || entry.createdAt || entry.updatedAt || null,
+      url: osintSafeUrl(entry.url || entry.href || entry.link),
+      nodeId: entry.nodeId ? String(entry.nodeId) : ''
+    });
+  }
+  var evidence = (snapshot && Array.isArray(snapshot.evidence)) ? snapshot.evidence : [];
+  if (snapshot && snapshot.osint && Array.isArray(snapshot.osint.evidence)) evidence = evidence.concat(snapshot.osint.evidence);
+  evidence.forEach(function (entry) {
+    if (!entry || typeof entry !== 'object') return;
+    var target = String(entry.asset || entry.target || entry.query || '').toLowerCase();
+    var linked = factIds.some(function (id) { return String(entry.factId || entry.fact || entry.nodeId || '') === String(id); });
+    var targetMatch = target && (target === String(item.target).toLowerCase() || target.indexOf(String(item.target).toLowerCase()) >= 0);
+    if (linked || targetMatch || (entry.osint === true && targetMatch)) add(entry);
+  });
+  var nodes = (snapshot && snapshot.nodes) || [];
+  nodes.forEach(function (node) {
+    if (!node || node.type !== 'evidence') return;
+    var meta = node.meta && typeof node.meta === 'object' ? node.meta : {};
+    var linked = meta.factId && factIds.indexOf(String(meta.factId)) >= 0;
+    if (linked || osintTargetMatches(item, node)) {
+      add({ id: node.id, title: node.title, kind: node.kind || meta.kind, at: node.createdAt || node.updatedAt, url: meta.url, nodeId: node.id });
+    }
+  });
+  (item.evidenceIds || []).forEach(function (id) {
+    if (!seen[String(id)]) add({ id: String(id), title: String(id), kind: 'evidence' });
+  });
+  return out.slice(0, 25);
+}
+
+function osintRelationshipRows(items, snapshot) {
+  var out = [];
+  var index = {};
+  items.forEach(function (item) {
+    osintRelations(item, snapshot).forEach(function (relation) {
+      var key = String(item.target).toLowerCase() + '|' + relation.type + '|' + relation.title.toLowerCase();
+      if (index[key]) {
+        index[key].count += 1;
+        return;
+      }
+      var row = {
+        key: key,
+        from: item.target,
+        fromId: item.id,
+        kind: relation.type,
+        to: relation.title,
+        toId: relation.id,
+        status: relation.status,
+        count: 1
+      };
+      index[key] = row;
+      out.push(row);
+    });
+  });
+  out.sort(function (a, b) {
+    var fromDiff = String(a.from).localeCompare(String(b.from));
+    if (fromDiff !== 0) return fromDiff;
+    return String(a.to).localeCompare(String(b.to));
+  });
+  return out;
+}
+
+function osintCountBy(items, pick) {
+  var map = {};
+  items.forEach(function (item) {
+    var value = pick(item);
+    if (!value) return;
+    var key = String(value).trim();
+    if (!key) return;
+    map[key] = (map[key] || 0) + 1;
+  });
+  return Object.keys(map).map(function (key) { return { name: key, count: map[key] }; })
+    .sort(function (a, b) { if (b.count !== a.count) return b.count - a.count; return a.name.localeCompare(b.name); });
+}
+
+function osintActivity(items) {
+  var map = {};
+  items.forEach(function (item) {
+    var iso = item.updatedAt || item.firstSeen;
+    if (!iso) return;
+    var day = String(iso).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
+    map[day] = (map[day] || 0) + 1;
+  });
+  return Object.keys(map).sort().slice(-14).map(function (day) { return { day: day, count: map[day] }; });
+}
+
+function osintCollect(snapshot) {
+  var s = snapshot && typeof snapshot === 'object' ? snapshot : {};
+  var box = s.osint && typeof s.osint === 'object' ? s.osint : {};
+  var explicit = [];
+  [box.results, box.items, box.entries, box.findings, box.enrichments].forEach(function (candidate) {
+    if (Array.isArray(candidate) && candidate.length) explicit = explicit.concat(candidate);
+  });
+  var explicitCount = explicit.length;
+  var items = [];
+  var byTarget = {};
+  explicit.forEach(function (entry, index) {
+    osintAddItem(items, byTarget, osintNormalizeItem(entry, index));
+  });
+
+  if (!items.length) {
+    var artifacts = Array.isArray(s.artifacts) ? s.artifacts : [];
+    var osintArtifacts = artifacts.filter(function (entry) {
+      if (!entry || typeof entry !== 'object') return false;
+      var source = String(entry.source || entry.origin || '').toLowerCase();
+      var kind = String(entry.kind || entry.type || '').toLowerCase();
+      return source.indexOf('osint') >= 0 || kind === 'osint' || entry.osint === true;
+    });
+    osintArtifacts.forEach(function (entry, index) {
+      osintAddItem(items, byTarget, osintNormalizeItem(entry, index));
+    });
+  }
+
+  // Same-target facts merge provenance into the explicit result instead of
+  // replacing it or appearing as a duplicate row.
+  osintFactItems(s).forEach(function (fact, index) {
+    osintAddItem(items, byTarget, osintNormalizeItem(fact, index));
+  });
+
+  // Discovered asset nodes: mark matching OSINT rows NEW and add assets that
+  // OSINT never reported (they are still real graph assets, not inventions).
+  var assetNodes = Array.isArray(s.nodes) ? s.nodes.filter(function (node) { return node && node.type === 'asset'; }) : [];
+  assetNodes.forEach(function (node, index) {
+    var value = String(node.asset || node.title || '').trim();
+    if (!value) return;
+    var meta = node.meta && typeof node.meta === 'object' ? node.meta : {};
+    var discovered = meta.origin === 'discovered' || node.isNew === true || meta.isNew === true || meta.discovered === true;
+    var existing = byTarget[value.toLowerCase()];
+    if (existing) {
+      if (discovered) existing.newlyDiscovered = true;
+      if (meta.source) {
+        var hasSource = (existing.sources || []).some(function (entry) { return entry.name === meta.source; });
+        if (!hasSource) existing.sources = (existing.sources || []).concat([{ name: meta.source, url: osintSafeUrl(meta.url), at: node.lastSeen || node.createdAt || null }]);
+      }
+      if (!existing.origin && meta.origin) existing.origin = String(meta.origin);
+      if (!existing.firstSeen && (meta.firstSeen || node.createdAt)) existing.firstSeen = meta.firstSeen || node.createdAt;
+      return;
+    }
+    var item = osintNormalizeItem({
+      id: 'asset-' + (node.id || index),
+      asset: value,
+      kind: meta.kind || 'hostname',
+      source: meta.source || 'asset',
+      updatedAt: node.lastSeen || node.createdAt,
+      firstSeen: meta.firstSeen || node.createdAt,
+      origin: meta.origin,
+      status: node.status,
+      isNew: discovered ? true : undefined,
+      confidence: node.confidence
+    }, index, 'hostname');
+    if (item) osintAddItem(items, byTarget, item);
+  });
+
+  itemDedupe(items);
+  items.sort(function (a, b) {
+    var kindDiff = (OSINT_KIND_ORDER[a.kind] === undefined ? 9 : OSINT_KIND_ORDER[a.kind]) - (OSINT_KIND_ORDER[b.kind] === undefined ? 9 : OSINT_KIND_ORDER[b.kind]);
+    if (kindDiff !== 0) return kindDiff;
+    var timeDiff = osintTimeValue(b.updatedAt) - osintTimeValue(a.updatedAt);
+    if (timeDiff !== 0) return timeDiff;
+    return String(a.target).localeCompare(String(b.target));
+  });
+  if (items.length > OSINT_PAGE_LIMIT) items = items.slice(0, OSINT_PAGE_LIMIT);
+
+  var lastLookups = osintNormalizeLookups(box);
+  var sourceStats = osintSourceStats(items, lastLookups);
+  var relations = osintRelationshipRows(items, s);
+  var kinds = osintCountBy(items, function (item) { return item.kind; });
+  var countries = osintCountBy(items, function (item) { return item.country ? String(item.country).toUpperCase() : ''; });
+  var asns = osintCountBy(items, function (item) { return osintAsnText(item.asn); });
+  var newItems = items.filter(function (item) { return item.newlyDiscovered; });
+  var facts = 0;
+  var latest = 0;
+  items.forEach(function (item) {
+    facts += (item.factIds || []).length || 1;
+    latest = Math.max(latest, osintTimeValue(item.updatedAt), osintTimeValue(item.firstSeen));
+  });
+  var kindCounts = { all: items.length };
+  OSINT_KINDS.forEach(function (kind) { kindCounts[kind] = 0; });
+  items.forEach(function (item) {
+    if (kindCounts[item.kind] === undefined) kindCounts[item.kind] = 0;
+    kindCounts[item.kind] += 1;
+  });
+
+  return {
+    items: items,
+    lastLookups: lastLookups,
+    services: Array.isArray(box.services) ? box.services : [],
+    updatedAt: box.updatedAt || (latest ? new Date(latest).toISOString() : null),
+    explicitCount: explicitCount,
+    source: explicitCount ? 'results' : (items.length ? 'facts' : 'empty'),
+    sources: sourceStats,
+    relationships: relations,
+    kinds: kinds,
+    kindCounts: kindCounts,
+    countries: countries,
+    asns: asns,
+    newDiscoveries: newItems,
+    activity: osintActivity(items),
+    metrics: {
+      targets: items.length,
+      facts: facts,
+      sources: sourceStats.length,
+      sourcesOk: sourceStats.filter(function (entry) { return entry.status === 'ok' || entry.status === 'partial'; }).length,
+      relationships: relations.length,
+      newDiscoveries: newItems.length,
+      countries: countries.length,
+      asns: asns.length
+    }
+  };
+}
+
+function itemDedupe(items) {
+  var seen = {};
+  for (var index = items.length - 1; index >= 0; index -= 1) {
+    var item = items[index];
+    var key = String(item.target).toLowerCase();
+    if (seen[key]) { items.splice(index, 1); continue; }
+    seen[key] = true;
+  }
+  return items;
+}
+
+/* ------------------------------------------------------------------ sort */
+
+function osintSortValue(item, key, relationCount) {
+  if (key === 'target') return String(item.target || '').toLowerCase();
+  if (key === 'kind') return OSINT_KIND_ORDER[item.kind] === undefined ? 9 : OSINT_KIND_ORDER[item.kind];
+  if (key === 'country') return String(item.country || '').toLowerCase();
+  if (key === 'asn') {
+    var number = parseInt(String(item.asn || '').replace(/^AS/i, ''), 10);
+    return isNaN(number) ? -1 : number;
+  }
+  if (key === 'sources') return (item.sources || []).length;
+  if (key === 'relations') return relationCount || 0;
+  return osintTimeValue(item.updatedAt || item.firstSeen);
+}
+
+function osintSortItems(items, key, dir, relationCounts) {
+  var list = items.slice();
+  var sign = dir === 'asc' ? 1 : -1;
+  list.sort(function (a, b) {
+    var av = osintSortValue(a, key, relationCounts && relationCounts[a.id]);
+    var bv = osintSortValue(b, key, relationCounts && relationCounts[b.id]);
+    if (av < bv) return -1 * sign;
+    if (av > bv) return 1 * sign;
+    return String(a.target).localeCompare(String(b.target));
+  });
+  return list;
+}
+
 /* ------------------------------------------------------------------ styles */
-
-
-
 
 function osintRelationLabel(lang, type) {
   if (type === 'evidence') return osintT(lang, 'osint.evidence', 'Evidence');
@@ -10906,6 +13116,48 @@ function osintRelationLabel(lang, type) {
     /* fall through */
   }
   return osintT(lang, 'flow.node.' + type, osintHumanize(type) || 'Fact');
+}
+
+/* ------------------------------------------------------------- small views */
+
+function OsintBarList(props) {
+  var entries = props && props.entries || [];
+  var lang = props && props.lang || 'en';
+  var max = 0;
+  entries.forEach(function (entry) { max = Math.max(max, entry.count); });
+  if (!entries.length) return OsintH('div', { className: 'rt-osint-empty-note' }, props && props.empty || osintT(lang, 'osint.none', 'None recorded.'));
+  return OsintH('div', { className: 'rt-osint-bars', role: 'list' },
+    entries.map(function (entry) {
+      var width = max ? Math.max(3, Math.round((entry.count / max) * 100)) : 0;
+      return OsintH('div', { className: 'rt-osint-bar', role: 'listitem', key: 'bar-' + entry.name, title: entry.name + ' · ' + entry.count },
+        OsintH('span', { className: 'rt-osint-bar-label' }, entry.name),
+        OsintH('span', { className: 'rt-osint-bar-track', 'aria-hidden': 'true' },
+          OsintH('span', { className: 'rt-osint-bar-fill', style: { width: width + '%', background: props.color || 'var(--rt-accent)' } })
+        ),
+        OsintH('b', { className: 'rt-osint-bar-count' }, String(entry.count))
+      );
+    })
+  );
+}
+
+function OsintSparkline(props) {
+  var entries = props && props.entries || [];
+  var lang = props && props.lang || 'en';
+  if (!entries.length) return null;
+  var max = 0;
+  entries.forEach(function (entry) { max = Math.max(max, entry.count); });
+  return OsintH('div', { className: 'rt-osint-spark', role: 'img', 'aria-label': osintT(lang, 'osint.activity', 'Updates over time') },
+    entries.map(function (entry) {
+      var height = max ? Math.max(12, Math.round((entry.count / max) * 100)) : 12;
+      return OsintH('span', {
+        className: 'rt-osint-spark-bar',
+        key: 'spark-' + entry.day,
+        title: entry.day + ' · ' + entry.count,
+        'data-day': entry.day,
+        style: { height: height + '%' }
+      });
+    })
+  );
 }
 
 /* ------------------------------------------------------------------ detail */
@@ -10940,22 +13192,30 @@ function OsintDetail(props) {
   if (!item) return null;
   var kindColor = OSINT_KIND_COLOR[item.kind] || OSINT_KIND_COLOR.target;
   var relations = osintRelations(item, snapshot);
+  var evidence = osintEvidence(item, snapshot);
   var reputation = osintReputationEntries(item);
   var detailRows = [
-    [osintT(lang, 'osint.asn', 'ASN'), item.asn],
+    [osintT(lang, 'osint.target', 'Target'), item.target],
+    [osintT(lang, 'osint.type', 'Type'), osintKindLabel(lang, item.kind)],
+    [osintT(lang, 'osint.asn', 'ASN'), osintAsnText(item.asn)],
     [osintT(lang, 'osint.country', 'Country'), item.country],
     [osintT(lang, 'osint.isp', 'ISP / organisation'), item.isp],
     [osintT(lang, 'osint.ptr', 'Reverse DNS'), item.ptr],
     [osintT(lang, 'osint.status', 'Status'), item.status],
+    [osintT(lang, 'osint.confidence', 'Confidence'), osintConfidence(item.confidence)],
+    [osintT(lang, 'osint.firstSeen', 'First seen'), item.firstSeen ? osintTimeText(item.firstSeen) : ''],
     [osintT(lang, 'osint.updated', 'Updated'), item.updatedAt ? osintTimeText(item.updatedAt) : ''],
-    [osintT(lang, 'osint.confidence', 'Confidence'), osintConfidence(item.confidence)]
+    [osintT(lang, 'osint.origin', 'Origin'), item.origin],
+    [osintT(lang, 'osint.ports', 'Ports'), item.ports.length ? item.ports.map(function (port) { return String(port.port); }).join(', ') : '']
   ].filter(function (row) { return row[1] !== null && row[1] !== undefined && row[1] !== ''; });
 
-  var sourceRows = item.sources.map(function (source, index) {
-    return OsintH('div', { className: 'rt-osint-source', key: 'source-' + index },
+  var groupedSources = osintGroupedSources(item.sources);
+  var sourceRows = groupedSources.map(function (source, index) {
+    return OsintH('div', { className: 'rt-osint-source', key: 'source-' + source.key },
       OsintH('span', { className: 'rt-osint-source-name' }, source.name),
       source.url ? OsintH('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, osintT(lang, 'osint.openSource', 'open')) : null,
-      source.at ? OsintH('span', { className: 'rt-osint-source-time' }, osintTimeText(source.at)) : null
+      source.lastAt ? OsintH('span', { className: 'rt-osint-source-time' },
+        osintTimeText(source.lastAt) + (source.count > 1 ? ' \u00b7 ' + source.count : '')) : null
     );
   });
 
@@ -10976,101 +13236,159 @@ function OsintDetail(props) {
     return OsintH('div', { key: 'rel-' + relation.id, className: 'rt-osint-rel' }, content);
   });
 
+  var evidenceRows = evidence.map(function (entry, index) {
+    var content = [
+      OsintH('span', { key: 'kind', className: 'rt-osint-rel-type' }, osintHumanize(entry.kind)),
+      OsintH('span', { key: 'title', className: 'rt-osint-rel-title' }, entry.title),
+      entry.at ? OsintH('span', { key: 'at', className: 'rt-osint-source-time' }, osintTimeText(entry.at)) : null,
+      entry.url ? OsintH('a', { key: 'url', href: entry.url, target: '_blank', rel: 'noopener noreferrer' }, osintT(lang, 'osint.openSource', 'open')) : null
+    ];
+    if (entry.nodeId && typeof onOpenNode === 'function') {
+      return OsintH('button', {
+        key: 'ev-' + entry.id + '-' + index,
+        type: 'button',
+        className: 'rt-osint-rel',
+        title: entry.title,
+        onClick: function () { onOpenNode(entry.nodeId); }
+      }, content);
+    }
+    return OsintH('div', { key: 'ev-' + entry.id + '-' + index, className: 'rt-osint-rel' }, content);
+  });
+
   var rawText = '';
   try {
     rawText = JSON.stringify(item.raw, null, 2);
-    if (rawText && rawText.length > 6000) rawText = rawText.slice(0, 6000) + '\u2026';
+    if (rawText && rawText.length > 8000) rawText = rawText.slice(0, 8000) + '\u2026';
   } catch (error) {
     rawText = '\u2014';
   }
 
-  return OsintH('aside', {
-    className: 'rt-osint-detail',
-    role: 'dialog',
-    'aria-modal': 'false',
-    'aria-label': osintT(lang, 'osint.detail', 'OSINT result detail'),
-    'data-rt-osint-detail': item.id
+  var provenanceRows = Object.keys(item.fieldSources || {}).sort().map(function (field) {
+    return OsintH('div', { className: 'rt-osint-attribute', key: 'prov-' + field },
+      OsintH('span', { className: 'rt-osint-attribute-label' }, osintHumanize(field)),
+      OsintH('span', { className: 'rt-osint-attribute-value' }, item.fieldSources[field].join(', '))
+    );
+  });
+
+  var factChips = item.factIds.length ? OsintH('div', { className: 'rt-osint-chips', key: 'facts' },
+    item.factIds.slice(0, 40).map(function (id) {
+      return OsintH('span', { className: 'rt-osint-chip rt-osint-chip-strong', key: 'fact-' + id, title: id }, id);
+    })
+  ) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.noFactLinks', 'No linked fact node recorded.'));
+
+  function section(key, title, children, extraClass) {
+    return OsintH('div', { className: 'rt-osint-section' + (extraClass ? ' ' + extraClass : ''), key: key },
+      OsintH('div', { className: 'rt-osint-section-title' }, title),
+      children
+    );
+  }
+
+  return OsintH('div', {
+    className: 'rt-osint-modal',
+    role: 'presentation',
+    onMouseDown: function (event) {
+      if (event && event.target === event.currentTarget && typeof onClose === 'function') onClose();
+    }
   },
-    OsintH('div', { className: 'rt-osint-detail-head', key: 'head' },
-      OsintH('span', { className: 'rt-osint-kind', style: { '--rt-osint-kind': kindColor } },
-        OsintH('i', { className: 'rt-osint-kind-dot', 'aria-hidden': 'true' }),
-        osintKindLabel(lang, item.kind)
+    OsintH('div', {
+      className: 'rt-osint-modal-card',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-labelledby': 'rt-osint-detail-title',
+      'data-rt-osint-detail': item.id
+    },
+      OsintH('div', { className: 'rt-osint-detail-head', key: 'head' },
+        OsintH('span', { className: 'rt-osint-kind', style: { '--rt-osint-kind': kindColor } },
+          OsintH('i', { className: 'rt-osint-kind-dot', 'aria-hidden': 'true' }),
+          osintKindLabel(lang, item.kind)
+        ),
+        item.newlyDiscovered ? OsintH('span', { className: 'rt-osint-new-badge' }, osintT(lang, 'osint.newBadge', 'NEW')) : null,
+        OsintH('button', {
+          key: 'close',
+          ref: closeRef,
+          type: 'button',
+          className: 'rt-osint-detail-close',
+          onClick: onClose,
+          'aria-label': osintT(lang, 'common.close', 'Close'),
+          title: osintT(lang, 'common.close', 'Close')
+        }, '\u00d7')
       ),
-      OsintH('button', {
-        key: 'close',
-        ref: closeRef,
-        type: 'button',
-        className: 'rt-osint-detail-close',
-        onClick: onClose,
-        'aria-label': osintT(lang, 'common.close', 'Close'),
-        title: osintT(lang, 'common.close', 'Close')
-      }, '\u00d7')
-    ),
-    OsintH('div', { className: 'rt-osint-detail-body', key: 'body' },
-      OsintH('h2', { className: 'rt-osint-detail-target', key: 'target' }, item.target),
-      OsintH('div', { className: 'rt-osint-detail-meta', key: 'meta' },
-        item.sources.length
-          ? OsintH('span', null, osintCountText(lang, item.sources.length, 'osint.sourceOne', 'osint.sourceCount', '{n} source', '{n} sources'))
-          : null,
-        relations.length
-          ? OsintH('span', null, osintCountText(lang, relations.length, 'osint.relationOne', 'osint.relationCount', '{n} connection', '{n} connections'))
-          : null
-      ),
-      detailRows.length ? OsintH('div', { className: 'rt-osint-section', key: 'identity' },
-        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.identity', 'Identity')),
-        OsintH('div', { className: 'rt-osint-rows' }, detailRows.map(function (row, index) {
-          return OsintH('div', { className: 'rt-osint-row', key: 'row-' + index },
-            OsintH('span', { className: 'rt-osint-row-label' }, row[0]),
-            OsintH('span', { className: 'rt-osint-row-value' }, String(row[1]))
-          );
-        }))
-      ) : null,
-      reputation.length ? OsintH('div', { className: 'rt-osint-section', key: 'reputation' },
-        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.reputation', 'Reputation')),
-        OsintH('div', { className: 'rt-osint-rep-row' }, reputation.map(function (entry, index) {
-          var tone = (entry.key === 'malware' && Number(entry.value) > 0) || (entry.key === 'blacklists' && Number(entry.value) > 0) ? 'danger' : '';
-          return OsintH('span', { className: 'rt-osint-rep-item', key: 'rep-' + index, 'data-tone': tone || undefined },
-            entry.label + ': ',
-            OsintH('b', null, entry.value)
-          );
-        }))
-      ) : null,
-      item.hostnames.length ? OsintH('div', { className: 'rt-osint-section', key: 'hostnames' },
-        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.hostnames', 'Hostnames')),
-        OsintH('div', { className: 'rt-osint-chips' }, item.hostnames.slice(0, 24).map(function (host, index) {
-          return OsintH('span', { className: 'rt-osint-chip', key: 'host-' + index }, host);
-        }))
-      ) : null,
-      item.domains.length ? OsintH('div', { className: 'rt-osint-section', key: 'domains' },
-        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.domains', 'Domains')),
-        OsintH('div', { className: 'rt-osint-chips' }, item.domains.slice(0, 24).map(function (domain, index) {
-          return OsintH('span', { className: 'rt-osint-chip', key: 'domain-' + index }, domain);
-        }))
-      ) : null,
-      OsintH('div', { className: 'rt-osint-section', key: 'sources' },
-        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.sources', 'Sources')),
-        sourceRows.length ? OsintH('div', null, sourceRows) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.sourceEmpty', 'No source recorded.'))
-      ),
-      OsintH('div', { className: 'rt-osint-section', key: 'relations' },
-        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.relationships', 'Connections')),
-        relationRows.length ? OsintH('div', null, relationRows) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.noRelationships', 'No graph connections for this target.'))
-      ),
-      item.attributes.length ? OsintH('div', { className: 'rt-osint-section', key: 'attributes' },
-        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.attributes', 'Attributes')),
-        item.attributes.slice(0, 30).map(function (attribute, index) {
-          return OsintH('div', { className: 'rt-osint-attribute', key: 'attr-' + index },
-            OsintH('span', { className: 'rt-osint-attribute-label' }, attribute.label),
-            OsintH('span', { className: 'rt-osint-attribute-value' }, attribute.value)
-          );
-        })
-      ) : null,
-      OsintH('details', { className: 'rt-osint-details', key: 'raw' },
-        OsintH('summary', null, osintT(lang, 'osint.raw', 'Raw metadata')),
-        OsintH('pre', { className: 'rt-osint-pre' }, rawText || '\u2014')
-      ),
-      onOpenServices ? OsintH('div', { className: 'rt-osint-section', key: 'services' },
-        OsintH(RT.Btn, { size: 'sm', variant: 'ghost', onClick: onOpenServices }, osintT(lang, 'osint.openServices', 'OSINT services'))
-      ) : null
+      OsintH('div', { className: 'rt-osint-detail-body', key: 'body' },
+        OsintH('h2', { className: 'rt-osint-detail-target', id: 'rt-osint-detail-title', key: 'target' }, item.target),
+        OsintH('div', { className: 'rt-osint-detail-meta', key: 'meta' },
+          item.sources.length
+            ? OsintH('span', null, osintCountText(lang, item.sources.length, 'osint.sourceOne', 'osint.sourceCount', '{n} source', '{n} sources'))
+            : null,
+          relations.length
+            ? OsintH('span', null, osintCountText(lang, relations.length, 'osint.relationOne', 'osint.relationCount', '{n} connection', '{n} connections'))
+            : null,
+          evidence.length
+            ? OsintH('span', null, osintCountText(lang, evidence.length, 'osint.evidenceOne', 'osint.evidenceCount', '{n} evidence item', '{n} evidence items'))
+            : null
+        ),
+        detailRows.length ? section('identity', osintT(lang, 'osint.identity', 'Identity'),
+          OsintH('div', { className: 'rt-osint-rows' }, detailRows.map(function (row, index) {
+            return OsintH('div', { className: 'rt-osint-row', key: 'row-' + index },
+              OsintH('span', { className: 'rt-osint-row-label' }, row[0]),
+              OsintH('span', { className: 'rt-osint-row-value' }, String(row[1]))
+            );
+          }))
+        ) : null,
+        reputation.length ? section('reputation', osintT(lang, 'osint.reputation', 'Reputation'),
+          OsintH('div', { className: 'rt-osint-rep-row' }, reputation.map(function (entry, index) {
+            var tone = (entry.key === 'malware' && Number(entry.value) > 0) || (entry.key === 'blacklists' && Number(entry.value) > 0) ? 'danger' : '';
+            return OsintH('span', { className: 'rt-osint-rep-item', key: 'rep-' + index, 'data-tone': tone || undefined },
+              entry.label + ': ',
+              OsintH('b', null, entry.value)
+            );
+          }))
+        ) : null,
+        section('sources', osintT(lang, 'osint.sources', 'Sources'),
+          sourceRows.length ? OsintH('div', null, sourceRows) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.sourceEmpty', 'No source recorded.'))
+        ),
+        item.ports.length ? section('ports', osintT(lang, 'osint.ports', 'Ports'),
+          OsintH('div', { className: 'rt-osint-chips' }, item.ports.map(function (port) {
+            return OsintH('span', { className: 'rt-osint-chip', key: 'port-' + port.port, title: (port.sources || []).join(', ') },
+              String(port.port) + (port.sources && port.sources.length ? ' · ' + port.sources.join(', ') : '')
+            );
+          }))
+        ) : null,
+        section('relations', osintT(lang, 'osint.relationships', 'Connections'),
+          relationRows.length ? OsintH('div', null, relationRows) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.noRelationships', 'No graph connections for this target.'))
+        ),
+        section('evidence', osintT(lang, 'osint.evidenceLinks', 'Evidence'),
+          evidenceRows.length ? OsintH('div', null, evidenceRows) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.noEvidence', 'No evidence linked to this target.'))
+        ),
+        section('facts', osintT(lang, 'osint.factLinks', 'Linked facts'), factChips),
+        item.hostnames.length ? section('hostnames', osintT(lang, 'osint.hostnames', 'Hostnames'),
+          OsintH('div', { className: 'rt-osint-chips' }, item.hostnames.slice(0, 40).map(function (host, index) {
+            return OsintH('span', { className: 'rt-osint-chip', key: 'host-' + index }, host);
+          }))
+        ) : null,
+        item.domains.length ? section('domains', osintT(lang, 'osint.domains', 'Domains'),
+          OsintH('div', { className: 'rt-osint-chips' }, item.domains.slice(0, 40).map(function (domain, index) {
+            return OsintH('span', { className: 'rt-osint-chip', key: 'domain-' + index }, domain);
+          }))
+        ) : null,
+        item.attributes.length ? section('attributes', osintT(lang, 'osint.attributes', 'Attributes'),
+          OsintH('div', null, item.attributes.slice(0, 100).map(function (attribute, index) {
+            return OsintH('div', { className: 'rt-osint-attribute', key: 'attr-' + index },
+              OsintH('span', { className: 'rt-osint-attribute-label' }, attribute.label),
+              OsintH('span', { className: 'rt-osint-attribute-value' }, attribute.value)
+            );
+          }))
+        ) : null,
+        provenanceRows.length ? section('provenance', osintT(lang, 'osint.provenance', 'Field provenance'),
+          OsintH('div', null, provenanceRows)
+        ) : null,
+        OsintH('details', { className: 'rt-osint-details', key: 'raw' },
+          OsintH('summary', null, osintT(lang, 'osint.raw', 'Raw metadata')),
+          OsintH('pre', { className: 'rt-osint-pre' }, rawText || '\u2014')
+        ),
+        onOpenServices ? OsintH('div', { className: 'rt-osint-section', key: 'services' },
+          OsintH(RT.Btn, { size: 'sm', variant: 'ghost', onClick: onOpenServices }, osintT(lang, 'osint.openServices', 'OSINT services'))
+        ) : null
+      )
     )
   );
 }
@@ -11093,239 +13411,332 @@ RT.components.OsintResults = function (props) {
   var searchState = OsintReact.useState('');
   var search = searchState[0];
   var setSearch = searchState[1];
+  var sourceState = OsintReact.useState('all');
+  var sourceFilter = sourceState[0];
+  var setSourceFilter = sourceState[1];
+  var newState = OsintReact.useState(false);
+  var newOnly = newState[0];
+  var setNewOnly = newState[1];
+  var sortState = OsintReact.useState({ key: 'updated', dir: 'desc' });
+  var sort = sortState[0];
+  var setSort = sortState[1];
   var selectedState = OsintReact.useState(null);
   var selectedId = selectedState[0];
   var setSelectedId = selectedState[1];
+  var lastFocus = OsintReact.useRef(null);
 
-  var counts = { all: items.length };
-  OSINT_KINDS.forEach(function (kind) { counts[kind] = 0; });
-  items.forEach(function (item) {
-    if (counts[item.kind] !== undefined) counts[item.kind] += 1;
-    else counts.target = (counts.target || 0) + 1;
-  });
-  var kinds = OSINT_KINDS.filter(function (kind) { return counts[kind] > 0; });
-  if (counts.target) kinds.push('target');
-
-  var needle = String(search || '').trim().toLowerCase();
-  var filtered = items.filter(function (item) {
-    if (filter !== 'all' && item.kind !== filter) return false;
-    if (!needle) return true;
-    var hay = [item.target, item.kind, item.asn, item.country, item.isp, item.ptr, item.status]
-      .concat(item.hostnames || [], item.domains || [], (item.sources || []).map(function (source) { return source.name; }));
-    return hay.some(function (value) { return value !== null && value !== undefined && String(value).toLowerCase().indexOf(needle) >= 0; });
-  });
-
-  var selected = null;
-  if (selectedId) {
-    for (var i = 0; i < items.length; i += 1) {
-      if (items[i].id === selectedId) { selected = items[i]; break; }
+  function openDetail(item) {
+    lastFocus.current = typeof document !== 'undefined' ? document.activeElement : null;
+    setSelectedId(item.id);
+  }
+  function closeDetail() {
+    setSelectedId(null);
+    var previous = lastFocus.current;
+    if (previous && typeof previous.focus === 'function') {
+      try { previous.focus(); } catch (error) { /* focus is best effort */ }
     }
   }
 
-  var uniqueTargets = {};
-  var uniqueSources = {};
-  items.forEach(function (item) {
-    uniqueTargets[item.target] = true;
-    (item.sources || []).forEach(function (source) { uniqueSources[source.name] = true; });
+  var counts = model.kindCounts || { all: items.length };
+  var kinds = OSINT_KINDS.filter(function (kind) { return counts[kind] > 0; });
+  if (counts.target) kinds.push('target');
+
+  var relationCounts = {};
+  model.relationships.forEach(function (row) { relationCounts[row.fromId] = (relationCounts[row.fromId] || 0) + 1; });
+
+  var sourceNames = model.sources.map(function (entry) { return entry.name; });
+  var needle = String(search || '').trim().toLowerCase();
+  var filtered = items.filter(function (item) {
+    if (filter !== 'all' && item.kind !== filter) return false;
+    if (sourceFilter !== 'all' && !(item.sources || []).some(function (source) { return source.name === sourceFilter; })) return false;
+    if (newOnly && !item.newlyDiscovered) return false;
+    if (!needle) return true;
+    var hay = [item.target, item.kind, item.asn, osintAsnText(item.asn), item.country, item.isp, item.ptr, item.status, item.origin]
+      .concat(item.hostnames || [], item.domains || [], (item.sources || []).map(function (source) { return source.name; }))
+      .concat((item.attributes || []).map(function (attribute) { return attribute.label + ' ' + attribute.value; }));
+    return hay.some(function (value) { return value !== null && value !== undefined && String(value).toLowerCase().indexOf(needle) >= 0; });
   });
-  var targetCount = Object.keys(uniqueTargets).length;
-  var sourceCount = Object.keys(uniqueSources).length;
-  var latest = model.updatedAt;
+  var sorted = osintSortItems(filtered, sort.key, sort.dir, relationCounts);
+  var selected = null;
+  for (var i = 0; i < items.length; i += 1) {
+    if (items[i].id === selectedId) { selected = items[i]; break; }
+  }
 
   function kindColor(kind) {
     return OSINT_KIND_COLOR[kind] || OSINT_KIND_COLOR.target;
   }
 
-  function handleCardKeyDown(event, item) {
-    if (!event) return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      setSelectedId(null);
-      return;
-    }
-    if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
-      event.preventDefault();
-      setSelectedId(item.id);
-    }
+  function toggleSort(key) {
+    setSort(function (current) {
+      if (current.key === key) return { key: key, dir: current.dir === 'asc' ? 'desc' : 'asc' };
+      return { key: key, dir: key === 'target' || key === 'country' ? 'asc' : 'desc' };
+    });
+  }
+
+  function sortHeader(key, label, extraClass) {
+    var active = sort.key === key;
+    return OsintH('th', {
+      key: 'th-' + key,
+      className: extraClass || undefined,
+      'aria-sort': active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none',
+      scope: 'col'
+    },
+      OsintH('button', {
+        type: 'button',
+        className: 'rt-osint-sort' + (active ? ' rt-osint-sort-active' : ''),
+        onClick: function () { toggleSort(key); },
+        title: osintT(lang, 'osint.sortBy', 'Sort by') + ' ' + label
+      }, label, active ? OsintH('span', { className: 'rt-osint-sort-arrow', 'aria-hidden': 'true' }, sort.dir === 'asc' ? ' \u2191' : ' \u2193') : null)
+    );
+  }
+
+  if (!items.length) {
+    return OsintH('div', { className: 'rt-osint', 'data-rt-osint': 'results', role: 'group', 'aria-label': osintT(lang, 'osint.results', 'OSINT results') },
+      OsintH('div', { className: 'rt-osint-head', key: 'head' },
+        OsintH('div', { className: 'rt-osint-head-main' },
+          OsintH('div', { className: 'rt-osint-title' },
+            OsintH(RT.Icon, { name: 'globe', size: 15 }),
+            OsintH('span', null, osintT(lang, 'osint.dashboard', 'OSINT dashboard')),
+            OsintH('span', { className: 'rt-osint-count' }, osintCountText(lang, 0, 'osint.resultsOne', 'osint.resultsCount', '{n} result', '{n} results'))
+          ),
+          OsintH('p', { className: 'rt-osint-subtitle' }, osintT(lang, 'osint.resultsSubtitle', 'IP, CIDR, domain and hostname intelligence collected for this engagement.'))
+        ),
+        OsintH('div', { className: 'rt-osint-head-actions', key: 'actions' },
+          onReport ? OsintH(RT.Btn, { size: 'sm', variant: 'primary', onClick: onReport }, osintT(lang, 'osint.report', 'OSINT report')) : null,
+          onOpenServices ? OsintH(RT.Btn, { size: 'sm', variant: 'primary', onClick: onOpenServices }, osintT(lang, 'osint.openServices', 'OSINT services')) : null,
+          onReload ? OsintH(RT.Btn, { size: 'sm', onClick: onReload }, osintT(lang, 'common.refresh', 'Refresh')) : null
+        )
+      ),
+      OsintH('div', { className: 'rt-osint-body', key: 'body' },
+        OsintH('div', { className: 'rt-osint-scroll' },
+          OsintH('div', { className: 'rt-osint-empty', key: 'empty' },
+            OsintH('div', { className: 'rt-osint-empty-icon', key: 'icon' }, OsintH(RT.Icon, { name: 'globe', size: 22 })),
+            OsintH('div', { className: 'rt-osint-empty-title', key: 'title' }, osintT(lang, 'osint.resultsEmpty', 'No OSINT results yet')),
+            OsintH('p', { className: 'rt-osint-empty-hint', key: 'hint' },
+              model.services.length
+                ? osintT(lang, 'osint.resultsEmptyServicesHint', 'OSINT services are configured. Run a lookup from the OSINT services drawer; recorded IP, CIDR, domain and hostname facts appear here.')
+                : osintT(lang, 'osint.resultsEmptyHint', 'Run pentest_osint for an in-scope target, or configure an OSINT service. Results are collected from the snapshot; nothing is pre-filled.')
+            )
+          )
+        )
+      )
+    );
   }
 
   var filterButtons = [{ id: 'all', label: osintT(lang, 'osint.allKinds', 'All'), count: counts.all }].concat(kinds.map(function (kind) {
     return { id: kind, label: osintKindLabel(lang, kind), count: counts[kind] || 0 };
   }));
 
-  var cards = filtered.map(function (item) {
-    var color = kindColor(item.kind);
-    var reputation = osintReputationEntries(item);
-    var sources = item.sources || [];
-    var relationCount = osintRelations(item, snapshot).length;
-    var facts = [];
-    if (item.asn) facts.push('ASN ' + String(item.asn));
-    if (item.country) facts.push(String(item.country));
-    if (item.isp) facts.push(String(item.isp));
-    if (item.ptr) facts.push(String(item.ptr));
-    return OsintH('button', {
-      key: 'card-' + item.id,
-      type: 'button',
-      className: 'rt-osint-card' + (item.newlyDiscovered ? ' rt-osint-new' : ''),
-      'data-new': item.newlyDiscovered ? 'true' : undefined,
-      'data-selected': selectedId === item.id ? 'true' : 'false',
-      title: item.target,
-      'aria-label': [
-        osintKindLabel(lang, item.kind),
-        item.target,
-        osintT(lang, 'osint.confidence', 'Confidence') + ' ' + (osintConfidence(item.confidence) || osintT(lang, 'common.unknown', 'unknown')),
-        (sources.length ? osintT(lang, 'osint.sourceCount', '{n} sources', { n: sources.length, count: sources.length }) : '')
-      ].join(', '),
-      style: { '--rt-osint-kind': color },
-      onClick: function () { setSelectedId(item.id); },
-      onKeyDown: function (event) { handleCardKeyDown(event, item); }
-    },
-      OsintH('span', { className: 'rt-osint-card-head', key: 'head' },
-        OsintH('span', { className: 'rt-osint-kind', style: { '--rt-osint-kind': color } },
-          OsintH('i', { className: 'rt-osint-kind-dot', 'aria-hidden': 'true' }),
-          osintKindLabel(lang, item.kind),
-          item.newlyDiscovered ? OsintH('span', { className: 'rt-osint-new-badge' }, 'NEW') : null
-        ),
-        osintConfidence(item.confidence)
-          ? OsintH('span', { className: 'rt-osint-card-conf', key: 'conf' }, osintConfidence(item.confidence))
-          : null
-      ),
-      OsintH('span', { className: 'rt-osint-target', key: 'target' }, item.target),
-      facts.length ? OsintH('span', { className: 'rt-osint-card-facts', key: 'facts' },
-        facts.slice(0, 3).map(function (fact, index) { return OsintH('span', { key: 'fact-' + index }, fact); })
-      ) : null,
-      reputation.length ? OsintH('span', { className: 'rt-osint-rep', key: 'rep' },
-        reputation.slice(0, 3).map(function (entry, index) {
-          var tone = (entry.key === 'malware' && Number(entry.value) > 0) || (entry.key === 'blacklists' && Number(entry.value) > 0) ? 'danger' : '';
-          return OsintH('span', { className: 'rt-osint-rep-item', key: 'rep-' + index, 'data-tone': tone || undefined },
-            entry.label + ': ',
-            OsintH('b', null, entry.value)
+  function metricTile(key, label, value, hint) {
+    return OsintH('div', { className: 'rt-osint-metric', key: 'metric-' + key, title: hint || undefined },
+      OsintH('div', { className: 'rt-osint-metric-value' }, String(value)),
+      OsintH('div', { className: 'rt-osint-metric-label' }, label)
+    );
+  }
+
+  var metrics = OsintH('div', { className: 'rt-osint-metrics', key: 'metrics' },
+    metricTile('targets', osintT(lang, 'osint.metricTargets', 'Targets'), model.metrics.targets),
+    metricTile('facts', osintT(lang, 'osint.metricFacts', 'Fact records'), model.metrics.facts),
+    metricTile('sources', osintT(lang, 'osint.metricSources', 'Sources'), model.metrics.sourcesOk + '/' + model.metrics.sources),
+    metricTile('relations', osintT(lang, 'osint.metricRelations', 'Relations'), model.metrics.relationships),
+    metricTile('new', osintT(lang, 'osint.metricNew', 'New assets'), model.metrics.newDiscoveries),
+    metricTile('countries', osintT(lang, 'osint.metricCountries', 'Countries'), model.metrics.countries)
+  );
+
+  var panels = OsintH('div', { className: 'rt-osint-panels', key: 'panels' },
+    OsintH('div', { className: 'rt-osint-panel', key: 'kinds' },
+      OsintH('div', { className: 'rt-osint-panel-title' }, osintT(lang, 'osint.byKind', 'Results by type')),
+      OsintH(OsintBarList, {
+        entries: model.kinds,
+        lang: lang,
+        color: 'var(--rt-accent)'
+      })
+    ),
+    OsintH('div', { className: 'rt-osint-panel', key: 'countries' },
+      OsintH('div', { className: 'rt-osint-panel-title' }, osintT(lang, 'osint.topCountries', 'Top countries')),
+      OsintH(OsintBarList, { entries: model.countries.slice(0, 6), lang: lang, color: 'var(--rt-fact)' })
+    ),
+    OsintH('div', { className: 'rt-osint-panel', key: 'asns' },
+      OsintH('div', { className: 'rt-osint-panel-title' }, osintT(lang, 'osint.topAsns', 'Top ASNs')),
+      OsintH(OsintBarList, { entries: model.asns.slice(0, 6), lang: lang, color: 'var(--rt-intent)' })
+    ),
+    OsintH('div', { className: 'rt-osint-panel', key: 'new' },
+      OsintH('div', { className: 'rt-osint-panel-title' }, osintT(lang, 'osint.newDiscoveries', 'Newest discoveries')),
+      model.newDiscoveries.length ? OsintH('div', { className: 'rt-osint-news' },
+        model.newDiscoveries.slice(0, 6).map(function (item, index) {
+          return OsintH('button', {
+            type: 'button',
+            className: 'rt-osint-news-row',
+            key: 'news-' + item.id,
+            onClick: function () { openDetail(item); },
+            'data-rt-osint-new': item.id
+          },
+            OsintH('span', { className: 'rt-osint-new-badge' }, osintT(lang, 'osint.newBadge', 'NEW')),
+            OsintH('span', { className: 'rt-osint-news-target' }, item.target),
+            OsintH('span', { className: 'rt-osint-news-time' }, item.updatedAt ? osintTimeText(item.updatedAt) : '')
           );
         })
-      ) : null,
-      OsintH('span', { className: 'rt-osint-card-foot', key: 'foot' },
-        OsintH('span', { className: 'rt-osint-card-sources' },
-          sources.length
-            ? osintCountText(lang, sources.length, 'osint.sourceOne', 'osint.sourceCount', '{n} source', '{n} sources')
-            : osintT(lang, 'osint.sourceEmpty', 'No source recorded.')
-        ),
-        OsintH('span', { className: 'rt-osint-card-time' },
-          relationCount ? osintCountText(lang, relationCount, 'osint.relationShortOne', 'osint.relationShort', '{n} link', '{n} links') + ' \u00b7 ' : '',
-          item.updatedAt ? osintTimeText(item.updatedAt) : ''
-        )
-      )
+      ) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.noNewAssets', 'No newly discovered assets recorded.'))
+    )
+  );
+
+  var activity = model.activity.length >= 2 ? OsintH('div', { className: 'rt-osint-activity', key: 'activity' },
+    OsintH('span', { className: 'rt-osint-activity-label' }, osintT(lang, 'osint.activity', 'Updates over time')),
+    OsintH(OsintSparkline, { entries: model.activity, lang: lang })
+  ) : null;
+
+  var targetRows = sorted.map(function (item) {
+    var relationsForItem = relationCounts[item.id] || 0;
+    return OsintH('tr', {
+      key: 'row-' + item.id,
+      className: 'rt-osint-table-row',
+      'data-rt-osint-target': item.id,
+      'data-new': item.newlyDiscovered ? 'true' : undefined
+    },
+      OsintH('td', { className: 'rt-osint-cell-target' },
+        OsintH('button', {
+          type: 'button',
+          className: 'rt-osint-target-btn',
+          onClick: function () { openDetail(item); },
+          title: item.target,
+          'aria-label': osintT(lang, 'osint.detailTitle', 'Open target details') + ': ' + item.target
+        }, OsintH('span', { className: 'rt-osint-mono' }, item.target)),
+        item.newlyDiscovered ? OsintH('span', { className: 'rt-osint-new-badge', key: 'new' }, osintT(lang, 'osint.newBadge', 'NEW')) : null
+      ),
+      OsintH('td', null, OsintH('span', { className: 'rt-osint-kind-chip', style: { '--rt-osint-kind': kindColor(item.kind) } }, osintKindLabel(lang, item.kind))),
+      OsintH('td', { className: 'rt-osint-col-md' }, osintAsnText(item.asn) || '\u2014'),
+      OsintH('td', { className: 'rt-osint-col-sm' }, item.country ? String(item.country).toUpperCase() : '\u2014'),
+      OsintH('td', { className: 'rt-osint-col-lg' }, item.isp || '\u2014'),
+      OsintH('td', { className: 'rt-osint-col-lg' },
+        (item.sources || []).length
+          ? OsintH('span', { className: 'rt-osint-source-count', title: (item.sources || []).map(function (source) { return source.name; }).join(', ') },
+            osintCountText(lang, item.sources.length, 'osint.sourceOne', 'osint.sourceCount', '{n} source', '{n} sources'))
+          : '\u2014'
+      ),
+      OsintH('td', { className: 'rt-osint-col-sm' }, relationsForItem ? String(relationsForItem) : '\u2014'),
+      OsintH('td', { className: 'rt-osint-col-md rt-osint-nowrap' }, item.updatedAt ? osintTimeText(item.updatedAt) : '\u2014')
     );
   });
 
-  var recentLookups = model.lastLookups.length ? OsintH('div', { className: 'rt-osint-lookups', key: 'lookups' },
-    OsintH('div', { className: 'rt-osint-lookups-title' }, osintT(lang, 'osint.lookups', 'Recent lookups')),
-    model.lastLookups.map(function (lookup) {
+  var targetTable = OsintH('section', { className: 'rt-osint-block', key: 'targets' },
+    OsintH('header', { className: 'rt-osint-block-head' },
+      OsintH('h3', { className: 'rt-osint-block-title' }, osintT(lang, 'osint.allTargets', 'All targets')),
+      OsintH('span', { className: 'rt-osint-block-note' },
+        osintT(lang, 'osint.showing', 'Showing') + ' ' + sorted.length + ' / ' + items.length)
+    ),
+    OsintH('div', { className: 'rt-osint-tablewrap' },
+      OsintH('table', { className: 'rt-osint-table' },
+        OsintH('caption', { className: 'rt-sr-only' }, osintT(lang, 'osint.targetTable', 'OSINT targets with ASN, country, ISP, sources and last update.')),
+        OsintH('thead', null,
+          OsintH('tr', null,
+            sortHeader('target', osintT(lang, 'osint.target', 'Target')),
+            sortHeader('kind', osintT(lang, 'osint.type', 'Type')),
+            sortHeader('asn', osintT(lang, 'osint.asn', 'ASN'), 'rt-osint-col-md'),
+            sortHeader('country', osintT(lang, 'osint.country', 'Country'), 'rt-osint-col-sm'),
+            OsintH('th', { key: 'th-isp', scope: 'col', className: 'rt-osint-col-lg' }, osintT(lang, 'osint.ispShort', 'ISP')),
+            sortHeader('sources', osintT(lang, 'osint.sources', 'Sources'), 'rt-osint-col-lg'),
+            sortHeader('relations', osintT(lang, 'osint.relations', 'Relations'), 'rt-osint-col-sm'),
+            sortHeader('updated', osintT(lang, 'osint.updated', 'Updated'), 'rt-osint-nowrap')
+          )
+        ),
+        OsintH('tbody', null, targetRows)
+      )
+    )
+  );
+
+  var sourceRows = model.sources.map(function (source) {
+    var statusLabel = source.status === 'ok'
+      ? osintT(lang, 'osint.ok', 'ok')
+      : (source.status === 'partial' ? osintT(lang, 'osint.partial', 'partial') : (source.status === 'error' ? osintT(lang, 'osint.failed', 'failed') : osintT(lang, 'osint.idle', 'idle')));
+    return OsintH('tr', { key: 'source-' + source.name, 'data-rt-osint-source': source.name },
+      OsintH('td', null, source.url
+        ? OsintH('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.name)
+        : source.name),
+      OsintH('td', null, OsintH('span', { className: 'rt-osint-status', 'data-status': source.status }, statusLabel)),
+      OsintH('td', { className: 'rt-osint-nowrap' }, String(source.targetCount)),
+      OsintH('td', { className: 'rt-osint-col-sm' }, source.lookups ? String(source.lookups) : '\u2014'),
+      OsintH('td', { className: 'rt-osint-col-md rt-osint-nowrap' }, source.lastAt ? osintTimeText(source.lastAt) : '\u2014')
+    );
+  });
+
+  var sourceTable = OsintH('section', { className: 'rt-osint-block', key: 'sources' },
+    OsintH('header', { className: 'rt-osint-block-head' },
+      OsintH('h3', { className: 'rt-osint-block-title' }, osintT(lang, 'osint.sourceTable', 'Sources')),
+      OsintH('span', { className: 'rt-osint-block-note' }, osintCountText(lang, model.sources.length, 'osint.sourceOne', 'osint.sourceCount', '{n} source', '{n} sources'))
+    ),
+    OsintH('div', { className: 'rt-osint-tablewrap' },
+      OsintH('table', { className: 'rt-osint-table' },
+        OsintH('caption', { className: 'rt-sr-only' }, osintT(lang, 'osint.sourceTableCaption', 'Recorded sources with status and last observation time.')),
+        OsintH('thead', null,
+          OsintH('tr', null,
+            OsintH('th', { scope: 'col' }, osintT(lang, 'osint.source', 'Source')),
+            OsintH('th', { scope: 'col' }, osintT(lang, 'osint.status', 'Status')),
+            OsintH('th', { scope: 'col' }, osintT(lang, 'osint.targetsSeen', 'Targets')),
+            OsintH('th', { scope: 'col', className: 'rt-osint-col-sm' }, osintT(lang, 'osint.lookupsShort', 'Lookups')),
+            OsintH('th', { scope: 'col', className: 'rt-osint-col-md' }, osintT(lang, 'osint.lastSeen', 'Last seen'))
+          )
+        ),
+        OsintH('tbody', null, sourceRows)
+      )
+    )
+  );
+
+  var relationRows = model.relationships.slice(0, 60).map(function (row) {
+    return OsintH('tr', { key: 'rel-' + row.key },
+      OsintH('td', null, row.from),
+      OsintH('td', null, osintRelationLabel(lang, row.kind)),
+      OsintH('td', null, row.toId && typeof onOpenNode === 'function'
+        ? OsintH('button', { type: 'button', className: 'rt-osint-link', onClick: function () { onOpenNode(row.toId); } }, row.to)
+        : row.to)
+    );
+  });
+
+  var relationTable = model.relationships.length ? OsintH('section', { className: 'rt-osint-block', key: 'relations' },
+    OsintH('header', { className: 'rt-osint-block-head' },
+      OsintH('h3', { className: 'rt-osint-block-title' }, osintT(lang, 'osint.relationshipTable', 'Relationships')),
+      OsintH('span', { className: 'rt-osint-block-note' },
+        osintT(lang, 'osint.showing', 'Showing') + ' ' + Math.min(60, model.relationships.length) + ' / ' + model.relationships.length)
+    ),
+    OsintH('div', { className: 'rt-osint-tablewrap' },
+      OsintH('table', { className: 'rt-osint-table' },
+        OsintH('caption', { className: 'rt-sr-only' }, osintT(lang, 'osint.relationshipTableCaption', 'Graph relationships between OSINT targets and engagement nodes.')),
+        OsintH('thead', null,
+          OsintH('tr', null,
+            OsintH('th', { scope: 'col' }, osintT(lang, 'osint.from', 'From')),
+            OsintH('th', { scope: 'col' }, osintT(lang, 'osint.relation', 'Relation')),
+            OsintH('th', { scope: 'col' }, osintT(lang, 'osint.to', 'To'))
+          )
+        ),
+        OsintH('tbody', null, relationRows)
+      )
+    )
+  ) : null;
+
+  var recentLookups = model.lastLookups.length ? OsintH('details', { className: 'rt-osint-block rt-osint-details', key: 'lookups' },
+    OsintH('summary', { className: 'rt-osint-block-title' }, osintT(lang, 'osint.lookups', 'Recent lookups')),
+    OsintH('div', { className: 'rt-osint-lookups' }, model.lastLookups.map(function (lookup) {
       return OsintH('div', { className: 'rt-osint-lookup', key: lookup.key },
         OsintH('span', { className: 'rt-osint-lookup-service' }, lookup.service),
         OsintH('span', { className: 'rt-osint-lookup-target' }, lookup.target || '\u2014'),
         OsintH('span', { className: 'rt-osint-lookup-result ' + (lookup.ok ? 'rt-ok' : 'rt-err') },
           lookup.ok ? osintT(lang, 'osint.lookupOk', 'ok') + ' \u00b7 ' + String(lookup.facts) : (lookup.error || osintT(lang, 'osint.lookupFailed', 'Lookup failed')))
       );
-    })
+    }))
   ) : null;
 
-  var empty = null;
-  if (!items.length) {
-    empty = OsintH('div', { className: 'rt-osint-empty', key: 'empty' },
-      OsintH('div', { className: 'rt-osint-empty-icon', key: 'icon' }, OsintH(RT.Icon, { name: 'globe', size: 22 })),
-      OsintH('div', { className: 'rt-osint-empty-title', key: 'title' }, osintT(lang, 'osint.resultsEmpty', 'No OSINT results yet')),
-      OsintH('p', { className: 'rt-osint-empty-hint', key: 'hint' },
-        model.services.length
-          ? osintT(lang, 'osint.resultsEmptyServicesHint', 'OSINT services are configured. Run a lookup from the OSINT services drawer; recorded IP, CIDR, domain and hostname facts appear here.')
-          : osintT(lang, 'osint.resultsEmptyHint', 'Run pentest_osint for an in-scope target, or configure an OSINT service. Results are collected from the snapshot; nothing is pre-filled.')
-      ),
-      OsintH('div', { className: 'rt-osint-head-actions', key: 'actions' },
-        onReport ? OsintH(RT.Btn, { size: 'sm', variant: 'primary', onClick: onReport }, osintT(lang, 'osint.report', 'OSINT report')) : null,
-        onOpenServices ? OsintH(RT.Btn, { size: 'sm', variant: 'primary', onClick: onOpenServices }, osintT(lang, 'osint.openServices', 'OSINT services')) : null,
-        onReload ? OsintH(RT.Btn, { size: 'sm', onClick: onReload }, osintT(lang, 'common.refresh', 'Refresh')) : null
-      ),
-      recentLookups
-    );
-  }
-
-  var noMatch = items.length && !filtered.length ? OsintH('div', { className: 'rt-osint-no-match', key: 'nomatch' },
+  var noMatch = sorted.length ? null : OsintH('div', { className: 'rt-osint-no-match', key: 'nomatch' },
     osintT(lang, 'osint.noMatch', 'No result matches this filter.'),
     ' ',
-    OsintH(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setFilter('all'); setSearch(''); } }, osintT(lang, 'osint.clearFilter', 'Clear filter'))
-  ) : null;
-
-  var sourceCounts = {};
-  items.forEach(function (item) { (item.sources || []).forEach(function (source) { sourceCounts[source.name] = (sourceCounts[source.name] || 0) + 1; }); });
-  var newAssets = items.filter(function (item) { return item.newlyDiscovered; });
-  function metric(label, value) {
-    return OsintH('div', { className: 'rt-osint-metric', key: 'metric-' + label, style: { flex: '1 1 120px', padding: '8px 10px', border: '1px solid var(--rt-border, #30363d)', borderRadius: 8, background: 'var(--rt-surface, rgba(255,255,255,.02))' } },
-      OsintH('div', { style: { fontSize: 18, fontWeight: 700 } }, String(value)),
-      OsintH('div', { className: 'rt-dim', style: { fontSize: 11 } }, label)
-    );
-  }
-  var overview = items.length ? OsintH('div', { className: 'rt-osint-overview', key: 'overview', style: { display: 'flex', flexDirection: 'column', gap: 10, margin: '10px 0 14px' } },
-    OsintH('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 8 } },
-      metric('Results', items.length),
-      metric('Targets', targetCount),
-      metric('Sources', sourceCount),
-      metric('Newly discovered assets', newAssets.length)
-    ),
-    OsintH('div', { className: 'rt-row', style: { flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' } },
-      OsintH('div', { style: { flex: '1 1 280px' } },
-        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.byKind', 'Results by type')),
-        kinds.map(function (kind) {
-          var count = counts[kind] || 0;
-          var width = counts.all ? Math.max(2, Math.round((count / counts.all) * 100)) : 0;
-          return OsintH('div', { key: 'bar-' + kind, style: { display: 'flex', alignItems: 'center', gap: 8, margin: '3px 0' } },
-            OsintH('span', { style: { width: 68, fontSize: 11 } }, osintKindLabel(lang, kind)),
-            OsintH('span', { style: { flex: 1, height: 7, borderRadius: 4, background: 'var(--rt-border, #30363d)', overflow: 'hidden' } },
-              OsintH('span', { style: { display: 'block', width: width + '%', height: '100%', background: kindColor(kind) } })
-            ),
-            OsintH('b', { style: { fontSize: 11 } }, String(count))
-          );
-        })
-      ),
-      OsintH('div', { style: { flex: '1 1 320px' } },
-        OsintH('div', { className: 'rt-osint-section-title' }, osintT(lang, 'osint.newAssets', 'Newly discovered assets')),
-        newAssets.length ? OsintH('table', { style: { width: '100%', borderCollapse: 'collapse', fontSize: 11 } },
-          OsintH('thead', null, OsintH('tr', null,
-            OsintH('th', { style: { textAlign: 'left', padding: '3px 4px', borderBottom: '1px solid var(--rt-border, #30363d)' } }, osintT(lang, 'osint.asset', 'Asset')),
-            OsintH('th', { style: { textAlign: 'left', padding: '3px 4px', borderBottom: '1px solid var(--rt-border, #30363d)' } }, osintT(lang, 'osint.source', 'Source'))
-          )),
-          OsintH('tbody', null, newAssets.slice(0, 10).map(function (item, index) {
-            return OsintH('tr', { key: 'new-' + index },
-              OsintH('td', { style: { padding: '3px 4px', overflowWrap: 'anywhere' } }, item.target),
-              OsintH('td', { style: { padding: '3px 4px' } }, (item.sources && item.sources[0] && item.sources[0].name) || item.origin || '—')
-            );
-          }))
-        ) : OsintH('div', { className: 'rt-osint-empty-note' }, osintT(lang, 'osint.noNewAssets', 'No newly discovered assets recorded.'))
-      )
-    )
-  ) : null;
-
-  var body = empty || OsintH('div', { className: 'rt-osint-body', key: 'body' },
-    overview,
-    OsintH('div', { className: 'rt-osint-grid', key: 'grid', role: 'list', 'aria-label': osintT(lang, 'osint.results', 'OSINT results') },
-      noMatch || cards
-    ),
-    selected ? OsintH(OsintDetail, {
-      key: 'detail',
-      item: selected,
-      snapshot: snapshot,
-      lang: lang,
-      onClose: function () { setSelectedId(null); },
-      onOpenNode: onOpenNode,
-      onOpenServices: onOpenServices
-    }) : null
+    OsintH(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { setFilter('all'); setSearch(''); setSourceFilter('all'); setNewOnly(false); } }, osintT(lang, 'osint.clearFilter', 'Clear filter'))
   );
 
-  return OsintH('div', { className: 'rt-osint', 'data-rt-osint': 'results', role: 'group', 'aria-label': osintT(lang, 'osint.results', 'OSINT results') },
+  return OsintH('div', { className: 'rt-osint', 'data-rt-osint': 'results', role: 'group', 'aria-label': osintT(lang, 'osint.dashboard', 'OSINT dashboard') },
     OsintH('div', { className: 'rt-osint-head', key: 'head' },
       OsintH('div', { className: 'rt-osint-head-main' },
         OsintH('div', { className: 'rt-osint-title' },
           OsintH(RT.Icon, { name: 'globe', size: 15 }),
-          OsintH('span', null, osintT(lang, 'osint.results', 'OSINT results')),
-          OsintH('span', { className: 'rt-osint-card-conf' },
+          OsintH('span', null, osintT(lang, 'osint.dashboard', 'OSINT dashboard')),
+          OsintH('span', { className: 'rt-osint-count' },
             osintCountText(lang, items.length, 'osint.resultsOne', 'osint.resultsCount', '{n} result', '{n} results'))
         ),
         OsintH('p', { className: 'rt-osint-subtitle' }, osintT(lang, 'osint.resultsSubtitle', 'IP, CIDR, domain and hostname intelligence collected for this engagement.'))
@@ -11337,7 +13748,7 @@ RT.components.OsintResults = function (props) {
           OsintH(RT.Icon, { name: 'refresh', size: 13 })) : null
       )
     ),
-    items.length ? OsintH('div', { className: 'rt-osint-toolbar', key: 'toolbar' },
+    OsintH('div', { className: 'rt-osint-toolbar', key: 'toolbar' },
       OsintH('div', { className: 'rt-osint-filters', role: 'group', 'aria-label': osintT(lang, 'osint.kindFilter', 'Result type') },
         filterButtons.map(function (entry) {
           return OsintH('button', {
@@ -11349,6 +13760,37 @@ RT.components.OsintResults = function (props) {
           }, entry.label + (entry.id === 'all' ? '' : ' ' + String(entry.count)));
         })
       ),
+      OsintH('label', { className: 'rt-osint-select-wrap' },
+        OsintH('span', { className: 'rt-sr-only' }, osintT(lang, 'osint.sourceFilter', 'Filter by source')),
+        OsintH('select', {
+          className: 'rt-input rt-osint-select',
+          value: sourceFilter,
+          onChange: function (event) { setSourceFilter(event.target.value); },
+          'aria-label': osintT(lang, 'osint.sourceFilter', 'Filter by source')
+        },
+          OsintH('option', { value: 'all' }, osintT(lang, 'osint.allSources', 'All sources')),
+          sourceNames.map(function (name) { return OsintH('option', { value: name, key: 'src-' + name }, name); })
+        )
+      ),
+      OsintH('button', {
+        type: 'button',
+        className: 'rt-osint-filter rt-osint-newonly',
+        'aria-pressed': newOnly,
+        onClick: function () { setNewOnly(!newOnly); }
+      }, osintT(lang, 'osint.newOnly', 'NEW only')),
+      OsintH('label', { className: 'rt-osint-select-wrap' },
+        OsintH('span', { className: 'rt-sr-only' }, osintT(lang, 'osint.sortBy', 'Sort by')),
+        OsintH('select', {
+          className: 'rt-input rt-osint-select',
+          value: sort.key,
+          onChange: function (event) { setSort({ key: event.target.value, dir: event.target.value === 'target' || event.target.value === 'country' ? 'asc' : 'desc' }); },
+          'aria-label': osintT(lang, 'osint.sortBy', 'Sort by')
+        },
+          OSINT_SORT_KEYS.map(function (key) {
+            return OsintH('option', { value: key, key: 'sort-' + key }, osintT(lang, 'osint.sort.' + key, osintHumanize(key === 'relations' ? 'relations' : key)));
+          })
+        )
+      ),
       OsintH(RT.Input, {
         className: 'rt-input rt-osint-search',
         type: 'search',
@@ -11357,17 +13799,26 @@ RT.components.OsintResults = function (props) {
         onChange: function (event) { setSearch(event.target.value); },
         'aria-label': osintT(lang, 'osint.searchPlaceholder', 'Filter by target, ASN, source or country')
       })
-    ) : null,
-    items.length ? OsintH('div', { className: 'rt-osint-stats', key: 'stats' },
-      OsintH('span', null, OsintH('b', null, String(items.length)), ' ' + (items.length === 1 ? osintT(lang, 'osint.resultsShortOne', 'result') : osintT(lang, 'osint.resultsShort', 'results'))),
-      OsintH('span', { className: 'rt-osint-stats-sep', 'aria-hidden': 'true' }),
-      OsintH('span', null, OsintH('b', null, String(targetCount)), ' ' + (targetCount === 1 ? osintT(lang, 'osint.targetShortOne', 'target') : osintT(lang, 'osint.targets', 'targets'))),
-      OsintH('span', { className: 'rt-osint-stats-sep', 'aria-hidden': 'true' }),
-      OsintH('span', null, OsintH('b', null, String(sourceCount)), ' ' + (sourceCount === 1 ? osintT(lang, 'osint.sourceShortOne', 'source') : osintT(lang, 'osint.sourcesShort', 'sources'))),
-      latest ? OsintH('span', { className: 'rt-osint-stats-sep', 'aria-hidden': 'true' }) : null,
-      latest ? OsintH('span', null, osintT(lang, 'osint.updated', 'Updated') + ' ' + osintTimeText(latest)) : null
-    ) : null,
-    body
+    ),
+    OsintH('div', { className: 'rt-osint-scroll', key: 'body' },
+      metrics,
+      activity,
+      panels,
+      noMatch,
+      sorted.length ? targetTable : null,
+      sourceTable,
+      relationTable,
+      recentLookups
+    ),
+    selected ? OsintH(OsintDetail, {
+      key: 'detail',
+      item: selected,
+      snapshot: snapshot,
+      lang: lang,
+      onClose: closeDetail,
+      onOpenNode: onOpenNode,
+      onOpenServices: onOpenServices
+    }) : null
   );
 };
 
@@ -11375,8 +13826,15 @@ RT.osintModel = {
   collect: osintCollect,
   inferKind: osintInferKind,
   normalizeItem: osintNormalizeItem,
+  mergeInto: osintMergeInto,
   relations: osintRelations,
+  relationships: osintRelationshipRows,
+  sources: osintSourceStats,
+  evidence: osintEvidence,
+  activity: osintActivity,
+  sort: osintSortItems,
   reputation: osintReputationEntries,
+  detail: OsintDetail,
   kinds: OSINT_KINDS
 };
 

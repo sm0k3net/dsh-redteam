@@ -1,7 +1,8 @@
 # Screenshots
 
-The 45 PNG files in `docs/images/` are six 1.7.0 panel captures from 1 December 2026, four 1.5.0
-panel captures from 30 November 2026, panel captures from the 1.3.0 and 1.2 development cycles,
+The 51 PNG files in `docs/images/` are three 1.9.0 panel captures and three 1.9.0 report renders
+from 2 December 2026, six 1.7.0 panel captures from 1 December 2026, four 1.5.0 panel captures from
+30 November 2026, panel captures from the 1.3.0 and 1.2 development cycles,
 five report renders from the 1.4.0 cycle, and captures from the 1.0/1.1 builds that no newer safe
 capture replaces. Every image is labelled below with the build it came from, because the strip,
 the action row and several counts changed between releases and a caption that asserts the wrong
@@ -17,7 +18,10 @@ whole tab or drawer. The six 1.7.0 captures are the exception to the 1× rule: t
 captures at a fixed scroll position, not full-tab frames — the Team board is the one full-page
 capture in the set (820 × 1615 of layout, 1640 × 3230 of pixels), while Activity stops after the
 four state groups, Audit and Report show one screen of their tab, and the two Assets frames show the
-same inventory with and without the detail modal over it.
+same inventory with and without the detail modal over it. The three 1.9.0 panel captures keep that
+2× convention (1640 px wide for an 820 px panel) and are full-tab scroll captures of 1640 × 2774,
+1640 × 3576 and 1640 × 2160; the three 1.9.0 report renders are 1× at 1440 px wide and 3200, 2600
+and 2400 px tall.
 
 The panel captures ran against a local lab engagement. Lab targets are
 `192.168.100.101` (and `:8081`), `172.17.0.1:8899`, `127.0.0.1:8899`, `acme.example` and
@@ -30,12 +34,50 @@ or client name on screen at all: the engagement is the bare id `e1`, the hostnam
 reserved `.test` TLD (`app.test`, `api.app.test`, `vpn.app.test`), the only network range is the
 RFC 1918 block `10.0.0.0/24`, generated report rows point at `/var/lib/dsh/redteam/reports/e1/`
 (a container path, not a host path), and every timestamp is a fixed `1 Jan` value.
-
 The 1.4.0 report renders come from two synthetic lab states: `QA Round 3 Lab` (RT-20261127-7C10,
 client `QA Lab`) and the Acme sample (ENG-2026-0042, `Acme Corporation`). Captures of a real
 client engagement were rejected during selection — see
 [Safety and rejected captures](#safety-and-rejected-captures). No credentials, personal data or
 third-party targets appear in the published set.
+
+The 1.9.0 frames come from two further synthetic streams. The two Report frames show engagement
+`Acme external perimeter` (client `Acme Corp`, session `s1`, `2 targets · 1 domain · 1 CIDR ·
+1 exclusion`), and their generated report rows point at
+`/var/lib/deepseek-harness/redteam/reports/s1/` — a container path. The OSINT frame is labelled on
+screen `OSINT dashboard synthetic` (`RT-2026-12-02-OSINT`, `demo-session`) and draws on
+`example.test`, `203.0.113.0/24` and the reserved `203.0.113.10`. The document renders use the Acme
+sample (`ENG-2026-0042`, client `Acme Corporation`, report date `2026-11-20`, targets
+`portal.acme.test` and `api.acme.test`, CIDR `10.20.30.0/24`, domain `acme.test`) and a separate
+synthetic OSINT demo (`Northwind Perimeter`, client `Northwind Trading`, `RT-2026-12-02-VIS`) whose
+targets are `example.com`, `northwind.example` and TEST-NET-2/3 addresses. Both client names are
+invented fixtures, not live engagements.
+
+## 1.9.0 — 3 December 2026
+
+Six frames document the report and OSINT work that ships in 1.9.0. They were captured on 2 December
+2026, before the version bump, so the three panel frames still carry the build identity of the tree
+that produced them — `v1.8.0 · 2026-12-02.2 · d94f0c2a` — and the generated documents print
+`REPORT VERSION: 1.0` (the report-template version) beside the engagement id. The views are the
+1.9.0 ones: the reworked Report dashboard (engagement snapshot, severity distribution, coverage
+assessment, topology thumbnail, format cards, sign-off and generated files), its empty state, the
+merged OSINT discovery board, and three report renders. The Report dashboard does not exist in the
+1.8.0 client, so these frames are not 1.8.0 panel states.
+
+The panel frames are 2× DPR captures of 1640 × 3576, 1640 × 2774 and 1640 × 2160 pixels (820 ×
+1788, 820 × 1387 and 820 × 1080 of layout); the report renders are 1× at 1440 × 3200, 1440 × 2600
+and 1440 × 2400. All six are PNGs between 390 KB and 552 KB, so none crosses the 600 KB figure cap.
+
+Every value in these six frames is a fixture; the two streams are described above. No live client,
+public client address, credential, token, cookie or build host appears in any of them.
+
+| View | Screenshot | What it shows |
+|---|---|---|
+| Report tab: phase rail, dashboard and final set (820 × 1788) | ![Report tab in dark theme with the phase rail at 9 of 9, the final-state action bar, the engagement snapshot, severity distribution, coverage assessment, topology thumbnail, format cards, sign-off and readiness checks, completion block and five generated files](images/report-phases-19-dark.png) | `PHASES 9/9` with `9 completed · 1 skipped`, the `100%` progress line and `COMPLETED 9` collapsed to its summary row; the footer reads `NEXT ACTION All phases closed` with the `23 evidence` / `11 assets` chips. The Report tab is final: a `● Final` badge beside `Reports`, the format buttons `MD HTML PDF DOCX JSON SLIDES` (PDF selected), a greyed `Generate report`, `Export bundle (ZIP)`, `Export SARIF` and `Evidence ZIP`, and the amber `Final report ready` chip and banner with `Download latest report`. `ENGAGEMENT SNAPSHOT` (`completed`) reads Acme external perimeter / Acme Corp / DEFAULT / `2 targets · 1 domains · 1 CIDRs · 1 exclusions` / `v1.8.0 · 2026-12-02.2 · d94f0c2a` / `2 Dec, 20:02:00`. `SEVERITY DISTRIBUTION` counts 6 findings (1 critical, 2 high, 2 medium, 1 low, 0 info; 2 unverified · 3 verified · 1 exploited · 0 reported). `COVERAGE ASSESSMENT` is 82 %: assessment score 84, 22 WSTG tests, 23 evidence records (12.8 MB), 11 assets, 6 web targets, 24 API endpoints. The `TOPOLOGY` thumbnail is `10 nodes · 9 edges` with `Download SVG`. `REPORT FORMATS` shows MD 52.0 KB, HTML 340.0 KB, PDF 500.0 KB, DOCX 412.0 KB and JSON 97.0 KB ready, SLIDES locked. `SIGN-OFF & READINESS` is `Signed off` with all five checks ticked (every phase closed; findings verified 4/6; 23 evidence captured; final set `RT-20261202-4F1A.pdf` generated; engagement completed). `Completion ● Final` reports 6 findings, 5 verified, 23 evidence, 12.8 MB and `All phases closed`. `GENERATED FILES` lists `RT-20261202-4F1A.{md,html,pdf,docx,json}` with sizes, container paths and download controls. Two on-screen details worth knowing before quoting numbers: the snapshot pluralises `1 domains · 1 CIDRs · 1 exclusions`, and the sign-off line really does read `Findings verified 4/6` while the completion block reports 5 verified. |
+| Report tab: empty engagement (820 × 1387) | ![Report tab in dark theme for an engagement with no recorded findings: the phase rail at 1 of 9, an active snapshot, all-zero severity bars, 12 percent coverage, a not-ready sign-off and an empty generated-files panel](images/report-empty-19-dark.png) | The same tab before any finding exists. `PHASES 1/9`, `1/9 closed`, Recon `running` (started 2 Dec, 11:11:00, duration 495m 6s, 2 tools, 0 findings, `cov 12%`), seven queued phases, `COMPLETED 1` (`1 completed · 0 skipped`) and the footer `NEXT ACTION Recon`. The Report panel has no `Final` badge and `Generate report` is available; the snapshot is `active` in `SAFE` mode with report date `—`. `SEVERITY DISTRIBUTION` shows five zero rows and `0 unverified · 0 verified · 0 exploited · 0 reported`; `COVERAGE ASSESSMENT` is 12 % (assessment score 10, 2 WSTG tests, 0 evidence, 0 B, 3 assets, 2 web targets, 0 API endpoints); `TOPOLOGY` is `5 nodes · 4 edges`. `REPORT FORMATS` shows all six `not generated / Size: —`. `SIGN-OFF & READINESS` is `Not ready yet`, with `Every phase closed` naming Recon, Enumeration, Exploitation and Reporting, `Findings verified 0/0`, `Evidence captured 0`, final set `—` and engagement `active`. `Completion ● Draft` shows 0 findings, 0 verified, 0 evidence, the open-phase list and the disabled `Finish engagement`; `GENERATED FILES` ends in `No report generated yet.` The frame is the empty contract: each card states its emptiness instead of drawing a zero-length bar or inventing a count. |
+| OSINT tab: the discovery dashboard (820 × 1080) | ![OSINT tab in dark theme with the synthetic-dashboard subtitle, six overview metrics, results by type, top country and top ASN bars, newest discoveries, an all-targets table with New badges, a source-health table and a relationships table](images/osint-dashboard-19-dark.png) | The header reads `Red Team ● SAFE`, `RT-2026-12-02-OSINT`, and the subtitle `OSINT dashboard synthetic · 2 targets · 1 CIDR · 1 domain` with `RoE accepted · Session demo-session`, `0 Findings`, `0 Evidence` and `DOCKER`; the SAFE-mode banner sits below the action row and the strip shows `OSINT 7`. The overview row is `7 TARGETS · 14 FACT RECORDS · 11/11 SOURCES · 9 RELATIONS · 4 NEW ASSETS · 1 COUNTRIES`. Below it: `RESULTS BY TYPE` (hostname 4, cidr 1, domain 1, ip 1), `TOP COUNTRIES` (`BY` 2), `TOP ASNS` (`AS64500` 2) and `NEWEST DISCOVERIES` (`legacy`, `api`, `dev`, `edge.example.test`). The `ALL TARGETS` table marks four hostnames `NEW` and also lists `203.0.113.10` (IP, `AS64500`, `BY`, 4 relations), `example.test` (domain) and `203.0.113.0/24` (CIDR); `SOURCES` lists eleven connectors (crt.sh, RDAP, AbuseIPDB, Cert Spotter `PARTIAL`, dns, ipinfo, RPKI, Shodan InternetDB, subfinder, team-cymru, urlscan); `RELATIONSHIPS` lists nine. The tab is read-only over recorded results — every value is a fixture, and the frame's own subtitle says so. |
+| Generated HTML report: cover, executive summary and scope (1440 × 3200, light) | ![Generated HTML report in light theme: contents rail, confidential cover with the DRAFT banner and document control, executive summary cards, the overall risk verdict, top three business issues, what to fix first, coverage and limitations bars, sign-off and the scope and authorization tables](images/report-19-light.png) | The 1.9.0 HTML brief rendered from the Acme sample. The contents rail lists twelve sections, including the new `7. IP & Port Inventory`, `8. Coverage & Quality` and `9. Artifacts, JavaScript & Dependencies`, with `Expand technical detail`, `Switch theme` and `Print / save as PDF`. The cover carries `CONFIDENTIAL`, the `[COMPANY LOGO]` placeholder, `RED TEAM ENGAGEMENT REPORT`, `Acme External Perimeter Assessment`, the amber `DRAFT — work in progress` banner and the document-control grid: CLIENT `Acme Corporation`, ENGAGEMENT ID `ENG-2026-0042`, REPORT DATE `2026-11-20`, MODE `SAFE (gated)`, STATUS `Active`, PROGRESS `78%`, AUTHORIZED ENTRIES `4`, CLASSIFICATION `CONFIDENTIAL`. The running header reads `DSH Red Team · CONFIDENTIAL · REPORT VERSION: 1.0 · REPORT ID: ENG-2026-0042`. `01 Executive Summary` gives the cards (overall risk `Critical`, index 52/100, 5 findings, 6/9 phases accounted for 67 %, 4/5 findings with evidence), the risk verdict with the 0–100 index note, `Top three business issues` (`F-01 SQL injection in /login` critical 9.8, `F-02 Stored XSS in profile bio` high 7.4, `F-03 TLS 1.0 and weak ciphers on edge` medium 5.3, each with `Business impact: Not recorded`), `What to fix first` (24 hours / 7 days / 30 days), the `Coverage and limitations` bars (phases 6 of 9 · 67 %, WSTG 4 · 68 %, evidence confidence 4 of 5 · 80 %, authorized entries 4, evidence records 0 · 0 B) and the sign-off block. `02 Scope & Authorization` follows with the RoE acceptance (`2026-11-07T14:00Z`, contact `security@acme.test`, start `2026-11-10`, end `2026-11-21`), targets `portal.acme.test` and `api.acme.test`, CIDR `10.20.30.0/24`, domain `acme.test`, and exclusions `billing.acme.test` and `10.20.30.250`. The frame ends inside the scope section, so the inventory, coverage and artifact sections are below the fold and not in this view. |
+| Generated HTML report: risk posture and coverage (1440 × 2600, light) | ![Report risk-posture page in light theme with findings by severity and CVSS bands, coverage summary, remediation priority, asset exposure and the start of the attack-surface topology and its zone by severity hit map](images/report-risk-19-light.png) | `Risk Posture` with the supporting-analysis disclosure: `RISK INDEX 52 / 100`, `HIGHEST CVSS 9.8`, `AVERAGE CVSS SCORE 5.2`. `Findings by severity` gives one row per band (20 % each, distribution bars, finding ids F-01 to F-05) and `CVSS v3.1 / NIST severity bands` repeats the mapping as a table. `Coverage summary`: phases 6 of 9 (67 %), WSTG 4 (68 %), findings with evidence 4 of 5, evidence records 0. `Remediation priority` P1 ×2, P2 ×1, P3 ×1, P4 ×1 with the note that priorities are recommended targets derived from recorded severity, not client-agreed SLAs. `Asset exposure`: `A-01 api.acme.test` (medium, F-03 and F-05), `A-02 10.20.30.0/24` (informational) and `A-03 portal.acme.test` (critical, F-01, F-02 and F-04). Then `Attack surface topology` (`4 nodes · 8 relationships · 5 findings`) with the external / web tier / API tier / internal zones and the start of the zone × severity hit map. The capture stops at the page edge part-way through the topology card, so the hit map is only partly visible; the frame is published for the risk and coverage tables, not as a topology figure (see the rejection note below). |
+| Standalone OSINT report (1440 × 2400, light) | ![Standalone OSINT HTML report in light theme with the contents rail, scope and authorization table, summary cards, source-health, IP-reputation, port and certificate-issuer bars, and the IP and CIDR, ports, field-provenance and source tables](images/osint-report-19-light.png) | The standalone OSINT deliverable — not one of the six engagement report formats — for the synthetic `Northwind Perimeter` demo (`RT-2026-12-02-VIS`, client `Northwind Trading`, generated `2026-11-28T00:00:00Z`, active / safe). `1. Scope and authorization`: targets `203.0.113.5`, `198.51.100.20`, `example.com` and `northwind.example`; CIDRs `203.0.113.0/24` and `198.51.100.0/24`; exclusion `legacy.example.com`; RoE accepted `2026-11-01 … 2026-12-31`. `2. Summary` cards: 2 IP addresses (1 high-risk), 2 CIDR ranges (5 certificate subdomains), 2 domains (12 hostnames), 5 ports (4 distinct), 9 certificates (2 CT sources), 21 relationships (8 observations), 0 new discoveries, 7/8 sources (1 failed). The charts show source health (7 ok / 0 partial / 1 failed), IP reputation (1 high, 0 medium, 0 low, 1 clean), top ports (443 ×2, 22, 80, 8443) and issuers (`Test CA` 7, `Let's Encrypt` 2). The tables then list IP/CIDR observations (`AS64500`/`AS64501`, `Testville, US`, `EXAMPLE-AS`), CIDR ranges, ports with their sources and per-attribute field provenance. The page states that ports are third-party observations and that it never scans a target. |
 
 ## 1.7.0 — 1 December 2026
 
@@ -254,11 +296,63 @@ its bytes. The `DEEP-REVIEW-2026-12-02` deliverable was also opened in case it h
 synthetic UI captures; it contains only `README.md` and `STATUS.md`, no images, so nothing from it
 was considered. No client engagement material was touched.
 
+The 1.9.0 round (2 December 2026) offered 24 candidates: twelve Report and phase frames from
+`UI-PHASES-REPORT-2026-12-02/screenshots/`, six OSINT dashboard frames from `OSINT-UX-2026-12-02/`,
+four report renders from `REPORT-VISUALS-2026-12-02/` and two topology renders from
+`TOPOLOGY-2026-12-02/`. The 820 px and document frames were each opened and read, with the long
+dashboard captures re-read in native-resolution tiles; the 420 px repeats and `topology-empty.png`
+were checked by dimension only, because each repeats a view already read or carries no content. The
+six frames above were published; the rest were not:
+
+- `phases-nofindings-820.png`, `phases-findings-820.png`, `phases-completed-820.png` and their three
+  420 px counterparts — element crops of the phase rail only, 352 px wide at 2× (840 × 130 strips at
+  420). The right edge is clipped: the progress percentage at the top is cut (`100`, `3…`), the
+  count badges on queued rows are cut and the active card's action row runs to the frame edge.
+  Rejected as unreadable fragments; the rail appears intact in the two published Report frames.
+- `report-completed-420.png`, `report-findings-420.png`, `report-nofindings-420.png` — the same three
+  dashboard states at 420 px, with the action bar wrapped and the format cards 2-up. Safe, but they
+  repeat the published 820 px states at double the height and add no content.
+- `report-findings-820.png` — a safe intermediate draft state (3/9 phases, 5 findings, 58 % coverage,
+  MD and HTML generated). Not published: the empty and final frames already bracket it, and a third
+  near-identical dashboard would add another 490 KB without a new view.
+- `osint-detail-820.png`, `osint-tables-820.png` and their 420 px counterparts — the same OSINT
+  dashboard scrolled to the `example.test` detail drawer and to the sources/relationships tables.
+  Safe and legible, but the published frame already shows the source and relationship tables, and the
+  detail drawer would need a second caption for one more near-duplicate.
+- `topology-sample.png` (REPORT-VISUALS) — safe synthetic Acme data, but the generated SVG has label
+  collisions: `exposes` is drawn over the portal card border, `hosted-on` and `exposes` sit on their
+  own edge lines, and the hit-map coverage labels (`Tested 2`, `Observed 2`, `Mapped only 0`) overlap
+  their bars. Rejected on legibility, so no standalone 1.9 topology figure is published and the 1.2
+  `topology-light.png` remains the topology reference.
+- `topology-sample.png` (TOPOLOGY-2026-12-02) — a different fixture (`Meridian Financial`,
+  `meridian.test`, `10.40.12.0/24`): the organisation name reads as a real financial firm, the
+  right-hand edges and finding badges are clipped at the frame edge, and the same label collisions
+  appear. Rejected on safety and legibility in favour of the Acme render (which did not pass either).
+- `topology-empty.png` (TOPOLOGY-2026-12-02) — a safe empty-state topology (56 KB) with no content
+  beyond the empty hint.
+- The 3 December round-2 captures (`deliverables/ROUND2-2026-12-03/…/topology.png` and
+  `engagement-report.html`) run against the public demo target `testasp.vulnweb.com` and carry the
+  public address `44.238.29.244`. Public demos are not client data, but the policy prefers synthetic
+  lab fixtures wherever a synthetic equivalent exists, and one does, so these were not considered
+  further.
+
+No file was rejected for safety in this round: the six published frames show only the fixtures named
+above — `.test` hostnames, `10.20.30.0/24` and TEST-NET-2/3 addresses, container report paths and
+fixed fixture timestamps. `Acme` and `Northwind` are invented demo names, and
+`security@acme.test` is a role address on a reserved domain. A scan of the PNG chunks found no text
+metadata at all, and none of the published files contains `sber`, `bps-sberbank`, `87.252.232.`,
+`sm0k3-pi`, `100.93.`, `testfire` or `scanme` in its bytes. `QC-TEN-2026-12-02/` and
+`TEN-IMPROVEMENTS-2026-12-02/` were checked for UI captures; they hold only `report.md` and
+`README.md`, no images, so nothing was taken from them.
+
 The replacements were chosen from lab sessions and lab-rendered documents only: `QA Round 2 Lab`
 (RT-20261127-4EAE), `QA Round 2B Lab` (RT-20261127-AD7E), `DEFAULT mode —
 exploit/privesc/lateral/post` (RT-20261127-F11C), `QA (authorized public demos)`
 (RT-20261127-84C2), the `example.com` OSINT test (RT-20261128-D08F), `QA Round 3 Lab`
 (RT-20261127-7C10), the Acme sample (ENG-2026-0042), the 1.5.0 harness fixture
-(`Acme External Perimeter`, RT-ACME-1130) and the 1.7.0 harness fixture (`e1`). If a future capture
+(`Acme External Perimeter`, RT-ACME-1130), the 1.7.0 harness fixture (`e1`), the 1.9.0 Report
+fixture (`Acme external perimeter`, session `s1`), the labelled `OSINT dashboard synthetic` session
+(RT-2026-12-02-OSINT) and the synthetic `Northwind Perimeter` OSINT demo (RT-2026-12-02-VIS). If a
+future capture
 cannot be cleared the same way, keep the old image and label it — an honest 1.0 image beats a
 leaked client one.

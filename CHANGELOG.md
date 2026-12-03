@@ -8,6 +8,164 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.9.0] — 2026-12-03
+
+The trust-and-visibility release. Seven tools join the surface (73 total) — `pentest_artifact_analyze`,
+`pentest_js_analyze`, `pentest_zap_scan`, `pentest_network_sweep`, `pentest_capture_web_evidence`,
+`pentest_review_finding` and `pentest_coverage_ledger` — with four new pure modules behind them
+(`artifact-analysis.js`, `js-analysis.js`, `zap.js`/`zap-adapter.js`, plus `disclosures.js`,
+`tool-adaptation.js` and `build.js`). Uploaded mobile, document and archive artifacts and a live
+page's scripts are now triaged statically without executing anything; a ZAP scan is bounded by a
+readiness deadline, a wall clock, a request budget and a rate limit; a network sweep turns an
+in-scope CIDR into IP assets and port facts while refusing to scan anything unapproved. The
+review workflow is the release's spine: only an independent reviewer record can set a finding to
+`verified` or `exploited`, it must cite vault evidence, and it is refused when the revision, build
+digest or authorization changed underneath it. The new coverage ledger counts asset/service ×
+role × control objective as a merge, so imported endpoints and repeated runs cannot inflate
+"evaluated". Reports gain an address inventory, an artifact/dependency section, a coverage and
+quality band, reviewer provenance on every finding, and a topology hit map with a Mermaid
+flowchart. 73 agent tools, 31 skill playbooks, 62 Kali catalogue tools, 40 OSINT connectors,
+964 automated cases.
+
+### Added
+
+- **Artifact triage (`pentest_artifact_analyze`, `lib/host/artifact-analysis.js`).** Passively
+  analyses a file under `$DSH_HOME/redteam/artifacts/` (APK, IPA, PDF, OOXML/ZIP, HTML, JS, CSS,
+  config, image, font, database, binary, text) and returns metadata, extracted strings, URLs /
+  domains / IPs / API paths, secrets redacted to a 4-char prefix + 2-char suffix fingerprint, mobile
+  manifest details (package, version, SDK range, dangerous permissions, exported components,
+  signing hints), archive entries, PDF/Office properties and up to eight follow-up intents with
+  reviewer notes. Nothing is executed, fetched or written; ZIP entries are inflated only to read
+  manifests with per-entry and total byte caps; XML is never parsed with entities. Hard limits:
+  64 MiB input, 4 MiB strings scan, 800 strings, 300 entries, 2 MiB per entry / 8 MiB total, 200
+  indicators, 100 secrets, 100 API paths. The report is stored as JSON evidence, a fact is created
+  in `enumeration`, and `state.artifacts` keeps the newest 100 rows. Gate: RoE + active engagement.
+- **JavaScript and page analysis (`pentest_js_analyze`, `lib/host/js-analysis.js`).** Fetches one
+  in-scope URL (2 MiB cap, up to four same-scope redirects) plus up to 20 in-scope scripts (1 MiB
+  each, 4 MiB total), and statically reports endpoints, comments, redacted secrets, missing SRI,
+  mixed content, framework fingerprints, source-map hints and vulnerable dependency versions
+  against a small embedded NVD advisory map. Every version-based advisory states that the range is
+  affected, never that the target is exploitable. Observations become facts in
+  `vulnerability-analysis`, dependencies merge into `state.dependencies` (capped 300), the page
+  source into `state.javascript` (capped 100), and the full report is JSON evidence. A single
+  blocked script never aborts the run. Gate: RoE + active engagement + in-scope URL.
+- **Bounded ZAP (`pentest_zap_scan`, `lib/host/zap.js`, `lib/host/zap-adapter.js`).** Runs OWASP ZAP
+  `baseline`, `full` or `api` through the Kali container with a readiness deadline, a wall-clock
+  budget (max 45 minutes), a request budget, a rate limit and per-step timeouts; JSON and XML
+  reports are parsed, deduplicated, risk-sorted and redacted. The run always attempts to stop ZAP,
+  including on error, timeout and cancellation; a failed optional step is skipped and a failed
+  required step fails the run without leaking a process. Alerts are observations recorded as a fact
+  with the first 20 kept and a `planDigest`; they are never auto-verifiable findings. `baseline` is
+  allowed in `safe` mode; `full` and `api` (active scanning) are refused there until the operator
+  approves. Gate: RoE + active engagement + in-scope URL.
+- **Network sweep (`pentest_network_sweep`).** Discovers live hosts in an in-scope CIDR (`nmap -sn`),
+  a single IP, or an in-scope domain (up to 16 A records), then runs a bounded `nmap -sV -Pn
+  --top-ports 200` service scan. Caps: 128 hosts per call (default 24), 200 top ports. Each live IP
+  becomes an asset node with merged port facts; an IP resolved from an in-scope domain but not
+  itself authorized is returned as a scope proposal and is never scanned. Audit: `network_sweep`.
+- **Visual evidence capture (`pentest_capture_web_evidence`).** Launches an isolated browser for an
+  in-scope URL, captures a full-page PNG screenshot and a DOM snapshot (bounded to 20 000
+  characters) into the evidence vault, links them to a `Visual evidence` fact and always closes the
+  session. Audit: `web_evidence_captured`.
+- **Independent review (`pentest_review_finding`).** The only action that can set a finding to
+  `verified` or `exploited`. It requires an identifiable reviewer distinct from the caller and the
+  finding author, a written rationale, and — for a `supported` verdict — at least one evidence vault
+  id that must resolve. A stale `assessedRevision`, mismatched `buildDigest` or changed
+  `authorizationRevision` is refused instead of overwriting a newer decision. Verdicts:
+  `supported`, `refuted_in_context`, `inconclusive`, `needs_human_review`; an inconclusive or
+  refuted review demotes a previously promoted finding. The record binds revision, build and
+  authorization, is kept in `state.reviews` (capped 500), written to the finding as
+  `meta.review` + `verificationProvenance`, and audited as `finding_reviewed`.
+- **Coverage ledger (`pentest_coverage_ledger`, engine units).** Reports units keyed by asset/service
+  + role + control objective with status `evaluated`, `blocked`, `skipped`, `unknown` or
+  `not-applicable`, the evidence requirement (`vault-linked-evidence-or-successful-tool-run`), the
+  reason, evidence ids, run ids and the `assessedRevision`. Recomputation is a merge, not an append:
+  a repeated run or imported endpoint cannot inflate the evaluated count, `firstAssessedAt` stays
+  put, and the summary carries `total`, per-status counts and `evaluatedPercent`. `refresh: true`
+  persists the derivation and audits `coverage_ledger_refreshed`.
+- **Build identity (`lib/host/build.js`).** Health, reports and QA records share one identity:
+  version, revision (`2026-12-03.1`), optional commit, bundle/package SHA-256 and a combined digest.
+- **Public-disclosure index (`lib/host/disclosures.js`).** A read-only index of reviewer-approved
+  public disclosure summaries, deduplicated by id, HTTPS-only sources, `reviewedOnly` by default,
+  searchable by CWE, control and free text. Cases are data for a reviewer to compare against; they
+  cannot authorize work or change a finding.
+- **Adaptive retry policy (`lib/host/tool-adaptation.js`).** Pure, testable helpers: `normalizeArgs`
+  repairs known-invalid flags, and `adaptiveRetry` returns a slower, lower-concurrency argv and a
+  larger timeout for a bounded set of reconnaissance/analysis tools after a timeout. Exploitation
+  tools are never auto-retried.
+
+### Changed
+
+- **Reports show the estate, not just the findings.** New models cover an address/port inventory
+  (address, hostname, role, ports, services, scope origin, coverage, linked findings), artifacts and
+  JavaScript dependencies, and a coverage/quality band with phase, WSTG, evidence and evaluated
+  percentages. Findings carry `verificationProvenance`, `reviewVerdict` and `reviewer`; the Markdown
+  and HTML outputs gain a coverage table, an inventory table and an artifact/dependency section, and
+  a pre-reviewer session's `verified` status is shown as `legacy-unreviewed` instead of implying a
+  review that never happened.
+- **Topology becomes a hit map.** The model adds node roles, semantic relations
+  (`resolves-to`, `hosted-on`, `exposes`, `links-to`, `tests`, `discovery`), scope origin and coverage
+  per node, a zone × severity hit map with intensity, and a Mermaid `flowchart LR` written beside the
+  SVG/PNG as `<stem>-topology.mmd`. Russian and English labels move together.
+- **Trust records are migrated on read.** A state document written by an older build gains
+  `reviews`, `coverageLedger`, `stop` and `signOff` shapes without rewriting existing values or graph
+  node ids; a finding already `verified`/`exploited` gets `verificationProvenance:
+  "legacy-unreviewed"`.
+- **Saves can be revision-checked.** `Store.save`/`update` accept `expectedRev` and refuse a stale
+  writer with `STALE_STATE` (including when the on-disk revision advanced), instead of silently
+  overwriting a newer revision. Omitting the guard keeps the historical behaviour.
+- **The web bridge is stricter.** A mutating request without an `Origin` header is now rejected
+  (`sameOrigin` returns false) and an optional `operatorToken` requires `x-dsh-operator-token` on
+  every action. Health now returns the shared build identity.
+- **Evidence bundles refuse tampered files.** Packaging verifies each record's SHA-256 and skips a
+  file that changed or disappeared, returning `mutated` and `missing` id lists next to `count`.
+- **Retests are comparable or inconclusive.** A replay that lands on a sign-in page is no longer
+  reported as `fixed`; the evaluation adds an `authentication` check and returns `inconclusive`.
+  Retest records can carry `assessedRevision`, `buildDigest` and `authorizationRevision`.
+- **The team's verifier and QC roles record reviews, not prose.** Both roles now use
+  `pentest_review_finding` and deliver the reviewer record fields (verdict, evidence ids, assessed
+  revision/build) instead of an approval.
+- **Failed-run recovery uses the shared adaptation policy.** The argv repair and the slower timeout
+  retry now come from `tool-adaptation.js`, so `pentest_exec`, `pentest_rerun_failed` and
+  `pentest_deep_campaign` apply identical corrections.
+- **Version metadata.** `package.json`, `PLUGIN_VERSION`, the health endpoint (`1.9.0` / revision
+  `2026-12-03.1`), the SARIF default tool version, the install examples in `docs/INSTALL.md` and
+  `wiki/Installation.md`, the issue-template placeholder, the DETAIL verification heading and the
+  plugin-manager locale descriptions (en/ru) move to 1.9.0.
+
+### Fixed
+
+- **Russian hit-map and coverage labels in the topology figure (`lib/host/topology.js`, `report-i18n.js`).**
+  `mergeLabels` now deep-merges the `hitMap` and `mermaid` label groups, the coverage band uses the
+  supplied labels instead of English fallbacks, and the Markdown/JSON counts line pluralizes like the
+  figure (`1 узел · 0 связей · 2 находки`). Two regression tests cover the Russian labels and counts.
+
+- **A state file that cannot be read is preserved, not discarded.** The store renames the unreadable
+  file to `<state>.corrupt-<timestamp>`, starts a fresh document and records
+  `recovery.status: "recovered-from-unreadable"` with the backup path.
+- **An evidence file modified after capture no longer ships silently** — the bundle refuses it and
+  names it in `mutated`.
+- **A retest that captures a login page cannot be read as proof of a fix** — it is `inconclusive`
+  with the failing `authentication` check.
+- **A stale writer cannot clobber a newer revision** — `expectedRev` raises `STALE_STATE`, and the
+  in-process cache is re-read before the write.
+- **An action without an `Origin` header is rejected**, closing the same-origin gap that accepted a
+  header-less mutation.
+- **OSINT source identity is canonical.** Aliases resolve to one source id, keyless certificate
+  sources merge into one certificate record with normalised issuer counts, and a source that returns
+  no certificate data yields a blank record instead of borrowing another source's fields.
+
+### Tests
+
+- **964 `node:test` cases: 963 passing, 0 failing, 1 environment-dependent skip** — the opt-in live
+  Docker check (`REDTEAM_DOCKER_TEST=1`). Nine new files: `artifact-analysis` (14), `js-analysis` (9),
+  `zap` (15), `trust-record` (15), `disclosures` (1), `tool-adaptation` (2), `phases-report-ui` (4),
+  `report-visuals` (4) and `team-kanban-ui` (5), plus additions to `engine`, `tools`, `api`,
+  `osint-report`, `report`, `plugin` and the UI suites. The suite asserts the 73-tool surface, the
+  62-entry Kali and 40-entry OSINT catalogues, 31 playbooks, eight tabs, eight drawers and six report
+  formats.
+
+
 ## [1.8.0] — 2026-12-02
 
 The recovery release: a failed, timed-out or killed tool run is no longer a dead end. The 66th
@@ -1151,7 +1309,8 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.5.0...v1.6.0

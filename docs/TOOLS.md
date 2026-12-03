@@ -1,6 +1,6 @@
 # Agent tools
 
-All 66 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 73 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
@@ -322,11 +322,39 @@ Set the engagement name, client and notes, plus RoE client/contact/work-window m
 
 ## Composite recon and scans
 
-Three orchestration tools that chain primitives you already have. They add no new capability to the
-target: every command they run goes through `pentest_exec`, so scope, phase, category, approval and
-audit behaviour is the same as if the agent had called it directly. The fourth composite tool,
-`pentest_api_spec`, lives in [Web and API testing](#web-and-api-testing) next to the discovery it
-consumes.
+Composite tools that chain primitives you already have. They add no new capability to the target:
+every command they run goes through `pentest_exec`, so scope, phase, category, approval and audit
+behaviour is the same as if the agent had called it directly. `pentest_api_spec` lives in
+[Web and API testing](#web-and-api-testing) next to the discovery it consumes; page analysis and
+ZAP live there too.
+
+### `pentest_network_sweep`
+
+Discover live IPs in an in-scope CIDR/IP/domain (nmap ping sweep or DNS), then run a bounded service
+scan on each (cap 128, 200 top ports). Adds IP assets and port facts. Use after scope approval;
+never scans an unapproved CIDR.
+
+**Gate:** RoE + active engagement; the target **and every discovered host** must pass `targetInScope`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `cidr` | string | no | In-scope CIDR or single IP. |
+| `target` | string | no | Alias for `cidr`; an in-scope domain resolves to at most 16 A records. |
+| `maxHosts` | integer | no | Host cap per call, clamped to 1-128, default 24. |
+
+**Notes**
+
+- A CIDR runs `nmap -sn -T3 <cidr>` once; a single IP skips discovery; a domain resolves A records
+  (16 max) without sending a packet to the target.
+- Each live host then gets `nmap -sV -Pn -T3 --top-ports 200` (90 s per host). Port facts merge into
+  the asset node (`meta.ports`, deduplicated by port+protocol) and the asset is tagged
+  `origin: discovered`, `source: network-sweep`.
+- An address that is not itself in the accepted scope — including one resolved from an in-scope
+  domain — is returned in `proposals` with a reason and is **never scanned**. Add it in the Scope
+  drawer first.
+- Result: `{ ok, target, liveHosts, proposals, results: [{ ip, status, exitCode, factId }], scanned }`.
+  Audit: `network_sweep`.
+
 
 ### `pentest_scope_enrich`
 
@@ -475,6 +503,44 @@ incomplete count. SAFE mode still gates the exploitation-class calls inside the 
   `factId`, `incomplete`, `adaptive`), `incomplete`, `coverage`.
 - The skills registry documents five coverage profiles (`web`, `api`, `network`, `cloud`, `ad`);
   this tool executes four of them — `cloud` and `ad` remain doctrine.
+
+## Artifact analysis
+
+One tool, one pure module. It reads bytes and returns a bounded report; it never executes, fetches
+or writes anything, and it never returns a secret in clear text.
+
+### `pentest_artifact_analyze`
+
+Passively analyze an artifact under the red-team artifacts directory (APK/IPA/PDF/OOXML/ZIP/HTML/
+JS/config): metadata, strings, URLs/domains/IPs, redacted secrets, mobile manifest details and
+follow-up intents. Never executes the file.
+
+**Gate:** RoE + active engagement; the path must resolve inside `$DSH_HOME/redteam/artifacts/` and
+be a regular file of at most 64 MiB.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `path` | string | yes | File under the red-team artifacts directory. |
+| `md5` | boolean | no | Also compute MD5 (SHA-256 is always computed). |
+| `mime` | string | no | MIME hint that overrides detection. |
+
+**Notes**
+
+- Detected kinds: `mobile-apk`, `mobile-ipa`, `document-pdf`, `document-office`, `archive`,
+  `markup-html`, `code-js`, `code-css`, `config`, `image`, `font`, `database`, `binary`, `text`,
+  `unknown`.
+- Report sections: identity (kind, size, SHA-256/MD5, entropy), metadata, strings, indicators
+  (URLs, domains, IPs, emails, API paths, hashes), secrets, mobile manifest (package, version, SDK
+  range, dangerous permissions, exported components, signing hints), archive entries, document
+  properties, risk flags, follow-up intents (max 8) and reviewer notes.
+- Secrets are reported as `prefix(4)…suffix(2)` fingerprints with the rule that matched; the value
+  itself is never written. The same patterns and redaction are shared with `pentest_js_analyze` and
+  `pentest_zap_scan`.
+- Hard caps: 4 MiB strings scan, 800 strings, 300 archive entries (2000 inspected), 2 MiB per
+  inflated entry, 8 MiB total inflated, 200 indicators, 100 API paths, 100 secrets, 40 risk flags.
+  XML is parsed with entities disabled; archive paths, sizes and metadata are never trusted.
+- Writes a JSON evidence record, a fact in `enumeration` (`confidence: 0.7`) and a row in
+  `state.artifacts` (newest 100, keyed by SHA-256). Audit: `artifact_analyzed`.
 
 ## Execution and toolbox
 
@@ -956,6 +1022,64 @@ Run a bounded HTTP assessment of one in-scope web URL: security headers, cookie 
   both counts, so the report shows the findings the assessment found even when no manual finding was
   added.
 
+### `pentest_js_analyze`
+
+Fetch an in-scope page and up to 20 in-scope scripts, then statically analyze HTML/CSS/JS for
+endpoints, comments, redacted secrets, SRI/mixed-content issues, framework fingerprints and
+vulnerable dependency versions. Read-only.
+
+**Gate:** RoE + active engagement; the URL and every followed redirect and script must be in scope.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `url` | string | yes | In-scope page to fetch and analyse. |
+
+**Notes**
+
+- Collection is bounded: 2 MiB HTML, four same-scope redirects, 20 scripts of 1 MiB each (4 MiB
+  total). A blocked or failing script is skipped without aborting the run; only in-scope script URLs
+  are followed.
+- Findings cover endpoints and API paths, HTML/JS comments, redacted secrets, missing `integrity`
+  attributes, mixed content, framework and library fingerprints, source-map hints. Version-based
+  advisories cite the NVD entry and state the affected range, never that the target is exploitable.
+- Observations become fact nodes in `vulnerability-analysis`, each linked to the JSON evidence
+  record; dependencies merge into `state.dependencies` (newest 300) and the page source into
+  `state.javascript` (newest 100). Result: `{ ok, report, evidenceId, factIds }`.
+  Audit: `js_analyzed`.
+
+### `pentest_zap_scan`
+
+Run a bounded OWASP ZAP baseline/full/api scan through the Kali container with readiness, rate, time
+and request budgets. Active modes are gated in SAFE mode; alerts are observations, never
+auto-verified findings.
+
+**Gate:** RoE + active engagement + in-scope URL. `baseline` is allowed in both modes; `full` and
+`api` (active scanning) are refused in `safe` mode until the operator moves the engagement to
+`default`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `target` | string | yes | In-scope URL. |
+| `mode` | string | no | `baseline` (default), `full` or `api`. |
+| `targetType` | string | no | `web`, `spa` or `api`; inferred conservatively and never guessed as `spa`. |
+| `ajaxSpider` | boolean | no | Enable the Ajax Spider step. |
+| `openapiUrl` | string | no | OpenAPI document for `api` mode import. |
+| `timeoutMinutes` | integer | no | Wall-clock budget, clamped to 1-45; default comes from the mode/target policy: 10 (baseline web/spa), 30 (full), 20 (api). |
+| `maxRequests` | integer | no | Request budget, clamped to 10-2000; default 400 (web/spa) or 250 (api). |
+| `maxAlerts` | integer | no | Alert cap, clamped to 1-5000, default 500. |
+
+**Notes**
+
+- The plan is explicit and ordered: start ZAP, wait for readiness, import (api), spider, active scan
+  (full), report, stop. Each step carries its own timeout; readiness and the wall clock are
+  separate limits.
+- JSON or XML reports are parsed, deduplicated, sorted by risk and redacted. Alerts are stored as an
+  observation fact with the first 20 alerts and a `planDigest`; they are never findings by
+  themselves — promote one through the graph only after validating it.
+- **The run always attempts to stop ZAP**, including on error, timeout and cancellation. A failed
+  optional step is skipped and reported; a failed required step fails the run.
+- The result is the run object plus `evidenceId` and `factId`. Audit: `zap_scan`.
+
 ### `pentest_api_discover`
 
 Discover API endpoints for one in-scope base URL: parse OpenAPI/Swagger JSON, run GraphQL introspection, merge browser-observed XHR/fetch traffic, mine JavaScript bundles, and probe a bounded API path list. Records an inventory plus endpoint assets. Requires an accepted Rules of Engagement.
@@ -1284,6 +1408,28 @@ Build a ZIP with the evidence vault only (manifest, SHA-256 sums, captured files
 
 - Writes `manifest.json`, `README.txt` and `sha256sums.txt` next to the files; returns path, size, count and hash.
 
+### `pentest_capture_web_evidence`
+
+Launch an isolated browser for an in-scope URL, capture a full-page PNG screenshot and a DOM
+snapshot into the evidence vault, link them to a fact, and close the session. Use for visual proof
+of findings.
+
+**Gate:** RoE + active engagement + in-scope URL.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `url` | string | yes | In-scope URL to render. |
+| `fullPage` | boolean | no | Capture the full scrollable page; default true. |
+| `width` | integer | no | Viewport width for the capture. |
+| `height` | integer | no | Viewport height for the capture. |
+
+**Notes**
+
+- The screenshot is stored as `kind: screenshot`, the DOM as a text record bounded to 20 000
+  characters; both are linked to a `Visual evidence` fact and counted in `evidenceIds`.
+- The browser session is closed in a `finally`, so a failed capture never leaves it open. Result:
+  `{ ok, url, screenshot, evidenceIds, factId }`. Audit: `web_evidence_captured`.
+
 ### `pentest_export_bundle`
 
 Export the whole project as one ZIP: reports (md/html/pdf/docx/slides/json), evidence vault files (screenshots, HTTP captures, tool output), engagement state, audit trail, tool runs and a findings CSV/JSON, plus `manifest.json` and `sha256sums.txt`. Use it when the client wants every artefact, not only the final report.
@@ -1479,6 +1625,66 @@ confirmed.
   fact node with a `proves` edge. Refuted and inconclusive results stay in the history and audit
   trail but never create proof.
 - Reports render the verdict, confidence and checks in Markdown, HTML, PDF and DOCX.
+
+### `pentest_review_finding`
+
+Record an INDEPENDENT reviewer decision on one finding. This is the only action that can set status
+verified or exploited. A reviewer name, a written rationale and at least one evidence vault id are
+required for a supported verdict; the record binds the assessed revision, build digest and
+authorization revision so a stale review is refused.
+
+**Gate:** RoE + active engagement; the reviewer must be distinct from the caller and the finding
+author.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `findingId` | string | yes | Finding node id under review. |
+| `reviewer` | string | yes | Identifiable independent reviewer. |
+| `verdict` | string | yes | `supported`, `refuted_in_context`, `inconclusive` or `needs_human_review`. |
+| `rationale` | string | yes | What was checked, against which evidence, and why the verdict follows. |
+| `evidenceIds` | string[] | no | Vault ids the reviewer relied on. Required for `supported`; every id must resolve. |
+| `exploited` | boolean | no | Set `exploited` (requires `supported` + evidence). |
+| `assessedRevision` | integer | no | State revision the reviewer assessed; a mismatch is refused. |
+| `buildDigest` | string | no | Build digest the reviewer assessed; a mismatch is refused. |
+| `authorizationRevision` | string | no | Authorization revision assessed; a mismatch is refused. |
+
+**Notes**
+
+- Verdict effects: `supported` → `verified` (or `exploited` when requested); `refuted_in_context` →
+  `unverified`; `inconclusive`/`needs_human_review` cannot promote, and demote a previously promoted
+  finding.
+- The record keeps reviewer, verdict, rationale (4 000 chars), evidence ids, assessed revision,
+  build digest, authorization revision, previous and next status. It lands in
+  `state.reviews` (newest 500), on the finding as `meta.review` + `verificationProvenance`, and in
+  the audit trail as `finding_reviewed`.
+- A finding verified before 1.9.0 shows `verificationProvenance: "legacy-unreviewed"` until a review
+  is recorded.
+- Reference: [Coverage and the review workflow](#coverage-and-the-review-workflow).
+
+### `pentest_coverage_ledger`
+
+Read the coverage ledger: units keyed asset/service × role × control objective with status
+`evaluated`, `blocked`, `skipped`, `unknown` or `not-applicable`, evidence requirement, reason and
+assessed revision. Recomputation merges units, so imported endpoints and repeated runs cannot
+inflate evaluated coverage. Set `refresh: true` to persist the current derivation.
+
+**Gate:** RoE + active engagement.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `refresh` | boolean | no | Recompute and persist the ledger in the engagement state. |
+
+**Notes**
+
+- Unit identity is `asset|service|role|control`; `firstAssessedAt` is kept and `assessedRevision`
+  only moves when the status actually changes or new evidence arrives.
+- Status ranks: `not-applicable` < `skipped` < `unknown` < `blocked` < `evaluated`; a demotion is
+  applied only when the engine marks it (a refuted test blocks the unit).
+- The evidence requirement is `vault-linked-evidence-or-successful-tool-run` — a "done" intent with
+  no linked evidence stays `unknown`.
+- Summary: `total`, one count per status, `evaluatedPercent`, `units`, `evaluatedUnits`. A refresh
+  audits `coverage_ledger_refreshed`. Reference:
+  [Coverage and the review workflow](#coverage-and-the-review-workflow).
 
 ### `pentest_identity`
 
@@ -1874,6 +2080,31 @@ Plan and run a parallel exploit campaign: research/advisory, fuzzing, PoC build,
   `stop`) with exactly one changed variable per retry; `denied`, `detected`, `unstable`,
   `blocked-scope` and fabricated observations stop the campaign.
 
+
+## Coverage and the review workflow
+
+Two linked contracts close an engagement: what was assessed, and who confirmed it.
+
+**Review owns the terminal status.** `pentest_verify` is advisory — it reads stored evidence and
+returns a machine verdict without changing a finding. `pentest_review_finding` is the only writer
+of `verified` and `exploited`, and it demands an independent reviewer, a rationale and evidence ids
+that exist in the vault. The record binds the revision, build digest and authorization revision, so
+a review cannot be replayed against a state, bundle or scope it never saw.
+
+**Coverage is a merge.** Every unit is asset/service × role × control objective. A unit becomes
+`evaluated` only when it is backed by vault evidence or a successful tool run; a "done" intent with
+no proof stays `unknown`, and a refuted test turns it `blocked`. Recomputing merges into the
+existing set, so importing 300 endpoints or re-running a scan cannot manufacture a higher percentage.
+
+**What the operator sees.** The same numbers appear in the panel's Report tab and in every report
+format: an address inventory with coverage per row, a coverage/quality band (phase, WSTG, evidence,
+evaluated) and, per finding, `verificationProvenance`, the reviewer verdict and the reviewer name.
+A finding verified before 1.9.0 is labelled `legacy-unreviewed` rather than silently appearing
+independently reviewed.
+
+**What the agent is told.** The doctrine and the verifier/QC team roles route through
+`pentest_review_finding`; a role that "approves" a finding without a reviewer record is out of
+contract. See [SAFETY.md](SAFETY.md#review-independence) for the independence rules.
 
 ## See also
 

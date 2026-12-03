@@ -427,7 +427,16 @@ RT.components.StatusBar = function (props) {
 
 RT.components.PhaseStepper = function (props) {
   var s = props.snapshot || {}
-  var phases = s.phases || []
+  var lang = props.lang
+  var phases = Array.isArray(s.phases) ? s.phases.slice() : []
+  var runs = Array.isArray(s.toolRuns) ? s.toolRuns : []
+  var findings = Array.isArray(s.findings)
+    ? s.findings
+    : (Array.isArray(s.nodes) ? s.nodes : []).filter(function (node) { return node && node.type === 'finding' })
+  var coverage = s.coverage || {}
+  var assets = Array.isArray(s.assets) ? s.assets : []
+  var evidenceCount = Number(s.evidence && s.evidence.count) || 0
+  var nextPhase = s.nextPhase || null
   // The reason modal is shared by the skip and block controls. Both statuses
   // are limitations in the final report, so the Host requires a reason.
   var reasonHook = RT.React.useState(null)
@@ -442,6 +451,9 @@ RT.components.PhaseStepper = function (props) {
   var busyHook = RT.React.useState(false)
   var busy = busyHook[0]
   var setBusy = busyHook[1]
+  var completedHook = RT.React.useState(false)
+  var showCompleted = completedHook[0]
+  var setShowCompleted = completedHook[1]
 
   function openReason(phase, status) {
     setReason({ phaseId: phase.id, status: status })
@@ -480,54 +492,202 @@ RT.components.PhaseStepper = function (props) {
     })
   }
 
-  return h20('aside', { className: 'rt-phasebar' },
+  phases.sort(function (a, b) {
+    var left = Number(a && a.order)
+    var right = Number(b && b.order)
+    if (!isFinite(left)) left = 99
+    if (!isFinite(right)) right = 99
+    return left - right
+  })
+
+  var groups = { active: [], blocked: [], pending: [], completed: [] }
+  var closedCount = 0
+  var skippedCount = 0
+  phases.forEach(function (phase) {
+    if (!phase || !phase.id) return
+    var status = phase.status || 'pending'
+    if (status === 'done') { closedCount += 1; groups.completed.push(phase); return }
+    if (status === 'skipped') { closedCount += 1; skippedCount += 1; groups.completed.push(phase); return }
+    if (status === 'running') { groups.active.push(phase); return }
+    if (status === 'blocked') { groups.blocked.push(phase); return }
+    groups.pending.push(phase)
+  })
+  var total = phases.length
+  var percent = total ? Math.round((closedCount / total) * 100) : 0
+
+  function countRuns(phaseId) {
+    var count = 0
+    runs.forEach(function (run) { if (run && run.phase === phaseId) count += 1 })
+    return count
+  }
+
+  function countFindings(phaseId) {
+    var count = 0
+    findings.forEach(function (item) { if (item && item.phase === phaseId) count += 1 })
+    return count
+  }
+
+  function durationOf(phase) {
+    if (phase.status === 'running' && phase.startedAt) return RT.fmt.duration(Date.now() - Date.parse(phase.startedAt))
+    if (phase.endedAt && phase.startedAt) return RT.fmt.duration(Date.parse(phase.endedAt) - Date.parse(phase.startedAt))
+    return ''
+  }
+
+  function iconFor(status) {
+    if (status === 'done') return 'check'
+    if (status === 'running') return 'play'
+    if (status === 'blocked') return 'x'
+    if (status === 'skipped') return 'chevron'
+    return 'dot'
+  }
+
+  function reasonOf(phase) {
+    var text = String(phase.note || phase.reason || '').trim()
+    return text
+  }
+
+  function phaseRow(phase) {
+    var status = phase.status || 'pending'
+    var isActive = status === 'running'
+    var tools = countRuns(phase.id)
+    var found = countFindings(phase.id)
+    var duration = durationOf(phase)
+    var meta = [t20(lang, 'phase.status.' + status)]
+    // The active card renders duration/tools/findings as dedicated rows and
+    // chips below, so its one-line meta stays short enough for the rail.
+    if (!isActive && duration) meta.push(duration)
+    var label = t20(lang, 'phase.' + phase.id) + ' — ' + t20(lang, 'phase.status.' + status)
+    var body = h20('span', { className: 'rt-phase-body' },
+      h20('span', { className: 'rt-phase-line' },
+        h20('span', { className: 'rt-phase-icon', 'data-status': status }, isActive ? h20(RT.Icon, { name: iconFor(status), size: 12 }) : null),
+        h20('span', { className: 'rt-phase-name' }, t20(lang, 'phase.' + phase.id)),
+        found ? h20('span', { className: 'rt-phase-count', title: t20(lang, 'phase.findingsShort', { n: found }) }, String(found)) : null,
+      ),
+      h20('span', { className: 'rt-phase-meta' }, meta.join(' · ')),
+    )
+    return h20('div', { key: phase.id, className: 'rt-phase-entry' },
+      h20('button', {
+        type: 'button',
+        className: 'rt-phase',
+        'data-status': status,
+        'data-current': isActive ? 'true' : undefined,
+        'aria-pressed': props.filter === phase.id,
+        'aria-current': isActive ? 'step' : undefined,
+        'aria-label': label,
+        onClick: function () { props.onFilter(props.filter === phase.id ? null : phase.id) },
+        title: label,
+      }, body),
+      (status === 'blocked' || status === 'skipped') && reasonOf(phase)
+        ? h20('div', { className: 'rt-phase-reason', 'data-status': status, title: reasonOf(phase) },
+          h20(RT.Icon, { name: status === 'blocked' ? 'x' : 'chevron', size: 11 }),
+          h20('span', null, reasonOf(phase)))
+        : null,
+      isActive ? h20('div', { className: 'rt-phase-detail' },
+        h20('div', { className: 'rt-phase-detail-meta' },
+          phase.startedAt ? h20('span', { title: t20(lang, 'phase.startedAt') }, t20(lang, 'phase.startedAt') + ' ' + RT.fmt.time(phase.startedAt)) : null,
+          duration ? h20('span', null, t20(lang, 'phase.duration') + ' ' + duration) : null,
+        ),
+        h20('div', { className: 'rt-phase-chips' },
+          h20('span', { className: 'rt-chip sm', title: t20(lang, 'phase.tools') }, t20(lang, 'phase.toolsShort', { n: tools })),
+          h20('span', { className: 'rt-chip sm', title: t20(lang, 'findings.title') }, t20(lang, 'phase.findingsShort', { n: found })),
+          h20('span', { className: 'rt-chip sm', title: t20(lang, 'phase.coverage') }, t20(lang, 'phase.coverageShort', { n: Math.round(Number(coverage.percent) || 0) })),
+        ),
+        h20('div', { className: 'rt-phase-actions' },
+          h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { props.onSetPhase(phase.id, 'done') }, title: t20(lang, 'phase.setDone'), ariaLabel: t20(lang, 'phase.setDone') }, h20(RT.Icon, { name: 'check' }), t20(lang, 'phase.setDone')),
+          h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'skipped') }, title: t20(lang, 'phase.skip'), ariaLabel: t20(lang, 'phase.skip') }, h20(RT.Icon, { name: 'chevron' }), t20(lang, 'phase.skip')),
+          h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'blocked') }, title: t20(lang, 'phase.block'), ariaLabel: t20(lang, 'phase.block') }, h20(RT.Icon, { name: 'x' }), t20(lang, 'phase.block')),
+        ),
+      ) : null,
+    )
+  }
+
+  function groupHead(key, icon, count, open, onToggle) {
+    var label = t20(lang, 'phase.group.' + key)
+    return h20('button', {
+      type: 'button',
+      className: 'rt-phase-group-head',
+      'data-group': key,
+      'data-open': open ? 'true' : 'false',
+      'aria-expanded': onToggle ? open : undefined,
+      'aria-label': label + ' · ' + count,
+      onClick: onToggle || undefined,
+    },
+      h20('span', { className: 'rt-phase-group-icon', 'data-status': key }, h20(RT.Icon, { name: icon, size: 11 })),
+      h20('span', { className: 'rt-phase-group-label' }, label),
+      h20('span', { className: 'rt-phase-group-count' }, String(count)),
+      onToggle ? h20('span', { className: 'rt-phase-caret' }, h20(RT.Icon, { name: 'chevron', size: 11 })) : null,
+    )
+  }
+
+  var doneNames = groups.completed.map(function (phase) {
+    return t20(lang, 'phase.' + phase.id) + (phase.status === 'skipped' ? ' (' + t20(lang, 'phase.status.skipped') + ')' : '')
+  })
+
+  return h20('aside', { className: 'rt-phasebar', 'aria-label': t20(lang, 'phase.title') },
     h20('div', { className: 'rt-phasebar-head' },
-      t20(props.lang, 'phase.title'),
+      h20('span', { className: 'rt-phasebar-title' }, t20(lang, 'phase.title')),
+      h20('span', { className: 'rt-phasebar-count', title: t20(lang, 'phase.progressLabel') }, closedCount + '/' + (total || 9)),
       h20('span', { className: 'rt-spacer' }),
       props.filter ? h20('button', {
         type: 'button',
         className: 'rt-btn sm ghost',
         onClick: function () { props.onFilter(null) },
-        title: t20(props.lang, 'phase.clearFilter'),
+        title: t20(lang, 'phase.clearFilter'),
+        'aria-label': t20(lang, 'phase.clearFilter'),
       }, h20(RT.Icon, { name: 'x' })) : null,
     ),
+    h20('div', { className: 'rt-phase-progress' },
+      typeof RT.Progress === 'function'
+        ? h20(RT.Progress, { value: percent, title: t20(lang, 'phase.progressLabel') + ' ' + closedCount + '/' + (total || 9) })
+        : h20('div', { className: 'rt-progress', role: 'progressbar', 'aria-valuenow': percent, title: t20(lang, 'phase.progressLabel') },
+          h20('span', { style: { width: percent + '%' } })),
+      h20('div', { className: 'rt-phase-progress-text' },
+        h20('span', null, t20(lang, 'phase.progress', { done: closedCount, total: total || 9 })),
+        skippedCount ? h20('span', { className: 'rt-phase-progress-skip' }, t20(lang, 'phase.skippedCount', { n: skippedCount })) : null,
+      ),
+    ),
     h20('div', { className: 'rt-phases' },
-      phases.map(function (phase) {
-        var tools = (phase.tools || []).slice(-3)
-        var meta = []
-        if (phase.status === 'running' && phase.startedAt) {
-          meta.push(RT.fmt.duration(Date.now() - Date.parse(phase.startedAt)))
-        } else if (phase.endedAt && phase.startedAt) {
-          meta.push(RT.fmt.duration(Date.parse(phase.endedAt) - Date.parse(phase.startedAt)))
-        }
-        if (tools.length) meta.push(tools.join(', '))
-        return h20('div', { key: phase.id },
-          h20('button', {
-            type: 'button',
-            className: 'rt-phase',
-            'data-status': phase.status,
-            'aria-pressed': props.filter === phase.id,
-            'aria-current': phase.status === 'running' ? 'step' : undefined,
-            'aria-label': t20(props.lang, 'phase.' + phase.id) + ' — ' + t20(props.lang, 'phase.status.' + phase.status),
-            onClick: function () { props.onFilter(props.filter === phase.id ? null : phase.id) },
-            title: t20(props.lang, 'phase.' + phase.id) + ' — ' + t20(props.lang, 'phase.status.' + phase.status),
-          },
-            h20('span', { className: 'rt-phase-dot ' + phase.status }),
-            h20('span', { className: 'rt-phase-body' },
-              h20('div', { className: 'rt-phase-name' }, t20(props.lang, 'phase.' + phase.id)),
-              h20('div', { className: 'rt-phase-meta' },
-                t20(props.lang, 'phase.status.' + phase.status),
-                meta.length ? ' · ' + meta.join(' · ') : '',
-              ),
-            ),
-          ),
-          phase.status === 'running' ? h20('div', { className: 'rt-row', style: { gap: 4, padding: '0 7px 5px 22px' } },
-            h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { props.onSetPhase(phase.id, 'done') }, title: t20(props.lang, 'phase.setDone') }, h20(RT.Icon, { name: 'check' }), t20(props.lang, 'phase.setDone')),
-            h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'skipped') }, title: t20(props.lang, 'phase.skip') }, h20(RT.Icon, { name: 'chevron' }), t20(props.lang, 'phase.skip')),
-            h20(RT.Btn, { size: 'sm', variant: 'ghost', onClick: function () { openReason(phase, 'blocked') }, title: t20(props.lang, 'phase.block') }, h20(RT.Icon, { name: 'x' }), t20(props.lang, 'phase.block')),
-          ) : null,
+      groups.active.length
+        ? h20('div', { className: 'rt-phase-group', 'data-group': 'active' },
+          groupHead('active', 'play', groups.active.length, true, null),
+          groups.active.map(phaseRow),
         )
-      }),
+        : null,
+      groups.blocked.length
+        ? h20('div', { className: 'rt-phase-group', 'data-group': 'blocked' },
+          groupHead('blocked', 'x', groups.blocked.length, true, null),
+          groups.blocked.map(phaseRow),
+        )
+        : null,
+      groups.pending.length
+        ? h20('div', { className: 'rt-phase-group', 'data-group': 'pending' },
+          groupHead('pending', 'dot', groups.pending.length, true, null),
+          groups.pending.map(phaseRow),
+        )
+        : null,
+      groups.completed.length
+        ? h20('div', { className: 'rt-phase-group', 'data-group': 'completed' },
+          groupHead('completed', 'check', groups.completed.length, showCompleted, function () { setShowCompleted(!showCompleted) }),
+          showCompleted
+            ? groups.completed.map(phaseRow)
+            : h20('div', { className: 'rt-phase-summary', title: doneNames.join(', ') },
+              t20(lang, 'phase.completedSummary', { done: groups.completed.length, skipped: skippedCount }),
+            ),
+        )
+        : null,
+      !phases.length ? h20('div', { className: 'rt-phase-empty' }, t20(lang, 'phase.empty')) : null,
+    ),
+    h20('div', { className: 'rt-phase-next', 'data-rt-phase': 'next' },
+      h20('span', { className: 'rt-phase-next-label' }, t20(lang, 'phase.nextAction')),
+      h20('strong', { className: 'rt-phase-next-name' },
+        nextPhase && nextPhase.id ? t20(lang, 'phase.' + nextPhase.id) : (phases.every(function (phase) { return phase.status === 'done' || phase.status === 'skipped' }) ? t20(lang, 'phase.nextNone') : (String(lang || '').toLowerCase().startsWith('ru') ? 'Выберите открытую фазу' : 'Select an open phase'))),
+      nextPhase && nextPhase.reason
+        ? h20('span', { className: 'rt-phase-next-reason', title: nextPhase.reason }, nextPhase.reason)
+        : null,
+      h20('div', { className: 'rt-phase-footer-chips' },
+        h20('span', { className: 'rt-chip sm', title: t20(lang, 'evidence.title') }, evidenceCount + ' ' + t20(lang, 'phase.evidenceShort')),
+        h20('span', { className: 'rt-chip sm', title: t20(lang, 'assets.title') }, assets.length + ' ' + t20(lang, 'phase.assetsShort')),
+      ),
     ),
     reason ? h20(RT.Modal, {
       title: t20(props.lang, 'phase.skipTitle'),

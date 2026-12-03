@@ -31,6 +31,9 @@ Most evidence is created by the engine; `pentest_evidence_add` stores the kind y
 | `pentest_web_assess` result | `json` assessment plus a fact |
 | `pentest_osint` result | `json` with the normalized facts |
 | `pentest_retest { action: "run" }` | `json` retest lifecycle record (verdict, response summary, hash) |
+| `pentest_capture_web_evidence` | `screenshot` (full-page PNG) + `text` DOM snapshot, linked to a `Visual evidence` fact |
+| `pentest_artifact_analyze` / `pentest_js_analyze` | `json` analysis report, one fact (artifact) or one fact per observation (JS) |
+| `pentest_zap_scan` | `json` ZAP run (alerts, urls, requests, plan digest) plus an observation fact |
 
 A record can be linked to a finding, fact or asset with `pentest_attach_evidence`; linking is
 idempotent.
@@ -97,6 +100,11 @@ is written under `$DSH_HOME/redteam/bundles/<session>/`, recorded in `state.bund
 trail, and is deterministic for the same recorded state. The vault-only
 `pentest_evidence_package` remains available when the client only wants the evidence.
 
+**Integrity before writing:** packaging re-verifies each record's SHA-256. A file modified after
+capture is refused and named in `mutated`; a file that disappeared is named in `missing`. The ZIP
+never silently ships unverified bytes, and a bundle built from an untouched vault is byte-identical
+across runs.
+
 ## Report formats and sections
 
 `pentest_report` renders from the snapshot only. Six formats:
@@ -118,7 +126,16 @@ remediation/retest registers), then risk posture, narrative, simulation, complia
 collapsed secondary sections. The HTML brief keeps detail behind a native per-finding disclosure,
 expands everything for print, and uses stable `F-01` finding ids with absolute anchors. Findings carry severity, CVSS and vector, CWE, OWASP, WSTG ids,
 evidence excerpts, remediation and, when `pentest_verify` has run, the deterministic verdict with
-its confidence and checks. A retest verdict appears in the retest register and on the finding. The risk index and recommended SLAs are additive triage aids,
+its confidence and checks, plus `verificationProvenance` (who last promoted the status — an
+independent reviewer, or `legacy-unreviewed` for a pre-1.9 flag), the reviewer verdict and the
+reviewer name. A retest verdict appears in the retest register and on the finding.
+
+Since 1.9.0 the report also carries an **address/port inventory** (address, hostname, role, zone,
+scope origin, ports/services, coverage `tested`/`observed`/`mapped` and linked findings), an
+**artifact and dependency section**, a **coverage/quality band** (phase, WSTG, evidence, evaluated)
+and a **zone × severity hit map** with a Mermaid `<stem>-topology.mmd` beside the SVG/PNG. A ledger
+built with `pentest_coverage_ledger` feeds the same coverage numbers — the report and the tool
+cannot disagree. The risk index and recommended SLAs are additive triage aids,
 not CVSS or client-agreed values. The audit appendix is the bounded tail (400 entries) of the
 same append-only trail, and the evidence register is capped at 200 rows with an explicit
 truncation line when there are more. English and Russian templates are built in, independent of
@@ -145,6 +162,23 @@ verdict may promote an `unverified` finding to `verified`; it never sets `exploi
 `finding.meta.retest`. The retest register in the report shows the method, URL, expected and actual
 status and verdict; the response is captured as JSON evidence and linked to the finding. Neither
 surface rewrites the original evidence.
+
+## Coverage ledger and reviewer provenance
+
+Two records decide what a report may claim.
+
+**Coverage.** `pentest_coverage_ledger` returns units keyed by asset/service × role × control
+objective with `evaluated`/`blocked`/`skipped`/`unknown`/`not-applicable`, the evidence requirement
+(`vault-linked-evidence-or-successful-tool-run`) and the assessed revision. Recomputation merges:
+a repeated run or an imported endpoint updates the existing unit, so the evaluated percentage
+cannot be inflated. `refresh: true` persists the derivation and audits it. Reference:
+[Coverage and review](Coverage-and-Review).
+
+**Review.** `pentest_verify` is advisory; `pentest_review_finding` is the only writer of `verified`
+and `exploited`. It needs an independent reviewer, a rationale and vault-resolvable evidence ids,
+and it binds the assessed revision, build digest and authorization revision. A non-supporting
+verdict demotes a promoted finding. Pre-1.9 findings keep their status but render
+`legacy-unreviewed`, so a reader can tell an independent review from a historical flag.
 
 ## Draft versus final
 

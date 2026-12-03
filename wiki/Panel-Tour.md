@@ -74,7 +74,10 @@ draft; the final set comes from `pentest_complete_engagement`, and **Export bund
 reports, evidence, findings and state with a manifest and SHA-256 sums. Since 1.7.0 Generate/Bundle
 sit in a sticky action bar with an explicit blocked reason and a final-ready banner, and every report
 carries an attack-surface topology (inline SVG in HTML, embedded PNG in PDF/DOCX, model in JSON and
-`-topology.svg`/`.png` companions beside the file).
+`-topology.svg`/`.png` companions beside the file). Since 1.9.0 the snapshot card, severity and
+format cards, a coverage/quality band and the topology thumbnail sit in the same sticky dashboard,
+and the generated report adds an address/port inventory, an artifact/dependency section, reviewer
+provenance per finding and a zone × severity hit map with a `<stem>-topology.mmd` companion.
 
 ![Report tab: format, language and generated artifacts](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/report-light.png)
 
@@ -89,7 +92,10 @@ critic verdict with its checks, and task actions — update, focus, reassign, ha
 dependency order. Since 1.7.0 the tab also shows a board summary (total/ready/running/blocked/done),
 wave or lane grouping, a **Needs attention** list with the concrete blocking dependency, dependency
 health on each card (done/missing/open and its status), full error text and an inline explanation of
-what **Run critic** checks.
+what **Run critic** checks. Since 1.9.0 the board renders as columns with a summary (including
+blocked), a WIP/oldest/stuck/review metric row and a duration × status bubble chart; a card flags a
+stuck task, and the same update/focus/reassign/handoff/critic actions stay on it. The verifier and
+QC roles now record `pentest_review_finding` verdicts instead of prose approvals.
 
 ### Audit
 
@@ -148,6 +154,11 @@ the agent (`pentest_osint_enrich`) and lands in the same tab.
 
 ### Web test
 
+Alongside the browser and HTTP assessment, the agent can run `pentest_js_analyze` (page plus up to
+20 in-scope scripts: endpoints, comments, redacted secrets, SRI, mixed content, vulnerable
+dependencies) and `pentest_zap_scan` (bounded baseline/full/api; active modes refused in SAFE). Both
+land as evidence and facts, not as new tabs.
+
 Chromium sessions: live URL and title, last action, action log, screenshot preview, network and
 console counters and **Close session**. The agent launches a session; you observe and close it. The
 HTTP assessment (`pentest_web_assess`) is recorded as a fact plus JSON evidence, so its headers,
@@ -170,6 +181,10 @@ selection, and the **Manual endpoints** builder (single entry or pasted `METHOD 
 
 Filters for all, screenshots, HTTP, tool output, data and notes; per record title, kind, target, time,
 size, SHA-256, linked finding and download. **Add note** records an observation not produced by a tool.
+Since 1.9.0 a full-page PNG plus DOM snapshot can be captured straight into the vault
+(`pentest_capture_web_evidence`), artifact and JS analyses and ZAP runs land here as JSON, and
+**Download evidence package** re-verifies every record's SHA-256 — a file modified after capture is
+refused and listed in `mutated` instead of shipping silently.
 
 ![Evidence drawer: hashed records with filters and package download](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/evidence-light.png)
 

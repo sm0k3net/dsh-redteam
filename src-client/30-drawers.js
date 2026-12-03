@@ -990,6 +990,8 @@ RT.components.CompletionCard = function (props) {
   var completion = snapshot.completion || {}
   var complete = completion.complete === true
   var canComplete = completion.canComplete === true
+  var canSignOff = completion.canSignOff === true
+  var finishAllowed = canComplete || canSignOff
   var openPhases = completionOpenPhases(completion)
   var findings = completionCount(completion.findings)
   var verified = completionCount(completion.verifiedFindings)
@@ -1003,10 +1005,15 @@ RT.components.CompletionCard = function (props) {
   var setNote = noteHook[1]
 
   function finish() {
-    if (busy || complete || !canComplete) return
+    if (busy || complete || !finishAllowed) return
     setBusy(true)
     setNote(null)
-    Promise.resolve(props.act('completeEngagement', { formats: ['md', 'html', 'pdf', 'docx', 'json'] })).then(function (response) {
+    var formats = ['md', 'html', 'pdf', 'docx', 'json']
+    Promise.resolve(props.act('signOff', { requiredFormats: formats })).then(function (signed) {
+      var signedValue = signed && signed.result ? signed.result : null
+      if (signedValue && signedValue.ok === false) throw new Error(signedValue.error || signedValue.message || 'Report sign-off failed.')
+      return props.act('completeEngagement', { formats: formats })
+    }).then(function (response) {
       var value = response && response.result ? response.result : null
       setBusy(false)
       setNote({ kind: 'ok', text: value && value.message ? String(value.message) : props.t('completion.success') })
@@ -1042,12 +1049,12 @@ RT.components.CompletionCard = function (props) {
       h30(RT.Btn, {
         size: 'sm',
         variant: complete ? 'default' : 'primary',
-        disabled: busy || complete || !canComplete,
+        disabled: busy || complete || !finishAllowed,
         onClick: finish,
         title: props.t('completion.finish'),
       }, busy ? props.t('completion.finishing') : props.t('completion.finish')),
       complete ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.alreadyComplete')) : null,
-      !complete && !canComplete ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishBlocked')) : null,
+      !complete && !finishAllowed ? h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishBlocked')) : null,
     ),
     h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('completion.finishHint')),
     note ? h30('div', {
@@ -1061,78 +1068,357 @@ RT.components.ReportPanel = function (props) {
   var s = props.snapshot || {}
   var report = s.report || {}
   var engagement = s.engagement || {}
+  var scope = engagement.scope || {}
   var completion = s.completion || {}
+  var coverage = s.coverage || {}
+  var assessment = coverage.assessment || {}
+  var evidence = s.evidence || {}
+  var phases = Array.isArray(s.phases) ? s.phases : []
+  var nodes = Array.isArray(s.nodes) ? s.nodes : []
+  var findings = Array.isArray(s.findings)
+    ? s.findings
+    : nodes.filter(function (node) { return node && node.type === 'finding' })
   var reportFinal = report.final === true
   var reportDraft = report.draft === true
   var reportTone = reportFinal ? 'default' : 'neutral'
-  /* A completed engagement already owns its final report set. Generating again
-     would mint a second final set, so the action is demoted to a state chip and
-     an explicit download of the existing set. Draft generation stays available
-     while the engagement is still open. */
+  /* A completed engagement already owns its final report set. Regeneration is
+     locked, but generation stays visible and explains the lock; exports and
+     downloads remain available. */
   var engagementComplete = engagement.status === 'completed' || completion.complete === true
   var finalReady = reportFinal || engagementComplete
   /* The completion card owns the single primary CTA while Finish is available;
      report generation then stays a secondary draft action. */
   var finishOwnsPrimary = !finalReady && completion.canComplete === true
-  var hasEngagement = Boolean(engagement.id || engagement.name || engagement.status || report.lastId || (Array.isArray(s.phases) && s.phases.length > 0))
+  var hasEngagement = Boolean(engagement.id || engagement.name || engagement.status || report.lastId || phases.length > 0)
   var latestHref = report.lastId
     ? '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(report.lastId)
     : ''
-  var formatHook = RT.React.useState('md')
+  var formatHook = RT.React.useState(report.lastFormat || 'md')
   var format = formatHook[0]
   var setFormat = formatHook[1]
   var listHook = RT.React.useState([])
   var list = listHook[0]
   var setList = listHook[1]
   var reportFiles = Array.isArray(report.files) ? report.files : []
-  var busyHook = RT.React.useState(false)
+  var busyHook = RT.React.useState('')
   var busy = busyHook[0]
   var setBusy = busyHook[1]
   var noteHook = RT.React.useState(null)
   var note = noteHook[0]
   var setNote = noteHook[1]
+  var buildHook = RT.React.useState(null)
+  var buildInfo = buildHook[0]
+  var setBuildInfo = buildHook[1]
+
+  function num(value, fallback) {
+    var parsed = Number(value)
+    return isFinite(parsed) ? parsed : (fallback || 0)
+  }
+
+  function severityColor(severity) {
+    return typeof RT.severityVar === 'function' ? RT.severityVar(severity) : 'currentColor'
+  }
+
+  function typeColor(type) {
+    return typeof RT.typeVar === 'function' ? RT.typeVar(type) : 'currentColor'
+  }
+
+  function saveHref(href) {
+    if (!href || typeof document === 'undefined' || typeof document.createElement !== 'function') return
+    try {
+      var anchor = document.createElement('a')
+      anchor.href = href
+      anchor.download = ''
+      anchor.rel = 'noopener noreferrer'
+      if (typeof anchor.click === 'function') anchor.click()
+    } catch (error) {
+      /* the visible download link stays available */
+    }
+  }
 
   function loadList() {
+    if (!RT.api) return
     RT.api('/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId))
-      .then(function (result) { setList(result.reports || []) })
+      .then(function (result) { setList((result && result.reports) || []) })
       .catch(function () { setList([]) })
   }
   RT.React.useEffect(function () { loadList() }, [report.lastId])
+  RT.React.useEffect(function () {
+    if (!RT.api) return
+    RT.api('/dsh-redteam/health').then(function (health) {
+      if (health && health.build) setBuildInfo(health.build)
+      else if (health && health.version) setBuildInfo({ version: health.version, revision: health.revision })
+    }).catch(function () {})
+  }, [])
+
+  function fail(error) {
+    setBusy('')
+    setNote({ kind: 'error', text: String(error && error.message ? error.message : error) })
+  }
 
   function generate() {
     if (busy || finalReady) return
-    setBusy(true)
+    setBusy('report')
     setNote(null)
     props.act('generateReport', { format: format, lang: props.lang }).then(function (response) {
-      setBusy(false)
+      setBusy('')
       var value = response ? response.result : null
+      if (value && value.build) setBuildInfo(value.build)
       setNote({ kind: 'ok', text: value && value.file ? props.t('toast.reportReady') + ': ' + value.file : props.t('toast.reportReady') })
       loadList()
-    }).catch(function (error) { setBusy(false); setNote({ kind: 'error', text: String(error.message || error) }) })
+    }).catch(fail)
   }
 
   function exportBundle() {
     if (busy) return
-    setBusy(true)
+    setBusy('bundle')
     setNote(null)
     props.act('exportBundle', {}).then(function (response) {
-      setBusy(false)
+      setBusy('')
       var value = response ? response.result : null
       var text = value && value.file ? props.t('toast.bundleReady') + ': ' + value.file : props.t('toast.bundleReady')
       if (value && value.entries) text += ' · ' + value.entries + ' files · ' + RT.fmt.bytes(value.bytes)
       setNote({ kind: 'ok', text: text })
-    }).catch(function (error) { setBusy(false); setNote({ kind: 'error', text: String(error.message || error) }) })
+    }).catch(fail)
   }
 
+  function exportSarif() {
+    if (busy) return
+    setBusy('sarif')
+    setNote(null)
+    props.act('sarifExport', {}).then(function (response) {
+      setBusy('')
+      var value = response ? response.result : null
+      var text = props.t('report.sarifDone')
+      if (value && value.count !== undefined) text += ' · ' + value.count + ' ' + props.t('findings.title')
+      if (value && value.file) text += ' · ' + value.file
+      if (value && value.bytes) text += ' · ' + RT.fmt.bytes(value.bytes)
+      setNote({ kind: 'ok', text: text })
+    }).catch(fail)
+  }
+
+  function exportEvidence() {
+    if (busy) return
+    setBusy('evidence')
+    setNote(null)
+    var href = '/dsh-redteam/evidence/package?sessionId=' + encodeURIComponent(props.sessionId)
+    props.act('evidencePackage').then(function (response) {
+      setBusy('')
+      var value = response ? response.result : null
+      var text = props.t('report.evidenceReady')
+      if (value && value.count !== undefined) text += ' · ' + value.count + ' ' + props.t('phase.evidenceShort')
+      if (value && value.bytes) text += ' · ' + RT.fmt.bytes(value.bytes)
+      setNote({ kind: 'ok', text: text })
+      saveHref(href)
+    }).catch(fail)
+  }
+
+  /* ----------------------------- snapshot data ---------------------------- */
+  var targets = Array.isArray(scope.targets) ? scope.targets : []
+  var domains = Array.isArray(scope.domains) ? scope.domains : []
+  var cidrs = Array.isArray(scope.cidrs) ? scope.cidrs : []
+  var exclusions = Array.isArray(scope.exclusions) ? scope.exclusions : []
+  var build = buildInfo || report.build || null
+  var buildText = build
+    ? [build.version ? 'v' + build.version : '', build.revision || '', build.digest ? String(build.digest).slice(0, 8) : ''].filter(Boolean).join(' · ')
+    : props.t('report.noBuild')
+  var reportDate = report.lastAt || engagement.finishedAt || report.generatedAt || null
+
+  var sevOrder = ['critical', 'high', 'medium', 'low', 'info']
+  var sevCounts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 }
+  findings.forEach(function (finding) {
+    var severity = RT.fmt.severity(finding)
+    sevCounts[severity] = (sevCounts[severity] || 0) + 1
+  })
+  var sevMax = 1
+  sevOrder.forEach(function (severity) { if (sevCounts[severity] > sevMax) sevMax = sevCounts[severity] })
+  var statusKeys = ['unverified', 'verified', 'exploited', 'reported']
+  var statusCounts = {}
+  statusKeys.forEach(function (key) { statusCounts[key] = 0 })
+  findings.forEach(function (finding) {
+    var status = String((finding && finding.status) || 'unverified')
+    if (statusCounts[status] === undefined) statusCounts[status] = 0
+    statusCounts[status] += 1
+  })
+  var verifiedCount = statusCounts.verified + statusCounts.exploited
+  var evidenceCount = num(evidence.count, num(completion.evidenceCount, Array.isArray(evidence.items) ? evidence.items.length : 0))
+  var evidenceBytes = num(evidence.bytes, num(completion.evidenceBytes, 0))
+  var coveragePercent = Math.max(0, Math.min(100, num(coverage.percent, 0)))
+  var coverageScore = Math.max(0, Math.min(100, num(assessment.score, coveragePercent)))
+  var wstgCount = Array.isArray(coverage.testedWstg) ? coverage.testedWstg.length : num(assessment.wstg, 0)
+  var assetCount = num(assessment.assets, Array.isArray(s.assets) ? s.assets.length : 0)
+  var webAssetCount = num(assessment.webAssets, 0)
+  var apiEndpointCount = num(assessment.apiEndpoints, Array.isArray(s.api && s.api.endpoints) ? s.api.endpoints.length : 0)
+
+  /* ------------------------------- topology -------------------------------- */
+  var topo = null
+  try {
+    if (RT.topologyModel && typeof RT.topologyModel.build === 'function' && typeof RT.topologyModel.layout === 'function') {
+      var model = RT.topologyModel.build(s)
+      if (model) {
+        var laid = RT.topologyModel.layout(model, { gap: 16 })
+        if (laid && Array.isArray(laid.nodes) && laid.nodes.length) topo = laid
+      }
+    }
+  } catch (error) {
+    topo = null
+  }
+  var topoNodes = topo ? topo.nodes.slice(0, 70) : []
+  var topoEdges = topo ? (topo.edges || []).slice(0, 140) : []
+
+  function escapeXml(value) {
+    return String(value === undefined || value === null ? '' : value).replace(/[&<>"']/g, function (char) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
+    })
+  }
+
+  function topoFill(node) {
+    if (node.type === 'finding') return severityColor(node.severity || 'info')
+    if (node.type === 'engagement') return 'currentColor'
+    return typeColor(node.type || 'fact')
+  }
+
+  function topoThumb() {
+    if (!topo) {
+      return h30('div', { className: 'rt-report-topo-empty' }, props.t('report.topologyEmpty'))
+    }
+    var width = Math.max(1, num(topo.bounds && topo.bounds.width, 640))
+    var height = Math.max(1, num(topo.bounds && topo.bounds.height, 360))
+    var children = []
+    topoEdges.forEach(function (edge, index) {
+      if (!edge || !edge.d) return
+      children.push(h30('path', { key: 'e' + index, d: edge.d, fill: 'none', stroke: 'currentColor', strokeOpacity: 0.28, strokeWidth: 2 }))
+    })
+    ;(topo.clusters || []).forEach(function (cluster, index) {
+      children.push(h30('rect', {
+        key: 'c' + index,
+        x: cluster.x, y: cluster.y, width: cluster.w, height: cluster.h, rx: 10,
+        fill: 'none', stroke: 'currentColor', strokeOpacity: 0.18, strokeDasharray: '4 4',
+      }))
+    })
+    topoNodes.forEach(function (node, index) {
+      children.push(h30('rect', {
+        key: 'n' + index,
+        x: node.x, y: node.y, width: node.w, height: node.h, rx: 5,
+        fill: topoFill(node), fillOpacity: 0.9,
+      }))
+    })
+    return h30('svg', {
+      viewBox: '0 0 ' + width + ' ' + height,
+      role: 'img',
+      'aria-label': props.t('report.topology'),
+      preserveAspectRatio: 'xMidYMid meet',
+      style: { color: 'var(--dsw-alias-label-secondary,#9aa0aa)' },
+    }, children)
+  }
+
+  function topologySvgString() {
+    if (!topo) return ''
+    var width = Math.max(1, num(topo.bounds && topo.bounds.width, 640))
+    var height = Math.max(1, num(topo.bounds && topo.bounds.height, 360))
+    var parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" role="img">']
+    parts.push('<rect width="100%" height="100%" fill="rgb(22,24,29)"/>')
+    topoEdges.forEach(function (edge) {
+      if (!edge || !edge.d) return
+      parts.push('<path d="' + escapeXml(edge.d) + '" fill="none" stroke="rgb(91,100,114)" stroke-opacity=".5" stroke-width="2"/>')
+    })
+    ;(topo.clusters || []).forEach(function (cluster) {
+      parts.push('<rect x="' + num(cluster.x) + '" y="' + num(cluster.y) + '" width="' + num(cluster.w) + '" height="' + num(cluster.h) + '" rx="10" fill="none" stroke="rgb(58,63,72)" stroke-dasharray="4 4"/>')
+    })
+    topoNodes.forEach(function (node) {
+      var fill = node.type === 'finding'
+        ? (node.severity === 'critical' ? 'rgb(229,72,77)' : node.severity === 'high' ? 'rgb(224,122,54)' : node.severity === 'medium' ? 'rgb(212,160,23)' : node.severity === 'low' ? 'rgb(59,130,196)' : 'rgb(138,143,152)')
+        : 'rgb(107,114,128)'
+      parts.push('<rect x="' + num(node.x) + '" y="' + num(node.y) + '" width="' + num(node.w) + '" height="' + num(node.h) + '" rx="5" fill="' + fill + '" fill-opacity=".9"/>')
+    })
+    parts.push('</svg>')
+    return parts.join('')
+  }
+
+  function downloadTopology() {
+    if (!topo) return
+    try {
+      saveHref('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(topologySvgString()))
+    } catch (error) {
+      /* the thumbnail stays visible */
+    }
+  }
+
+  /* -------------------------------- formats -------------------------------- */
   var formats = ['md', 'html', 'pdf', 'docx', 'json', 'slides']
-  /* The action bar is sticky inside the scrollable pane, so Generate stays
-     visible and reachable at any scroll offset and at 420px. It owns the only
-     generate control in this panel; every other section is informational. */
+  function fileFor(name) {
+    for (var index = 0; index < reportFiles.length; index += 1) {
+      if (String(reportFiles[index].format || '').toLowerCase() === name) return reportFiles[index]
+    }
+    return null
+  }
+  function generatedFormats() {
+    return Array.isArray(report.formats) ? report.formats.map(function (item) { return String(item).toLowerCase() }) : []
+  }
+  function formatState(name) {
+    if (fileFor(name) || generatedFormats().indexOf(name) >= 0) return 'ready'
+    if (finalReady) return 'locked'
+    return 'pending'
+  }
+
+  var formatsEl = formats.map(function (name) {
+    var file = fileFor(name)
+    var state = formatState(name)
+    return h30('button', {
+      key: name,
+      type: 'button',
+      className: 'rt-report-format',
+      'data-format': name,
+      'data-status': state,
+      'data-selected': format === name ? 'true' : 'false',
+      disabled: finalReady,
+      title: finalReady ? props.t('report.finalReadyHint') : props.t('report.format') + ' ' + name.toUpperCase(),
+      onClick: function () { if (!finalReady) setFormat(name) },
+    },
+      h30('span', { className: 'rt-report-format-name' }, name.toUpperCase()),
+      h30('span', { className: 'rt-report-format-state' }, state === 'ready'
+        ? props.t('report.formatReady')
+        : state === 'locked' ? props.t('report.formatLocked') : props.t('report.formatPending')),
+      h30('span', { className: 'rt-report-format-size' }, file ? RT.fmt.bytes(file.bytes || 0) : props.t('report.formatSize') + ': —'),
+    )
+  })
+
+  /* -------------------------------- readiness ------------------------------- */
+  var openPhases = Array.isArray(completion.openNonReportingPhases) ? completion.openNonReportingPhases : (Array.isArray(completion.openPhases) ? completion.openPhases : [])
+  var checks = [
+    { key: 'report.checkPhases', ok: openPhases.length === 0, detail: openPhases.length ? openPhases.map(function (id) { return props.t('phase.' + id) }).join(', ') : '' },
+    { key: 'report.checkFindings', ok: findings.length === 0 || verifiedCount >= findings.length, detail: verifiedCount + '/' + findings.length },
+    { key: 'report.checkEvidence', ok: evidenceCount > 0, detail: String(evidenceCount) },
+    { key: 'report.checkReport', ok: Boolean(report.lastId) || finalReady, detail: report.lastId ? String(report.lastId) : '' },
+    { key: 'report.checkSignoff', ok: engagementComplete, detail: engagement.status || '' },
+  ]
+  var signedOff = engagementComplete && reportFinal
+  var ready = signedOff || checks.every(function (check) { return check.ok })
+  var checksEl = checks.map(function (check) {
+    return h30('div', { key: check.key, className: 'rt-report-check', 'data-ok': check.ok ? 'true' : 'false', 'data-check': check.key },
+      h30('span', { className: 'rt-report-check-icon' }, h30(RT.Icon, { name: check.ok ? 'check' : 'chevron', size: 11 })),
+      h30('span', { title: check.detail || props.t(check.key) }, props.t(check.key)),
+      check.detail ? h30('span', { className: 'rt-spacer' }) : null,
+      check.detail ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5, marginLeft: 'auto' } }, check.detail) : null,
+    )
+  })
+
+  /* ------------------------------- action bar ------------------------------- */
+  var busyFormat = format.toUpperCase()
+  var generateBlocked = !hasEngagement
+    ? props.t('report.needEngagement')
+    : finalReady
+      ? props.t('report.finalReadyHint')
+      : busy
+        ? props.t('report.generatingHint', { format: busyFormat })
+        : ''
+  var generateTitle = generateBlocked || props.t('report.generateHint')
   var actionBar = h30('div', {
     className: 'rt-report-actions',
     'data-rt-report': 'actionbar',
     role: 'group',
     'aria-label': props.t('report.actions'),
+    'aria-busy': busy ? 'true' : 'false',
   },
     h30('strong', { style: { fontSize: 12 } }, props.t('report.title')),
     reportFinal || reportDraft
@@ -1145,45 +1431,48 @@ RT.components.ReportPanel = function (props) {
       options: formats.map(function (item) { return { value: item, label: item.toUpperCase() } }),
       onChange: finalReady ? undefined : setFormat,
     }),
-    !hasEngagement
-      ? h30(RT.Btn, {
-        size: 'sm',
-        variant: 'ghost',
-        disabled: true,
-        title: props.t('report.needEngagement'),
-        ariaLabel: props.t('report.generate'),
-        'data-rt-report': 'generate',
-      }, props.t('report.generate'))
-      : finalReady
-        ? h30(RT.Btn, {
-          size: 'sm',
-          variant: 'ghost',
-          disabled: true,
-          title: props.t('report.finalReadyHint'),
-          ariaLabel: props.t('report.finalReady'),
-          'data-rt-report': 'locked',
-        }, h30(RT.Icon, { name: 'check', size: 14 }), props.t('report.finalReady'))
-        : h30(RT.Btn, {
-          size: 'sm',
-          variant: finishOwnsPrimary ? 'default' : 'primary',
-          disabled: busy,
-          title: props.t('report.generateHint'),
-          ariaLabel: props.t('report.generate'),
-          'data-rt-report': 'generate',
-          onClick: generate,
-        }, busy ? props.t('report.generating') : props.t('report.generate')),
-    h30(RT.Btn, { size: 'sm', variant: 'ghost', disabled: busy, title: props.t('report.bundleHint'), ariaLabel: props.t('report.bundle'), onClick: exportBundle },
-      busy ? props.t('report.bundling') : props.t('report.bundle')),
-    h30('span', { className: 'rt-report-reason' },
+    h30(RT.Btn, {
+      size: 'sm',
+      variant: finalReady ? 'ghost' : (finishOwnsPrimary ? 'default' : 'primary'),
+      disabled: Boolean(generateBlocked),
+      title: generateTitle,
+      ariaLabel: props.t(finalReady ? 'report.finalReady' : 'report.generate'),
+      'data-rt-report': 'generate',
+      onClick: generate,
+    }, busy === 'report' ? props.t('report.generating') : props.t('report.generate')),
+    finalReady
+      ? h30('span', {
+        className: 'rt-report-badge warn',
+        'data-rt-report': 'locked',
+        title: props.t('report.finalReadyHint'),
+      }, h30(RT.Icon, { name: 'check', size: 11 }), props.t('report.finalReady'))
+      : null,
+    h30(RT.Btn, {
+      size: 'sm', variant: 'ghost', disabled: Boolean(busy),
+      title: props.t('report.bundleHint'), ariaLabel: props.t('report.bundle'),
+      'data-rt-report': 'bundle', onClick: exportBundle,
+    }, busy === 'bundle' ? props.t('report.bundling') : props.t('report.bundle')),
+    h30(RT.Btn, {
+      size: 'sm', variant: 'ghost', disabled: Boolean(busy),
+      title: props.t('report.sarifHint'), ariaLabel: props.t('report.sarif'),
+      'data-rt-report': 'sarif', onClick: exportSarif,
+    }, busy === 'sarif' ? props.t('report.generating') : props.t('report.sarif')),
+    h30(RT.Btn, {
+      size: 'sm', variant: 'ghost', disabled: Boolean(busy),
+      title: props.t('report.evidenceHint'), ariaLabel: props.t('report.evidenceExport'),
+      'data-rt-report': 'evidence', onClick: exportEvidence,
+    }, busy === 'evidence' ? props.t('report.generating') : props.t('report.evidenceExport')),
+    h30('span', { className: 'rt-report-reason', 'data-rt-report': 'reason' },
       !hasEngagement
         ? props.t('report.needEngagement')
         : finalReady
-          ? props.t('report.finalReadyHint')
+          ? props.t('report.finalReadyHint') + ' ' + props.t('report.lockedHint')
           : busy
-            ? props.t('report.generatingHint', { format: format.toUpperCase() })
+            ? props.t('report.generatingHint', { format: busyFormat })
             : props.t('report.note')),
     busy
-      ? h30('div', { className: 'rt-report-progress', role: 'status', 'data-rt-report': 'progress' }, props.t('report.generatingHint', { format: format.toUpperCase() }))
+      ? h30('div', { className: 'rt-report-progress', role: 'status', 'data-rt-report': 'progress' },
+        props.t('report.generatingHint', { format: busyFormat }))
       : null,
     note ? h30('div', {
       className: 'rt-banner ' + (note.kind === 'error' ? 'error' : 'safe'),
@@ -1193,17 +1482,9 @@ RT.components.ReportPanel = function (props) {
     }, note.text) : null,
   )
 
-  return h30('div', { className: 'rt-pane' },
+  /* -------------------------------- render --------------------------------- */
+  return h30('div', { className: 'rt-pane', 'data-rt-report': 'dashboard' },
     actionBar,
-    h30('div', { className: 'rt-section' },
-      h30(RT.components.CompletionCard, {
-        snapshot: s,
-        lang: props.lang,
-        t: props.t,
-        act: props.act,
-        onReload: props.onReload,
-      }),
-    ),
     finalReady ? h30('div', {
       className: 'rt-banner safe',
       role: 'status',
@@ -1222,35 +1503,156 @@ RT.components.ReportPanel = function (props) {
         'data-rt-report': 'download-latest',
       }, h30(RT.Icon, { name: 'download', size: 14 }), props.t('report.downloadLatest')) : null,
     ) : null,
-    h30('div', { className: 'rt-section' },
-      h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
-      h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('report.bundleHint')),
-      report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
-      reportFinal && Array.isArray(report.formats) && report.formats.length
-        ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
-        : null,
-      list.length === 0 && reportFiles.length === 0 ? h30(RT.Empty, {
-        title: props.t('report.empty'),
-        icon: 'file',
-        hint: props.t(finalReady ? 'report.emptyFinalHint' : 'report.emptyHint'),
-        action: finalReady || !hasEngagement ? null : { label: props.t('report.generate'), onClick: generate, variant: 'default' },
-      }) : h30('div', { className: 'rt-list' }, (list.length ? list : reportFiles).map(function (item) {
-        var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
-        var current = report.lastId === item.id
-        var badgeKey = current ? (reportFinal ? 'completion.final' : (reportDraft ? 'completion.draft' : null)) : null
-        return h30('div', { key: item.id, className: 'rt-item' },
-          h30('div', { className: 'rt-row' },
-            h30('strong', { className: 'rt-mono' }, item.format ? item.format.toUpperCase() : 'FILE'),
-            badgeKey ? h30(RT.Badge, { tone: reportFinal ? 'default' : 'neutral' }, props.t(badgeKey)) : null,
-            h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, (item.file || '').split('/').pop()),
+    h30('div', { className: 'rt-report-dash' },
+      h30('div', { className: 'rt-report-card', 'data-rt-report': 'summary' },
+        h30('div', { className: 'rt-report-card-head' },
+          h30('span', { className: 'rt-report-card-title' }, props.t('report.snapshot')),
+          h30('span', { className: 'rt-spacer' }),
+          h30('span', { className: 'rt-report-badge ' + (engagementComplete ? 'ok' : 'warn') }, engagement.status || props.t('common.unknown')),
+        ),
+        h30('dl', { className: 'rt-report-kv' },
+          h30('dt', null, props.t('report.engagementId')),
+          h30('dd', { title: (engagement.name || '') + ' · ' + (engagement.id || '') }, engagement.name || engagement.id || '—'),
+          h30('dt', null, props.t('report.client')),
+          h30('dd', null, engagement.client || '—'),
+          h30('dt', null, props.t('report.mode')),
+          h30('dd', null, String(engagement.mode || 'safe').toUpperCase()),
+          h30('dt', null, props.t('report.scope')),
+          h30('dd', { className: 'wrap', title: targets.concat(domains, cidrs).join(', ') },
+            props.t('report.scopeSummary', { targets: targets.length, domains: domains.length, cidrs: cidrs.length })
+            + (exclusions.length ? ' · ' + props.t('report.exclusions', { n: exclusions.length }) : '')),
+          h30('dt', null, props.t('report.build')),
+          h30('dd', { className: 'wrap', title: buildText }, buildText),
+          h30('dt', null, props.t('report.reportDate')),
+          h30('dd', null, reportDate ? RT.fmt.time(reportDate) : '—'),
+        ),
+      ),
+      h30('div', { className: 'rt-report-grid2' },
+        h30('div', { className: 'rt-report-card', 'data-rt-report': 'severity' },
+          h30('div', { className: 'rt-report-card-head' },
+            h30('span', { className: 'rt-report-card-title' }, props.t('report.severity')),
             h30('span', { className: 'rt-spacer' }),
-            h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.bytes(item.bytes || 0)),
-            h30('a', { className: 'rt-btn sm', href: href, download: true }, h30(RT.Icon, { name: 'download' }), props.t('report.download')),
+            h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('report.findingsTotal', { n: findings.length })),
           ),
-          h30('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 2, wordBreak: 'break-all' } }, item.file || item.id),
-          h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } }, RT.fmt.time(item.generatedAt)),
-        )
-      })),
+          h30('div', { className: 'rt-report-sev' },
+            sevOrder.map(function (severity) {
+              var count = sevCounts[severity] || 0
+              return h30('div', { key: severity, className: 'rt-report-sev-row', 'data-severity': severity },
+                h30('span', { className: 'rt-report-sev-label' }, props.t('severity.' + severity)),
+                h30('span', { className: 'rt-report-sev-track' },
+                  h30('span', {
+                    className: 'rt-report-sev-fill',
+                    style: { width: Math.round((count / sevMax) * 100) + '%', background: severityColor(severity) },
+                  })),
+                h30('span', { className: 'rt-report-sev-num' }, String(count)),
+              )
+            })),
+          h30('div', { className: 'rt-report-dims' },
+            statusKeys.map(function (key) {
+              return h30('span', { key: key, className: 'rt-report-stat' },
+                h30('strong', null, String(statusCounts[key] || 0)),
+                h30('span', null, props.t('report.' + key)))
+            })),
+        ),
+        h30('div', { className: 'rt-report-card', 'data-rt-report': 'coverage' },
+          h30('div', { className: 'rt-report-card-head' },
+            h30('span', { className: 'rt-report-card-title' }, props.t('report.coverage')),
+            h30('span', { className: 'rt-spacer' }),
+            h30('span', { className: 'rt-report-badge ' + (coveragePercent >= 60 ? 'ok' : 'warn') }, coveragePercent + '%'),
+          ),
+          h30('div', { className: 'rt-progress-row' },
+            typeof RT.Progress === 'function'
+              ? h30(RT.Progress, { value: coveragePercent, title: props.t('report.coverage') + ' ' + coveragePercent + '%' })
+              : h30('div', { className: 'rt-progress', role: 'progressbar', 'aria-valuenow': coveragePercent },
+                h30('span', { style: { width: coveragePercent + '%' } })),
+            h30('span', { className: 'rt-progress-value' }, coveragePercent + '%')),
+          h30('div', { className: 'rt-report-dims' },
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(coverageScore)), h30('span', null, props.t('report.coverageScore'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(wstgCount)), h30('span', null, props.t('report.testedWstg'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(evidenceCount)), h30('span', null, props.t('report.evidenceCount'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, RT.fmt.bytes(evidenceBytes)), h30('span', null, props.t('report.evidenceSize'))),
+          ),
+          h30('div', { className: 'rt-report-dims' },
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(assetCount)), h30('span', null, props.t('report.assets'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(webAssetCount)), h30('span', null, props.t('report.webAssets'))),
+            h30('span', { className: 'rt-report-stat' }, h30('strong', null, String(apiEndpointCount)), h30('span', null, props.t('report.apiEndpoints'))),
+          ),
+        ),
+      ),
+      h30('div', { className: 'rt-report-card', 'data-rt-report': 'topology' },
+        h30('div', { className: 'rt-report-card-head' },
+          h30('span', { className: 'rt-report-card-title' }, props.t('report.topology')),
+          h30('span', { className: 'rt-spacer' }),
+          topo ? h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } },
+            props.t('report.topologyNodes', { n: topoNodes.length })
+            + ' · ' + props.t('report.topologyEdges', { n: topoEdges.length })) : null,
+          topo ? h30(RT.Btn, {
+            size: 'sm', variant: 'ghost', onClick: downloadTopology,
+            title: props.t('report.downloadSvg'), ariaLabel: props.t('report.downloadSvg'),
+            'data-rt-report': 'topology-download',
+          }, h30(RT.Icon, { name: 'download', size: 13 }), props.t('report.downloadSvg')) : null,
+        ),
+        h30('div', { className: 'rt-report-topo' }, topoThumb()),
+      ),
+      h30('div', { className: 'rt-report-card', 'data-rt-report': 'formats' },
+        h30('div', { className: 'rt-report-card-head' },
+          h30('span', { className: 'rt-report-card-title' }, props.t('report.formatsTitle')),
+          h30('span', { className: 'rt-spacer' }),
+          h30('span', { className: 'rt-dim', style: { fontSize: 10.5 } }, props.t('report.history')),
+        ),
+        h30('div', { className: 'rt-report-format-grid' }, formatsEl),
+      ),
+      h30('div', { className: 'rt-report-card', 'data-rt-report': 'readiness' },
+        h30('div', { className: 'rt-report-card-head' },
+          h30('span', { className: 'rt-report-card-title' }, props.t('report.readiness')),
+          h30('span', { className: 'rt-spacer' }),
+          h30('span', { className: 'rt-report-badge ' + (ready ? 'ok' : 'warn') },
+            props.t(signedOff ? 'report.signedOff' : ready ? 'report.ready' : 'report.notReady')),
+        ),
+        h30('div', { style: { display: 'flex', flexDirection: 'column', gap: 3 } }, checksEl),
+        h30('div', { className: 'rt-dim', style: { fontSize: 10.5, lineHeight: 1.4 } },
+          engagementComplete && reportFinal
+            ? props.t('report.signedOff') + ' · ' + props.t('report.signedOffHint')
+            : props.t('report.readinessHint')),
+      ),
+      h30('div', { className: 'rt-section', style: { padding: 0 } },
+        h30(RT.components.CompletionCard, {
+          snapshot: s,
+          lang: props.lang,
+          t: props.t,
+          act: props.act,
+          onReload: props.onReload,
+        }),
+      ),
+      h30('div', { className: 'rt-section', style: { padding: 0 } },
+        h30('h2', { className: 'rt-section-title' }, props.t('report.history')),
+        h30('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, props.t('report.bundleHint')),
+        report.lastAt ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 8 } }, props.t('report.generatedAt') + ': ' + RT.fmt.time(report.lastAt), report.lastFormat ? ' · ' + report.lastFormat : '') : null,
+        reportFinal && Array.isArray(report.formats) && report.formats.length
+          ? h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 4 } }, props.t('completion.finalReport') + ' · ' + props.t('completion.formats') + ': ' + report.formats.join(' · '))
+          : null,
+        list.length === 0 && reportFiles.length === 0 ? h30(RT.Empty, {
+          title: props.t('report.empty'),
+          icon: 'file',
+          hint: props.t(finalReady ? 'report.emptyFinalHint' : 'report.emptyHint'),
+        }) : h30('div', { className: 'rt-list', 'data-rt-report': 'files' }, (list.length ? list : reportFiles).map(function (item) {
+          var href = '/dsh-redteam/report?sessionId=' + encodeURIComponent(props.sessionId) + '&id=' + encodeURIComponent(item.id)
+          var current = report.lastId === item.id
+          var badgeKey = current ? (reportFinal ? 'completion.final' : (reportDraft ? 'completion.draft' : null)) : null
+          return h30('div', { key: item.id, className: 'rt-item' },
+            h30('div', { className: 'rt-row' },
+              h30('strong', { className: 'rt-mono' }, item.format ? item.format.toUpperCase() : 'FILE'),
+              badgeKey ? h30(RT.Badge, { tone: reportFinal ? 'default' : 'neutral' }, props.t(badgeKey)) : null,
+              h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, (item.file || '').split('/').pop()),
+              h30('span', { className: 'rt-spacer' }),
+              h30('span', { className: 'rt-dim', style: { fontSize: 11.5 } }, RT.fmt.bytes(item.bytes || 0)),
+              h30('a', { className: 'rt-btn sm', href: href, download: true }, h30(RT.Icon, { name: 'download' }), props.t('report.download')),
+            ),
+            h30('div', { className: 'rt-mono rt-dim', style: { fontSize: 11.5, marginTop: 2, wordBreak: 'break-all' } }, item.file || item.id),
+            h30('div', { className: 'rt-dim', style: { fontSize: 11.5, marginTop: 2 } }, RT.fmt.time(item.generatedAt || report.lastAt)),
+          )
+        })),
+      ),
     ),
   )
 }

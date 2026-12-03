@@ -314,6 +314,7 @@ test('completion card sends the final report payload, shows busy state and reloa
   const harness = loadDrawers()
   const calls = []
   let reloads = 0
+  let resolveSignOff
   let resolveCreate
   const props = completionProps({
     complete: false,
@@ -324,7 +325,10 @@ test('completion card sends the final report payload, shows busy state and reloa
   }, {
     act: (action, payload) => {
       calls.push([action, payload])
-      return new Promise(resolve => { resolveCreate = resolve })
+      return new Promise(resolve => {
+        if (action === 'signOff') resolveSignOff = resolve
+        else resolveCreate = resolve
+      })
     },
     onReload: () => { reloads += 1 },
   })
@@ -339,7 +343,10 @@ test('completion card sends the final report payload, shows busy state and reloa
   assert.ok(allText(tree).includes('completion.finishing'), 'busy label must be shown')
 
   await flush()
-  assert.deepEqual(calls, [['completeEngagement', { formats: ['md', 'html', 'pdf', 'docx', 'json'] }]], 'exact payload')
+  assert.deepEqual(calls[0], ['signOff', { requiredFormats: ['md', 'html', 'pdf', 'docx', 'json'] }], 'sign-off must precede completion')
+  resolveSignOff({ ok: true, result: { ok: true } })
+  await flush()
+  assert.deepEqual(calls[1], ['completeEngagement', { formats: ['md', 'html', 'pdf', 'docx', 'json'] }], 'exact payload')
   assert.equal(reloads, 0, 'onReload waits for the Host result')
   resolveCreate({ result: { message: 'final reports ready' } })
   await flush()
@@ -480,18 +487,21 @@ test('report panel demotes generation once the final report set exists', async (
   assert.equal(buttons(tree).filter(node => node.props.variant === 'primary').length, 1,
     'the report drawer exposes exactly one primary action before completion')
 
-  // A completed engagement demotes generation to a state chip plus a download.
+  // A completed engagement keeps Generate visible but locks it with an
+  // explicit reason, alongside a final-ready chip and a download.
   tree = await renderPanel({
     engagement: { status: 'completed' },
     completion: { complete: true, canComplete: true, openPhases: [] },
     report: finalReport,
   })
-  assert.equal(findAll(tree, node => node.props && node.props['data-rt-report'] === 'generate').length, 0,
-    'a completed engagement must not offer a second final generation')
+  const finalGenerate = findAll(tree, node => node.props && node.props['data-rt-report'] === 'generate')
+  assert.equal(finalGenerate.length, 1, 'Generate stays visible in the finalized state')
+  assert.equal(finalGenerate[0].props.disabled, true, 'finalized generation is locked')
+  assert.equal(finalGenerate[0].props.title, 'report.finalReadyHint', 'the lock carries an explicit reason')
+  assert.equal(finalGenerate[0].props.variant, 'ghost', 'the locked state is not a primary action')
   const locked = findAll(tree, node => node.props && node.props['data-rt-report'] === 'locked')
-  assert.equal(locked.length, 1, 'generation is replaced by a final-ready state chip')
-  assert.equal(locked[0].props.disabled, true)
-  assert.equal(locked[0].props.variant, 'ghost', 'the locked state is not a primary action')
+  assert.equal(locked.length, 1, 'a final-ready state chip explains the lock')
+  assert.equal(locked[0].props.disabled, undefined, 'the state chip is informational, not an action')
   const banner = findAll(tree, node => node.props && node.props['data-rt-report'] === 'final-ready')
   assert.equal(banner.length, 1, 'a final-ready banner explains the state')
   assert.ok(allText(tree).includes('report.finalReady'), 'the final-ready label must be visible')
@@ -511,8 +521,10 @@ test('report panel demotes generation once the final report set exists', async (
     completion: { complete: false, canComplete: false, openPhases: ['reporting'] },
     report: finalReport,
   })
-  assert.equal(findAll(tree, node => node.props && node.props['data-rt-report'] === 'generate').length, 0,
-    'an existing final report disables generation regardless of engagement status')
+  const flaggedGenerate = findAll(tree, node => node.props && node.props['data-rt-report'] === 'generate')
+  assert.equal(flaggedGenerate.length, 1, 'the generate control remains present')
+  assert.equal(flaggedGenerate[0].props.disabled, true,
+    'an existing final report locks generation regardless of engagement status')
   assert.equal(findAll(tree, node => node.props && node.props['data-rt-report'] === 'locked').length, 1)
 })
 
@@ -1222,4 +1234,19 @@ test('Activity deduplicates explicit plannedRuns against team/plan mirrors', () 
   assert.match(rawPhases, /var hasExplicit = explicit\.length > 0/)
   assert.match(rawPhases, /if \(!hasExplicit\) rtTaskList\(snapshot\)/)
   assert.match(rawPhases, /rtFirstTool\(item\.tools\)/)
+})
+
+test('Finish is enabled for an unsigned but signable engagement', () => {
+  const harness = loadDrawers()
+  let tree = harness.render('CompletionCard', completionProps({
+    complete: false,
+    canComplete: false,
+    canSignOff: true,
+    openPhases: [],
+    verifiedFindings: 1,
+    evidenceCount: 1,
+  }, { act: () => Promise.resolve({ result: {} }) }))
+  const finish = buttons(tree).find(node => node.props['aria-label'] === 'completion.finish')
+  assert.ok(finish, 'Finish button exists')
+  assert.equal(finish.props.disabled, false, 'signable but unsigned must be finishable')
 })

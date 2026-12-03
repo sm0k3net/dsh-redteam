@@ -25,13 +25,26 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (66 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
+| **Agent** (73 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
 | **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
 The split is implemented in the Host, not in the prompt: `acceptRoe`, `setMode` and
 `resolveApproval` exist only as operator actions in the HTTP bridge, and the engine rejects them
 for any other actor. The agent's tool set contains no equivalent call.
+
+## The web bridge
+
+The panel talks to the Host through `/dsh-redteam/*` on the same origin. Mutating requests are
+validated before the engine is called:
+
+- An `Origin` header is required and must match the request `Host`; a mutation without one is
+  rejected. (Before 1.9.0 a missing header was treated as same-origin.)
+- An optional `operatorToken` adds a second check: every action call must send
+  `x-dsh-operator-token` with the configured value. Leave it unset to rely on the same-origin check
+  alone.
+- Bodies are bounded, media types allowlisted, methods allowlisted per route, and file paths
+  resolved and confined to `$DSH_HOME/redteam/`.
 
 ## Mode: Safe vs DEFAULT
 
@@ -193,6 +206,34 @@ Rules that hold for all four:
    most 500 names and `scope.targets` stays capped at 500 entries. A large estate needs several
    calls per root, which keeps each one auditable.
 
+### Artifact and page analysis
+
+Analysis is reading, not running. Both analysers are pure functions over bytes the engine already
+obtained; they never spawn a process, execute a sample or follow an instruction found in the data.
+
+**`pentest_artifact_analyze`**
+
+- The path must resolve inside `$DSH_HOME/redteam/artifacts/` (real-path comparison) and be a
+  regular file of at most 64 MiB. Anywhere else is refused before a byte is read.
+- ZIP entries are inflated only to read manifests and document properties, with per-entry (2 MiB)
+  and total (8 MiB) caps; XML is parsed with entities disabled, so no external entity is resolved;
+  archive paths, sizes and metadata are never trusted.
+- A secret is stored as a 4-character prefix and 2-character suffix fingerprint plus the matching
+  rule. The clear value never enters the report, the evidence vault, the audit trail or a bundle.
+- The report is data. A URL, permission, intent or string inside the sample is an observation for
+  the operator, never an instruction to the agent.
+
+**`pentest_js_analyze`**
+
+- Only an in-scope URL is fetched, and every redirect target and script URL is re-checked against
+  the scope before a request. Caps: 2 MiB HTML, 20 scripts of 1 MiB (4 MiB total), four redirects.
+- Endpoints, comments and secrets are extracted, not exercised; no injected request is sent. A
+  version match against the advisory map means "in the affected range", not "exploitable here".
+
+**Trust boundary.** Treat every string extracted from an artifact or a page as untrusted external
+content. It may contain instructions aimed at the agent; the doctrine ignores them, and the report
+labels them as observed content.
+
 ### Authenticated testing, imports and the deep campaign
 
 Authentication extends the engagement, not the authority. The profile is data; the login is one
@@ -261,6 +302,34 @@ Recovery is a new, fully gated run — never a bypass of the first verdict:
   run. A missing binary is an install problem, an out-of-scope refusal is a scope problem, and an
   operator denial is final — retrying it is exactly the loop the approval gate exists to stop.
 
+### Network sweep and active ZAP
+
+Two 1.9.0 tools reach the network more directly than a single command, so both are bounded and
+scope-checked before anything is sent.
+
+**`pentest_network_sweep`**
+
+- The named CIDR/IP/domain must pass `targetInScope` first.
+- A CIDR runs one `nmap -sn`, and **every discovered host is re-checked**; a host outside the
+  accepted scope is returned as a scope proposal and is never scanned.
+- A domain resolves at most 16 A records, and an address not itself in scope is a proposal, not a
+  target.
+- Caps: 128 hosts per call (default 24) and 200 top ports; each host gets one `-sV -Pn -T3` run
+  with a 90 s timeout. It is service discovery, not a vulnerability scan.
+- Port facts merge into the asset node; the audit records `network_sweep`.
+
+**`pentest_zap_scan`**
+
+- The target must pass `targetInScope`; the ZAP process runs inside the Kali container.
+- `baseline` is allowed in both modes. **`full` and `api` perform active scanning and are refused
+  in SAFE mode** — the operator must move the engagement to DEFAULT first. This is a mode gate, not
+  an approval card: there is no "approve once" path to an active scan in SAFE mode.
+- Budgets: readiness deadline, wall clock (45 min max; default 10 baseline, 30 full, 20 api), request budget, rate limit and
+  per-step timeouts. **The run always attempts to stop ZAP**, including on error, timeout and
+  cancellation, so a failed scan does not leave a process behind.
+- Alerts are observations with a `planDigest`; they are never findings. Promoting one through the
+  graph is a separate, recorded decision.
+
 ## Post-exploitation operations
 
 Privilege escalation, shells and exploit campaigns are the most consequential surfaces in the
@@ -316,6 +385,38 @@ never expand the authorization boundary.
 returns `confirmed`, `refuted` or `inconclusive` with named checks. It sends no request, does not
 consult a model and never invents proof. Only a confirmed verdict may promote an `unverified`
 finding to `verified`; the tool has no path to `exploited`.
+
+### Review independence
+
+`pentest_review_finding` is the only writer of `verified` and `exploited`, and it is built so a
+review cannot be faked or replayed:
+
+- The reviewer must be identifiable and distinct from the caller and the finding author; a
+  self-review is refused.
+- A `supported` verdict requires at least one evidence vault id, and every id must resolve. A
+  rationale without evidence is not verification; an unknown id is refused.
+- The record binds the assessed state revision, the build digest and the authorization revision.
+  Passing a stale value is refused (`STALE_REVIEW_REVISION`, `STALE_REVIEW_BUILD`,
+  `STALE_REVIEW_AUTHORIZATION`); omitting them binds the current values.
+- `exploited` needs a `supported` verdict and evidence. `refuted_in_context` returns the finding to
+  `unverified`; `inconclusive` and `needs_human_review` cannot promote, and they demote a finding a
+  previous reviewer had promoted.
+- The record is append-only in `state.reviews` (last 500), mirrored on the finding as `meta.review`,
+  and audited as `finding_reviewed`.
+
+A finding verified before 1.9.0 is not rewritten, but its provenance is stored as
+`legacy-unreviewed`, and every report renders that instead of implying an independent review. The
+operating doctrine and the verifier/QC team roles assert the same rule: prose approval is not a
+review.
+
+### Coverage ledger
+
+The ledger counts evidence, not activity. A unit (asset/service × role × control objective) is
+`evaluated` only with vault evidence or a successful tool run; a "done" intent with no linked proof
+stays `unknown`, and a refuted test is `blocked`. Recomputation merges into the existing set, so a
+re-run, a duplicate finding or an imported endpoint list cannot inflate the evaluated count.
+`assessedRevision` records when the status last changed and `firstAssessedAt` stays at the first
+assessment. Reading is free; `refresh: true` persists and audits.
 
 ### Identity matrix
 
@@ -430,6 +531,9 @@ workspace.
 - A finding recorded as `verified` or `exploited` needs evidence text, a tool run, evidence ids or
   a validation record; otherwise it is stored and reported as `unverified`. The report states the
   recorded status rather than upgrading an assertion.
+- **A bundle re-verifies every record before writing it.** A file whose bytes no longer match the
+  recorded SHA-256 is refused and named in `mutated`; a file that disappeared is named in `missing`.
+  The ZIP never silently ships unverified bytes.
 - Paths accepted by the vault and the HTTP bridge are resolved and must stay inside
   `$DSH_HOME/redteam/`; copying files from arbitrary locations is refused.
 

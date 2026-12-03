@@ -205,6 +205,24 @@ Result QC (`classifyResult`, `rerunRequest`) is module-level in 1.5.0; the engin
 | Deep campaign has a high `incomplete` count | The campaign already reruns up to two failed steps while budget remains (`rerun` in the result). Read the step ledger, use `pentest_rerun_failed` for the rest, and raise `budgetMs`/`maxAssets` for a larger estate. |
 | A cancelled Docker run keeps scanning | 1.7.0 kills the in-container process tree (`killRemote`) under the in-container `timeout`; if an older run persists, restart the container and confirm the run is marked killed. |
 
+## Analysis, ZAP and the ledger
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `artifact_analyze` refuses the path | The file is outside `$DSH_HOME/redteam/artifacts/`, a symlink out of it, or over 64 MiB | Copy the sample into the artifacts directory; split a larger file. |
+| An artifact report is thinner than the sample | Packed/encrypted content, or a cap was hit | The report says which section truncated; nothing is unpacked dynamically. |
+| `js_analyze` skipped a script | The script or its redirect target is out of scope, or a cap was hit (20 scripts, 4 MiB total) | Add the host/CDN to the scope if it is genuinely part of the app, or analyse the page in parts. |
+| `zap_scan` cannot find ZAP | The `zaproxy` package is not installed in the container | Install it from the Tool manager; the error names the probed `zap.sh` paths. |
+| ZAP never becomes ready | Cold JVM start, or a port clash on 8090/8091 | Raise `timeoutMinutes` (max 45); check `docker logs dsh-redteam-kali`. |
+| `Active ZAP scans require operator approval in SAFE mode` | `full`/`api` are active scans | That is the gate: the operator switches the engagement to DEFAULT. |
+| A sweep returns proposals, not hosts | The address is not itself in the accepted scope | Add it in Scope & RoE, then re-run; a proposal is never scanned. |
+| A review is refused as stale | State, build or authorization changed after the reviewer read it | Re-read the finding and the evidence, then review again. |
+| `supported` review refused for missing evidence | No evidence ids passed, or an id does not resolve in the vault | Capture/attach the evidence first; a rationale alone is not verification. |
+| Ledger percentage does not move | Merging: the unit already existed | Read the per-status counts and the `reason` on `unknown`/`blocked` units. |
+| A finding shows `legacy-unreviewed` | It was verified before 1.9.0 | Record a review if the client needs the provenance; status is not rewritten. |
+| Action route returns 401/403 | Missing `Origin`, or `operatorToken` set without the header | Forward `Origin` through a proxy; send `x-dsh-operator-token` or unset the key. |
+| Bundle reports `mutated`/`missing` | An evidence file changed or disappeared after capture | Restore the original or re-capture; never hand-edit a hashed file. |
+
 ## Collect diagnostics
 
 Attach these to an issue; they answer most questions without a round trip.

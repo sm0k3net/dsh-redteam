@@ -4,7 +4,7 @@ import { registerTools } from '../lib/host/tools.js'
 
 function harness() {
   const definitions = new Map()
-  const calls = { addFinding: [], generateReport: [], verifyFinding: [], identityAction: [], oobAction: [], sarifExport: [], retestAction: [], planAction: [], teamAction: [], snapshot: [] }
+  const calls = { addFinding: [], generateReport: [], verifyFinding: [], reviewFinding: [], coverageLedger: [], identityAction: [], oobAction: [], sarifExport: [], retestAction: [], planAction: [], teamAction: [], snapshot: [] }
   const nativeTasks = []
   const ctx = {
     tools: {
@@ -100,7 +100,15 @@ function harness() {
     pendingApprovals: () => [],
     verifyFinding: (...args) => {
       calls.verifyFinding.push(args)
-      return { ok: true, findingId: args[1].findingId, verdict: 'confirmed', confidence: 0.92, applied: args[1].apply === true, status: args[1].apply === true ? 'verified' : 'unverified', checks: [{ id: 'reflection', ok: true }], validation: { missing: [] }, factId: 'f1' }
+      return { ok: true, findingId: args[1].findingId, verdict: 'confirmed', confidence: 0.92, applied: false, advisory: 'advisory only', reviewRequired: true, status: 'unverified', checks: [{ id: 'reflection', ok: true }], validation: { missing: [] }, factId: 'f1' }
+    },
+    reviewFinding: (...args) => {
+      calls.reviewFinding.push(args)
+      return { ok: true, findingId: args[1].findingId, review: { id: 'rv1', reviewer: args[1].reviewer, verdict: args[1].verdict }, reviewer: args[1].reviewer, verdict: args[1].verdict, status: 'verified', previousStatus: 'unverified', verificationProvenance: 'reviewer', assessedRevision: 3, buildDigest: 'd', authorizationRevision: 'a' }
+    },
+    coverageLedger: (...args) => {
+      calls.coverageLedger.push(args)
+      return { ok: true, summary: { total: 2, evaluated: 1, blocked: 0, skipped: 0, unknown: 1, 'not-applicable': 0 }, ledger: { units: [] }, assessedRevision: 3 }
     },
     identityAction: (...args) => {
       calls.identityAction.push(args)
@@ -162,7 +170,7 @@ test('registers the documented pentest tool surface', () => {
     'pentest_add_finding', 'pentest_set_phase', 'pentest_exec', 'pentest_setup_toolbox', 'pentest_tool_inventory',
     'pentest_install_tool', 'pentest_remove_tool', 'pentest_tool_search', 'pentest_wordlists',
     'pentest_resolve_wordlist', 'pentest_enhance_wordlist', 'pentest_wordlist_feedback', 'pentest_wordlist_adapt', 'pentest_browser', 'pentest_web_assess', 'pentest_api_discover', 'pentest_api_request', 'pentest_api_fuzz', 'pentest_nuclei', 'pentest_skills', 'pentest_evidence_list', 'pentest_evidence_add', 'pentest_evidence_get', 'pentest_evidence_package', 'pentest_export_bundle', 'pentest_attach_evidence', 'pentest_update_engagement', 'pentest_complete_engagement', 'pentest_osint', 'pentest_methodology', 'pentest_report',
-    'pentest_approvals', 'pentest_audit', 'pentest_verify', 'pentest_identity',
+    'pentest_approvals', 'pentest_audit', 'pentest_verify', 'pentest_capture_web_evidence', 'pentest_network_sweep', 'pentest_artifact_analyze', 'pentest_js_analyze', 'pentest_zap_scan', 'pentest_review_finding', 'pentest_coverage_ledger', 'pentest_identity',
     'pentest_oob', 'pentest_sarif', 'pentest_retest', 'pentest_plan', 'pentest_team', 'pentest_exploitation', 'pentest_osint_enrich', 'pentest_osint_report', 'pentest_privesc', 'pentest_shell', 'pentest_exploit_campaign',
   ]
   for (const name of expected) assert.ok(definitions.has(name), `missing ${name}`)
@@ -270,7 +278,7 @@ test('pentest_report exposes force and forwards it, surfacing reuse', async () =
   assert.equal(result.data.reused, false)
 })
 
-test('pentest_verify forwards apply and never claims an exploited promotion', async () => {
+test('pentest_verify is advisory and never changes finding status', async () => {
   const { definitions, calls } = harness()
   const result = await definitions.get('pentest_verify').execute(
     { findingId: 'f1', evidenceIds: ['ev1'], apply: true },
@@ -278,9 +286,38 @@ test('pentest_verify forwards apply and never claims an exploited promotion', as
   )
   assert.equal(result.ok, true)
   assert.equal(result.data.verdict, 'confirmed')
-  assert.equal(result.data.applied, true)
+  assert.equal(result.data.applied, false)
+  assert.equal(result.data.reviewRequired, true)
   assert.equal(calls.verifyFinding.at(-1)[1].apply, true)
   assert.deepEqual(calls.verifyFinding.at(-1)[1].evidenceIds, ['ev1'])
+})
+
+test('pentest_review_finding forwards an independent reviewer record', async () => {
+  const { definitions, calls } = harness()
+  const result = await definitions.get('pentest_review_finding').execute(
+    {
+      findingId: 'f1',
+      reviewer: 'independent-reviewer',
+      verdict: 'supported',
+      rationale: 'Reproduced against the recorded evidence.',
+      evidenceIds: ['ev1'],
+      assessedRevision: 3,
+    },
+    { agent: { session: { id: 's1' } } },
+  )
+  assert.equal(result.ok, true)
+  assert.equal(result.data.status, 'verified')
+  assert.equal(result.data.verificationProvenance, 'reviewer')
+  assert.equal(calls.reviewFinding.at(-1)[0], 's1')
+  assert.equal(calls.reviewFinding.at(-1)[1].reviewer, 'independent-reviewer')
+})
+
+test('pentest_coverage_ledger reports the ledger summary', async () => {
+  const { definitions, calls } = harness()
+  const result = await definitions.get('pentest_coverage_ledger').execute({ refresh: true }, { agent: { session: { id: 's1' } } })
+  assert.equal(result.ok, true)
+  assert.match(result.summary, /2 coverage unit/)
+  assert.equal(calls.coverageLedger.at(-1)[1].refresh, true)
 })
 
 test('pentest_identity forwards every documented action', async () => {

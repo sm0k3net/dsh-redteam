@@ -1,6 +1,6 @@
 # Agent tools
 
-All 66 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+All 73 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
 group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
@@ -52,7 +52,7 @@ panel.
 
 ## Composite recon and scans (RoE + active engagement + scope)
 
-Five orchestration tools that chain primitives instead of adding a new execution path: every
+Six orchestration tools that chain primitives instead of adding a new execution path: every
 command they run is a `pentest_exec` call, and every discovery goes through the same scope planner
 as `pentest_scope`.
 
@@ -75,8 +75,12 @@ as `pentest_scope`.
   `budgetMs` 120 s–40 min; a step ledger, coverage counters and an explicit `incomplete` count.
   The tool awaits the campaign; the bridge action can queue it with one running campaign per
   session. Reference: [Web and API testing](Web-and-API-Testing).
+- `pentest_network_sweep` — discover live hosts in an in-scope CIDR/IP (or an in-scope domain, up to
+  16 A records), then run a bounded `nmap -sV -Pn --top-ports 200` scan: 128 hosts per call
+  (default 24), 200 ports, IP assets with merged port facts. An address that is not itself in scope
+  is returned as a proposal and never scanned. Reference: [Scope and safety](Scope-and-Safety).
 - `pentest_save_scope` — see [Engagement and graph](#engagement-and-graph-roe-scope-replacement-is-operator-only);
-  it is the draft half, these five operate on the started engagement.
+  it is the draft half, these six operate on the started engagement.
 
 ## Execution and toolbox (RoE; `pentest_exec` adds scope and approval)
 
@@ -103,6 +107,14 @@ as `pentest_scope`.
 ## Web and API testing (RoE + scope)
 
 - `pentest_browser` — drive an isolated Chromium session; launch and navigation are scope-checked.
+- `pentest_js_analyze` — fetch one in-scope page (2 MiB) and up to 20 in-scope scripts (1 MiB
+  each), then statically report endpoints, comments, redacted secrets, missing SRI, mixed content,
+  framework fingerprints and vulnerable dependency versions. Observations become facts.
+  Reference: [Web and API testing](Web-and-API-Testing).
+- `pentest_zap_scan` — bounded OWASP ZAP `baseline`/`full`/`api` through the Kali container, with a
+  readiness deadline, wall clock, request budget and rate limit; the run always stops ZAP. Alerts
+  are observations. `full`/`api` are refused in SAFE mode. Reference:
+  [Web and API testing](Web-and-API-Testing).
 - `pentest_web_assess` — bounded HTTP pass: headers, cookies, CSRF heuristics, technology, safe
   probes; a saved auth profile's headers are applied automatically.
 - `pentest_api_discover` — OpenAPI/Swagger, GraphQL introspection, observed traffic, JS bundles and a
@@ -136,6 +148,11 @@ as `pentest_scope`.
 - `pentest_export_bundle` — export one deterministic ZIP with reports, evidence, findings CSV/JSON
   and SARIF, state, audit and tool runs.
 - `pentest_attach_evidence` — link an existing record to a finding, fact or asset.
+- `pentest_capture_web_evidence` — isolated browser, full-page PNG + DOM snapshot into the vault,
+  linked to a fact, session always closed.
+- `pentest_artifact_analyze` — passive triage of APK/IPA/PDF/OOXML/ZIP/HTML/JS/config under
+  `$DSH_HOME/redteam/artifacts/`: metadata, strings, indicators, redacted secrets, mobile manifest,
+  follow-up intents. Never executes the file. Reference: [Artifact analysis](Artifact-Analysis).
 
 ## Knowledge and reporting (RoE for OSINT)
 
@@ -161,8 +178,15 @@ as `pentest_scope`.
 ## Assurance (RoE for verify; engagement for retest planning)
 
 - `pentest_verify` — deterministic, evidence-only check of one finding: `confirmed`, `refuted` or
-  `inconclusive` with named checks and confidence. Never sets `exploited`; `apply: true` may promote
-  `unverified → verified` on a confirmed verdict.
+  `inconclusive` with named checks and confidence. Advisory: never sets `exploited`, and since
+  1.9.0 the terminal status belongs to `pentest_review_finding`.
+- `pentest_review_finding` — independent reviewer record; the only action that can set `verified` or
+  `exploited`. Requires reviewer, rationale and (for `supported`) vault-resolvable evidence ids;
+  refuses a stale revision, build digest or authorization revision. Reference:
+  [Coverage and review](Coverage-and-Review).
+- `pentest_coverage_ledger` — merged coverage units (asset/service × role × control objective) with
+  `evaluated`/`blocked`/`skipped`/`unknown`/`not-applicable`, evidence requirement and assessed
+  revision; `refresh: true` persists and audits. Reference: [Coverage and review](Coverage-and-Review).
 - `pentest_identity` — accounts, roles, auth/MFA and per-asset access; `add`, `remove`, `list`,
   `matrix`, `gaps` and `recordTest`. Secrets are never stored; mutations need an accepted RoE.
 - `pentest_oob` — create/check/close/prune a local callback canary

@@ -8,6 +8,9 @@
         # Public origin used in OOB canary URLs (for example https://dsh.example:3080).
         # Empty uses the live Web server origin, then a relative path for headless hosts.
         publicBaseUrl: ''
+        # Optional second gate on /dsh-redteam/action: when set, the panel must send
+        # x-dsh-operator-token. Empty keeps the same-origin check alone.
+        operatorToken: ''
         dockerBin: docker
         containerName: dsh-redteam-kali
         image: kalilinux/kali-rolling

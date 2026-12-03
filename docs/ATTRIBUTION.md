@@ -210,6 +210,39 @@ third-party text or code is bundled:
 `docs/TOOLS.md`, `docs/SAFETY.md` and `docs/USER-GUIDE.md` are original text under this plugin's MIT
 license and summarize the sources above without reproducing them.
 
+## 1.9.0 analysis and scanning references
+
+The artifact, JavaScript and ZAP features reference public specifications, projects and tooling
+only. No third-party code, report template or CVE record is bundled.
+
+- **OWASP ZAP (Zed Attack Proxy)** — <https://www.zaproxy.org/> and
+  <https://github.com/zaproxy/zaproxy>, Apache-2.0. The plugin never redistributes ZAP: it invokes
+  the `zaproxy` package installed from Kali in the plugin-owned container, and parses the JSON/XML
+  report that installation produces. ZAP's alert texts, rule ids and report schema remain ZAP's.
+  The ZAP add-on marketplace and its templates are governed by their own terms.
+- **NIST NVD** — <https://nvd.nist.gov/> for CVE identifiers and CVSS metrics. The embedded
+  advisory map in `lib/host/js-analysis.js` stores only the CVE id, affected package range, fixed
+  version, a one-line summary written for this plugin and the NVD permalink. No NVD record,
+  description or JSON feed is redistributed.
+- **jQuery, AngularJS, Bootstrap, Lodash and similar** — the analyser fingerprints public library
+  versions by their own banners; the libraries themselves are not bundled, and the trademarks
+  belong to their projects.
+- **Mermaid flowchart syntax** — <https://mermaid.js.org/syntax/flowchart.html> (Mermaid, MIT) for
+  the text format `topology.js` writes beside the report. The plugin emits Mermaid source only; it
+  does not ship or execute Mermaid.
+- **OWASP WSTG v4.2** — <https://owasp.org/www-project-web-security-testing-guide/> for the test
+  ids the ZAP and JavaScript observations map to; **CWE** (<https://cwe.mitre.org/>) for the
+  weakness ids on the same observations.
+- **Android `AndroidManifest.xml`, Apple `Info.plist`, ISO 32000 (PDF) and ECMA-376 (OOXML)**
+  public format documentation for the fields `artifact-analysis.js` reads. The plugin parses the
+  operator's own files and bundles no schema or sample.
+- **HackerOne public disclosures** — the optional `disclosures.js` index accepts
+  reviewer-supplied summaries of public reports and stores no upstream text unless an operator
+  adds it; the source URL must be HTTPS and the record is marked as reviewer-approved data.
+- `pentest_network_sweep` invokes `nmap` (`-sn`, `-sV`) and `pentest_zap_scan` invokes the
+  `zaproxy` wrapper; both are installed from Kali and remain under their own licenses as listed in
+  the Kali section above.
+
 ## External OSINT services
 
 The 40 OSINT connectors call public or commercial APIs operated by third parties (Shodan,

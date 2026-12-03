@@ -200,7 +200,7 @@ test('JSON is machine-readable with schema version and bounded content', async t
   assert.equal(data.generator, 'dsh-redteam')
   assert.equal(data.lang, 'en')
   assert.equal(data.engagement.id, 'ENG-2026-0042')
-  assert.equal(data.sections.length, 12)
+  assert.ok(data.sections.length >= 15, 'inventory, quality and artifacts extend the internal section list')
   assert.equal(data.includeInternal, true)
   assert.equal(data.findings.length, 5)
   assert.equal(data.findings[0].id, 'F-001')

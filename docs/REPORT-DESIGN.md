@@ -14,10 +14,48 @@ NIST SP 800-115 and OSSTMM:
 6. Findings summary/register and detailed finding cards: observation, evidence, impact,
    reproduction, CVSS vector breakdown, CWE/OWASP/WSTG, remediation, references, retest.
 7. Evidence register and gallery (IDs, SHA-256, redaction, linked findings, images).
-8. Risk posture and business impact; the attack-surface topology (zone/asset/severity/
-   findings, 48 nodes/80 edges with omitted nodes counted); remediation plan/priority/SLA
+8. Risk posture and business impact; the address/port inventory; the attack-surface topology
+   (zone/asset/severity/findings, 48 nodes/80 edges with omitted nodes counted) and its
+   zone × severity hit map; artifacts and dependencies; remediation plan/priority/SLA
    recommendation.
 9. Retest/closure; appendices, approvals and audit trail; disclaimer.
+
+The delivered result is illustrated by `docs/images/report-19-light.png` (cover, executive summary,
+coverage bars and scope), `docs/images/report-risk-19-light.png` (risk posture, asset exposure, hit
+map) and, for the panel side, `docs/images/report-phases-19-dark.png` (the dashboard the content is
+generated from). All three come from the synthetic Acme fixture — see
+[SCREENSHOTS.md](SCREENSHOTS.md).
+
+## What 1.9.0 adds
+
+The structure above is unchanged; the content inside sections 2, 6 and 8 is richer, and every
+addition obeys the same honesty rule — an empty value is stated, never dressed up.
+
+- **Coverage and quality band (executive brief).** Phase, WSTG, evidence and evaluated percentages
+  as thin bars with the ratio written next to each. A missing measurement prints `no coverage`
+  instead of a zero-length bar with a number.
+- **Address and port inventory (risk posture).** One row per asset: address, hostname, role, zone,
+  scope origin (`initial scope` vs `discovered`), ports, services, coverage
+  (`tested`/`observed`/`mapped`), linked finding ids and severity. A port roll-up follows the table.
+  Rows come from the same topology model the panel renders, so the report and the tab cannot
+  disagree.
+- **Artifacts and dependencies (methodology/appendix).** The analysed artifact rows (name, kind,
+  size, SHA-256), the analysed JavaScript sources, and a component/version/ecosystem/risk table.
+  Only rows the engagement actually recorded appear.
+- **Reviewer provenance (finding cards).** `verificationProvenance`, the reviewer verdict and the
+  reviewer name render next to the status. A finding verified before 1.9.0 reads
+  `legacy-unreviewed`, so a reader can tell an independent review from a historical flag.
+- **Zone × severity hit map (topology).** A grid of the active zones against critical/high/medium/
+  low/info with intensity shading and counts, the coverage band beneath it, and the hit-map
+  summary in the model. It answers "where are the findings concentrated?" before the reader opens
+  a single finding.
+- **Mermaid flowchart (topology, machine-readable).** `flowchart LR` with zone subgraphs, severity
+  and service class definitions and the semantic edges (`resolves-to`, `hosted-on`, `exposes`,
+  `links-to`, `tests`, `discovery`), written as `<stem>-topology.mmd` beside the SVG/PNG so a
+  reader can paste it into any Mermaid renderer.
+- **Phase timeline.** The phase table keeps the recorded start/stop, elapsed time, the tools that
+  ran and the note per phase; skipped phases carry their reason, so a client can see what was not
+  done as clearly as what was.
 
 The topology is carried in every format: a Markdown table, an inline SVG in HTML with a PNG
 download, an embedded PNG in PDF and DOCX, the machine model in JSON, and a

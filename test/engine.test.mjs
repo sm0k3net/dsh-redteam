@@ -484,6 +484,7 @@ test('bundle export reuses the final report set, generates only missing formats,
     engine.setPhase(id, phase, { status: 'done' }, 'operator')
   }
 
+  await engine.signOff(id, { requiredFormats: ['md', 'html', 'json'], optionalFormats: [] }, 'operator')
   const completed = await engine.completeEngagement(id, { formats: ['md', 'html', 'json'] }, 'operator')
   assert.equal(completed.reports.length, 3)
   const stateAfterCompletion = engine.stateOf(id)
@@ -543,6 +544,7 @@ test('snapshot coverage is derived and persisted after report generation', async
   ]) {
     engine.setPhase(id, phase, { status: 'done' }, 'operator')
   }
+  await engine.signOff(id, { requiredFormats: ['md'], optionalFormats: [] }, 'operator')
   const completed = await engine.completeEngagement(id, { formats: ['md'] }, 'operator')
   assert.ok(completed.reports.length >= 1)
   const completedSnapshot = await engine.snapshot(id)
@@ -599,6 +601,7 @@ test('generateReport after FINAL reuses the final file set unless force is set',
     engine.setPhase(id, phase, { status: 'done' }, 'operator')
   }
   const formats = ['md', 'html', 'json', 'pdf', 'docx']
+  await engine.signOff(id, { requiredFormats: formats, optionalFormats: [] }, 'operator')
   await engine.completeEngagement(id, { formats }, 'operator')
   const finalFiles = engine.stateOf(id).report.files.map(entry => ({ id: entry.id, format: entry.format }))
   assert.equal(finalFiles.length, formats.length, 'all five final formats remain available')
@@ -657,10 +660,10 @@ test('verifyFinding confirms inline proof, applies once and never sets exploited
   assert.equal(first.verdict, 'confirmed')
   assert.ok(first.confidence > 0.5)
   assert.ok(first.checks.length > 0)
-  assert.equal(first.applied, true)
+  assert.equal(first.applied, false, 'machine verification never changes status')
+  assert.equal(first.reviewRequired, true)
   const stored = engine.stateOf(id).nodes.find(node => node.id === finding.id)
-  assert.equal(stored.status, 'verified')
-  assert.notEqual(stored.status, 'exploited')
+  assert.equal(stored.status, 'unverified')
   assert.equal(stored.meta.validation.length, 1)
 
   for (let index = 0; index < 7; index += 1) {
@@ -668,9 +671,20 @@ test('verifyFinding confirms inline proof, applies once and never sets exploited
   }
   const capped = engine.stateOf(id).nodes.find(node => node.id === finding.id)
   assert.equal(capped.meta.validation.length, 5, 'validation history is capped at 5')
-  assert.equal(capped.status, 'verified', 'a verified finding is not re-promoted')
-  assert.equal(capped.status === 'exploited', false)
-  assert.ok(engine.stateOf(id).nodes.some(node => node.type === 'fact' && /Verification/.test(node.title)))
+  assert.equal(capped.status, 'unverified', 'validation records do not grant verified status')
+  assert.ok(engine.stateOf(id).nodes.some(node => node.type === 'fact' && /Machine verification/.test(node.title)))
+
+  // Only an independent reviewer record may promote the finding.
+  const reviewed = engine.reviewFinding(id, {
+    findingId: finding.id,
+    reviewer: 'independent-reviewer',
+    verdict: 'supported',
+    rationale: 'Replayed the request against the same revision and reproduced the reflection.',
+    evidenceIds: ['ev-known'],
+  }, 'agent')
+  assert.equal(reviewed.status, 'verified')
+  assert.equal(reviewed.verificationProvenance, 'reviewer')
+  assert.equal(engine.stateOf(id).nodes.find(node => node.id === finding.id).status, 'verified')
 })
 
 test('verifyFinding refutes an encoded-only reflection without applying a status', () => {
@@ -1180,4 +1194,13 @@ test('tool argument sanitizer fixes dnsx/katana/httpx incompatibilities', () => 
   assert.ok(result.args.includes('-w'))
   assert.equal(engine.sanitizeToolArgsForTest('katana', ['-u', 'https://example.com', '-k']).args.includes('-k'), false)
   assert.equal(engine.sanitizeToolArgsForTest('httpx', ['-u', 'https://example.com', '-silent', '-v']).args.includes('-v'), false)
+})
+
+test('networkSweep refuses an unauthorized bare IP and does not mutate scope', async () => {
+  const sessionId = 'network-sweep-scope-test'
+  engine.startEngagement(sessionId, { name: 'Sweep scope', scope: { targets: ['127.0.0.1'] } }, 'operator')
+  engine.acceptRoe(sessionId, { confirmed: true }, 'operator')
+  const before = engine.stateOf(sessionId).engagement.scope.targets.slice()
+  await assert.rejects(() => engine.networkSweep(sessionId, { target: '8.8.8.8' }, {}, 'agent'), /outside the accepted engagement scope/)
+  assert.deepEqual(engine.stateOf(sessionId).engagement.scope.targets, before)
 })

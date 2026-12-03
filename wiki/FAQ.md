@@ -268,6 +268,41 @@ pending approvals but keeps findings and evidence. To erase a session completely
 `redteam/sessions/<session>.json` plus its optional directories; prefer a new session for a new
 client.
 
+### Who can mark a finding `verified` or `exploited`?
+
+Since 1.9.0, only `pentest_review_finding`. `pentest_verify` is advisory. A review needs an
+independent reviewer, a written rationale and — for `supported` — vault-resolvable evidence ids, and
+it binds the state revision, build digest and authorization revision so it cannot be replayed
+against a state or scope the reviewer never saw. A finding verified before 1.9.0 reads
+`legacy-unreviewed`. See [Coverage and review](Coverage-and-Review).
+
+### How do I prove coverage rather than list activity?
+
+`pentest_coverage_ledger` returns units keyed asset/service × role × control objective, each with a
+status, an evidence requirement and the revision it was assessed at. `evaluated` needs vault
+evidence or a successful run; recomputation merges, so re-running a scan or importing 300 endpoints
+cannot raise the percentage. `refresh: true` persists and audits it.
+
+### Can I analyse an uploaded APK, IPA or PDF without running it?
+
+Yes — `pentest_artifact_analyze` reads a file under `$DSH_HOME/redteam/artifacts/` and reports
+metadata, strings, URLs/domains/IPs/API paths, redacted secrets, mobile manifest details and
+follow-up intents. Nothing is executed or fetched, archives are inflated only within caps, and a
+secret leaves as a 4+2 character fingerprint. See [Artifact analysis](Artifact-Analysis).
+
+### Is OWASP ZAP allowed in SAFE mode?
+
+`baseline` is; `full` and `api` scan actively and are refused while the engagement is in `safe`. The
+operator must switch to DEFAULT. Every run is bounded by a readiness deadline, a 45-minute wall
+clock, a request budget and a rate limit, and it always attempts to stop ZAP. Alerts are
+observations, never findings.
+
+### Does a network sweep scan every address it resolves?
+
+No. The target and every discovered host are re-checked against the accepted scope; an address
+resolved from an in-scope domain that is not itself authorized comes back as a scope proposal and is
+never scanned. Caps: 128 hosts per call (default 24) and 200 top ports.
+
 ### What license applies?
 
 MIT. Bundled wordlists are compact derivatives of SecLists (MIT) and its upstream corpora; the

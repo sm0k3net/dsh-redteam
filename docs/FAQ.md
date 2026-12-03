@@ -259,6 +259,49 @@ a finding into the report without a stored record behind it. `pentest_verify` ad
 deterministic check: it reads already-captured evidence, returns `confirmed`, `refuted` or
 `inconclusive` with named checks, and can lift `unverified` to `verified` — never to `exploited`.
 
+## Who can mark a finding `verified` or `exploited`?
+
+Since 1.9.0, only `pentest_review_finding`. The verifier stays advisory; the review is the terminal
+record. It needs an independent reviewer (not the caller, not the finding author), a written
+rationale and — for a `supported` verdict — at least one evidence vault id that resolves. It also
+binds the state revision, the build digest and the authorization revision, so a review cannot be
+recorded against a state or a scope the reviewer never saw. A finding verified before 1.9.0 keeps
+its status but reads `legacy-unreviewed`.
+
+## How do I prove coverage instead of listing activity?
+
+`pentest_coverage_ledger` returns units keyed by asset/service × role × control objective, each
+with a status (`evaluated`, `blocked`, `skipped`, `unknown`, `not-applicable`), an evidence
+requirement and the revision it was assessed at. A unit is `evaluated` only with vault evidence or
+a successful tool run, and recomputation merges, so re-running a scan or importing 300 endpoints
+cannot raise the percentage. `refresh: true` persists and audits the derivation.
+
+## Can I analyse an uploaded APK, IPA or PDF without running it?
+
+Yes. `pentest_artifact_analyze` reads a file under `$DSH_HOME/redteam/artifacts/` and returns
+metadata, strings, URLs/domains/IPs/API paths, redacted secrets, mobile manifest details, archive
+entries, document properties and follow-up intents. It never executes, fetches or writes anything,
+archive entries are inflated only within caps, and a secret leaves as a 4+2 character fingerprint —
+never clear text. The report becomes JSON evidence and a fact.
+
+## Is ZAP safe to run in SAFE mode?
+
+`baseline` is. `full` and `api` perform active scanning and are refused while the engagement is in
+`safe` mode — the operator must move it to DEFAULT. Every run is bounded by a readiness deadline, a
+wall clock (45 min max), a request budget and a rate limit, and it always attempts to stop ZAP,
+including on error, timeout and cancellation. Alerts are observations, never findings.
+
+## Does a network sweep scan everything it resolves?
+
+No. The named CIDR/IP/domain must be in scope, and every discovered host is re-checked. An address
+resolved from an in-scope domain that is not itself authorized comes back as a scope proposal and
+is never scanned. Caps: 128 hosts per call (default 24) and 200 top ports.
+
+## Does the evidence bundle detect a tampered file?
+
+Yes. Packaging re-verifies each record's SHA-256, refuses a file whose bytes changed (reported in
+`mutated`) and lists a missing file in `missing`. The ZIP never ships unverified bytes silently.
+
 ## What are the three finding dimensions?
 
 Verification, exploitability and exploitation result — three independent claims that used to be
@@ -407,8 +450,9 @@ parsed during discovery is reused rather than overwritten, and no request is sen
 Yes, since 1.7.0. Every report carries a deterministic topology built from assets, scope zones,
 graph edges and linked findings (48 nodes/80 edges, truncation counted). HTML inlines the SVG with a
 PNG download, PDF and DOCX embed the PNG, JSON carries the model, and `<stem>-topology.svg` /
-`<stem>-topology.png` are written beside the report. It is a report figure; the interactive graph
-stays in the Assets tab.
+`<stem>-topology.png` are written beside the report. Since 1.9.0 there is also a zone × severity
+hit map and a Mermaid `<stem>-topology.mmd`. It is a report figure; the interactive graph stays in
+the Assets tab.
 
 ## Why do reports say `DEFAULT (full)` instead of `Standard`?
 

@@ -84,6 +84,13 @@ whether a rerun can answer it, and the tool performs the rerun with the repaired
 normal scope, approval and audit gates. The rerun record — original id, new id, corrections, exit
 code — is the coverage evidence the playbook asks for.
 
+Since 1.9.0 `second-opinion-verifier` also pairs with `pentest_review_finding`: the playbook's
+verdict record must be written as a reviewer record (reviewer, rationale, evidence ids, assessed
+revision/build) rather than prose, because that record is the only thing that can set
+`verified`/`exploited`. `evidence-integrity-qc` and `reporting-findings-quality` follow the same
+path, and the coverage playbooks (`web-scan-coverage`, `api-scan-coverage`, `network-scan-coverage`)
+can be summarised with `pentest_coverage_ledger` instead of a hand-counted table.
+
 ## Safety rules
 
 - Written authorization and accepted RoE before any active step.
@@ -91,5 +98,6 @@ code — is the coverage evidence the playbook asks for.
 - No worm, persistence, C2, mass exfiltration, credential dumping beyond authorized proof or
   destructive actions are included in the library.
 - Every finding needs evidence, a tool run, linked evidence or a validation record before
-  `verified`/`exploited`; otherwise it stays `unverified`.
+  `verified`/`exploited`; otherwise it stays `unverified`. Since 1.9.0 the terminal status also
+  needs an independent `pentest_review_finding` record with the evidence ids the reviewer used.
 - Leak/dark-web steps follow `docs/OSINT.md` legal and redaction rules.

@@ -165,6 +165,14 @@ renders what is in the snapshot.
   compliance mapping, remediation and retest registers, evidence register and gallery, audit
   appendix and the authorization disclaimer. The risk index and recommended SLAs are labelled
   as triage aids, not client-agreed values.
+- **Estate and quality (1.9.0):** an address/port inventory with role, zone, scope origin and
+  coverage per row; an artifact and dependency section fed by `pentest_artifact_analyze` and
+  `pentest_js_analyze`; a coverage/quality band with phase, WSTG, evidence and evaluated
+  percentages; and reviewer provenance (`verificationProvenance`, verdict, reviewer) on every
+  finding. A finding verified before 1.9.0 reads `legacy-unreviewed` until a review is recorded.
+- **Topology hit map:** zone × severity grid with intensity, node roles and semantic relations,
+  an inline SVG in HTML, an embedded PNG in PDF/DOCX, the model in JSON and a Mermaid
+  `flowchart LR` written as `<stem>-topology.mmd` beside the SVG/PNG.
 - **Export bundle (ZIP)** packs the reports, the whole evidence vault, the findings CSV/JSON, the
   engagement state, the audit trail and the tool-run log with `manifest.json` and
   `sha256sums.txt`. The archive is written under `$DSH_HOME/redteam/bundles/<session>/` and its
@@ -353,6 +361,17 @@ Two capabilities in one drawer:
   auth profile's headers are applied automatically; save a `cookie` profile for a form-login
   session to be assessed behind it.
 
+Two agent-driven extensions land in this drawer's results:
+
+- **JavaScript and page analysis** — `pentest_js_analyze` fetches the page you are testing and up to
+  20 in-scope scripts, then reports endpoints, comments, redacted secrets, missing SRI, mixed
+  content, framework fingerprints and vulnerable client-library versions. Observations appear as
+  facts and in the report's artifact/dependency section.
+- **OWASP ZAP** — `pentest_zap_scan` runs `baseline`, `full` or `api` inside the Kali container under
+  a readiness deadline, wall clock, request budget and rate limit. In SAFE mode only `baseline` is
+  accepted; `full` and `api` need the engagement in DEFAULT mode (operator-controlled). Alerts are
+  observations, not findings — review one and promote it through the graph yourself.
+
 ![Web test](images/browser-light.png)
 
 ### API test
@@ -398,8 +417,14 @@ Two capabilities in one drawer:
   `sha256sums.txt`. For the full project archive (reports, findings CSV and state too) use
   **Export bundle (ZIP)** in the Report tab or `pentest_export_bundle`.
 - **Add note:** record an observation that is not a tool output, optionally linked to a finding.
+- **Visual capture:** `pentest_capture_web_evidence` (or a browser screenshot) writes a full-page
+  PNG and a DOM snapshot into the vault and links both to a `Visual evidence` fact — the quickest
+  way to attach before/after proof to a finding.
 - Captures are automatic for executions, browser screenshots, HTTP exchanges, API inventories,
-  web assessments and OSINT results.
+  web assessments, artifact and JS analyses, ZAP runs and OSINT results.
+- **Integrity:** packaging re-verifies every record's SHA-256. A file modified after capture is
+  refused and named in the result (`mutated`), and a missing file is listed in `missing` — the ZIP
+  never ships unverified bytes silently.
 
 ![Evidence](images/evidence-light.png)
 
@@ -428,6 +453,46 @@ checks, confidence and missing proof. It sends no request. Results are kept in
 `finding.meta.validation` (last five) and rendered in every report format. `apply: true` promotes
 an `unverified` finding to `verified` only on a confirmed verdict; it never sets `exploited`.
 Rules cover CWE-78, 79, 89, 22, 352, 319, 693, 200, 918 and 601.
+
+### Coverage ledger
+
+`pentest_coverage_ledger` answers "what did we actually cover?" with units keyed by asset/service ×
+role × control objective. Each unit carries a status — `evaluated`, `blocked`, `skipped`, `unknown`,
+`not-applicable` — the evidence requirement (`vault-linked-evidence-or-successful-tool-run`), the
+linked evidence and tool runs, a reason and the revision it was assessed at.
+
+- A unit is `evaluated` only when vault evidence or a successful tool run backs it. A "done" intent
+  with no proof stays `unknown`; a refuted test turns the unit `blocked`.
+- Recomputation **merges**, so importing 300 endpoints or re-running the same scan cannot raise the
+  percentage. `firstAssessedAt` stays put.
+- The summary reports `total`, per-status counts and `evaluatedPercent`; the Report tab and every
+  report format show the same numbers.
+- `refresh: true` persists the derivation and audits `coverage_ledger_refreshed`. Reading without
+  `refresh` never mutates the engagement.
+
+### Review workflow
+
+Two tools, two different jobs. `pentest_verify` is **advisory**: it reads stored evidence and
+returns a machine verdict. `pentest_review_finding` is the **only** writer of `verified` and
+`exploited`, and it records a human-style independent review.
+
+A review needs:
+
+- a reviewer distinct from the caller and the finding author;
+- a written rationale — what was checked, against which evidence, and why the verdict follows;
+- for `supported`, at least one evidence vault id, every id resolvable;
+- optionally the assessed state revision, build digest and authorization revision. Pass them and a
+  mismatch is refused; omit them and the current values are bound to the record.
+
+Verdicts: `supported` sets `verified` (or `exploited` when explicitly requested with evidence),
+`refuted_in_context` returns the finding to `unverified`, and `inconclusive`/`needs_human_review`
+cannot promote — they also demote a finding a previous reviewer had promoted. The record appears in
+`state.reviews` (last 500), on the finding as `meta.review` plus `verificationProvenance`, and in
+the Audit tab as `finding_reviewed`.
+
+A finding verified before 1.9.0 keeps its status so old reports do not change, but it reads
+`legacy-unreviewed` — clearly not the product of an independent review. Re-review it if the client
+needs the provenance.
 
 ### Identity matrix
 
@@ -661,6 +726,27 @@ The full contract is [TEAM-WORKFLOW.md](TEAM-WORKFLOW.md); this is the operator'
 For the analysis phase, the doctrine in [VULN-ANALYSIS.md](VULN-ANALYSIS.md) defines the coverage
 profiles, the scan quality gate, the second-opinion verifier and the chaining rules the
 `web-api`, `vuln-verifier` and `exploit-researcher` lanes follow.
+
+### Artifact triage
+
+1. Put the sample under `$DSH_HOME/redteam/artifacts/` (the analysis refuses any other path).
+2. `pentest_artifact_analyze({ path: "<name>", md5: true })`.
+3. Read the report: kind, metadata, strings, URLs/domains/IPs/API paths, secrets as fingerprints,
+   mobile manifest details, archive entries, risk flags and follow-up intents. The JSON is in the
+   evidence vault and the fact is in the graph.
+4. Pick a follow-up intent (for example "enumerate the API paths on the owning host") and run it as
+   a normal scoped task. The sample itself never executes.
+
+### Coverage and sign-off
+
+1. Work the phases normally; every test that matters should leave evidence or a successful run.
+2. `pentest_coverage_ledger({ refresh: true })` and read the summary. Anything `unknown` needs a
+   test or an explicit `not-applicable` decision; anything `blocked` needs a reason.
+3. For each finding you intend to deliver, run `pentest_verify` first, then record an independent
+   `pentest_review_finding` with the evidence ids you actually used.
+4. Generate the report. The inventory, coverage band and reviewer provenance are already in it.
+5. Close with `pentest_complete_engagement` only when the non-reporting phases are done or skipped
+   with a reason — closure still refuses an open phase.
 
 ### Closing an engagement
 

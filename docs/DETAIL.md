@@ -272,17 +272,19 @@ returned to the browser and never appear in tool output or the audit trail.
 `pentest_privesc`, `pentest_shell`, `pentest_exploit_campaign`, `pentest_save_scope`,
 `pentest_scope_enrich`, `pentest_passive_recon`, `pentest_scan`, `pentest_api_spec`,
 `pentest_deep_campaign`, `pentest_rerun_failed`, `pentest_auth_set`, `pentest_auth_login`,
-`pentest_auth_clear`, `pentest_api_import`, `pentest_api_endpoints`
+`pentest_auth_clear`, `pentest_api_import`, `pentest_api_endpoints`,
+`pentest_artifact_analyze`, `pentest_js_analyze`, `pentest_zap_scan`, `pentest_network_sweep`,
+`pentest_capture_web_evidence`, `pentest_review_finding`, `pentest_coverage_ledger`
 
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
-## Verification (1.8.0)
+## Verification (1.9.0)
 
-Version 1.8.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
-baseline and the 1.8 test suite is the automated evidence for this release:
+Version 1.9.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.9 test suite is the automated evidence for this release:
 
-- installation and activation, all 66 `pentest_*` tools registered and reachable;
+- installation and activation, all 73 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
@@ -310,7 +312,21 @@ baseline and the 1.8 test suite is the automated evidence for this release:
 - a deep campaign over a lab domain that discovers, probes, assesses and records coverage and
   incomplete steps in `deepCampaign`;
 - a report in every format carrying the attack-surface topology, with `<stem>-topology.svg`/`.png`
-  beside it.
+  and `<stem>-topology.mmd` beside it, plus the address inventory, artifact/dependency section,
+  coverage/quality band and reviewer provenance;
+- a static artifact triage of a ZIP/OOXML and an APK-shaped fixture: no process, redacted secrets,
+  bounded indicators, JSON evidence and a fact;
+- a bounded page/script analysis of a fixture site returning endpoints, comments, missing SRI,
+  mixed content and a version-range advisory, with the observations stored as facts;
+- a ZAP run against the fake adapter in all three modes: plan, readiness, parse, alert
+  deduplication, a required-step failure that still stops ZAP, and cancellation;
+- a network sweep against a fake executor: one CIDR ping sweep, in-scope hosts only, an
+  out-of-scope resolved address returned as a proposal and never scanned;
+- an independent review that promotes a finding to `verified` with vault evidence and a second
+  review refused as stale after the revision advanced;
+- a coverage ledger recomputed three times with the same units: the evaluated count does not grow,
+  `firstAssessedAt` is unchanged, and an imported endpoint does not add a unit;
+- a tampered evidence file refused by the bundle and reported in `mutated`.
 
 The 1.2 automated suite additionally exercises deterministic verification of a stored finding
 (`pentest_verify`, confirmed verdict, checks and optional `unverified → verified` promotion), an
@@ -335,6 +351,14 @@ dnsx, katana and httpx incompatibilities, and the Russian topology accessibility
 plural forms. Registration is asserted at 66 tools
 and every definition still declares a schema and output contract; the recovery handler itself is
 covered by those contracts, and a live rerun against a real failed run is the next test to add.
+
+The 1.9 suite adds nine files and 69 of the cases: `artifact-analysis` (14), `js-analysis` (9),
+`zap` (15), `trust-record` (15), `disclosures` (1), `tool-adaptation` (2), `phases-report-ui` (4),
+`report-visuals` (4) and `team-kanban-ui` (5). Registration is now asserted at 73 tools; the
+coverage ledger, review record, store compare-and-swap, evidence-bundle integrity and the new
+report/topology models are each covered at the contract level. A live ZAP scan and a real
+network sweep remain manual verification steps — the fake-adapter and fake-executor tests pin the
+behaviour they must have.
 
 The 1.6 automated suite adds the composite surface: the OpenAPI builder turns two stored discovery
 endpoints into `/api/items/{id}` and `/api/login` with the method preserved per path, the 59-tool
@@ -372,7 +396,7 @@ cannot resolve, the exploitation loop caps rounds and attempts per candidate and
 tool output, and the OSINT results board renders snapshot facts with empty states and no
 invented fields.
 
-Automated checks: `node --test test/*.test.mjs` runs **882 cases (881 passing, 0 failing, 1
+Automated checks: `node --test test/*.test.mjs` runs **964 cases (963 passing, 0 failing, 1
 environment-dependent skip)** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`; the Chromium
 browser flow passed on the final run and skips instead when its external demo target is
 unreachable, and CI rebuilds

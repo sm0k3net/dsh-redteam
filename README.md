@@ -8,8 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tools](https://img.shields.io/badge/agent%20tools-66-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-882%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tools](https://img.shields.io/badge/agent%20tools-73-2f855a.svg)](docs/TOOLS.md)
+[![Tests](https://img.shields.io/badge/tests-963%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 [![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
@@ -24,7 +24,7 @@
 ---
 
 `dsh-redteam` turns DeepSeek Harness into an operator-controlled penetration-testing
-workbench. The agent gets 66 `pentest_*` tools; you get a native right-sidebar panel that
+workbench. The agent gets 73 `pentest_*` tools; you get a native right-sidebar panel that
 shows the engagement as it happens — phases, findings, command output, approvals, evidence
 and the final report. Both halves read and write the same store, so nothing the agent does is
 invisible and nothing you approve is unrecorded.
@@ -238,7 +238,8 @@ page and out of the state file:
   reputation and blacklist signals, source badges, graph connections and confidence, rendered
   only from recorded data.
 - **Evidence vault** — hashed, write-once captures with a browser, filters, per-file download,
-  a vault-only ZIP package and a full engagement bundle that adds reports, findings and state.
+  a vault-only ZIP package and a full engagement bundle that adds reports, findings and state. A
+  bundle re-verifies every record's SHA-256 and refuses a file modified after capture.
   Every record is secret-scrubbed before it is written — authorization headers, password/token
   assignments, AWS keys, private-key blocks and JWTs — and so is every finding field.
 - **Reports** — Markdown, self-contained HTML with embedded screenshots, JSON, PDF (embedded
@@ -246,9 +247,37 @@ page and out of the state file:
   slide outline; English and Russian; executive dashboard, CVSS breakdown, deterministic
   validation, remediation and retest registers, evidence gallery, tool inventory and an
   attack-surface topology (inline SVG in HTML, embedded PNG in PDF/DOCX, model in JSON, SVG/PNG
-  companions beside the file); the internal process record ships separately in the bundle. `pentest_report` yields a draft,
+  companions beside the file); an address/port inventory, an artifact and dependency section,
+  a coverage/quality band, reviewer provenance per finding and a zone × severity hit map with a
+  Mermaid flowchart; the internal process record ships separately in the bundle. `pentest_report` yields a draft,
   `pentest_complete_engagement` refuses to finish while phases are open and produces the final
   set; `pentest_export_bundle` packs every artefact into one deterministic ZIP.
+
+### Evidence, coverage and review
+
+- **Artifact analysis** — `pentest_artifact_analyze` triages APK/IPA/PDF/OOXML/ZIP/HTML/JS/CSS/
+  config files under `$DSH_HOME/redteam/artifacts/` without executing them: metadata, strings,
+  URLs/domains/IPs/API paths, redacted secrets, mobile manifest details and follow-up intents. The
+  report is JSON evidence plus a fact, and `state.artifacts` keeps the newest 100 rows.
+- **JavaScript and page analysis** — `pentest_js_analyze` fetches one in-scope page and up to 20
+  in-scope scripts (bounded), then reports endpoints, comments, redacted secrets, missing SRI,
+  mixed content, framework fingerprints and vulnerable client-library versions. Observations
+  become facts; dependencies merge into a capped component list.
+- **Bounded ZAP** — `pentest_zap_scan` runs `baseline`, `full` or `api` through the Kali container
+  with a readiness deadline, wall clock, request budget and rate limit, and always stops ZAP.
+  Alerts are observations, never auto-verified findings; active modes are refused in SAFE mode.
+- **Network sweep** — `pentest_network_sweep` turns an in-scope CIDR, IP or domain into live hosts
+  and a bounded `-sV` scan (128 hosts / 200 top ports), writing IP assets and port facts. An
+  address that is not itself authorized becomes a scope proposal, never a scan.
+- **Visual evidence capture** — `pentest_capture_web_evidence` writes a full-page PNG and a DOM
+  snapshot into the vault, linked to a fact, and always closes its browser session.
+- **Coverage ledger** — `pentest_coverage_ledger` counts units keyed by asset/service + role +
+  control objective with `evaluated`/`blocked`/`skipped`/`unknown`/`not-applicable` and an evidence
+  requirement. Recomputation merges, so repeated runs or imported endpoints cannot inflate the
+  evaluated count; `refresh: true` persists the derivation.
+- **Independent review** — `pentest_review_finding` is the only action that can set a finding to
+  `verified` or `exploited`. It requires an independent reviewer, a rationale and vault evidence,
+  and is refused when the assessed revision, build digest or authorization has changed.
 
 ## Gallery
 
@@ -264,9 +293,13 @@ page and out of the state file:
 |---|---|
 | ![OSINT](docs/images/osint-light.png) | ![API](docs/images/api-light.png) |
 
-| Browser session | Report |
+| Browser session | Report (1.9.0) |
 |---|---|
-| ![Browser](docs/images/browser-light.png) | ![Report](docs/images/report-light.png) |
+| ![Browser](docs/images/browser-light.png) | ![Report](docs/images/report-19-light.png) |
+
+| Risk posture and hit map (1.9.0) | OSINT report (1.9.0) |
+|---|---|
+| ![Risk posture](docs/images/report-risk-19-light.png) | ![OSINT report](docs/images/osint-report-19-light.png) |
 
 Dark theme, Russian UI and narrow-sidebar layouts are in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
 
@@ -353,16 +386,19 @@ Activity and Audit trails as it happens.
 
 ## Agent tools
 
-66 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
+73 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
 `add_goal`, `add_intent`, `add_fact`, `add_asset`, `add_finding`, `set_phase`,
 `update_engagement`, `complete_engagement`), execution (`exec`, `rerun_failed`, `setup_toolbox`,
 `tool_inventory`, `install_tool`, `remove_tool`, `tool_search`), wordlists (`wordlists`,
 `resolve_wordlist`, `enhance_wordlist`, `wordlist_feedback`, `wordlist_adapt`), web & API
-(`browser`, `web_assess`, `api_discover`, `api_request`, `api_fuzz`, `api_import`,
-`api_endpoints`, `auth_set`, `auth_login`, `auth_clear`, `nuclei`), evidence (`evidence_list`,
-`evidence_add`, `evidence_get`, `evidence_package`, `export_bundle`, `attach_evidence`), knowledge and
-governance (`skills`, `osint`, `osint_enrich`, `osint_report`, `methodology`, `report`, `approvals`, `audit`), assurance and team
-(`verify`, `identity`, `oob`, `sarif`, `retest`, `plan`, `team`, `exploitation`, `privesc`, `shell`, `exploit_campaign`, `save_scope`, `scope_enrich`, `passive_recon`, `scan`, `api_spec`, `deep_campaign`).
+(`browser`, `web_assess`, `js_analyze`, `zap_scan`, `network_sweep`, `api_discover`,
+`api_request`, `api_fuzz`, `api_import`, `api_endpoints`, `auth_set`, `auth_login`, `auth_clear`,
+`nuclei`), evidence (`evidence_list`, `evidence_add`, `evidence_get`, `evidence_package`,
+`export_bundle`, `attach_evidence`, `capture_web_evidence`, `artifact_analyze`), knowledge and
+governance (`skills`, `osint`, `osint_enrich`, `osint_report`, `methodology`, `report`, `approvals`,
+`audit`), assurance and team (`verify`, `review_finding`, `coverage_ledger`, `identity`, `oob`,
+`sarif`, `retest`, `plan`, `team`, `exploitation`, `privesc`, `shell`, `exploit_campaign`,
+`save_scope`, `scope_enrich`, `passive_recon`, `scan`, `api_spec`, `deep_campaign`).
 
 Every tool: parameters, effects and safety class are documented in
 [docs/TOOLS.md](docs/TOOLS.md).
@@ -415,12 +451,13 @@ index.js              Host entry: composition, doctrine, lifecycle
 client.js             Generated client artifact (built from src-client/)
 src-client/           Client sources, concatenated by scripts/build-client.mjs
 lib/host/             Store, engine, Kali, wordlists, OSINT, skills, methodology,
-                      browser, web/API testing, evidence, reports, DOCX/PDF, bundle, i18n,
-                      verifiers, identity, OOB, planner, team, SARIF, retest
+                      browser, web/API testing, artifact/JS analysis, ZAP, evidence, reports,
+                      DOCX/PDF, bundle, i18n, verifiers, identity, OOB, planner, team,
+                      SARIF, retest, coverage ledger and review records
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 882 node:test cases (881 pass, 1 environment-dependent skip)
+test/                 963 node:test cases (963 pass, 1 environment-dependent skip)
 ```
 
 The architecture, module contracts and data model are in
@@ -433,7 +470,7 @@ The architecture, module contracts and data model are in
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Requirements, install, upgrade, uninstall, Docker access |
 | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end, including auth profiles, API import and the deep campaign |
-| [docs/TOOLS.md](docs/TOOLS.md) | The 66 agent tools with parameters and effects |
+| [docs/TOOLS.md](docs/TOOLS.md) | The 73 agent tools with parameters and effects |
 | [docs/PRIVESC.md](docs/PRIVESC.md) | Privilege-escalation checks, tools, delegation and evidence |
 | [docs/SHELLS.md](docs/SHELLS.md) | Authorized shell, listener, shellcoding and cleanup planning |
 | [docs/EXPLOIT-OPS.md](docs/EXPLOIT-OPS.md) | Parallel exploit campaign, fuzzing, PoC build and run/adapt lanes |
@@ -450,11 +487,11 @@ The architecture, module contracts and data model are in
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Symptoms and fixes |
 | [docs/FAQ.md](docs/FAQ.md) | Short answers |
 | [docs/DETAIL.md](docs/DETAIL.md) | The technical verification record and capability detail |
-| [Wiki](https://github.com/sm0k3net/dsh-redteam/wiki) | Task-oriented guides and recipes |
+| [Wiki](https://github.com/sm0k3net/dsh-redteam/wiki) | Task-oriented guides and recipes, including [artifact analysis](https://github.com/sm0k3net/dsh-redteam/wiki/Artifact-Analysis) and [coverage and review](https://github.com/sm0k3net/dsh-redteam/wiki/Coverage-and-Review) |
 | [Website](https://sm0k3net.github.io/dsh-redteam/) | Project site, screenshots and the filterable [resource catalogue](https://sm0k3net.github.io/dsh-redteam/resources.html) |
 | [Guides](https://sm0k3net.github.io/dsh-redteam/guides/) | The 13-chapter field manual: install, scope, run, exploit, evidence, reports, bundle, team |
 | [docs/RESOURCES.md](docs/RESOURCES.md) | Every wordlist, tool, connector and methodology source in one tracked catalogue |
-| [RELEASE-NOTES-1.8.0.md](RELEASE-NOTES-1.8.0.md) | What changed in this release, with verification and known limitations |
+| [RELEASE-NOTES-1.9.0.md](RELEASE-NOTES-1.9.0.md) | What changed in this release, with verification and known limitations |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## Contributing

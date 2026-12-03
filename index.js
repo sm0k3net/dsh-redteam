@@ -50,6 +50,8 @@ const PLUGIN_ID = 'dsh-redteam'
 export function apply(ctx, config = {}) {
   const settings = {
     defaultMode: config.defaultMode === 'safe' ? 'safe' : 'default',
+    // Optional second gate on the action route. Empty keeps same-origin only.
+    operatorToken: String(config.operatorToken ?? '').trim().slice(0, 200),
     dockerBin: String(config.dockerBin ?? 'docker'),
     containerName: String(config.containerName ?? 'dsh-redteam-kali'),
     image: String(config.image ?? 'kalilinux/kali-rolling'),

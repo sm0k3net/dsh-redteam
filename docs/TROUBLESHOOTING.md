@@ -596,6 +596,84 @@ kill path calls `killRemote` to terminate the process tree inside the container.
 still shows as running, `docker exec dsh-redteam-kali ps aux` to confirm and
 `docker restart dsh-redteam-kali` as a last resort; the state marks the run killed.
 
+## ZAP is missing, never becomes ready, or the scan is refused
+
+- **`zap.sh` not found.** The runner probes `/usr/share/zaproxy/zap.sh`, `/zap/zap.sh` and
+  `/usr/bin/zaproxy` inside the container. Install the package (`pentest_install_tool` with
+  `zaproxy`) or use the official ZAP image path. The error names the probed paths.
+- **Readiness timeout.** ZAP is a JVM application; a cold start can exceed the default readiness
+  window on a small host. Raise `timeoutMinutes` (max 45) and check
+  `docker logs dsh-redteam-kali` for a port clash — the runner uses 8090 (web/spa) and 8091 (api).
+- **`Active ZAP scans require operator approval in SAFE mode`.** That is the mode gate working:
+  `full` and `api` scan actively and are refused while the engagement is in `safe`. The operator
+  must switch to DEFAULT; there is no per-call approval for an active scan.
+- **A run fails but ZAP is still running.** The stop path runs in a `finally` and is best-effort; if
+  a container was restarted mid-scan, confirm with `ps aux | grep zap` and `pkill -f zap.sh` inside
+  the container. The state records the run and its digest for the evidence trail.
+- **Fewer alerts than expected.** A `baseline` run is passive; install and configure the target or
+  use `full` in DEFAULT mode. Alerts are observations — validate before promoting one to a finding.
+
+## Artifact analysis refuses a path or reports less than expected
+
+- **`Artifact analysis is restricted to the red-team artifacts directory.`** Copy the sample to
+  `$DSH_HOME/redteam/artifacts/` first. The path is real-path compared, so a symlink out of the
+  directory is refused too.
+- **`artifact exceeds the 64 MiB analysis cap`.** Split or extract the sample; the cap protects the
+  Host process.
+- **Packed or encrypted content.** A packed APK or an encrypted PDF is reported as such with the
+  strings that were readable; nothing is unpacked dynamically. Report the limitation rather than
+  guessing.
+- **Secrets look truncated.** That is deliberate: the report carries a 4-character prefix and a
+  2-character suffix so an operator can confirm a match without the report becoming a credential
+  store.
+- **An unruly string in the report.** Treat every extracted string as untrusted data; the agent
+  does not follow it, and the report labels it as observed content.
+
+## `pentest_js_analyze` found nothing, or skipped a script
+
+- Only in-scope URLs are fetched; an off-scope script or redirect target is skipped by design and
+  is not an error. Add the host/CDN to the scope if it is genuinely part of the application.
+- Caps: 2 MiB HTML, 20 scripts, 1 MiB per script, 4 MiB total. A large bundle stream is truncated;
+  analyse the page in smaller parts.
+- A version advisory means "the installed version is in the affected range", not "exploitable
+  here". Validate the behaviour before creating a finding.
+
+## A network sweep returns proposals instead of hosts
+
+- `proposals` holds addresses that are not themselves in the accepted scope, including an IP
+  resolved from an in-scope domain. Add the address/CIDR in the Scope drawer (the operator owns
+  that decision) and run the sweep again. A proposal is never scanned.
+- A `/24` or larger CIDR can exceed the host cap (128 per call, default 24). Raise `maxHosts` or
+  sweep in smaller blocks; each call stays auditable.
+- The sweep is service discovery, not a vulnerability scan. Follow it with `pentest_scan`, nuclei
+  or ZAP for depth.
+
+## A review is refused as stale, or the ledger does not move
+
+- **`Stale review revision` / `Stale review build` / `Stale review authorization`.** The state,
+  bundle or scope changed after the reviewer read it. Re-read the finding and the evidence and
+  review again; passing the old revision is exactly what the guard is for.
+- **`A supported review needs at least one evidence vault id`.** Capture or attach evidence first;
+  a rationale alone is not verification. An unknown evidence id is refused rather than ignored.
+- **The coverage ledger stays at the same percentage.** That is the merge working: a duplicate unit
+  is updated, not added. Look at the per-status counts and the `reason` on `unknown`/`blocked`
+  units; a "done" intent without evidence will never become `evaluated`.
+- **A finding verified before 1.9.0 shows `legacy-unreviewed`.** Record a review if the client
+  needs the provenance; the historical status itself is not rewritten.
+
+## The action route answers 401 or 403
+
+- **403 `untrusted origin`.** A mutating request must carry an `Origin` header that matches the
+  request `Host`. A reverse proxy that strips `Origin` will trigger this; forward the header.
+- **401 `operator token required`.** `operatorToken` is set in the plugin config, so the panel (or
+  script) must send `x-dsh-operator-token`. Unset the key to return to same-origin-only checking.
+
+## `pentest_export_bundle` reports `mutated` or `missing`
+
+An evidence file changed after capture or disappeared from the vault. The bundle is right to refuse
+it: restore the original from your backup, or re-capture the evidence. Do not hand-edit an evidence
+file — its SHA-256 is the proof.
+
 ## Collect diagnostics
 
 Attach these to an issue; they answer most questions without a round trip.

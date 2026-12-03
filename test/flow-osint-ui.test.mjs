@@ -231,7 +231,7 @@ test('OSINT falls back to OSINT facts without inventing results, and reports emp
   assert.equal(relations[0].id, 'f1')
 })
 
-test('OSINT tab renders cards, filters and a stable empty state', () => {
+test('OSINT dashboard renders metrics, target/source/relationship tables and a stable empty state', () => {
   const stub = makeReact()
   new Function('RT', osintSource)(stub.RT)
   const snapshot = {
@@ -240,8 +240,9 @@ test('OSINT tab renders cards, filters and a stable empty state', () => {
         { id: 'r1', target: '203.0.113.10', kind: 'ip', sources: [{ name: 'RDAP', at: '2026-01-01T00:00:00Z' }], confidence: 0.9, reputation: { malware: 0, blacklists: 1, score: 12 } },
         { id: 'r2', target: 'example.com', kind: 'domain', sources: [{ name: 'crt.sh', at: '2026-01-01T00:00:00Z' }], confidence: 0.8 },
       ],
+      lastLookups: [{ service: 'RDAP', query: '203.0.113.10', at: '2026-01-01T00:00:00Z', facts: 1, ok: true }],
     },
-    nodes: [],
+    nodes: [{ id: 'fi1', type: 'finding', title: 'Missing header', asset: 'example.com' }],
     edges: [],
   }
   const tree = stub.render(stub.RT.components.OsintResults, {
@@ -249,19 +250,112 @@ test('OSINT tab renders cards, filters and a stable empty state', () => {
     lang: 'en',
     onOpenServices() {},
     onReload() {},
+    onOpenNode() {},
   })
-  assert.equal(collect(tree, (entry) => entry.props && entry.props.className === 'rt-osint-card').length, 2)
+  assert.equal(collect(tree, (entry) => entry.props && entry.props['data-rt-osint-target']).length, 2)
   assert.equal(collect(tree, (entry) => entry.props && entry.props.className === 'rt-osint-filter').length, 3)
+  assert.equal(collect(tree, (entry) => entry.props && entry.props['data-rt-osint-source']).length, 2)
+  assert.ok(collect(tree, (entry) => entry.props && entry.props.className === 'rt-osint-metric').length >= 6)
+  const tables = collect(tree, (entry) => entry.type === 'table')
+  assert.ok(tables.length >= 3, 'targets, sources and relationships tables are separate')
   const body = text(tree)
   assert.ok(body.includes('203.0.113.10'))
   assert.ok(body.includes('example.com'))
+  assert.ok(body.includes('Relationships'))
+  assert.ok(body.includes('Last seen'))
 
   const empty = stub.render(stub.RT.components.OsintResults, {
     snapshot: { osint: { results: [], services: [] }, nodes: [] },
     lang: 'en',
   })
   assert.ok(text(empty).includes('No OSINT results yet'))
-  assert.equal(collect(empty, (entry) => entry.props && entry.props.className === 'rt-osint-card').length, 0)
+  assert.equal(collect(empty, (entry) => entry.props && entry.props['data-rt-osint-target']).length, 0)
+})
+
+test('OSINT dashboard merges same-target sources and marks discovered assets NEW', () => {
+  const stub = makeReact()
+  new Function('RT', osintSource)(stub.RT)
+  const snapshot = {
+    updatedAt: '2026-12-02T10:00:00Z',
+    osint: {
+      results: [{
+        id: 'r1', target: '203.0.113.10', kind: 'ip', sources: [{ name: 'ipinfo', at: '2026-12-02T07:00:00Z' }],
+        attributes: [{ label: 'Organisation', value: 'Example ISP' }], confidence: 0.8,
+      }],
+    },
+    nodes: [
+      { id: 'f1', type: 'fact', title: 'ASN', detail: 'AS64500', asset: '203.0.113.10', confidence: 0.95, createdAt: '2026-12-02T08:00:00Z', meta: { service: 'team-cymru', query: '203.0.113.10', asn: 64500 } },
+      { id: 'a1', type: 'asset', title: 'api.example.com', asset: 'api.example.com', createdAt: '2026-12-02T09:00:00Z', meta: { origin: 'discovered', source: 'subfinder' } },
+    ],
+  }
+  const model = stub.RT.osintModel.collect(snapshot)
+  const ip = model.items.find((item) => item.target === '203.0.113.10')
+  assert.deepEqual(ip.sources.map((source) => source.name).sort(), ['ipinfo', 'team-cymru'])
+  assert.ok(ip.sources.some((source) => source.at === '2026-12-02T07:00:00Z'))
+  assert.ok(ip.factIds.includes('f1'))
+  assert.equal(ip.asn, 64500)
+  assert.equal(ip.confidence, 0.95, 'the higher confidence survives the merge')
+  const discovered = model.items.find((item) => item.target === 'api.example.com')
+  assert.equal(discovered.newlyDiscovered, true)
+  assert.equal(model.newDiscoveries.length, 1)
+  assert.equal(model.metrics.sources, 3, 'ipinfo, team-cymru and the discovery source are counted')
+})
+
+test('OSINT detail modal exposes sources, evidence, relations, attributes and raw metadata', () => {
+  const stub = makeReact()
+  new Function('RT', osintSource)(stub.RT)
+  const snapshot = {
+    evidence: [{ id: 'ev-1', title: 'HTTP capture', kind: 'http', at: '2026-12-02T09:00:00Z', asset: 'example.com' }],
+    nodes: [{ id: 'fi1', type: 'finding', title: 'Missing SRI', asset: 'example.com', status: 'open' }],
+  }
+  const model = stub.RT.osintModel.collect({
+    osint: {
+      results: [{
+        id: 'r1', target: 'example.com', kind: 'domain', asn: 64500, country: 'BY', isp: 'Example ISP',
+        sources: [{ name: 'crt.sh', url: 'https://crt.sh/', at: '2026-12-02T07:00:00Z' }],
+        confidence: 0.85, updatedAt: '2026-12-02T07:00:00Z',
+        attributes: [{ label: 'Registrar', value: 'Example Registrar' }],
+        factIds: ['f-ct'], origin: 'discovered', newlyDiscovered: true,
+      }],
+    },
+    nodes: snapshot.nodes,
+  })
+  const item = model.items[0]
+  const tree = stub.render(stub.RT.osintModel.detail, {
+    item, snapshot, lang: 'en', onClose() {}, onOpenNode() {},
+  })
+  const sections = collect(tree, (entry) => entry.props && entry.props.className === 'rt-osint-section')
+  assert.ok(sections.length >= 6)
+  const body = text(tree)
+  assert.ok(body.includes('crt.sh'))
+  assert.ok(body.includes('HTTP capture'))
+  assert.ok(body.includes('Missing SRI'))
+  assert.ok(body.includes('Registrar'))
+  assert.ok(body.includes('Linked facts'))
+  const dialog = collect(tree, (entry) => entry.props && entry.props.role === 'dialog')[0]
+  assert.ok(dialog, 'detail is a modal dialog')
+  assert.equal(dialog.props['aria-modal'], 'true')
+  const raw = collect(tree, (entry) => entry.type === 'pre')[0]
+  assert.ok(raw && raw.children.join('').includes('example.com'))
+})
+
+test('OSINT source aliases collapse into one health row with merged timestamps', () => {
+  const stub = makeReact()
+  new Function('RT', osintSource)(stub.RT)
+  const model = stub.RT.osintModel.collect({
+    osint: {
+      results: [{ id: 'r1', target: 'example.com', kind: 'domain', sources: [{ name: 'crt.sh', at: '2026-12-02T07:00:00Z' }] }],
+      lastLookups: [{ service: 'crtsh', query: 'example.com', at: '2026-12-02T08:00:00Z', facts: 1, ok: true }],
+    },
+    nodes: [{ id: 'f1', type: 'fact', title: 'CT', asset: 'example.com', createdAt: '2026-12-02T09:00:00Z', meta: { service: 'crtsh', query: 'example.com', certificates: 2 } }],
+  })
+  assert.equal(model.sources.length, 1, 'crt.sh and crtsh are one provider')
+  assert.equal(model.sources[0].name, 'crt.sh')
+  assert.equal(model.sources[0].lastAt, '2026-12-02T09:00:00Z')
+  assert.equal(model.sources[0].lookups, 1)
+  const item = model.items.find((entry) => entry.target === 'example.com')
+  assert.equal(item.sources.length, 2, 'both observations keep their own timestamp')
+  assert.ok(item.sources.every((source) => source.name.toLowerCase().replace(/[^a-z]/g, '') === 'crtsh'))
 })
 
 test('the OSINT tab is registered after Assets and core carries its layout CSS', () => {

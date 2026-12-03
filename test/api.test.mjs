@@ -363,7 +363,7 @@ test('action forwards operator calls, bounds and redacts the result, and returns
   assert.equal(calls.snapshot, 1)
 })
 
-test('action accepts a local curl POST without an Origin header', async () => {
+test('action rejects a POST without an Origin header', async () => {
   const { engine, calls } = defaultEngine()
   const { route } = build(engine)
   const response = await call(
@@ -375,9 +375,9 @@ test('action accepts a local curl POST without an Origin header', async () => {
       body: JSON.stringify({ sessionId: SESSION, action: 'addGoal', payload: {} }),
     }),
   )
-  assert.equal(response.status, 200)
-  assert.equal(response.json().ok, true)
-  assert.equal(calls.action[0][1], 'addGoal')
+  assert.equal(response.status, 403)
+  assert.equal(response.json().ok, false)
+  assert.equal(calls.action.length, 0)
 })
 
 test('action forwards the AI wordlist action names unchanged', async () => {

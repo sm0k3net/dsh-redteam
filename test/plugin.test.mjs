@@ -51,7 +51,7 @@ test('the host entry activates against the minimum services', async () => {
   assert.deepEqual(module.inject.sort(), ['tools', 'webServer'])
   const { ctx, routes, tools } = fakeContext()
   module.apply(ctx, { defaultMode: 'safe', containerName: 'dsh-redteam-kali' })
-  assert.equal(tools.size, 66)
+  assert.equal(tools.size, 73)
   assert.ok(routes.has('/dsh-redteam/state'))
   assert.ok(routes.has('/dsh-redteam/action'))
   assert.ok(routes.has('/dsh-redteam/report'))
@@ -150,7 +150,7 @@ async function postAction(routes, body) {
     pluginRequest({
       method: 'POST',
       url: '/dsh-redteam/action',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', origin: 'http://localhost:3080', host: 'localhost:3080' },
       body: JSON.stringify(body),
     }),
     response,

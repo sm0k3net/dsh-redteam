@@ -451,7 +451,10 @@ test('Report keeps one sticky Generate action whenever the engagement is open', 
     completion: { complete: true },
     report: { final: true, lastId: 'e1.md', formats: ['md'] },
   }))
-  assert.equal(findAll(done, node => node.props && node.props['data-rt-report'] === 'generate').length, 0, 'completed engagements do not offer a second final run')
+  const doneGenerate = findAll(done, node => node.props && node.props['data-rt-report'] === 'generate')
+  assert.equal(doneGenerate.length, 1, 'Generate stays visible on a completed engagement')
+  assert.equal(doneGenerate[0].props.disabled, true, 'completed engagements lock a second final run')
+  assert.equal(doneGenerate[0].props.title, 'report.finalReadyHint', 'the disabled control explains the lock')
   assert.equal(findAll(done, node => node.props && node.props['data-rt-report'] === 'locked').length, 1, 'the locked state explains finality')
   assert.equal(findAll(done, node => node.props && node.props['data-rt-report'] === 'final-ready').length, 1, 'the final banner stays visible')
 

@@ -449,3 +449,136 @@ test('Russian OSINT report localizes headings and html lang', () => {
   assert.match(md, /Сводка/)
   assert.match(md, /Ограничения/)
 })
+
+test('same-target CT sources keep both crt.sh and Cert Spotter provenance', () => {
+  const model = buildOsintReportModel({
+    updatedAt: AT,
+    engagement: { id: 'RT-CT', scope: { targets: ['example.com'], cidrs: [], domains: ['example.com'], exclusions: [] }, roe: { accepted: true } },
+    results: [
+      { id: 'crtsh', query: 'example.com', data: { certificates: 2, uniqueNames: 3, names: ['www.example.com', 'api.example.com'], issuers: { 'CA One': 2 } } },
+      { id: 'certspotter', query: 'example.com', data: { certificates: 3, uniqueNames: 4, names: ['api.example.com', 'dev.example.com'], issuers: { 'CA Two': 3 } } },
+    ],
+  })
+  const domain = model.domains.find((entry) => entry.domain === 'example.com')
+  assert.equal(domain.certificates.count, 3, 'the aggregate never double-counts mirrored CT rows')
+  assert.deepEqual(Object.keys(domain.certificates.bySource).sort(), ['certspotter', 'crtsh'])
+  assert.equal(domain.certificates.bySource.crtsh.count, 2)
+  assert.equal(domain.certificates.bySource.certspotter.uniqueNames, 4)
+  assert.deepEqual(domain.subdomainSources['api.example.com'].sort(), ['certspotter', 'crtsh'])
+  assert.deepEqual(domain.subdomainSources['dev.example.com'], ['certspotter'])
+  assert.equal(model.certificateSources.length, 2)
+  assert.deepEqual(model.certificateSources.map((row) => `${row.domain}:${row.source}`), ['example.com:certspotter', 'example.com:crtsh'])
+  assert.ok(model.sources.some((source) => source.id === 'crtsh'))
+  assert.ok(model.sources.some((source) => source.id === 'certspotter'))
+  const md = renderOsintMarkdown(model)
+  assert.match(md, /Certificate sources/)
+  assert.match(md, /certspotter/)
+})
+
+test('a crt.sh answer served by the Cert Spotter fallback is labelled certspotter', () => {
+  const model = buildOsintReportModel({
+    updatedAt: AT,
+    nodes: [fact('Certificate transparency (Cert Spotter mirror)', '3 certificates', 'fallback.example', 'crtsh', 'fallback.example', {
+      certificates: 3,
+      uniqueNames: 2,
+      source: 'certspotter',
+      names: ['*.api.fallback.example'],
+      issuers: { 'Fallback CA': 3 },
+    })],
+  })
+  const domain = model.domains.find((entry) => entry.domain === 'fallback.example')
+  assert.deepEqual(Object.keys(domain.certificates.bySource), ['certspotter'])
+  assert.ok(domain.subdomainSources['api.fallback.example'].includes('certspotter'))
+  assert.ok(!domain.subdomainSources['api.fallback.example'].includes('crtsh'))
+})
+
+test('ipwho.is fallback and the internetdb alias keep provider provenance', () => {
+  const model = buildOsintReportModel({
+    updatedAt: AT,
+    results: [
+      { id: 'ipinfo', query: '198.51.100.20', data: { ip: '198.51.100.20', source: 'ipwho.is', country: 'DE', city: 'Berlin', org: 'Fallback ISP', asn: 64502, asName: 'FALLBACK', hostname: 'h20.example.net' } },
+      { id: 'internetdb', query: '198.51.100.21', data: { ports: [80, 443], hostnames: ['h21.example.net'], vulns: ['CVE-2022-2'] } },
+    ],
+  })
+  const fallback = model.ips.find((ip) => ip.address === '198.51.100.20')
+  assert.equal(fallback.country, 'DE')
+  assert.equal(fallback.asn, 64502)
+  assert.ok(fallback.fieldSources.country.includes('ipwho.is'))
+  assert.ok(fallback.sources.some((source) => source.id === 'ipwho.is'))
+  assert.ok(!fallback.sources.some((source) => source.id === 'ipinfo' && source.ok))
+  const internetdb = model.ips.find((ip) => ip.address === '198.51.100.21')
+  assert.deepEqual(internetdb.ports.map((port) => port.port), [80, 443])
+  assert.ok(internetdb.sources.some((source) => source.id === 'shodan-internetdb'))
+  assert.equal(internetdb.vulnerabilities[0].id, 'CVE-2022-2')
+  assert.ok(model.sources.some((source) => source.id === 'shodan-internetdb'))
+  assert.ok(model.provenance.some((row) => row.target === '198.51.100.20' && row.fields.some((field) => field.sources.includes('ipwho.is'))))
+  assert.deepEqual(model.ports.map((row) => `${row.ip}:${row.port}`), ['198.51.100.21:80', '198.51.100.21:443'])
+})
+
+test('discoveries, hostname provenance, ports and authorization appear in every renderer', () => {
+  const state = {
+    updatedAt: AT,
+    engagement: {
+      id: 'RT-DISC', name: 'Discovery <test>', client: 'ACME & Co', status: 'active', mode: 'safe',
+      scope: { targets: ['app.example'], cidrs: [], domains: ['app.example'], exclusions: ['old.app.example'] },
+      roe: { accepted: true, acceptedAt: AT, startDate: '2026-11-01', endDate: '2026-12-31' },
+    },
+    nodes: [
+      { id: 'asset-new', type: 'asset', title: 'api.app.example', asset: 'api.app.example', createdAt: AT, meta: { origin: 'discovered', source: 'subfinder', firstSeen: AT } },
+      { id: 'asset-old', type: 'asset', title: 'old.app.example', asset: 'old.app.example', createdAt: AT, meta: { origin: 'discovered', source: 'crt.sh' } },
+      fact('Open ports', '22, 443', '198.51.100.30', 'internetdb', '198.51.100.30', { ports: [22, 443] }),
+    ],
+  }
+  const model = buildOsintReportModel(state)
+  assert.equal(model.authorization.accepted, true)
+  assert.match(model.authorization.statement, /Rules of Engagement/)
+  const fresh = model.discoveries.find((row) => row.value === 'api.app.example')
+  assert.equal(fresh.inScope, true)
+  assert.equal(fresh.kind, 'hostname')
+  assert.equal(fresh.source, 'subfinder')
+  assert.equal(model.discoveries.find((row) => row.value === 'old.app.example').inScope, false)
+  assert.equal(model.summary.discoveries, 2)
+  assert.equal(model.summary.ports, 2)
+  assert.ok(model.hostnameRows.some((row) => row.name === 'api.app.example' && row.sources.includes('subfinder')))
+  const md = renderOsintMarkdown(model)
+  const html = renderOsintHtml(model)
+  for (const label of ['New discoveries', 'Ports', 'Field provenance', 'Hostname records', 'Authorization:']) {
+    assert.ok(md.includes(label), `markdown missing ${label}`)
+  }
+  for (const label of ['New discoveries', 'Ports', 'Field provenance', 'Hostname records', 'Authorization:']) {
+    assert.ok(html.includes(label), `html missing ${label}`)
+  }
+  assert.ok(md.includes('api.app.example'))
+  assert.ok(html.includes('api.app.example'))
+  assert.match(md, /in scope.*no|no \|/i)
+  const parsed = JSON.parse(renderOsintJson(model))
+  assert.equal(parsed.authorization.accepted, true)
+  assert.equal(parsed.discoveries.length, 2)
+  assert.equal(parsed.ports.length, 2)
+  assert.ok(Array.isArray(parsed.hostnameRows))
+  assert.ok(Array.isArray(parsed.provenance))
+  assert.ok(parsed.sources.every((source) => typeof source.status === 'string'))
+})
+
+test('source health distinguishes ok, partial and failed sources with timestamps', () => {
+  const model = buildOsintReportModel({
+    updatedAt: AT,
+    results: [{ id: 'crtsh', query: 'health.example', data: { certificates: 1, names: ['www.health.example'] } }],
+    osint: {
+      lastLookups: [
+        { service: 'crtsh', query: 'health.example', at: AT, ok: true },
+        { service: 'certspotter', query: 'health.example', at: AT, ok: false, error: 'HTTP 429' },
+      ],
+    },
+  })
+  const crtsh = model.sources.find((source) => source.id === 'crtsh')
+  assert.equal(crtsh.status, 'ok')
+  assert.ok(crtsh.lastAt)
+  const certspotter = model.sources.find((source) => source.id === 'certspotter')
+  assert.equal(certspotter.status, 'error')
+  assert.deepEqual(certspotter.errors, ['HTTP 429'])
+  assert.equal(model.summary.failedSources, 1)
+  const md = renderOsintMarkdown(model)
+  assert.ok(md.includes('Targets'))
+  assert.match(md, /HTTP 429|error/)
+})

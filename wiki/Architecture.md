@@ -38,23 +38,27 @@ sessions and timers.
 | `store.js`, `domain.js` | Per-session JSON, atomic writes, append-only JSONL, plus node/edge/phase vocabulary. |
 | `engine.js` | Snapshot assembly, phase gates, node/edge operations, approvals, execution, evidence capture, reports, completion checklist. |
 | `scope.js` | Host, domain, CIDR and exclusion matching; blocked schemes and metadata addresses. |
-| `tools.js` | The 66 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
+| `tools.js` | The 73 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
 | `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
 | `kali.js` | Docker lifecycle, argv-only exec, catalog, apt search/install, host fallback, process tracking. |
 | `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
-| `engine.js` orchestration | The five composite tools are thin orchestrators: `scopeEnrich` = `osint.enrich` → `planScopeExpansion` → asset nodes; `passiveRecon` = one scoped `subfinder` run → `scope.targets`/assets; `scanProfile` = scope check → preflight → ordered scoped runs → incomplete classification → at most one adaptive retry; `apiSpec` = stored endpoints → OpenAPI document → evidence; `deepCampaign` = the staged discovery/probe/web/network/API/injection sweep with scope feedback, a clamped budget and an explicit incomplete ledger. Every command still goes through `engine.execute`, so the §9 invariants hold unchanged. |
+| `engine.js` orchestration | The six composite tools are thin orchestrators: `scopeEnrich` = `osint.enrich` → `planScopeExpansion` → asset nodes; `passiveRecon` = one scoped `subfinder` run → `scope.targets`/assets; `scanProfile` = scope check → preflight → ordered scoped runs → incomplete classification → at most one adaptive retry; `apiSpec` = stored endpoints → OpenAPI document → evidence; `deepCampaign` = the staged discovery/probe/web/network/API/injection sweep with scope feedback, a clamped budget and an explicit incomplete ledger; `networkSweep` = scope check → ping sweep/DNS → per-host service scan with out-of-scope addresses as proposals. Every command still goes through `engine.execute`, so the §9 invariants hold unchanged. |
 | `skills.js` | 31 offensive-security playbooks with validated ATT&CK/WSTG references, five `SCAN_PROFILES` coverage profiles and deterministic list/get/recommend/coverage selectors; never executes a tool. |
 | `scope-ai.js` | Strict-JSON scope/RoE draft through the Host model route; local validation, metadata refusal, redaction; never writes the store. |
 | `browser.js` | Isolated Chromium over the DevTools protocol with document-level scope interception; JS dialogs are dismissed and timed-out snapshots retry once. |
 | `web-audit.js` | Bounded fetch assessment: headers, cookies, forms, technology, endpoints, safe probes. |
 | `api-pentest.js`, `api-fuzz.js` | OpenAPI/GraphQL discovery, JS mining, scoped requests, nine-category fuzzing with anomaly detection. |
 | `auth-profiles.js`, `api-import.js` | Pure auth-profile model (six kinds, secret references, redaction, expiry, dry-run login/replay) and the Swagger/OpenAPI/Postman importer plus manual-endpoint validator. Neither sends a request. |
+| `artifact-analysis.js`, `js-analysis.js` | Pure static analysis over captured bytes: artifact triage (types, metadata, strings, indicators, redacted secrets, mobile manifest, archive entries, follow-ups) and HTML/CSS/JS analysis (endpoints, comments, SRI, mixed content, fingerprints, version-range advisories). No process, network or filesystem; the secret patterns are shared. |
+| `zap.js` / `zap-adapter.js` | Bounded ZAP runner with an explicit plan, readiness/wall-clock/request budgets, report parsing and a guaranteed stop; the adapter is the only Kali touch. |
+| `tool-adaptation.js` | Pure argv repair and slower-timeout retry policy for a bounded reconnaissance/analysis tool set; exploitation tools are never auto-retried. |
+| `build.js`, `disclosures.js` | Shared build identity (version, revision, digests) and the read-only reviewer-approved public-disclosure index. |
 | `osint.js` / `keys.js` | 40 connectors (recon, exposure, threat intelligence, identity, vulnerabilities, exploits, breach/leak, dark-web, reference) plus the passive enrichment pipelines, and the four-layer credential chain, with a scope guard, CIDR sampling caps, allowlist, leak approval, budgets and loopback-only Tor. |
 | `osint-report.js` | Standalone OSINT deliverable (Markdown/HTML/JSON) from stored facts: deterministic, escaped, secret-scrubbed, no network or evidence access. |
 | `methodology.js` | Query layer over `lib/host/knowledge/*.json`. |
-| `evidence.js` | Write-once vault, SHA-256, manifests, redaction, path guards, ZIP packaging and the shared deterministic `buildZip`. |
-| `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Deterministic report model, six formats, en/ru templates, dependency-free PDF and DOCX writers with embedded PNG evidence images and an attack-surface topology in every format. |
-| `topology.js` | Deterministic report topology: zone/severity model, layered layout, SVG scene and a dependency-free PNG rasteriser. |
+| `evidence.js` | Write-once vault, SHA-256, manifests, redaction, path guards, ZIP packaging that refuses a modified file (`mutated`/`missing`), and the shared deterministic `buildZip`. |
+| `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Deterministic report model, six formats, en/ru templates, dependency-free PDF and DOCX writers with embedded PNG evidence images, an attack-surface topology in every format, plus the inventory, artifact/dependency, coverage and reviewer-provenance models. |
+| `topology.js` | Deterministic report topology: zone/severity model, node roles and semantic relations, hit map, Mermaid flowchart, layered layout, SVG scene and a dependency-free PNG rasteriser. |
 | `bundle.js` | Pure project-bundle assembler: reports, evidence, process timeline, state, audit, tool runs, findings CSV/JSON and SARIF, manifest and sums. |
 | `verifiers.js` | Deterministic evidence-only verifiers for ten CWE families plus a fallback; named checks, confidence and missing proof. |
 | `identity.js` | Accounts/roles/auth/MFA/access, account × asset matrix and coverage gaps; secrets are never stored. |
@@ -201,10 +205,24 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
 31. Consent is bound to the boundary: accepting the RoE stores a normalised scope fingerprint, and a
     save/start/update that changes the scope clears the acceptance and audits `roe_invalidated`
     until the operator re-accepts; an identical save or an in-root expansion leaves it intact.
+32. One writer of a terminal status: only `pentest_review_finding` sets `verified`/`exploited`, with
+    an independent reviewer, a rationale and vault-resolvable evidence, and it refuses a stale
+    revision, build digest or authorization revision.
+33. Coverage merges instead of accumulating: units are keyed asset/service × role × control
+    objective, a repeated run updates the unit, and `evaluated` needs vault evidence or a successful
+    tool run.
+34. Analysis reads, never executes: artifact and page analysers are pure over bytes, archives inflate
+    within caps, XML is entity-free and a secret leaves as a fingerprint.
+35. Active scanning needs DEFAULT mode, and every ZAP run attempts to stop ZAP on success, error,
+    timeout and cancellation.
+36. A sweep scans only what was authorized: every discovered host is re-checked, an out-of-scope
+    address is a proposal, and the caps are 128 hosts and 200 top ports.
+37. The bridge requires an `Origin`, an optional operator token is enforced on the action route, and
+    an unreadable state file is preserved as a timestamped backup.
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 882 cases (881 passing, 0 failing, 1 environment-dependent skip)
+`node --test test/*.test.mjs` runs 964 cases (963 passing, 0 failing, 1 environment-dependent skip)
 with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
 normalization with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
@@ -216,7 +234,9 @@ and 22, rebuilds the client artifact, fails on drift, and syntax-checks both ent
 
 ## Related
 
-- [Agent tools](Agent-Tools) — the 66 tools by area
+- [Agent tools](Agent-Tools) — the 73 tools by area
+- [Artifact analysis](Artifact-Analysis) — static triage and its limits
+- [Coverage and review](Coverage-and-Review) — the ledger and the reviewer record
 - [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges
 - [Team and planning](Team-and-Planning) — plan, roles and the critic
 - [Team workflow](Team-Workflow) — the board contract, lanes and result QC

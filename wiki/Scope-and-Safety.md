@@ -16,7 +16,7 @@ audit trail · evidence integrity · secrets and egress · operator responsibili
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (66 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
+| **Agent** (73 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -102,6 +102,10 @@ estate it describes. Neither widens authority on its own:
 | `pentest_scan` | One scope-checked 8-second preflight `GET`, then the profile's tools | Target validated with `targetInScope` before the preflight; every tool call then passes the normal scope, argv-scope, category and approval gates |
 | `pentest_api_spec` | None — stored discovery data only | Nothing to scope; an explicit `baseUrl` is scope-checked |
 | `pentest_deep_campaign` | The staged sweep: passive discovery, httpx, web assessment, gobuster/nuclei/nikto/katana, nmap, API discovery, bounded injection | Root must be in scope; every stage is a normal gated tool call; in-root discoveries only; `maxAssets` 3–60 and `budgetMs` 120 s–40 min; the tool awaits the run, the bridge action allows one running campaign per session |
+| `pentest_network_sweep` | One `nmap -sn` ping sweep (CIDR) or DNS resolution (domain, 16 A records), then one `-sV -Pn --top-ports 200` per in-scope host | Named target and **every discovered host** re-checked with `targetInScope`; caps 128 hosts (default 24) and 200 ports; an out-of-scope address is a proposal and is never scanned |
+| `pentest_zap_scan` | ZAP inside the Kali container: spider and passive scan (`baseline`), active scan (`full`/`api`) | In-scope URL; `baseline` allowed in SAFE, `full`/`api` refused in SAFE; readiness deadline, 45 min wall clock, request budget, rate limit; always attempts to stop ZAP |
+| `pentest_artifact_analyze` | **None** — reads a file under `$DSH_HOME/redteam/artifacts/` | RoE + active engagement; real-path confinement, 64 MiB cap, no execution, no fetch, secrets as fingerprints |
+| `pentest_js_analyze` | One in-scope page and up to 20 in-scope scripts | RoE + active + in-scope URL; 2 MiB HTML, 1 MiB/script, 4 MiB total; a blocked script is skipped, not retried |
 
 Rules: enrichment considers at most 200 candidates per call and passive recon at most 500 names;
 every host is re-checked with `targetInScope` before it is written; the scan preflight is a single
@@ -211,7 +215,15 @@ The assurance tools prove less, not more: they read stored state and never widen
 boundary.
 
 - **Verification** (`pentest_verify`) is evidence-only; it sends no request, does not consult a
-  model and may only promote `unverified → verified` on a confirmed verdict.
+  model and is advisory. Since 1.9.0 it cannot set a terminal status.
+- **Review** (`pentest_review_finding`) is the only writer of `verified`/`exploited`: an independent
+  reviewer, a rationale and vault-resolvable evidence are required, and a stale revision, build
+  digest or authorization revision is refused. Non-supporting verdicts demote a promoted finding.
+  Reference: [Coverage and review](Coverage-and-Review).
+- **Coverage ledger** (`pentest_coverage_ledger`) counts evidence: a unit is `evaluated` only with
+  vault evidence or a successful run, recomputation merges, and `refresh: true` persists and audits.
+- **Visual capture** (`pentest_capture_web_evidence`) renders an in-scope URL in an isolated browser
+  and writes a full-page PNG plus a DOM snapshot to the vault; the session is always closed.
 - **Identity matrix** (`pentest_identity`) is not credential storage. Only whitelisted account
   fields persist; passwords, tokens and keys are rejected or redacted. Changes need an accepted RoE.
 - **OOB canaries** (`pentest_oob`) are the one unauthenticated bridge route, because the target
@@ -246,6 +258,8 @@ and says `draft:true` until closure.
   exists only on the vault's internal API. File bytes are copied verbatim.
   The ZIP package adds `manifest.json`, a `README.txt` disclaimer and `sha256sums.txt`, so a third
   party can verify the hand-off without trusting the report.
+- **A bundle re-verifies every record's SHA-256**: a file modified after capture is refused and named
+  in `mutated`, a missing file in `missing`. The ZIP never ships unverified bytes silently.
 - Paths accepted by the vault and the bridge are resolved and must stay inside `$DSH_HOME/redteam/`.
 
 ## Secrets and data egress

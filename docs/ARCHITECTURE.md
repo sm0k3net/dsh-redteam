@@ -44,9 +44,10 @@ A DSH plugin has two halves that are loaded and executed separately:
 │    ├─ Engine       phases, graph, gates, approvals, exec, evidence, reports      │
 │    ├─ services     kali · wordlists · wordlist-ai · scope-ai · skills · osint    │
 │    │               auth-profiles · api-import · methodology · browser            │
-│    │               web-audit · api-pentest · api-fuzz · evidence · report        │
-│    │               docx/pdf · topology · bundle                                  │
-│    ├─ tools.js     registers 66 `pentest_*` tools on ctx.tools                   │
+│    │               web-audit · api-pentest · api-fuzz · artifact-analysis        │
+│    │               js-analysis · zap · tool-adaptation · disclosures · build     │
+│    │               evidence · report · docx/pdf · topology · bundle              │
+│    ├─ tools.js     registers 73 `pentest_*` tools on ctx.tools                   │
 │    └─ api.js       registers `/dsh-redteam/*` routes on ctx.webServer            │
 └──────────────────────────────────────────────────────────────────────────────────┘
                                    ▲   HTTP + SSE (same origin)
@@ -107,13 +108,14 @@ programming errors throw.
 
 | Module | Responsibility |
 |---|---|
-| `store.js` | Per-session JSON documents under `$DSH_HOME/redteam/sessions/`, atomic writes, bounded audit tail, append-only JSONL audit, `subscribe`/`notify` for the SSE stream. |
+| `store.js` | Per-session JSON documents under `$DSH_HOME/redteam/sessions/`, atomic writes with an optional `expectedRev` compare-and-swap (`STALE_STATE`), read-time migration of trust records, corrupt-file backup, bounded audit tail, append-only JSONL audit, `subscribe`/`notify` for the SSE stream. |
 | `domain.js` | Vocabulary and rules: node types, edge kinds, the fixed phase order, statuses, transitions. |
 | `engine.js` | The heart: snapshot assembly, phase gates, node/edge operations, approval lifecycle, execution, evidence auto-capture, report orchestration, completion checklist. |
 | `scope.js` | `urlInScope` / `targetInScope`: host, domain (including subdomains), CIDR and exclusion matching, plus blocked schemes and metadata addresses. Also the pure scope-expansion planner: `classifyScopeTarget`, `planScopeExpansion`, `resolveScopeProposal`, `reconcileScopeExpansion` decide whether a discovered target is auto-applied or must wait as an operator proposal, and produce the audit record. |
-| `tools.js` | The 66 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
+| `tools.js` | The 73 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
 | `api.js` | The HTTP bridge (§7): routing, method allowlists, origin gate, body caps, error shaping, report download, SSE. |
 | `util.js` | Paths (`dshHome`, `redteamRoot`, `safeSessionId`), atomic JSON, bounded text, JSON response helpers. |
+| `build.js` | Shared build identity for health, reports and QA records: package version, revision (`2026-12-03.1`), optional commit, bundle/package SHA-256 and a combined digest. Read once, cached. |
 | `i18n.js` | Host-side message dictionaries (en/ru). |
 | `doctrine.js` | The per-session operating doctrine injected into the agent's context when an engagement is live. |
 
@@ -129,6 +131,10 @@ programming errors throw.
 | `api-pentest.js` | OpenAPI/Swagger and GraphQL discovery, JS bundle mining, bounded path probing, single authenticated requests with redaction. |
 | `api-fuzz.js` | Payload categories, parameter substitution across query/path/body/header, token-bucket rate limiting, anomaly detection against a baseline. |
 | `auth-profiles.js` | Pure authentication-profile model: `none`/`basic`/`bearer`/`header`/`cookie`/`form` kinds with aliases, validation caps, secret references (`env:`/`secret:`/`vault:`/`keychain:`/`ref:`), tolerant redaction (`redactProfile`, `redactAuthUrl`, `redactHeaders`), JWT/cookie expiry, header/cookie builders and dry-run `planLogin`/`planReplay`. No network, filesystem, clock or randomness. |
+| `artifact-analysis.js` | Pure static artifact triage (APK/IPA/PDF/OOXML/ZIP/HTML/JS/CSS/config/image/font/database/binary/text): type detection, metadata, strings, indicators, redacted secrets, mobile manifest, archive entries, document properties, risk flags and follow-up intents. Also owns the shared secret patterns and redaction used by the JavaScript and ZAP modules. No process, network, filesystem or clock; ZIP inflation and XML parsing are capped and entity-free. |
+| `js-analysis.js` | Pure HTML/CSS/JS analysis over captured bytes: endpoints, comments, redacted secrets, missing SRI, mixed content, framework fingerprints, source-map hints and an embedded NVD advisory map with range matching. Reports "in the affected range", never "exploitable". |
+| `zap.js` / `zap-adapter.js` | Bounded OWASP ZAP runner: explicit plan (start, readiness, import, spider, active scan, report, stop), readiness/wall-clock/request/rate budgets, JSON and XML report parsing with dedupe/risk sort/redaction, and a guaranteed stop path. The adapter is the only place that touches the Kali container. |
+| `tool-adaptation.js` | Pure retry policy: `normalizeArgs` repairs known-invalid flags, `adaptiveRetry` returns a slower, lower-concurrency argv and a larger timeout for a bounded reconnaissance/analysis tool set. Exploitation tools are never auto-retried. |
 | `api-import.js` | Pure Swagger/OpenAPI/Postman importer: source detection, a bounded YAML subset parser, endpoint/parameter extraction with caps, scope classification, credential-shaped URL redaction, and manual-endpoint normalisation/validation. Never sends a request. |
 
 `pentest_rerun_failed` is a thin engine composition over `execute`, not a second executor: it
@@ -149,10 +155,11 @@ recovery function for up to two failed steps when more than 30 s of budget remai
 | `scope-ai.js` | One-prompt scope/RoE draft through the Host model route: strict JSON, local host/CIDR/domain validation, metadata-endpoint refusal, URL-origin reduction, secret redaction, bounded lists. Returns plain data; never writes the store. |
 | `osint.js` / `keys.js` | 40 connectors across recon, exposure, identity, vulnerabilities, exploits, breach/leak and dark-web groups, plus the passive enrichment pipelines (`enrichIp`/`enrichCidr`/`enrichDomain`) with per-source provenance, `fieldSources`, heuristic confidence and limitations; scope guard (`out-of-scope`/`scope-required`), CIDR sample caps, allowlist, explicit leak approval, hourly budgets, loopback-only Tor and metadata-only leak results; credential resolution chain (DSH credentials → env → `$DSH_HOME/osint-keys.env` → config); values never returned to the page. |
 | `osint-report.js` | Standalone OSINT deliverable: deterministic Markdown/HTML/JSON model from stored facts and enrichment results, per-source table, relationships, confidence basis, scrubbed secrets; no network, DNS or evidence read. |
+| `disclosures.js` | Read-only public-disclosure index: reviewer-approved summaries, dedupe by id, HTTPS-only sources, `reviewedOnly` default, search by CWE/control/text. Data for a reviewer; it cannot authorize work or change a finding. |
 | `methodology.js` | Query layer over `lib/host/knowledge/*.json`: WSTG (97 tests), OWASP families, CWE (62), ATT&CK (57), NIST phases, PTES, recommendation and coverage. |
-| `evidence.js` | Immutable vault: SHA-256, per-record `meta.json`, session `manifest.json` + append-only `manifest.jsonl`, redaction, path guards, ZIP packaging. Also exports the deterministic `buildZip` used by reports and bundles. |
-| `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Report model from the snapshot, six formats (md/html/json/pdf/slides/docx), English/Russian templates, findings-first HTML brief with `F-01` display ids, absolute anchors and collapsed secondary sections, dependency-free PDF 1.4 writer with an embedded TrueType font and a dependency-free WordprocessingML (DOCX) writer with embedded PNG evidence images; report topology inline SVG, embedded PNG and companion artifacts. |
-| `topology.js` | Pure attack-surface topology for reports: zone/severity model from assets, scope, edges and findings (48-node/80-edge cap), deterministic layered layout, SVG scene and a dependency-free PNG rasteriser with an optional TrueType font. No network, filesystem or clock. |
+| `evidence.js` | Immutable vault: SHA-256, per-record `meta.json`, session `manifest.json` + append-only `manifest.jsonl`, redaction, path guards, ZIP packaging that re-verifies each record's SHA-256 and refuses a modified file (`mutated`/`missing`). Also exports the deterministic `buildZip` used by reports and bundles. |
+| `report.js` / `report-i18n.js` / `pdf.js` / `docx.js` | Report model from the snapshot, six formats (md/html/json/pdf/slides/docx), English/Russian templates, findings-first HTML brief with `F-01` display ids, absolute anchors and collapsed secondary sections, dependency-free PDF 1.4 writer with an embedded TrueType font and a dependency-free WordprocessingML (DOCX) writer with embedded PNG evidence images; report topology inline SVG, embedded PNG and companion artifacts; address/port inventory, artifact and dependency sections, coverage/quality band and reviewer provenance. |
+| `topology.js` | Pure attack-surface topology for reports: zone/severity model from assets, scope, edges and findings (48-node/80-edge cap), deterministic layered layout, node roles and semantic relations, zone × severity hit map, Mermaid flowchart, SVG scene and a dependency-free PNG rasteriser with an optional TrueType font. No network, filesystem or clock. |
 | `bundle.js` | Pure bundle assembler: reports, evidence files, state, audit, tool runs, findings CSV/JSON (with `display_id`) and SARIF (`findings/findings.sarif`) plus `manifest.json` and `sha256sums.txt`, packed deterministically by `buildZip`. |
 
 ### Assurance, planning and team
@@ -411,6 +418,24 @@ These are the rules a pull request must not weaken, and each is covered by tests
     are opt-in and every plan ends in cleanup.
 24. **Restart archives, it does not erase.** A restart writes the previous state and artifacts
     under `$DSH_HOME/redteam/archives/` with `0600` files before a fresh engagement id is created.
+25. **A terminal finding status has one writer.** Only `pentest_review_finding` sets `verified` or
+    `exploited`. It requires an independent reviewer, vault-resolvable evidence for a `supported`
+    verdict and refuses a stale revision, build digest or authorization revision. `pentest_verify`
+    stays advisory and `apply` can never reach `exploited`.
+26. **Coverage is merged, not accumulated.** Ledger units are keyed by asset/service + role +
+    control objective; a repeated run or imported endpoint updates the existing unit instead of
+    adding one, and a unit is `evaluated` only with vault evidence or a successful tool run.
+27. **Analysis never executes its input.** `artifact-analysis.js` and `js-analysis.js` are pure
+    functions over bytes; a sample is never run, an archive entry is inflated only within caps, XML
+    is entity-free, and a secret leaves as a fingerprint, never as clear text.
+28. **Active scanning needs DEFAULT mode.** ZAP `full`/`api` are refused while the engagement is in
+    `safe` mode, and the run always attempts to stop ZAP on success, error, timeout and cancellation.
+29. **A sweep cannot scan what it was not given.** Every host discovered for `pentest_network_sweep`
+    is re-checked with `targetInScope`; an out-of-scope address is a proposal, and the caps are
+    128 hosts and 200 ports.
+30. **The bridge requires an origin and can require a token.** A mutation without an `Origin`
+    header is rejected, an optional `operatorToken` is checked on every action, and an unreadable
+    state file is preserved as a timestamped backup rather than discarded.
 25. **Saving a scope is not starting it.** `saveScope` never sets `startedAt`, never launches the
     agent and never accepts the RoE; it is available to the agent only while the engagement is a
     draft, and every revision is versioned and audited. An agent may start a fresh engagement;
@@ -473,7 +498,7 @@ These are the rules a pull request must not weaken, and each is covered by tests
 
 ## 10. Testing
 
-`node --test test/*.test.mjs` runs 882 cases (881 passing, 0 failing, 1 environment-dependent skip) with
+`node --test test/*.test.mjs` runs 964 cases (963 passing, 0 failing, 1 environment-dependent skip) with
 only Node builtins: store atomicity and audit tail, phase gates and engine policy, tool schemas,
 wordlist resolution and AI generation with a fake model route, scope-AI parsing and validation,
 the skills registry and its ATT&CK/WSTG references, OSINT normalization and safety gates with fake
@@ -493,13 +518,17 @@ minimal React shim, and browser flows that skip gracefully when Chromium is abse
 Tests never touch the network or a real Kali container. The live Docker check
 (`test/docker-live.test.mjs`) runs only when `REDTEAM_DOCKER_TEST=1`; browser end-to-end cases skip
 when Chromium or their external demo target is unavailable. Skips are environment-dependent, not
-failures; the 1.8.0 release run has one (the opt-in Docker check) — the browser flow skips instead
+failures; the 1.9.0 release run has one (the opt-in Docker check) — the browser flow skips instead
 only when its external demo target is unreachable. The 1.7.0 suite adds the auth-profile and
 API-import modules (`api-auth`), report topology (`topology-report`) and the panel quality fixes
 (`ui-workflow`). The 1.8.0 suite adds the scope-change RoE invalidation, the argv-sanitiser and
-the Russian topology accessibility-plural cases, and asserts the 66-tool registration. `pentest_deep_campaign` is covered by the
-registration/schema contract and its engine entry points, not by a full behavioural campaign
-against a live estate; that is the first gap to close in the next test wave.
+the Russian topology accessibility-plural cases. The 1.9.0 suite adds nine files —
+`artifact-analysis`, `js-analysis`, `zap`, `trust-record`, `disclosures`, `tool-adaptation`,
+`phases-report-ui`, `report-visuals` and `team-kanban-ui` — plus additions to the engine, tools,
+API, OSINT-report and UI suites, and asserts the 73-tool registration. `pentest_deep_campaign`,
+`pentest_zap_scan` and the network sweep are covered by the registration/schema contract and their
+engine entry points, not by a full behavioural run against a live estate; that is the first gap to
+close in the next test wave.
 
 ## 11. Extension points
 

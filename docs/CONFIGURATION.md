@@ -42,10 +42,12 @@ plugin, or set the same values when the plugin is added. Defaults below match
 |---|---|---|---|
 | `defaultMode` | `safe` \| `default` | `default` | First-install security mode for a new engagement. `default` runs the full PTES chain inside the accepted RoE; `safe` gates exploitation-class actions on operator approval. A stored engagement keeps its own mode; this only seeds new ones. Only `safe` and `default` are accepted — anything else falls back to `default`. |
 | `publicBaseUrl` | string | `''` | Public origin used in generated OOB canary URLs (`https://host:port`); an http(s) URL, a path or a `host:port` value. Empty uses the live Web server origin, with a relative-path fallback for headless hosts. Set it when the target must reach DSH through a proxy or a different hostname. |
+| `operatorToken` | string | `''` | Optional second gate on `/dsh-redteam/action`. When set, every action call must send `x-dsh-operator-token` with this value; a mismatch is a 401. Empty keeps the same-origin check alone (which now rejects a mutation with no `Origin` header). |
 
-1.7.0 added **no new Host keys**, and 1.8.0 adds none either. The authenticated-testing,
-failed-run-recovery and deep-campaign behaviour is per-call and per-engagement payload data, not
-configuration:
+1.7.0 added **no new Host keys**, 1.8.0 added none, and 1.9.0 adds none either — `operatorToken`
+above is optional and empty by default. Authenticated testing, failed-run recovery, artifact and
+page analysis, ZAP, the network sweep and the coverage ledger are per-call and per-engagement
+payload data, not configuration:
 
 - `maxParallel` is a `pentest_team`/`pentest_plan` payload (default 4 for the auto plan, 3 for an
   explicit phase board, clamped to 8), and a task budget is `{ tools, tokens, minutes }` in the
@@ -67,6 +69,21 @@ configuration:
 - `pentest_api_import` caps are fixed in code (4 MB document, 500 paths, 300 endpoints,
   30 parameters, 100 skipped, 25 warnings); `pentest_api_endpoints` accepts at most 300 entries
   per call. Neither has a configuration key.
+- `pentest_zap_scan` takes `mode` (`baseline`/`full`/`api`), `targetType`, `ajaxSpider`, an optional
+  `openapiUrl`, `timeoutMinutes` (clamped 1–45; default 10/30/20 for baseline/full/api), `maxRequests`
+  (clamped 10–2000; default 400 web/spa, 250 api) and `maxAlerts` (clamped 1–5000, default 500). ZAP's installed path is probed in code
+  (`/usr/share/zaproxy/zap.sh`, `/zap/zap.sh`, `/usr/bin/zaproxy`); there is no ZAP port, image or
+  budget key. Active modes are gated by engagement mode, not by a setting.
+- `pentest_network_sweep` takes `cidr`/`target` and `maxHosts` (clamped 1–128, default 24); the
+  port cap (200 top ports) and the per-host 90 s timeout are fixed in code.
+- `pentest_artifact_analyze` takes `path`, `md5` and `mime`. Its limits are fixed (64 MiB file,
+  4 MiB strings scan, 800 strings, 300 entries, 8 MiB inflated, 200 indicators, 100 secrets) and
+  the directory is `$DSH_HOME/redteam/artifacts/`.
+- `pentest_js_analyze` takes only `url`; its caps (2 MiB HTML, 20 scripts, 1 MiB/script, 4 MiB
+  total) are fixed in code.
+- The coverage ledger and the review record are per-engagement state, not settings: there is no
+  coverage threshold, reviewer list or evidence policy key. The evidence requirement is fixed at
+  `vault-linked-evidence-or-successful-tool-run`.
 - Auth profiles are payloads, not settings: the profile fields (kind, username, token, login URL,
   fields, MFA field, success check, expiry, extra headers) are stored per engagement in
   `api.authProfile` (redacted) and in the credential seam under `AUTH_PROFILE_<id>`. There is no

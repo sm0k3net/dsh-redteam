@@ -20,6 +20,7 @@ import {
   buildTopologyScene,
   encodeTopologyPng,
   inspectTopologyRenderer,
+  formatTopologyCounts,
   layoutTopology,
   parseTrueTypeGlyphs,
   renderTopologyPng,
@@ -556,4 +557,19 @@ test('Russian topology accessibility text uses plural forms', () => {
   const svg = renderTopologySvg(model)
   assert.match(svg, /2 узла · 0 связей · 0 находок/)
   assert.doesNotMatch(svg, /узлов ·/)
+})
+
+test('Russian hit-map labels are merged into the figure and counts pluralize', async () => {
+  const { dict } = await import('../lib/host/report-i18n.js')
+  const ru = dict('ru').topology
+  const model = buildTopologyModel({
+    engagement: { id: 'RT-RU', name: 'Тест', mode: 'default', scope: { targets: ['192.168.100.101'] } },
+    nodes: [{ id: 'n1', type: 'asset', title: 'веб сервер', asset: '192.168.100.101', status: 'discovered' }],
+    edges: [],
+  }, { lang: 'ru', labels: ru })
+  const svg = renderTopologySvg(model)
+  assert.match(svg, /Покрытие/)
+  assert.match(svg, /Проверено/)
+  assert.doesNotMatch(svg, /Mapped only/)
+  assert.equal(formatTopologyCounts(ru, 'ru', { nodes: 1, edges: 0, findings: 2 }), '1 узел · 0 связей · 2 находки')
 })

@@ -132,6 +132,45 @@ the exact excerpt as evidence and a recommendation. The engine records a fact an
 
 ![Web test drawer: a live browser session with screenshot and counters](https://raw.githubusercontent.com/sm0k3net/dsh-redteam/main/docs/images/browser-light.png)
 
+## JavaScript and page analysis
+
+`pentest_js_analyze` takes one in-scope URL and reads what the page actually ships, without sending
+an injected request.
+
+- **Collection:** the page (2 MiB, up to four same-scope redirects) and up to 20 in-scope `<script>`
+  resources (1 MiB each, 4 MiB total). An off-scope script or redirect target is skipped — that is
+  the scope guard working, not an error — and one failing script never aborts the run.
+- **Report:** endpoints and API paths, HTML/JS comments, redacted secrets, missing `integrity`
+  attributes, mixed content, framework/library fingerprints, source-map hints and vulnerable
+  client-library versions against a small embedded NVD advisory map.
+- **Honesty:** a version advisory says "this version is in the affected range", never "the target is
+  exploitable". Validate the behaviour before creating a finding.
+- **Where it lands:** the JSON report is evidence; each observation becomes a fact in
+  `vulnerability-analysis`; dependencies merge into `state.dependencies` (newest 300) and the page
+  source into `state.javascript` (newest 100). Audit: `js_analyzed`.
+
+## OWASP ZAP
+
+`pentest_zap_scan` runs ZAP inside the Kali container, not on the Host.
+
+| Mode | What runs | Mode gate |
+|---|---|---|
+| `baseline` | Spider + passive scan, no attack | Allowed in SAFE and DEFAULT |
+| `full` | Active scan against the target | **DEFAULT only** — refused in SAFE |
+| `api` | OpenAPI import + site poll, then scan; no spider | **DEFAULT only** — refused in SAFE |
+
+- **Budgets:** readiness deadline (90 s default, 15–180 s), wall clock (1–45 min; default 10 baseline, 30 full, 20 api), request budget (clamped 10–2000; default 400, or 250 for api), a rate limit and per-step timeouts. A failed optional step is skipped; a failed required step fails
+  the run.
+- **Stop guarantee:** every run attempts to stop ZAP on success, error, timeout and cancellation, so
+  a failed scan does not leave a process behind.
+- **Output:** JSON or XML reports are parsed, deduplicated, risk-sorted and redacted; alerts become
+  an observation fact with the first 20 alerts and a `planDigest`. **An alert is never an
+  auto-verified finding** — promote one only after validating it.
+- **Target type:** `web`, `spa` or `api`; inference is conservative and never guesses `spa`.
+- **Install:** the `zaproxy` Kali package (or the official ZAP image path); the runner probes the
+  standard `zap.sh` locations and names them in an error. Symptoms are in
+  [Troubleshooting](Troubleshooting).
+
 ## Browser sessions
 
 `pentest_browser` drives an isolated Chromium instance over the DevTools protocol: a separate

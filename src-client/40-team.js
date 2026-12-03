@@ -100,11 +100,13 @@ function teamStatusKey(status) {
   if (value === 'running' || value === 'active') return 'in_progress'
   if (value === 'completed' || value === 'complete') return 'done'
   if (value === 'failed' || value === 'error') return 'blocked'
+  if (value === 'canceled' || value === 'cancelled') return 'cancelled'
+  if (value === 'in-review' || value === 'in_review') return 'review'
   if (value === 'open') return 'pending'
   return value || 'pending'
 }
 
-var teamStatusOrder = ['pending', 'ready', 'in_progress', 'review', 'done', 'blocked']
+var teamStatusOrder = ['pending', 'ready', 'in_progress', 'review', 'done', 'blocked', 'cancelled']
 var teamPriorityRank = { critical: 0, high: 1, normal: 2, low: 3 }
 
 function teamPriorityKey(priority) {
@@ -124,6 +126,7 @@ var teamStatusTransitions = {
   review: ['in_progress', 'done', 'blocked'],
   blocked: ['pending', 'in_progress'],
   done: [],
+  cancelled: [],
 }
 
 function teamStatusDot(status) {
@@ -132,6 +135,7 @@ function teamStatusDot(status) {
   if (key === 'blocked') return 'var(--dsw-alias-state-error-primary,#e5484d)'
   if (key === 'in_progress') return 'var(--rt-accent)'
   if (key === 'review') return 'var(--dsw-alias-state-warn-primary,#e0a030)'
+  if (key === 'cancelled') return 'var(--dsw-alias-state-idle-primary,#6b7280)'
   return 'var(--dsw-alias-state-idle-primary,#6b7280)'
 }
 
@@ -249,6 +253,139 @@ function teamResultPrompt(response) {
   return ''
 }
 
+/* ------------------------- kanban board helpers --------------------------- */
+
+/* Timestamps in the snapshot may be ISO strings or epoch milliseconds. */
+function teamTimeMs(value) {
+  if (value === null || value === undefined || value === '') return null
+  if (typeof value === 'number') return isFinite(value) ? value : null
+  var date = new Date(value)
+  return isNaN(date.getTime()) ? null : date.getTime()
+}
+
+function teamFirstNumber() {
+  for (var index = 0; index < arguments.length; index += 1) {
+    var value = teamNumber(arguments[index])
+    if (value !== null) return value
+  }
+  return null
+}
+
+/** Duration in milliseconds; explicit fields win, then a start/end pair. */
+function teamDurationOf(task, nowMs) {
+  if (!task || typeof task !== 'object') return null
+  var direct = teamFirstNumber(task.durationMs, task.duration_ms, task.elapsedMs, task.elapsed_ms)
+  if (direct !== null) return Math.max(0, direct)
+  if (typeof task.duration === 'number') return Math.max(0, task.duration)
+  if (task.duration && typeof task.duration === 'object') {
+    direct = teamFirstNumber(task.duration.ms, task.duration.value)
+    if (direct !== null) return Math.max(0, direct)
+  }
+  var result = task.result && typeof task.result === 'object' ? task.result : null
+  if (result) {
+    direct = teamFirstNumber(result.durationMs, result.duration_ms, result.elapsedMs)
+    if (direct !== null) return Math.max(0, direct)
+  }
+  var start = teamTimeMs(task.startedAt || task.started_at || task.startTime || task.started || (result && (result.startedAt || result.started_at)))
+  if (start === null) {
+    start = teamTimeMs(task.createdAt || task.created_at)
+  }
+  if (start === null) return null
+  var status = teamStatusKey(task.status)
+  var end = null
+  if (status === 'in_progress') {
+    /* Elapsed time keeps running until the task stops. */
+    end = nowMs
+  } else {
+    end = teamTimeMs(
+      task.endedAt || task.ended_at || task.finishedAt || task.completedAt || task.endTime ||
+      (result && (result.recordedAt || result.endedAt || result.finishedAt)) ||
+      task.updatedAt || task.lastUpdate,
+    )
+  }
+  if (end === null) return null
+  return Math.max(0, end - start)
+}
+
+/** Last activity timestamp: explicit update, result, rerun or handoff. */
+function teamUpdatedOf(task) {
+  if (!task || typeof task !== 'object') return null
+  var direct = teamTimeMs(task.updatedAt || task.updated_at || task.lastUpdate || task.lastUpdated || task.modifiedAt)
+  if (direct !== null) return direct
+  if (task.result && typeof task.result === 'object') {
+    direct = teamTimeMs(task.result.recordedAt || task.result.updatedAt || task.result.endedAt)
+    if (direct !== null) return direct
+  }
+  var reruns = Array.isArray(task.reruns) ? task.reruns : []
+  for (var index = reruns.length - 1; index >= 0; index -= 1) {
+    direct = teamTimeMs(reruns[index] && (reruns[index].at || reruns[index].requestedAt))
+    if (direct !== null) return direct
+  }
+  var handoffs = Array.isArray(task.handoffs) ? task.handoffs : []
+  for (var handoff = handoffs.length - 1; handoff >= 0; handoff -= 1) {
+    direct = teamTimeMs(handoffs[handoff] && (handoffs[handoff].at || handoffs[handoff].createdAt))
+    if (direct !== null) return direct
+  }
+  return teamTimeMs(task.endedAt || task.completedAt || task.startedAt || task.createdAt || task.created_at)
+}
+
+/** Actual evidence count plus the number of declared requirements. */
+function teamEvidenceOf(task) {
+  var count = null
+  if (task && typeof task === 'object') {
+    count = teamFirstNumber(task.evidenceCount, task.evidence_count)
+    if (count === null && task.evidence && typeof task.evidence === 'object' && !Array.isArray(task.evidence)) {
+      count = teamFirstNumber(task.evidence.count, task.evidence.total)
+      if (count === null && Array.isArray(task.evidence.items)) count = task.evidence.items.length
+    }
+    if (count === null && Array.isArray(task.evidence)) count = task.evidence.length
+    if (count === null && Array.isArray(task.evidenceIds)) count = task.evidenceIds.length
+    if (count === null && task.result && typeof task.result === 'object') {
+      if (Array.isArray(task.result.evidenceIds)) count = task.result.evidenceIds.length
+      else if (Array.isArray(task.result.evidence)) count = task.result.evidence.length
+    }
+    if (count === null) count = 0
+  }
+  var requirements = task && Array.isArray(task.evidenceRequirements) ? task.evidenceRequirements.length : 0
+  return { count: count || 0, required: requirements }
+}
+
+function teamToolBudgetOf(task) {
+  if (!task || typeof task !== 'object') return 0
+  var value = task.budget && task.budget.tools
+  if (value && typeof value === 'object') value = teamFirstNumber(value.max, value.limit, value.total)
+  else value = teamNumber(value)
+  if (value === null) value = teamFirstNumber(task.toolBudget, task.tool_budget)
+  if (value === null && Array.isArray(task.tools)) value = task.tools.length
+  return value === null || value < 0 ? 0 : value
+}
+
+function teamLaneOf(task) {
+  if (!task) return ''
+  return String(task.lane || (Array.isArray(task.lanes) && task.lanes[0]) || '')
+}
+
+function teamWaveOf(task) {
+  if (!task || task.wave === undefined || task.wave === null) return ''
+  return String(task.wave)
+}
+
+function teamInitials(value) {
+  var words = String(value || '').trim().split(/[\s._-]+/).filter(Boolean)
+  if (words.length === 0) return '?'
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase()
+  return (words[0].charAt(0) + words[words.length - 1].charAt(0)).toUpperCase()
+}
+
+function teamShortDuration(ms) {
+  if (ms === null || ms === undefined) return '—'
+  return RT.fmt && typeof RT.fmt.duration === 'function' ? RT.fmt.duration(ms) : String(ms)
+}
+
+/* Thresholds: a task is stuck after 45 min in progress, long-running at 30. */
+var teamStuckMs = 45 * 60 * 1000
+var teamLongMs = 30 * 60 * 1000
+
 RT.components.TeamPanel = function TeamPanel(props) {
   var p = props || {}
   var React = RT.React
@@ -263,6 +400,8 @@ RT.components.TeamPanel = function TeamPanel(props) {
   var planSummary = teamStepsSummary(plan)
   var budgets = teamBudgetRows(plan, team)
   var critic = teamCriticOf(plan, team, tasks, snapshot.critic || snapshot.planCritic || null)
+  var maxParallel = teamNumber(plan && plan.parallel && plan.parallel.max) ||
+    teamNumber(team && team.maxParallel) || 0
 
   var selectedHook = React.useState(null)
   var selectedId = selectedHook[0]
@@ -291,7 +430,29 @@ RT.components.TeamPanel = function TeamPanel(props) {
   var noticeHook = React.useState('')
   var notice = noticeHook[0]
   var setNotice = noticeHook[1]
+  var searchHook = React.useState('')
+  var search = searchHook[0]
+  var setSearch = searchHook[1]
+  var roleFilterHook = React.useState('')
+  var roleFilter = roleFilterHook[0]
+  var setRoleFilter = roleFilterHook[1]
+  var ownerFilterHook = React.useState('')
+  var ownerFilter = ownerFilterHook[0]
+  var setOwnerFilter = ownerFilterHook[1]
+  var phaseFilterHook = React.useState('')
+  var phaseFilter = phaseFilterHook[0]
+  var setPhaseFilter = phaseFilterHook[1]
+  var laneFilterHook = React.useState('')
+  var laneFilter = laneFilterHook[0]
+  var setLaneFilter = laneFilterHook[1]
+  var statusFilterHook = React.useState('')
+  var statusFilter = statusFilterHook[0]
+  var setStatusFilter = statusFilterHook[1]
+  var groupHook = React.useState('status')
+  var groupBy = groupHook[0]
+  var setGroupBy = groupHook[1]
   var pending = Boolean(busy) || Boolean(p.busy)
+  var nowMs = Date.now()
 
   var selectedTask = null
   for (var cursor = 0; cursor < tasks.length; cursor += 1) {
@@ -342,7 +503,7 @@ RT.components.TeamPanel = function TeamPanel(props) {
       task: match,
       title: match ? String(match.title || match.id) : '',
       status: match ? teamStatusKey(match.status) : '',
-      done: Boolean(match && match.status === 'done'),
+      done: Boolean(match && teamStatusKey(match.status) === 'done'),
       missing: !match,
     }
   }
@@ -381,21 +542,6 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return (Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0) || unmetDependencies(task).length > 0
   }
 
-  var summaryCounts = {
-    total: tasks.length,
-    ready: 0,
-    running: 0,
-    blocked: 0,
-    done: 0,
-  }
-  tasks.forEach(function (task) {
-    var status = teamStatusKey(task && task.status)
-    if (status === 'done') summaryCounts.done += 1
-    else if (status === 'in_progress') summaryCounts.running += 1
-    if (isBlocked(task)) summaryCounts.blocked += 1
-    else if (isReady(task)) summaryCounts.ready += 1
-  })
-
   /* Waves come from the plan when the host declares them; otherwise the board
      is split by lane owner, and finally by the declared parallel width. */
   function waveGroups() {
@@ -433,7 +579,7 @@ RT.components.TeamPanel = function TeamPanel(props) {
         return { key: 'lane-' + owner, label: t('team.laneOwner', { name: owner }), tasks: tasks.filter(function (task) { return task && task.owner === owner }) }
       })
     }
-    var width = teamNumber(plan && plan.parallel && plan.parallel.max) || teamNumber(team && team.maxParallel) || 0
+    var width = maxParallel
     if (width > 1 && tasks.length > width) {
       var buckets = []
       for (var lane = 0; lane < width; lane += 1) buckets.push([])
@@ -445,9 +591,328 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return []
   }
 
+  /* ----------------------------- board model ----------------------------- */
+
+  var boardColumns = [
+    { key: 'planned', label: 'team.column.planned', statuses: ['pending', 'ready'] },
+    { key: 'in_progress', label: 'team.column.in_progress', statuses: ['in_progress'] },
+    { key: 'review', label: 'team.column.review', statuses: ['review'] },
+    { key: 'blocked', label: 'team.column.blocked', statuses: ['blocked'] },
+    { key: 'done', label: 'team.column.done', statuses: ['done'] },
+    { key: 'cancelled', label: 'team.column.cancelled', statuses: ['cancelled'] },
+  ]
+  var hasCancelled = tasks.some(function (task) { return teamStatusKey(task && task.status) === 'cancelled' })
+  var visibleColumns = boardColumns.filter(function (column) { return column.key !== 'cancelled' || hasCancelled })
+
+  /* The board follows the real status. A pending task whose dependency is
+     still open stays in Planned and carries a red dependency indicator; it is
+     not moved to Blocked, which would empty the queue and overstate blockage. */
+  function columnOf(task) {
+    var status = teamStatusKey(task && task.status)
+    if (status === 'done' || status === 'cancelled' || status === 'review' || status === 'in_progress' || status === 'blocked') return status
+    return 'planned'
+  }
+
+  function metaOf(task) {
+    var duration = teamDurationOf(task, nowMs)
+    var status = teamStatusKey(task && task.status)
+    var unmet = unmetDependencies(task)
+    var blocked = isBlocked(task)
+    var stuck = status !== 'done' && status !== 'cancelled' &&
+      (status === 'blocked' || (status === 'in_progress' && duration !== null && duration >= teamStuckMs))
+    var longRunning = status === 'in_progress' && duration !== null && duration >= teamLongMs
+    return {
+      duration: duration,
+      updated: teamUpdatedOf(task),
+      evidence: teamEvidenceOf(task),
+      tools: teamToolBudgetOf(task),
+      lane: teamLaneOf(task),
+      wave: teamWaveOf(task),
+      unmet: unmet,
+      blocked: blocked,
+      blockedDeps: unmet.length > 0,
+      stuck: stuck,
+      longRunning: longRunning,
+      status: status,
+      column: columnOf(task),
+      priority: teamPriorityKey(task && task.priority),
+    }
+  }
+
+  var filteredTasks = tasks.filter(function (task) {
+    if (!task) return false
+    var status = columnOf(task)
+    if (statusFilter && status !== statusFilter) return false
+    if (roleFilter && String(task.role || '') !== roleFilter) return false
+    if (ownerFilter && String(task.owner || '') !== ownerFilter) return false
+    if (phaseFilter && String(task.phase || '') !== phaseFilter) return false
+    if (laneFilter && teamLaneOf(task) !== laneFilter) return false
+    var needle = search.trim().toLowerCase()
+    if (needle) {
+      var haystack = [task.id, task.title, task.owner, task.role, task.phase, taskLaneOf(task), task.wave, task.deliverable]
+        .concat(teamArray(task.focus).map(function (entry) { return typeof entry === 'string' ? entry : (entry && (entry.id || entry.role)) || '' }))
+        .concat(dependencyIds(task))
+        .join(' ').toLowerCase()
+      if (haystack.indexOf(needle) < 0) return false
+    }
+    return true
+  })
+
+  function taskLaneOf(task) { return teamLaneOf(task) }
+
+  var roleOptions = teamUnique(tasks.map(function (task) { return task && task.role }))
+  var ownerOptions = teamUnique(tasks.map(function (task) { return task && task.owner })).sort()
+  var phaseOptions = teamUnique(tasks.map(function (task) { return task && task.phase }))
+  var laneOptions = teamUnique(tasks.map(teamLaneOf))
+  var statusOptions = boardColumns.filter(function (column) { return column.key !== 'cancelled' || hasCancelled })
+  var filtersActive = Boolean(search.trim() || roleFilter || ownerFilter || phaseFilter || laneFilter || statusFilter)
+
+  function resetFilters() {
+    setSearch('')
+    setRoleFilter('')
+    setOwnerFilter('')
+    setPhaseFilter('')
+    setLaneFilter('')
+    setStatusFilter('')
+  }
+
+  function roleTitle(roleId) {
+    for (var index = 0; index < roles.length; index += 1) {
+      if (roles[index] && roles[index].id === roleId) return roles[index].title || roles[index].id
+    }
+    return roleId
+  }
+
+  function phaseLabel(phaseId) {
+    var key = 'phase.' + phaseId
+    var label = t(key)
+    return label === key ? String(phaseId || '—') : label
+  }
+
+  function groupLabel(dimension, value) {
+    if (dimension === 'role') return roleTitle(value)
+    if (dimension === 'phase') return phaseLabel(value)
+    if (dimension === 'owner') return value || t('team.unassigned')
+    if (dimension === 'status') return t('team.status.' + teamStatusKey(value))
+    return value || '—'
+  }
+
+  function groupValue(task, dimension) {
+    if (dimension === 'role') return String(task.role || '')
+    if (dimension === 'owner') return String(task.owner || '')
+    if (dimension === 'phase') return String(task.phase || '')
+    if (dimension === 'lane') return teamLaneOf(task)
+    return columnOf(task)
+  }
+
+  var columns = []
+  if (groupBy === 'status') {
+    columns = visibleColumns.map(function (column) {
+      return { key: column.key, label: t(column.label), status: column.key, tasks: filteredTasks.filter(function (task) { return columnOf(task) === column.key }) }
+    })
+  } else {
+    var values = teamUnique(filteredTasks.map(function (task) { return groupValue(task, groupBy) }))
+    values.sort(function (left, right) {
+      return groupLabel(groupBy, left).localeCompare(groupLabel(groupBy, right))
+    })
+    columns = values.map(function (value) {
+      return {
+        key: groupBy + '-' + (value || 'none'),
+        label: groupLabel(groupBy, value),
+        status: groupBy === 'status' ? value : '',
+        tasks: filteredTasks.filter(function (task) { return groupValue(task, groupBy) === value }),
+      }
+    })
+  }
+
   var waves = waveGroups()
-  var blockedTasks = tasks.filter(isBlocked)
-  var readyTasks = tasks.filter(isReady)
+  var blockedTasks = filteredTasks.filter(function (task) { return metaOf(task).stuck })
+  var readyTasks = filteredTasks.filter(isReady)
+
+  var summaryCounts = { total: filteredTasks.length, ready: 0, running: 0, blocked: 0, done: 0 }
+  filteredTasks.forEach(function (task) {
+    var status = teamStatusKey(task && task.status)
+    if (status === 'done') summaryCounts.done += 1
+    else if (status === 'in_progress') summaryCounts.running += 1
+    if (status === 'blocked') summaryCounts.blocked += 1
+    else if (isReady(task)) summaryCounts.ready += 1
+  })
+
+  var runningTasks = filteredTasks.filter(function (task) { return metaOf(task).status === 'in_progress' })
+  var reviewCount = filteredTasks.filter(function (task) { return metaOf(task).status === 'review' }).length
+  var stuckCount = filteredTasks.filter(function (task) { return metaOf(task).stuck }).length
+  var oldestTask = null
+  var oldestDuration = null
+  runningTasks.forEach(function (task) {
+    var duration = metaOf(task).duration
+    if (duration === null) return
+    if (oldestDuration === null || duration > oldestDuration) { oldestDuration = duration; oldestTask = task }
+  })
+
+  var ownerRows = teamUnique(filteredTasks.map(function (task) { return task && task.owner })).sort().map(function (owner) {
+    var owned = filteredTasks.filter(function (task) { return task && task.owner === owner })
+    var active = owned.filter(function (task) { return ['in_progress', 'review'].indexOf(metaOf(task).status) >= 0 }).length
+    var ownerRoles = teamUnique(owned.map(function (task) { return task.role }))
+    return { owner: owner, count: owned.length, active: active, roles: ownerRoles }
+  })
+
+  /* ----------------------------- bubble chart ----------------------------- */
+
+  var chartRows = boardColumns
+    .filter(function (column) { return column.key !== 'cancelled' || hasCancelled })
+    .filter(function (column) { return filteredTasks.some(function (task) { return columnOf(task) === column.key }) })
+  var chartW = 620
+  var chartH = 236
+  var padL = 92
+  var padR = 16
+  var padT = 16
+  var padB = 30
+  var plotW = chartW - padL - padR
+  var plotH = chartH - padT - padB
+  var rowH = chartRows.length > 0 ? plotH / chartRows.length : plotH
+  var maxDuration = 1
+  var maxSize = 1
+  filteredTasks.forEach(function (task) {
+    var meta = metaOf(task)
+    if (meta.duration !== null && meta.duration > maxDuration) maxDuration = meta.duration
+    var size = meta.tools > 0 ? meta.tools : meta.evidence.count
+    if (size > maxSize) maxSize = size
+  })
+  function chartX(duration) {
+    var value = duration === null || duration < 0 ? 0 : duration
+    return padL + 6 + Math.sqrt(value / maxDuration) * (plotW - 6)
+  }
+  function chartY(task) {
+    var meta = metaOf(task)
+    var row = chartRows.map(function (column) { return column.key }).indexOf(meta.column)
+    if (row < 0) row = 0
+    var rank = teamPriorityRank[meta.priority]
+    if (rank === undefined) rank = 2
+    return padT + row * rowH + rowH / 2 + (rank - 1.5) * rowH * 0.13
+  }
+  function chartRadius(task) {
+    var meta = metaOf(task)
+    var size = meta.tools > 0 ? meta.tools : meta.evidence.count
+    return 4 + Math.sqrt(size / maxSize) * 9
+  }
+  function chartValueLabel(task) {
+    var meta = metaOf(task)
+    return (meta.tools > 0 ? t('team.chartSizeValue', { value: meta.tools }) : t('team.chartEvidenceSize', { value: meta.evidence.count }))
+  }
+  function chartPointLabel(task) {
+    var meta = metaOf(task)
+    return t('team.chartPoint', {
+      title: String(task.title || task.id || ''),
+      status: t('team.column.' + meta.column),
+      priority: t('team.priority.' + meta.priority),
+      duration: teamShortDuration(meta.duration),
+      evidence: meta.evidence.count,
+      tools: meta.tools,
+    })
+  }
+  function selectFromKey(task, event) {
+    if (event && event.key && event.key !== 'Enter' && event.key !== ' ') return
+    if (event && typeof event.preventDefault === 'function') event.preventDefault()
+    selectTask(task)
+  }
+
+  function taskCard(task) {
+    var meta = metaOf(task)
+    var status = meta.status
+    var priority = meta.priority
+    var focus = teamArray(task.focus).map(function (entry) {
+      return typeof entry === 'string' ? entry : (entry && (entry.id || entry.role)) || ''
+    }).filter(Boolean)
+    var dependencies = dependencyIds(task)
+    var blockedReasons = [].concat(task.blockedReasons || [])
+    var taskCritic = task.critic ? teamChecksOf(task.critic) : []
+    var selected = task.id === selectedId
+    var taskTitle = String(task.title || task.id || t('team.tasks'))
+    var updated = meta.updated === null ? '—' : RT.fmt.time(new Date(meta.updated).toISOString())
+    function open() { selectTask(task) }
+    return h40('div', {
+      key: task.id,
+      className: 'rt-team-card rt-team-task',
+      'data-rt-team': 'task',
+      'data-status': status,
+      'data-priority': priority,
+      'data-role': task.role || '',
+      'data-owner': task.owner || '',
+      'data-phase': task.phase || '',
+      'data-lane': meta.lane,
+      'data-stuck': meta.stuck ? 'true' : 'false',
+      'data-blocked-deps': meta.blockedDeps ? 'true' : 'false',
+      'data-selected': selected ? 'true' : 'false',
+      'aria-label': taskTitle + ' · ' + t('team.status.' + status),
+      title: taskTitle + ' · ' + t('team.status.' + status),
+      onClick: open,
+    },
+      h40('div', { className: 'rt-team-card-head' },
+        h40('span', { className: 'rt-dot', style: { background: teamStatusDot(status) } }),
+        h40('span', { className: 'rt-team-id rt-mono', title: t('team.taskId') }, String(task.id || '')),
+        h40('strong', { title: taskTitle }, taskTitle),
+        h40('span', { className: 'rt-chip' + (priority === 'critical' ? ' rt-err' : priority === 'high' ? ' rt-warn' : '') },
+          t('team.priority.' + priority)),
+      ),
+      h40('div', { className: 'rt-team-meta' },
+        task.role ? h40('span', { className: 'rt-chip', 'data-role': task.role }, roleTitle(task.role)) : null,
+        h40('span', { className: 'rt-chip', 'data-status': status }, t('team.status.' + status)),
+        h40('span', {
+          className: 'rt-chip rt-team-owner',
+          'data-unassigned': task.owner ? 'false' : 'true',
+          title: t('team.responsibleHint'),
+        }, t('team.owner') + ': ' + (task.owner || t('team.unassigned'))),
+      ),
+      focus.length > 0 ? h40('div', { className: 'rt-team-meta' },
+        h40('span', { className: 'rt-team-focus', title: t('team.focus') }, t('team.focus') + ': ' + focus.map(roleTitle).join(', ')),
+      ) : null,
+      h40('div', { className: 'rt-team-meta' },
+        meta.lane ? h40('span', { className: 'rt-chip', title: t('team.laneLabel') }, t('team.laneLabel') + ': ' + meta.lane) : null,
+        meta.wave ? h40('span', { className: 'rt-chip', title: t('team.waveLabel') }, t('team.waveLabel') + ': ' + meta.wave) : null,
+        h40('span', { className: 'rt-chip', 'data-evidence': String(meta.evidence.count), title: t('team.evidenceRequired', { n: meta.evidence.required }) },
+          t('team.evidence') + ': ' + String(meta.evidence.count)),
+        h40('span', { className: 'rt-chip', title: t('team.lastUpdate') }, t('team.lastUpdate') + ': ' + updated),
+        h40('span', { className: 'rt-chip', title: t('team.duration') }, t('team.duration') + ': ' + teamShortDuration(meta.duration)),
+        meta.tools > 0 ? h40('span', { className: 'rt-chip', title: t('team.toolBudget') }, t('team.toolBudget') + ': ' + String(meta.tools)) : null,
+      ),
+      (meta.stuck || meta.longRunning) ? h40('div', { className: 'rt-team-meta' },
+        meta.stuck ? h40(RT.Badge, { tone: 'danger', title: t('team.stuckHint') }, t('team.stuckBadge')) : null,
+        meta.longRunning ? h40(RT.Badge, { tone: 'neutral', title: t('team.longRunningThreshold', { minutes: 30 }) }, t('team.longBadge')) : null,
+      ) : null,
+      dependencies.length > 0 ? h40('div', { className: 'rt-team-deps', 'data-rt-team': 'deps' },
+        h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.dependencies') + ':'),
+        dependencies.map(function (dependency) {
+          var info = dependencyInfo(dependency)
+          return h40('div', {
+            key: 'dep-' + info.id,
+            className: 'rt-team-dep',
+            'data-state': info.done ? 'done' : info.missing ? 'missing' : 'open',
+            title: dependencyLine(dependency),
+          }, dependencyLine(dependency))
+        }),
+      ) : null,
+      blockedReasons.length > 0 ? h40('div', { className: 'rt-team-reasons' }, blockedReasons.map(function (reason, index) {
+        return h40('div', { className: 'rt-team-reason', key: 'reason-' + index }, String(reason))
+      })) : null,
+      task.deliverable ? h40('div', { className: 'rt-dim rt-team-deliverable', style: { fontSize: 11.5 }, title: String(task.deliverable) }, String(task.deliverable)) : null,
+      Array.isArray(task.writeScopes) && task.writeScopes.length ? h40('div', { className: 'rt-team-meta' },
+        task.writeScopes.map(function (scope) {
+          return h40('span', { key: 'scope-' + scope, className: 'rt-chip rt-mono', title: scope }, String(scope))
+        }),
+      ) : null,
+      taskCritic.length > 0 ? h40('div', { className: 'rt-team-meta' },
+        h40(RT.Badge, { tone: teamCheckTone(task.critic.verdict) }, t('team.critic') + ': ' + t('team.critic.' + (task.critic.verdict === 'block' ? 'fail' : task.critic.verdict === 'warn' ? 'warn' : 'pass'))),
+        h40('span', { className: 'rt-dim' }, String(taskCritic.length)),
+      ) : null,
+      h40('div', { className: 'rt-team-actions' },
+        h40(RT.Btn, {
+          size: 'sm',
+          ariaLabel: t('team.openTask') + ' ' + taskTitle,
+          onClick: function (event) { event.stopPropagation(); open() },
+        }, t('team.openTask')),
+      ),
+    )
+  }
 
   function selectTask(task) {
     setSelectedId(task && task.id ? String(task.id) : null)
@@ -552,93 +1017,9 @@ RT.components.TeamPanel = function TeamPanel(props) {
     return fetchPrompt(finishDownload)
   }
 
-  function roleTitle(roleId) {
-    for (var index = 0; index < roles.length; index += 1) {
-      if (roles[index] && roles[index].id === roleId) return roles[index].title || roles[index].id
-    }
-    return roleId
-  }
-
-  function dependencyTitle(dependency) {
-    var id = typeof dependency === 'string' ? dependency : (dependency && (dependency.id || dependency.taskId))
-    for (var index = 0; index < tasks.length; index += 1) {
-      if (tasks[index] && tasks[index].id === id) return tasks[index].title || id
-    }
-    return id || ''
-  }
-
   function roleAssignments(roleId) {
     return teamUnique(tasks.filter(function (task) { return task && task.role === roleId && task.owner })
       .map(function (task) { return task.owner }))
-  }
-
-  function taskCard(task) {
-    var status = teamStatusKey(task.status)
-    var priority = teamPriorityKey(task.priority)
-    var focus = teamArray(task.focus).map(function (entry) {
-      return typeof entry === 'string' ? entry : (entry && (entry.id || entry.role)) || ''
-    }).filter(Boolean)
-    var dependencies = teamUnique([].concat(task.dependencies || [], task.blockedBy || []))
-    var blockedReasons = [].concat(task.blockedReasons || [])
-    var taskCritic = task.critic ? teamChecksOf(task.critic) : []
-    var selected = task.id === selectedId
-    function open() { selectTask(task) }
-    return h40('div', {
-      key: task.id,
-      className: 'rt-team-card',
-      'data-rt-team': 'task',
-      'data-status': status,
-      'data-selected': selected ? 'true' : 'false',
-      'aria-label': (task.title || task.id) + ' · ' + t('team.status.' + status),
-      onClick: open,
-    },
-      h40('div', { className: 'rt-team-card-head' },
-        h40('span', { className: 'rt-dot', style: { background: teamStatusDot(status) } }),
-        h40('strong', { title: task.title || task.id }, task.title || task.id || t('team.tasks')),
-        h40('span', { className: 'rt-chip' + (priority === 'critical' ? ' rt-err' : priority === 'high' ? ' rt-warn' : '') },
-          t('team.priority.' + priority)),
-      ),
-      h40('div', { className: 'rt-team-meta' },
-        task.role ? h40('span', { className: 'rt-chip' }, roleTitle(task.role)) : null,
-        h40('span', { className: 'rt-chip' }, t('team.status.' + status)),
-        h40('span', { className: 'rt-chip', title: t('team.owner') }, t('team.owner') + ': ' + (task.owner || t('team.unassigned'))),
-      ),
-      focus.length > 0 ? h40('div', { className: 'rt-team-meta' },
-        h40('span', { className: 'rt-team-focus', title: t('team.focus') }, t('team.focus') + ': ' + focus.map(roleTitle).join(', ')),
-      ) : null,
-      task.deliverable ? h40('div', { className: 'rt-dim rt-team-deliverable', style: { fontSize: 11.5 }, title: String(task.deliverable) }, String(task.deliverable)) : null,
-      dependencies.length > 0 ? h40('div', { className: 'rt-team-deps', 'data-rt-team': 'deps' },
-        h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.dependencies') + ':'),
-        dependencies.map(function (dependency) {
-          var info = dependencyInfo(dependency)
-          return h40('div', {
-            key: 'dep-' + info.id,
-            className: 'rt-team-dep',
-            'data-state': info.done ? 'done' : info.missing ? 'missing' : 'open',
-            title: dependencyLine(dependency),
-          }, dependencyLine(dependency))
-        }),
-      ) : null,
-      blockedReasons.length > 0 ? h40('div', { className: 'rt-team-reasons' }, blockedReasons.map(function (reason, index) {
-        return h40('div', { className: 'rt-team-reason', key: 'reason-' + index }, String(reason))
-      })) : null,
-      Array.isArray(task.writeScopes) && task.writeScopes.length ? h40('div', { className: 'rt-team-meta' },
-        task.writeScopes.map(function (scope) {
-          return h40('span', { key: 'scope-' + scope, className: 'rt-chip rt-mono', title: scope }, String(scope))
-        }),
-      ) : null,
-      taskCritic.length > 0 ? h40('div', { className: 'rt-team-meta' },
-        h40(RT.Badge, { tone: teamCheckTone(task.critic.verdict) }, t('team.critic') + ': ' + t('team.critic.' + (task.critic.verdict === 'block' ? 'fail' : task.critic.verdict === 'warn' ? 'warn' : 'pass'))),
-        h40('span', { className: 'rt-dim' }, String(taskCritic.length)),
-      ) : null,
-      h40('div', { className: 'rt-team-actions' },
-        h40(RT.Btn, {
-          size: 'sm',
-          ariaLabel: t('team.openTask') + ' ' + (task.title || task.id),
-          onClick: function (event) { event.stopPropagation(); open() },
-        }, t('team.openTask')),
-      ),
-    )
   }
 
   if (!hasPlan && tasks.length === 0 && roles.length === 0) {
@@ -654,21 +1035,15 @@ RT.components.TeamPanel = function TeamPanel(props) {
     )
   }
 
-  var grouped = teamStatusOrder.map(function (status) {
-    var items = tasks.filter(function (task) { return teamStatusKey(task.status) === status })
-    items.sort(function (left, right) {
-      var priorityDelta = (teamPriorityRank[teamPriorityKey(left.priority)] || 2) - (teamPriorityRank[teamPriorityKey(right.priority)] || 2)
-      if (priorityDelta !== 0) return priorityDelta
-      return String(left.title || left.id).localeCompare(String(right.title || right.id))
-    })
-    return { status: status, tasks: items }
-  }).filter(function (group) { return group.tasks.length > 0 })
+  var chartTitleId = 'rt-team-chart-title'
+  var chartDescId = 'rt-team-chart-desc'
+  var chartEmpty = filteredTasks.length === 0
 
   return h40('div', { className: 'rt-team', 'data-rt-team': 'root' },
     h40('div', { className: 'rt-team-head' },
       h40('strong', null, t('team.title')),
       h40('span', { className: 'rt-chip' }, t('team.tasks') + ': ' + tasks.length),
-      h40('span', { className: 'rt-chip' }, t('team.maxParallel') + ': ' + String((plan && plan.parallel && plan.parallel.max) || (team && team.maxParallel) || '—')),
+      h40('span', { className: 'rt-chip' }, t('team.maxParallel') + ': ' + String(maxParallel || '—')),
       h40('span', { className: 'rt-spacer' }),
       snapshot.engagement && snapshot.engagement.startedAt && !(snapshot.toolRuns || []).length
         ? h40(RT.Btn, {
@@ -702,6 +1077,36 @@ RT.components.TeamPanel = function TeamPanel(props) {
         h40('div', { className: 'rt-team-count', 'data-count': 'done' },
           h40('b', null, String(summaryCounts.done)), h40('span', null, t('team.summaryDone'))),
       ),
+      h40('div', { className: 'rt-team-metrics', 'data-rt-team': 'metrics' },
+        h40('div', { className: 'rt-team-metric', 'data-metric': 'wip', title: t('team.wip') },
+          h40('b', null, String(summaryCounts.running) + ' / ' + String(maxParallel || '—')),
+          h40('span', null, t('team.wip'))),
+        h40('div', { className: 'rt-team-metric', 'data-metric': 'oldest', title: t('team.oldestInProgress') },
+          h40('b', null, oldestTask ? teamShortDuration(oldestDuration) : '—'),
+          h40('span', null, t('team.oldestInProgress')),
+          oldestTask ? h40('em', null, String(oldestTask.title || oldestTask.id)) : h40('em', null, t('team.oldestNone'))),
+        h40('div', { className: 'rt-team-metric', 'data-metric': 'stuck', 'data-tone': stuckCount > 0 ? 'danger' : undefined, title: t('team.stuckHint') },
+          h40('b', null, String(stuckCount)),
+          h40('span', null, t('team.stuck'))),
+        h40('div', { className: 'rt-team-metric', 'data-metric': 'review', title: t('team.reviewCount') },
+          h40('b', null, String(reviewCount)),
+          h40('span', null, t('team.reviewCount'))),
+      ),
+      ownerRows.length > 0 ? h40('div', { className: 'rt-team-owners', 'data-rt-team': 'owners' },
+        h40('span', { className: 'rt-dim' }, t('team.owners')),
+        ownerRows.map(function (row) {
+          return h40('span', {
+            key: 'owner-' + row.owner,
+            className: 'rt-team-owner-chip',
+            title: t('team.responsibleHint'),
+          },
+            h40('span', { className: 'rt-team-avatar', 'aria-hidden': 'true' }, teamInitials(row.owner)),
+            h40('span', { className: 'rt-team-owner-name' }, row.owner),
+            row.roles.length > 0 ? h40('span', { className: 'rt-dim' }, row.roles.map(roleTitle).join(', ')) : null,
+            h40('span', { className: 'rt-chip', title: t('team.activeTasks', { n: row.active }) }, String(row.active) + '/' + String(row.count)),
+          )
+        }),
+      ) : null,
       waves.length > 0 ? h40('div', { className: 'rt-team-waves', 'data-rt-team': 'waves' },
         h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.waves')),
         waves.map(function (group) {
@@ -720,15 +1125,236 @@ RT.components.TeamPanel = function TeamPanel(props) {
       ) : null,
     ),
 
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'board-section' },
+      h40('div', { className: 'rt-section-title' }, t('team.board')),
+      h40('div', { className: 'rt-team-filterbar', 'data-rt-team': 'filters' },
+        h40('label', { className: 'rt-team-filter rt-team-filter-search' },
+          h40('span', null, t('team.search')),
+          h40(RT.Input, {
+            value: search,
+            placeholder: t('team.searchPlaceholder'),
+            'aria-label': t('team.search'),
+            onChange: function (event) { setSearch(event.target.value) },
+          }),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterRole')),
+          h40(RT.Select, {
+            value: roleFilter,
+            'aria-label': t('team.filterRole'),
+            onChange: function (event) { setRoleFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(roleOptions.map(function (role) {
+            return h40('option', { key: role, value: role }, roleTitle(role))
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterOwner')),
+          h40(RT.Select, {
+            value: ownerFilter,
+            'aria-label': t('team.filterOwner'),
+            onChange: function (event) { setOwnerFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(ownerOptions.map(function (owner) {
+            return h40('option', { key: owner, value: owner }, owner)
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterPhase')),
+          h40(RT.Select, {
+            value: phaseFilter,
+            'aria-label': t('team.filterPhase'),
+            onChange: function (event) { setPhaseFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(phaseOptions.map(function (phase) {
+            return h40('option', { key: phase, value: phase }, phaseLabel(phase))
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterLane')),
+          h40(RT.Select, {
+            value: laneFilter,
+            'aria-label': t('team.filterLane'),
+            onChange: function (event) { setLaneFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(laneOptions.map(function (lane) {
+            return h40('option', { key: lane, value: lane }, lane)
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.filterStatus')),
+          h40(RT.Select, {
+            value: statusFilter,
+            'aria-label': t('team.filterStatus'),
+            onChange: function (event) { setStatusFilter(event.target.value) },
+          }, [h40('option', { key: 'all', value: '' }, t('common.all'))].concat(statusOptions.map(function (column) {
+            return h40('option', { key: column.key, value: column.key }, t(column.label))
+          }))),
+        ),
+        h40('label', { className: 'rt-team-filter' },
+          h40('span', null, t('team.groupBy')),
+          h40(RT.Select, {
+            value: groupBy,
+            'aria-label': t('team.groupBy'),
+            onChange: function (event) { setGroupBy(event.target.value) },
+          }, ['status', 'role', 'owner', 'phase', 'lane'].map(function (dimension) {
+            return h40('option', { key: dimension, value: dimension }, t('team.group.' + dimension))
+          })),
+        ),
+        filtersActive ? h40(RT.Btn, {
+          size: 'sm',
+          variant: 'ghost',
+          ariaLabel: t('team.resetFilters'),
+          onClick: resetFilters,
+        }, t('team.resetFilters')) : null,
+      ),
+      filteredTasks.length === 0
+        ? h40('div', { className: 'rt-team-empty', role: 'status' },
+          h40('strong', null, t('team.noMatches')),
+          h40('span', { className: 'rt-dim' }, t('team.noMatchesHint')))
+        : h40('div', { className: 'rt-team-board', 'data-rt-team': 'board', role: 'group', 'aria-label': t('team.board') },
+          columns.map(function (column) {
+            var headingId = 'rt-team-column-' + column.key
+            return h40('div', {
+              key: column.key,
+              className: 'rt-team-column',
+              'data-column': column.key,
+              'data-status': column.status || undefined,
+              role: 'group',
+              'aria-labelledby': headingId,
+            },
+              h40('div', { className: 'rt-team-column-head', id: headingId },
+                h40('span', { className: 'rt-dot', style: { background: teamStatusDot(column.status || column.key) } }),
+                h40('strong', null, column.label),
+                h40('span', { className: 'rt-chip', title: t('team.tasks') }, String(column.tasks.length)),
+              ),
+              h40('div', { className: 'rt-team-column-body' },
+                column.tasks.length === 0
+                  ? h40('div', { className: 'rt-team-column-empty rt-dim' }, t('team.noTasksInColumn'))
+                  : column.tasks.map(taskCard),
+              ),
+            )
+          }),
+        ),
+    ),
+
+    h40('div', { className: 'rt-team-section', 'data-rt-team': 'chart' },
+      h40('div', { className: 'rt-section-title' }, t('team.chart')),
+      h40('div', { className: 'rt-dim rt-team-chart-hint' }, t('team.chartHint')),
+      chartEmpty
+        ? h40('div', { className: 'rt-team-empty', role: 'status' }, t('team.chartEmpty'))
+        : h40('div', { className: 'rt-team-chart-wrap' },
+          h40('svg', {
+            className: 'rt-team-chart',
+            viewBox: '0 0 ' + chartW + ' ' + chartH,
+            preserveAspectRatio: 'xMidYMid meet',
+            role: 'img',
+            'aria-labelledby': chartTitleId,
+            'aria-describedby': chartDescId,
+            'data-rt-team': 'bubbles',
+          },
+            h40('title', { id: chartTitleId }, t('team.chartAria', { n: filteredTasks.length })),
+            h40('desc', { id: chartDescId }, t('team.chartHint')),
+            chartRows.map(function (column, index) {
+              var top = padT + index * rowH
+              return h40('g', { key: 'row-' + column.key },
+                h40('line', {
+                  x1: padL, y1: top, x2: chartW - padR, y2: top,
+                  stroke: 'var(--dsw-alias-border-l1,#30343b)', strokeWidth: 1,
+                }),
+                h40('text', {
+                  x: padL - 7, y: top + rowH / 2 + 3, textAnchor: 'end',
+                  fontSize: 11.5, fill: 'var(--dsw-alias-label-secondary,#9aa0aa)',
+                }, t(column.label)),
+              )
+            }),
+            h40('line', {
+              x1: padL, y1: padT + chartRows.length * rowH, x2: chartW - padR, y2: padT + chartRows.length * rowH,
+              stroke: 'var(--dsw-alias-border-l2,#30343b)', strokeWidth: 1,
+            }),
+            [0, 0.5, 1].map(function (fraction, index) {
+              var x = padL + plotW * fraction
+              var value = maxDuration * fraction * fraction
+              return h40('g', { key: 'tick-' + index },
+                h40('line', { x1: x, y1: padT, x2: x, y2: padT + chartRows.length * rowH, stroke: 'var(--dsw-alias-border-l1,#30343b)', strokeDasharray: '2 4' }),
+                h40('text', {
+                  x: x, y: chartH - 10, textAnchor: index === 0 ? 'start' : index === 2 ? 'end' : 'middle',
+                  fontSize: 11.5, fill: 'var(--dsw-alias-label-secondary,#9aa0aa)',
+                }, index === 0 ? '0' : teamShortDuration(value)),
+              )
+            }),
+            h40('text', {
+              x: padL, y: 11, textAnchor: 'start',
+              fontSize: 11.5, fill: 'var(--dsw-alias-label-tertiary,#858e9d)',
+            }, t('team.chartY')),
+            h40('text', {
+              x: chartW - padR, y: 11, textAnchor: 'end',
+              fontSize: 11.5, fill: 'var(--dsw-alias-label-tertiary,#858e9d)',
+            }, t('team.chartX')),
+            filteredTasks.map(function (task) {
+              var meta = metaOf(task)
+              var cx = chartX(meta.duration)
+              var cy = chartY(task)
+              var radius = chartRadius(task)
+              var pointLabel = chartPointLabel(task)
+              return h40('g', {
+                key: 'bubble-' + task.id,
+                className: 'rt-team-bubble',
+                'data-status': meta.status,
+                'data-stuck': meta.stuck ? 'true' : 'false',
+                'data-blocked-deps': meta.blockedDeps ? 'true' : 'false',
+                'data-long': meta.longRunning ? 'true' : 'false',
+                role: 'button',
+                tabIndex: 0,
+                'aria-label': pointLabel,
+                onClick: function () { selectTask(task) },
+                onKeyDown: function (event) { selectFromKey(task, event) },
+              },
+                h40('title', null, pointLabel),
+                (meta.stuck || meta.blockedDeps) ? h40('circle', {
+                  cx: cx, cy: cy, r: radius + 2.5, fill: 'none',
+                  stroke: 'var(--dsw-alias-state-warn-primary,#e0a030)',
+                  strokeWidth: 1.2, strokeDasharray: '2 2',
+                }) : null,
+                h40('circle', {
+                  cx: cx, cy: cy, r: radius,
+                  fill: teamStatusDot(meta.status), fillOpacity: 0.72,
+                  stroke: teamStatusDot(meta.status), strokeWidth: 1.2,
+                }),
+                (meta.stuck || meta.longRunning) ? h40('text', {
+                  x: cx > chartW - padR - 66 ? cx - radius - 3 : cx + radius + 3,
+                  y: cy + 3,
+                  textAnchor: cx > chartW - padR - 66 ? 'end' : 'start',
+                  fontSize: 11.5,
+                  fill: meta.stuck ? 'var(--dsw-alias-state-warn-primary,#e0a030)' : 'var(--dsw-alias-label-secondary,#9aa0aa)',
+                }, (meta.stuck ? '!' : '~') + String(task.id)) : null,
+              )
+            }),
+          ),
+          h40('div', { className: 'rt-team-chart-legend', 'data-rt-team': 'chart-legend' },
+            h40('span', { className: 'rt-dim' }, t('team.chartLegend')),
+            chartRows.map(function (column) {
+              return h40('span', { key: 'legend-' + column.key, className: 'rt-team-legend-item' },
+                h40('span', { className: 'rt-team-legend-swatch', style: { background: teamStatusDot(column.status || column.key) } }),
+                t(column.label))
+            }),
+            h40('span', { className: 'rt-team-legend-item' },
+              h40('span', { className: 'rt-team-legend-swatch rt-team-legend-dashed' }),
+              t('team.chartBlockedRing')),
+            h40('span', { className: 'rt-team-legend-item' }, t('team.chartStuckMark')),
+            h40('span', { className: 'rt-team-legend-item' }, t('team.chartLongMark')),
+            h40('span', { className: 'rt-team-legend-item rt-dim' }, t('team.chartSize')),
+          ),
+        ),
+    ),
+
     h40('div', { className: 'rt-team-section', 'data-rt-team': 'attention' },
       h40('div', { className: 'rt-section-title' }, t('team.attention')),
       blockedTasks.length === 0
         ? h40('div', { className: 'rt-dim', style: { fontSize: 11.5 } }, t('team.noBlocked'))
         : h40('div', { className: 'rt-team-attention' }, blockedTasks.map(function (task) {
           var deps = unmetDependencies(task)
+          var meta = metaOf(task)
           var reason = ''
           if (deps.length > 0) reason = dependencyLine(deps[0])
           else if (Array.isArray(task.blockedReasons) && task.blockedReasons.length > 0) reason = String(task.blockedReasons[0])
+          else if (meta.status === 'in_progress') reason = t('team.runningFor', { duration: teamShortDuration(meta.duration) })
           return h40('div', { className: 'rt-team-attention-row', key: 'blocked-' + task.id },
             h40('span', { className: 'rt-dot', style: { background: teamStatusDot('blocked'), marginTop: 4 } }),
             h40('span', null,
@@ -753,18 +1379,10 @@ RT.components.TeamPanel = function TeamPanel(props) {
       !plan ? h40('div', { className: 'rt-dim' }, t('team.planMissing')) : null,
       h40('div', { className: 'rt-team-meta' },
         plan && plan.status ? h40('span', { className: 'rt-chip' }, String(plan.status)) : null,
-        planSummary
-          ? h40('span', { className: 'rt-chip' }, t('team.steps') + ': ' + planSummary.total)
-          : null,
-        planSummary
-          ? h40('span', { className: 'rt-chip' }, t('team.status.done') + ': ' + planSummary.done)
-          : null,
-        planSummary
-          ? h40('span', { className: 'rt-chip' }, t('team.status.in_progress') + ': ' + planSummary.in_progress)
-          : null,
-        planSummary
-          ? h40('span', { className: 'rt-chip' }, t('team.status.blocked') + ': ' + planSummary.blocked)
-          : null,
+        planSummary ? h40('span', { className: 'rt-chip' }, t('team.steps') + ': ' + planSummary.total) : null,
+        planSummary ? h40('span', { className: 'rt-chip' }, t('team.status.done') + ': ' + planSummary.done) : null,
+        planSummary ? h40('span', { className: 'rt-chip' }, t('team.status.in_progress') + ': ' + planSummary.in_progress) : null,
+        planSummary ? h40('span', { className: 'rt-chip' }, t('team.status.blocked') + ': ' + planSummary.blocked) : null,
         plan && plan.createdAt ? h40('span', { className: 'rt-dim' }, t('team.created') + ' ' + RT.fmt.time(plan.createdAt)) : null,
       ),
       plan && plan.percent !== undefined ? h40('div', { className: 'rt-team-budget' },
@@ -809,22 +1427,6 @@ RT.components.TeamPanel = function TeamPanel(props) {
             ),
           )
         })),
-    ),
-
-    h40('div', { className: 'rt-team-section', 'data-rt-team': 'tasks' },
-      h40('div', { className: 'rt-section-title' }, t('team.tasks')),
-      grouped.length === 0
-        ? h40('div', { className: 'rt-dim' }, t('team.noTasks'))
-        : grouped.map(function (group) {
-          return h40('div', { key: group.status, 'data-rt-team': 'group', 'data-status': group.status },
-            h40('div', { className: 'rt-row', style: { marginTop: group.status === grouped[0].status ? 0 : 8 } },
-              h40('span', { className: 'rt-dot', style: { background: teamStatusDot(group.status) } }),
-              h40('strong', { style: { fontSize: 11.5, textTransform: 'uppercase', letterSpacing: '.04em' } },
-                t('team.status.' + group.status) + ' · ' + group.tasks.length),
-            ),
-            h40('div', { className: 'rt-team-cards' }, group.tasks.map(taskCard)),
-          )
-        }),
     ),
 
     selectedTask ? h40('div', { className: 'rt-team-section', 'data-rt-team': 'editor' },
