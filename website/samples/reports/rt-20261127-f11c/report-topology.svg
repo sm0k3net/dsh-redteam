@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 624" width="960" height="624" role="img" aria-labelledby="topology-title topology-desc" class="topology-svg">
+<title id="topology-title">Attack surface topology — DEFAULT mode — exploit/privesc/lateral/post</title>
+<desc id="topology-desc">1 node · 0 relationships · 2 findings. Network view of the assets in scope. Columns are scope zones; the node stripe and badge show the highest linked finding severity and the number of findings.</desc>
+<defs><style>.topology-svg text{font-family:"DejaVu Sans","Segoe UI",system-ui,-apple-system,sans-serif}.topology-svg text{letter-spacing:.005em}</style></defs>
+<rect x="0.00" y="0.00" width="960.00" height="624.00" fill="#ffffff"/>
+<rect x="0.00" y="0.00" width="960.00" height="3.00" fill="#0f1d2e"/>
+<text x="30.00" y="40.00" font-size="20" font-weight="700" fill="#0f1d2e" text-anchor="start">Attack surface topology</text>
+<text x="30.00" y="61.00" font-size="10.5" font-weight="400" fill="#5b6b7c" text-anchor="start">DEFAULT mode — exploit/privesc/lateral/post · RT-20261127-F11C</text>
+<text x="930.00" y="40.00" font-size="10.5" font-weight="400" fill="#5b6b7c" text-anchor="end">27 Nov 2026</text>
+<text x="930.00" y="61.00" font-size="10.5" font-weight="400" fill="#334155" text-anchor="end">1 node · 0 relationships · 2 findings</text>
+<rect x="30.00" y="74.00" width="900.00" height="1.00" fill="#d8e0e8"/>
+<rect x="361.00" y="92.00" width="238.00" height="150.00" rx="10" ry="10" fill="#eef2f6" stroke="#d8e0e8" stroke-width="1"/>
+<rect x="361.00" y="92.00" width="238.00" height="30.00" rx="10" ry="10" fill="#475569" opacity="0.1"/>
+<rect x="361.00" y="112.00" width="238.00" height="10.00" fill="#eef2f6"/>
+<text x="373.00" y="112.00" font-size="11" font-weight="700" fill="#475569" text-anchor="start">EXTERNAL</text>
+<text x="587.00" y="112.00" font-size="10" font-weight="400" fill="#475569" text-anchor="end">1</text>
+<rect x="373.00" y="126.00" width="214.00" height="66.00" rx="8" ry="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="373.00" y="126.00" width="4.00" height="66.00" rx="2" ry="2" fill="#a4161a"/>
+<rect x="387.00" y="136.00" width="36.80" height="15.00" rx="3" ry="3" fill="#fde8e8" stroke="#a4161a" stroke-width="0.8"/>
+<text x="405.40" y="146.50" font-size="8" font-weight="700" fill="#a4161a" text-anchor="middle">SCOPE</text>
+<rect x="557.00" y="135.00" width="18.00" height="16.00" rx="8" ry="8" fill="#fde8e8" stroke="#a4161a" stroke-width="1"/>
+<text x="566.00" y="146.50" font-size="9" font-weight="700" fill="#a4161a" text-anchor="middle">2</text>
+<text x="387.00" y="169.00" font-size="12.5" font-weight="600" fill="#17212b" text-anchor="start">http://192.168.100.101:8081/</text>
+<text x="387.00" y="184.00" font-size="10" font-weight="400" fill="#5b6b7c" text-anchor="start">scope root</text>
+<text x="551.00" y="146.50" font-size="8" font-weight="400" fill="#a4161a" text-anchor="end">F-01</text>
+<rect x="30.00" y="262.00" width="900.00" height="184.00" rx="10" ry="10" fill="#f7f9fc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="44.00" y="280.00" font-size="8" font-weight="700" fill="#5b6b7c" text-anchor="start">HIT MAP</text>
+<text x="916.00" y="280.00" font-size="8.5" font-weight="400" fill="#5b6b7c" text-anchor="end">2 findings · 0 assets</text>
+<text x="523.00" y="300.00" font-size="8" font-weight="700" fill="#475569" text-anchor="middle">External</text>
+<rect x="40.00" y="304.00" width="880.00" height="20.00" fill="#ffffff" opacity="0.55"/>
+<text x="44.00" y="318.00" font-size="8.5" font-weight="400" fill="#a4161a" text-anchor="start">Critical</text>
+<rect x="132.00" y="306.00" width="782.00" height="16.00" rx="3" ry="3" fill="#fde8e8"/>
+<text x="523.00" y="318.00" font-size="8.5" font-weight="700" fill="#a4161a" text-anchor="middle">1</text>
+<text x="44.00" y="338.00" font-size="8.5" font-weight="400" fill="#c2410c" text-anchor="start">High</text>
+<rect x="132.00" y="326.00" width="782.00" height="16.00" rx="3" ry="3" fill="#ffedd5" opacity="0.35"/>
+<rect x="40.00" y="344.00" width="880.00" height="20.00" fill="#ffffff" opacity="0.55"/>
+<text x="44.00" y="358.00" font-size="8.5" font-weight="400" fill="#7c5200" text-anchor="start">Medium</text>
+<rect x="132.00" y="346.00" width="782.00" height="16.00" rx="3" ry="3" fill="#fef3c7"/>
+<text x="523.00" y="358.00" font-size="8.5" font-weight="700" fill="#7c5200" text-anchor="middle">1</text>
+<text x="44.00" y="378.00" font-size="8.5" font-weight="400" fill="#1d4ed8" text-anchor="start">Low</text>
+<rect x="132.00" y="366.00" width="782.00" height="16.00" rx="3" ry="3" fill="#dbeafe" opacity="0.35"/>
+<rect x="40.00" y="384.00" width="880.00" height="20.00" fill="#ffffff" opacity="0.55"/>
+<text x="44.00" y="398.00" font-size="8.5" font-weight="400" fill="#4b5563" text-anchor="start">Info</text>
+<rect x="132.00" y="386.00" width="782.00" height="16.00" rx="3" ry="3" fill="#e5e7eb" opacity="0.35"/>
+<text x="44.00" y="420.00" font-size="8" font-weight="700" fill="#5b6b7c" text-anchor="start">Coverage</text>
+<rect x="44.00" y="426.00" width="291.00" height="8.00" rx="4" ry="4" fill="#166534" opacity="0.9"/>
+<text x="44.00" y="442.00" font-size="8" font-weight="400" fill="#334155" text-anchor="start">Tested 1</text>
+<rect x="334.67" y="426.00" width="24.00" height="8.00" rx="4" ry="4" fill="#0b5cad" opacity="0.25"/>
+<text x="334.67" y="442.00" font-size="8" font-weight="400" fill="#334155" text-anchor="start">Observed 0</text>
+<rect x="625.33" y="426.00" width="24.00" height="8.00" rx="4" ry="4" fill="#94a3b8" opacity="0.25"/>
+<text x="625.33" y="442.00" font-size="8" font-weight="400" fill="#334155" text-anchor="start">Mapped only 0</text>
+<rect x="30.00" y="466.00" width="900.00" height="92.00" rx="10" ry="10" fill="#f7f9fc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="44.00" y="484.00" font-size="8" font-weight="700" fill="#5b6b7c" text-anchor="start">SEVERITY</text>
+<rect x="44.00" y="496.00" width="10.00" height="10.00" rx="2" ry="2" fill="#a4161a"/>
+<text x="59.00" y="504.00" font-size="9.5" font-weight="400" fill="#334155" text-anchor="start">Critical (1)</text>
+<rect x="127.73" y="496.00" width="10.00" height="10.00" rx="2" ry="2" fill="#c2410c"/>
+<text x="142.73" y="504.00" font-size="9.5" font-weight="400" fill="#334155" text-anchor="start">High (0)</text>
+<rect x="198.92" y="496.00" width="10.00" height="10.00" rx="2" ry="2" fill="#7c5200"/>
+<text x="213.92" y="504.00" font-size="9.5" font-weight="400" fill="#334155" text-anchor="start">Medium (1)</text>
+<rect x="285.69" y="496.00" width="10.00" height="10.00" rx="2" ry="2" fill="#1d4ed8"/>
+<text x="300.69" y="504.00" font-size="9.5" font-weight="400" fill="#334155" text-anchor="start">Low (0)</text>
+<rect x="356.79" y="496.00" width="10.00" height="10.00" rx="2" ry="2" fill="#4b5563"/>
+<text x="371.79" y="504.00" font-size="9.5" font-weight="400" fill="#334155" text-anchor="start">Info (0)</text>
+<text x="916.00" y="484.00" font-size="8.5" font-weight="400" fill="#7c8b9c" text-anchor="end">dsh-redteam · deterministic layout</text>
+</svg>

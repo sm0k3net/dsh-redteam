@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evidence, findings and verification — dsh-redteam field manual</title>
-<meta name="description" content="The immutable vault, hashing and redaction, linking proof to findings, what &quot;verified&quot; actually requires, finding quality and SARIF export.">
+<meta name="description" content="The immutable vault, hashing and redaction, visual capture, linking proof to findings, what &quot;verified&quot; actually requires, independent review, the coverage ledger, finding quality and SARIF export.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/08-evidence-and-findings.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Evidence, findings and verification — dsh-redteam field manual">
-<meta property="og:description" content="The immutable vault, hashing and redaction, linking proof to findings, what &quot;verified&quot; actually requires, finding quality and SARIF export.">
+<meta property="og:description" content="The immutable vault, hashing and redaction, visual capture, linking proof to findings, what &quot;verified&quot; actually requires, independent review, the coverage ledger, finding quality and SARIF export.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/08-evidence-and-findings.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 08 of the dsh-redteam field manual: Evidence, findings and verification">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Evidence, findings and verification — dsh-redteam field manual">
-<meta name="twitter:description" content="The immutable vault, hashing and redaction, linking proof to findings, what &quot;verified&quot; actually requires, finding quality and SARIF export.">
+<meta name="twitter:description" content="The immutable vault, hashing and redaction, visual capture, linking proof to findings, what &quot;verified&quot; actually requires, independent review, the coverage ledger, finding quality and SARIF export.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 08 of the dsh-redteam field manual: Evidence, findings and verification">
 <meta name="robots" content="index,follow">
@@ -96,7 +96,7 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/08-evidence-and-findings.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/08-evidence-and-findings.html",
       "name": "Evidence, findings and verification — dsh-redteam field manual",
-      "description": "The immutable vault, hashing and redaction, linking proof to findings, what &quot;verified&quot; actually requires, finding quality and SARIF export.",
+      "description": "The immutable vault, hashing and redaction, visual capture, linking proof to findings, what &quot;verified&quot; actually requires, independent review, the coverage ledger, finding quality and SARIF export.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
@@ -119,7 +119,7 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/08-evidence-and-findings.html#article",
       "headline": "Evidence, findings and verification — dsh-redteam field manual",
-      "description": "The immutable vault, hashing and redaction, linking proof to findings, what &quot;verified&quot; actually requires, finding quality and SARIF export.",
+      "description": "The immutable vault, hashing and redaction, visual capture, linking proof to findings, what &quot;verified&quot; actually requires, independent review, the coverage ledger, finding quality and SARIF export.",
       "datePublished": "2026-11-27",
       "dateModified": "2026-11-30",
       "author": {
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.9.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.8.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
+        <span class="header-cta-label">Download v1.9.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.9.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 08</a></p>
       <h1>Evidence, findings and verification</h1>
-      <p class="article-deck">The immutable vault, hashing and redaction, linking proof to findings, what &quot;verified&quot; actually requires, finding quality and SARIF export.</p>
+      <p class="article-deck">The immutable vault, hashing and redaction, visual capture, linking proof to findings, what &quot;verified&quot; actually requires, independent review, the coverage ledger, finding quality and SARIF export.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>7 min read</span>
+        <span>11 min read</span>
       </div>
     </div>
   </header>
@@ -265,6 +265,8 @@
         <li><a href="#the-manifest">The manifest and the record shape</a></li>
         <li><a href="#linking-evidence">Linking proof to findings</a></li>
         <li><a href="#verify-discipline">What “verified” actually requires</a></li>
+        <li><a href="#review-workflow">Independent review: the only writer of verified</a></li>
+        <li><a href="#coverage-ledger">The coverage ledger</a></li>
         <li><a href="#finding-quality">Finding quality: the fields that make it usable</a></li>
         <li><a href="#sarif">SARIF export for CI and triage</a></li>
         <li><a href="#evidence-register">The evidence register in the report</a></li>
@@ -291,6 +293,7 @@
 
       <h2 id="the-vault">The vault: nine kinds, one immutable file each</h2>
       <p>Every capture is written once under <code>$DSH_HOME/redteam/evidence/&lt;session&gt;/&lt;evidenceId&gt;/&lt;slug&gt;.&lt;ext&gt;</code> and never modified. The vault accepts nine kinds: <code>screenshot</code>, <code>http</code>, <code>tool-output</code>, <code>json</code>, <code>text</code>, <code>note</code>, <code>file</code>, <code>har</code> and <code>scan</code>. The kind picks the panel tab and the bundle folder.</p>
+      <p><code>pentest_capture_web_evidence</code> is the shortest path from “show me” to a record: it opens an isolated browser on an in-scope URL, writes a full-page PNG and a DOM snapshot into the vault, links both to a <em>Visual evidence</em> fact and closes the session. The two artefacts are separate records with separate hashes, so a page that changes after capture cannot silently rewrite its own proof.</p>
       <p>Limits are fixed: 32 MiB per record, 5000 records per session and 256 MiB for an evidence package. Directories are created <code>0700</code>, files <code>0600</code>, and every write goes through a temporary file plus rename. A new record is created with an exclusive flag, so an existing file can never be overwritten — the only way to add evidence is to add a record.</p>
       <figure>
         <img src="../assets/img/evidence-light.png" alt="Evidence drawer listing a screenshot, a note and an HTTP exchange, each with size, SHA-256, copy-hash and linked finding" width="820" height="1000" loading="lazy">
@@ -345,12 +348,40 @@
       <p>That validation is the point: an id that does not resolve is not proof, and silently attaching it would make the report cite a file nobody can open. When the tool answers with <code>missingEvidenceIds</code>, fix the id or add the record — do not move on. Records added with <code>linkNodeId</code> are linked at creation; the rest can be attached later.</p>
 
       <h2 id="verify-discipline">What “verified” actually requires</h2>
-      <p><code>pentest_verify</code> answers one question: does the evidence already in the engagement prove the claimed weakness? It is deterministic, sends nothing, and returns <code>confirmed</code>, <code>refuted</code> or <code>inconclusive</code> with named checks, missing signals and confidence. A confirmed verdict with <code>apply: true</code> lifts an <code>unverified</code> finding to <code>verified</code> and creates a fact node with a <code>proves</code> edge. It never sets <code>exploited</code>, and never overrides an existing verdict — history is appended, not rewritten.</p>
+      <p><code>pentest_verify</code> answers one question: does the evidence already in the engagement prove the claimed weakness? It is deterministic, sends nothing, and returns <code>confirmed</code>, <code>refuted</code> or <code>inconclusive</code> with named checks, missing signals and confidence. Since 1.9.0 it is purely advisory: it never changes a finding's status, not even with <code>apply</code>. Its verdict is the input a reviewer reads, not a promotion.</p>
       <p>Both halves of a signal are required, so “verified” is stronger than “the endpoint answered 200”: CWE-78 wants a command-control payload and observed output; CWE-918 wants an SSRF-shaped request and a callback or internal response. With no recognised CWE the result is <code>inconclusive</code>, and the report says so.</p>
       <div class="callout">
         <span class="k">The four-part test</span>
         <p>Before calling anything verified, name: the exact request or command, the captured response, the evidence id that holds it, and the claim it supports. If one is missing, the finding stays <code>unverified</code>.</p>
       </div>
+
+      <h2 id="review-workflow">Independent review: the only writer of verified</h2>
+      <p><code>pentest_review_finding</code> is the only code path that can set <code>verified</code> or <code>exploited</code>. That is the release's spine: a verifier may be right, but a finding a client will sign needs a reviewer on the record. A review needs four things:</p>
+      <ul>
+        <li>a reviewer distinct from the caller and the finding author;</li>
+        <li>a written rationale — what was checked, against which evidence, and why the verdict follows;</li>
+        <li>for a <code>supported</code> verdict, at least one evidence vault id, every id resolvable;</li>
+        <li>optionally the assessed state revision, build digest and authorization revision. Pass them and a mismatch is refused; omit them and the current values are bound to the record.</li>
+      </ul>
+      <p>Verdicts behave differently on purpose. <code>supported</code> sets <code>verified</code>, or <code>exploited</code> when that is explicitly requested with evidence. <code>refuted_in_context</code> returns the finding to <code>unverified</code>. <code>inconclusive</code> and <code>needs_human_review</code> cannot promote, and they demote a finding a previous reviewer had promoted. The record appears in <code>state.reviews</code> (last 500), on the finding as <code>meta.review</code> plus <code>verificationProvenance</code>, in the report's reviewer-provenance line and in the Audit tab as <code>finding_reviewed</code>.</p>
+      <p>A finding verified before 1.9.0 keeps its status so old reports do not change, but it reads <code>legacy-unreviewed</code> — the report is telling you it predates independent review. If the client needs provenance, re-review it before hand-over.</p>
+      <pre><code>pentest_review_finding({
+  findingId: "nd_mwzfk7s06tu9p",
+  reviewer: "qc-reviewer-2",
+  verdict: "supported",
+  rationale: "Replayed the recorded payload; /ping returns the command output and the response is vaulted.",
+  evidenceIds: ["ev_mwyzfcho_mwoo5m09lq"],
+  exploited: true
+})</code></pre>
+      <div class="callout warn">
+        <span class="k">Staleness is a refusal, not a warning</span>
+        <p>If the engagement revision, build digest or authorization changed after the reviewer looked, the record is refused instead of being attached to a state the reviewer never saw. Re-read the finding and review again; do not strip the fields to force it through.</p>
+      </div>
+
+      <h2 id="coverage-ledger">The coverage ledger</h2>
+      <p><code>pentest_coverage_ledger</code> answers “what did we actually cover?” in units keyed asset or service × role × control objective. Each unit carries one of five statuses — <code>evaluated</code>, <code>blocked</code>, <code>skipped</code>, <code>unknown</code>, <code>not-applicable</code> — the evidence requirement (<code>vault-linked-evidence-or-successful-tool-run</code>), the linked evidence and tool runs, a reason and the revision it was assessed at.</p>
+      <p>A unit becomes <code>evaluated</code> only when vault evidence or a successful tool run backs it. A “done” intent with no proof stays <code>unknown</code>; a refuted test turns the unit <code>blocked</code>. Recomputation <strong>merges</strong> the units, so importing 300 endpoints or re-running the same scan cannot raise the percentage, and <code>firstAssessedAt</code> does not move. The summary reports the total, per-status counts and <code>evaluatedPercent</code>; the Report tab and every format print the same numbers. <code>refresh: true</code> persists the derivation and audits <code>coverage_ledger_refreshed</code>; reading without it never mutates the engagement.</p>
+      <p>Read it before you write a summary sentence. “Coverage was good” is an opinion; “62% evaluated, 11 blocked with reasons” is a claim a client can check — and the ledger makes the second one cheaper to write than the first.</p>
 
       <h2 id="finding-quality">Finding quality: the fields that make it usable</h2>
       <p>A finding is only as good as its metadata. <code>pentest_add_finding</code> takes <code>title</code>, <code>detail</code>, <code>asset</code>, <code>severity</code>, <code>cvss</code>, <code>cvssVector</code>, <code>cwe</code>, <code>owasp</code>, <code>wstgIds</code>, <code>evidence</code>, <code>evidenceIds</code>, <code>impact</code>, <code>remediation</code>, <code>factId</code>, <code>toolRunId</code>, <code>phase</code> and <code>status</code>. Severity is derived from <code>cvss</code> when you omit it; without a score it falls back to medium when there is proof and info when there is not.</p>
@@ -395,7 +426,8 @@
           <li>One record per observation, never one giant dump; the hash is over the redacted bytes you keep.</li>
           <li>Every finding that claims proof has a linked evidence id, and <code>missingEvidenceIds</code> is empty in the call that created it.</li>
           <li>Sensitive captures reviewed by a human, because redaction is on by default but still a net, not a guarantee.</li>
-          <li><code>verified</code> backed by a verifier verdict or an equally explicit reproduction — not by a status code.</li>
+          <li><code>verified</code> backed by an independent reviewer record with a rationale and a resolvable evidence id — a verifier verdict alone promotes nothing.</li>
+          <li>The coverage ledger read before the summary: evaluated percent, blocked units and their reasons, not a paragraph of confidence.</li>
           <li>SARIF generated from stored findings, so CI sees the same set the client report describes.</li>
         </ul>
       </div>
@@ -453,7 +485,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.9.0 · site updated <time datetime="2026-12-03">2026-12-03</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

@@ -32,6 +32,9 @@
     "methodology",
     "risk",
     "findings",
+    "inventory",
+    "quality",
+    "artifacts",
     "evidence",
     "compliance",
     "tools"
@@ -1015,16 +1018,21 @@
     "counts": {
       "nodes": 1,
       "edges": 0,
-      "findings": 0,
+      "findings": 2,
       "assets": 0,
       "scope": 1,
       "severity": {
-        "critical": 0,
+        "critical": 1,
         "high": 0,
-        "medium": 0,
+        "medium": 1,
         "low": 0,
         "info": 0,
         "none": 0
+      },
+      "coverage": {
+        "tested": 1,
+        "observed": 0,
+        "mapped": 0
       }
     },
     "labels": {
@@ -1045,11 +1053,51 @@
       "scopeRoot": "scope root",
       "relations": {
         "in_scope": "In scope",
+        "in-scope": "In scope",
         "derived": "Derived from evidence",
         "proves": "Proven by finding",
         "flow": "Execution flow",
         "contains": "Contains",
-        "related": "Related"
+        "related": "Related",
+        "resolves-to": "Resolves to",
+        "hosted-on": "Hosted on",
+        "exposes": "Exposes",
+        "links-to": "Links to",
+        "tests": "Tests",
+        "discovery": "Discovery"
+      },
+      "hitMap": {
+        "heading": "Hit map",
+        "note": "Heat cells count linked findings by zone and severity; the coverage band shows how much of each zone was actually assessed.",
+        "cell": "{count} findings",
+        "empty": "No findings in this zone",
+        "coverage": "Coverage",
+        "coverageTested": "Tested",
+        "coverageObserved": "Observed",
+        "coverageMapped": "Mapped only",
+        "summary": "{critical} critical · {high} high · {medium} medium · {low} low · {info} info"
+      },
+      "semantic": {
+        "resolvesTo": "resolves-to",
+        "hostedOn": "hosted-on",
+        "exposes": "exposes",
+        "linksTo": "links-to",
+        "tests": "tests",
+        "discovery": "discovery"
+      },
+      "roles": {
+        "scope-root": "scope root",
+        "entry-point": "entry point",
+        "application": "application",
+        "service": "service",
+        "host": "host",
+        "network": "network"
+      },
+      "mermaid": {
+        "heading": "Infrastructure flowchart",
+        "note": "Mermaid source for the network and application tiers. It is embedded as text so it renders in any Mermaid-compatible viewer without remote assets.",
+        "download": "Download Mermaid (.mmd)",
+        "source": "Mermaid source"
       },
       "zoneLabels": {
         "external": "External",
@@ -1069,7 +1117,19 @@
       },
       "heading": "Attack surface topology",
       "download": "Download topology (PNG)",
-      "exportsNote": "The topology is also exported next to this report as SVG and PNG."
+      "exportsNote": "The topology is also exported next to this report as SVG, PNG and Mermaid source.",
+      "hitMapHeading": "Hit map",
+      "hitMapNote": "Heat cells count linked findings by zone and severity; the coverage band shows how much of each zone was assessed.",
+      "hitMapSummary": "{critical} critical · {high} high · {medium} medium · {low} low · {info} info",
+      "coverageLegend": "Coverage",
+      "coverageTested": "Tested",
+      "coverageObserved": "Observed",
+      "coverageMapped": "Mapped only",
+      "mermaidHeading": "Infrastructure flowchart",
+      "mermaidNote": "Mermaid source for the network and application tiers. It renders in any Mermaid-compatible viewer without remote assets; the fallback image below is embedded in this file.",
+      "mermaidSource": "Show Mermaid source",
+      "mermaidFallback": "Rendered fallback",
+      "downloadMmd": "Download Mermaid (.mmd)"
     },
     "zones": [
       {
@@ -1079,7 +1139,7 @@
         "color": "#475569",
         "tint": "#eef2f6",
         "count": 1,
-        "findings": 0
+        "findings": 2
       },
       {
         "id": "web",
@@ -1140,11 +1200,37 @@
         "ports": [],
         "services": [],
         "technologies": [],
-        "severity": "none",
-        "findings": [],
-        "findingCount": 0,
-        "displayFindings": [],
-        "criticalCount": 0
+        "severity": "critical",
+        "findings": [
+          {
+            "id": "nd_mwyze8zm0faaxk",
+            "displayId": "F-01",
+            "title": "OS command injection in /ping?host= (unauthenticated RCE)",
+            "severity": "critical",
+            "cvss": 9.8,
+            "assetKey": "http://192.168.100.101:8081/ping"
+          },
+          {
+            "id": "nd_mwyzg3be176uvu",
+            "displayId": "F-03",
+            "title": "Internal service exposure via command-injection pivot to internal:8080",
+            "severity": "medium",
+            "cvss": 4.9,
+            "assetKey": "http://192.168.100.101:8081/ping (pivot host entry)"
+          }
+        ],
+        "findingCount": 2,
+        "displayFindings": [
+          "F-01",
+          "F-03"
+        ],
+        "criticalCount": 1,
+        "address": "http://192.168.100.101:8081/",
+        "hostname": "http://192.168.100.101:8081/",
+        "role": "scope-root",
+        "coverage": "tested",
+        "scopeOrigin": "http://192.168.100.101:8081/",
+        "zoneLabel": "External"
       }
     ],
     "edges": [],
@@ -1155,7 +1241,7 @@
           "label": "Critical",
           "color": "#a4161a",
           "bg": "#fde8e8",
-          "count": 0
+          "count": 1
         },
         {
           "key": "high",
@@ -1169,7 +1255,7 @@
           "label": "Medium",
           "color": "#7c5200",
           "bg": "#fef3c7",
-          "count": 0
+          "count": 1
         },
         {
           "key": "low",
@@ -1201,13 +1287,119 @@
           "color": "#475569",
           "tint": "#eef2f6",
           "count": 1,
-          "findings": 0
+          "findings": 2
         }
       ],
       "relations": []
     },
+    "hitMap": {
+      "heading": "Hit map",
+      "note": "Heat cells count linked findings by zone and severity; the coverage band shows how much of each zone was actually assessed.",
+      "coverageLabel": "Coverage",
+      "coverageTested": "Tested",
+      "coverageObserved": "Observed",
+      "coverageMapped": "Mapped only",
+      "zones": [
+        {
+          "id": "external",
+          "label": "External",
+          "color": "#475569",
+          "count": 1,
+          "findings": 2
+        }
+      ],
+      "severities": [
+        {
+          "key": "critical",
+          "label": "Critical",
+          "color": "#a4161a",
+          "bg": "#fde8e8",
+          "count": 1
+        },
+        {
+          "key": "high",
+          "label": "High",
+          "color": "#c2410c",
+          "bg": "#ffedd5",
+          "count": 0
+        },
+        {
+          "key": "medium",
+          "label": "Medium",
+          "color": "#7c5200",
+          "bg": "#fef3c7",
+          "count": 1
+        },
+        {
+          "key": "low",
+          "label": "Low",
+          "color": "#1d4ed8",
+          "bg": "#dbeafe",
+          "count": 0
+        },
+        {
+          "key": "info",
+          "label": "Info",
+          "color": "#4b5563",
+          "bg": "#e5e7eb",
+          "count": 0
+        }
+      ],
+      "cells": [
+        {
+          "zone": "external",
+          "zoneLabel": "External",
+          "severity": "critical",
+          "count": 1,
+          "intensity": 1
+        },
+        {
+          "zone": "external",
+          "zoneLabel": "External",
+          "severity": "high",
+          "count": 0,
+          "intensity": 0
+        },
+        {
+          "zone": "external",
+          "zoneLabel": "External",
+          "severity": "medium",
+          "count": 1,
+          "intensity": 1
+        },
+        {
+          "zone": "external",
+          "zoneLabel": "External",
+          "severity": "low",
+          "count": 0,
+          "intensity": 0
+        },
+        {
+          "zone": "external",
+          "zoneLabel": "External",
+          "severity": "info",
+          "count": 0,
+          "intensity": 0
+        }
+      ],
+      "max": 1,
+      "coverage": {
+        "tested": 1,
+        "observed": 0,
+        "mapped": 0
+      },
+      "coverageTotal": 1,
+      "summary": {
+        "findings": 2,
+        "assets": 0,
+        "tested": 1,
+        "observed": 0,
+        "mapped": 0
+      }
+    },
+    "relationCounts": {},
     "width": 1920,
-    "height": 816
+    "height": 1248
   },
   "findings": [
     {
@@ -1287,6 +1479,9 @@
       "phaseName": "Vulnerability analysis",
       "status": "verified",
       "statusLabel": "Verified",
+      "verificationProvenance": "legacy-unreviewed",
+      "reviewVerdict": "",
+      "reviewer": "",
       "confidence": 0.7,
       "confidenceLabel": "70%",
       "remediation": "Never interpolate user input into a shell. Use an allow-list of hosts and a direct exec of the ping binary with argument arrays (no shell=True), or better an in-process ICMP/TCP check. Add authn/authz on the endpoint, disable the diagnostic in production, and log/alert on metacharacters.",
@@ -1415,6 +1610,9 @@
       "phaseName": "Privilege escalation",
       "status": "verified",
       "statusLabel": "Verified",
+      "verificationProvenance": "legacy-unreviewed",
+      "reviewVerdict": "",
+      "reviewer": "",
       "confidence": 0.7,
       "confidenceLabel": "70%",
       "remediation": "Remove the NOPASSWD find rule. Never allow interpreters or tools with -exec/editor escapes in sudoers; if a diagnostic is required, grant a tight wrapper script with fixed arguments. Enforce Cmnd_Alias allow-lists, log sudo, and monitor for GTFOBins patterns.",
@@ -1542,6 +1740,9 @@
       "phaseName": "Lateral movement",
       "status": "verified",
       "statusLabel": "Verified",
+      "verificationProvenance": "legacy-unreviewed",
+      "reviewVerdict": "",
+      "reviewer": "",
       "confidence": 0.7,
       "confidenceLabel": "70%",
       "remediation": "Segment the lab/production network so DMZ entry hosts cannot initiate arbitrary connections to internal management/service networks (deny by default egress, explicit allow-lists). Require authentication on internal services, prefer mTLS, and remove diagnostic command execution endpoints entirely so a web compromise is not a network pivot.",
@@ -1659,6 +1860,128 @@
       "not-recorded": 0
     },
     "note": "Recommended target: critical 24 hours, high 7 days, medium 30 days, low 90 days, informational next review. The recorded finding status is shown unchanged; no remediation state is invented."
+  },
+  "inventory": {
+    "rows": [],
+    "ports": [],
+    "summary": {
+      "addresses": 0,
+      "withPorts": 0,
+      "ports": 0,
+      "tested": 0,
+      "observed": 0,
+      "mapped": 0
+    }
+  },
+  "quality": {
+    "metrics": {
+      "severity": {
+        "critical": 1,
+        "high": 1,
+        "medium": 1,
+        "low": 0,
+        "info": 0
+      },
+      "total": 3,
+      "verified": 3,
+      "exploited": 0,
+      "averageCvss": 7.5,
+      "peakCvss": 9.8,
+      "riskIndex": 48,
+      "posture": "critical",
+      "postureLabel": "Critical",
+      "phase": {
+        "done": 9,
+        "total": 9,
+        "percent": 100
+      },
+      "wstg": {
+        "count": 3,
+        "percent": 3
+      },
+      "evidence": {
+        "count": 10,
+        "bytes": 10568,
+        "size": "10 KB",
+        "findingsWithEvidence": 3,
+        "coveragePercent": 100
+      },
+      "remediation": {
+        "counts": {
+          "P1": 2,
+          "P2": 1,
+          "P3": 0,
+          "P4": 0
+        },
+        "closure": {
+          "open": 3,
+          "closed": 0,
+          "not-recorded": 0
+        }
+      },
+      "cvssBands": {
+        "rows": [
+          {
+            "key": "none",
+            "range": "0.0",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "key": "low",
+            "range": "0.1 – 3.9",
+            "count": 0,
+            "share": 0
+          },
+          {
+            "key": "medium",
+            "range": "4.0 – 6.9",
+            "count": 1,
+            "share": 33.3
+          },
+          {
+            "key": "high",
+            "range": "7.0 – 8.9",
+            "count": 1,
+            "share": 33.3
+          },
+          {
+            "key": "critical",
+            "range": "9.0 – 10.0",
+            "count": 1,
+            "share": 33.3
+          }
+        ],
+        "total": 3,
+        "unscored": 0
+      },
+      "owasp": {
+        "tested": 3,
+        "total": 10
+      },
+      "tools": {
+        "total": 9,
+        "unique": 2
+      }
+    },
+    "inventory": {
+      "addresses": 0,
+      "withPorts": 0,
+      "ports": 0,
+      "tested": 0,
+      "observed": 0,
+      "mapped": 0
+    },
+    "build": {
+      "version": "1.9.0",
+      "revision": "2026-12-03.1",
+      "commit": null,
+      "bundleDigest": "0c80e4e8aa23eee43a99df4a9a383fc08d29d450eedb08929a07a58e31229d5c",
+      "packageDigest": "107314a39511f101c718e26dee96c7ca1ce0c987f29674734b83e5b954a27cd1",
+      "digest": "96cc4497422cdd28c002ccb338fdff1c0c3abc6bf7c911e2f53e9d1018b126fd",
+      "source": "package"
+    },
+    "limitations": ""
   },
   "compliance": {
     "owasp": [
@@ -2120,5 +2443,23 @@
     "disclaimer": "This report was produced by DSH Red Team for engagement RT-20261127-F11C for Local training range. It is confidential and intended only for authorized recipients. Testing was performed exclusively against targets explicitly listed in the Rules of Engagement, and entities marked as exclusions were not tested. Findings reflect the state of the environment at the time of testing; issues introduced or disclosed later may not be covered. The report is provided as-is without warranty of any kind. All testing required written authorization, and any use of these results outside the agreed scope is the responsibility of the recipient.",
     "roeWarning": "Distribution is limited to the engagement client and authorized recipients. Do not reuse this report as authorization for additional testing.",
     "distribution": "Authorized distribution only."
+  },
+  "coverageLedger": {
+    "version": 1,
+    "assessedRevision": 210,
+    "updatedAt": null,
+    "units": [],
+    "summary": null
+  },
+  "trust": {
+    "reviews": [],
+    "signOff": {
+      "status": "unsigned",
+      "by": null,
+      "at": null,
+      "snapshotId": null,
+      "requiredFormats": []
+    },
+    "reportSnapshot": null
   }
 }

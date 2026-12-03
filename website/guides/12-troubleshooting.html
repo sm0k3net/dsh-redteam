@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshooting and limits — dsh-redteam field manual</title>
-<meta name="description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
+<meta name="description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Troubleshooting and limits — dsh-redteam field manual">
-<meta property="og:description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
+<meta property="og:description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 12 of the dsh-redteam field manual: Troubleshooting and limits">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Troubleshooting and limits — dsh-redteam field manual">
-<meta name="twitter:description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
+<meta name="twitter:description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 12 of the dsh-redteam field manual: Troubleshooting and limits">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html",
       "name": "Troubleshooting and limits — dsh-redteam field manual",
-      "description": "Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.",
+      "description": "Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html#article",
       "headline": "Troubleshooting and limits — dsh-redteam field manual",
-      "description": "Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.",
+      "description": "Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.9.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.8.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
+        <span class="header-cta-label">Download v1.9.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.9.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 12</a></p>
       <h1>Troubleshooting and limits</h1>
-      <p class="article-deck">Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.</p>
+      <p class="article-deck">Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>11 min read</span>
+        <span>13 min read</span>
       </div>
     </div>
   </header>
@@ -267,6 +267,8 @@
         <li><a href="#approvals">Approvals that expire, or never appear</a></li>
         <li><a href="#scope-refusals">Out-of-scope refusals</a></li>
         <li><a href="#scan-results">A scan that reports nothing</a></li>
+        <li><a href="#zap-trouble">ZAP missing, or a scan that never finishes</a></li>
+        <li><a href="#sweep-review">A sweep or a review that is refused</a></li>
         <li><a href="#rerun-trouble">A failed run, and the rerun</a></li>
         <li><a href="#auth-trouble">Auth profile, login and import</a></li>
         <li><a href="#campaign-trouble">A deep campaign that is queued or incomplete</a></li>
@@ -304,8 +306,8 @@
       <p>The bridge exposes a health route:</p>
       <pre><code>BASE=http://127.0.0.1:&lt;port&gt;
 curl -s "$BASE/dsh-redteam/health" | jq .
-# { "ok": true, "version": "1.8.0",
-#   "revision": "2026-12-02.2",
+# { "ok": true, "version": "1.9.0",
+#   "revision": "2026-12-03.1",
 #   "routes": [...],
 #   "config": { "defaultMode": "default",
 #     "allowHostFallback": true, ... } }</code></pre>
@@ -349,6 +351,33 @@ docker rm -f "$C"   # state lives outside</code></pre>
         </table>
       </div>
       <p>A preflight is one bounded request, not a scoped tool run: if your RoE treats any contact as testing, that is the request to account for. The profile's own commands all pass the normal <code>pentest_exec</code> gates.</p>
+
+      <h2 id="zap-trouble">ZAP missing, or a scan that never finishes</h2>
+      <p><code>pentest_zap_scan</code> checks the target against scope, then probes the installed ZAP at <code>/usr/share/zaproxy/zap.sh</code>, <code>/zap/zap.sh</code> and <code>/usr/bin/zaproxy</code>. The plugin does not ship or download ZAP: install <code>zaproxy</code> in the Kali container (or put the binary at one of those paths) and re-run. A readiness failure returns before the scan starts, so nothing was sent to the target.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>A readiness or missing-binary error</td><td>ZAP is not installed where the adapter looks, or it did not answer its API within the deadline.</td><td>Install <code>zaproxy</code> in the container; check that it starts at all. This is a configuration error, not a scan result.</td></tr>
+            <tr><td><code>full</code> or <code>api</code> refused</td><td>The engagement is in SAFE mode. Only <code>baseline</code> is accepted there.</td><td>Switch the engagement to DEFAULT in the panel if the RoE allows active scanning, then re-run. The agent cannot switch it.</td></tr>
+            <tr><td><code>incomplete</code>, with or without alerts</td><td>A budget ran out — the readiness deadline, the wall clock (1–45 min), the request cap (10–2000) or the rate limit.</td><td>Read the summary and the error, narrow the scope of the scan or raise <code>timeoutMinutes</code>/<code>maxRequests</code> within the agreed window. Never report an unfinished scan as clean.</td></tr>
+            <tr><td>Alerts look like findings in the UI</td><td>They are observations in a fact, not finding nodes.</td><td>Reproduce one, attach evidence and add the finding; the scanner does not promote its own output.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cancelling the call stops ZAP as well as the wait, so a cancel does not leave a scan running in the container. The <code>maxAlerts</code> cap limits how many alerts are returned and stored — it does not change what ZAP scanned.</p>
+
+      <h2 id="sweep-review">A sweep or a review that is refused</h2>
+      <p>Two 1.9 refusals are easy to misread as bugs. <code>pentest_network_sweep</code> refuses a range outside the accepted scope <em>before</em> it sends a packet, and <code>pentest_review_finding</code> refuses a review that cannot be bound to the state it assessed.</p>
+      <ul>
+        <li><strong>“Range is out of scope.”</strong> Add the CIDR to the scope and re-accept the RoE if the boundary changed. A sweep never expands the engagement by itself, and discovering an address is not authorization to scan it.</li>
+        <li><strong>No live hosts.</strong> ICMP may be filtered. <code>maxHosts</code> is clamped to 1–128 (default 24), and the sweep uses a ping sweep or DNS; if the range is known to be up, scan the named hosts with <code>pentest_scan</code> <code>profile: "network"</code> instead of widening the sweep.</li>
+        <li><strong>Review refused: reviewer.</strong> The reviewer must differ from the caller and the finding author. Name a real second reviewer; there is no override.</li>
+        <li><strong>Review refused: evidence.</strong> A <code>supported</code> verdict needs at least one vault evidence id, and every id must resolve. Attach the proof first.</li>
+        <li><strong>Review refused: stale.</strong> The assessed revision, build digest or authorization revision moved. Re-read the finding and review again; do not drop the fields to force it.</li>
+        <li><strong>Finding reads <code>legacy-unreviewed</code>.</strong> It was verified before 1.9.0. The status is preserved, but if the client needs provenance, review it again.</li>
+        <li><strong>Coverage percentage did not grow.</strong> That is the ledger working: recomputation merges units, so imported endpoints and repeated scans do not add evaluated coverage. <code>refresh: true</code> persists the derivation and audits it; reading alone never mutates.</li>
+      </ul>
 
       <h2 id="rerun-trouble">A failed run, and the rerun</h2>
       <p>Activity keeps a run that ended <code>failed</code>, <code>timeout</code>, <code>killed</code> or <code>cancelled</code>, with its exit code, stderr and hint. <code>pentest_rerun_failed</code> reads that record and re-executes it once through the normal executor. If the recovery call itself does not help, the cause was not transient — read the table before trying again.</p>
@@ -558,7 +587,7 @@ chmod -R go-rwx "${DSH_HOME:-$HOME/.dsh}/redteam"</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.9.0 · site updated <time datetime="2026-12-03">2026-12-03</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

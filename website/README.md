@@ -19,9 +19,9 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
   covering install, scope and modes, running the engagement, the toolbox, web/API testing,
   exploitation, evidence and verification, reports, the export bundle, team mode and
   troubleshooting. Built from `scripts/guide-template.html`; see [Guides](#guides)
-- `samples/` — downloadable 1.8.0 deliverables from an authorized local lab engagement: the
-  English report in Markdown, HTML, PDF, DOCX and JSON, a Russian rendition, a per-file manifest
-  and the deterministic export bundle (ZIP)
+- `samples/` — downloadable 1.9.0 deliverables from an authorized local lab engagement: the
+  English report in Markdown, HTML, PDF, DOCX and JSON, a Russian rendition, the topology exports,
+  a per-file manifest and the deterministic export bundle (ZIP) — 17 artefacts
 - `assets/css/site.css` — the whole design system (tokens, light/dark, responsive, motion and the
   workflow demo)
 - `assets/js/site.js` — theme, mobile navigation, tabs, workflow state machine, copy buttons,
@@ -149,6 +149,83 @@ the plugin-guide article.
 When adding a chapter: copy the template, fill the placeholders, add the card to the hub grid,
 add the next/previous links in the neighbouring chapters, add the URL to `sitemap.xml`, and bump
 the chapter count in this file and in the hub copy.
+
+## What changed in 1.9.0
+
+The 1.9.0 site actualises every page to the 1.9.0 working tree — every fact below was measured from
+the code on **3 December 2026** (`pentest_*` names from `lib/host/tools.js`, `KALI_CATALOG` from
+`lib/host/kali.js`, `OSINT_CATALOG` from `lib/host/osint.js`, `createSkills().list()` from
+`lib/host/skills.js`, and `node --test test/*.test.mjs`: 964 cases, 963 passing, 0 failing, 1
+environment-gated skip) — and documents the seven new tools, independent review, the coverage
+ledger and the report visuals:
+
+- **73 agent tools** (seven new: `pentest_artifact_analyze`, `pentest_js_analyze`,
+  `pentest_zap_scan`, `pentest_network_sweep`, `pentest_capture_web_evidence`,
+  `pentest_review_finding`, `pentest_coverage_ledger`), **62** Kali catalogue tools (unchanged),
+  **40** OSINT connectors (unchanged), **31** skill playbooks (unchanged), **964 tests (963
+  passing, 1 environment-gated skip: the opt-in live Docker check)**, six report formats, eight
+  tabs and eight drawers, version 1.9.0, health revision `2026-12-03.1`;
+- **evidence-grade analysis without execution.** `pentest_artifact_analyze` passively reads an
+  APK/IPA/PDF/OOXML/ZIP/HTML/JS/config file under `$DSH_HOME/redteam/artifacts/` and reports
+  metadata, extracted strings, indicators, secrets redacted to a fingerprint, the mobile manifest,
+  archive entries, document properties and follow-up intents. `pentest_js_analyze` fetches one
+  in-scope page and up to 20 of its scripts and reports endpoints, comments, missing SRI, mixed
+  content, framework fingerprints and dependency advisories. Both write facts plus JSON evidence,
+  and neither executes the file or invents a finding;
+- **bounded scanning.** `pentest_zap_scan` runs baseline/full/api under a readiness deadline, a
+  1–45 min wall clock, a 10–2000 request budget and a rate limit, refuses active modes in SAFE and
+  records an unfinished run as incomplete. `pentest_network_sweep` is scope-checked before its
+  first packet and capped at 128 hosts, 200 top ports and 90 s per host. `pentest_capture_web_evidence`
+  stores a full-page PNG and a DOM snapshot and links both to a fact;
+- **the trust spine.** `pentest_review_finding` is the only writer of `verified`/`exploited`, needs
+  an independent reviewer, a rationale and (for a supported verdict) a vault evidence id, and
+  refuses a review whose revision, build digest or authorization changed. `pentest_verify` is
+  explicitly advisory. `pentest_coverage_ledger` counts asset/service × role × control objective
+  and merges on recomputation, so imported endpoints cannot inflate coverage;
+- **report visuals.** Every format gains the coverage and quality band, the address and port
+  inventory, an artifacts and dependencies section, reviewer provenance and the phase timeline; the
+  topology gains a zone × severity hit map, a coverage band and a `-topology.mmd` Mermaid flowchart;
+- the homepage moves to **73/964**, rewrites the hero and meta description around evidence-grade
+  analysis, adds four capability cards (artifact and page analysis, independent review and the
+  ledger, ZAP and capped sweeps, visual capture), updates the reports and OSINT cards, the workflow
+  demo (steps 04, 06 and 07), the tool groups to **73** with `network_sweep` under execution (7),
+  `artifact_analyze`/`js_analyze`/`zap_scan`/`network_sweep` in web and analysis (17),
+  `capture_web_evidence` in evidence (8) and `review_finding`/`coverage_ledger` in verification
+  (5), adds three safety items (ZAP budgets, sweep caps, review independence), adds a **Report**
+  pane to the panel gallery and updates the docs cards;
+- the docs page states 73 tools and 964 cases, adds four first-engagement bullets (artifact triage,
+  ZAP and the sweep, visual capture plus review and ledger), a 1.9 safety paragraph and three
+  known-behaviour notes, and its develop snippet reads **964 cases: 963 pass, 1 env-gated**;
+- the guides keep the same twelve chapters, TOC and chapter chain: ch. 01 states 73/964 measured on
+  3 December 2026; ch. 02 documents the 1.9 Report dashboard and six-metric OSINT board and adds
+  those two captures; ch. 04 adds sweep/ZAP/artifact rows and the analysis hand-off through the
+  ledger and review; ch. 06 adds "JavaScript, page and artifact analysis", "OWASP ZAP with a
+  guaranteed stop" and "The bounded network sweep"; ch. 08 rewrites "What verified requires" (the
+  verifier is now advisory) and adds the review workflow, the coverage ledger and visual capture;
+  ch. 09 adds the standalone OSINT brief, the report visuals (hit map, flowchart, inventory,
+  coverage band), renumbers its figures and updates the sections table; ch. 10 corrects the bundle
+  facts to the 1.9.0 re-render; ch. 12 adds ZAP, sweep and review troubleshooting and the
+  1.9.0 / `2026-12-03.1` health example. Reading times: 02 11→13, 04 16→17, 06 19→23, 08 9→11,
+  09 11→14, 12 11→13, with the hub matching;
+- **captures.** `assets/img/osint-tab-19-dark.png` is the media worker's existing 1.9 OSINT frame;
+  four more 1.9 frames are derived at layout size from the docs renders — `report-phases-19-dark.png`
+  (820×1788), `report-19-light.png` (810×1800), `report-risk-19-light.png` (720×1300) and
+  `osint-report-19-light.png` (720×1200). The captions keep their original description and disclose
+  that the panel frame's snapshot line reads `v1.8.0 · 2026-12-02.2` because it predates the bump;
+- the published samples are the **1.9.0 re-render** of the same stored `RT-20261127-F11C` state,
+  updated by the sample pass and kept intact: all ten report files are new output because the
+  renderer changed, the topology links the recorded findings, the bundle is **708,974 bytes** with
+  SARIF tool version 1.9.0, and the total published set is **2,815,955 bytes across 17 artefacts**.
+  `samples/README.md`, `MANIFEST.md`, `manifest.json`, `MANIFEST.sha256` and `samples/index.html`
+  already record that provenance;
+- every page footer and download action reads `v1.9.0` and `site updated 2026-12-03`; the Open
+  Graph card was re-rendered and reads **73 agent tools · 62 Kali tools · 40 OSINT**; `sitemap.xml`
+  keeps the same 29 URLs with `lastmod 2026-12-03` on the changed pages, and `feed.xml` keeps its
+  eleven entries with a refreshed top-level `updated`;
+- the generated resource catalogue block still says **30 playbooks** because
+  `resources/catalogue.json` is its source and `resources/` is outside this website pass; the
+  committed block matches that file, so `build-resources.mjs --check` passes. The true 1.9.0 count
+  is 31, and the docs, homepage, JSON-LD and guides state 31.
 
 ## What changed in 1.8.0
 
@@ -517,22 +594,22 @@ The generated block lives between `BEGIN GENERATED RESOURCES` and `END GENERATED
 
 Every footer carries the released version and the site update date, both hard-coded:
 
-- `dsh-redteam v1.8.0`
-- `site updated 2026-12-02` (`<time datetime="2026-12-02">`)
+- `dsh-redteam v1.9.0`
+- `site updated 2026-12-03` (`<time datetime="2026-12-03">`)
 
 Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 `articles/*.html` and every `guides/*.html` footer in the same commit as the release. The
-version also appears in the header/hero `Download v1.8.0` actions, their `aria-label`s, and
+version also appears in the header/hero `Download v1.9.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
 stays; the `1.4.0` on `samples/` and in `samples/MANIFEST.md` is the provenance of the
-published artefacts and stays (the samples themselves are 1.8.0 renders).
+published artefacts and stays (the samples themselves are 1.9.0 renders).
 
 Release checklist for a version bump:
 
-1. `grep -rn 'v1\.8\.0' website/ --include='*.html'` — expect the current version on every page;
-   `grep -rn 'v1\.7\.0\|v1\.6\.0\|v1\.5\.0\|v1\.4\.0'` should return only historical provenance
-   sentences, figure captions and the "What changed" history.
+1. `grep -rn 'v1\.9\.0' website/ --include='*.html'` — expect the current version on every page;
+   `grep -rn 'v1\.8\.0\|v1\.7\.0\|v1\.6\.0\|v1\.5\.0\|v1\.4\.0'` should return only historical
+   provenance sentences, figure captions and the "What changed" history.
 2. Replace the old version in `index.html`, `docs.html`, `resources.html`, `404.html`,
    `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta); bump
    `dateModified` in each page's JSON-LD and `article:modified_time` on a changed article.
@@ -541,7 +618,7 @@ Release checklist for a version bump:
 4. Update the fact counts in `index.html` (hero meta, trust strip, tools groups and heading,
    docs cards, JSON-LD `featureList`), `docs.html` (test count in the develop snippet),
    `articles/dsh-redteam-plugin-guide.html`, the guide chapters that state counts, the OSINT
-   article, and the "What changed in …" section here. Keep the test line as `882 cases: 881 pass,
+   article, and the "What changed in …" section here. Keep the test line as `964 cases: 963 pass,
    1 env-gated`.
 5. Re-render `assets/img/og.png` if a count on the card changed, and refresh `sitemap.xml`
    `lastmod` and `feed.xml` `updated` for the pages you touched.
@@ -573,5 +650,5 @@ chrome-headless-shell --headless --disable-gpu --hide-scrollbars \
 
 Keep the card's wording in sync with the page title and description. The hero headline
 ("Red team engagements, not chat logs.") is unchanged; re-render the card whenever a count on
-it changes. The 1.8.0 card reads **66 agent tools · 62 Kali tools · 40 OSINT**. The guides hub
+it changes. The 1.9.0 card reads **73 agent tools · 62 Kali tools · 40 OSINT**. The guides hub
 and every chapter reuse the same `og.png` (`og:image`), so one re-render covers them.

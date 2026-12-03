@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Running the engagement — dsh-redteam field manual</title>
-<meta name="description" content="The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand, tool execution, approvals and recovery.">
+<meta name="description" content="The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand including artifact analysis, ZAP and the sweep, tool execution, approvals and recovery.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Running the engagement — dsh-redteam field manual">
-<meta property="og:description" content="The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand, tool execution, approvals and recovery.">
+<meta property="og:description" content="The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand including artifact analysis, ZAP and the sweep, tool execution, approvals and recovery.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 04 of the dsh-redteam field manual: Running the engagement">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Running the engagement — dsh-redteam field manual">
-<meta name="twitter:description" content="The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand, tool execution, approvals and recovery.">
+<meta name="twitter:description" content="The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand including artifact analysis, ZAP and the sweep, tool execution, approvals and recovery.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 04 of the dsh-redteam field manual: Running the engagement">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html",
       "name": "Running the engagement — dsh-redteam field manual",
-      "description": "The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand, tool execution, approvals and recovery.",
+      "description": "The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand including artifact analysis, ZAP and the sweep, tool execution, approvals and recovery.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/04-running-the-engagement.html#article",
       "headline": "Running the engagement — dsh-redteam field manual",
-      "description": "The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand, tool execution, approvals and recovery.",
+      "description": "The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand including artifact analysis, ZAP and the sweep, tool execution, approvals and recovery.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.9.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.8.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
+        <span class="header-cta-label">Download v1.9.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.9.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 04</a></p>
       <h1>Running the engagement</h1>
-      <p class="article-deck">The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand, tool execution, approvals and recovery.</p>
+      <p class="article-deck">The nine phases, the auto team plan, Activity grouping and queued runs, the composite shorthand including artifact analysis, ZAP and the sweep, tool execution, approvals and recovery.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>16 min read</span>
+        <span>17 min read</span>
       </div>
     </div>
   </header>
@@ -305,7 +305,7 @@
             <tr><td>1</td><td>Pre-engagement</td><td>Authorization, scope, success criteria</td><td>No execution; scope and RoE</td></tr>
             <tr><td>2</td><td>Recon</td><td>Reachable hosts, names, certificates, exposure</td><td><code>nmap</code>, <code>subfinder</code>, <code>httpx</code>, <code>amass</code>, <code>dnsx</code></td></tr>
             <tr><td>3</td><td>Enumeration</td><td>Services, paths, parameters, identities</td><td><code>gobuster</code>, <code>ffuf</code>, <code>katana</code>, <code>enum4linux-ng</code></td></tr>
-            <tr><td>4</td><td>Vulnerability analysis</td><td>Candidate weaknesses with evidence</td><td><code>nikto</code>, <code>nuclei</code>, <code>whatweb</code>, web/API tools</td></tr>
+            <tr><td>4</td><td>Vulnerability analysis</td><td>Candidate weaknesses with evidence</td><td><code>nikto</code>, <code>nuclei</code>, <code>whatweb</code>, <code>zap</code>, page and artifact analysis, web/API tools</td></tr>
             <tr><td>5</td><td>Exploitation</td><td>Controlled proof that a weakness is real</td><td><code>sqlmap</code>, <code>metasploit-framework</code> (gated in SAFE)</td></tr>
             <tr><td>6</td><td>Privilege escalation</td><td>Proof of a higher-privilege path</td><td>Host and AD tooling (gated in SAFE)</td></tr>
             <tr><td>7</td><td>Lateral movement</td><td>Proof of reach into another system</td><td><code>impacket</code>, <code>evil-winrm</code>, <code>chisel</code> (gated)</td></tr>
@@ -384,6 +384,9 @@ pentest_set_phase({ phase: "exploitation", status: "skipped",
             <tr><td>The standard coverage sweep</td><td><code>pentest_scan</code> with <code>profile: "web"</code>, <code>"network"</code>, <code>"api"</code> or <code>"deep"</code></td><td>Every run with its exit code, run id and fact id, plus an <code>incomplete</code> count. One 30–300 s budget (default 180 s) covers the profile.</td></tr>
             <tr><td>The whole campaign over a domain root</td><td><code>pentest_deep_campaign</code> with the authorized root and a budget</td><td>A background <code>jobId</code>, a step ledger, coverage counts and an explicit <code>incomplete</code> count; <code>deepCampaign</code> in <code>pentest_state</code> is the progress board. Discovery feeds scope and assets, then probing, web, network, API and bounded injection run in order.</td></tr>
             <tr><td>A contract for what discovery found</td><td><code>pentest_api_spec</code></td><td>An OpenAPI 3.0.3 document stored in the API state and captured as JSON evidence; <code>paths</code>, <code>endpoints</code> and <code>evidenceId</code> are returned.</td></tr>
+            <tr><td>A range, not a single host</td><td><code>pentest_network_sweep</code> with the in-scope CIDR and <code>maxHosts</code></td><td>Live IP assets and port facts from a bounded service scan — 128 hosts, 200 top ports and 90 s per host — with the sweep refused before it starts if the range is outside scope.</td></tr>
+            <tr><td>A scoped ZAP run</td><td><code>pentest_zap_scan</code> with <code>mode: "baseline"</code> (or <code>full</code>/<code>api</code> in DEFAULT)</td><td>Summary counts, the first alerts, a JSON evidence record and a fact in vulnerability-analysis. An unfinished scan is <code>incomplete</code>, not clean.</td></tr>
+            <tr><td>A file or page analysed without execution</td><td><code>pentest_artifact_analyze</code> for an uploaded file, <code>pentest_js_analyze</code> for a URL</td><td>Facts in enumeration or vulnerability-analysis plus the full report as JSON evidence; neither tool executes, fetches beyond the page's own scripts, or writes.</td></tr>
           </tbody>
         </table>
       </div>
@@ -391,6 +394,7 @@ pentest_set_phase({ phase: "exploitation", status: "skipped",
       <p><strong>Read the doctrine as a shorthand.</strong> DEFAULT runs the complete authorized chain; <code>pentest_scan</code> with <code>profile: "deep"</code> is the expected sweep, and <code>pentest_deep_campaign</code> is the expected campaign when the scope is a domain root. Every incomplete run or stage is reviewed and rerun with corrected argv or wordlists rather than accepted; a domain root authorizes its subdomains and is enriched before the recon lanes claim coverage. SAFE is the gated mode, not a milder engagement: the same chain runs, with exploitation-class calls waiting for you. That doctrine is embedded in the agent prompt, so the shorthand works without you restating it.</p>
       <p><strong>Queue, don't block.</strong> A deep campaign returns as soon as it is queued; only one campaign runs per session, and <code>pentest_state</code> → <code>deepCampaign</code> carries <code>status</code>, <code>coverage</code> and the ledger. Read the incomplete steps before writing a coverage claim, and read the ledger rather than assuming a stage ran because the campaign finished.</p>
       <p>Two habits keep the shorthand honest. First, read the <code>incomplete</code> count before drawing a conclusion — a profile that lost its budget or hit a WAF covered less than its name suggests. Second, treat an enriched host as a lead, not a finding: enrichment discovers, a tool run verifies.</p>
+      <p><strong>Closing the analysis phase is a two-tool move.</strong> <code>pentest_coverage_ledger</code> reports what was actually evaluated against what the asset type requires, and <code>pentest_review_finding</code> records the independent verdict on each finding that will ship. The ledger is the honest number to put in the phase note; the review record is what makes a finding <code>verified</code>. Neither is a phase gate — the engine still lets you close a phase with gaps — but a report written without them is a claim without a count.</p>
 
       <h2 id="exec">The pentest_exec contract</h2>
       <p>Every command goes through one executor, whether it runs in the Kali container or in degraded host mode. The contract is deliberately narrow:</p>
@@ -598,7 +602,7 @@ engagement_restarted</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.9.0 · site updated <time datetime="2026-12-03">2026-12-03</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

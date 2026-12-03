@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building the report — dsh-redteam field manual</title>
-<meta name="description" content="Six formats, the attack-surface topology, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.">
+<meta name="description" content="Six formats, the attack-surface topology, the hit map, Mermaid flowchart, IP inventory and coverage band, the standalone OSINT brief, draft versus final, the completion gate, the findings-first HTML brief, document control, English and Russian, and how to review a report before hand-over.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Building the report — dsh-redteam field manual">
-<meta property="og:description" content="Six formats, the attack-surface topology, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.">
+<meta property="og:description" content="Six formats, the attack-surface topology, the hit map, Mermaid flowchart, IP inventory and coverage band, the standalone OSINT brief, draft versus final, the completion gate, the findings-first HTML brief, document control, English and Russian, and how to review a report before hand-over.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 09 of the dsh-redteam field manual: Building the report">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Building the report — dsh-redteam field manual">
-<meta name="twitter:description" content="Six formats, the attack-surface topology, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.">
+<meta name="twitter:description" content="Six formats, the attack-surface topology, the hit map, Mermaid flowchart, IP inventory and coverage band, the standalone OSINT brief, draft versus final, the completion gate, the findings-first HTML brief, document control, English and Russian, and how to review a report before hand-over.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 09 of the dsh-redteam field manual: Building the report">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html",
       "name": "Building the report — dsh-redteam field manual",
-      "description": "Six formats, the attack-surface topology, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.",
+      "description": "Six formats, the attack-surface topology, the hit map, Mermaid flowchart, IP inventory and coverage band, the standalone OSINT brief, draft versus final, the completion gate, the findings-first HTML brief, document control, English and Russian, and how to review a report before hand-over.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/09-reports.html#article",
       "headline": "Building the report — dsh-redteam field manual",
-      "description": "Six formats, the attack-surface topology, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.",
+      "description": "Six formats, the attack-surface topology, the hit map, Mermaid flowchart, IP inventory and coverage band, the standalone OSINT brief, draft versus final, the completion gate, the findings-first HTML brief, document control, English and Russian, and how to review a report before hand-over.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.9.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.8.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
+        <span class="header-cta-label">Download v1.9.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.9.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 09</a></p>
       <h1>Building the report</h1>
-      <p class="article-deck">Six formats, the attack-surface topology, draft versus final, the completion gate, the findings-first HTML brief, document control, template fields, English and Russian, and how to review a report before hand-over.</p>
+      <p class="article-deck">Six formats, the attack-surface topology, the hit map, Mermaid flowchart, IP inventory and coverage band, the standalone OSINT brief, draft versus final, the completion gate, the findings-first HTML brief, document control, English and Russian, and how to review a report before hand-over.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>10 min read</span>
+        <span>14 min read</span>
       </div>
     </div>
   </header>
@@ -262,6 +262,7 @@
       <ol>
         <li><a href="#six-formats">Six formats, one model</a></li>
         <li><a href="#topology">The attack-surface topology</a></li>
+        <li><a href="#report-visuals">Report visuals: inventory, coverage and hit map</a></li>
         <li><a href="#draft-and-final">Draft versus final, and the completion gate</a></li>
         <li><a href="#reuse-and-force">Reuse and force</a></li>
         <li><a href="#the-dashboard">The findings-first brief: verdict, issues, detail</a></li>
@@ -308,6 +309,11 @@
       </div>
       <p><strong>Mode labels read as modes.</strong> Wherever a report, the JSON model or the bundle prints the engagement mode, it now reads <code>DEFAULT (full)</code> or <code>SAFE (gated)</code> — <code>DEFAULT (полный)</code> / <code>SAFE (с подтверждением)</code> in Russian. A reader can tell from the cover what the run was allowed to do, instead of decoding a bare adjective.</p>
       <p>HTML, DOCX and PDF are the only formats that carry images. DOCX embeds up to 24 PNG evidence images, sized to the A4 text column with alt text, plus the topology figure; HTML embeds the same gallery inline; Markdown, JSON and slides ignore images apart from the topology table/model.</p>
+      <p>A seventh deliverable sits beside them: the standalone OSINT brief from <code>pentest_osint_report</code> (Markdown, HTML or JSON), written next to the engagement report rather than embedded in it. It covers only stored facts and enrichment results — no network, DNS or vault access — and takes no <code>lang</code> parameter, so a Russian engagement gets a Russian brief.</p>
+      <figure>
+        <img src="../assets/img/osint-report-19-light.png" width="720" height="1200" alt="Standalone OSINT HTML report in light theme: contents rail, scope and authorization table, summary cards, source health, IP reputation, port and certificate-issuer bars, and the IP and CIDR, ports, field-provenance and source tables" loading="lazy" decoding="async">
+        <figcaption><b>Figure 9.1</b> — The standalone OSINT brief (1.9.0 render, synthetic <code>Northwind Perimeter</code> demo). Scope and authorization lead; summary cards count addresses, CIDRs, domains, ports, certificates and relationships; the charts cover source health, IP reputation, top ports and issuers; the tables carry the observations with their field provenance. The page states that ports are third-party observations and that it never scans a target.</figcaption>
+      </figure>
 
       <h2 id="topology">The attack-surface topology</h2>
       <p>Every 1.7 report carries a deterministic topology built from the engagement's assets, scope zones, graph edges and linked findings. It is a figure, not a new data source: if the asset or the finding is not in the store, it cannot appear in the topology either.</p>
@@ -326,6 +332,27 @@
       </div>
       <p>Nodes are grouped into zones — external, web, API, mail, DNS and internal — and a left stripe plus a badge show the highest linked finding severity and its count. The model is capped at 48 nodes and 80 edges and counts what it omits, so the figure never silently pretends to be the whole estate. The topology is deterministic: the same state renders the same figure, which is what makes it reviewable across formats.</p>
       <p><strong>Cyrillic renders correctly.</strong> The rasterizer in <code>lib/host/topology.js</code> decodes composite TrueType glyphs, so Cyrillic labels — о, е, а, р, с, В, Н and the rest — are drawn as glyphs in the PNG embedded in PDF and DOCX and in the downloadable PNG, not as question marks. That fixes the Russian report figure; the SVG and HTML paths were already text-based. The file allocator also reserves the stem across formats, so generating <code>report.pdf</code> and <code>report.docx</code> in the same second gives each its own topology pair instead of one overwriting the other.</p>
+
+      <h2 id="report-visuals">Report visuals: inventory, coverage and hit map</h2>
+      <p>1.9 keeps the structure but fills sections 2, 6 and 8 with what the engagement recorded, under one rule: an empty value is stated, never dressed up. Every addition below is derived from the same model the panel renders, so the report, the Report tab and the JSON cannot disagree.</p>
+      <ul>
+        <li><strong>Coverage and quality band (executive brief)</strong> — phase, WSTG, evidence and evaluated percentages as thin bars with the ratio written next to each. A missing measurement prints <code>no coverage</code> instead of a zero-length bar with a number.</li>
+        <li><strong>Address and port inventory (risk posture)</strong> — one row per asset: address, hostname, role, zone, scope origin (<code>initial scope</code> or <code>discovered</code>), ports, services, coverage (<code>tested</code>/<code>observed</code>/<code>mapped</code>), linked finding ids and severity, followed by a port roll-up.</li>
+        <li><strong>Artifacts and dependencies</strong> — the analysed artifact rows (name, kind, size, SHA-256), the analysed JavaScript sources, and a component/version/ecosystem/risk table. Only rows the engagement actually recorded appear.</li>
+        <li><strong>Reviewer provenance</strong> — <code>verificationProvenance</code>, the reviewer verdict and the reviewer name render next to the finding status. A finding verified before 1.9.0 reads <code>legacy-unreviewed</code>, so a reader can tell an independent review from a historical flag.</li>
+        <li><strong>Phase timeline</strong> — start and stop time, elapsed time, the tools that ran and the note per phase; a skipped phase carries its reason, so what was not done is as visible as what was.</li>
+        <li><strong>Zone × severity hit map</strong> — a grid of the active zones against critical/high/medium/low/info with intensity shading and counts, the coverage band beneath it and the hit-map summary in the model. It answers “where are the findings concentrated?” before a reader opens a finding.</li>
+        <li><strong>Mermaid flowchart</strong> — <code>flowchart LR</code> with zone subgraphs, severity and service-class definitions and the semantic edges (<code>resolves-to</code>, <code>hosted-on</code>, <code>exposes</code>, <code>links-to</code>, <code>tests</code>, <code>discovery</code>), written as <code>&lt;stem&gt;-topology.mmd</code> beside the SVG/PNG so it renders in any Mermaid viewer with no remote assets.</li>
+      </ul>
+      <p>The topology is still carried in every format: a Markdown table, inline SVG in HTML with a PNG download, an embedded PNG in PDF and DOCX, the machine model in JSON, and the SVG/PNG/MMD companions beside the report. It is deterministic for a given state and never invents a node; an engagement with no assets prints the empty note instead.</p>
+      <figure>
+        <img src="../assets/img/report-19-light.png" width="810" height="1800" alt="Generated HTML report in light theme: contents rail, confidential cover with the DRAFT banner and document control, executive summary cards, the risk verdict, top three business issues, what to fix first, coverage and limitations bars, sign-off, and the scope and authorization tables" loading="lazy" decoding="async">
+        <figcaption><b>Figure 9.2</b> — The 1.9.0 HTML brief (synthetic Acme render, light theme). The contents rail lists twelve sections, including the new <em>IP &amp; Port Inventory</em>, <em>Coverage &amp; Quality</em> and <em>Artifacts, JavaScript &amp; Dependencies</em>. The cover carries the classification, the DRAFT banner and the document-control grid; the executive summary leads with the risk verdict, the three business issues, what to fix first and the coverage bars. The frame ends inside the scope section, so the inventory and artifact sections are below the fold.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/report-risk-19-light.png" width="720" height="1300" alt="Report risk-posture page in light theme: risk index and CVSS figures, findings by severity and CVSS bands, coverage summary, remediation priority, asset exposure and the start of the attack-surface topology and its zone by severity hit map" loading="lazy" decoding="async">
+        <figcaption><b>Figure 9.3</b> — Risk posture and the start of the topology (1.9.0 render, light theme): risk index 52/100, highest CVSS 9.8, the severity distribution, the coverage summary, remediation priority, asset exposure and the zone × severity hit map below the topology. The capture stops part-way through the topology card, so it is published for the risk, coverage and hit-map tables rather than as a complete figure.</figcaption>
+      </figure>
 
       <h2 id="draft-and-final">Draft versus final, and the completion gate</h2>
       <p>A report generated before the engagement is closed is a draft, and it is marked as one — the tool result says <code>draft: true</code>, the model carries the flag, and the panel labels the file. A draft is not the deliverable.</p>
@@ -368,7 +395,7 @@
           <text class="sub" x="12" y="196">Written create-exclusive, mode 0600. A repeated generation adds a numeric suffix; nothing is overwritten.</text>
           <text class="sub" x="12" y="218">The bundle reuses these files instead of minting a second set.</text>
         </svg>
-        <figcaption><b>Figure 9.1</b> — One model, six renderers, one gate. The arrow into <code>reports/</code> is create-exclusive: two generations produce two files, never one overwritten file.</figcaption>
+        <figcaption><b>Figure 9.4</b> — One model, six renderers, one gate. The arrow into <code>reports/</code> is create-exclusive: two generations produce two files, never one overwritten file.</figcaption>
       </figure>
 
       <h2 id="reuse-and-force">Reuse and <code>force</code></h2>
@@ -404,13 +431,14 @@
             <tr><td>1</td><td>Cover and Document control</td><td>Engagement id, client, date, status, mode, progress, classification, version, prepared/reviewed by, distribution</td></tr>
             <tr><td>2</td><td>Executive Summary</td><td>Objective, risk in business terms, top three issues, what to fix first, coverage and limitations, sign-off</td></tr>
             <tr><td>3</td><td>Scope &amp; Authorization</td><td>RoE acceptance, client and contact, window, targets, CIDRs, domains, exclusions</td></tr>
-            <tr><td>4</td><td>Methodology</td><td>PTES phases with timestamps, coverage by phase, tested WSTG checks</td></tr>
-            <tr><td>5</td><td>Risk Posture</td><td>Severity bands, CVSS/NIST bands, coverage summary, remediation priority, average score</td></tr>
-            <tr><td>6</td><td>Findings</td><td>Register, then one card per finding: metadata, evidence, remediation, references, retest</td></tr>
+            <tr><td>4</td><td>Methodology</td><td>The PTES phase timeline with start/stop, elapsed time, tools and skip reasons; coverage by phase and the tested WSTG checks</td></tr>
+            <tr><td>5</td><td>Risk Posture</td><td>Severity bands, CVSS/NIST bands, coverage summary, remediation priority, average score, the IP &amp; port inventory and the zone × severity hit map</td></tr>
+            <tr><td>6</td><td>Findings</td><td>Register, then one card per finding: metadata, evidence, reviewer provenance, remediation, references, retest</td></tr>
             <tr><td>7</td><td>Compliance Mapping</td><td>OWASP Top 10 families and the PCI DSS / ISO 27001 tags that were actually recorded</td></tr>
             <tr><td>8</td><td>Evidence register</td><td>Every record grouped by kind, with SHA-256, linked findings and file name</td></tr>
-            <tr><td>9</td><td>Appendix — Tool inventory</td><td>Tools, run counts, non-zero exits, phases and first/last use</td></tr>
-            <tr><td>10</td><td>Authorization Disclaimer</td><td>Scope statement, confidentiality and the warning not to reuse the report as authorization</td></tr>
+            <tr><td>9</td><td>Artifacts, JavaScript &amp; Dependencies</td><td>The analysed artifact rows, page sources and the component/version/ecosystem/risk table</td></tr>
+            <tr><td>10</td><td>Appendix — Tool inventory</td><td>Tools, run counts, non-zero exits, phases and first/last use</td></tr>
+            <tr><td>11</td><td>Authorization Disclaimer</td><td>Scope statement, confidentiality and the warning not to reuse the report as authorization</td></tr>
           </tbody>
         </table>
       </div>
@@ -423,7 +451,7 @@
       <p>Reports go to <code>$DSH_HOME/redteam/reports/&lt;session&gt;/</code> as <code>&lt;ENGAGEMENT&gt;-&lt;timestamp&gt;.&lt;ext&gt;</code>, mode <code>0600</code>. The panel's Report tab lists generated files with format, size and time and offers a download per row; the completion card keeps the single final action. Nothing is emailed, uploaded or copied outside that directory — the bundle export is the only packaged route out.</p>
       <figure>
         <img src="../assets/img/report-14-cover.png" alt="Cover page of the generated 1.4-era HTML report: a confidential lab brief with the engagement id, report date, mode, status, progress, authorized-entry count and classification, the collapsed document-control block and the contents, technical-detail, theme and print controls" width="820" height="1000" loading="lazy">
-        <figcaption><b>Figure 9.2</b> — The generated brief (rendered 29 November 2026 during the 1.4.0 QA round; synthetic <code>QA Round 3 Lab</code> data): the cover carries the engagement id <code>RT-20261127-7C10</code>, report date, mode, status, progress, authorized-entry count and classification, followed by the collapsed document-control block and the <em>Contents</em> / <em>Expand technical detail</em> / <em>Switch theme</em> / <em>Print</em> controls. Findings follow as primary cards with impact and remediation visible. The Report tab that produces this file keeps the completion card, the six format controls and the generated-files list.</figcaption>
+        <figcaption><b>Figure 9.5</b> — The generated brief (rendered 29 November 2026 during the 1.4.0 QA round; synthetic <code>QA Round 3 Lab</code> data): the cover carries the engagement id <code>RT-20261127-7C10</code>, report date, mode, status, progress, authorized-entry count and classification, followed by the collapsed document-control block and the <em>Contents</em> / <em>Expand technical detail</em> / <em>Switch theme</em> / <em>Print</em> controls. Findings follow as primary cards with impact and remediation visible. The Report tab that produces this file keeps the completion card, the six format controls and the generated-files list.</figcaption>
       </figure>
 
       <h2 id="review-checklist">Reviewing a report before you hand it over</h2>
@@ -439,7 +467,9 @@
           <li>Branding configured, or template fields deliberately stripped from the delivered copy.</li>
           <li>Brief numbers read before delivery; coverage wording and limitations explain the gaps.</li>
           <li><code>force</code> used only when a regeneration is intended, never to “refresh” a final report by accident.</li>
-          <li>The topology figure is checked against the asset list, and its Cyrillic labels are legible in the Russian PDF/DOCX.</li>
+          <li>The topology figure is checked against the asset list and the hit map, and its Cyrillic labels are legible in the Russian PDF/DOCX.</li>
+          <li>The coverage band and the IP inventory read before the verdict; a missing measurement says <code>no coverage</code> rather than guessing.</li>
+          <li>Reviewer provenance present on every verified finding; <code>legacy-unreviewed</code> is re-reviewed when the client needs the chain.</li>
           <li>Both languages produced from the same state when the client asks for them — never hand-edited.</li>
         </ul>
       </div>
@@ -497,7 +527,7 @@
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.9.0 · site updated <time datetime="2026-12-03">2026-12-03</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

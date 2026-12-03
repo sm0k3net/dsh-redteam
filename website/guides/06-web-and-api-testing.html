@@ -101,7 +101,7 @@
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#breadcrumb"
       },
@@ -121,7 +121,7 @@
       "headline": "Web and API testing — dsh-redteam field manual",
       "description": "Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-03",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.8.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.9.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.8.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.8.0</span>
+        <span class="header-cta-label">Download v1.9.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.9.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 06</a></p>
       <h1>Web and API testing</h1>
-      <p class="article-deck">Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.</p>
+      <p class="article-deck">Profile scans, the deep campaign, assessment passes, JavaScript and artifact analysis, bounded ZAP, the network sweep, browser sessions, authenticated testing, OpenAPI/GraphQL discovery, document import, scoped requests, fuzzing and Nuclei.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>19 min read</span>
+        <span>23 min read</span>
       </div>
     </div>
   </header>
@@ -263,6 +263,8 @@
         <li><a href="#profile-scan">Profile scans</a></li>
         <li><a href="#deep-campaign">The deep campaign</a></li>
         <li><a href="#web-assess">The bounded web assessment</a></li>
+        <li><a href="#js-analysis">JavaScript, page and artifact analysis</a></li>
+        <li><a href="#zap">OWASP ZAP with a guaranteed stop</a></li>
         <li><a href="#scan-recovery">Failed scans and reruns</a></li>
         <li><a href="#browser">Browser sessions</a></li>
         <li><a href="#auth">Test behind the login</a></li>
@@ -272,6 +274,7 @@
         <li><a href="#api-request">Single scoped requests</a></li>
         <li><a href="#api-fuzz">Parameter fuzzing</a></li>
         <li><a href="#nuclei">Nuclei template scans</a></li>
+        <li><a href="#network-sweep">The bounded network sweep</a></li>
       </ol>
       <h2 class="toc-sub">Chapters</h2>
       <ol>
@@ -362,6 +365,30 @@
       </div>
       <pre><code>pentest_web_assess({ url: "https://shop.example.com/" })</code></pre>
       <p>Every finding carries a WSTG id and OWASP category, and the whole pass records one fact. From 1.8 that fact is no longer the only place the heuristics live: each one becomes a real finding node — severity, plus CVSS, CWE and OWASP when the check supplies them — deduplicated per asset and capped at 20, linked to the assessment fact and its evidence with <code>status: unverified</code>. The fact's <code>meta.findingIds</code> lists them, the audit reports both counts, and a malformed heuristic cannot abort the assessment. A report can therefore no longer show zero findings for an assessment that recorded several. Bounds are deliberate: 40 findings, 80 checks, 10 forms, 20 endpoints. When the output is truncated, the marker and byte count tell you so.</p>
+
+      <h2 id="js-analysis">JavaScript, page and artifact analysis</h2>
+      <p><code>pentest_js_analyze</code> is read-only and takes one <code>url</code>. It fetches the in-scope page (2 MiB cap, up to four same-scope redirects) and up to 20 in-scope scripts (1 MiB each, 4 MiB total), then reports endpoints, comments, missing SRI, mixed content, framework fingerprints, source-map hints and vulnerable dependency versions against a small embedded advisory map. Every version-based advisory states that the range is affected — never that the target is exploitable.</p>
+      <p>The output lands in three places. Observations become facts in <code>vulnerability-analysis</code>, dependencies merge into <code>state.dependencies</code> (capped at 300), the page sources into <code>state.javascript</code> (capped at 100), and the full report is stored as JSON evidence. A single blocked script does not abort the run: it is named, the remaining scripts are fetched, and the report says what was skipped.</p>
+      <p>Uploaded files take the same static route. <code>pentest_artifact_analyze</code> reads a file under <code>$DSH_HOME/redteam/artifacts/</code> — APK, IPA, PDF, OOXML/ZIP, HTML, JS, CSS, config, image, font, database, binary or text — and returns metadata, extracted strings, URLs/domains/IPs/API paths, secrets redacted to a four-character prefix and two-character suffix fingerprint, the mobile manifest (package, version, SDK range, dangerous permissions, exported components, signing hints), archive entries, PDF/Office properties and up to eight follow-up intents with reviewer notes. Nothing is executed, fetched or written; ZIP entries are inflated only to read manifests, and XML is never parsed with entities.</p>
+      <pre><code>pentest_js_analyze({ url: "https://shop.example.com/" })
+pentest_artifact_analyze({ path: "support.apk", md5: true })</code></pre>
+      <p>The artifact caps are fixed: 64 MiB input, a 4 MiB strings scan, 800 strings, 300 entries, 2 MiB per entry and 8 MiB inflated in total, 200 indicators, 100 secrets and 100 API paths. The directory is enforced — a path outside <code>$DSH_HOME/redteam/artifacts/</code> is refused rather than read.</p>
+      <div class="callout warn">
+        <span class="k">Static means static</span>
+        <p>An endpoint in a bundle is a string, not a live route. A dependency advisory is a version range, not a vulnerability on this host. Both are good reasons to send one scoped request and confirm; neither is a finding on its own.</p>
+      </div>
+
+      <h2 id="zap">OWASP ZAP with a guaranteed stop</h2>
+      <p><code>pentest_zap_scan</code> drives the ZAP installed in the Kali container. It takes <code>mode</code> (<code>baseline</code>, <code>full</code> or <code>api</code>), <code>targetType</code> (<code>web</code>, <code>spa</code>, <code>api</code>), <code>ajaxSpider</code>, an optional <code>openapiUrl</code> for API scans, <code>timeoutMinutes</code> (clamped 1–45; default 10/30/20 for baseline/full/api), <code>maxRequests</code> (clamped 10–2000; default 400 web/spa, 250 api) and <code>maxAlerts</code> (clamped 1–5000, default 500).</p>
+      <p>Four budgets are enforced before and during the run: the target is checked against scope, the ZAP binary is probed at <code>/usr/share/zaproxy/zap.sh</code>, <code>/zap/zap.sh</code> and <code>/usr/bin/zaproxy</code>, a readiness deadline must pass, and the scan then runs under the wall clock, request budget and rate limit. Cancelling a run stops ZAP, not just the wait. A scan that never completes is recorded <code>incomplete</code> and stopped; it is never reported as clean.</p>
+      <p>Mode matters more than the flags. In SAFE mode only <code>baseline</code> is accepted; <code>full</code> and <code>api</code> are refused before ZAP starts and need the engagement in DEFAULT mode, which is an operator switch. Alerts are observations, not findings — review one, reproduce it, and promote it through the graph with evidence. The result carries the summary counts, the first alerts, the URLs and request total, a plan digest and a JSON evidence record; the fact is written in <code>vulnerability-analysis</code>.</p>
+      <pre><code>pentest_zap_scan({
+  target: "https://shop.example.com/",
+  mode: "baseline",
+  timeoutMinutes: 10,
+  maxRequests: 400,
+  maxAlerts: 200
+})</code></pre>
 
       <h2 id="scan-recovery">Failed scans and reruns</h2>
       <p>A failed scan is inconclusive, not clean. Before you change the command, read what the profile recorded: the <code>incomplete</code> count, each run's exit code and excerpt, and whether a run was <code>skipped</code> for budget. 1.8 adds a recovery path that does the mechanical part for you.</p>
@@ -582,6 +609,14 @@ pentest_nuclei({
         <span class="k">Every request left a record</span>
         <p>Web assessments, browser screenshots, API inventories, single requests and fuzz exchanges are captured as evidence automatically. You do not need a second tool to preserve the proof; you need to read the response before you write the finding.</p>
       </div>
+      <h2 id="network-sweep">The bounded network sweep</h2>
+      <p><code>pentest_network_sweep</code> answers the question a port list asks: which addresses are alive, and what is on them? It takes <code>cidr</code> or <code>target</code> and <code>maxHosts</code> (clamped 1–128, default 24), checks the range against the accepted scope before the first packet, discovers live hosts with an nmap ping sweep (DNS for a hostname), then runs a bounded service scan per host: 200 top ports and a 90-second limit each. IP assets and port facts are written only from real output, and an unapproved range is refused rather than scanned.</p>
+      <p>It is deliberately narrower than the neighbouring composites. <code>pentest_scan</code> with <code>profile: network</code> scans one target; the sweep discovers the range first and adds the assets it finds. <code>pentest_deep_campaign</code> runs the sweep's stage as part of a larger domain-root campaign; the sweep is that one stage, with no web, API or injection work attached.</p>
+      <pre><code>pentest_network_sweep({ cidr: "10.20.30.0/24", maxHosts: 24 })</code></pre>
+      <div class="callout warn">
+        <span class="k">128 hosts is a ceiling, not a target</span>
+        <p>Start with a small <code>maxHosts</code>, confirm the range against the signed scope, and watch the target's own monitoring before widening it. The cap exists so a typo cannot turn into a scan of someone else's estate.</p>
+      </div>
       <p>Next: the remaining chapters cover exploitation paths, evidence and findings, reports and the export bundle. Start at <a href="index.html">the field manual index</a>, or read the <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md">full tool reference</a> and the <a href="../samples/">sample deliverables</a>.</p>
 
 
@@ -596,6 +631,9 @@ pentest_nuclei({
           <li>API discovery merges observed traffic, OpenAPI/GraphQL, JavaScript mining and a bounded path probe into asset nodes.</li>
           <li>Requests redact credentials in the result; fuzzing compares against a baseline and stops on repeated transport errors.</li>
           <li>Nuclei matches are candidates: install templates once, keep the rate low, and convert a match only with evidence.</li>
+          <li>JavaScript and artifact analysis execute nothing: an endpoint, a secret-shaped string or an advisory is an observation, and the JSON report is the evidence.</li>
+          <li>ZAP runs to a budget and refuses active modes in SAFE; an unfinished scan is <code>incomplete</code>, never clean.</li>
+          <li>A network sweep is scope-first and capped at 128 hosts and 200 ports; discovering an address is not permission to scan a wider range.</li>
         </ul>
       </div>
 
@@ -658,7 +696,7 @@ pentest_nuclei({
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.8.0 · site updated <time datetime="2026-12-02">2026-12-02</time></p>
+      <p class="footer-meta">dsh-redteam v1.9.0 · site updated <time datetime="2026-12-03">2026-12-03</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>
