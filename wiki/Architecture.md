@@ -38,7 +38,7 @@ sessions and timers.
 | `store.js`, `domain.js` | Per-session JSON, atomic writes, append-only JSONL, plus node/edge/phase vocabulary. |
 | `engine.js` | Snapshot assembly, phase gates, node/edge operations, approvals, execution, evidence capture, reports, completion checklist. |
 | `scope.js` | Host, domain, CIDR and exclusion matching; blocked schemes and metadata addresses. |
-| `tools.js` | The 73 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
+| `tools.js` | The 74 tool definitions: name, description, JSON schema, thin handler; resolves child agents to the root session and consumes plan budget per call. |
 | `api.js` | HTTP bridge: routing, allowlists, origin gate, body caps, error shaping, SSE, downloads. |
 | `kali.js` | Docker lifecycle, argv-only exec, catalog, apt search/install, host fallback, process tracking. |
 | `wordlists.js`, `wordlist-ai.js` | Bundled manifest, uploads, per-runtime resolution, container sync, consent-gated generation and adaption. |
@@ -219,22 +219,31 @@ per page load when an engagement starts or an approval is pending. `useSnapshot`
     address is a proposal, and the caps are 128 hosts and 200 top ports.
 37. The bridge requires an `Origin`, an optional operator token is enforced on the action route, and
     an unreadable state file is preserved as a timestamped backup.
+38. A blocked phase is a work item, not a global stop: `setPhase` keeps the engagement `active`,
+    the block still needs a note and still keeps closeout open, and `pentest_continue` resumes at
+    most three blocked phases and reports coverage gaps instead of retrying in a loop. A legacy
+    `paused` engagement is resumed by the operator's `resumeEngagement` action only.
+39. Refuted findings leave the live finding surface but not the record: `statusCounts`, closeout and
+    the report model exclude `reviewer-refuted`/`refuted_in_context`, the snapshot exposes them as
+    `refutedFindings`, and the node, review and audit entries stay in state.
 
 ## Testing
 
-`node --test test/*.test.mjs` runs 964 cases (963 passing, 0 failing, 1 environment-dependent skip)
-with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
+`node --test test/*.test.mjs` runs 964 cases (962 passing, 0 failing, 2 environment-dependent
+skips) with Node builtins only: store atomicity, phase gates and engine policy, tool schemas, wordlist
 resolution, AI generation against a fake model route, scope-AI parsing and validation, OSINT
 normalization with a fake fetch, methodology data integrity, evidence hashing/redaction/ZIP, every
 report format including DOCX structure and the PDF text layer, the deterministic bundle, topology
 layout, client components under a React shim, and browser flows that skip when Chromium is absent.
 Tests never touch the network or a real container; the opt-in live Docker check
-(`test/docker-live.test.mjs`) runs only with `REDTEAM_DOCKER_TEST=1` and is the one skip. CI runs on Node 20
-and 22, rebuilds the client artifact, fails on drift, and syntax-checks both entries.
+(`test/docker-live.test.mjs`) runs only with `REDTEAM_DOCKER_TEST=1`, and the browser demo flow
+skips when its external target is unreachable from the verification host — those are the two skips
+in the 1.10.0 run. CI runs on Node 20 and 22, rebuilds the client artifact, fails on drift, and
+syntax-checks both entries.
 
 ## Related
 
-- [Agent tools](Agent-Tools) — the 73 tools by area
+- [Agent tools](Agent-Tools) — the 74 tools by area
 - [Artifact analysis](Artifact-Analysis) — static triage and its limits
 - [Coverage and review](Coverage-and-Review) — the ledger and the reviewer record
 - [Engagement and graph](Engagement-and-Graph) — phases, nodes and edges

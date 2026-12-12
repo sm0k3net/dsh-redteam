@@ -44,8 +44,8 @@ docs/                     User, tool, configuration, safety, architecture and op
 |---|---|
 | `lib/host/domain.js` | Phase, node, edge, category and status vocabulary plus the initial session state; dependency-free so everything can import it. |
 | `lib/host/store.js` | Durable per-session state: cached JSON documents, atomic writes, append-only audit JSONL, subscriptions. |
-| `lib/host/engine.js` | The engagement engine: phases and gates, graph mutations, execution with approvals, OSINT/browser/API/evidence orchestration, actions, snapshot. |
-| `lib/host/tools.js` | The 73 `pentest_*` tool definitions and their text output contract. |
+| `lib/host/engine.js` | The engagement engine: phases and gates, graph mutations, execution with approvals, OSINT/browser/API/evidence orchestration, the continuation planner (`continueEngagement`/`resumeEngagement`), actions, snapshot. |
+| `lib/host/tools.js` | The 74 `pentest_*` tool definitions and their text output contract. |
 | `lib/host/api.js` | The `/dsh-redteam` HTTP bridge: snapshot, actions, reports, wordlists, evidence and the SSE stream. |
 | `lib/host/kali.js` | Docker container lifecycle, catalogue, install/remove, executor with a strict host fallback. |
 | `lib/host/wordlists.js` | Bundled and custom lists, upload, resolve per runtime, preview, container sync. |
@@ -130,9 +130,10 @@ The package scripts wrap the same commands: `npm test`, `npm run test:docker` (w
 `REDTEAM_DOCKER_TEST=1`) and `npm run check` (both syntax checks plus the suite). No dependencies
 are installed for any of them.
 
-The suite currently holds **964 cases: 963 passing, 0 failing, 1 skipped** — the opt-in live Docker
-check. The browser flow passed on the verification host and skips only when Chromium or its
-external demo target is unavailable.
+The suite currently holds **964 cases: 962 passing, 0 failing, 2 skipped** on the verification host
+— the opt-in live Docker check and the browser demo flow, whose external demo target was
+unreachable there. Both skips are environment-dependent; the browser flow passes when Chromium and
+its demo target are available, as they were on the 1.9.0 release host.
 Browser flows are skipped automatically when Chromium or their external demo target is unavailable.
 A pure planner module gets its own `test/<module>.test.mjs` (as `privesc.js`, `shells.js` and
 `exploit-ops.js` did in 1.4.0, and `artifact-analysis.js`, `js-analysis.js`, `zap.js` and

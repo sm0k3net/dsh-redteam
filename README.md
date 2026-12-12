@@ -8,8 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen.svg)](https://nodejs.org)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.3-5c6ac4.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![Tools](https://img.shields.io/badge/agent%20tools-73-2f855a.svg)](docs/TOOLS.md)
-[![Tests](https://img.shields.io/badge/tests-963%20cases-2f855a.svg)](.github/workflows/ci.yml)
+[![Tools](https://img.shields.io/badge/agent%20tools-74-2f855a.svg)](docs/TOOLS.md)
+[![Tests](https://img.shields.io/badge/tests-964%20cases-2f855a.svg)](.github/workflows/ci.yml)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8957e5.svg)](https://github.com/sm0k3net/dsh-redteam/wiki)
 [![Website](https://img.shields.io/badge/site-live-8957e5.svg)](https://sm0k3net.github.io/dsh-redteam/)
 
@@ -24,7 +24,7 @@
 ---
 
 `dsh-redteam` turns DeepSeek Harness into an operator-controlled penetration-testing
-workbench. The agent gets 73 `pentest_*` tools; you get a native right-sidebar panel that
+workbench. The agent gets 74 `pentest_*` tools; you get a native right-sidebar panel that
 shows the engagement as it happens — phases, findings, command output, approvals, evidence
 and the final report. Both halves read and write the same store, so nothing the agent does is
 invisible and nothing you approve is unrecorded.
@@ -88,6 +88,12 @@ artifacts an auditor would accept. This plugin makes the engagement the primary 
   the pressure on a timeout and re-runs up to five through the normal scoped, gated and audited
   path. The same argv repair happens before every `pentest_exec` call, and a deep campaign retries
   its failed steps while budget remains, so recovery is a recorded step rather than a blind retry.
+- **Continuation** — `pentest_continue` continues a wave instead of restarting it: it retries up
+  to five recorded failed runs, moves up to three blocked phases back to `running` and returns the
+  coverage-gate gaps of running and done phases in one call. A blocked phase is a work item, not a
+  stopped engagement, so the engagement stays active while the recovery happens. A WAF/rate-limit
+  signal on a retryable recon run rotates the user agent and slows the request instead of replaying
+  the blocked command.
 - **Real browser** — isolated Chromium sessions per engagement: navigate, snapshot
   DOM/forms/links/scripts, click, fill, submit, evaluate JS, screenshot, inspect
   cookies/storage/network/console. Out-of-scope navigation is blocked at the document level.
@@ -372,7 +378,7 @@ queued plan/team work as *not started*; Findings filters the three assessment di
 (verification, exploitability, exploitation); Assets filters by origin (initial scope vs
 discovered); Scope & RoE separates **Save** (draft) from **Start**, shows the saved version and
 timestamp, includes the optional AI draft and pending scope proposals, and carries the
-**Stop**/**Restart from scratch** lifecycle actions; after a start it enriches the authorized
+**Stop**/**Resume**/**Restart from scratch** lifecycle actions; after a start it enriches the authorized
 domains in the background. The OSINT tab's recent-lookups list names the service and the number of
 records each lookup returned. It docks
 like every other DSH sidebar tab: drag, split, float, fullscreen, resize, per-session layout
@@ -386,9 +392,9 @@ Activity and Audit trails as it happens.
 
 ## Agent tools
 
-73 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
+74 tools, grouped: engagement & graph (`start_engagement`, `scope`, `state`, `graph`,
 `add_goal`, `add_intent`, `add_fact`, `add_asset`, `add_finding`, `set_phase`,
-`update_engagement`, `complete_engagement`), execution (`exec`, `rerun_failed`, `setup_toolbox`,
+`update_engagement`, `complete_engagement`), execution (`exec`, `rerun_failed`, `continue`, `setup_toolbox`,
 `tool_inventory`, `install_tool`, `remove_tool`, `tool_search`), wordlists (`wordlists`,
 `resolve_wordlist`, `enhance_wordlist`, `wordlist_feedback`, `wordlist_adapt`), web & API
 (`browser`, `web_assess`, `js_analyze`, `zap_scan`, `network_sweep`, `api_discover`,
@@ -415,6 +421,10 @@ the module level in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 - **Stop** kills active tool runs, interrupts tracked native agents, blocks the running phase and
   denies pending approvals while keeping findings and evidence.
+- **Blocked is not stopped.** Since 1.10.0 a phase marked blocked needs a written reason and keeps
+  closeout open, but the engagement stays active; `pentest_continue` resumes up to three blocked
+  phases and reports the coverage gaps. An engagement saved as `paused` by an older build is
+  resumed from **Scope & RoE** (operator-only; the agent has no resume tool).
 - **Restart from scratch** archives the previous state under `$DSH_HOME/redteam/archives/`, keeps
   the same scope/client/RoE and starts a new engagement ID with no findings, tool runs, reports,
   plan or team board. Update the scope while stopped, then restart from the beginning.
@@ -457,7 +467,7 @@ lib/host/             Store, engine, Kali, wordlists, OSINT, skills, methodology
 wordlists/            Bundled compact lists + manifest
 locale/               Plugin-manager metadata (en, ru)
 docs/                 User, tool, configuration, safety and architecture docs
-test/                 963 node:test cases (963 pass, 1 environment-dependent skip)
+test/                 964 node:test cases (962 pass, 2 environment-dependent skips)
 ```
 
 The architecture, module contracts and data model are in
@@ -470,7 +480,7 @@ The architecture, module contracts and data model are in
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | Requirements, install, upgrade, uninstall, Docker access |
 | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Every tab and drawer, end to end, including auth profiles, API import and the deep campaign |
-| [docs/TOOLS.md](docs/TOOLS.md) | The 73 agent tools with parameters and effects |
+| [docs/TOOLS.md](docs/TOOLS.md) | The 74 agent tools with parameters and effects |
 | [docs/PRIVESC.md](docs/PRIVESC.md) | Privilege-escalation checks, tools, delegation and evidence |
 | [docs/SHELLS.md](docs/SHELLS.md) | Authorized shell, listener, shellcoding and cleanup planning |
 | [docs/EXPLOIT-OPS.md](docs/EXPLOIT-OPS.md) | Parallel exploit campaign, fuzzing, PoC build and run/adapt lanes |
@@ -491,7 +501,7 @@ The architecture, module contracts and data model are in
 | [Website](https://sm0k3net.github.io/dsh-redteam/) | Project site, screenshots and the filterable [resource catalogue](https://sm0k3net.github.io/dsh-redteam/resources.html) |
 | [Guides](https://sm0k3net.github.io/dsh-redteam/guides/) | The 13-chapter field manual: install, scope, run, exploit, evidence, reports, bundle, team |
 | [docs/RESOURCES.md](docs/RESOURCES.md) | Every wordlist, tool, connector and methodology source in one tracked catalogue |
-| [RELEASE-NOTES-1.9.0.md](RELEASE-NOTES-1.9.0.md) | What changed in this release, with verification and known limitations |
+| [RELEASE-NOTES-1.10.0.md](RELEASE-NOTES-1.10.0.md) | What changed in this release, with verification and known limitations |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## Contributing

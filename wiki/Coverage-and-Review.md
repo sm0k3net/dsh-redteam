@@ -81,6 +81,9 @@ against a bundle or a scope the reviewer never saw.
 
 `state.reviews` (newest 500), the finding's `meta.review` plus `verificationProvenance`, and the
 audit trail as `finding_reviewed`. The report renders the verdict, the reviewer and the provenance.
+Since 1.10.0 a `refuted_in_context` finding is excluded from the delivered report and from the
+severity totals, while its node, review record, evidence and audit remain in state and
+`pentest_state` returns it under `refutedFindings`.
 
 ## Legacy findings
 

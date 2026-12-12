@@ -8,6 +8,92 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.10.0] — 2026-12-12
+
+The continuation release. One tool joins the surface (74 total) — `pentest_continue` — and a
+blocked phase stops being a global stop. The continuation engine retries up to five failed,
+timed-out, killed or cancelled runs through the same gated rerun path, moves up to three blocked
+phases back to `running` with a note, and returns a coverage-gap plan for the phases that are
+running or done; the attempt is stored as `state.continuation` and audited as
+`engagement_continued`. A blocked phase now stays a work item inside an active engagement, so
+evidence collection carries on instead of leaving the whole run paused, and an engagement that an
+older build left paused is resumed with an operator-only **Resume** action in **Scope & RoE**.
+Adaptive retry reads the WAF signal — a 403/429 or a rate-limit message on a retryable recon tool
+rotates the user agent and lowers the request rate before the retry — and findings an independent
+review refuted no longer count as live findings in severity totals, closeout checks or reports;
+they come back separately as `refutedFindings`. 74 agent tools, 31 skill playbooks, 62 Kali
+catalogue tools, 40 OSINT connectors, 964 automated cases.
+
+### Added
+
+- **Continuation engine (`pentest_continue`, `lib/host/engine.js`).** One call resumes the work a
+  stopped or incomplete wave left behind. It selects the newest recorded runs that ended `failed`,
+  `timeout`, `killed`, `cancelled` or `incomplete` (at most eight inspected, operator-stop
+  cancellations excluded), re-runs up to five of them through `pentest_rerun_failed` — the same
+  argv repair, doubled timeout, scope/argument-scope/category/Safe-mode/evidence/audit pipeline,
+  one attempt each — moves up to three `blocked` phases back to `running` with the note
+  `Continuation engine resumed blocked phase.`, and reports the coverage-gate gaps of every phase
+  currently `running` or `done`. The returned `plan` lists `failedRuns`, `blockedPhases`,
+  `coverageGaps` and the per-action outcome. The attempt is kept in `state.continuation` as
+  `{ at, status: "continued" | "clear", plan }` and audited as `engagement_continued`. No
+  parameters; gate RoE + active engagement. A paused engagement is refused with a message naming
+  the operator resume path, and the engine never loops: each candidate is attempted once.
+- **WAF-aware adaptive retry (`lib/host/engine.js`, `lib/host/tool-adaptation.js`).** The execution
+  path now tests stderr and stdout for a WAF or rate-limit signal (`waf`, `web application
+  firewall`, `rate limit`, `too many requests`, a `403`/`429` status line) and passes the finding
+  to `adaptiveRetry`. On a retryable reconnaissance/analysis tool the retry rotates the user agent
+  to an ordinary browser string and slows the request: `gobuster -a <UA> --delay 500ms`,
+  `nuclei`/`httpx`/`ffuf` get `-H User-Agent: <UA>`. Only `RETRYABLE` recon/analysis tools take
+  this path — exploitation tools are never auto-retried — and the run records
+  `adaptiveRetry.waf` alongside the changes, timeout and original duration.
+- **Operator resume for a paused engagement (`resumeEngagement`, `src-client/30-drawers.js`).** A
+  legacy state that an older build paused (a blocked phase used to set `status: "paused"`) is
+  recovered without a restart: **Scope & RoE** now shows a **Resume** button whenever the
+  engagement status is `paused`, and the engine exposes the same operation as the operator-only
+  `resumeEngagement` action. It resumes at the requested phase, else the first `blocked` phase,
+  else the first `pending` phase, clears `pausedAt`, and audits `engagement_resumed`. The agent
+  has no tool for it and the engine refuses any non-operator actor.
+
+### Changed
+
+- **A blocked phase is a work item, not a global stop.** `pentest_set_phase` no longer flips
+  `engagement.status` to `paused` when a phase is marked `blocked`; the engagement stays `active`
+  so `pentest_continue`, the other acting tools and the rest of the plan keep moving. A blocked phase
+  still requires a written reason, still stays open for closeout, and still appears as a
+  limitation in the report — only the global pause is gone. Operator **Stop** is unchanged and
+  still ends the engagement as `stopped`.
+- **Refuted findings leave the live finding surface.** A finding whose review returned
+  `refuted_in_context` (or whose `verificationProvenance` is `reviewer-refuted`) is excluded from
+  the severity counts in `statusCounts`, from the closeout finding list, from the report model and
+  therefore from every rendered report format. The snapshot and `pentest_state` return the excluded
+  nodes separately as `refutedFindings`, and the graph keeps the node, its review record and its
+  audit trail. The machine exports (`findings/findings.sarif` and the bundle findings CSV) still
+  serialise the stored graph, so a refuted node travels with its provenance there. A refutation
+  therefore stops inflating a report instead of deleting evidence.
+
+### Fixed
+
+- **A blocked phase no longer makes every following tool fail.** With the engagement no longer
+  paused by a block, `requireActive` stops rejecting `pentest_exec`, `pentest_continue` and the
+  other acting tools after a phase is marked blocked; the phase stays the thing that is blocked.
+- **Refuted findings no longer count as findings.** Severity totals, the closeout checklist and
+  the report's finding list agree with the reviewer record: a refuted finding is reported once, as
+  refuted, not as a live critical/high finding.
+
+### Tests
+
+- `node --test test/*.test.mjs` runs **964 cases: 962 passing, 0 failing, 2 skipped** on the
+  verification host — the opt-in live Docker check (`REDTEAM_DOCKER_TEST=1`) and the browser demo
+  flow, whose external target was unreachable from this host. The suite is unchanged in size from
+  1.9.0; 1.9.0's release run had one skip because its browser target was reachable there. The
+  environment-dependent skips are not failures.
+- Registration is asserted at **74** tools in `test/tools.test.mjs` and `test/plugin.test.mjs`;
+  `pentest_continue` carries the standard schema/output contract and is covered by that check.
+  A disposable engine harness (fake adapters, not committed) exercised the blocked-phase,
+  continuation, resume, refuted-finding and WAF-retry paths. The continuation handler has no
+  dedicated behavioural file yet — its pieces are covered by the blocked-phase, rerun-selection
+  and scope-gate tests — and a behavioural continuation suite is the next test wave.
+
 ## [1.9.0] — 2026-12-03
 
 The trust-and-visibility release. Seven tools join the surface (73 total) — `pentest_artifact_analyze`,
@@ -1309,7 +1395,8 @@ dependencies.
 - Credential, token and cookie values redacted from tool output, HTTP results, evidence text and
   audit records.
 
-[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/sm0k3net/dsh-redteam/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/sm0k3net/dsh-redteam/compare/v1.6.0...v1.7.0

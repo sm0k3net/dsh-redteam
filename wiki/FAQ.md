@@ -62,6 +62,24 @@ mistakes (dnsx wordlist, katana flags, httpx verbosity), lowers pressure and dou
 re-runs up to five once each through the normal scoped, gated and audited path. A missing binary
 needs an install, an out-of-scope target needs the operator, and a denied approval is final.
 
+### What happens when a phase is blocked?
+
+Since 1.10.0 a blocked phase is a **work item**, not a stopped engagement. Marking a phase `blocked`
+still needs a written reason, still keeps closeout open and still renders as a limitation, but the
+engagement stays `active` and the rest of the plan keeps working. `pentest_continue` can move up to
+three blocked phases back to `running` with a note. An engagement that an older build saved as
+`paused` is resumed by the operator from **Scope & RoE** — the agent has no resume tool.
+
+### When should the agent continue a wave instead of starting fresh?
+
+Continue when the engagement is still active and the failures are execution-shaped: a recorded
+`failed`/`timeout`/`killed`/`cancelled` run, a blocked phase whose cause is gone, or coverage gaps a
+phase gate names. `pentest_continue` retries up to five failed runs through the normal gated path
+(one attempt each, operator-stop cancellations excluded), resumes the phases and returns the gaps;
+then fix what the result names. Start fresh when authority or the target changed — a new scope after
+a RoE reset, a corrupted state, an engagement that was stopped/completed — because continuation
+never widens a scope, installs a missing tool or overrides a denial.
+
 ### What are the three finding dimensions?
 
 Verification (`verified`/`unverified`), exploitability (`exploitable`/`not-exploitable`/`unknown`)
@@ -274,7 +292,9 @@ Since 1.9.0, only `pentest_review_finding`. `pentest_verify` is advisory. A revi
 independent reviewer, a written rationale and — for `supported` — vault-resolvable evidence ids, and
 it binds the state revision, build digest and authorization revision so it cannot be replayed
 against a state or scope the reviewer never saw. A finding verified before 1.9.0 reads
-`legacy-unreviewed`. See [Coverage and review](Coverage-and-Review).
+`legacy-unreviewed`. A `refuted_in_context` verdict removes the finding from the report and severity
+totals (1.10.0) while the node, review and audit stay in state and `refutedFindings` returns it.
+See [Coverage and review](Coverage-and-Review).
 
 ### How do I prove coverage rather than list activity?
 

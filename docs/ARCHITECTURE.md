@@ -47,7 +47,7 @@ A DSH plugin has two halves that are loaded and executed separately:
 │    │               web-audit · api-pentest · api-fuzz · artifact-analysis        │
 │    │               js-analysis · zap · tool-adaptation · disclosures · build     │
 │    │               evidence · report · docx/pdf · topology · bundle              │
-│    ├─ tools.js     registers 73 `pentest_*` tools on ctx.tools                   │
+│    ├─ tools.js     registers 74 `pentest_*` tools on ctx.tools                   │
 │    └─ api.js       registers `/dsh-redteam/*` routes on ctx.webServer            │
 └──────────────────────────────────────────────────────────────────────────────────┘
                                    ▲   HTTP + SSE (same origin)
@@ -110,12 +110,12 @@ programming errors throw.
 |---|---|
 | `store.js` | Per-session JSON documents under `$DSH_HOME/redteam/sessions/`, atomic writes with an optional `expectedRev` compare-and-swap (`STALE_STATE`), read-time migration of trust records, corrupt-file backup, bounded audit tail, append-only JSONL audit, `subscribe`/`notify` for the SSE stream. |
 | `domain.js` | Vocabulary and rules: node types, edge kinds, the fixed phase order, statuses, transitions. |
-| `engine.js` | The heart: snapshot assembly, phase gates, node/edge operations, approval lifecycle, execution, evidence auto-capture, report orchestration, completion checklist. |
+| `engine.js` | The heart: snapshot assembly, phase gates, node/edge operations, approval lifecycle, execution, evidence auto-capture, continuation planner (`continueEngagement`/`resumeEngagement`), report orchestration, completion checklist. |
 | `scope.js` | `urlInScope` / `targetInScope`: host, domain (including subdomains), CIDR and exclusion matching, plus blocked schemes and metadata addresses. Also the pure scope-expansion planner: `classifyScopeTarget`, `planScopeExpansion`, `resolveScopeProposal`, `reconcileScopeExpansion` decide whether a discovered target is auto-applied or must wait as an operator proposal, and produce the audit record. |
-| `tools.js` | The 73 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
+| `tools.js` | The 74 `pentest_*` tool definitions: name, description, JSON schema, handler. Resolves a subagent call to its root session, consumes the active plan budget per call, and can publish local team tasks to native Agent Teams. Kept thin — validation and policy live in the engine. |
 | `api.js` | The HTTP bridge (§7): routing, method allowlists, origin gate, body caps, error shaping, report download, SSE. |
 | `util.js` | Paths (`dshHome`, `redteamRoot`, `safeSessionId`), atomic JSON, bounded text, JSON response helpers. |
-| `build.js` | Shared build identity for health, reports and QA records: package version, revision (`2026-12-03.1`), optional commit, bundle/package SHA-256 and a combined digest. Read once, cached. |
+| `build.js` | Shared build identity for health, reports and QA records: package version, revision (`2026-12-12.1`), optional commit, bundle/package SHA-256 and a combined digest. Read once, cached. |
 | `i18n.js` | Host-side message dictionaries (en/ru). |
 | `doctrine.js` | The per-session operating doctrine injected into the agent's context when an engagement is live. |
 
@@ -495,10 +495,40 @@ These are the rules a pull request must not weaken, and each is covered by tests
     a save, start or update that changes the scope clears the acceptance and audits
     `roe_invalidated` until the operator re-accepts. An identical save and an automatic in-root
     expansion leave it intact.
+36. **A blocked phase is a work item, not a global stop.** `setPhase` keeps the engagement
+    `active`; the block still needs a note, still keeps closeout open and still renders as a
+    limitation. `pentest_continue` moves at most three blocked phases back to `running`, and a
+    legacy `paused` state is resumed only by the operator's `resumeEngagement` action.
+37. **Continuation is bounded recovery, not a bypass.** `pentest_continue` re-enters
+    `rerunFailed`/`execute` (so scope, argument scope, category, approval, evidence and audit all
+    apply), excludes operator-stop cancellations, attempts at most five runs once each, reports
+    coverage gaps instead of inventing coverage, and never widens the scope, installs a tool or
+    overrides a denial.
+38. **A refuted finding leaves the live surface, not the record.** `statusCounts`, the closeout
+    finding list and the report model exclude `reviewer-refuted`/`refuted_in_context` nodes; the
+    snapshot exposes them as `refutedFindings`; the node, its review and the audit stay in state.
+
+### Continuation path (1.10.0)
+
+`pentest_continue` is a thin orchestration over existing engine functions, so there is one
+execution path rather than a second recovery mechanism:
+
+1. **Gate** — the engagement must exist, the RoE must be accepted and the status must be `active`;
+   a `paused` state is refused with the operator-resume instruction.
+2. **Select** — the newest tool runs whose status is `failed`, `timeout`, `killed`, `cancelled` or
+   `incomplete` (at most eight), with operator-stop cancellations removed by `isStopCancelledRun`.
+3. **Retry** — up to five of them call `rerunFailed`, which repairs the argv, doubles a timeout and
+   re-enters the ordinary `execute` pipeline; each candidate is attempted once.
+4. **Resume** — up to three `blocked` phases go back to `running` through `setPhase` with a note.
+5. **Report** — `phaseCoverageGate` for every `running` or `done` phase yields `coverageGaps`; the
+   plan is stored in `state.continuation` and the attempt is audited as `engagement_continued`.
+
+The client is a renderer here too: it shows the operator-only **Resume** action for a `paused`
+legacy state and otherwise reads the same snapshot and continuation state as every other screen.
 
 ## 10. Testing
 
-`node --test test/*.test.mjs` runs 964 cases (963 passing, 0 failing, 1 environment-dependent skip) with
+`node --test test/*.test.mjs` runs 964 cases (962 passing, 0 failing, 2 environment-dependent skips) with
 only Node builtins: store atomicity and audit tail, phase gates and engine policy, tool schemas,
 wordlist resolution and AI generation with a fake model route, scope-AI parsing and validation,
 the skills registry and its ATT&CK/WSTG references, OSINT normalization and safety gates with fake
@@ -518,8 +548,8 @@ minimal React shim, and browser flows that skip gracefully when Chromium is abse
 Tests never touch the network or a real Kali container. The live Docker check
 (`test/docker-live.test.mjs`) runs only when `REDTEAM_DOCKER_TEST=1`; browser end-to-end cases skip
 when Chromium or their external demo target is unavailable. Skips are environment-dependent, not
-failures; the 1.9.0 release run has one (the opt-in Docker check) — the browser flow skips instead
-only when its external demo target is unreachable. The 1.7.0 suite adds the auth-profile and
+failures; the 1.10.0 run has two — the opt-in Docker check and the browser demo flow, whose external
+target was unreachable from the verification host. The 1.7.0 suite adds the auth-profile and
 API-import modules (`api-auth`), report topology (`topology-report`) and the panel quality fixes
 (`ui-workflow`). The 1.8.0 suite adds the scope-change RoE invalidation, the argv-sanitiser and
 the Russian topology accessibility-plural cases. The 1.9.0 suite adds nine files —
@@ -528,7 +558,10 @@ the Russian topology accessibility-plural cases. The 1.9.0 suite adds nine files
 API, OSINT-report and UI suites, and asserts the 73-tool registration. `pentest_deep_campaign`,
 `pentest_zap_scan` and the network sweep are covered by the registration/schema contract and their
 engine entry points, not by a full behavioural run against a live estate; that is the first gap to
-close in the next test wave.
+close in the next test wave. The 1.10.0 wave adds the 74th tool (`pentest_continue`) and no new
+behavioural file; registration and the schema/output contract are asserted in `tools.test.mjs` and
+`plugin.test.mjs`, and the continuation pieces are covered by the blocked-phase, rerun-selection and
+scope-gate tests.
 
 ## 11. Extension points
 

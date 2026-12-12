@@ -28,10 +28,10 @@ OSINT gates · evidence · credentials · example profiles · verification.
 | `publicBaseUrl` | string | `""` | Public origin used in OOB canary URLs. Empty uses the live Web origin; set `https://host:port` (or a path) when the target reaches DSH through a proxy or another hostname. |
 | `operatorToken` | string | `""` | Optional second gate on `/dsh-redteam/action`: when set, the panel must send `x-dsh-operator-token`. Empty keeps the same-origin check alone (a mutation with no `Origin` header is rejected since 1.9.0). |
 
-1.7.0 added **no new Host keys**, 1.8.0 added none, and 1.9.0 adds none either — `operatorToken` is
-optional and empty by default. The composite, authenticated-testing, failed-run-recovery,
-artifact/JS-analysis, ZAP, network-sweep, coverage and review behaviour is per-call and
-per-engagement payload data, not configuration: `maxParallel` is a
+1.7.0 added **no new Host keys**, 1.8.0 added none, 1.9.0 added none, and 1.10.0 adds none either —
+`operatorToken` is optional and empty by default. The composite, authenticated-testing,
+failed-run-recovery, continuation, artifact/JS-analysis, ZAP, network-sweep, coverage and review
+behaviour is per-call and per-engagement payload data, not configuration: `maxParallel` is a
 `pentest_team`/`pentest_plan` payload (default 4 for the auto plan, 3 for an explicit board, clamped
 to 8), a task budget is `{tools, tokens, minutes}` in the same payload, and
 `scopeVersion`/`scopeSavedAt` are stored on the engagement by

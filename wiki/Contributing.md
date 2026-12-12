@@ -24,7 +24,7 @@ git clone https://github.com/sm0k3net/dsh-redteam.git
 cd dsh-redteam
 node --version                 # 20.x or 22.x
 node scripts/build-client.mjs  # regenerate client.js from src-client/
-node --test test/*.test.mjs    # full suite: 964 cases (963 pass, 0 fail, 1 environment-dependent skip)
+node --test test/*.test.mjs    # full suite: 964 cases (962 pass, 0 fail, 2 environment-dependent skips)
 ```
 
 Useful variants:
@@ -61,7 +61,7 @@ for `apt-get update`, and removes the container afterwards. It never touches the
 3. If the tool can act on a target, route it through the existing RoE and scope checks. If it is
    exploitation-class, it must go through the approval path with an honest rationale and impact.
 4. Add tests to `test/tools.test.mjs` for registration count, schema and refusal paths, and to the
-   engine suite for policy. The registration count is asserted (73 in 1.9.0), so update it when the
+   engine suite for policy. The registration count is asserted (74 in 1.10.0), so update it when the
    count changes. A composite tool that orchestrates existing engine functions needs no new execution
    path — call the primitives from the engine handler and add one behavioural test. A new pure module gets its own `test/<module>.test.mjs` and is wired into the
    guarded factory in `index.js`.
@@ -122,8 +122,9 @@ the unapproved path. The full set is listed in [Architecture](Architecture#secur
 
 1. Bump `version` in `package.json` following semantic versioning — and the other version strings
    in the same commit: `PLUGIN_VERSION` (`lib/host/engine.js`), the health `version`/`revision`
-   (`lib/host/api.js`), `DEFAULT_TOOL_VERSION` (`lib/host/sarif.js`), the install examples, the
-   issue-template placeholder and the locale description.
+   (`lib/host/api.js`), the build `revision` (`lib/host/build.js`), `DEFAULT_TOOL_VERSION`
+   (`lib/host/sarif.js`), the install examples, the issue-template placeholder, the `docs/DETAIL.md`
+   verification heading and the locale description.
 2. Update `CHANGELOG.md` with the date and user-visible changes, add `RELEASE-NOTES-X.Y.Z.md` and
    this wiki's `Release-Notes-X.Y.Z.md`, and link the page from the sidebar and Home.
 3. Re-measure the counts (tools, playbooks, Kali catalogue, OSINT connectors, test totals) from the
@@ -142,9 +143,9 @@ the unapproved path. The full set is listed in [Architecture](Architecture#secur
 ## Related
 
 - [Architecture](Architecture) — module map and security invariants
-- [Release notes 1.9.0](Release-Notes-1.9.0) — what changed in this release
+- [Release notes 1.10.0](Release-Notes-1.10.0) — what changed in this release
+- [Release notes 1.9.0](Release-Notes-1.9.0) — the previous release
 - [Release notes 1.8.0](Release-Notes-1.8.0) — the previous release
-- [Release notes 1.5.0](Release-Notes-1.5.0) — the previous release
 - [Roadmap](Roadmap) — candidate work and explicit non-goals
 - [CONTRIBUTING.md](https://github.com/sm0k3net/dsh-redteam/blob/main/CONTRIBUTING.md)
 

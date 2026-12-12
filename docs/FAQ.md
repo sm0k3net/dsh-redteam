@@ -82,6 +82,24 @@ and re-runs up to five runs once each through the normal scoped, gated and audit
 binary needs `pentest_install_tool`; an out-of-scope or operator-denied command must not be retried
 at all.
 
+## When should the agent continue a wave instead of starting fresh?
+
+Continue while the authority and the target are unchanged and the failure is execution-shaped:
+`pentest_continue` (1.10.0) retries up to five recorded `failed`/`timeout`/`killed`/`cancelled` runs
+through the normal gated path, moves up to three blocked phases back to `running`, and returns the
+coverage-gate gaps of running and done phases. It never widens the scope, installs a tool or
+overrides a denial. Start fresh when authority or the target changed (a re-scoped engagement needs
+the RoE again), the state is unreadable, the engagement was stopped or completed, or the failure is a
+missing tool or an out-of-scope request that continuation cannot fix.
+
+## What happens when a phase is blocked?
+
+Since 1.10.0 a blocked phase is a work item, not a stopped engagement. Marking it `blocked` still
+requires a written reason, keeps it open for closeout and renders it as a report limitation, but the
+engagement stays `active`, so the rest of the plan and `pentest_continue` keep working. A state that
+an older build paused through a blocked phase is resumed by the operator from **Scope & RoE**; the
+agent has no resume tool and `pentest_continue` refuses a paused engagement with that instruction.
+
 ## Can a tool act outside the scope through its arguments?
 
 No, not since 1.4.0. `pentest_exec` parses every argument for target-shaped values (option
@@ -267,6 +285,9 @@ rationale and — for a `supported` verdict — at least one evidence vault id t
 binds the state revision, the build digest and the authorization revision, so a review cannot be
 recorded against a state or a scope the reviewer never saw. A finding verified before 1.9.0 keeps
 its status but reads `legacy-unreviewed`.
+A `refuted_in_context` verdict is different from silence: since 1.10.0 the finding is removed from
+the report and from severity totals, while its node, review record, evidence and audit stay in state
+and `pentest_state` returns it under `refutedFindings`.
 
 ## How do I prove coverage instead of listing activity?
 

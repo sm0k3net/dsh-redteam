@@ -25,8 +25,8 @@ sits. It is written to be checkable against the code, not aspirational.
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (73 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop or restart an engagement |
-| **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
+| **Agent** (74 `pentest_*` tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement | Accept the RoE, switch the mode, resolve its own approvals, re-scope an active/stopped engagement, stop, resume or restart an engagement |
+| **Operator** (sidebar panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, resume a paused engagement, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach anything outside it through the plugin's file paths |
 
 The split is implemented in the Host, not in the prompt: `acceptRoe`, `setMode` and
@@ -301,6 +301,34 @@ Recovery is a new, fully gated run — never a bypass of the first verdict:
 - **No blind retries.** The doctrine forbids silently skipping or repeatedly retrying a failed
   run. A missing binary is an install problem, an out-of-scope refusal is a scope problem, and an
   operator denial is final — retrying it is exactly the loop the approval gate exists to stop.
+- **A WAF or rate-limit signal changes the retry's shape, not the authorization.** A `403`/`429`
+  or a rate-limit message on a timed-out or blocked recon run rotates the user agent and lowers the
+  request rate for `gobuster`, `nuclei`, `httpx` or `ffuf`; the retry is still one scoped, gated,
+  evidenced run, and the signal is recorded as `adaptiveRetry.waf`. It is a rate and identity
+  adjustment, not an evasion guarantee, and no credential rotation is attempted.
+
+### Continuing a wave
+
+`pentest_continue` packages the same recovery contract for a whole wave. It adds no authority:
+
+- **Same gates.** Every retry re-enters `pentest_rerun_failed` → `pentest_exec`, so the RoE,
+  scope, argument-scope, category, Safe-mode approval, evidence capture and audit all apply. The
+  tool cannot approve itself, install a tool, widen the scope or skip a refusal.
+- **Bounded.** At most eight runs are inspected, at most five are retried once each, and at most
+  three blocked phases are moved to `running`. Operator-stop cancellations are excluded, so a
+  deliberate stop is never silently undone.
+- **A blocked phase stays a limitation.** Moving a blocked phase back to `running` does not mark it
+  done: it must still pass its coverage gate or be skipped with a written reason, and closeout
+  remains open while it is unfinished. The operator **Stop** lifecycle is unchanged.
+- **Gaps are reported, not manufactured.** The coverage-gate gaps of running/done phases are
+  returned in `plan.coverageGaps` for the agent and operator to read; an empty result is `"clear"`,
+  not a claim that the target is clean.
+- **No blind continuation.** The doctrine still applies: a denial is final, a missing binary is an
+  install problem, an out-of-scope refusal is a scope problem, and a retry that fails the same way
+  is fixed at the cause rather than repeated. Continuation is for execution-shaped failure.
+- **A legacy `paused` engagement is operator-only.** A state written when a blocked phase paused
+  the whole engagement is refused by `pentest_continue`; the operator resumes it from **Scope &
+  RoE** (`resumeEngagement`), and the agent has no tool for that.
 
 ### Network sweep and active ZAP
 
@@ -403,6 +431,11 @@ review cannot be faked or replayed:
   previous reviewer had promoted.
 - The record is append-only in `state.reviews` (last 500), mirrored on the finding as `meta.review`,
   and audited as `finding_reviewed`.
+- A refuted finding (`refuted_in_context` / `verificationProvenance: "reviewer-refuted"`) is
+  excluded from severity counts, the closeout finding list and every rendered report (1.10.0). The
+  node, review record, evidence and audit remain, and the snapshot exposes it as `refutedFindings`.
+  The machine exports (`findings/findings.sarif` and the bundle findings CSV) still serialise the
+  stored graph, so a refuted node appears there with its provenance.
 
 A finding verified before 1.9.0 is not rewritten, but its provenance is stored as
 `legacy-unreviewed`, and every report renders that instead of implying an independent review. The

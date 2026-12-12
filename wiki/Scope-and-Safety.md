@@ -16,7 +16,7 @@ audit trail · evidence integrity · secrets and egress · operator responsibili
 
 | Actor | Can do | Cannot do |
 |---|---|---|
-| **Agent** (73 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
+| **Agent** (74 tools) | Record and read state, plan phases, run scoped tools, capture evidence, generate reports, draft a scope, start a fresh engagement, propose a scope expansion | Accept the RoE, switch mode, resolve its own approvals, replace the scope of an active/stopped run, stop or restart an engagement, approve its own proposal |
 | **Operator** (panel) | Accept the RoE, switch mode, resolve approvals, edit scope, install tools, close the engagement | — |
 | **Filesystem** | Store state under `$DSH_HOME/redteam/` | Reach outside it through the plugin's file paths |
 
@@ -174,6 +174,13 @@ grants an approval and never writes outside the workspace.
   `$DSH_HOME/redteam/archives/<session>/<engagement>-<timestamp>/`, keeps the scope, client and
   accepted RoE, and starts a new engagement id with no findings, tool runs, reports, plan or team
   board. Both actions are operator-only and audited.
+- **Resume** appears in **Scope & RoE** while the engagement is `paused`. Since 1.10.0 a blocked
+  phase no longer pauses a run, so `paused` is a legacy state; the operator-only `resumeEngagement`
+  action clears it at the requested phase, else the first blocked, else the first pending phase,
+  and audits `engagement_resumed`. The agent has no resume tool.
+- **A blocked phase stays open.** Marking a phase `blocked` needs a written reason, keeps the
+  engagement active, and keeps closeout open; `pentest_continue` can move up to three blocked phases
+  back to `running` so the plan continues without an operator restart.
 
 ## Vulnerability-analysis gate
 

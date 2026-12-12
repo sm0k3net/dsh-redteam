@@ -10268,6 +10268,10 @@ RT.components.ScopeDrawer = function (props) {
           ),
         )
         : h30('div', { className: 'rt-row', style: { gap: 6, flexWrap: 'wrap' } },
+          engagement.status === 'paused' ? h30(RT.Btn, { size: 'sm', variant: 'primary', disabled: busy, onClick: function () {
+            setBusy(true)
+            props.act('resumeEngagement', {}).then(function () { setBusy(false); showFeedback('ok', scopeText('Engagement resumed.', 'Engagement возобновлён.')); if (props.onSaved) props.onSaved() }).catch(function (err) { setBusy(false); setError(String(err && err.message || err)) })
+          } }, scopeText('Resume', 'Продолжить')) : null,
           !stopped && !completed ? h30(RT.Btn, { size: 'sm', variant: 'danger', disabled: busy, onClick: function () { setStopConfirm(true) } }, props.t('scope.stop')) : null,
           roe.accepted ? h30(RT.Btn, { size: 'sm', disabled: busy, onClick: function () { setRestartConfirm(true) } }, props.t('scope.restart')) : null,
         ),

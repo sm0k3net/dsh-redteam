@@ -8,7 +8,7 @@ Everything the operator can do in the Red Team panel, in the order a real engage
 - [Tabs](#tabs)
 - [Drawers](#drawers)
 - [Assurance and verification](#assurance-and-verification) (verification, identity, canaries,
-  retest, SARIF, [run recovery](#recovering-a-failed-run))
+  retest, SARIF, [run recovery](#recovering-a-failed-run), [continuing a wave](#continuing-a-wave))
 - [Workflows](#workflows)
   (recon, web, API, [privilege escalation](#privilege-escalation-after-a-foothold),
   [shells](#authorized-shell-for-proof), [campaigns](#parallel-exploit-campaign), closing)
@@ -279,16 +279,24 @@ outside every root waits as `pending` until you press **Approve** or **Reject**.
 cloud-metadata endpoints are never expandable, and an in-root expansion is not a re-scope: it keeps
 the current RoE acceptance (only a manual replacement or update invalidates it).
 
-**Stop** and **Restart from scratch** manage the engagement lifecycle:
+**Stop**, **Resume** and **Restart from scratch** manage the engagement lifecycle:
 
 - **Stop** kills active tool runs, interrupts tracked native agents, blocks the running phase and
   denies pending approvals; findings, evidence and the audit trail are kept.
+- **Resume** appears only while the engagement status is `paused`. Since 1.10.0 a blocked phase no
+  longer pauses the engagement, so this is a recovery affordance for a state written by an older
+  build: it continues at the last blocked/pending phase and audits `engagement_resumed` (the engine
+  action is operator-only; the agent has no resume tool).
 - **Restart from scratch** archives the old state and artifacts under
   `$DSH_HOME/redteam/archives/<session>/<engagement>-<timestamp>/`, keeps the scope, client and
   accepted RoE, and starts a new engagement id with no findings, tool runs, reports, plan or team
   board. Edit the scope while stopped, then restart to begin again from pre-engagement.
 
-Both actions ask for confirmation and are audited.
+Stop and Restart from scratch ask for confirmation; Resume acts immediately. All three are audited.
+
+A **blocked** phase is a work item, not a stopped engagement: it still needs a written reason,
+still keeps closeout open and still appears as a report limitation, but the engagement stays active
+so the rest of the plan and `pentest_continue` keep working.
 
 ![Scope and RoE](images/scope-light.png)
 
@@ -580,6 +588,35 @@ code, stderr and hint. Instead of retrying the same command blindly, ask the age
 The deep campaign performs the same recovery pass itself: when steps end failed, timed-out or
 incomplete and more than 30 seconds of budget remain, it reruns up to two of them and reports the
 summary as `rerun` in its result.
+
+### Continuing a wave
+
+A wave does not have to end in a restart. `pentest_continue` (1.10.0) is the one-call recovery for
+an engagement that is still active:
+
+- **Retries** up to five of the newest `failed`, `timeout`, `killed` or `cancelled` runs through
+  `pentest_rerun_failed` — the same argv repair, lower pressure, doubled timeout, scope, category,
+  Safe-mode approval, evidence and audit, one attempt each. A run you stopped on purpose is excluded.
+- **Resumes** up to three `blocked` phases to `running` with the note
+  `Continuation engine resumed blocked phase.` and reports any phase it could not move.
+- **Reports** the coverage-gate gaps of every `running` or `done` phase in `plan.coverageGaps`, plus
+  `plan.failedRuns` and `plan.blockedPhases`, so the next step is explicit.
+
+The engagement must be active and the RoE accepted. A legacy `paused` state is refused: press
+**Resume** in **Scope & RoE** first. The attempt is stored as `state.continuation` and audited as
+`engagement_continued`; it never widens the scope, installs a missing tool, overrides a denial or
+rewrites the original runs.
+
+**Continue or start fresh?** Continue while the authority and the target are unchanged and the
+failures are execution-shaped — a transient timeout, a WAF/rate limit, a phase that was blocked and
+can be worked again, or gaps the gate names. Start fresh when authority changed (a re-scoped
+engagement re-requires the RoE), the state is unreadable, the engagement was stopped or completed, or
+the failure is a missing tool or an out-of-scope request that continuation cannot fix.
+
+Blocked phases and refuted findings both stay honest in the report: a blocked phase is rendered as a
+limitation and keeps closeout open, while a finding a reviewer refuted is removed from the live
+finding list and severity totals (its node, review record and audit remain; `pentest_state` returns
+it under `refutedFindings`).
 
 ## Workflows
 

@@ -162,6 +162,11 @@ Result QC (`classifyResult`, `rerunRequest`) is module-level in 1.5.0; the engin
 | A rerun fails the same way | The cause is not transient — a missing binary, an out-of-scope target or a denied approval | Install the tool (`pentest_install_tool`), fix the scope as the operator, or accept the denial; do not loop the rerun. |
 | `pentest_rerun_failed` reports `attempted: 0` | No recorded run has status failed/timeout/killed/cancelled, or the named `runId` is not one of them | Check Activity for the real status; a `blocked` or `expired` run is an approval outcome, not a failed execution. |
 | A rerun produced a new run but the same exit code | The argument repair did not address the actual cause | Read the new stderr; change the approach rather than repeating the command. |
+| A phase is `blocked` and the agent asks whether to restart | Since 1.10.0 a blocked phase is a work item, not a global stop; the engagement stays active | Carry on with the rest of the plan or call `pentest_continue`; finish the blocked work or leave a documented reason, and remember a blocked phase keeps closeout open. |
+| `pentest_continue` refuses with "Engagement is paused; the operator must resume it" | The state was written before 1.10.0, when a blocked phase set the engagement to `paused` | Operator: open **Scope & RoE** and press **Resume** (or restart from scratch). The agent has no resume tool. |
+| `pentest_continue` returns coverage gaps | A running or done phase fails its coverage gate (`recon`, `enumeration`, `vulnerability-analysis`) | Read `plan.coverageGaps[].missing`, run the named work, then close or skip the phase with a note; continuation reports, it does not fabricate coverage. |
+| `pentest_continue` reran nothing | No rerunnable `failed`/`timeout`/`killed`/`cancelled` run, or the only failures are operator-stop cancellations | Expected: deliberate stops are never resurrected. Read `plan.failedRuns` and the Activity status; fix the cause instead of retrying. |
+| A reviewer-refuted finding disappeared from the report | The review returned `refuted_in_context`, and 1.10.0 excludes refuted findings from the report and severity counts | Deliberate. The node, review record and audit stay in state; read `refutedFindings` in `pentest_state` or the graph. |
 
 ## Composite recon and scans
 

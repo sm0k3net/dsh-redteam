@@ -1,6 +1,6 @@
 # Agent tools
 
-All 73 `pentest_*` tools, their parameters, their gates and their side effects. This is the
+All 74 `pentest_*` tools, their parameters, their gates and their side effects. This is the
 reference the agent works from; the operator's equivalent controls are described in
 [USER-GUIDE.md](USER-GUIDE.md).
 
@@ -616,6 +616,45 @@ gated, evidenced and audited.
   the reason, and a failure that throws is reported as `status: "error"` in `results`.
 - Inside `pentest_deep_campaign` the same recovery runs automatically at the end when budget remains
   (see below).
+- For a whole wave — the failed runs plus the blocked phases plus the coverage gaps — use
+  `pentest_continue` (1.10.0), which calls this tool internally and adds the phase and coverage
+  report.
+
+### `pentest_continue`
+
+Continue a wave instead of restarting it. Inspects the newest recorded runs that ended `failed`,
+`timeout`, `killed`, `cancelled` or `incomplete` (at most eight, operator-stop cancellations
+excluded), re-runs up to five of them through `pentest_rerun_failed`, moves up to three `blocked`
+phases back to `running` with a note, and returns the coverage-gate gaps of every phase that is
+`running` or `done`. The engagement stays active; a legacy `paused` engagement is refused until the
+operator resumes it (Scope & RoE → **Resume**).
+
+**Gate:** RoE + active engagement
+
+**Parameters:** none.
+
+**Notes**
+
+- Re-run selection: `failed`, `timeout`, `killed` and `cancelled` are the rerunnable statuses.
+  `incomplete` rows are reported in `plan.failedRuns` but are not re-executed, because the rerun
+  path accepts only the four rerunnable statuses. Operator-stop cancellations are excluded, so a
+  run you killed on purpose is never resurrected.
+- Each retry is a new gated run through `pentest_exec`: argv repair (dnsx wordlist, katana `-k`,
+  httpx `-v`/`--verbose`), lower pressure and a doubled timeout (30 s–5 min) for a timeout, plus
+  scope, argument-scope, category, Safe-mode approval, evidence and audit. The original run is never
+  rewritten and each candidate is attempted once — there is no loop.
+- Phase resume: at most three phases move to `running` with the note
+  `Continuation engine resumed blocked phase.`; a phase that cannot be resumed is reported as
+  `{ action: "resume-phase", phase, ok: false, error }`.
+- Coverage gaps come from the same gate that protects phase closeout, for phases `running` or
+  `done`: `plan.coverageGaps: [{ id, ok, missing }]`. A gap is reported, never fabricated away.
+- Result: `{ ok, status: "continued", failed, blocked, rerun, actions, plan }`; `plan` holds
+  `failedRuns`, `blockedPhases`, `coverageGaps`, `actions` and `retried`. The attempt is stored as
+  `state.continuation` (`status: "continued"` when there was something to do, `"clear"` otherwise)
+  and audited as `engagement_continued`.
+- Continuation never widens the scope, installs a missing tool, overrides an approval denial or
+  rewrites history. Fix the named cause or start a fresh engagement when authority or the target
+  changed.
 
 ### `pentest_setup_toolbox`
 

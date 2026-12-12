@@ -279,12 +279,12 @@ returned to the browser and never appear in tool output or the audit trail.
 A session with a live engagement also receives a compact operating doctrine in its system
 prompt (PTES, OWASP, evidence discipline, Safe-mode rules, reporting from the store, language).
 
-## Verification (1.9.0)
+## Verification (1.10.0)
 
-Version 1.9.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
-baseline and the 1.9 test suite is the automated evidence for this release:
+Version 1.10.0 targets DSH 0.2.2-rc.3 on Linux; the 1.0 verification run below is retained as the
+baseline and the 1.10 test suite is the automated evidence for this release:
 
-- installation and activation, all 73 `pentest_*` tools registered and reachable;
+- installation and activation, all 74 `pentest_*` tools registered and reachable;
 - an agent-driven recon run (nmap, gobuster) against a local lab with facts, assets and findings
   persisted in the store;
 - the operator RoE and phase API, Safe-mode approval lifecycle (request, block, approve once,
@@ -326,6 +326,16 @@ baseline and the 1.9 test suite is the automated evidence for this release:
   review refused as stale after the revision advanced;
 - a coverage ledger recomputed three times with the same units: the evaluated count does not grow,
   `firstAssessedAt` is unchanged, and an imported endpoint does not add a unit;
+- a blocked phase that keeps the engagement `active` and closeout open, a continuation call that
+  retries the recorded failures, moves up to three blocked phases to `running`, returns the
+  coverage-gap plan and writes `state.continuation` plus an `engagement_continued` audit record;
+- an operator **Resume** of a legacy `paused` state from **Scope & RoE** (and the engine refusing
+  the same action to any non-operator actor);
+- a reviewer-refuted finding excluded from severity counts, closeout and every rendered report,
+  while the node, its review record and the audit remain and `pentest_state` returns it under
+  `refutedFindings`;
+- a WAF/rate-limit signal on a retryable recon run that rotates the user agent, lowers the request
+  rate, records `adaptiveRetry.waf` and still passes every scope and approval gate;
 - a tampered evidence file refused by the bundle and reported in `mutated`.
 
 The 1.2 automated suite additionally exercises deterministic verification of a stored finding
@@ -359,6 +369,18 @@ coverage ledger, review record, store compare-and-swap, evidence-bundle integrit
 report/topology models are each covered at the contract level. A live ZAP scan and a real
 network sweep remain manual verification steps — the fake-adapter and fake-executor tests pin the
 behaviour they must have.
+
+The 1.10 wave adds one tool and no new committed test case: `pentest_continue` is asserted at
+74 tools by `test/tools.test.mjs` and `test/plugin.test.mjs` and carries the standard
+schema/output contract. The wave's four behaviours were additionally exercised with a disposable
+engine harness against fake store/evidence/executor adapters (kept out of the committed suite):
+a blocked phase keeping the engagement active and closeout open; a continuation call that retried
+one failed run, resumed one blocked phase, reported a coverage gap and wrote `state.continuation`
+plus `engagement_continued`; a paused legacy state refusing continuation and agent resume while
+the operator resume returned it to `active`; a refuted finding excluded from snapshot findings,
+severity counts and the report model while present in `refutedFindings`; and a WAF/403 retry whose
+stored argv carried `-a <UA> --delay 500ms` and `adaptiveRetry.waf: true`. A dedicated behavioural
+continuation suite is the next test wave.
 
 The 1.6 automated suite adds the composite surface: the OpenAPI builder turns two stored discovery
 endpoints into `/api/items/{id}` and `/api/login` with the method preserved per path, the 59-tool
@@ -396,10 +418,11 @@ cannot resolve, the exploitation loop caps rounds and attempts per candidate and
 tool output, and the OSINT results board renders snapshot facts with empty states and no
 invented fields.
 
-Automated checks: `node --test test/*.test.mjs` runs **964 cases (963 passing, 0 failing, 1
-environment-dependent skip)** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`; the Chromium
-browser flow passed on the final run and skips instead when its external demo target is
-unreachable, and CI rebuilds
+Automated checks: `node --test test/*.test.mjs` runs **964 cases (962 passing, 0 failing, 2
+environment-dependent skips)** — the opt-in live Docker check, `REDTEAM_DOCKER_TEST=1`, and the
+Chromium browser demo flow, whose external demo target was unreachable from the verification host.
+The browser flow passes when the target is reachable (as on the 1.9.0 release host), so the skip is
+environmental, not a failure. CI rebuilds
 `client.js` from `src-client/` and fails if the committed artifact drifts. macOS and Windows are untested; the Docker helper script assumes a Linux host with
 `systemd` and `setfacl`.
 

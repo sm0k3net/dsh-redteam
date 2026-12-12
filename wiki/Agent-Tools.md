@@ -1,6 +1,6 @@
 # Agent tools
 
-All 73 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
+All 74 `pentest_*` tools, grouped by area with a one-line purpose and the gate that applies to the
 group. Parameters, side effects and result contracts are in
 [docs/TOOLS.md](https://github.com/sm0k3net/dsh-redteam/blob/main/docs/TOOLS.md), which is the
 reference the agent works from.
@@ -89,6 +89,10 @@ as `pentest_scope`.
   repaired before the run and audited (`tool_args_corrected`).
 - `pentest_rerun_failed` — re-run up to five recorded failed/timeout/killed runs with corrected argv
   and a larger timeout, through the same scoped and gated path; returns the original and new run ids.
+- `pentest_continue` — continuation engine: inspect the newest failed/timed-out/killed/cancelled/
+  incomplete runs, retry up to five through the rerun path, move up to three blocked phases back to
+  `running`, and return the coverage-gap plan. A blocked phase no longer pauses the engagement; a
+  legacy `paused` engagement needs the operator's **Resume** first.
 - `pentest_setup_toolbox` — create and start the Kali container, run `apt-get update`, sync wordlists.
 - `pentest_tool_inventory` — installed state, versions and the active runtime per tool.
 - `pentest_install_tool` — install one Kali package inside the container, never on the host.

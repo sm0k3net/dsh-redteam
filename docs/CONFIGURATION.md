@@ -44,10 +44,10 @@ plugin, or set the same values when the plugin is added. Defaults below match
 | `publicBaseUrl` | string | `''` | Public origin used in generated OOB canary URLs (`https://host:port`); an http(s) URL, a path or a `host:port` value. Empty uses the live Web server origin, with a relative-path fallback for headless hosts. Set it when the target must reach DSH through a proxy or a different hostname. |
 | `operatorToken` | string | `''` | Optional second gate on `/dsh-redteam/action`. When set, every action call must send `x-dsh-operator-token` with this value; a mismatch is a 401. Empty keeps the same-origin check alone (which now rejects a mutation with no `Origin` header). |
 
-1.7.0 added **no new Host keys**, 1.8.0 added none, and 1.9.0 adds none either — `operatorToken`
-above is optional and empty by default. Authenticated testing, failed-run recovery, artifact and
-page analysis, ZAP, the network sweep and the coverage ledger are per-call and per-engagement
-payload data, not configuration:
+1.7.0 added **no new Host keys**, 1.8.0 added none, 1.9.0 added none, and 1.10.0 adds none either —
+`operatorToken` above is optional and empty by default. Authenticated testing, failed-run recovery,
+continuation, artifact and page analysis, ZAP, the network sweep and the coverage ledger are
+per-call and per-engagement payload data, not configuration:
 
 - `maxParallel` is a `pentest_team`/`pentest_plan` payload (default 4 for the auto plan, 3 for an
   explicit phase board, clamped to 8), and a task budget is `{ tools, tokens, minutes }` in the

@@ -45,6 +45,9 @@ addition obeys the same honesty rule — an empty value is stated, never dressed
 - **Reviewer provenance (finding cards).** `verificationProvenance`, the reviewer verdict and the
   reviewer name render next to the status. A finding verified before 1.9.0 reads
   `legacy-unreviewed`, so a reader can tell an independent review from a historical flag.
+  Since 1.10.0 a finding a reviewer refuted (`refuted_in_context` / `verificationProvenance:
+  "reviewer-refuted"`) is excluded from the delivered report and from the severity totals instead
+  of appearing as a live finding; its node, review record and audit stay in state.
 - **Zone × severity hit map (topology).** A grid of the active zones against critical/high/medium/
   low/info with intensity shading and counts, the coverage band beneath it, and the hit-map
   summary in the model. It answers "where are the findings concentrated?" before the reader opens

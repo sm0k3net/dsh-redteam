@@ -170,7 +170,7 @@ test('registers the documented pentest tool surface', () => {
     'pentest_add_finding', 'pentest_set_phase', 'pentest_exec', 'pentest_setup_toolbox', 'pentest_tool_inventory',
     'pentest_install_tool', 'pentest_remove_tool', 'pentest_tool_search', 'pentest_wordlists',
     'pentest_resolve_wordlist', 'pentest_enhance_wordlist', 'pentest_wordlist_feedback', 'pentest_wordlist_adapt', 'pentest_browser', 'pentest_web_assess', 'pentest_api_discover', 'pentest_api_request', 'pentest_api_fuzz', 'pentest_nuclei', 'pentest_skills', 'pentest_evidence_list', 'pentest_evidence_add', 'pentest_evidence_get', 'pentest_evidence_package', 'pentest_export_bundle', 'pentest_attach_evidence', 'pentest_update_engagement', 'pentest_complete_engagement', 'pentest_osint', 'pentest_methodology', 'pentest_report',
-    'pentest_approvals', 'pentest_audit', 'pentest_verify', 'pentest_capture_web_evidence', 'pentest_network_sweep', 'pentest_artifact_analyze', 'pentest_js_analyze', 'pentest_zap_scan', 'pentest_review_finding', 'pentest_coverage_ledger', 'pentest_identity',
+    'pentest_approvals', 'pentest_audit', 'pentest_verify', 'pentest_continue', 'pentest_capture_web_evidence', 'pentest_network_sweep', 'pentest_artifact_analyze', 'pentest_js_analyze', 'pentest_zap_scan', 'pentest_review_finding', 'pentest_coverage_ledger', 'pentest_identity',
     'pentest_oob', 'pentest_sarif', 'pentest_retest', 'pentest_plan', 'pentest_team', 'pentest_exploitation', 'pentest_osint_enrich', 'pentest_osint_report', 'pentest_privesc', 'pentest_shell', 'pentest_exploit_campaign',
   ]
   for (const name of expected) assert.ok(definitions.has(name), `missing ${name}`)

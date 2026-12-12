@@ -577,6 +577,33 @@ chain, use the browser drawer and save the captured session as a `cookie` profil
 - **The deep campaign already retries twice.** When steps end failed, timed-out or incomplete and
   more than 30 s of budget remain, it performs the same recovery pass and returns `rerun`; the
   remaining failed steps still need a human decision.
+- **A whole wave is one call.** When several runs, a blocked phase and named coverage gaps are in
+  play, `pentest_continue` (1.10.0) inspects up to eight recent failures, retries up to five once
+  each, resumes up to three blocked phases and returns the gap plan. It is the same gated path, not
+  a second executor.
+
+## A phase is blocked, or `pentest_continue` reports gaps
+
+- **A blocked phase is not a stopped engagement (1.10.0).** It still needs a written reason, still
+  keeps closeout open and still renders as a report limitation, but the engagement stays active and
+  the rest of the plan keeps running. Do not restart just because one phase is blocked.
+- **`pentest_continue` refuses with "Engagement is paused; the operator must resume it."** The state
+  was written by a build where a blocked phase paused the engagement. The operator opens **Scope &
+  RoE** and presses **Resume**; the agent cannot do it. Restart from scratch is refused while the
+  state is `paused`, so resume first (a `stopped` or `completed` engagement is restarted instead).
+- **Continuation returns `plan.coverageGaps`.** Each entry names the phase and the missing work
+  (`no assets recorded`, `run passive subdomain/CT discovery …`, `run service, content, crawl or
+  API enumeration`, and so on). Do that work, then close or skip the phase with a note. The gate
+  already blocks phase closeout for these phases, so the gap is not new information — it is the
+  action list.
+- **Continuation retried nothing (`rerun.attempted: 0`).** There was no rerunnable
+  `failed`/`timeout`/`killed`/`cancelled` run, or the only failures were operator-stop
+  cancellations, which are intentionally excluded. Read `plan.failedRuns` and the Activity status;
+  a failed retry is reported per candidate instead of retried again.
+- **A rationale says a refuted finding vanished from the report.** That is deliberate since
+  1.10.0: a `refuted_in_context` review removes the finding from severity totals, closeout and every
+  rendered report. Read the node, the review record, the audit trail or `refutedFindings` in
+  `pentest_state`; nothing was deleted from state.
 
 ## The deep campaign finishes with a high `incomplete` count
 

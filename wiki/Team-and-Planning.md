@@ -179,6 +179,12 @@ evidence it must capture; only `result-validator`, `evidence-qc` and `lead` may 
 `complete` classification cannot request a rerun. The request is bounded and appended to the task,
 which returns to `in_progress`.
 
+Continuation is the execution-side recovery, not a task transition: `pentest_continue` retries the
+failed **tool runs** through the normal execution path, moves blocked **phases** back to `running`
+and reports coverage gaps. It does not reopen a finished team task, and a task rerun still needs the
+`rerunRequest` contract above. The two compose: continue the execution wave, then let the lead
+re-plan the affected task.
+
 In 1.5.0 this contract is exported and tested at module level (`classifyResult`, `rerunRequest`,
 `recordResult`, `requestRerun`); the engine action set and `pentest_team` do not accept a recorded
 result yet, so the classification is read from the board state.
