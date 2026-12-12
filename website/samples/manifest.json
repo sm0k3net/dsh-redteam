@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-03",
-  "generator": "dsh-redteam 1.9.0",
+  "generatedAt": "2026-12-12",
+  "generator": "dsh-redteam 1.10.0",
   "reportDate": "2026-11-27",
   "engagement": {
     "id": "RT-20261127-F11C",
@@ -26,9 +26,9 @@
     "ru"
   ],
   "artefacts": 17,
-  "provenance": "Re-rendered by dsh-redteam 1.9.0 on 2026-12-03 from the stored engagement state of session a93ebf0e-4a90-4823-b624-fe71293485ab (engagement RT-20261127-F11C, completed 2026-11-27T15:09:57.866Z), with draft:false and the client-facing section set. English and Russian sets were rendered by the same generator from the same state; nothing was hand-written or edited after rendering. This release changes the renderer, so unlike the 1.8.0 publication every report file is new output: the reports now carry coverage & quality (9/9 phases recorded, 3% WSTG coverage derived from the recorded findings), the OWASP Top 10 2021 checklist, the remediation and retest plan, the IP & port inventory, a report-identity block, the hit map and the Mermaid infrastructure flowchart; the topology figure now links the recorded findings to scope nodes (Critical, F-01 and F-03) where 1.8.0 rendered Unknown/None. The bundle is regenerated from the same state and carries SARIF tool version 1.9.0. Report identity inside the HTML and JSON reads build 1.9.0, revision 2026-12-03.1.",
+  "provenance": "Re-rendered by dsh-redteam 1.10.0 on 2026-12-12 from the stored engagement state of session a93ebf0e-4a90-4823-b624-fe71293485ab (engagement RT-20261127-F11C, completed 2026-11-27T15:09:57.866Z), with draft:false and the client-facing section set. English and Russian sets were rendered by the same generator from the same state; nothing was hand-written or edited after rendering. The engagement data is unchanged from the 1.9.0 publication — same scope, same three findings, same ten evidence records, same 85-entry audit trail — so the re-render differs only where 1.10.0 changes the output: the report-identity block and digests read build 1.10.0, revision 2026-12-12.1; the HTML and JSON carry the new build digest; the bundle's SARIF log carries tool version 1.10.0; and 1.10.0 excludes a finding an independent review refuted from severity totals, closeout checks and reports (none of F11C's three findings is refuted, so the rendered finding set is unchanged). The reports still carry coverage & quality (9/9 phases recorded, 3% WSTG coverage derived from the recorded findings), the OWASP Top 10 2021 checklist, the remediation and retest plan, the IP & port inventory, the hit map and the Mermaid infrastructure flowchart, and the topology still links the recorded findings to the scope node (Critical, F-01 and F-03). The bundle is regenerated from the same state and carries SARIF tool version 1.10.0. The 1.10.0 continuation tool (`pentest_continue`) is not exercised by a completed engagement, so it leaves no trace in these files.",
   "sanitization": "Produced against an isolated, synthetic local lab. No client data, production host, real organization, domain, e-mail address, third-party personal data or credential is present. The bundle’s internal state and audit trail (state/engagement.json, state/audit.jsonl and process/engagement-process.md) necessarily record the maintainer’s own build paths from the recorded report-generation events; that is the local build machine, not client data. Report artefacts themselves contain no local paths, and the SARIF log carries relative or URL artifact locations only. Filenames normalized for stable links; bytes unchanged. Localisation note carried by this output: the Russian topology figure is Russian apart from a few English strings — the structural SCOPE chip (by design), the hit-map caption “2 findings · 0 assets”, and the Mermaid node role word “target” with “n findings”. The coverage band and the pluralised summary are Russian (“Покрытие / Проверено / Наблюдалось / Только сопоставлено”, “1 узел · 0 связей · 2 находки”). No client data is involved.",
-  "totalBytes": 2819807,
+  "totalBytes": 2819817,
   "topology": {
     "nodes": 1,
     "edges": 0,
@@ -64,8 +64,8 @@
       "format": "html",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 229713,
-      "sha256": "6d9a18696aa637442ccec84a5ea888f441855a126718c65402391d271625a556",
+      "bytes": 229715,
+      "sha256": "17269dbf7b39364a768862d2d45391f0d0f29b9b85c95d5a8ff88430ed82a5a6",
       "description": "Self-contained HTML report: verdict panel, severity mix, F-01 anchors, hit map, Mermaid infrastructure flowchart, coverage & quality, OWASP checklist, inventory, evidence register and report identity."
     },
     {
@@ -76,7 +76,7 @@
       "engagementId": "RT-20261127-F11C",
       "bytes": 513436,
       "sha256": "e94966ee058a934e8e81d48ad9ba9559044fa9bf8cb54f7700c4203437829c20",
-      "description": "Print-ready PDF exported by the plugin (embedded DejaVuSans, nine A4 pages; topology figure embedded)."
+      "description": "Print-ready PDF exported by the plugin (embedded DejaVuSans; topology figure embedded)."
     },
     {
       "path": "reports/rt-20261127-f11c/report.docx",
@@ -94,8 +94,8 @@
       "format": "json",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 74904,
-      "sha256": "029971d059726cdf720f361bdc30fc9ab62202504fc11cb15a4b096bdd90306d",
+      "bytes": 74905,
+      "sha256": "4e2eef5ec9f77d468739d75c06de4050cc6b7789e7fbdcad354098c43eb81e58",
       "description": "Machine-readable report model (schema 1.0.0): metrics, coverage ledger, topology with hit map, findings, inventory, quality, artifacts and trust sections."
     },
     {
@@ -114,8 +114,8 @@
       "format": "html",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 267887,
-      "sha256": "d319b9887ee9156b2aadf56842247033f06ce06efcc4346e6e1be3b144fbe675",
+      "bytes": 267889,
+      "sha256": "eb88e60894e8ca1b8aa25c8d8c9d9459c28f165f4af6828471016e08b1d53bc4",
       "description": "Russian rendition, self-contained HTML with the inline topology figure and embedded PNG."
     },
     {
@@ -126,7 +126,7 @@
       "engagementId": "RT-20261127-F11C",
       "bytes": 531073,
       "sha256": "8de8618d46fb4cfba0c74d9e6cdff4289c824430d53f8daf378596c0b6274ce1",
-      "description": "Russian rendition, print-ready PDF (ten A4 pages; topology figure embedded)."
+      "description": "Russian rendition, print-ready PDF (topology figure embedded)."
     },
     {
       "path": "reports/rt-20261127-f11c/report-ru.docx",
@@ -144,8 +144,8 @@
       "format": "json",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 81660,
-      "sha256": "5f5e190c5707b790ecaed2f92998abf164643457ebcb56b369c3f42c8966b530",
+      "bytes": 81661,
+      "sha256": "701ea11127f832193b4e94609ba2bbbf1f2faae2a63112d14cd5d1bfde1916b6",
       "description": "Russian rendition, machine-readable report model (including the topology model)."
     },
     {
@@ -171,7 +171,7 @@
     {
       "path": "reports/rt-20261127-f11c/report-topology.mmd",
       "kind": "topology",
-      "format": "mmd",
+      "format": "mermaid",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
       "bytes": 1024,
@@ -201,7 +201,7 @@
     {
       "path": "reports/rt-20261127-f11c/report-ru-topology.mmd",
       "kind": "topology",
-      "format": "mmd",
+      "format": "mermaid",
       "locale": "ru",
       "engagementId": "RT-20261127-F11C",
       "bytes": 1109,
@@ -214,23 +214,23 @@
       "format": "zip",
       "locale": "en",
       "engagementId": "RT-20261127-F11C",
-      "bytes": 708987,
-      "sha256": "87a72965d5dfa1bb417006719841a73777b6781f33c3991fef03c8ddb8c1f44e",
-      "description": "Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.9.0), state with the full audit trail, process record, manifest and checksums."
+      "bytes": 708991,
+      "sha256": "1a038049c61b346eadc75eceeedbac1459875c31a6a308a35ead141f0be1dff0",
+      "description": "Deterministic export bundle: 26 entries — five reports, 10 evidence files, findings CSV/JSON/SARIF (SARIF 2.1.0, tool version 1.10.0), state with the full audit trail, process record, manifest and checksums."
     }
   ],
   "bundle": {
     "path": "bundle/rt-20261127-f11c.zip",
     "entries": 26,
-    "zippedBytes": 708987,
-    "uncompressedBytes": 1081013,
-    "payloadBytes": 1071864,
+    "zippedBytes": 708991,
+    "uncompressedBytes": 1081021,
+    "payloadBytes": 1071868,
     "reports": 5,
     "evidence": 10,
     "findings": 3,
     "sarifResults": 3,
     "sarifVersion": "2.1.0",
-    "sarifToolVersion": "1.9.0",
+    "sarifToolVersion": "1.10.0",
     "auditEntries": 85,
     "toolRuns": 9
   }

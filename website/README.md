@@ -19,7 +19,7 @@ The GitHub Pages site for `dsh-redteam`, published from this directory by
   covering install, scope and modes, running the engagement, the toolbox, web/API testing,
   exploitation, evidence and verification, reports, the export bundle, team mode and
   troubleshooting. Built from `scripts/guide-template.html`; see [Guides](#guides)
-- `samples/` — downloadable 1.9.0 deliverables from an authorized local lab engagement: the
+- `samples/` — downloadable 1.10.0 deliverables from an authorized local lab engagement: the
   English report in Markdown, HTML, PDF, DOCX and JSON, a Russian rendition, the topology exports,
   a per-file manifest and the deterministic export bundle (ZIP) — 17 artefacts
 - `assets/css/site.css` — the whole design system (tokens, light/dark, responsive, motion and the
@@ -149,6 +149,73 @@ the plugin-guide article.
 When adding a chapter: copy the template, fill the placeholders, add the card to the hub grid,
 add the next/previous links in the neighbouring chapters, add the URL to `sitemap.xml`, and bump
 the chapter count in this file and in the hub copy.
+
+## What changed in 1.10.0
+
+The 1.10.0 site actualises every page to the 1.10.0 working tree — every fact below was measured from
+the code on **12 December 2026** (`pentest_*` names from `lib/host/tools.js`, `KALI_CATALOG` from
+`lib/host/kali.js`, `OSINT_CATALOG` from `lib/host/osint.js`, `createSkills().list()` from
+`lib/host/skills.js`, and `node --test test/*.test.mjs`: 964 cases, 962 passing, 0 failing, 2
+environment-gated skips — the opt-in live Docker check and the browser demo, whose external target
+was unreachable from this host) — and documents the 74th tool, continuation, blocked-phase
+semantics, the operator resume, WAF-aware retries and refuted findings:
+
+- **74 agent tools** (new: `pentest_continue`, no parameters), **62** Kali catalogue tools
+  (unchanged), **40** OSINT connectors (unchanged), **31** skill playbooks (unchanged),
+  **964 tests (962 passing, 2 environment-gated skips)**, six report formats, eight tabs and eight
+  drawers, version 1.10.0, health revision `2026-12-12.1`;
+- **continuation.** `pentest_continue` inspects the newest `failed`/`timeout`/`killed`/`cancelled`/
+  `incomplete` runs (at most eight, operator-stop cancellations excluded), retries up to five through
+  `pentest_rerun_failed` with the same argv repair and one attempt each, moves up to three
+  `blocked` phases back to `running`, and returns `plan.coverageGaps`, `plan.failedRuns` and
+  `plan.blockedPhases`. It needs an accepted RoE and an active engagement; a paused state is
+  refused. The attempt is stored as `state.continuation` and audited `engagement_continued`;
+- **a blocked phase no longer pauses.** `pentest_set_phase` keeps the engagement `active` when a
+  phase is blocked; the block still needs a written note, keeps closeout open and renders as a
+  report limitation. The **Resume** button in Scope & RoE (operator-only `resumeEngagement`,
+  audited `engagement_resumed`) recovers a legacy `paused` state at the requested phase, else the
+  first blocked one, else the first pending one;
+- **WAF-aware adaptive retry.** A `403`/`429` status line or a WAF/rate-limit message rotates the
+  user agent and slows `gobuster`/`nuclei`/`httpx`/`ffuf`, recorded as `adaptiveRetry.waf`; it is
+  a rate and identity adjustment rather than a bypass, exploitation is never auto-retried, and one
+  attempt remains the rule;
+- **refuted findings leave the live surface.** `refuted_in_context` / `verificationProvenance:
+  "reviewer-refuted"` nodes are excluded from `statusCounts`, snapshots, the closeout list and the
+  report model in every format; the node, review, evidence and audit stay in state and surface as
+  `refutedFindings`. SARIF and the bundle findings CSV still serialise the stored graph;
+- the homepage moves to **74/964**, extends the hero and meta description with continuation, adds
+  two capability cards (a blocked phase is not a stopped engagement; WAF-aware retries),
+  updates the review card with refuted-finding semantics, the workflow demo (steps 03, 04, 06 and
+  07), the tool groups to **74** — engagement 17, exploitation 4, execution 8 (`continue` added),
+  wordlists 5, web/API/analysis/scans 17, evidence 8, review/coverage 5, planning 2, knowledge 8 —
+  and the safety list (a blocked-phase item, continuation inside the recovery item, refuted
+  findings in the review item, the rotated user agent in the scan item);
+- the docs page states 74 tools and 964 cases (962/2), adds first-engagement bullets for
+  continuation and resume, a composite "Continuing a wave" entry, a 1.10 safety paragraph, and
+  known-behaviour notes for continuation, blocked phases and refuted findings; its develop snippet
+  reads **964 cases: 962 pass, 2 env-gated**;
+- the guides keep the same twelve chapters and chapter chain: ch. 01 states 74/964 measured on
+  12 December 2026; ch. 04 adds "Continuing a wave", blocked-phase semantics, a Resume row in the
+  lifecycle table and the matching takeaways (17→19 min); ch. 06 rewrites the adaptive retry as
+  WAF-aware and adds continuation to failed scans (23→24); ch. 08 adds "Refuted findings leave the
+  live surface" (11→13); ch. 09 states the refuted exclusion in the report (14→15); ch. 10 corrects
+  the bundle facts to the 1.10.0 re-render (26 entries, 1,081,021 bytes uncompressed, 708,991 bytes
+  zipped, SARIF tool version 1.10.0); ch. 12 adds "Blocked phases, incomplete waves and paused
+  states", the `1.10.0 / 2026-12-12.1` health example and the WAF retry detail (13→15). The hub
+  matches, and the plugin-guide article adds a "Continuing, not restarting" paragraph (11→12 min).
+  ch. 02 keeps its 1.3/1.7/1.9 captures — the Scope pane is a 1.5 frame and shows no Resume button,
+  so it is not claimed there;
+- every page footer and download action reads `v1.10.0` and `site updated 2026-12-12`; the Open
+  Graph card was re-rendered and reads **74 agent tools · 62 Kali tools · 40 OSINT**; `sitemap.xml`
+  keeps the same 29 URLs with `lastmod 2026-12-12`, and `feed.xml` keeps its eleven entries with a
+  refreshed top-level `updated`;
+- the published samples are the **1.10.0 re-render** of the same stored `RT-20261127-F11C` state
+  (provenance in `samples/README.md`, `samples/MANIFEST.md` and `samples/manifest.json`), owned by
+  the samples pass and not edited here;
+- the generated resource catalogue block still says **30 playbooks** because
+  `resources/catalogue.json` is its source and `resources/` is outside this website pass; the
+  committed block matches that file, so `build-resources.mjs --check` passes. The true 1.10.0 count
+  is 31, and the docs, homepage, JSON-LD and guides state 31.
 
 ## What changed in 1.9.0
 
@@ -566,7 +633,7 @@ on the home page, `TechArticle` + `BreadcrumbList` on articles, `CollectionPage`
 `noindex,follow` and is excluded from the sitemap.
 
 - `sitemap.xml` lists all 29 indexable URLs — the home page, the docs, resources, articles, samples
-  and guides hubs, the eleven articles and the twelve chapters — with `lastmod 2026-12-03` on the
+  and guides hubs, the eleven articles and the twelve chapters — with `lastmod 2026-12-12` on the
   changed pages, `changefreq` and `priority` (guides hub `0.8`, chapters `0.6`). 404 is
   excluded; `samples/reports/**` are downloadable artefacts, not indexable pages.
 - `feed.xml` is an Atom feed for the eleven articles; article pages and the articles
@@ -597,22 +664,22 @@ The generated block lives between `BEGIN GENERATED RESOURCES` and `END GENERATED
 
 Every footer carries the released version and the site update date, both hard-coded:
 
-- `dsh-redteam v1.9.0`
-- `site updated 2026-12-03` (`<time datetime="2026-12-03">`)
+- `dsh-redteam v1.10.0`
+- `site updated 2026-12-12` (`<time datetime="2026-12-12">`)
 
 Bump both in `index.html`, `docs.html`, `resources.html`, `404.html`, every
 `articles/*.html` and every `guides/*.html` footer in the same commit as the release. The
-version also appears in the header/hero `Download v1.9.0` actions, their `aria-label`s, and
+version also appears in the header/hero `Download v1.10.0` actions, their `aria-label`s, and
 `softwareVersion` in the `index.html` JSON-LD; keep all of them equal to `version` in
 `package.json`. The term `v1.0.0` in the 1.0.0 changelog or release notes is historical and
-stays; the `1.9.0` and `2026-12-03` provenance in `samples/README.md`, `samples/MANIFEST.md`
+stays; the `1.10.0` and `2026-12-12` provenance in `samples/README.md`, `samples/MANIFEST.md`
 and `samples/manifest.json` describes the published artefacts and stays (the samples
-themselves are 1.9.0 renders).
+themselves are 1.10.0 renders).
 
 Release checklist for a version bump:
 
-1. `grep -rn 'v1\.9\.0' website/ --include='*.html'` — expect the current version on every page;
-   `grep -rn 'v1\.8\.0\|v1\.7\.0\|v1\.6\.0\|v1\.5\.0\|v1\.4\.0'` should return only historical
+1. `grep -rn 'v1\.10\.0' website/ --include='*.html'` — expect the current version on every page;
+   `grep -rn 'v1\.9\.0\|v1\.8\.0\|v1\.7\.0\|v1\.6\.0\|v1\.5\.0'` should return only historical
    provenance sentences, figure captions and the "What changed" history.
 2. Replace the old version in `index.html`, `docs.html`, `resources.html`, `404.html`,
    `articles/*.html` and `guides/*.html` (header CTA, hero download, footer meta); bump
@@ -622,12 +689,32 @@ Release checklist for a version bump:
 4. Update the fact counts in `index.html` (hero meta, trust strip, tools groups and heading,
    docs cards, JSON-LD `featureList`), `docs.html` (test count in the develop snippet),
    `articles/dsh-redteam-plugin-guide.html`, the guide chapters that state counts, the OSINT
-   article, and the "What changed in …" section here. Keep the test line as `964 cases: 963 pass,
-   1 env-gated`.
+   article, and the "What changed in …" section here. Keep the test line as `964 cases: 962 pass,
+   2 env-gated`.
 5. Re-render `assets/img/og.png` if a count on the card changed, and refresh `sitemap.xml`
    `lastmod` and `feed.xml` `updated` for the pages you touched.
 6. Run `node scripts/build-resources.mjs --check`, `node --check assets/js/site.js`, and the
    crawler in [Verify](#verify).
+
+## Verify
+
+Checks before finishing a site pass:
+
+```bash
+node scripts/build-resources.mjs --check
+node --check website/assets/js/site.js
+python3 -c 'import xml.dom.minidom as m; m.parse("website/sitemap.xml"); m.parse("website/feed.xml")'
+grep -c '<url>' website/sitemap.xml
+```
+
+- **Crawl** every `website/**/*.html` page and assert: exactly one `<h1>`, a unique `<title>` and
+  meta description, a self-referencing `canonical`, the full Open Graph and Twitter set, parseable
+  JSON-LD, every local `href`/`src` resolving to a file (or a directory with `index.html`), no
+  duplicate `id` attributes, and every sitemap URL mapping to a real page.
+- **Stale facts:** `grep -rn '73 tools\|963 pass\|v1\.9\.0' website --include='*.html'` should
+  return only historical provenance (the "What changed in …" text, figure captions and samples).
+- **Render** the changed pages at 1440 px and 390 px in both themes and inspect the screenshots;
+  re-render the OG card whenever a count on it changes.
 
 ## Preview
 
@@ -654,5 +741,5 @@ chrome-headless-shell --headless --disable-gpu --hide-scrollbars \
 
 Keep the card's wording in sync with the page title and description. The hero headline
 ("Red team engagements, not chat logs.") is unchanged; re-render the card whenever a count on
-it changes. The 1.9.0 card reads **73 agent tools · 62 Kali tools · 40 OSINT**. The guides hub
+it changes. The 1.10.0 card reads **74 agent tools · 62 Kali tools · 40 OSINT**. The guides hub
 and every chapter reuse the same `og.png` (`og:image`), so one re-render covers them.

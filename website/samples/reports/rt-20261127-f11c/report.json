@@ -1973,12 +1973,12 @@
       "mapped": 0
     },
     "build": {
-      "version": "1.9.0",
-      "revision": "2026-12-03.1",
+      "version": "1.10.0",
+      "revision": "2026-12-12.1",
       "commit": null,
-      "bundleDigest": "0c80e4e8aa23eee43a99df4a9a383fc08d29d450eedb08929a07a58e31229d5c",
-      "packageDigest": "107314a39511f101c718e26dee96c7ca1ce0c987f29674734b83e5b954a27cd1",
-      "digest": "96cc4497422cdd28c002ccb338fdff1c0c3abc6bf7c911e2f53e9d1018b126fd",
+      "bundleDigest": "49980aff15403cecc89ac34e00b766ff0aae79cf1fbcd25aa973f10701847e4d",
+      "packageDigest": "5645b5e601ddce6bd68d2a9879fc860d3f5f2153e7947acfe4c89217df9dfa72",
+      "digest": "e863b57073847f640320be26429c9dcf8b4ec7b81b38ec290e260e67a3e72759",
       "source": "package"
     },
     "limitations": ""

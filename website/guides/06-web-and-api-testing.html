@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web and API testing — dsh-redteam field manual</title>
-<meta name="description" content="Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.">
+<meta name="description" content="Profile scans, the deep campaign, assessment passes, WAF-aware retries and wave continuation, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Web and API testing — dsh-redteam field manual">
-<meta property="og:description" content="Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.">
+<meta property="og:description" content="Profile scans, the deep campaign, assessment passes, WAF-aware retries and wave continuation, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 06 of the dsh-redteam field manual: Web and API testing">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Web and API testing — dsh-redteam field manual">
-<meta name="twitter:description" content="Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.">
+<meta name="twitter:description" content="Profile scans, the deep campaign, assessment passes, WAF-aware retries and wave continuation, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 06 of the dsh-redteam field manual: Web and API testing">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html",
       "name": "Web and API testing — dsh-redteam field manual",
-      "description": "Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.",
+      "description": "Profile scans, the deep campaign, assessment passes, WAF-aware retries and wave continuation, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-12",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/06-web-and-api-testing.html#article",
       "headline": "Web and API testing — dsh-redteam field manual",
-      "description": "Profile scans, the deep campaign, assessment passes, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.",
+      "description": "Profile scans, the deep campaign, assessment passes, WAF-aware retries and wave continuation, browser sessions, authenticated testing with MFA replay, OpenAPI/GraphQL discovery, document import, manual endpoints, scoped requests, fuzzing and Nuclei.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-12",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.9.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.10.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.9.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.9.0</span>
+        <span class="header-cta-label">Download v1.10.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.10.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 06</a></p>
       <h1>Web and API testing</h1>
-      <p class="article-deck">Profile scans, the deep campaign, assessment passes, JavaScript and artifact analysis, bounded ZAP, the network sweep, browser sessions, authenticated testing, OpenAPI/GraphQL discovery, document import, scoped requests, fuzzing and Nuclei.</p>
+      <p class="article-deck">Profile scans, the deep campaign, assessment passes, JavaScript and artifact analysis, bounded ZAP, the network sweep, failed scans, WAF-aware retries and continuing a wave, browser sessions, authenticated testing, OpenAPI/GraphQL discovery, document import, scoped requests, fuzzing and Nuclei.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>23 min read</span>
+        <span>24 min read</span>
       </div>
     </div>
   </header>
@@ -321,7 +321,7 @@
       <p><strong>Preflight.</strong> The target is validated against the accepted scope first; then one bounded <code>GET</code> with an 8-second timeout decides whether the host answers at all. A dead host returns <code>ok: false, error: "target-unreachable"</code> with an empty <code>runs</code> list and a <code>scan_unreachable</code> audit entry, instead of burning the budget on tools that cannot connect. A TLS error counts as reachable with a <code>tlsWarning</code>. An out-of-scope target receives no connection at all.</p>
       <p><strong>One budget.</strong> <code>timeoutMs</code> is clamped to 30 000–300 000 ms and defaults to 180 000. Each tool gets its own timeout capped by whatever is left; a run that finds less than two seconds is recorded as <code>skipped</code> with <code>incomplete: true</code> rather than silently dropped from the list.</p>
       <p><strong>Honest incompleteness.</strong> A non-zero status, a non-zero exit code, a timeout or connection-error line in the output, or empty <code>nuclei</code>/<code>nikto</code> output (recorded <code>unverified</code>) marks the run <code>incomplete</code>. The response returns every run with its exit code, run id and fact id, plus the <code>incomplete</code> count — read it before the report claims coverage. The category gate still applies inside the profile: <code>sqlmap</code> is exploitation-class and blocks in SAFE mode like any other approval.</p>
-      <p><strong>One adaptive retry.</strong> A WAF page, a 403 or a 429 symptom triggers exactly one retry at a lower rate — <code>nuclei -rate-limit 2 -retries 0</code>, <code>gobuster -t 2</code> — and the retry is recorded as <code>adaptive</code>. There is no loop: a second refusal is the answer.</p>
+      <p><strong>One adaptive retry, shaped by the WAF.</strong> A WAF page, a 403 or a 429 symptom — a <code>403</code>/<code>429</code> status line, <code>waf</code>, <code>web application firewall</code>, <code>rate limit</code> or <code>too many requests</code> — triggers exactly one retry, and since 1.10.0 the retry changes its identity as well as its rate instead of replaying the blocked request byte for byte: <code>nuclei -rate-limit 2 -retries 0</code>, <code>gobuster -t 2</code>, and <code>gobuster</code> additionally drops its old agent string for <code>-a &lt;browser UA&gt; --delay 500ms</code> while <code>nuclei</code>, <code>httpx</code> and <code>ffuf</code> get <code>-H "User-Agent: &lt;browser UA&gt;"</code>. The existing lower concurrency and doubled timeout still apply, and the run records <code>adaptiveRetry.waf</code> next to the other changes. Only the bounded recon/analysis set takes this path: exploitation tools are never auto-retried, it is a rate and identity adjustment rather than a WAF bypass, and there is no loop — a second refusal is the answer.</p>
 
       <h2 id="deep-campaign">The deep campaign over a domain root</h2>
       <p><code>pentest_deep_campaign</code> is the composite sweep the DEFAULT doctrine now asks for. One call takes an in-scope domain root and runs the whole staged path, because a domain root authorizes the estate beneath it:</p>
@@ -407,6 +407,7 @@ pentest_rerun_failed({ runId: "run_…" })     // exactly one recorded run</code
           </tbody>
         </table>
       </div>
+      <p><strong>Continuing instead of restarting.</strong> When a whole wave ended badly — several failed runs and a blocked phase or two, with the authority unchanged — ask for <code>pentest_continue</code> rather than working through the runs one at a time. It selects the newest failed, timed-out, killed or cancelled runs, retries up to five through this same path with the WAF-aware shape, resumes up to three blocked phases and returns the coverage-gap plan, storing the attempt as <code>state.continuation</code> and auditing <code>engagement_continued</code>. It refuses a legacy <code>paused</code> state: the operator presses <strong>Resume</strong> in <strong>Scope &amp; RoE</strong> first.</p>
       <p>When not to rerun: a missing binary (<code>exit 126/127</code>) needs an install, an out-of-scope refusal needs the scope fixed, a denied approval is final, and a run you cancelled deliberately stays cancelled. The deep campaign already performs this pass automatically for up to two failed steps when more than 30 seconds of budget remain; <code>autoRetry: false</code> turns it off.</p>
 
       <h2 id="browser">Browser sessions</h2>
@@ -696,7 +697,7 @@ pentest_nuclei({
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.9.0 · site updated <time datetime="2026-12-03">2026-12-03</time></p>
+      <p class="footer-meta">dsh-redteam v1.10.0 · site updated <time datetime="2026-12-12">2026-12-12</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>

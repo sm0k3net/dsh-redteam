@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshooting and limits — dsh-redteam field manual</title>
-<meta name="description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
+<meta name="description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, blocked phases, incomplete waves, paused states, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
 <meta name="author" content="Uladzislau Murashka">
 <link rel="canonical" href="https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html">
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsh-redteam">
 <meta property="og:title" content="Troubleshooting and limits — dsh-redteam field manual">
-<meta property="og:description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
+<meta property="og:description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, blocked phases, incomplete waves, paused states, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
 <meta property="og:url" content="https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html">
 <meta property="og:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta property="og:image:alt" content="Chapter 12 of the dsh-redteam field manual: Troubleshooting and limits">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Troubleshooting and limits — dsh-redteam field manual">
-<meta name="twitter:description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
+<meta name="twitter:description" content="Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, blocked phases, incomplete waves, paused states, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.">
 <meta name="twitter:image" content="https://sm0k3net.github.io/dsh-redteam/assets/img/og.png">
 <meta name="twitter:image:alt" content="Chapter 12 of the dsh-redteam field manual: Troubleshooting and limits">
 <meta name="robots" content="index,follow">
@@ -96,12 +96,12 @@
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html#webpage",
       "url": "https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html",
       "name": "Troubleshooting and limits — dsh-redteam field manual",
-      "description": "Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.",
+      "description": "Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, blocked phases, incomplete waves, paused states, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.",
       "isPartOf": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/#website"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-12",
       "breadcrumb": {
         "@id": "https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html#breadcrumb"
       },
@@ -119,9 +119,9 @@
       "@type": "TechArticle",
       "@id": "https://sm0k3net.github.io/dsh-redteam/guides/12-troubleshooting.html#article",
       "headline": "Troubleshooting and limits — dsh-redteam field manual",
-      "description": "Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.",
+      "description": "Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, blocked phases, incomplete waves, paused states, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-12",
       "author": {
         "@id": "https://www.sm0k3.net/#person"
       },
@@ -224,10 +224,10 @@
       <a class="icon-btn" href="https://github.com/sm0k3net/dsh-redteam" aria-label="Source code on GitHub" title="GitHub" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
       </a>
-      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.9.0 source release">
+      <a class="btn btn--sm btn--primary header-cta" href="https://github.com/sm0k3net/dsh-redteam/releases/latest" aria-label="Download dsh-redteam v1.10.0 source release">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="header-cta-label">Download v1.9.0</span>
-        <span class="header-cta-short" aria-hidden="true">v1.9.0</span>
+        <span class="header-cta-label">Download v1.10.0</span>
+        <span class="header-cta-short" aria-hidden="true">v1.10.0</span>
       </a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -245,13 +245,13 @@
     <div class="wrap article-head-inner">
       <p class="eyebrow"><a href="index.html">Field manual · 12</a></p>
       <h1>Troubleshooting and limits</h1>
-      <p class="article-deck">Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.</p>
+      <p class="article-deck">Symptom, cause and fix for Docker, apt, Chromium, approvals, scope refusals, incomplete scans, ZAP, sweeps, review refusals, blocked phases, incomplete waves, paused states, OSINT keys, model routes, reports, bundles, blocked plans and state permissions.</p>
       <div class="article-meta">
         <span>By <a href="https://www.sm0k3.net" rel="noopener">Uladzislau Murashka</a></span>
         <span class="dot" aria-hidden="true"></span>
         <time datetime="2026-11-27">27 November 2026</time>
         <span class="dot" aria-hidden="true"></span>
-        <span>13 min read</span>
+        <span>15 min read</span>
       </div>
     </div>
   </header>
@@ -270,6 +270,7 @@
         <li><a href="#zap-trouble">ZAP missing, or a scan that never finishes</a></li>
         <li><a href="#sweep-review">A sweep or a review that is refused</a></li>
         <li><a href="#rerun-trouble">A failed run, and the rerun</a></li>
+        <li><a href="#blocked-paused">Blocked phases, incomplete waves and paused states</a></li>
         <li><a href="#auth-trouble">Auth profile, login and import</a></li>
         <li><a href="#campaign-trouble">A deep campaign that is queued or incomplete</a></li>
         <li><a href="#osint-keys">OSINT: missing key, blocked leak lookup</a></li>
@@ -306,8 +307,8 @@
       <p>The bridge exposes a health route:</p>
       <pre><code>BASE=http://127.0.0.1:&lt;port&gt;
 curl -s "$BASE/dsh-redteam/health" | jq .
-# { "ok": true, "version": "1.9.0",
-#   "revision": "2026-12-03.1",
+# { "ok": true, "version": "1.10.0",
+#   "revision": "2026-12-12.1",
 #   "routes": [...],
 #   "config": { "defaultMode": "default",
 #     "allowHostFallback": true, ... } }</code></pre>
@@ -346,7 +347,7 @@ docker rm -f "$C"   # state lives outside</code></pre>
             <tr><td><code>ok: false</code>, <code>error: "target-unreachable"</code>, empty <code>runs</code></td><td>The 8-second reachability preflight got no answer; nothing was run and <code>scan_unreachable</code> is in the audit.</td><td>Check the host and the port from the DSH machine. A TLS/certificate error is treated as reachable with a <code>tlsWarning</code>, so a missing answer is a different problem.</td></tr>
             <tr><td><code>incomplete</code> above zero</td><td>At least one run exited non-zero, timed out, printed an error, or returned empty <code>nuclei</code>/<code>nikto</code> output (recorded <code>unverified</code>).</td><td>Read each run's exit code and excerpt, fix the argv or the wordlist, and rerun. Do not report the profile as coverage.</td></tr>
             <tr><td><code>skipped</code> with <code>incomplete: true</code></td><td>The profile ran out of its shared 30–300 s budget before that tool started.</td><td>Raise <code>timeoutMs</code> for a narrow profile, or split the sweep across calls; one budget is intentional.</td></tr>
-            <tr><td>A retry recorded as <code>adaptive</code></td><td>A WAF page, 403 or 429 triggered the single lower-rate retry (<code>nuclei -rate-limit 2</code>, <code>gobuster -t 2</code>).</td><td>Treat a second refusal as the answer. Reduce concurrency or coordinate with the client; the tool will not loop.</td></tr>
+            <tr><td>A retry recorded as <code>adaptive</code></td><td>A WAF page, 403 or 429 triggered the single lower-rate retry: <code>nuclei -rate-limit 2</code>, <code>gobuster -t 2</code>, and since 1.10.0 a rotated user agent (<code>gobuster -a &lt;browser UA&gt; --delay 500ms</code>, <code>-H "User-Agent: …"</code> for nuclei, httpx and ffuf) recorded as <code>adaptiveRetry.waf</code>.</td><td>Treat a second refusal as the answer. Reduce concurrency or coordinate with the client; the tool will not loop.</td></tr>
           </tbody>
         </table>
       </div>
@@ -395,6 +396,23 @@ docker rm -f "$C"   # state lives outside</code></pre>
         </table>
       </div>
       <p>Caps worth remembering: five candidates per call, one attempt each, no loop; the doubled timeout is floored at 30 seconds and capped at 5 minutes. A deliberately cancelled run stays cancelled, and a denied approval must not be retried. The deep campaign does the same pass for up to two failed steps on its own when budget remains; set <code>autoRetry: false</code> to disable it and review every step yourself.</p>
+      <p><strong>The same recovery, per wave.</strong> <code>pentest_continue</code> inspects the newest failed, timed-out, killed or cancelled runs (at most eight, operator-stop cancellations excluded), retries up to five through this exact path, resumes up to three blocked phases and returns the coverage-gap plan. It is the right call after a blocked phase or a partial wave; like the rerun it attempts each run once and never installs, re-scopes or overrides a denial.</p>
+
+      <h2 id="blocked-paused">Blocked phases, incomplete waves and paused states</h2>
+      <p>Three states look like “the engagement stopped” and are not. Read the status first: <code>pentest_state</code> returns the engagement status, the phase statuses and <code>refutedFindings</code>; a blocked phase on an <code>active</code> engagement is a work item, not a stopped run.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>“Engagement is paused; no active testing is allowed.”</td><td>A legacy state, written by a build before 1.10.0 when marking a phase <code>blocked</code> paused the whole engagement.</td><td>Operator: <strong>Scope &amp; RoE → Resume</strong>. Then <code>pentest_continue</code>. Restart is refused while paused, and the agent has no resume tool.</td></tr>
+            <tr><td>A phase is <code>blocked</code> and the engagement is <code>active</code></td><td>1.10.0 semantics: the block keeps its written reason, keeps closeout open and renders as a report limitation, but the rest of the plan and the other tools keep working.</td><td>Ask for <code>pentest_continue</code> to move up to three blocked phases back to <code>running</code>, or clear the obstacle and re-run the phase. Do not restart the engagement for this.</td></tr>
+            <tr><td><code>pentest_continue</code> returns <code>status: "clear"</code></td><td>Nothing matched: no failed/timed-out/killed/cancelled/incomplete run and no blocked phase to resume.</td><td>Read <code>plan.coverageGaps</code>. Clear is not a claim that the target is clean, and the continuity record lives in <code>state.continuation</code>.</td></tr>
+            <tr><td>Continuation refuses before it starts</td><td>The RoE was cleared, the engagement is stopped or completed, or the state is <code>paused</code>.</td><td>Re-accept the boundary, start a new engagement, or press <strong>Resume</strong>. Continuation never overrides authority.</td></tr>
+            <tr><td>A retried run fails the same way</td><td>The cause was not transient: a missing binary, an out-of-scope request, a denied approval or a genuinely unreachable target.</td><td>Fix the cause. Continuation attempts each run once and reports the failure in <code>rerun</code>; there is no loop.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A blocked phase and a refuted finding are two different honesty mechanisms. The blocked phase stays in the report as a limitation and keeps closeout open; a refuted finding leaves the report's findings and severity totals, while its node, review record and audit stay in state and return as <code>refutedFindings</code>. Neither one should be “fixed” by deleting the record.</p>
 
       <h2 id="auth-trouble">Auth profile, login and import</h2>
       <p>An auth profile that will not save, a login that returns no session and an import that rejects a document are three different failures; read the error before changing anything.</p>
@@ -587,7 +605,7 @@ chmod -R go-rwx "${DSH_HOME:-$HOME/.dsh}/redteam"</code></pre>
 
     <div class="footer-bottom">
       <p class="footer-legal">© <span data-year>2026</span> Uladzislau Murashka · <a href="https://github.com/sm0k3net/dsh-redteam/blob/main/LICENSE" rel="noopener">MIT licence</a></p>
-      <p class="footer-meta">dsh-redteam v1.9.0 · site updated <time datetime="2026-12-03">2026-12-03</time></p>
+      <p class="footer-meta">dsh-redteam v1.10.0 · site updated <time datetime="2026-12-12">2026-12-12</time></p>
       <a class="to-top" href="#main"><span>Back to top</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="footer-disclaimer">Authorized use only. Test exclusively systems you have written permission to assess; the authors accept no liability for misuse.</p>
     </div>
